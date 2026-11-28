@@ -561,7 +561,7 @@ def semak(model, kid, aid, prompt=None):
     if model == "zturbo":
         if len(re.findall(r"(?:^|\. )Line \w+", p)) != m["n"]:
             err.append("zturbo: bilangan ayat 'Line ...' tidak sama dengan bilangan baris")
-        if re.search(r"\bno\b", p.rsplit("The only text", 1)[-1], re.I):
+        if re.search(r"\bno\b", p.rsplit("The image shows exactly these", 1)[-1], re.I):
             err.append("zturbo: 'no ...' dalam ayat penutup")
         if not 80 <= kata <= 250:
             err.append(f"zturbo: {kata} perkataan, luar 80-250")
