@@ -43,7 +43,9 @@ MODEL = list(REV)
 W, H = 768, 1024
 # Ubahan CALON kitaran QC (langkah 5): hanya hidup bila dinamakan dalam PEMBINA_UJI (dipisah koma). Ubahan yang
 # berjaya ditulis balik ke aturan (rev naik) dan dibuang dari sini; yang gagal dicatat dalam standard dan dibuang.
-# Calon semasa: tiada. ('ernie_frasa_bentuk' 28 Nov: MENANG, ditulis ke aturan ERNIE r2.) ('ernie_kotak_positif' 28 Nov: K11N kotak 0/3 -> 3/3 tetapi K12Y 3/3 -> 0/3, kalah, dibuang.) (27 Nov 2026: 'zturbo_had_positif' pada K9B 1/3 -> 1/3 dan 'ernie_had_positif' pada K11N 2/3 -> 2/3, kalah, dibuang.) (26 Nov 2026: 'zturbo_satu_baris' diuji pada K8G, tidak berjaya, dibuang.)
+# Calon semasa (28 Nov 2026, gabungan cawangan focused-allen + sleepy-edison): klein4b_hiasan_kedudukan, klein4b_cara_baris
+# (larian v12c-cpu; QC klein4b: anak panah rosak, BRILLIANT hilang huruf I 2/3; diluluskan pengguna untuk larian seterusnya).
+# ('ernie_frasa_bentuk' 28 Nov: MENANG, ditulis ke aturan ERNIE r2.) ('ernie_kotak_positif' 28 Nov: K11N kotak 0/3 -> 3/3 tetapi K12Y 3/3 -> 0/3, kalah, dibuang.) (27 Nov 2026: 'zturbo_had_positif' pada K9B 1/3 -> 1/3 dan 'ernie_had_positif' pada K11N 2/3 -> 2/3, kalah, dibuang.) (26 Nov 2026: 'zturbo_satu_baris' diuji pada K8G, tidak berjaya, dibuang.)
 # Nama calon = <model>_<id pilihan> daripada belajar.py (KELAS), cth. zturbo_had_positif; belajar.py memutuskan menang / kalah (3.15).
 UJI = {u for u in os.environ.get("PEMBINA_UJI", "").split(",") if u}
 SATU = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
@@ -129,10 +131,16 @@ def klein4b(m):
             t = (f'{a} sits a {l["bekas"]}, and inside that {l["nama"]} the {l["kata"]} "{l["q"]}" {l["ialah"]} '
                  f'printed in {l["dalam"]}')
             if l is m["sisi"]:
-                t += f', with {b["sisi"]["frasa"]} on each side of the {l["nama"]}'
+                t += (f', with {b["sisi"]["frasa"]} outside the {l["nama"]}, one group to its left and one group '
+                      f'to its right' if "klein4b_hiasan_kedudukan" in UJI else
+                      f', with {b["sisi"]["frasa"]} on each side of the {l["nama"]}')
         else:
             t = (f'{a}, the {l["kata"]} "{l["q"]}" {l["ialah"]} written in '
                  f'{frasa(l, lambda d: " as the top line" if d == 0 else "")}')
+        if "klein4b_cara_baris" in UJI:  # calon: kata panjang (>= 7 huruf) diberi bilangan huruf dalam ayat baris itu
+            n = [len(w) for w in l["q"].split() if 7 <= len(w) <= len(SATU) and w.isalpha()]
+            t += (f', a word spelled out in full with all {SATU[n[0] - 1]} of its letters' if len(n) == 1 and
+                  l["kata"] == "word" else "")
         s.append(t + (", and it is the largest line of all." if l["tertinggi"] else "."))
     if b.get("sentuh"):
         s.append(f"The lines {b['sentuh']}.")

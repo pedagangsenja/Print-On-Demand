@@ -100,7 +100,7 @@
      "imej": 4,
      "gagal": 4,
      "design": [
-      "focused-allen:K11S",
+      "K16S",
       "focused-faraday:K13S",
       "nifty-lovelace:K20a"
      ],
@@ -138,8 +138,8 @@
      "imej": 2,
      "gagal": 2,
      "design": [
-      "K7M",
-      "focused-allen:K12Y"
+      "K17O",
+      "K7M"
      ],
      "cadangan": "had_positif",
      "cadangan_teks": "Buang perkataan berisiko daripada ayat had (label, logo, signature, watermark); tulis had sebagai ayat positif"
@@ -150,9 +150,9 @@
      "imej": 7,
      "gagal": 1,
      "design": [
+      "K17O",
       "K3K",
       "exciting-sagan:K13V",
-      "focused-allen:K12Y",
       "focused-faraday:K11A"
      ],
      "cadangan": null,
@@ -261,8 +261,8 @@
      "design": [
       "K11N",
       "K12Y",
-      "focused-allen:K10N",
-      "focused-allen:K11S",
+      "K15T",
+      "K16S",
       "lucid-galileo:K16C"
      ],
      "cadangan": "cara_baris",
@@ -499,7 +499,7 @@
      "imej": 3,
      "gagal": 3,
      "design": [
-      "focused-allen:K11S"
+      "K16S"
      ],
      "cadangan": "had_positif",
      "cadangan_teks": "Buang perkataan berisiko daripada ayat had (label, logo, signature, watermark); tulis had sebagai ayat positif"

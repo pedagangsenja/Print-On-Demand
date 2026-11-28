@@ -1,13 +1,18 @@
 {
  "versi": "s1 (27 Nov 2026)",
  "tarikh": "2026-11-28",
- "baris": 3172,
- "imej": 484,
+ "baris": 3611,
+ "imej": 497,
  "kad_dipakai": [
   "K10",
   "K11",
   "K12",
+  "K14",
+  "K15",
+  "K16",
+  "K17",
   "K3",
+  "K4",
   "K6",
   "K7",
   "K8",
@@ -20,7 +25,7 @@
    "nama": "condong",
    "fail": "SK01_condong.py",
    "langkah": "5b",
-   "versi": "5b v1.2",
+   "versi": "5b v1.3 (28 Nov 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 74,
@@ -37,27 +42,25 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.3 (28 Nov 2026)": {
+     "imej": 16,
+     "lulus": 16,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
     "imej": 16,
-    "lulus": 15,
-    "cacat": 1,
+    "lulus": 16,
+    "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
     "tolak": 0
    },
-   "berulang": [
-    {
-     "kelas": "condong",
-     "nama": "Sudut condong lain daripada kad",
-     "imej": [
-      "focused-allen:v12b-cpu/ernie/K9B_s7"
-     ],
-     "n": 1,
-     "kalah": []
-    }
-   ],
+   "berulang": [],
    "calon": [],
    "ubahan_dicuba": 1,
    "tindakan": [
@@ -72,7 +75,7 @@
    "nama": "ruang tepi",
    "fail": "SK02_ruang_tepi.py",
    "langkah": "5b",
-   "versi": "5b v1.2",
+   "versi": "5b v1.3 (28 Nov 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 275,
@@ -89,13 +92,21 @@
      "input_rosak": 1,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.3 (28 Nov 2026)": {
+     "imej": 68,
+     "lulus": 68,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
-    "imej": 149,
-    "lulus": 149,
+    "imej": 68,
+    "lulus": 68,
     "cacat": 0,
-    "input_rosak": 1,
+    "input_rosak": 0,
     "belum": 0,
     "tolak": 0
    },
@@ -114,7 +125,7 @@
    "nama": "kedudukan",
    "fail": "SK03_kedudukan.py",
    "langkah": "5b",
-   "versi": "5b v1.2",
+   "versi": "5b v1.3 (28 Nov 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 62,
@@ -131,11 +142,19 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.3 (28 Nov 2026)": {
+     "imej": 4,
+     "lulus": 4,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
-    "imej": 32,
-    "lulus": 32,
+    "imej": 4,
+    "lulus": 4,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -156,7 +175,7 @@
    "nama": "hitam putih",
    "fail": "SK04_hitam_putih.py",
    "langkah": "5b",
-   "versi": "5b v1.2",
+   "versi": "5b v1.3 (28 Nov 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 334,
@@ -173,11 +192,19 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.3 (28 Nov 2026)": {
+     "imej": 81,
+     "lulus": 81,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
-    "imej": 169,
-    "lulus": 169,
+    "imej": 81,
+    "lulus": 81,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -223,7 +250,7 @@
    "nama": "finish",
    "fail": "SK06_finish.py",
    "langkah": "6",
-   "versi": "SK06 v1.3 (27 Nov 2026)",
+   "versi": "SK06 v1.6 (27 Nov 2026)",
    "ikut_versi": {
     "SK06 v1 (27 Nov 2026)": {
      "imej": 22,
@@ -250,17 +277,17 @@
      "tolak": 0
     },
     "SK06 v1.3 (27 Nov 2026)": {
-     "imej": 34,
-     "lulus": 34,
-     "cacat": 0,
+     "imej": 46,
+     "lulus": 44,
+     "cacat": 2,
      "input_rosak": 0,
-     "belum": 0,
+     "belum": 7,
      "tolak": 0
     },
     "SK06 v1.4 (27 Nov 2026)": {
-     "imej": 152,
-     "lulus": 148,
-     "cacat": 4,
+     "imej": 159,
+     "lulus": 150,
+     "cacat": 9,
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
@@ -291,8 +318,8 @@
     }
    },
    "semasa": {
-    "imej": 34,
-    "lulus": 34,
+    "imej": 2,
+    "lulus": 2,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -300,12 +327,11 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 25,
+   "ubahan_dicuba": 22,
    "tindakan": [
     {
-     "jenis": "ukur",
-     "medan": "tekstur_had",
-     "teks": "Kad K8, had tekstur: butir bawah 1 px dan tepi marker kering tidak ditiru: pada JPEG 600x449 itu kesan mampatan; perlu gambar upload lebih besar"
+     "jenis": "tiada",
+     "teks": "Tiada tindakan: tiada cacat berulang"
     }
    ]
   },
@@ -325,8 +351,8 @@
      "tolak": 0
     },
     "SK07 v1.1 (27 Nov 2026)": {
-     "imej": 153,
-     "lulus": 153,
+     "imej": 161,
+     "lulus": 161,
      "cacat": 0,
      "input_rosak": 3,
      "belum": 0,
@@ -342,8 +368,8 @@
     }
    },
    "semasa": {
-    "imej": 153,
-    "lulus": 153,
+    "imej": 161,
+    "lulus": 161,
     "cacat": 0,
     "input_rosak": 3,
     "belum": 0,
@@ -351,7 +377,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 8,
+   "ubahan_dicuba": 7,
    "tindakan": [
     {
      "jenis": "tiada",
