@@ -1,5 +1,5 @@
 {
- "versi": "SK06 v1.4 (27 Nov 2026)",
+ "versi": "SK06 v1.9 (28 Nov 2026)",
  "raw": "klein3_K4q_s7_warna.png",
  "style": "S2",
  "palet": "kad K4",
@@ -9,7 +9,7 @@
  ],
  "layers": 1,
  "ink_px": [
-  1396676
+  1430535
  ],
  "sizes": {
   "18x24": [
@@ -24,7 +24,9 @@
   "kuat": 1.0,
   "tidak_dibuat": []
  },
- "amaran": [],
+ "amaran": [
+  "dakwat menyentuh tepi kanvas 18x24 (hiasan mungkin terpotong)"
+ ],
  "tepi": {
   "sasaran": {
    "sisi": 10.9,
@@ -39,6 +41,6 @@
     "bawah": 18.1
    }
   },
-  "dakwat_min_pct": 10.9
+  "dakwat_min_pct": -2.99
  }
 }

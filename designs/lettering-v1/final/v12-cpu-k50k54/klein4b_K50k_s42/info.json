@@ -1,8 +1,8 @@
 {
- "versi": "SK06 v1.4 (27 Nov 2026)",
+ "versi": "SK06 v1.9 (28 Nov 2026)",
  "raw": "klein4b_K50k_s42_warna.png",
  "style": "S1",
- "palet": "kad K9",
+ "palet": "kad K50",
  "bg": "#101010",
  "fills": [
   "#ffffff"

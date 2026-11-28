@@ -1,8 +1,8 @@
 {
- "versi": "SK06 v1.4 (27 Nov 2026)",
+ "versi": "SK06 v1.9 (28 Nov 2026)",
  "raw": "zturbo_K40Q_s7_HP_warna.png",
  "style": "S3",
- "palet": "kad K9 HP",
+ "palet": "kad K40 HP",
  "bg": "#030302",
  "fills": [
   "#f4f0ea"

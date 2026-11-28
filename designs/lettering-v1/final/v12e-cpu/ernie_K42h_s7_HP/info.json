@@ -1,15 +1,15 @@
 {
- "versi": "SK06 v1.4 (27 Nov 2026)",
+ "versi": "SK06 v1.9 (28 Nov 2026)",
  "raw": "ernie_K42h_s7_HP_warna.png",
  "style": "S3",
- "palet": "kad K11 HP",
+ "palet": "kad K42 HP",
  "bg": "#0a0605",
  "fills": [
   "#dbdbdb"
  ],
  "layers": 1,
  "ink_px": [
-  2829507
+  2831622
  ],
  "sizes": {
   "18x24": [

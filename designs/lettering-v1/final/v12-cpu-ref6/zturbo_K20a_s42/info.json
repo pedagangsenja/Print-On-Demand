@@ -1,5 +1,5 @@
 {
- "versi": "SK06 v1.4 (27 Nov 2026)",
+ "versi": "SK06 v1.9 (28 Nov 2026)",
  "raw": "zturbo_K20a_s42_warna.png",
  "style": "S3",
  "palet": "kad K20",
@@ -33,12 +33,12 @@
   },
   "hasil": {
    "18x24": {
-    "kiri": 15.9,
-    "kanan": 15.9,
+    "kiri": 14.2,
+    "kanan": 14.2,
     "atas": 14.8,
     "bawah": 14.8
    }
   },
-  "dakwat_min_pct": 12.51
+  "dakwat_min_pct": 14.2
  }
 }

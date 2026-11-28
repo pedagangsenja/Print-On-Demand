@@ -1,5 +1,5 @@
 {
- "versi": "SK06 v1.2 (27 Nov 2026)",
+ "versi": "SK06 v1.9 (28 Nov 2026)",
  "raw": "klein4b_K3K_s42_bayang_warna.png",
  "style": "S3",
  "palet": "kad K3",
@@ -11,9 +11,9 @@
  ],
  "layers": 3,
  "ink_px": [
-  1442512,
-  416781,
-  235321
+  1442934,
+  416975,
+  235996
  ],
  "sizes": {
   "18x24": [

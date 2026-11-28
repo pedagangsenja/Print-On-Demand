@@ -1,8 +1,8 @@
 {
- "versi": "SK06 v1.3 (27 Nov 2026)",
+ "versi": "SK06 v1.9 (28 Nov 2026)",
  "raw": "moss_K20a_s42_warna.png",
  "style": "S3",
- "palet": "kad K9",
+ "palet": "kad K20",
  "bg": "#000000",
  "fills": [
   "#ffffff"

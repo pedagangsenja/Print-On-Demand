@@ -1,8 +1,8 @@
 {
- "versi": "SK06 v1.4 (27 Nov 2026)",
+ "versi": "SK06 v1.9 (28 Nov 2026)",
  "raw": "moss_K43i_s42_HP_warna.png",
  "style": "S3",
- "palet": "kad K12 HP",
+ "palet": "kad K43 HP",
  "bg": "#fcfcfc",
  "fills": [
   "#1d1c1c"

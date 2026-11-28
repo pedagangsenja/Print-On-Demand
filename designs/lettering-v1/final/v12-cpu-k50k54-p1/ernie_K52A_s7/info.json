@@ -1,8 +1,8 @@
 {
- "versi": "SK06 v1.4 (27 Nov 2026)",
+ "versi": "SK06 v1.9 (28 Nov 2026)",
  "raw": "ernie_K52A_s7_warna.png",
  "style": "S1",
- "palet": "kad K11",
+ "palet": "kad K52",
  "bg": "#010101",
  "fills": [
   "#fbfbfb"
