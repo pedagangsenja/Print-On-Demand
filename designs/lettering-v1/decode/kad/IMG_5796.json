@@ -1,8 +1,86 @@
 {
  "versi": "SK11 v1.0 (jadual F1)",
  "rekod": "IMG_5796.jpeg",
+ "id": null,
+ "lulus": false,
  "jenis_susunan": "baris lurus",
  "amaran": [],
+ "kad": {
+  "nama": "Sans pekat besar + satu kata dalam kotak berus + baris kecil",
+  "ref": "IMG_5796",
+  "versi": "draf SK11 v1.0 (jadual F1) daripada rekod decode IMG_5796.jpeg",
+  "kelas": "F1",
+  "dakwat": 1,
+  "ruang_tepi": 11,
+  "tekstur": "tiada",
+  "julat": "ikut bilangan baris rujukan",
+  "warna": {
+   "latar": [
+    "hitam",
+    "#000000",
+    "black"
+   ],
+   "dakwat": [
+    [
+     "putih",
+     "#ffffff",
+     "white"
+    ]
+   ]
+  },
+  "medium": "Hand-lettered quote poster, portrait.",
+  "latar": "Solid black background.",
+  "susunan": "Lines stacked in one tight block; the lines sit close together.",
+  "huruf": {
+   "utama": [
+    "title",
+    "very large very heavy sans-serif letters with smooth clean edges, with a big capital",
+    "white"
+   ],
+   "sokongan": [
+    "lower",
+    "very large very heavy sans-serif letters with smooth clean edges",
+    "white"
+   ],
+   "penyambung": [
+    "lower",
+    "very large very heavy sans-serif letters with smooth clean edges",
+    "white"
+   ]
+  },
+  "hierarki": "All the words are about the same size.",
+  "hiasan": "kotak berus bertepi kasar di belakang baris 2; dua garis berus pendek di kiri dan kanan baris kecil",
+  "margin": "Wide empty black margins.",
+  "larangan": "White on black only, no outline, no shadow.",
+  "risiko": [],
+  "jangan_salin": [
+   "ayat asal",
+   "susun atur tepat",
+   "tandatangan / logo jika ada"
+  ],
+  "qc": [
+   [
+    "tepi strok: licin",
+    true
+   ],
+   [
+    "condong huruf utama: tegak",
+    true
+   ],
+   [
+    "condong blok: mendatar",
+    true
+   ],
+   [
+    "bekas: pejal",
+    true
+   ],
+   [
+    "penjajaran: tengah",
+    true
+   ]
+  ]
+ },
  "blok": {
   "medium": "lettering quote poster",
   "gaya": "hand-lettered",
@@ -16,6 +94,14 @@
   "huruf": {
    "utama": {
     "penuh": "very large very heavy sans-serif letters with smooth clean edges, with a big capital",
+    "ringkas": "very heavy sans-serif letters"
+   },
+   "sokongan": {
+    "penuh": "very large very heavy sans-serif letters with smooth clean edges",
+    "ringkas": "very heavy sans-serif letters"
+   },
+   "penyambung": {
+    "penuh": "very large very heavy sans-serif letters with smooth clean edges",
     "ringkas": "very heavy sans-serif letters"
    }
   },
@@ -47,7 +133,9 @@
   "sentuh": "angka: hubungan_baris = 0.6 -> rapat",
   "hierarki": "lalai (tiada kotak kata)",
   "medium, latar, margin, tiada, ada": "tetap v1.2 (hitam putih; ruang tepi ialah keputusan cetak dalam kad)",
-  "hiasan": "mata (senarai hiasan); skrip hanya mengesan ada / tiada"
+  "hiasan": "mata (senarai hiasan); skrip hanya mengesan ada / tiada",
+  "huruf.sokongan": "salinan utama (tiada kata peranan ini pada rujukan)",
+  "huruf.penyambung": "salinan utama (tiada kata peranan ini pada rujukan)"
  },
  "ciri": {
   "tepi_strok": {

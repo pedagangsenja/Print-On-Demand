@@ -1,8 +1,82 @@
 {
  "versi": "SK11 v1.0 (jadual F1)",
  "rekod": "IMG_5818.jpg",
+ "id": null,
+ "lulus": false,
  "jenis_susunan": "lettering bertaut",
  "amaran": [],
+ "kad": {
+  "nama": "Skrip berus tebal berpusar padat + bayang tindih",
+  "ref": "IMG_5818",
+  "versi": "draf SK11 v1.0 (jadual F1) daripada rekod decode IMG_5818.jpg",
+  "kelas": "F1",
+  "dakwat": 1,
+  "ruang_tepi": 11,
+  "tekstur": "tiada",
+  "julat": "ikut bilangan baris rujukan",
+  "warna": {
+   "latar": [
+    "hitam",
+    "#000000",
+    "black"
+   ],
+   "dakwat": [
+    [
+     "putih",
+     "#ffffff",
+     "white"
+    ]
+   ]
+  },
+  "medium": "Hand-lettered quote poster, portrait.",
+  "latar": "Solid black background.",
+  "susunan": "Lines stacked in one tight block with a rounded outline; the lines sit close together.",
+  "huruf": {
+   "utama": [
+    "title",
+    "very large bold script lettering with rough textured edges, strongly slanted to the right, with a big capital",
+    "white"
+   ],
+   "sokongan": [
+    "lower",
+    "large bold script lettering with rough textured edges, strongly slanted to the right",
+    "white"
+   ],
+   "penyambung": [
+    "title",
+    "smaller bold script lettering with rough textured edges, with a big capital",
+    "white"
+   ]
+  },
+  "hierarki": "The main words are larger than the small connecting words.",
+  "hiasan": "hujung strok bergulung; bayang gelap di tempat strok bertindih (kesan 3D); tekstur butir kain",
+  "margin": "Wide empty black margins.",
+  "larangan": "White on black only, no outline, no shadow.",
+  "risiko": [],
+  "jangan_salin": [
+   "ayat asal",
+   "susun atur tepat",
+   "tandatangan / logo jika ada"
+  ],
+  "qc": [
+   [
+    "tepi strok: kasar / bertekstur",
+    true
+   ],
+   [
+    "condong huruf utama: sangat condong",
+    true
+   ],
+   [
+    "condong blok: naik jelas ke kanan",
+    true
+   ],
+   [
+    "bekas: tiada",
+    true
+   ]
+  ]
+ },
  "blok": {
   "medium": "lettering quote poster",
   "gaya": "hand-lettered",

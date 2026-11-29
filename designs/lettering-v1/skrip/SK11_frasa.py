@@ -284,7 +284,25 @@ def draf_kad(r):
                 uk[per] = (bul(min(lebar, 624)), bul(tinggi_blok / n_baris * min(1.0, float(nis))))
         blok["ukuran"] = uk
         sumber["ukuran"] = "angka: kotak kata (mata menanda kotak, skrip mengukur) dan tinggi blok / bilangan baris"
-    return dict(versi=VERSI, rekod=r["fail"], jenis_susunan=s.get("jenis_susunan"), amaran=amaran, blok=blok, sumber=sumber,
+    teras = [(n, x) for n, x in c.items() if x["teras"]]
+    kad_min = dict(
+        nama=mata.get("nama_gaya") or "Draf daripada decode " + r["fail"], ref=Path(r["fail"]).stem,
+        versi="draf " + VERSI + " daripada rekod decode " + r["fail"], kelas="F1", dakwat=1, ruang_tepi=11, tekstur="tiada",
+        julat="ikut bilangan baris rujukan", warna=dict(latar=("hitam", "#000000", "black"), dakwat=[("putih", "#ffffff", "white")]),
+        medium="Hand-lettered quote poster, portrait.", latar="Solid black background.",
+        susunan="Lines stacked in %s; the lines %s." % (blok["bentuk"], blok["sentuh"]),
+        huruf={per: (kes.get(per, "title"), h["penuh"], "white") for per, h in huruf.items()},
+        hierarki=hier, hiasan="; ".join(mata.get("hiasan") or []) or "tiada", margin="Wide empty black margins.",
+        larangan="White on black only, no outline, no shadow.", risiko=[], jangan_salin=mata.get("jangan_salin") or ["ayat asal"],
+        qc=[("%s: %s" % (n.replace("_", " "), x["tong"]), True) for n, x in teras])
+    for per in ("sokongan", "penyambung"):                 # pembina perlukan ketiga-tiga peranan
+        if per not in huruf:
+            tanpa = blok["huruf"]["utama"]["penuh"].replace(", with a big capital", "")
+            blok["huruf"][per] = dict(penuh=tanpa, ringkas=blok["huruf"]["utama"]["ringkas"])
+            kad_min["huruf"][per] = ("lower", tanpa, "white")
+            sumber["huruf." + per] = "salinan utama (tiada kata peranan ini pada rujukan)"
+    return dict(versi=VERSI, rekod=r["fail"], id=None, lulus=False, jenis_susunan=s.get("jenis_susunan"), amaran=amaran,
+                kad=kad_min, blok=blok, sumber=sumber,
                 ciri={n: {k: v for k, v in x.items() if k != "indeks_tong"} for n, x in c.items()},
                 ciri_teras=[n for n, x in c.items() if x["teras"]],
                 mata=dict(nama_gaya=mata.get("nama_gaya"), hiasan=mata.get("hiasan"), jangan_salin=mata.get("jangan_salin")),

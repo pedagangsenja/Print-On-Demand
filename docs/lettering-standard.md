@@ -109,6 +109,16 @@ Guna: `python3 skrip/SK09_decode.py <gambar> [--semak]`; `python3 skrip/SK10_ban
 - Hanya 30.7% imej sedia ada lulus SEMUA ciri teras dengan rujukan sendiri, jadi ciri teras TIDAK boleh menjadi pintu lulus; ia menanda sahaja.
 - Belum diketahui: sama ada "tepi strok" gagal kerana jana memang kerap bertepi kasar, atau kerana ukurannya hingar pada imej jana. Perlu semakan mata pada sampel.
 
+## Enjin v1.2 kini memakai decode dan QC baharu (`designs/lettering-v1/enjin.py`, 29 Nov 2026)
+Sebelum ini SK09–SK12 dijalankan dengan tangan, satu demi satu. Kini satu pintu masuk mengikut turutan standard:
+1. `python3 enjin.py decode <gambar upload> [--id Kxx]`: rekod decode + draf kad dengan frasa daripada angka (`decode/kad/<gambar>.json`). Jika tiada fail mata, templat dibuat untuk diisi Claude.
+2. `python3 enjin.py lulus <gambar> --id Kxx`: HANYA selepas pengguna meluluskan rekod decode dan draf (langkah 1d). Draf didaftar sebagai kad; `kad.py` memuatnya sendiri. ID yang sudah dipakai ditolak.
+3. `python3 enjin.py jana <Kxx><huruf ayat> <batch> [model…]`: jana hitam putih (`run_v12.sh`), kemudian terus langkah 4.
+4. `python3 enjin.py qc <batch> <Kxx><huruf ayat>`: bagi setiap imej, semakan ejaan automatik (menanda) → pembetulan 5b → QC B ikut ciri lawan gambar upload. Hasil: `banding/<batch>_<kod>_qc.json` dan helaian gambar `banding/<batch>_<kod>_helaian.jpg`.
+- Kekal dengan mata: QC A setiap imej dan kelulusan pengguna. Selepas itu `belajar.py` (memaparkan calon ubahan QC B) dan `belajar_sk.py`.
+- Diuji tanpa jana baharu: langkah 4 pada dua batch K24t sedia ada (pusingan 0: "tepi strok" gagal pada 6 / 6, ubahan seterusnya "smooth clean edges"; pusingan 1: ciri teras 4 / 4 pada 4 / 4); langkah 1–2 pada IMG_5840 dengan ID sementara, prompt MOSS, ERNIE dan FLUX 3 Klein lulus semakan 3.11, kemudian ID sementara dibuang. Belum diuji dengan jana baharu.
+- Kad tulisan tangan sedia ada (K1–K54) tidak diubah; enjin memakainya seperti biasa, dengan QC baharu bila kad itu ada rekod decode rujukannya.
+
 ## Semakan ejaan automatik (SK12) dan QC B masuk belajar.py (28 Nov 2026, tanpa jana baharu)
 **SK12 (`skrip/SK12_ejaan.py`, QC A).** OCR (RapidOCR, `pip install rapidocr_onnxruntime`) membaca imej dan membanding dengan ayat dijangka. Tiga hasil: "lulus auto" (semua perkataan dibaca tepat, tiada tambahan), "tanda" (perkataan tambahan, berulang atau bercantum), "semak mata" (selebihnya).
 - Ujian pada 574 imej yang sudah ada keputusan QC mata (`banding/ejaan_ujian.json`), 133 daripadanya gagal mata. Tahap bukti: sederhana.

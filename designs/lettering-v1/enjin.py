@@ -1,0 +1,206 @@
+"""Enjin Design v1.2 (hitam putih): satu pintu masuk yang memakai decode dan QC baharu. Versi 1.0, 29 Nov 2026.
+
+Sebelum ini decode (SK09), frasa daripada angka (SK11), semakan ejaan (SK12) dan QC banding (SK10) ialah skrip
+berasingan yang dijalankan dengan tangan. Fail ini menyambungkannya mengikut turutan Standard Lettering v1.2:
+
+  1. python3 enjin.py decode <gambar upload> [--id K26]
+        decode gambar -> rekod (decode/<nama>.json) -> draf kad dengan frasa daripada angka (decode/kad/<nama>.json).
+        Jika tiada fail mata, templat mata dibuat untuk diisi Claude (jenis huruf, teks, kotak kata, hiasan).
+  2. python3 enjin.py lulus <nama gambar> --id K26
+        selepas PENGGUNA meluluskan rekod decode dan draf kad: draf didaftar sebagai kad K26 (dimuat oleh kad.py).
+  3. python3 enjin.py jana <K26><huruf ayat> <batch> [model ...]
+        jana hitam putih (run_v12.sh), kemudian terus langkah 4.
+  4. python3 enjin.py qc <batch> <K26><huruf ayat>
+        bagi setiap imej: semakan ejaan automatik (menanda) -> pembetulan skrip 5b -> QC B (ciri lawan gambar upload)
+        -> banding/<batch>_<kod>_qc.json + helaian gambar banding/<batch>_<kod>_helaian.jpg untuk semakan mata.
+Yang KEKAL dengan mata: QC A setiap imej (ejaan, teks rawak, cacat) dan kelulusan pengguna. Selepas mata merekod
+keputusan dalam qc/<batch>.json, jalankan belajar.py (ia memaparkan calon ubahan QC B) dan belajar_sk.py.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE / "skrip"))
+VERSI = "enjin v1.2-e1"
+MATA_TEMPLAT = dict(nama_gaya="", teks_rujukan=[], kelas_huruf="", susunan="", hiasan=[], jangan_salin=["ayat asal", "susun atur tepat"],
+                    kata=[], _cara="Isi dengan mata: teks_rujukan = teks setiap baris; kata = [{teks, kotak [x0,y0,x1,y1] dalam % gambar, "
+                                   "peranan utama / sokongan / penyambung, kelas (cth. skrip berus, sans pekat)}]")
+
+
+def _rujukan(kid):
+    """Rekod decode gambar rujukan satu kad, atau None."""
+    import kad
+    ref = str(kad.KAD[kid].get("ref", ""))
+    nama = (re.findall(r"IMG_\d+", ref) or [None])[0] if ref.startswith("IMG_") else None
+    for cal in ([nama] if nama else []) + [Path(f).stem for f in os.listdir(HERE / "decode" / "kad")
+                                         if json.loads((HERE / "decode" / "kad" / f).read_text()).get("id") == kid]:
+        f = HERE / "decode" / (cal + ".json")
+        if f.exists():
+            return json.loads(f.read_text()), cal
+    return None, nama
+
+
+def _gambar_rujukan(nama):
+    for d in ("upload", "rujukan"):
+        for e in (".jpg", ".jpeg", ".png"):
+            if (HERE / d / (nama + e)).exists():
+                return HERE / d / (nama + e)
+    return None
+
+
+def cmd_decode(a):
+    import SK09_decode as S9
+    import SK11_frasa as S11
+    kid = a[a.index("--id") + 1] if "--id" in a else None
+    for g in [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or a[i - 1] != "--id")]:
+        nama = Path(g).stem
+        mf = HERE / "decode" / "mata" / (nama + ".json")
+        if not mf.exists():
+            mf.parent.mkdir(parents=True, exist_ok=True)
+            mf.write_text(json.dumps(MATA_TEMPLAT, ensure_ascii=False, indent=1) + "\n")
+            print("  templat mata dibuat:", mf.relative_to(HERE), "(isi dengan mata, kemudian jalankan decode semula)")
+        mt = json.loads(mf.read_text())
+        teks = " ".join(mt.get("teks_rujukan") or []) or None
+        r = S9.gabung_mata(S9.decode(g, HERE / "decode" / "semak" / (nama + ".jpg"), teks, mt.get("kata") or None), HERE / "decode")
+        (HERE / "decode" / (nama + ".json")).write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n")
+        d = S11.draf_kad(r)
+        lama = HERE / "decode" / "kad" / (nama + ".json")
+        if lama.exists():                                  # kekalkan id dan kelulusan yang sudah diberi
+            l = json.loads(lama.read_text())
+            d["id"], d["lulus"] = l.get("id"), l.get("lulus", False)
+        if kid:
+            d["id"] = kid
+        lama.parent.mkdir(exist_ok=True)
+        lama.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+        print("== %s | %s | id %s | lulus %s" % (r["fail"], d["jenis_susunan"], d["id"], d["lulus"]))
+        for am in r.get("amaran", []) + d["amaran"]:
+            print("  amaran:", am)
+        for per, h in d["blok"]["huruf"].items():
+            print("  %-10s %s" % (per, h["penuh"]))
+        print("  blok       tepi: %s | condong: %s | baris: %s" % (d["blok"]["tepi"], d["blok"]["condong"], d["blok"]["sentuh"]))
+        print("  ciri teras:", ", ".join("%s = %s" % (n, d["ciri"][n]["tong"]) for n in d["ciri_teras"]))
+        if not (mt.get("teks_rujukan") and mt.get("kelas_huruf")):
+            print("  BELUM LENGKAP: medan mata kosong (jenis huruf dan teks). Frasa jenis huruf masih 'lettering'.")
+
+
+def cmd_lulus(a):
+    nama, kid = Path(a[0]).stem, a[a.index("--id") + 1]
+    import kad
+    f = HERE / "decode" / "kad" / (nama + ".json")
+    d = json.loads(f.read_text())
+    if kid in kad.KAD and d.get("id") != kid:
+        sys.exit("ID %s sudah dipakai oleh kad lain (%s). Pilih ID lain." % (kid, kad.KAD[kid]["nama"]))
+    d["id"], d["lulus"] = kid, True
+    f.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+    print("kad %s didaftar daripada draf %s (dimuat oleh kad.py)" % (kid, f.relative_to(HERE)))
+
+
+def cmd_jana(a):
+    kod, batch, model = a[0], a[1], a[2:] or ["moss", "ernie"]
+    env = dict(os.environ, IDS=kod, GEN_OUT=str(HERE / "raw" / batch), GEN_SEEDS=os.environ.get("GEN_SEEDS", "42,7"))
+    (HERE / "raw" / batch).mkdir(parents=True, exist_ok=True)
+    rc = subprocess.run(["bash", str(HERE / "run_v12.sh"), *model], env=env).returncode
+    print("jana selesai rc=%d; QC:" % rc)
+    cmd_qc([batch, kod])
+
+
+def cmd_qc(a):
+    batch, kod = a[0], a[1]
+    kid, aid = kod[:-1], kod[-1]
+    import kad
+    import SK10_banding as S10
+    import SK12_ejaan as S12
+    import SK09_decode as S9
+    ayat, spec = S9.spec_kad(kod)
+    ruj, nama_ruj = _rujukan(kid)
+    baris = [t for t, _ in kad.AYAT[aid]["baris"]]
+    hasil, kepingan = [], []
+    for mdir in sorted((HERE / "raw" / batch).glob("*/")):
+        imej = sorted(mdir.glob(kod + "_s*.png"))
+        if not imej:
+            continue
+        keluar = HERE / "betul" / batch / mdir.name
+        perlu = [str(f) for f in imej if not (keluar / f.name).exists() or (keluar / f.name).stat().st_mtime < f.stat().st_mtime]
+        if perlu:
+            subprocess.run([sys.executable, str(HERE / "skrip" / "betulkan.py"), kid, str(keluar), *perlu], check=False,
+                           stdout=subprocess.DEVNULL)
+        log5b = {}
+        if (keluar / "log_5b.jsonl").exists():
+            for l in (keluar / "log_5b.jsonl").read_text().splitlines():
+                x = json.loads(l)
+                log5b[Path(x["imej"]).name] = x
+        for f in imej:
+            ej = S12.semak(f, ayat, baris)
+            b = keluar / f.name
+            x5 = log5b.get(f.name, {})
+            r = dict(model=mdir.name, imej=f.name, ejaan_auto=ej["hasil"], ejaan_hilang=ej["hilang"], ejaan_tambahan=ej["tambahan"] + ej["berulang"] + ej["bercantum"],
+                     pembetulan_5b=("lulus" if x5.get("lulus") else "GAGAL: " + "; ".join(x5.get("gagal", []))) if x5 else "tiada log",
+                     tindakan_5b=[k for k, v in (x5.get("tindakan") or {}).items() if v.get("jalan")])
+            if ruj and b.exists():
+                h = S10.banding(ruj, S9.decode(str(b), None, ayat, None, spec))
+                r.update(ciri_teras=h["ciri_teras"], ciri_semua=h["ciri_semua"],
+                         ciri_gagal=[(c["ciri"], c["jana"], c["rujukan"]) for c in h["ciri_gagal"]],
+                         ubahan_seterusnya=h["ubahan_seterusnya_ciri"], skor_maklumat=h["skor"])
+            else:
+                r.update(ciri_teras=None, catatan_qc_b="tiada rekod decode rujukan: jalankan 'enjin.py decode <gambar>' dahulu")
+            hasil.append(r)
+            kepingan.append((b if b.exists() else f, "%s %s" % (mdir.name, f.stem.split("_")[-1]), r))
+    if not hasil:
+        sys.exit("tiada imej %s dalam raw/%s" % (kod, batch))
+    (HERE / "banding").mkdir(exist_ok=True)
+    out = HERE / "banding" / ("%s_%s_qc.json" % (batch, kod))
+    out.write_text(json.dumps(dict(versi=VERSI, batch=batch, kod=kod, ayat=ayat, rujukan=nama_ruj,
+                                   nota="QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; "
+                                        "rekod keputusan mata dalam qc/<batch>.json.", imej=hasil), ensure_ascii=False, indent=1) + "\n")
+    _helaian(kepingan, _gambar_rujukan(nama_ruj) if nama_ruj else None, HERE / "banding" / ("%s_%s_helaian.jpg" % (batch, kod)))
+    print("== QC enjin %s %s: %d imej | rujukan %s" % (batch, kod, len(hasil), nama_ruj))
+    for r in hasil:
+        print("  %-8s %-14s ejaan: %-10s 5b: %-6s ciri teras: %s%s" % (
+            r["model"], r["imej"], r["ejaan_auto"], r["pembetulan_5b"][:5], r.get("ciri_teras"),
+            (" | gagal: " + ", ".join("%s (%s, rujukan %s)" % tuple(c) for c in r["ciri_gagal"][:3])) if r.get("ciri_gagal") else ""))
+    ub = [r["ubahan_seterusnya"] for r in hasil if r.get("ubahan_seterusnya")]
+    if ub:
+        from collections import Counter
+        c = Counter((u["ciri"], u["frasa_sasaran"] or u["ke"]) for u in ub).most_common(1)[0]
+        print("  ubahan seterusnya paling kerap: %s -> %s (%d / %d imej)" % (c[0][0], c[0][1], c[1], len(hasil)))
+    print("  fail:", out.relative_to(HERE), "+ helaian", "banding/%s_%s_helaian.jpg" % (batch, kod))
+    print("  SETERUSNYA (mata): semak setiap imej pada helaian (QC A), rekod dalam qc/%s.json, kemudian belajar.py dan belajar_sk.py" % batch)
+
+
+def _helaian(kepingan, rujukan, keluar):
+    from PIL import Image, ImageDraw, ImageFont
+    F = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 20)
+    f2 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 17)
+    W, H = 384, 512
+    sel = []
+    if rujukan:
+        sel.append((rujukan, "UPLOAD (rujukan)", None))
+    sel += kepingan
+    lajur = min(6, len(sel))
+    baris = (len(sel) + lajur - 1) // lajur
+    sh = Image.new("RGB", (lajur * (W + 10) + 10, baris * (H + 84) + 10), "white")
+    for i, (f, tajuk, r) in enumerate(sel):
+        im = Image.open(f).convert("RGB")
+        im.thumbnail((W, H))
+        x, y = 10 + (i % lajur) * (W + 10), 10 + (i // lajur) * (H + 84)
+        d = ImageDraw.Draw(sh)
+        d.text((x, y), "%d. %s" % (i, tajuk) if r else tajuk, fill=(0, 0, 0), font=F)
+        if r:
+            d.text((x, y + 26), "ejaan: %s | ciri teras %s" % (r["ejaan_auto"], r.get("ciri_teras")), fill=(70, 70, 70), font=f2)
+            if r.get("ciri_gagal"):
+                d.text((x, y + 48), "gagal: " + ", ".join(c[0] for c in r["ciri_gagal"][:3])[:44], fill=(170, 30, 30), font=f2)
+        sh.paste(im, (x, y + 76))
+    sh.save(keluar, quality=86)
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    perintah = dict(decode=cmd_decode, lulus=cmd_lulus, jana=cmd_jana, qc=cmd_qc)
+    if not a or a[0] not in perintah:
+        sys.exit(__doc__)
+    perintah[a[0]](a[1:])

@@ -532,6 +532,7 @@ def content():
     return f"""<div class="fc-intro">
 <h2>Design v1.2: aliran kerja lettering (hitam putih sahaja)</h2>
 <p class="fc-how"><b>Cara baca:</b> mula di atas (1a), ikut garisan ke bawah hingga 7a. Setiap <b>lajur = siapa buat</b>. Garisan kelabu = aliran utama; <b class="fd-t-ulang">oren putus-putus</b> = gelung ulang; <b class="fd-t-tolak">merah putus-putus</b> = tolak, kembali ke langkah awal; <b class="fd-t-balik">biru bertitik</b> = suapan balik data. Halakan tetikus pada kotak untuk lihat garisannya sahaja; <b>klik kotak</b> untuk butiran penuh, alat dan sambungan. Mahu ubah? Sebut ID kotak dalam chat (cth. "ubah 5b: …").</p>
+<p class="pod-muted"><b>Enjin (29 Nov 2026):</b> satu arahan bagi setiap peringkat, <code>enjin.py decode</code> (1u, 1c) → <code>lulus</code> (1d) → <code>jana</code> (4a) → <code>qc</code> (5a ejaan automatik, 5b, 5e). Semakan mata dan kelulusan anda kekal.</p>
 <p class="pod-muted">Sumber: docs/lettering-standard.md (v1 dipersetujui 25 Nov 2026; v1.2 diluluskan pengguna 26 Nov 2026; K7 dan K8 diluluskan 27 Nov) dan audit 28 Nov 2026: v1.2 kini hitam putih sahaja, dengan decode gambar upload (1u) dan QC banding dengan upload (5e). Warna dan fail cetak dipindah ke workflow berasingan (7a). Laluan 3–4 percubaan. Status alat = keadaan 28 Nov 2026.</p>
 </div>
 <div class="fc-bar-top">

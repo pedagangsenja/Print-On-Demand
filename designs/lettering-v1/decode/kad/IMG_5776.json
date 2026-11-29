@@ -1,10 +1,84 @@
 {
  "versi": "SK11 v1.0 (jadual F1)",
  "rekod": "IMG_5776.jpg",
+ "id": null,
+ "lulus": false,
  "jenis_susunan": "lettering bertaut",
  "amaran": [
   "kata sokongan berlainan jenis huruf (brush script lettering, sans-serif letters): satu frasa tidak cukup; tetapkan peranan ikut jenis huruf"
  ],
+ "kad": {
+  "nama": "Poster grunge: sans pekat + sepanduk berus + skrip berus",
+  "ref": "IMG_5776",
+  "versi": "draf SK11 v1.0 (jadual F1) daripada rekod decode IMG_5776.jpg",
+  "kelas": "F1",
+  "dakwat": 1,
+  "ruang_tepi": 11,
+  "tekstur": "tiada",
+  "julat": "ikut bilangan baris rujukan",
+  "warna": {
+   "latar": [
+    "hitam",
+    "#000000",
+    "black"
+   ],
+   "dakwat": [
+    [
+     "putih",
+     "#ffffff",
+     "white"
+    ]
+   ]
+  },
+  "medium": "Hand-lettered quote poster, portrait.",
+  "latar": "Solid black background.",
+  "susunan": "Lines stacked in one tight block; the lines sit close together.",
+  "huruf": {
+   "utama": [
+    "upper",
+    "very large very heavy sans-serif capitals with rough textured edges, slightly slanted to the right",
+    "white"
+   ],
+   "sokongan": [
+    "upper",
+    "large bold sans-serif capitals with rough textured edges, leaning to the right",
+    "white"
+   ],
+   "penyambung": [
+    "upper",
+    "small very heavy sans-serif capitals with rough textured edges",
+    "white"
+   ]
+  },
+  "hierarki": "The main words are larger than the small connecting words.",
+  "hiasan": "dua sepanduk sapuan berus; garis percikan di tepi; titik dan bintang di sisi kata kecil; anak panah berganda di baris bawah; tekstur lusuh",
+  "margin": "Wide empty black margins.",
+  "larangan": "White on black only, no outline, no shadow.",
+  "risiko": [],
+  "jangan_salin": [
+   "ayat asal",
+   "susun atur tepat",
+   "tandatangan / logo jika ada"
+  ],
+  "qc": [
+   [
+    "tepi strok: kasar / bertekstur",
+    true
+   ],
+   [
+    "condong huruf utama: condong sedikit",
+    true
+   ],
+   [
+    "condong blok: naik sedikit ke kanan",
+    true
+   ],
+   [
+    "bekas: tiada",
+    true
+   ]
+  ]
+ },
  "blok": {
   "medium": "lettering quote poster",
   "gaya": "hand-lettered",

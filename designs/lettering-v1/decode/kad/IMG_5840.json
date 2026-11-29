@@ -1,8 +1,82 @@
 {
  "versi": "SK11 v1.0 (jadual F1)",
  "rekod": "IMG_5840.jpg",
+ "id": null,
+ "lulus": false,
  "jenis_susunan": "lettering bertaut",
  "amaran": [],
+ "kad": {
+  "nama": "Skrip berus tebal licin, tiga baris",
+  "ref": "IMG_5840",
+  "versi": "draf SK11 v1.0 (jadual F1) daripada rekod decode IMG_5840.jpg",
+  "kelas": "F1",
+  "dakwat": 1,
+  "ruang_tepi": 11,
+  "tekstur": "tiada",
+  "julat": "ikut bilangan baris rujukan",
+  "warna": {
+   "latar": [
+    "hitam",
+    "#000000",
+    "black"
+   ],
+   "dakwat": [
+    [
+     "putih",
+     "#ffffff",
+     "white"
+    ]
+   ]
+  },
+  "medium": "Hand-lettered quote poster, portrait.",
+  "latar": "Solid black background.",
+  "susunan": "Lines stacked in one tight block; the lines sit close together and overlap slightly.",
+  "huruf": {
+   "utama": [
+    "title",
+    "very large bold script lettering with smooth clean edges, leaning to the right, with a big capital",
+    "white"
+   ],
+   "sokongan": [
+    "lower",
+    "very large bold script lettering with smooth clean edges, leaning to the right",
+    "white"
+   ],
+   "penyambung": [
+    "lower",
+    "very large bold script lettering with smooth clean edges, leaning to the right",
+    "white"
+   ]
+  },
+  "hierarki": "All the words are about the same size.",
+  "hiasan": "ekor mendatar panjang pada huruf akhir setiap baris; garis lintang 't' panjang",
+  "margin": "Wide empty black margins.",
+  "larangan": "White on black only, no outline, no shadow.",
+  "risiko": [],
+  "jangan_salin": [
+   "ayat asal",
+   "susun atur tepat",
+   "tandatangan / logo jika ada"
+  ],
+  "qc": [
+   [
+    "tepi strok: licin",
+    true
+   ],
+   [
+    "condong huruf utama: condong",
+    true
+   ],
+   [
+    "condong blok: mendatar",
+    true
+   ],
+   [
+    "bekas: tiada",
+    true
+   ]
+  ]
+ },
  "blok": {
   "medium": "lettering quote poster",
   "gaya": "hand-lettered",
@@ -16,6 +90,14 @@
   "huruf": {
    "utama": {
     "penuh": "very large bold script lettering with smooth clean edges, leaning to the right, with a big capital",
+    "ringkas": "bold script lettering"
+   },
+   "sokongan": {
+    "penuh": "very large bold script lettering with smooth clean edges, leaning to the right",
+    "ringkas": "bold script lettering"
+   },
+   "penyambung": {
+    "penuh": "very large bold script lettering with smooth clean edges, leaning to the right",
     "ringkas": "bold script lettering"
    }
   },
@@ -54,7 +136,9 @@
   "hierarki": "angka: nisbah tinggi kata ikut peranan",
   "medium, latar, margin, tiada, ada": "tetap v1.2 (hitam putih; ruang tepi ialah keputusan cetak dalam kad)",
   "hiasan": "mata (senarai hiasan); skrip hanya mengesan ada / tiada",
-  "ukuran": "angka: kotak kata (mata menanda kotak, skrip mengukur) dan tinggi blok / bilangan baris"
+  "ukuran": "angka: kotak kata (mata menanda kotak, skrip mengukur) dan tinggi blok / bilangan baris",
+  "huruf.sokongan": "salinan utama (tiada kata peranan ini pada rujukan)",
+  "huruf.penyambung": "salinan utama (tiada kata peranan ini pada rujukan)"
  },
  "ciri": {
   "tepi_strok": {

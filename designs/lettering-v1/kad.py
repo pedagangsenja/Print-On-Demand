@@ -1949,6 +1949,31 @@ BLOK.update({
 })
 
 
+def _muat_kad_decode():
+    """Enjin v1.2 (28 Nov 2026): draf kad daripada rekod decode (skrip/SK11_frasa.py, decode/kad/*.json) yang ada 'id'
+    dan 'lulus': true didaftar sebagai kad. Kad tulisan tangan di atas tidak ditimpa."""
+    import glob
+    import json
+    import os
+    for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "decode", "kad", "*.json"))):
+        try:
+            d = json.load(open(f, encoding="utf-8"))
+        except Exception:
+            continue
+        kid = d.get("id")
+        if not kid or not d.get("lulus") or kid in KAD:
+            continue
+        k, b = dict(d["kad"]), dict(d["blok"])
+        k["huruf"] = {r: tuple(v) for r, v in k["huruf"].items()}
+        k["qc"] = [tuple(x) for x in k.get("qc", [])]
+        if b.get("ukuran"):
+            b["ukuran"] = {r: tuple(v) for r, v in b["ukuran"].items()}
+        KAD[kid], BLOK[kid] = k, b
+
+
+_muat_kad_decode()
+
+
 def kes(teks, k):
     return {"upper": teks.upper(), "lower": teks.lower(), "title": teks.title(), "asal": teks}[k]
 
