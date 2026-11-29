@@ -59,6 +59,10 @@ KELAS = {
                ("tukar_peranan", "Tukar peranan perkataan itu")]),
     "bentuk": ("Bentuk huruf atau saiz label lain daripada kad", r"nipis|label (lebih )?besar|label kecil|huruf lebar|bukan sempit|tidak gergasi|tidak bertaut|bentuk huruf|lebar baris",
                [("frasa_bentuk", "Frasa bentuk huruf dalam aturan model")]),
+    # 29 Nov 2026 (semakan skew lawan tilt): italik huruf lain daripada kad (amaran 5b v1.6, SK05 v1.3). Kerja prompt:
+    # tiada SK membetulkan italik. Pilihan: teks condong kad menyebut italik huruf berasingan daripada tilt blok.
+    "italik": ("Sudut italik huruf lain daripada kad", r"italik",
+               [("frasa_italik", "Teks condong kad sebut italik huruf (\"every letter leans to the right like fast italic handwriting\") berasingan daripada tilt blok")]),
     "ditolak": ("Ditolak pengguna tanpa sebab", r"^dipadam|^ditolak", []),
 }
 POLA = {k: re.compile(v[1], re.I) for k, v in KELAS.items()}

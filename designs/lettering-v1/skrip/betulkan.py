@@ -23,7 +23,7 @@ import SK02_ruang_tepi
 import SK03_kedudukan
 import SK04_hitam_putih
 
-VERSI = "5b v1.5 (29 Nov 2026)"  # v1.5 Belajar SK BAIKI SK01 ukur_akhir;   # v1.3 focused-allen (SK01 ukur_semula sleepy-edison + SK02 ukur_semula_selepas_SK04) + had_ikut_skala lucid-galileo
+VERSI = "5b v1.6 (29 Nov 2026)"  # v1.6 semakan italik (amaran sahaja)  # v1.5 Belajar SK BAIKI SK01 ukur_akhir;   # v1.3 focused-allen (SK01 ukur_semula sleepy-edison + SK02 ukur_semula_selepas_SK04) + had_ikut_skala lucid-galileo
 MIN = 0.0005  # had bintik SK05 (bahagian kanvas) pada imej asal
 
 
@@ -79,8 +79,14 @@ def betulkan(rgb, ruj, had=asas.HAD):
     if ruj["kad_condong"] and ruj["condong_darjah"] is not None and \
             abs(selepas["condong_darjah"] - ruj["condong_darjah"]) > had["condong"]:
         gagal.append(f"condong {selepas['condong_darjah']} masih di luar had (rujukan {ruj['condong_darjah']})")
+    # v1.6 (29 Nov 2026): SEMAK italik huruf (skew) lawan kad. Amaran sahaja, tidak menggagalkan dan tidak dibetulkan
+    # (ricih merosakkan bentuk huruf); punca ialah prompt, jadi amaran ini masuk QC langkah 5 (kelas 'italik', belajar.py).
+    amaran = []
+    if ruj.get("italik_darjah") is not None and selepas.get("italik_darjah") is not None and \
+            abs(selepas["italik_darjah"] - ruj["italik_darjah"]) > had.get("italik", 8.0):
+        amaran.append(f"italik huruf {selepas['italik_darjah']} lain daripada kad (rujukan {ruj['italik_darjah']})")
     return hasil, dict(versi=VERSI, rujukan=ruj, had=had, sebelum=sebelum, tindakan=tindakan, selepas=selepas,
-                       lulus=not gagal, gagal=gagal)
+                       lulus=not gagal, gagal=gagal, amaran=amaran)
 
 
 if __name__ == "__main__":
@@ -103,4 +109,5 @@ if __name__ == "__main__":
               min(log["selepas"]["tepi"]["kiri"], log["selepas"]["tepi"]["kanan"]), "atas/bawah",
               min(log["sebelum"]["tepi"]["atas"], log["sebelum"]["tepi"]["bawah"]), "->",
               min(log["selepas"]["tepi"]["atas"], log["selepas"]["tepi"]["bawah"]),
-              "| lulus" if log["lulus"] else f"| GAGAL: {log['gagal']}")
+              "| italik", log["selepas"].get("italik_darjah"), "| lulus" if log["lulus"] else f"| GAGAL: {log['gagal']}",
+              f"| AMARAN: {log['amaran']}" if log["amaran"] else "")

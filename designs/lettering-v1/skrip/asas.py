@@ -20,7 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import kad  # noqa: E402
 from SK05_ukur import latar, muat, ukur  # noqa: E402,F401
 
-HAD = dict(condong=1.5, tepi=2.0, pusat=1.5, kelabu_rata=0.3, latar=4)   # darjah, mata %, % kanvas, % piksel, aras 0-255
+HAD = dict(condong=1.5, tepi=2.0, pusat=1.5, kelabu_rata=0.3, latar=4, italik=8.0)   # darjah, mata %, % kanvas, % piksel, aras 0-255, darjah
+# italik (29 Nov 2026): had semakan italik huruf (amaran sahaja, tiada pembetulan); cadangan Claude, belum ditentukur.
 
 
 def rujukan(kid, condong=None, tepi=None):

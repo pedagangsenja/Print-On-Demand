@@ -923,7 +923,8 @@ BLOK = {
     "K22": dict(
         medium="script lettering quote poster", gaya="hand-lettered", latar_warna="solid black", latar_isi=None,
         tepi="crisp clean edges", bentuk="one tight block with one word on each line",
-        condong="rises slightly toward the right", sentuh="interlock", margin="moderate black margins",
+        condong="sits almost level while every letter leans to the right like fast italic handwriting",  # 29 Nov 2026: dahulu "rises slightly toward the right"; rujukan tilt 1.9, italik 15.8
+        sentuh="interlock", margin="moderate black margins",
         huruf={"utama": dict(penuh="very large bold connected brush script with thick and thin strokes and a big looping capital",
                              ringkas="bold connected brush script"),
                "sokongan": dict(penuh="large bold connected brush script with thick and thin strokes",
@@ -1740,7 +1741,9 @@ KAD.update({
 BLOK.update({
     "K50": dict(
         medium="brush script quote poster", gaya="hand-lettered", latar_warna="solid black", latar_isi=None,
-        tepi="crisp clean edges", bentuk="one tight block of staggered lines", condong=None, sentuh="nest closely",
+        tepi="crisp clean edges", bentuk="one tight block of staggered lines",
+        condong="sits almost level while every letter leans to the right like fast italic handwriting",  # 29 Nov 2026: dahulu None; rujukan tilt 1.9, italik 15.8
+        sentuh="nest closely",
         margin="wide empty black margins",
         huruf={"utama": dict(penuh="very large heavy bold brush script with a big swash capital",
                              ringkas="heavy bold brush script"),
@@ -1832,6 +1835,16 @@ BLOK.update({
                                   sumber="SK06 --ukur-tekstur --songsang pada IMG_5791.jpg (v1.4)",
                                   had=["JPEG 440x694: bintik bawah 1 px tidak diukur"]))),
 })
+
+# 29 Nov 2026 (semakan skew lawan tilt, diluluskan pengguna): italik_darjah = condong BATANG HURUF (skew), berasingan
+# daripada condong_darjah (tilt garis dasar). Diukur SK05 v1.3 pada gambar rujukan yang sama. Untuk semakan 5b sahaja
+# (asas.HAD["italik"]); tiada SK membetulkan italik. K1, K3, K5-K8: gambar rujukan tiada dalam repo, belum diukur.
+ITALIK = dict(K2=0.0, K4=0.0, K9=32.8, K10=0.0, K11=0.0, K12=0.0, K14=0.0, K15=0.0, K16=5.6, K17=0.0, K18=0.0,
+              K20=13.2, K21=15.0, K22=15.8, K23=0.0, K30=27.0, K31=9.8, K32=13.0, K33=0.0, K40=8.6, K41=5.0,
+              K42=12.2, K43=0.0, K44=0.0, K50=15.8, K51=0.0, K52=4.6, K53=0.0, K54=0.0)
+for _k, _v in ITALIK.items():
+    BLOK[_k].setdefault("rujukan", {}).setdefault("italik_darjah", _v)
+
 
 
 def kes(teks, k):
