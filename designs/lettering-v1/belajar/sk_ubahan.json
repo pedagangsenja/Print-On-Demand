@@ -418,5 +418,20 @@
   "tarikh": "2026-11-27",
   "nota": "Jenis tekstur 'calar' (K10, IMG_5793) dan 'semburan' (K13, IMG_5791): pecahan lubang dalam dakwat diukur pada gambar upload (--ukur-tekstur --songsang), dijana pada skala rujukan, ditentukur dan diukur semula",
   "bukti": "19 imej (K51m 8, K54p 11): 19/19 -> 19/19 tanpa cacat SK; jurang 'tekstur K10 / K13 tiada jenis' tertutup; lubang dakwat diukur semula pada skala rujukan: K10 0.0252-0.0276 (rujukan 0.0271), K13 0.1039-0.1146 (rujukan 0.106), semua dalam 30%. Cubaan pertama: bintik petak piksel dan calar bertangga (dibesarkan dari skala rujukan), jadi bintik dilicinkan dan calar dilukis pada saiz akhir. Had: arah / panjang calar prosedur; bintik < 1 px tidak diukur (JPEG kecil). Semakan mata, bukti lemah."
+ },
+ {
+  "sk": "SK01",
+  "ubahan": "ukur_akhir",
+  "kelas": "condong",
+  "dari": "5b v1.4 (28 Nov 2026)",
+  "ke": "5b v1.5 (29 Nov 2026)",
+  "imej": [
+   "v12-cpu-ref6/zturbo/K22c_s123",
+   "v12b-cpu/klein3/K9B_s123"
+  ],
+  "keputusan": "menang",
+  "tarikh": "2026-11-29",
+  "nota": "Jika condong akhir (selepas SK02 + SK04) masih di luar had, SK01 sekali lagi pada ukuran akhir; hasil disimpan hanya jika lebih dekat dengan kad. Uji pada 80 imej berkad condong (folder sementara): 79 sama, 1 baik (klein3 K9B s123 13.4 -> 15.5), 0 rosak. zturbo K22c s123 tidak berubah: ukuran SK05 kekal 0.0 selepas diputar 1.9 (ukuran sudut kecil skrip bersambung tidak stabil).",
+  "hasil": "lulus 0/2 -> 1/2, kelas condong 2 -> 1"
  }
 ]

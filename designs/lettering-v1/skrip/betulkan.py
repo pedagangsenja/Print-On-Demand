@@ -23,7 +23,7 @@ import SK02_ruang_tepi
 import SK03_kedudukan
 import SK04_hitam_putih
 
-VERSI = "5b v1.4 (28 Nov 2026)"  # v1.3 focused-allen (SK01 ukur_semula sleepy-edison + SK02 ukur_semula_selepas_SK04) + had_ikut_skala lucid-galileo
+VERSI = "5b v1.5 (29 Nov 2026)"  # v1.5 Belajar SK BAIKI SK01 ukur_akhir;   # v1.3 focused-allen (SK01 ukur_semula sleepy-edison + SK02 ukur_semula_selepas_SK04) + had_ikut_skala lucid-galileo
 MIN = 0.0005  # had bintik SK05 (bahagian kanvas) pada imej asal
 
 
@@ -57,6 +57,20 @@ def betulkan(rgb, ruj, had=asas.HAD):
         M = m2 @ M
         hasil, tindakan["SK04"] = SK04_hitam_putih.betul(asas.lukis(rgb, M), ruj, had, selepas_ubah=True)
         selepas, tindakan["SK02_ulang"] = asas.ukur(hasil, MIN * luas), cat2
+    # 5b v1.5 (29 Nov 2026, Belajar SK: BAIKI SK01, ubahan ukur_akhir): jika condong AKHIR (selepas SK02 + SK04) masih di
+    # luar had, SK01 dijalankan sekali lagi pada ukuran akhir itu (matriks gabungan, dilukis semula sekali) dan hasil
+    # yang lebih dekat dengan sudut kad disimpan. Sebab: ukuran dalam gelung SK01 (imej kasar) lain daripada ukuran akhir
+    # (zturbo K22c s123: 0.0 lawan 1.9; klein3 K9B s123: 13.4 lawan 15.5).
+    if ruj["kad_condong"] and ruj["condong_darjah"] is not None:
+        beza = abs(selepas["condong_darjah"] - ruj["condong_darjah"])
+        m3, c3 = SK01_condong.matriks(selepas, ruj, had)
+        if beza > had["condong"] and m3 is not None:
+            M3 = m3 @ M
+            h3, t3 = SK04_hitam_putih.betul(asas.lukis(rgb, M3), ruj, had, selepas_ubah=True)
+            s3 = asas.ukur(h3, MIN * luas)
+            if abs(s3["condong_darjah"] - ruj["condong_darjah"]) < beza and not s3["sentuh_tepi"]:
+                hasil, selepas, M, tindakan["SK04"] = h3, s3, M3, t3
+                tindakan["SK01_akhir"] = c3
     gagal = []
     if selepas["sentuh_tepi"]:
         gagal.append("dakwat menyentuh tepi kanvas (huruf mungkin terpotong)")

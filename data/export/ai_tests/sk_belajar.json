@@ -3,26 +3,26 @@
   "sk": "SK01",
   "nama": "condong",
   "langkah": "5b",
-  "versi": "5b v1.4 (28 Nov 2026)",
-  "imej": 70,
-  "lulus": 68,
-  "cacat_sk": 2,
+  "versi": "5b v1.5 (29 Nov 2026)",
+  "imej": 2,
+  "lulus": 1,
+  "cacat_sk": 1,
   "input_rosak": 0,
   "belum_semak": 0,
   "tolak": 0,
   "suka": 0,
-  "cacat_berulang": "Sudut condong lain daripada kad (2 imej)",
-  "tindakan": "BAIKI SK01 bagi cacat 'Sudut condong lain daripada kad' (2 imej: v12-cpu-ref6/zturbo/K22c_s123, v12b-cpu/klein3/K9B_s123). Satu ubahan kod, versi naik, catat sk_ubahan.json (cuba), jalan semula pada imej yang sama",
-  "ubahan_dicuba": 1,
-  "tarikh": "2026-11-28"
+  "cacat_berulang": "-",
+  "tindakan": "Tiada tindakan: tiada cacat berulang",
+  "ubahan_dicuba": 2,
+  "tarikh": "2026-11-29"
  },
  {
   "sk": "SK02",
   "nama": "ruang tepi",
   "langkah": "5b",
-  "versi": "5b v1.4 (28 Nov 2026)",
-  "imej": 196,
-  "lulus": 196,
+  "versi": "5b v1.5 (29 Nov 2026)",
+  "imej": 1,
+  "lulus": 1,
   "cacat_sk": 0,
   "input_rosak": 0,
   "belum_semak": 0,
@@ -31,15 +31,15 @@
   "cacat_berulang": "-",
   "tindakan": "Kad K42 tiada rujukan ruang tepi: ukur SK05 pada IMG_5761 | Kad K5 tiada rujukan ruang tepi: ukur SK05 pada IMG_5730",
   "ubahan_dicuba": 3,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  },
  {
   "sk": "SK03",
   "nama": "kedudukan",
   "langkah": "5b",
-  "versi": "5b v1.4 (28 Nov 2026)",
-  "imej": 36,
-  "lulus": 36,
+  "versi": "5b v1.5 (29 Nov 2026)",
+  "imej": 0,
+  "lulus": 0,
   "cacat_sk": 0,
   "input_rosak": 0,
   "belum_semak": 0,
@@ -48,15 +48,15 @@
   "cacat_berulang": "-",
   "tindakan": "Tiada tindakan: tiada cacat berulang",
   "ubahan_dicuba": 0,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  },
  {
   "sk": "SK04",
   "nama": "hitam putih",
   "langkah": "5b",
-  "versi": "5b v1.4 (28 Nov 2026)",
-  "imej": 246,
-  "lulus": 246,
+  "versi": "5b v1.5 (29 Nov 2026)",
+  "imej": 2,
+  "lulus": 2,
   "cacat_sk": 0,
   "input_rosak": 0,
   "belum_semak": 0,
@@ -65,7 +65,7 @@
   "cacat_berulang": "-",
   "tindakan": "Tiada tindakan: tiada cacat berulang",
   "ubahan_dicuba": 0,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  },
  {
   "sk": "SK05",
@@ -82,7 +82,7 @@
   "cacat_berulang": "-",
   "tindakan": "Tiada tindakan: tiada cacat berulang",
   "ubahan_dicuba": 0,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  },
  {
   "sk": "SK06",
@@ -90,16 +90,16 @@
   "langkah": "6",
   "versi": "SK06 v1.9 (28 Nov 2026)",
   "imej": 196,
-  "lulus": 196,
-  "cacat_sk": 0,
+  "lulus": 177,
+  "cacat_sk": 19,
   "input_rosak": 0,
-  "belum_semak": 21,
+  "belum_semak": 0,
   "tolak": 0,
   "suka": 0,
-  "cacat_berulang": "-",
-  "tindakan": "Semak 21 imej (GAGAL / amaran belum disemak): v12-cpu-ref6/ernie/K23f_s123, v12-cpu-ref6/klein3/K23f_s42, v12-cpu-ref6/klein3/K4q_s7, v12-cpu-ref6/klein4b/K23f_s123, v12-cpu-ref6/moss/K4q_s42, v12-cpu-ref6/zturbo/K23f_s123, v12e-cpu/ernie/K42h_s123, v12e-cpu/ernie/K42h_s42…. Lihat imej; tulis sk_semakan.jsonl (silap = kelemahan SK, betul = imej input rosak / amaran tidak merosakkan) | Kad K51, had tekstur: calar diukur sebagai pecahan lubang sahaja; arah / panjang calar ditetapkan prosedur | Kad K54, had tekstur: JPEG 440x694: bintik bawah 1 px tidak diukur | Tekstur kad belum ada jenisnya dalam SK06: K16 'kapur kering'; K16 'percikan latar'; K18 'cop getah lusuh'; K18 'butir kertas'; K42 'grunge retak kasar'. Tambah jenis tekstur prosedur (ukur pada gambar upload kad), uji pada imej sedia ada",
+  "cacat_berulang": "Tekstur lain daripada kad (19 imej)",
+  "tindakan": "BAIKI SK06 bagi cacat 'Tekstur lain daripada kad' (19 imej: v12-cpu-ref6/ernie/K23f_s123, v12-cpu-ref6/klein3/K23f_s42, v12-cpu-ref6/klein4b/K23f_s123, v12-cpu-ref6/zturbo/K23f_s123). Satu ubahan kod, versi naik, catat sk_ubahan.json (cuba), jalan semula pada imej yang sama; jangan ulang: tala_calar | Kad K51, had tekstur: calar diukur sebagai pecahan lubang sahaja; arah / panjang calar ditetapkan prosedur | Kad K54, had tekstur: JPEG 440x694: bintik bawah 1 px tidak diukur",
   "ubahan_dicuba": 10,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  },
  {
   "sk": "SK07",
@@ -110,13 +110,13 @@
   "lulus": 191,
   "cacat_sk": 0,
   "input_rosak": 0,
-  "belum_semak": 8,
+  "belum_semak": 0,
   "tolak": 0,
   "suka": 0,
   "cacat_berulang": "-",
-  "tindakan": "Semak 8 imej (GAGAL / amaran belum disemak): v12-cpu/ernie/K3K_s123, v12-cpu/klein3/K3K_s123, v12-cpu/klein3/K3K_s7, v12-cpu/klein4b/K3K_s123, v12-cpu/klein4b/K3K_s42, v12-cpu/klein4b/K3K_s7, v12-cpu/zturbo/K3K_s123, v12-cpu/zturbo/K3K_s42. Lihat imej; tulis sk_semakan.jsonl (silap = kelemahan SK, betul = imej input rosak / amaran tidak merosakkan) | Kad K14 ada 3 dakwat tetapi tiada peta_warna: tulis peta peranan -> dakwat ikut IMG_5838",
+  "tindakan": "Kad K14 ada 3 dakwat tetapi tiada peta_warna: tulis peta peranan -> dakwat ikut IMG_5838",
   "ubahan_dicuba": 3,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  },
  {
   "sk": "SK08",
@@ -133,6 +133,6 @@
   "cacat_berulang": "-",
   "tindakan": "Tiada tindakan: tiada cacat berulang",
   "ubahan_dicuba": 0,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  }
 ]
