@@ -1,0 +1,265 @@
+{
+ "versi": "SK11 v1.0 (jadual F1)",
+ "rekod": "IMG_5845.jpg",
+ "id": "K26",
+ "lulus": true,
+ "jenis_susunan": "lettering bertaut",
+ "amaran": [],
+ "kad": {
+  "nama": "Skrip tebal + huruf besar gemuk membulat + hati bertabur",
+  "ref": "IMG_5845",
+  "versi": "draf SK11 v1.0 (jadual F1) daripada rekod decode IMG_5845.jpg",
+  "kelas": "F1",
+  "dakwat": 1,
+  "ruang_tepi": 11,
+  "tekstur": "tiada",
+  "julat": "ikut bilangan baris rujukan",
+  "warna": {
+   "latar": [
+    "hitam",
+    "#000000",
+    "black"
+   ],
+   "dakwat": [
+    [
+     "putih",
+     "#ffffff",
+     "white"
+    ]
+   ]
+  },
+  "medium": "Hand-lettered quote poster, portrait.",
+  "latar": "Solid black background.",
+  "susunan": "Lines stacked in one tight block with a rounded outline; the lines sit close together and overlap slightly.",
+  "huruf": {
+   "utama": [
+    "upper",
+    "very large very heavy chunky rounded block capitals with smooth clean edges, slightly slanted to the right",
+    "white"
+   ],
+   "sokongan": [
+    "title",
+    "very large very heavy script lettering with smooth clean edges, taller than the main lines, leaning to the right, with a big capital",
+    "white"
+   ],
+   "penyambung": [
+    "lower",
+    "very large very heavy chunky rounded block capitals with smooth clean edges, slightly slanted to the right",
+    "white"
+   ]
+  },
+  "hierarki": "All the lines are about the same size.",
+  "hiasan": "hati kecil dan sederhana bertabur di kiri dan kanan blok; titik huruf i diganti hati; ekor melengkung panjang di bawah baris akhir",
+  "margin": "Wide empty black margins.",
+  "larangan": "White on black only, no outline, no shadow.",
+  "risiko": [],
+  "jangan_salin": [
+   "ayat Having a weird mom builds character",
+   "susun atur tepat rujukan"
+  ],
+  "qc": [
+   [
+    "tepi strok: licin",
+    true
+   ],
+   [
+    "condong huruf utama: condong sedikit",
+    true
+   ],
+   [
+    "condong blok: naik jelas ke kanan",
+    true
+   ],
+   [
+    "bekas: tiada",
+    true
+   ]
+  ]
+ },
+ "blok": {
+  "medium": "lettering quote poster",
+  "gaya": "hand-lettered",
+  "latar_warna": "solid black",
+  "latar_isi": "small white hearts of different sizes scattered on both sides of the block",
+  "tepi": "smooth clean edges",
+  "bentuk": "one tight block with a rounded outline",
+  "condong": "rises clearly toward the right",
+  "sentuh": "sit close together and overlap slightly",
+  "margin": "wide empty black margins",
+  "huruf": {
+   "utama": {
+    "penuh": "very large very heavy chunky rounded block capitals with smooth clean edges, slightly slanted to the right",
+    "ringkas": "very heavy chunky rounded block capitals"
+   },
+   "sokongan": {
+    "penuh": "very large very heavy script lettering with smooth clean edges, taller than the main lines, leaning to the right, with a big capital",
+    "ringkas": "very heavy script lettering"
+   },
+   "penyambung": {
+    "penuh": "very large very heavy chunky rounded block capitals with smooth clean edges, slightly slanted to the right",
+    "ringkas": "very heavy chunky rounded block capitals"
+   }
+  },
+  "tertinggi": null,
+  "hierarki": "All the lines are about the same size.",
+  "hiasan": "One long curved swash underlines the last line.",
+  "sisi": null,
+  "hiasan_kotak": [
+   {
+    "pada": "bawah",
+    "nama": "swash",
+    "frasa": "a long curved swash underline",
+    "ayat": "One long curved swash underlines the last line"
+   }
+  ],
+  "tiada": [
+   "other colors",
+   "outline",
+   "shadow"
+  ],
+  "ada": "solid white strokes on a clean black background",
+  "sama_lebar": false,
+  "rujukan": {
+   "condong_darjah": 11.4,
+   "tepi_pct": 3.8,
+   "tepi_sisi_pct": 3.8,
+   "tepi_atas_bawah_pct": 14.4,
+   "sumber": "SK09 v1.3 pada IMG_5845.jpg"
+  },
+  "ukuran": {
+   "utama": [
+    464,
+    144
+   ],
+   "sokongan": [
+    512,
+    144
+   ]
+  }
+ },
+ "sumber": {
+  "huruf.utama": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
+  "huruf.sokongan": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
+  "medium": "mata (blok_mata)",
+  "latar_isi": "mata (blok_mata)",
+  "hiasan": "mata (senarai hiasan); skrip hanya mengesan ada / tiada",
+  "hiasan_kotak": "mata (blok_mata)",
+  "tepi": "angka: tepi_strok = 5.314 -> licin",
+  "bentuk": "angka: bentuk_blok = bujur / membulat -> bujur / membulat",
+  "condong": "angka: condong_blok = 11.4 -> naik jelas ke kanan",
+  "sentuh": "angka: hubungan_baris = 0.0 -> bertindih sedikit",
+  "hierarki": "angka: nisbah tinggi kata ikut peranan",
+  "medium, latar, margin, tiada, ada": "tetap v1.2 (hitam putih; ruang tepi ialah keputusan cetak dalam kad)",
+  "ukuran": "angka: kotak kata (mata menanda kotak, skrip mengukur) dan tinggi blok / bilangan baris",
+  "huruf.penyambung": "salinan utama (tiada kata peranan ini pada rujukan)"
+ },
+ "ciri": {
+  "tepi_strok": {
+   "nilai": 5.314,
+   "tong": "licin",
+   "frasa": "smooth clean edges",
+   "teras": true,
+   "asas": "kata utama",
+   "jadual": "tepi_strok"
+  },
+  "condong_huruf_utama": {
+   "nilai": 11.964,
+   "tong": "condong sedikit",
+   "frasa": "slightly slanted to the right",
+   "teras": true,
+   "asas": "kata utama",
+   "jadual": "condong_huruf_utama"
+  },
+  "condong_huruf_sokongan": {
+   "nilai": 20.323,
+   "tong": "condong",
+   "frasa": "leaning to the right",
+   "teras": false,
+   "asas": "kata sokongan",
+   "jadual": "condong_huruf_sokongan"
+  },
+  "condong_blok": {
+   "nilai": 11.4,
+   "tong": "naik jelas ke kanan",
+   "frasa": "rises clearly toward the right",
+   "teras": true,
+   "asas": "blok",
+   "jadual": "condong_blok"
+  },
+  "tebal_utama": {
+   "nilai": 0.383,
+   "tong": "sangat tebal",
+   "frasa": "very heavy",
+   "teras": false,
+   "asas": "kata utama",
+   "jadual": "tebal_utama_kata"
+  },
+  "kontras_strok": {
+   "nilai": 1.165,
+   "tong": "sekata",
+   "frasa": "an even stroke width",
+   "teras": false,
+   "asas": "kata utama",
+   "jadual": "kontras_strok"
+  },
+  "hubungan_baris": {
+   "nilai": 0.0,
+   "tong": "bertindih sedikit",
+   "frasa": "sit close together and overlap slightly",
+   "teras": false,
+   "asas": "blok",
+   "jadual": "hubungan_baris"
+  },
+  "saiz_sokongan": {
+   "nilai": 1.287,
+   "tong": "lebih tinggi",
+   "frasa": "very large and taller than the main lines",
+   "teras": false,
+   "asas": "kata",
+   "jadual": "saiz_sokongan"
+  },
+  "bekas": {
+   "nilai": "tiada",
+   "tong": "tiada",
+   "frasa": null,
+   "teras": true,
+   "asas": "blok",
+   "jadual": "bekas"
+  },
+  "garis_sapuan": {
+   "nilai": "ada",
+   "tong": "ada",
+   "frasa": "a long swash or short dash strokes",
+   "teras": false,
+   "asas": "blok",
+   "jadual": "garis_sapuan"
+  },
+  "bentuk_blok": {
+   "nilai": "bujur / membulat",
+   "tong": "bujur / membulat",
+   "frasa": "one tight block with a rounded outline",
+   "teras": false,
+   "asas": "blok",
+   "jadual": "bentuk_blok"
+  }
+ },
+ "ciri_teras": [
+  "tepi_strok",
+  "condong_huruf_utama",
+  "condong_blok",
+  "bekas"
+ ],
+ "mata": {
+  "nama_gaya": "Skrip tebal + huruf besar gemuk membulat + hati bertabur",
+  "hiasan": [
+   "hati kecil dan sederhana bertabur di kiri dan kanan blok",
+   "titik huruf i diganti hati",
+   "ekor melengkung panjang di bawah baris akhir"
+  ],
+  "jangan_salin": [
+   "ayat Having a weird mom builds character",
+   "susun atur tepat rujukan"
+  ]
+ },
+ "nota": "Draf: frasa daripada angka decode (jadual F1). Semak hiasan dan jenis huruf dengan mata sebelum jadi kad."
+}

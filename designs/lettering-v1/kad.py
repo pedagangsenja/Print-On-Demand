@@ -103,6 +103,10 @@ AYAT = {
     "U": dict(nama="pendek", laluan=1, ayat="Sundays Feel Good!",
               baris=[("Sundays", "utama"), ("Feel", "penyambung"), ("Good!", "utama")]),
     # 28 Nov 2026: ayat ujian aliran v1.2 baharu (decode dahulu, QC banding). Saringan trademark belum dibuat.
+    # 29 Nov 2026: ayat ujian enjin v1.2 pada IMG_5845 (perkataan lain daripada rujukan). Saringan trademark belum dibuat.
+    "u": dict(nama="sederhana", laluan=2, ayat="Raising Tiny Humans Takes Real Courage",
+              baris=[("Raising", "sokongan"), ("Tiny", "utama"), ("Humans", "utama"), ("Takes Real", "sokongan"),
+                     ("Courage", "sokongan")]),
     # ID 't' (bukan 'T'): 'T' sudah dipakai hab untuk "Little Wins Build Brave Days" (ditukar semasa gabung, 28 Nov).
     "t": dict(nama="pendek", laluan=1, ayat="Trust Your Pace",
               baris=[("Trust", "utama"), ("Your", "sokongan"), ("Pace", "utama")]),

@@ -252,7 +252,7 @@ def draf_kad(r):
         if len(jenis) > 1:
             amaran.append("kata %s berlainan jenis huruf (%s): satu frasa tidak cukup; tetapkan peranan ikut jenis huruf"
                           % (per, ", ".join(sorted(jenis))))
-    hier = ("All the words are about the same size." if c.get("saiz_sokongan", {}).get("tong", "sama besar") == "sama besar"
+    hier = ("All the lines are about the same size." if c.get("saiz_sokongan", {}).get("tong", "sama besar") in ("sama besar", "lebih tinggi")
             and c.get("saiz_penyambung", {}).get("tong", "sama besar") == "sama besar"
             else "The main words are larger than the small connecting words.")
     blok = dict(
@@ -264,6 +264,12 @@ def draf_kad(r):
         sama_lebar=c.get("penjajaran", {}).get("nilai") == "sama lebar (kiri dan kanan rata)",
         rujukan=dict(condong_darjah=s["condong_darjah"], tepi_pct=s["tepi_min_pct"], tepi_sisi_pct=min(s["tepi_pct"]["kiri"], s["tepi_pct"]["kanan"]),
                      tepi_atas_bawah_pct=min(s["tepi_pct"]["atas"], s["tepi_pct"]["bawah"]), sumber=r["versi"] + " pada " + r["fail"]))
+    # hiasan untuk prompt: skrip hanya mengesan ada / tiada, jadi ayatnya datang daripada mata (medan 'blok_mata':
+    # latar_isi, hiasan, hiasan_kotak, sisi, tertinggi). Ditanda sumber "mata".
+    for kunci, nilai in (mata.get("blok_mata") or {}).items():
+        if kunci in ("latar_isi", "hiasan", "hiasan_kotak", "sisi", "tertinggi", "medium", "gaya"):
+            blok[kunci] = nilai
+            sumber[kunci] = "mata (blok_mata)"
     for n, kunci in (("tepi", "tepi_strok"), ("bentuk", "bentuk_blok"), ("condong", "condong_blok"), ("sentuh", "hubungan_baris")):
         x = c.get(kunci)
         sumber[n] = ("angka: %s = %s -> %s" % (kunci, x["nilai"], x["tong"])) if x else "lalai (tiada ukuran)"
