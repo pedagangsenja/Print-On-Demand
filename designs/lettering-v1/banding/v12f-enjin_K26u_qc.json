@@ -1,0 +1,186 @@
+{
+ "versi": "enjin v1.2-e1",
+ "batch": "v12f-enjin",
+ "kod": "K26u",
+ "ayat": "Raising Tiny Humans Takes Real Courage",
+ "rujukan": "IMG_5845",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "ernie",
+   "imej": "K26u_s42.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "2 / 4",
+   "ciri_semua": "6 / 9",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "sedikit kasar",
+     "licin"
+    ],
+    [
+     "condong_huruf_utama",
+     "condong",
+     "condong sedikit"
+    ],
+    [
+     "kontras_strok",
+     "kontras tinggi",
+     "sekata"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "sedikit kasar",
+    "ke": "licin",
+    "frasa_sasaran": "smooth clean edges"
+   },
+   "skor_maklumat": 91.8
+  },
+  {
+   "model": "ernie",
+   "imej": "K26u_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "courage"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "7 / 10",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "kasar / bertekstur",
+     "licin"
+    ],
+    [
+     "tebal_utama",
+     "tebal",
+     "sangat tebal"
+    ],
+    [
+     "saiz_sokongan",
+     "jauh lebih kecil",
+     "lebih tinggi"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "kasar / bertekstur",
+    "ke": "licin",
+    "frasa_sasaran": "smooth clean edges"
+   },
+   "skor_maklumat": 82.4
+  },
+  {
+   "model": "moss",
+   "imej": "K26u_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "courage"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "2 / 4",
+   "ciri_semua": "6 / 11",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "sedikit kasar",
+     "licin"
+    ],
+    [
+     "condong_huruf_utama",
+     "tegak",
+     "condong sedikit"
+    ],
+    [
+     "condong_huruf_sokongan",
+     "condong sedikit",
+     "condong"
+    ],
+    [
+     "saiz_sokongan",
+     "lebih kecil",
+     "lebih tinggi"
+    ],
+    [
+     "bentuk_blok",
+     "segi empat",
+     "bujur / membulat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "sedikit kasar",
+    "ke": "licin",
+    "frasa_sasaran": "smooth clean edges"
+   },
+   "skor_maklumat": 79.4
+  },
+  {
+   "model": "moss",
+   "imej": "K26u_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "tiny",
+    "courage"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "2 / 4",
+   "ciri_semua": "4 / 7",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "kasar / bertekstur",
+     "licin"
+    ],
+    [
+     "condong_huruf_utama",
+     "tegak",
+     "condong sedikit"
+    ],
+    [
+     "bentuk_blok",
+     "segi empat",
+     "bujur / membulat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "kasar / bertekstur",
+    "ke": "licin",
+    "frasa_sasaran": "smooth clean edges"
+   },
+   "skor_maklumat": 68.9
+  }
+ ]
+}

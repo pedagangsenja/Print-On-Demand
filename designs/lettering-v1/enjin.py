@@ -193,7 +193,7 @@ def _helaian(kepingan, rujukan, keluar):
         if r:
             d.text((x, y + 26), "ejaan: %s | ciri teras %s" % (r["ejaan_auto"], r.get("ciri_teras")), fill=(70, 70, 70), font=f2)
             if r.get("ciri_gagal"):
-                d.text((x, y + 48), "gagal: " + ", ".join(c[0] for c in r["ciri_gagal"][:3])[:44], fill=(170, 30, 30), font=f2)
+                d.text((x, y + 48), ("gagal: " + ", ".join(c[0].replace("_", " ") for c in r["ciri_gagal"][:3]))[:40], fill=(170, 30, 30), font=f2)
         sh.paste(im, (x, y + 76))
     sh.save(keluar, quality=86)
 

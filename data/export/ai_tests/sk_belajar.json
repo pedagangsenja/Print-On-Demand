@@ -4,8 +4,8 @@
   "nama": "condong",
   "langkah": "5b",
   "versi": "5b v1.5 (28 Nov 2026)",
-  "imej": 5,
-  "lulus": 5,
+  "imej": 8,
+  "lulus": 8,
   "cacat_sk": 0,
   "input_rosak": 0,
   "belum_semak": 0,
@@ -14,15 +14,15 @@
   "cacat_berulang": "-",
   "tindakan": "Tiada tindakan: tiada cacat berulang",
   "ubahan_dicuba": 1,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  },
  {
   "sk": "SK02",
   "nama": "ruang tepi",
   "langkah": "5b",
   "versi": "5b v1.5 (28 Nov 2026)",
-  "imej": 4,
-  "lulus": 4,
+  "imej": 8,
+  "lulus": 8,
   "cacat_sk": 0,
   "input_rosak": 0,
   "belum_semak": 0,
@@ -31,7 +31,7 @@
   "cacat_berulang": "-",
   "tindakan": "Kad K42 tiada rujukan ruang tepi: ukur SK05 pada IMG_5761 | Kad K5 tiada rujukan ruang tepi: ukur SK05 pada IMG_5730",
   "ubahan_dicuba": 3,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  },
  {
   "sk": "SK03",
@@ -48,15 +48,15 @@
   "cacat_berulang": "-",
   "tindakan": "Tiada tindakan: tiada cacat berulang",
   "ubahan_dicuba": 0,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  },
  {
   "sk": "SK04",
   "nama": "hitam putih",
   "langkah": "5b",
   "versi": "5b v1.5 (28 Nov 2026)",
-  "imej": 7,
-  "lulus": 7,
+  "imej": 11,
+  "lulus": 11,
   "cacat_sk": 0,
   "input_rosak": 0,
   "belum_semak": 0,
@@ -65,7 +65,7 @@
   "cacat_berulang": "-",
   "tindakan": "Tiada tindakan: tiada cacat berulang",
   "ubahan_dicuba": 0,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  },
  {
   "sk": "SK05",
@@ -82,7 +82,7 @@
   "cacat_berulang": "-",
   "tindakan": "Tiada tindakan: tiada cacat berulang",
   "ubahan_dicuba": 0,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  },
  {
   "sk": "SK06",
@@ -99,7 +99,7 @@
   "cacat_berulang": "-",
   "tindakan": "Kod SK06 kini SK06 v1.9 (28 Nov 2026) tetapi log hanya SK06 v1 (27 Nov 2026), SK06 v1.1 (27 Nov 2026), SK06 v1.2 (27 Nov 2026), SK06 v1.3 (27 Nov 2026), SK06 v1.4 (27 Nov 2026), SK06 v1.5 (27 Nov 2026), SK06 v1.5 (28 Nov 2026), SK06 v1.6 (27 Nov 2026): catat ubahan dalam sk_ubahan.json (cuba) dan jalan semula pada imej yang sama | Kad K51, had tekstur: calar diukur sebagai pecahan lubang sahaja; arah / panjang calar ditetapkan prosedur | Kad K54, had tekstur: JPEG 440x694: bintik bawah 1 px tidak diukur",
   "ubahan_dicuba": 10,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  },
  {
   "sk": "SK07",
@@ -116,7 +116,7 @@
   "cacat_berulang": "-",
   "tindakan": "Kad K14 ada 3 dakwat tetapi tiada peta_warna: tulis peta peranan -> dakwat ikut IMG_5838",
   "ubahan_dicuba": 3,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  },
  {
   "sk": "SK08",
@@ -133,7 +133,7 @@
   "cacat_berulang": "-",
   "tindakan": "Tiada tindakan: tiada cacat berulang",
   "ubahan_dicuba": 0,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  },
  {
   "sk": "SK09",
@@ -150,13 +150,13 @@
   "cacat_berulang": "-",
   "tindakan": "Tiada tindakan: tiada cacat berulang",
   "ubahan_dicuba": 0,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  },
  {
   "sk": "SK10",
-  "nama": "banding",
+  "nama": "ringkas",
   "langkah": "?",
-  "versi": "SK10 v1.3",
+  "versi": "SK10_ringkas v1.0",
   "imej": 0,
   "lulus": 0,
   "cacat_sk": 0,
@@ -167,7 +167,7 @@
   "cacat_berulang": "-",
   "tindakan": "Tiada tindakan: tiada cacat berulang",
   "ubahan_dicuba": 0,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  },
  {
   "sk": "SK11",
@@ -184,6 +184,23 @@
   "cacat_berulang": "-",
   "tindakan": "Tiada tindakan: tiada cacat berulang",
   "ubahan_dicuba": 0,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
+ },
+ {
+  "sk": "SK12",
+  "nama": "ejaan",
+  "langkah": "?",
+  "versi": "SK12 v1.2",
+  "imej": 0,
+  "lulus": 0,
+  "cacat_sk": 0,
+  "input_rosak": 0,
+  "belum_semak": 0,
+  "tolak": 0,
+  "suka": 0,
+  "cacat_berulang": "-",
+  "tindakan": "Tiada tindakan: tiada cacat berulang",
+  "ubahan_dicuba": 0,
+  "tarikh": "2026-11-29"
  }
 ]

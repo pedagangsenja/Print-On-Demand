@@ -1,7 +1,7 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
- "tarikh": "2026-11-28",
- "imej": 799,
+ "tarikh": "2026-11-29",
+ "imej": 803,
  "suka": 0,
  "tolak": 0,
  "model": {
@@ -183,31 +183,51 @@
      "suka": 0,
      "tolak": 0,
      "design": 34
+    },
+    "r3": {
+     "imej": 2,
+     "lulus": 2,
+     "pct": 100,
+     "suka": 0,
+     "tolak": 0,
+     "design": 1
     }
    },
    "semasa": {
-    "imej": 0,
-    "lulus": 0,
-    "pct": null,
+    "imej": 2,
+    "lulus": 2,
+    "pct": 100,
     "suka": 0,
     "tolak": 0,
-    "design": 0
+    "design": 1
    },
    "semua": {
-    "imej": 182,
-    "lulus": 127,
+    "imej": 184,
+    "lulus": 129,
     "pct": 70,
     "suka": 0,
     "tolak": 0,
-    "design": 54
+    "design": 55
    },
-   "berulang": [],
+   "berulang": [
+    {
+     "kelas": "lain",
+     "nama": "Cacat lain (tiada kelas)",
+     "imej": 2,
+     "gagal": 0,
+     "design": [
+      "K26u"
+     ],
+     "cadangan": null,
+     "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
+    }
+   ],
    "ubahan_dicuba": 11,
    "suka_imej": [],
    "tindakan": [
     {
-     "jenis": "tiada",
-     "teks": "Tiada tindakan: tiada cacat berulang pada aturan semasa"
+     "jenis": "habis",
+     "teks": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
     }
    ]
   },
@@ -243,29 +263,29 @@
      "design": 1
     },
     "r1": {
-     "imej": 98,
-     "lulus": 88,
-     "pct": 90,
+     "imej": 100,
+     "lulus": 89,
+     "pct": 89,
      "suka": 0,
      "tolak": 0,
-     "design": 35
+     "design": 36
     }
    },
    "semasa": {
-    "imej": 98,
-    "lulus": 88,
-    "pct": 90,
+    "imej": 100,
+    "lulus": 89,
+    "pct": 89,
     "suka": 0,
     "tolak": 0,
-    "design": 35
+    "design": 36
    },
    "semua": {
-    "imej": 146,
-    "lulus": 102,
+    "imej": 148,
+    "lulus": 103,
     "pct": 70,
     "suka": 0,
     "tolak": 0,
-    "design": 55
+    "design": 56
    },
    "berulang": [
     {
@@ -294,11 +314,12 @@
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 9,
-     "gagal": 1,
+     "imej": 11,
+     "gagal": 2,
      "design": [
       "K23f",
       "K24t",
+      "K26u",
       "K42h",
       "K44j",
       "K51m"
@@ -309,14 +330,15 @@
     {
      "kelas": "bentuk",
      "nama": "Bentuk huruf atau saiz label lain daripada kad",
-     "imej": 15,
-     "gagal": 0,
+     "imej": 16,
+     "gagal": 1,
      "design": [
       "K14X",
       "K15E",
       "K16C",
       "K23f",
       "K24t",
+      "K26u",
       "K43i",
       "K54p"
      ],

@@ -1,0 +1,29 @@
+{
+ "nota": "Ujian hujung ke hujung enjin v1.2 (enjin.py decode -> lulus -> jana -> qc), 29 Nov 2026. Kad K26 = draf daripada rekod decode IMG_5845 (frasa daripada angka, SK11), ayat u 'Raising Tiny Humans Takes Real Courage', seed 42 dan 7, CPU, hitam putih. QC A = semakan mata Claude pada helaian dan potongan besar (bukti lemah): ok = G1 ejaan + G2 tiada teks / tanda rawak + G3 tiada cacat. Nilai ketiga = id aset dashboard (kosong: menunggu pilihan A atau SNC). QC automatik enjin: banding/v12f-enjin_K26u_qc.json.",
+ "v12f-enjin": {
+  "ernie": {
+   "K26u_s42": [
+    true,
+    "Ejaan betul; hati kebanyakannya garis luar, bukan pejal seperti rujukan; blok hampir mendatar (rujukan naik ke kanan). QC B: ciri teras 2 / 4",
+    ""
+   ],
+   "K26u_s7": [
+    true,
+    "Ejaan betul; strok bertekstur berus kering (rujukan licin); hati garis luar. QC B: ciri teras 3 / 4",
+    ""
+   ]
+  },
+  "moss": {
+   "K26u_s42": [
+    true,
+    "Ejaan betul; hati pejal dan blok naik ke kanan seperti rujukan; paling hampir dengan upload pada mata Claude. QC B: ciri teras 2 / 4 (tepi strok ditanda 'sedikit kasar' walaupun nampak licin)",
+    ""
+   ],
+   "K26u_s7": [
+    false,
+    "G3: garis luar putih nipis mengelilingi seluruh blok (kesan pelekat), dilarang kad; G2: tanda kecil seperti hati di atas 's' dalam 'Takes'. Ejaan huruf betul. QC B: ciri teras 2 / 4",
+    ""
+   ]
+  }
+ }
+}

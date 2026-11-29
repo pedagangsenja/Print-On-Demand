@@ -1,13 +1,13 @@
 {
  "versi": "SK10_ringkas v1.0",
  "tarikh": "2026-11-28",
- "imej": 384,
- "gabungan_kad_model": 135,
+ "imej": 388,
+ "gabungan_kad_model": 137,
  "nota": "Calon ubahan daripada QC B (ciri gagal berulang lawan gambar upload). Calon sahaja; ukuran_lemah = ciri yang ujian 384 imej tunjuk lemah sebagai ukuran. Dikira daripada imej betul/ sedia ada.",
  "ringkasan": {
-  "calon": 110,
+  "calon": 112,
   "kad": 49,
-  "model": 51,
+  "model": 53,
   "skrip": 10,
   "ukuran_lemah": 42,
   "kad_ukuran_kuat": 10
@@ -277,6 +277,21 @@
    "kekuatan": "kuat",
    "ukuran_lemah": false,
    "tindakan": "kad K21: condong_huruf_utama gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K26",
+   "ciri": "condong_huruf_utama",
+   "jenis": "model",
+   "model_gagal": [
+    "moss"
+   ],
+   "bil_model": 2,
+   "dapat": "tegak",
+   "sasaran": "condong",
+   "frasa_sasaran": "leaning to the right",
+   "kekuatan": "kuat",
+   "ukuran_lemah": false,
+   "tindakan": "kad K26: condong_huruf_utama gagal pada moss sahaja -> ubah aturan model itu atau tukar model"
   },
   {
    "kad": "K32",
@@ -909,6 +924,21 @@
    "kekuatan": "sederhana",
    "ukuran_lemah": false,
    "tindakan": "kad K22: bentuk_blok gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K26",
+   "ciri": "bentuk_blok",
+   "jenis": "model",
+   "model_gagal": [
+    "moss"
+   ],
+   "bil_model": 2,
+   "dapat": "segi empat",
+   "sasaran": "bujur / membulat",
+   "frasa_sasaran": "one tight block with a rounded outline",
+   "kekuatan": "sederhana",
+   "ukuran_lemah": false,
+   "tindakan": "kad K26: bentuk_blok gagal pada moss sahaja -> ubah aturan model itu atau tukar model"
   },
   {
    "kad": "K31",
