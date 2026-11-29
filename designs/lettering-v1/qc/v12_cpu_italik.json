@@ -5,160 +5,160 @@
    "K22c_s42": [
     true,
     "",
-    ""
+    "ebaedb7089129a2a900b0ca4944ace7e"
    ],
    "K22c_s7": [
     true,
     "",
-    ""
+    "5eaef4b99275c51084ebaa568c73650d"
    ],
    "K22c_s123": [
     true,
     "",
-    ""
+    "0820451d8df15e273ba9f5e4da42af6d"
    ],
    "K50k_s42": [
     true,
     "",
-    ""
+    "27e1681834c9f36c13b6eeeff1a015b5"
    ],
    "K50k_s7": [
     true,
     "italik huruf 32.8 lain daripada kad (rujukan 15.8)",
-    ""
+    "9b409783d23215fac22146fac68b47dc"
    ],
    "K50k_s123": [
     true,
     "italik huruf 27.2 lain daripada kad (rujukan 15.8)",
-    ""
+    "4a35812d58dde2ff1c9f5f65ff5e0e51"
    ]
   },
   "ernie": {
    "K22c_s42": [
     true,
     "bingkai kelabu nipis di tepi (kelabu, SK04)",
-    ""
+    "25e49c894d8b31ce7c8d3803e652701b"
    ],
    "K22c_s7": [
     false,
     "garis tambahan: bingkai putih tebal di tepi poster",
-    ""
+    "ac2e2d9cb217feeda1d6f1140acf8c9e"
    ],
    "K22c_s123": [
     true,
     "",
-    ""
+    "eaf54063ed18a90151113057ae02d4aa"
    ],
    "K50k_s42": [
     true,
     "",
-    ""
+    "dece6fc9b8604f61fec360839d45de07"
    ],
    "K50k_s7": [
     true,
     "italik huruf 28.8 lain daripada kad (rujukan 15.8)",
-    ""
+    "319507c8f5a15dfae14f7e1d890dc3cc"
    ],
    "K50k_s123": [
     true,
     "",
-    ""
+    "2c5800b31566cbea2c6235c9c3fbc405"
    ]
   },
   "klein3": {
    "K22c_s42": [
     true,
     "italik huruf 35.8 lain daripada kad (rujukan 15.8)",
-    ""
+    "269899345d90ee75878537ea819c7f7c"
    ],
    "K22c_s7": [
     true,
     "italik huruf 30.4 lain daripada kad (rujukan 15.8)",
-    ""
+    "4f10d2cbe46d8ac28fabc668135635ff"
    ],
    "K22c_s123": [
     true,
     "latar kelabu bergradien (kelabu, SK04); italik huruf 34.2 lain daripada kad (rujukan 15.8)",
-    ""
+    "2986df6e5cee3a658b049ddaeb8ec3a1"
    ],
    "K50k_s42": [
     true,
     "italik huruf 32.0 lain daripada kad (rujukan 15.8)",
-    ""
+    "9a31a7513e64ab4f30ac48ab55cb1025"
    ],
    "K50k_s7": [
     true,
     "italik huruf 36.0 lain daripada kad (rujukan 15.8)",
-    ""
+    "32d01fac3021609c9b425f2cf3784e08"
    ],
    "K50k_s123": [
     true,
     "italik huruf 31.2 lain daripada kad (rujukan 15.8)",
-    ""
+    "dd05a95941c2eadfa27e1acb33c6071e"
    ]
   },
   "zturbo": {
    "K22c_s42": [
     true,
     "italik huruf 26.2 lain daripada kad (rujukan 15.8)",
-    ""
+    "4a01559874b3d318468e5ebeea611d25"
    ],
    "K22c_s7": [
     true,
     "italik huruf 27.2 lain daripada kad (rujukan 15.8)",
-    ""
+    "6867b6ab7b6c696079693f71f0b8409f"
    ],
    "K22c_s123": [
     true,
     "",
-    ""
+    "a358344556e81c2c384fe21600aba995"
    ],
    "K50k_s42": [
     true,
     "",
-    ""
+    "578156bbda2c4ca6f31e557d4aacb4b7"
    ],
    "K50k_s7": [
     false,
     "titik tambahan selepas 'ground'",
-    ""
+    "5e4fd0f4a1f59b91b9bdc7932c6252be"
    ],
    "K50k_s123": [
     true,
     "",
-    ""
+    "e404c68fab6a3c42f8e7cd3db20e967c"
    ]
   },
   "klein4b": {
    "K22c_s42": [
     false,
     "'Your' meragukan: r dilukis seperti x (Youx)",
-    ""
+    "fa3d96ee7804c8c9f97da9641f77b332"
    ],
    "K22c_s7": [
     true,
     "",
-    ""
+    "e12adafa3f8345770dd5a21143164110"
    ],
    "K22c_s123": [
     true,
     "",
-    ""
+    "6101a7a5f520dc73ad627de8af11ddb3"
    ],
    "K50k_s42": [
     true,
     "",
-    ""
+    "d49ef54967041f024e04cfebd831e4eb"
    ],
    "K50k_s7": [
     true,
     "",
-    ""
+    "ec3365b3e3f7b6f49555d424309e2ffd"
    ],
    "K50k_s123": [
     true,
     "",
-    ""
+    "6e46623120499f6688133b7a7f886a86"
    ]
   }
  }
