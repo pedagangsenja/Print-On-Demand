@@ -23,7 +23,7 @@ import SK02_ruang_tepi
 import SK03_kedudukan
 import SK04_hitam_putih
 
-VERSI = "5b v1.5 (28 Nov 2026)"  # v1.4 hab (ukur_semula + had_ikut_skala) + SK01 v1.1: kad tiada condong dengan sudut rujukan terukur diluruskan
+VERSI = "5b v1.6 (29 Nov 2026)"  # v1.4 hab (ukur_semula + had_ikut_skala) + SK01 v1.1: kad tiada condong dengan sudut rujukan terukur diluruskan
 MIN = 0.0005  # had bintik SK05 (bahagian kanvas) pada imej asal
 
 

@@ -255,7 +255,7 @@ def banding(ruj, jana, mod="hp"):
     teras = [c for c in cr_kira if c["teras"]]
     gagal = [c for c in cr_kira if not c["lulus"]]
     gagal.sort(key=lambda c: (not c["teras"],))                       # ciri teras yang gagal dahulu
-    SKRIP_5B = {"condong_blok": "skrip 5b (SK01)"}
+    SKRIP_5B = {"condong_blok": "skrip 5b (SK01)", "jenis_condong": "skrip 5b (SK01: ricih, bukan putar)"}
     gagal_prompt = [c for c in gagal if c["ciri"] not in SKRIP_5B]
     ubah_ciri = (dict(ciri=gagal_prompt[0]["ciri"], teras=gagal_prompt[0]["teras"], dari=gagal_prompt[0]["tong_jana"],
                       ke=gagal_prompt[0]["tong_rujukan"], frasa_sasaran=gagal_prompt[0]["frasa_rujukan"])

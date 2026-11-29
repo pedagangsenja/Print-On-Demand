@@ -1,5 +1,5 @@
 {
- "versi": "SK09 v1.3",
+ "versi": "SK09 v1.4",
  "fail": "IMG_5845.jpg",
  "sha1": "7665920f73f2",
  "tarikh": "2026-11-29",
@@ -14,6 +14,8 @@
  ],
  "susunan": {
   "condong_darjah": 11.4,
+  "jenis_condong": "ricih (skew)",
+  "strok_tegak_asal_darjah": 0.1,
   "kotak_blok": [
    45,
    259,

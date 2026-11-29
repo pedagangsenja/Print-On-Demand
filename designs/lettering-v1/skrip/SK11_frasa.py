@@ -71,6 +71,9 @@ KATEGORI = {  # ciri kategori: nilai -> frasa; lulus = nilai sama
     "garis_sapuan": dict(teras=False, frasa={"ada": "a long swash or short dash strokes", "tiada": None}),
     "penjajaran": dict(teras=True, frasa={"rata kiri": "left-aligned", "tengah": "centered", "rata kanan": "right-aligned",
                                           "sama lebar (kiri dan kanan rata)": "every line stretched to the same width"}),
+    "jenis_condong": dict(teras=True, frasa={
+        "ricih (skew)": "rises toward the right along slanted baselines while every vertical stroke stays upright, like sheared lettering, not rotated",
+        "putar (tilt)": None, "tiada": None, "tidak pasti (semua huruf condong)": None}),
     "bentuk_blok": dict(teras=False, frasa={"segi empat": "one tight block", "bujur / membulat":
                                             "one tight block with a rounded outline", "tidak sekata": "one loose block"}),
 }
@@ -114,10 +117,15 @@ def ciri(r):
                        jadual=jadual or nama)
 
     ambil = lambda kunci, kg=None: (_wajaran(asas_u[1], kunci) if asas_u[1] else g.get(kg or kunci))
+    # ricih (skew): condong huruf dilapor dalam bingkai gambar ASAL (tolak sudut garis dasar), kerana ukuran dibuat
+    # selepas blok diluruskan dan strok yang sebenarnya tegak akan terbaca condong.
+    ricih = s.get("jenis_condong") == "ricih (skew)"
+    tolak = s["condong_darjah"] if ricih else 0.0
+    _c = lambda v: None if v is None else v - tolak
     tambah("tepi_strok", ambil("tepi_kasar_pct"), asas_u[0])
-    tambah("condong_huruf_utama", ambil("condong_huruf_darjah"), asas_u[0])
+    tambah("condong_huruf_utama", _c(ambil("condong_huruf_darjah")), asas_u[0])
     if S:
-        tambah("condong_huruf_sokongan", _wajaran(S, "condong_huruf_darjah"), "kata sokongan")
+        tambah("condong_huruf_sokongan", _c(_wajaran(S, "condong_huruf_darjah")), "kata sokongan")
     tambah("condong_blok", s["condong_darjah"], "blok")
     if U:
         tambah("tebal_utama", _wajaran(U, "indeks_tebal"), "kata utama", "tebal_utama_kata")
@@ -138,7 +146,7 @@ def ciri(r):
         bekas=("pejal" if any(b.get("bekas") == "pejal" for b in B) else
                "garis luar" if any(b.get("bekas") == "garis luar" for b in B) else "tiada"),
         garis_sapuan="ada" if any(e["jenis"].startswith("garis") for e in r["elemen"]) else "tiada",
-        bentuk_blok=g.get("bentuk_blok"))
+        bentuk_blok=g.get("bentuk_blok"), jenis_condong=s.get("jenis_condong") if abs(s["condong_darjah"]) >= 3 else None)
     if lurus:
         kat["penjajaran"] = s["penjajaran"]
     for n, v in kat.items():
@@ -257,13 +265,15 @@ def draf_kad(r):
             else "The main words are larger than the small connecting words.")
     blok = dict(
         medium="lettering quote poster", gaya="hand-lettered", latar_warna="solid black", latar_isi=None,
-        tepi=f("tepi_strok"), bentuk=f("bentuk_blok") or "one tight block", condong=f("condong_blok"),
+        tepi=f("tepi_strok"), bentuk=f("bentuk_blok") or "one tight block",
+        condong=(KATEGORI["jenis_condong"]["frasa"]["ricih (skew)"] if s.get("jenis_condong") == "ricih (skew)" else f("condong_blok")),
         sentuh=f("hubungan_baris") or "sit close together", margin="wide empty black margins", huruf=huruf,
         tertinggi=None, hierarki=hier, hiasan=None, sisi=None, hiasan_kotak=[],
         tiada=["other colors", "outline", "shadow"], ada="solid white strokes on a clean black background",
         sama_lebar=c.get("penjajaran", {}).get("nilai") == "sama lebar (kiri dan kanan rata)",
-        rujukan=dict(condong_darjah=s["condong_darjah"], tepi_pct=s["tepi_min_pct"], tepi_sisi_pct=min(s["tepi_pct"]["kiri"], s["tepi_pct"]["kanan"]),
-                     tepi_atas_bawah_pct=min(s["tepi_pct"]["atas"], s["tepi_pct"]["bawah"]), sumber=r["versi"] + " pada " + r["fail"]))
+        # ruang tepi TIDAK diambil daripada upload (kebanyakan upload dipotong rapat): 5b memakai ruang_tepi kad.
+        rujukan=dict(condong_darjah=s["condong_darjah"], jenis_condong=s.get("jenis_condong"), tepi_upload_pct=s["tepi_min_pct"],
+                     sumber=r["versi"] + " pada " + r["fail"]))
     # hiasan untuk prompt: skrip hanya mengesan ada / tiada, jadi ayatnya datang daripada mata (medan 'blok_mata':
     # latar_isi, hiasan, hiasan_kotak, sisi, tertinggi). Ditanda sumber "mata".
     for kunci, nilai in (mata.get("blok_mata") or {}).items():

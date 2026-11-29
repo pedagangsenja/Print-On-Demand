@@ -34,17 +34,17 @@
   "huruf": {
    "utama": [
     "upper",
-    "very large very heavy chunky rounded block capitals with smooth clean edges, slightly slanted to the right",
+    "very large very heavy chunky rounded block capitals with smooth clean edges",
     "white"
    ],
    "sokongan": [
     "title",
-    "very large very heavy script lettering with smooth clean edges, taller than the main lines, leaning to the right, with a big capital",
+    "very large very heavy script lettering with smooth clean edges, taller than the main lines, slightly slanted to the right, with a big capital",
     "white"
    ],
    "penyambung": [
     "lower",
-    "very large very heavy chunky rounded block capitals with smooth clean edges, slightly slanted to the right",
+    "very large very heavy chunky rounded block capitals with smooth clean edges",
     "white"
    ]
   },
@@ -63,7 +63,7 @@
     true
    ],
    [
-    "condong huruf utama: condong sedikit",
+    "condong huruf utama: tegak",
     true
    ],
    [
@@ -72,6 +72,10 @@
    ],
    [
     "bekas: tiada",
+    true
+   ],
+   [
+    "jenis condong: ricih (skew)",
     true
    ]
   ]
@@ -83,20 +87,20 @@
   "latar_isi": "small white hearts of different sizes scattered on both sides of the block",
   "tepi": "smooth clean edges",
   "bentuk": "one tight block with a rounded outline",
-  "condong": "rises clearly toward the right",
+  "condong": "rises toward the right along slanted baselines while every vertical stroke stays upright, like sheared lettering, not rotated",
   "sentuh": "sit close together and overlap slightly",
   "margin": "wide empty black margins",
   "huruf": {
    "utama": {
-    "penuh": "very large very heavy chunky rounded block capitals with smooth clean edges, slightly slanted to the right",
+    "penuh": "very large very heavy chunky rounded block capitals with smooth clean edges",
     "ringkas": "very heavy chunky rounded block capitals"
    },
    "sokongan": {
-    "penuh": "very large very heavy script lettering with smooth clean edges, taller than the main lines, leaning to the right, with a big capital",
+    "penuh": "very large very heavy script lettering with smooth clean edges, taller than the main lines, slightly slanted to the right, with a big capital",
     "ringkas": "very heavy script lettering"
    },
    "penyambung": {
-    "penuh": "very large very heavy chunky rounded block capitals with smooth clean edges, slightly slanted to the right",
+    "penuh": "very large very heavy chunky rounded block capitals with smooth clean edges",
     "ringkas": "very heavy chunky rounded block capitals"
    }
   },
@@ -121,10 +125,9 @@
   "sama_lebar": false,
   "rujukan": {
    "condong_darjah": 11.4,
-   "tepi_pct": 3.8,
-   "tepi_sisi_pct": 3.8,
-   "tepi_atas_bawah_pct": 14.4,
-   "sumber": "SK09 v1.3 pada IMG_5845.jpg"
+   "jenis_condong": "ricih (skew)",
+   "tepi_upload_pct": 3.8,
+   "sumber": "SK09 v1.4 pada IMG_5845.jpg"
   },
   "ukuran": {
    "utama": [
@@ -163,17 +166,17 @@
    "jadual": "tepi_strok"
   },
   "condong_huruf_utama": {
-   "nilai": 11.964,
-   "tong": "condong sedikit",
-   "frasa": "slightly slanted to the right",
+   "nilai": 0.564,
+   "tong": "tegak",
+   "frasa": "upright",
    "teras": true,
    "asas": "kata utama",
    "jadual": "condong_huruf_utama"
   },
   "condong_huruf_sokongan": {
-   "nilai": 20.323,
-   "tong": "condong",
-   "frasa": "leaning to the right",
+   "nilai": 8.923,
+   "tong": "condong sedikit",
+   "frasa": "slightly slanted to the right",
    "teras": false,
    "asas": "kata sokongan",
    "jadual": "condong_huruf_sokongan"
@@ -241,13 +244,22 @@
    "teras": false,
    "asas": "blok",
    "jadual": "bentuk_blok"
+  },
+  "jenis_condong": {
+   "nilai": "ricih (skew)",
+   "tong": "ricih (skew)",
+   "frasa": "rises toward the right along slanted baselines while every vertical stroke stays upright, like sheared lettering, not rotated",
+   "teras": true,
+   "asas": "blok",
+   "jadual": "jenis_condong"
   }
  },
  "ciri_teras": [
   "tepi_strok",
   "condong_huruf_utama",
   "condong_blok",
-  "bekas"
+  "bekas",
+  "jenis_condong"
  ],
  "mata": {
   "nama_gaya": "Skrip tebal + huruf besar gemuk membulat + hati bertabur",

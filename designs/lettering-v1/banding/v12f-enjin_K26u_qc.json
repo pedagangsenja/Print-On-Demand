@@ -17,8 +17,8 @@
     "SK02",
     "SK04"
    ],
-   "ciri_teras": "2 / 4",
-   "ciri_semua": "6 / 9",
+   "ciri_teras": "3 / 5",
+   "ciri_semua": "7 / 10",
    "ciri_gagal": [
     [
      "tepi_strok",
@@ -27,8 +27,8 @@
     ],
     [
      "condong_huruf_utama",
-     "condong",
-     "condong sedikit"
+     "condong sedikit",
+     "tegak"
     ],
     [
      "kontras_strok",
@@ -43,7 +43,7 @@
     "ke": "licin",
     "frasa_sasaran": "smooth clean edges"
    },
-   "skor_maklumat": 91.8
+   "skor_maklumat": 92.6
   },
   {
    "model": "ernie",
@@ -59,8 +59,8 @@
     "SK02",
     "SK04"
    ],
-   "ciri_teras": "3 / 4",
-   "ciri_semua": "7 / 10",
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "8 / 11",
    "ciri_gagal": [
     [
      "tepi_strok",
@@ -85,7 +85,7 @@
     "ke": "licin",
     "frasa_sasaran": "smooth clean edges"
    },
-   "skor_maklumat": 82.4
+   "skor_maklumat": 84.9
   },
   {
    "model": "moss",
@@ -98,11 +98,10 @@
    "pembetulan_5b": "lulus",
    "tindakan_5b": [
     "SK01",
-    "SK02",
     "SK04"
    ],
-   "ciri_teras": "2 / 4",
-   "ciri_semua": "6 / 11",
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "10 / 12",
    "ciri_gagal": [
     [
      "tepi_strok",
@@ -110,24 +109,9 @@
      "licin"
     ],
     [
-     "condong_huruf_utama",
-     "tegak",
-     "condong sedikit"
-    ],
-    [
-     "condong_huruf_sokongan",
-     "condong sedikit",
-     "condong"
-    ],
-    [
      "saiz_sokongan",
      "lebih kecil",
      "lebih tinggi"
-    ],
-    [
-     "bentuk_blok",
-     "segi empat",
-     "bujur / membulat"
     ]
    ],
    "ubahan_seterusnya": {
@@ -137,7 +121,7 @@
     "ke": "licin",
     "frasa_sasaran": "smooth clean edges"
    },
-   "skor_maklumat": 79.4
+   "skor_maklumat": 94.6
   },
   {
    "model": "moss",
@@ -151,36 +135,35 @@
    "pembetulan_5b": "lulus",
    "tindakan_5b": [
     "SK01",
-    "SK02",
     "SK04"
    ],
-   "ciri_teras": "2 / 4",
-   "ciri_semua": "4 / 7",
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "6 / 9",
    "ciri_gagal": [
     [
      "tepi_strok",
-     "kasar / bertekstur",
+     "sedikit kasar",
      "licin"
     ],
     [
-     "condong_huruf_utama",
-     "tegak",
-     "condong sedikit"
+     "tebal_utama",
+     "tebal",
+     "sangat tebal"
     ],
     [
-     "bentuk_blok",
-     "segi empat",
-     "bujur / membulat"
+     "kontras_strok",
+     "kontras tinggi",
+     "sekata"
     ]
    ],
    "ubahan_seterusnya": {
     "ciri": "tepi_strok",
     "teras": true,
-    "dari": "kasar / bertekstur",
+    "dari": "sedikit kasar",
     "ke": "licin",
     "frasa_sasaran": "smooth clean edges"
    },
-   "skor_maklumat": 68.9
+   "skor_maklumat": 80.2
   }
  ]
 }

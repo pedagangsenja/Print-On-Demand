@@ -4,6 +4,9 @@ v1.1: design LETTERING (huruf bertaut, baris bertindih, ekor huruf merentas bari
       (1) kumpulan 'seluruh' = ciri huruf diukur pada SELURUH blok, tidak bergantung pada pecahan baris;
       (2) 'jenis_susunan' = "baris lurus" atau "lettering bertaut"; bila bertaut, medan 'baris' hanya anggaran;
       (3) hiasan warna lain mesti kecil (dahulu perkataan warna kedua tersilap dikira hiasan).
+v1.4 (29 Nov 2026, ditemui pengguna pada IMG_5845): 'jenis_condong' membezakan PUTAR (tilt: seluruh blok diputar,
+      strok tegak ikut condong) daripada RICIH (skew: garis dasar naik tetapi strok tegak kekal tegak). Dahulu kedua-duanya
+      dibaca sebagai putar. Ukuran: condong strok dalam bingkai asal = condong strok selepas diluruskan - sudut garis dasar.
 v1.3: indeks tebal setiap kata diukur selepas bintik tekstur ditutup (dahulu huruf pekat bertekstur, cth. IMG_5776,
       terbaca "ringan").
 v1.2: kumpulan 'kata'. Claude menanda kotak setiap kata dengan mata (mata/<nama>.json, medan "kata": teks,
@@ -41,7 +44,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from SK05_ukur import _skor  # noqa: E402
 
-VERSI = "SK09 v1.3"
+VERSI = "SK09 v1.4"
 HERE = Path(__file__).resolve().parent
 KELUAR = HERE.parent / "decode"
 
@@ -512,6 +515,8 @@ def decode(path, semak=None, teks=None, kata=None, spec=None):
                                     round(float(np.clip(q[:, 0].max() / w * 100, 0, 100)), 1),
                                     round(float(np.clip(q[:, 1].max() / h * 100, 0, 100)), 1)]))
 
+    kata_ukur = ukur_kata(m, kata, sudut, bh) if kata else []
+
     # ---- hierarki, jarak, penjajaran
     tg = [r["tinggi_pct"] for r in baris]
     utama = [r for r in baris if r["tinggi_pct"] >= 0.6 * max(tg)] if baris else []
@@ -539,6 +544,22 @@ def decode(path, semak=None, teks=None, kata=None, spec=None):
     jenis_susunan = "lettering bertaut" if bertaut else "baris lurus"
     if bertaut:
         amaran.append("lettering bertaut: medan 'baris' hanya anggaran; guna kumpulan 'seluruh' dan medan 'mata'")
+
+    # ---- jenis condong: putar (tilt) lawan ricih (skew)
+    jenis_condong, tegak_asal = "tiada", None
+    if abs(sudut) >= 3:
+        if kata_ukur:
+            cond = [k["condong_huruf_darjah"] for k in kata_ukur if k.get("condong_huruf_darjah") is not None]
+        else:
+            cond = [r["condong_huruf_darjah"] for r in baris] or [seluruh["condong_huruf_darjah"]]
+        asal = [c - sudut for c in cond]                      # condong strok dalam bingkai gambar asal
+        tegak_asal = round(float(min(asal, key=abs)), 1) if asal else None
+        if asal and min(abs(v) for v in asal) <= 4:
+            jenis_condong = "ricih (skew)"                    # ada huruf yang strok tegaknya kekal tegak
+        elif cond and min(abs(c) for c in cond) <= 4:
+            jenis_condong = "putar (tilt)"                    # strok tegak serenjang dengan garis dasar
+        else:
+            jenis_condong = "tidak pasti (semua huruf condong)"
 
     # ---- warna
     kong = np.bincount(peta.ravel(), minlength=len(pusat)) / peta.size * 100
@@ -604,7 +625,7 @@ def decode(path, semak=None, teks=None, kata=None, spec=None):
         tarikh=str(date.today()), sumber_medan="diukur skrip (kecuali kumpulan 'mata' = mata Claude)",
         kanvas=dict(w=w, h=h, nisbah=round(w / h, 3)), amaran=amaran,
         susunan=dict(
-            condong_darjah=sudut, kotak_blok=[x0, y0, x1, y1],
+            condong_darjah=sudut, jenis_condong=jenis_condong, strok_tegak_asal_darjah=tegak_asal, kotak_blok=[x0, y0, x1, y1],
             tepi_pct=dict(kiri=round(x0 / w * 100, 1), kanan=round((w - x1) / w * 100, 1),
                           atas=round(y0 / h * 100, 1), bawah=round((h - y1) / h * 100, 1)),
             tepi_min_pct=round(min(x0, w - x1) / w * 100 if min(x0, w - x1) / w < min(y0, h - y1) / h
@@ -617,7 +638,7 @@ def decode(path, semak=None, teks=None, kata=None, spec=None):
             hierarki_nisbah=round(max(tg) / min(tg), 2) if tg else None,
             baris_tertinggi=int(np.argmax(tg)) + 1 if tg else None, ambang_dakwat=amb),
         seluruh=seluruh,
-        kata=ukur_kata(m, kata, sudut, bh) if kata else [],
+        kata=kata_ukur,
         kata_sumber=("kotak mata Claude" if kata_mata else "baris dikesan = Spesifikasi Teks" if kata else None),
         baris=[{k: v for k, v in r.items() if not k.startswith("_")} for r in baris],
         elemen=elemen,

@@ -1,4 +1,7 @@
-"""SK01 Condong (Standard Lettering v1.2, langkah 5b, pembetulan 1 daripada 4). Versi 1.1, 28 Nov 2026.
+"""SK01 Condong (Standard Lettering v1.2, langkah 5b, pembetulan 1 daripada 4). Versi 1.2, 29 Nov 2026.
+v1.2 (ditemui pengguna pada IMG_5845): kad yang rujukannya RICIH (skew: garis dasar naik, strok tegak kekal tegak)
+     dibetulkan dengan RICIH MENEGAK, bukan putaran. Dahulu imej mendatar diputar 9-11 darjah, jadi strok tegak ikut
+     condong ke kiri: jenis condong yang salah. Parameter: rujukan.jenis_condong = "ricih (skew)" (SK09 v1.4).
 v1.1 (keputusan pengguna 28 Nov 2026): kad "tiada condong" yang ADA sudut rujukan terukur (bukti rujukan memang
      mendatar, cth. K24: 1.8 darjah) kini DILURUSKAN ke 0 darjah bila imej condong lebih 3 darjah. Dahulu kad sebegini
      tidak pernah diputar, jadi imej yang condong 6-8 darjah terlepas. Had 3 darjah (bukan 1.5) kerana ukuran sudut
@@ -30,6 +33,12 @@ def matriks(u, ruj, had=asas.HAD):
     if abs(beza) <= h:
         return None, dict(jalan=False, sebab=f"dalam had: beza {beza} darjah")
     x0, y0, x1, y1 = u["kotak"]
+    if ruj.get("jenis_condong") == "ricih (skew)":
+        import math
+        import numpy as np
+        t, cx = math.tan(math.radians(beza)), (x0 + x1) / 2
+        # y' = y - (x - cx) * tan(beza): garis dasar naik ke kanan, lajur piksel (strok tegak) tidak berubah arah
+        return np.array([[1.0, 0.0, 0.0], [-t, 1.0, t * cx], [0.0, 0.0, 1.0]]), dict(jalan=True, putar_darjah=beza, cara="ricih")
     return asas.tiga(cv2.getRotationMatrix2D(((x0 + x1) / 2, (y0 + y1) / 2), beza, 1.0)), dict(jalan=True, putar_darjah=beza)
 
 
