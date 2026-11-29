@@ -1,5 +1,7 @@
 POD.t2 = { ujian: '', model: '', hasil: '', open: null, zoom: null };
 POD.t2Bulan = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+POD.t2Bila = (r) => `${r.tarikh || ''}T${r.masa || ''}`;
+POD.t2Masa = (r) => POD.t2Tarikh(r.tarikh) + (r.masa ? ' ' + r.masa : '');
 POD.t2Tarikh = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? `${Number(m[3])} ${POD.t2Bulan[Number(m[2]) - 1]} ${m[1]}` : '—'; };
 POD.t2Hasil = (r) => (r.lulus === true ? '1' : r.lulus === false ? '0' : 'na');
 dash.calc('ai_banding', {
@@ -85,8 +87,8 @@ POD.t2Ujian = (rows) => {
     by.get(r.ujian).rows.push(r);
   });
   const list = [...by.values()];
-  list.forEach((u) => { const d = u.rows.map((r) => r.tarikh).sort(); u.dari = d[0]; u.hingga = d[d.length - 1]; });
-  return list.sort((a, b) => String(b.hingga).localeCompare(String(a.hingga)) || b.id.localeCompare(a.id));
+  list.forEach((u) => { const d = u.rows.map((r) => r.tarikh).sort(); u.dari = d[0]; u.hingga = d[d.length - 1]; u.akhir = u.rows.map(POD.t2Bila).sort().pop(); });
+  return list.sort((a, b) => String(b.akhir).localeCompare(String(a.akhir)) || b.id.localeCompare(a.id));
 };
 dash.draw('t2-f-ujian', (sel) => {
   const rows = POD.ok('ai_all') || [];
@@ -113,7 +115,7 @@ dash.draw('t2-zoom', (fig) => {
   fig.append(wrap, cap);
 });
 POD.t2El = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-POD.t2Cap = (r) => `${r.label} · ${POD.t2Tarikh(r.tarikh)} · ${r.baris || r.kad} · ${r.lulus === true ? 'Lulus' : r.lulus === false ? 'Gagal' : 'Design siap'}${r.gaya ? ' · gaya ' + r.gaya : ''}${r.sebab ? ' · ' + r.sebab : ''}${r.saat ? ' · ' + Math.round(r.saat) + ' s' : ''}`;
+POD.t2Cap = (r) => `${r.label} · ${POD.t2Masa(r)} · ${r.baris || r.kad} · ${r.lulus === true ? 'Lulus' : r.lulus === false ? 'Gagal' : 'Design siap'}${r.gaya ? ' · gaya ' + r.gaya : ''}${r.sebab ? ' · ' + r.sebab : ''}${r.saat ? ' · ' + Math.round(r.saat) + ' s' : ''}`;
 POD.t2Cell = (r) => {
   const td = document.createElement('td');
   const fig = POD.t2El('figure', 'mt-cell'); fig.dataset.ok = POD.t2Hasil(r);
@@ -203,7 +205,7 @@ dash.draw('t2-galeri', (host) => {
   let shown = 0;
   tests.forEach((u) => {
     if (POD.t2.ujian && u.id !== POD.t2.ujian) return;
-    const rows = u.rows.filter(POD.t2Match).sort((a, b) => String(b.tarikh).localeCompare(String(a.tarikh)) || (b.urut - a.urut));
+    const rows = u.rows.filter(POD.t2Match).sort((a, b) => POD.t2Bila(b).localeCompare(POD.t2Bila(a)) || (b.urut - a.urut));
     if (!rows.length) return;
     shown += 1;
     const tested = u.rows.filter((r) => r.lulus === true || r.lulus === false);
@@ -230,11 +232,11 @@ dash.draw('t2-detail-body', (tb) => {
   const rows = POD.ok('ai_all'); tb.replaceChildren();
   if (!rows) { POD.emptyRow(tb, 11, POD.statusMsg('ai_all')); return; }
   const list = rows.filter((r) => (!POD.t2.ujian || r.ujian === POD.t2.ujian) && POD.t2Match(r))
-    .sort((a, b) => String(b.tarikh).localeCompare(String(a.tarikh)) || b.ujian.localeCompare(a.ujian) || (b.urut - a.urut));
+    .sort((a, b) => POD.t2Bila(b).localeCompare(POD.t2Bila(a)) || b.ujian.localeCompare(a.ujian) || (b.urut - a.urut));
   if (!list.length) { POD.emptyRow(tb, 11, 'Tiada imej untuk pilihan ini.'); return; }
   list.forEach((r) => {
     const tr = document.createElement('tr'); tr.dataset.key = POD.enc(r.key);
-    POD.cell(tr, POD.t2Tarikh(r.tarikh)); POD.cell(tr, r.ujian_nama); POD.cell(tr, r.label); POD.cell(tr, r.tempat);
+    POD.cell(tr, POD.t2Masa(r)); POD.cell(tr, r.ujian_nama); POD.cell(tr, r.label); POD.cell(tr, r.tempat);
     POD.cell(tr, r.baris || r.kad);
     const e = POD.cell(tr, r.ejaan === true ? '✓' : r.ejaan === false ? '✗' : '—'); if (r.ejaan != null) e.className = r.ejaan ? 'mt-ok' : 'mt-bad';
     POD.cell(tr, r.gaya, 'pod-num');
