@@ -1,7 +1,7 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
- "tarikh": "2026-11-28",
- "imej": 799,
+ "tarikh": "2026-11-29",
+ "imej": 829,
  "suka": 0,
  "tolak": 0,
  "model": {
@@ -51,26 +51,34 @@
      "suka": 0,
      "tolak": 0,
      "design": 0
+    },
+    "r4": {
+     "imej": 6,
+     "lulus": 5,
+     "pct": 83,
+     "suka": 0,
+     "tolak": 0,
+     "design": 2
     }
    },
    "semasa": {
-    "imej": 0,
-    "lulus": 0,
-    "pct": null,
+    "imej": 6,
+    "lulus": 5,
+    "pct": 83,
     "suka": 0,
     "tolak": 0,
-    "design": 0
+    "design": 2
    },
    "semua": {
-    "imej": 156,
-    "lulus": 76,
-    "pct": 49,
+    "imej": 162,
+    "lulus": 81,
+    "pct": 50,
     "suka": 0,
     "tolak": 0,
     "design": 52
    },
    "berulang": [],
-   "ubahan_dicuba": 8,
+   "ubahan_dicuba": 9,
    "suka_imej": [],
    "tindakan": [
     {
@@ -117,31 +125,51 @@
      "suka": 0,
      "tolak": 0,
      "design": 33
+    },
+    "r2": {
+     "imej": 6,
+     "lulus": 5,
+     "pct": 83,
+     "suka": 0,
+     "tolak": 0,
+     "design": 2
     }
    },
    "semasa": {
-    "imej": 0,
-    "lulus": 0,
-    "pct": null,
+    "imej": 6,
+    "lulus": 5,
+    "pct": 83,
     "suka": 0,
     "tolak": 0,
-    "design": 0
+    "design": 2
    },
    "semua": {
-    "imej": 162,
-    "lulus": 78,
-    "pct": 48,
+    "imej": 168,
+    "lulus": 83,
+    "pct": 49,
     "suka": 0,
     "tolak": 0,
     "design": 53
    },
-   "berulang": [],
-   "ubahan_dicuba": 12,
+   "berulang": [
+    {
+     "kelas": "italik",
+     "nama": "Sudut italik huruf lain daripada kad",
+     "imej": 2,
+     "gagal": 0,
+     "design": [
+      "K22c"
+     ],
+     "cadangan": null,
+     "cadangan_teks": "Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna"
+    }
+   ],
+   "ubahan_dicuba": 13,
    "suka_imej": [],
    "tindakan": [
     {
-     "jenis": "tiada",
-     "teks": "Tiada tindakan: tiada cacat berulang pada aturan semasa"
+     "jenis": "habis",
+     "teks": "Cacat 'Sudut italik huruf lain daripada kad': Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna"
     }
    ]
   },
@@ -183,26 +211,34 @@
      "suka": 0,
      "tolak": 0,
      "design": 34
+    },
+    "r3": {
+     "imej": 6,
+     "lulus": 5,
+     "pct": 83,
+     "suka": 0,
+     "tolak": 0,
+     "design": 2
     }
    },
    "semasa": {
-    "imej": 0,
-    "lulus": 0,
-    "pct": null,
+    "imej": 6,
+    "lulus": 5,
+    "pct": 83,
     "suka": 0,
     "tolak": 0,
-    "design": 0
+    "design": 2
    },
    "semua": {
-    "imej": 182,
-    "lulus": 127,
+    "imej": 188,
+    "lulus": 132,
     "pct": 70,
     "suka": 0,
     "tolak": 0,
     "design": 54
    },
    "berulang": [],
-   "ubahan_dicuba": 11,
+   "ubahan_dicuba": 12,
    "suka_imej": [],
    "tindakan": [
     {
@@ -243,8 +279,8 @@
      "design": 1
     },
     "r1": {
-     "imej": 98,
-     "lulus": 88,
+     "imej": 104,
+     "lulus": 94,
      "pct": 90,
      "suka": 0,
      "tolak": 0,
@@ -252,17 +288,17 @@
     }
    },
    "semasa": {
-    "imej": 98,
-    "lulus": 88,
+    "imej": 104,
+    "lulus": 94,
     "pct": 90,
     "suka": 0,
     "tolak": 0,
     "design": 35
    },
    "semua": {
-    "imej": 146,
-    "lulus": 102,
-    "pct": 70,
+    "imej": 152,
+    "lulus": 108,
+    "pct": 71,
     "suka": 0,
     "tolak": 0,
     "design": 55
@@ -344,9 +380,20 @@
      ],
      "cadangan": "hiasan_kedudukan",
      "cadangan_teks": "Nyatakan kedudukan hiasan (kiri dan kanan, di luar label)"
+    },
+    {
+     "kelas": "italik",
+     "nama": "Sudut italik huruf lain daripada kad",
+     "imej": 2,
+     "gagal": 0,
+     "design": [
+      "K50k"
+     ],
+     "cadangan": null,
+     "cadangan_teks": "Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna"
     }
    ],
-   "ubahan_dicuba": 3,
+   "ubahan_dicuba": 4,
    "suka_imej": [],
    "tindakan": [
     {
@@ -377,31 +424,52 @@
      "suka": 0,
      "tolak": 0,
      "design": 34
+    },
+    "r2": {
+     "imej": 6,
+     "lulus": 6,
+     "pct": 100,
+     "suka": 0,
+     "tolak": 0,
+     "design": 2
     }
    },
    "semasa": {
-    "imej": 0,
-    "lulus": 0,
-    "pct": null,
+    "imej": 6,
+    "lulus": 6,
+    "pct": 100,
     "suka": 0,
     "tolak": 0,
-    "design": 0
+    "design": 2
    },
    "semua": {
-    "imej": 111,
-    "lulus": 95,
+    "imej": 117,
+    "lulus": 101,
     "pct": 86,
     "suka": 0,
     "tolak": 0,
     "design": 34
    },
-   "berulang": [],
-   "ubahan_dicuba": 4,
+   "berulang": [
+    {
+     "kelas": "italik",
+     "nama": "Sudut italik huruf lain daripada kad",
+     "imej": 6,
+     "gagal": 0,
+     "design": [
+      "K22c",
+      "K50k"
+     ],
+     "cadangan": null,
+     "cadangan_teks": "Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna"
+    }
+   ],
+   "ubahan_dicuba": 5,
    "suka_imej": [],
    "tindakan": [
     {
-     "jenis": "tiada",
-     "teks": "Tiada tindakan: tiada cacat berulang pada aturan semasa"
+     "jenis": "habis",
+     "teks": "Cacat 'Sudut italik huruf lain daripada kad': Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna"
     }
    ]
   },

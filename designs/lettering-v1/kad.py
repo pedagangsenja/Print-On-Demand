@@ -923,7 +923,7 @@ BLOK = {
     "K22": dict(
         medium="script lettering quote poster", gaya="hand-lettered", latar_warna="solid black", latar_isi=None,
         tepi="crisp clean edges", bentuk="one tight block with one word on each line",
-        condong="sits almost level while every letter leans to the right like fast italic handwriting",  # 29 Nov 2026: dahulu "rises slightly toward the right"; rujukan tilt 1.9, italik 15.8
+        condong="rises slightly toward the right",  # 29 Nov 2026: teks italik diuji (v12-cpu-italik) dan KALAH; dikembalikan
         sentuh="interlock", margin="moderate black margins",
         huruf={"utama": dict(penuh="very large bold connected brush script with thick and thin strokes and a big looping capital",
                              ringkas="bold connected brush script"),
@@ -1742,7 +1742,7 @@ BLOK.update({
     "K50": dict(
         medium="brush script quote poster", gaya="hand-lettered", latar_warna="solid black", latar_isi=None,
         tepi="crisp clean edges", bentuk="one tight block of staggered lines",
-        condong="sits almost level while every letter leans to the right like fast italic handwriting",  # 29 Nov 2026: dahulu None; rujukan tilt 1.9, italik 15.8
+        condong=None,  # 29 Nov 2026: teks italik diuji (v12-cpu-italik) dan KALAH; dikembalikan
         sentuh="nest closely",
         margin="wide empty black margins",
         huruf={"utama": dict(penuh="very large heavy bold brush script with a big swash capital",

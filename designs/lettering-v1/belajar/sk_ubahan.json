@@ -433,5 +433,22 @@
   "tarikh": "2026-11-29",
   "nota": "Jika condong akhir (selepas SK02 + SK04) masih di luar had, SK01 sekali lagi pada ukuran akhir; hasil disimpan hanya jika lebih dekat dengan kad. Uji pada 80 imej berkad condong (folder sementara): 79 sama, 1 baik (klein3 K9B s123 13.4 -> 15.5), 0 rosak. zturbo K22c s123 tidak berubah: ukuran SK05 kekal 0.0 selepas diputar 1.9 (ukuran sudut kecil skrip bersambung tidak stabil).",
   "hasil": "lulus 0/2 -> 1/2, kelas condong 2 -> 1"
+ },
+ {
+  "sk": "SK05",
+  "ubahan": "nyah_ricih",
+  "kelas": "condong",
+  "dari": "SK05 v1.3",
+  "ke": "SK05 v1.3 (tidak dipakai)",
+  "imej": [
+   "v12-cpu-italik/ernie/K50k_s7",
+   "v12-cpu-italik/klein3/K22c_s123",
+   "v12-cpu-italik/zturbo/K22c_s42",
+   "v12-cpu-italik/zturbo/K22c_s7",
+   "v12-cpu-italik/zturbo/K50k_s42"
+  ],
+  "keputusan": "kalah",
+  "tarikh": "2026-11-29",
+  "nota": "Ukur tilt selepas buang ricih italik (putar lurus, nyah ricih, ukur semula). Diuji pada rujukan + ricih 0/10/20: IMG_5840 +20 betul (12.3 -> 1.6) tetapi IMG_5852 +20 rosak (12.1 -> 1.7, sebenar 12.5); ernie K50k s7 13.6 -> 0.0. Tidak stabil; tidak dipakai. Cadangan seterusnya: tilt daripada garis dasar (titik bawah setiap perkataan), bukan unjuran semua dakwat."
  }
 ]

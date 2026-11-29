@@ -1,0 +1,165 @@
+{
+ "nota": "Ujian semakan skew lawan tilt, 29 Nov 2026: teks condong K22 / K50 baharu ('sits almost level while every letter leans to the right like fast italic handwriting'), seed 42 / 7 / 123, 5 model CPU. Semakan mata Claude + SK05 v1.3 italik. Tahap bukti lemah. ok = pintu G1 + G2. Nilai ketiga = id aset dashboard (kosong: pengguna belum pilih A / SNC).",
+ "v12-cpu-italik": {
+  "moss": {
+   "K22c_s42": [
+    true,
+    "",
+    ""
+   ],
+   "K22c_s7": [
+    true,
+    "",
+    ""
+   ],
+   "K22c_s123": [
+    true,
+    "",
+    ""
+   ],
+   "K50k_s42": [
+    true,
+    "",
+    ""
+   ],
+   "K50k_s7": [
+    true,
+    "italik huruf 32.8 lain daripada kad (rujukan 15.8)",
+    ""
+   ],
+   "K50k_s123": [
+    true,
+    "italik huruf 27.2 lain daripada kad (rujukan 15.8)",
+    ""
+   ]
+  },
+  "ernie": {
+   "K22c_s42": [
+    true,
+    "bingkai kelabu nipis di tepi (kelabu, SK04)",
+    ""
+   ],
+   "K22c_s7": [
+    false,
+    "garis tambahan: bingkai putih tebal di tepi poster",
+    ""
+   ],
+   "K22c_s123": [
+    true,
+    "",
+    ""
+   ],
+   "K50k_s42": [
+    true,
+    "",
+    ""
+   ],
+   "K50k_s7": [
+    true,
+    "italik huruf 28.8 lain daripada kad (rujukan 15.8)",
+    ""
+   ],
+   "K50k_s123": [
+    true,
+    "",
+    ""
+   ]
+  },
+  "klein3": {
+   "K22c_s42": [
+    true,
+    "italik huruf 35.8 lain daripada kad (rujukan 15.8)",
+    ""
+   ],
+   "K22c_s7": [
+    true,
+    "italik huruf 30.4 lain daripada kad (rujukan 15.8)",
+    ""
+   ],
+   "K22c_s123": [
+    true,
+    "latar kelabu bergradien (kelabu, SK04); italik huruf 34.2 lain daripada kad (rujukan 15.8)",
+    ""
+   ],
+   "K50k_s42": [
+    true,
+    "italik huruf 32.0 lain daripada kad (rujukan 15.8)",
+    ""
+   ],
+   "K50k_s7": [
+    true,
+    "italik huruf 36.0 lain daripada kad (rujukan 15.8)",
+    ""
+   ],
+   "K50k_s123": [
+    true,
+    "italik huruf 31.2 lain daripada kad (rujukan 15.8)",
+    ""
+   ]
+  },
+  "zturbo": {
+   "K22c_s42": [
+    true,
+    "italik huruf 26.2 lain daripada kad (rujukan 15.8)",
+    ""
+   ],
+   "K22c_s7": [
+    true,
+    "italik huruf 27.2 lain daripada kad (rujukan 15.8)",
+    ""
+   ],
+   "K22c_s123": [
+    true,
+    "",
+    ""
+   ],
+   "K50k_s42": [
+    true,
+    "",
+    ""
+   ],
+   "K50k_s7": [
+    false,
+    "titik tambahan selepas 'ground'",
+    ""
+   ],
+   "K50k_s123": [
+    true,
+    "",
+    ""
+   ]
+  },
+  "klein4b": {
+   "K22c_s42": [
+    false,
+    "'Your' meragukan: r dilukis seperti x (Youx)",
+    ""
+   ],
+   "K22c_s7": [
+    true,
+    "",
+    ""
+   ],
+   "K22c_s123": [
+    true,
+    "",
+    ""
+   ],
+   "K50k_s42": [
+    true,
+    "",
+    ""
+   ],
+   "K50k_s7": [
+    true,
+    "",
+    ""
+   ],
+   "K50k_s123": [
+    true,
+    "",
+    ""
+   ]
+  }
+ }
+}

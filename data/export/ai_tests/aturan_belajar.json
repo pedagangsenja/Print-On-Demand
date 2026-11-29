@@ -5,16 +5,16 @@
   "bahagian": "3.4",
   "rev": "r4",
   "status": "diuji: K3H, CPU, 3 seed; r2 hiasan_kedudukan (K3K); r3 dua_kata_sebaris: K4q + K8G 2/6 -> 3/6; r4 = r3 + TUKAR K43i (exciting-sagan tukar_peranan 0/3 -> 2/3)",
-  "imej": 156,
-  "imej_semasa": 0,
-  "lulus_semasa": 0,
-  "pct_semasa": null,
+  "imej": 162,
+  "imej_semasa": 6,
+  "lulus_semasa": 5,
+  "pct_semasa": 83,
   "suka": 0,
   "tolak": 0,
   "cacat_berulang": "-",
   "tindakan": "Tiada tindakan: tiada cacat berulang pada aturan semasa",
-  "ubahan_dicuba": 8,
-  "tarikh": "2026-11-28"
+  "ubahan_dicuba": 9,
+  "tarikh": "2026-11-29"
  },
  {
   "model": "zturbo",
@@ -22,16 +22,16 @@
   "bahagian": "3.5",
   "rev": "r2",
   "status": "diuji: K3H, CPU, 3 seed; r2 had_positif menang K16C / K17Z",
-  "imej": 162,
-  "imej_semasa": 0,
-  "lulus_semasa": 0,
-  "pct_semasa": null,
+  "imej": 168,
+  "imej_semasa": 6,
+  "lulus_semasa": 5,
+  "pct_semasa": 83,
   "suka": 0,
   "tolak": 0,
-  "cacat_berulang": "-",
-  "tindakan": "Tiada tindakan: tiada cacat berulang pada aturan semasa",
-  "ubahan_dicuba": 12,
-  "tarikh": "2026-11-28"
+  "cacat_berulang": "Sudut italik huruf lain daripada kad (2 imej, 1 design)",
+  "tindakan": "Cacat 'Sudut italik huruf lain daripada kad': Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna",
+  "ubahan_dicuba": 13,
+  "tarikh": "2026-11-29"
  },
  {
   "model": "ernie",
@@ -39,16 +39,16 @@
   "bahagian": "3.6",
   "rev": "r3",
   "status": "diuji: K3H, CPU, 3 seed; r2 ketebalan huruf (sleepy-edison, K7M + K8G) + hiasan_tepat (lucid-galileo, K14X) = r3; gabungan belum diuji bersama",
-  "imej": 182,
-  "imej_semasa": 0,
-  "lulus_semasa": 0,
-  "pct_semasa": null,
+  "imej": 188,
+  "imej_semasa": 6,
+  "lulus_semasa": 5,
+  "pct_semasa": 83,
   "suka": 0,
   "tolak": 0,
   "cacat_berulang": "-",
   "tindakan": "Tiada tindakan: tiada cacat berulang pada aturan semasa",
-  "ubahan_dicuba": 11,
-  "tarikh": "2026-11-28"
+  "ubahan_dicuba": 12,
+  "tarikh": "2026-11-29"
  },
  {
   "model": "moss",
@@ -56,16 +56,16 @@
   "bahagian": "3.7",
   "rev": "r1",
   "status": "diuji: K3H, CPU, 3 seed",
-  "imej": 146,
-  "imej_semasa": 98,
-  "lulus_semasa": 88,
+  "imej": 152,
+  "imej_semasa": 104,
+  "lulus_semasa": 94,
   "pct_semasa": 90,
   "suka": 0,
   "tolak": 0,
-  "cacat_berulang": "Perkataan salah eja, rosak, atau huruf besar / kecil salah (6 imej, 2 design); Teks rawak, label atau tanda baca tambahan (3 imej, 1 design); Cacat lain (tiada kelas) (9 imej, 5 design); Bentuk huruf atau saiz label lain daripada kad (15 imej, 7 design); Hiasan yang tidak diminta (3 imej, 1 design); Hiasan di tempat salah (2 imej, 1 design)",
+  "cacat_berulang": "Perkataan salah eja, rosak, atau huruf besar / kecil salah (6 imej, 2 design); Teks rawak, label atau tanda baca tambahan (3 imej, 1 design); Cacat lain (tiada kelas) (9 imej, 5 design); Bentuk huruf atau saiz label lain daripada kad (15 imej, 7 design); Hiasan yang tidak diminta (3 imej, 1 design); Hiasan di tempat salah (2 imej, 1 design); Sudut italik huruf lain daripada kad (2 imej, 1 design)",
   "tindakan": "Cacat 'Perkataan salah eja, rosak, atau huruf besar / kecil salah': Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna",
-  "ubahan_dicuba": 3,
-  "tarikh": "2026-11-28"
+  "ubahan_dicuba": 4,
+  "tarikh": "2026-11-29"
  },
  {
   "model": "klein3",
@@ -73,16 +73,16 @@
   "bahagian": "3.8",
   "rev": "r2",
   "status": "lulus kelayakan: 9/9 lawan rangka am 6/9, CPU; lesen diterima 27 Nov 2026; r2 hiasan_kedudukan menang K14X",
-  "imej": 111,
-  "imej_semasa": 0,
-  "lulus_semasa": 0,
-  "pct_semasa": null,
+  "imej": 117,
+  "imej_semasa": 6,
+  "lulus_semasa": 6,
+  "pct_semasa": 100,
   "suka": 0,
   "tolak": 0,
-  "cacat_berulang": "-",
-  "tindakan": "Tiada tindakan: tiada cacat berulang pada aturan semasa",
-  "ubahan_dicuba": 4,
-  "tarikh": "2026-11-28"
+  "cacat_berulang": "Sudut italik huruf lain daripada kad (6 imej, 2 design)",
+  "tindakan": "Cacat 'Sudut italik huruf lain daripada kad': Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna",
+  "ubahan_dicuba": 5,
+  "tarikh": "2026-11-29"
  },
  {
   "model": "qwen",
@@ -99,7 +99,7 @@
   "cacat_berulang": "-",
   "tindakan": "Belum diuji: ujian kelayakan (rangka am lawan aturan r0; kad sama; seed 42, 7, 123; perlu izin jana)",
   "ubahan_dicuba": 0,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  },
  {
   "model": "glm",
@@ -116,6 +116,6 @@
   "cacat_berulang": "-",
   "tindakan": "Belum diuji: ujian kelayakan (rangka am lawan aturan r0; kad sama; seed 42, 7, 123; perlu izin jana)",
   "ubahan_dicuba": 0,
-  "tarikh": "2026-11-28"
+  "tarikh": "2026-11-29"
  }
 ]

@@ -1,8 +1,8 @@
 {
  "versi": "s1 (27 Nov 2026)",
  "tarikh": "2026-11-29",
- "baris": 4970,
- "imej": 470,
+ "baris": 5107,
+ "imej": 497,
  "kad_dipakai": [
   "K10",
   "K11",
@@ -46,7 +46,7 @@
    "nama": "condong",
    "fail": "SK01_condong.py",
    "langkah": "5b",
-   "versi": "5b v1.5 (29 Nov 2026)",
+   "versi": "5b v1.6 (29 Nov 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 74,
@@ -87,12 +87,20 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.6 (29 Nov 2026)": {
+     "imej": 24,
+     "lulus": 19,
+     "cacat": 5,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
-    "imej": 2,
-    "lulus": 1,
-    "cacat": 1,
+    "imej": 24,
+    "lulus": 19,
+    "cacat": 5,
     "input_rosak": 0,
     "belum": 0,
     "tolak": 0
@@ -102,9 +110,13 @@
      "kelas": "condong",
      "nama": "Sudut condong lain daripada kad",
      "imej": [
-      "v12-cpu-ref6/zturbo/K22c_s123"
+      "v12-cpu-italik/ernie/K50k_s7",
+      "v12-cpu-italik/klein3/K22c_s123",
+      "v12-cpu-italik/zturbo/K22c_s42",
+      "v12-cpu-italik/zturbo/K22c_s7",
+      "v12-cpu-italik/zturbo/K50k_s42"
      ],
-     "n": 1,
+     "n": 5,
      "kalah": []
     }
    ],
@@ -112,8 +124,9 @@
    "ubahan_dicuba": 2,
    "tindakan": [
     {
-     "jenis": "tiada",
-     "teks": "Tiada tindakan: tiada cacat berulang"
+     "jenis": "baiki",
+     "kelas": "condong",
+     "teks": "BAIKI SK01 bagi cacat 'Sudut condong lain daripada kad' (5 imej: v12-cpu-italik/ernie/K50k_s7, v12-cpu-italik/klein3/K22c_s123, v12-cpu-italik/zturbo/K22c_s42, v12-cpu-italik/zturbo/K22c_s7). Satu ubahan kod, versi naik, catat sk_ubahan.json (cuba), jalan semula pada imej yang sama"
     }
    ]
   },
@@ -122,7 +135,7 @@
    "nama": "ruang tepi",
    "fail": "SK02_ruang_tepi.py",
    "langkah": "5b",
-   "versi": "5b v1.5 (29 Nov 2026)",
+   "versi": "5b v1.6 (29 Nov 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 248,
@@ -163,11 +176,19 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.6 (29 Nov 2026)": {
+     "imej": 12,
+     "lulus": 12,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
-    "imej": 1,
-    "lulus": 1,
+    "imej": 12,
+    "lulus": 12,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -192,7 +213,7 @@
    "nama": "kedudukan",
    "fail": "SK03_kedudukan.py",
    "langkah": "5b",
-   "versi": "5b v1.5 (29 Nov 2026)",
+   "versi": "5b v1.6 (29 Nov 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 54,
@@ -233,11 +254,19 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.6 (29 Nov 2026)": {
+     "imej": 3,
+     "lulus": 3,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
-    "imej": 0,
-    "lulus": 0,
+    "imej": 3,
+    "lulus": 3,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -258,7 +287,7 @@
    "nama": "hitam putih",
    "fail": "SK04_hitam_putih.py",
    "langkah": "5b",
-   "versi": "5b v1.5 (29 Nov 2026)",
+   "versi": "5b v1.6 (29 Nov 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 308,
@@ -299,11 +328,19 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.6 (29 Nov 2026)": {
+     "imej": 26,
+     "lulus": 26,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
-    "imej": 2,
-    "lulus": 2,
+    "imej": 26,
+    "lulus": 26,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -324,7 +361,7 @@
    "nama": "ukur",
    "fail": "SK05_ukur.py",
    "langkah": "1, 5b",
-   "versi": "SK05 v1.2",
+   "versi": "SK05 v1.3",
    "ikut_versi": {},
    "semasa": {
     "imej": 0,
@@ -336,7 +373,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 0,
+   "ubahan_dicuba": 1,
    "tindakan": [
     {
      "jenis": "tiada",
@@ -416,8 +453,8 @@
      "tolak": 0
     },
     "SK06 v1.9 (28 Nov 2026)": {
-     "imej": 196,
-     "lulus": 177,
+     "imej": 203,
+     "lulus": 184,
      "cacat": 19,
      "input_rosak": 0,
      "belum": 0,
@@ -425,8 +462,8 @@
     }
    },
    "semasa": {
-    "imej": 196,
-    "lulus": 177,
+    "imej": 203,
+    "lulus": 184,
     "cacat": 19,
     "input_rosak": 0,
     "belum": 0,
@@ -507,8 +544,8 @@
      "tolak": 0
     },
     "SK07 v1.3 (27 Nov 2026)": {
-     "imej": 191,
-     "lulus": 191,
+     "imej": 213,
+     "lulus": 213,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -516,8 +553,8 @@
     }
    },
    "semasa": {
-    "imej": 191,
-    "lulus": 191,
+    "imej": 213,
+    "lulus": 213,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
