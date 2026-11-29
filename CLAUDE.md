@@ -8,7 +8,7 @@ Fail ini dimuat dalam setiap chat; kekalkan ringkas. **SEMUA peraturan dalam fai
 3. **Jawapan pendek, Bahasa Melayu mudah, perkataan biasa.** Jika tidak faham kehendak pengguna, TANYA soalan pendek — jangan teka.
 4. **Jadual di jawapan TERAKHIR sahaja:** SATU jadual tiga lajur **Selesai** · **Tertangguh** (sebab ringkas) · **Perlu keputusan anda** (ya/tidak atau pilihan, dengan cadangan); "–" jika tiada. Jawapan perantaraan tanpa jadual. Keputusan hanya diletak dalam jadual itu.
 5. **Selepas SETIAP kali jana imej AI (peraturan penting, 24 Nov 2026):** terus di bawah jadual hasil, TANYA pengguna dahulu untuk SEMUA imej batch itu — jangan simpan sebelum dijawab:
-   **A** = simpan di tab **AI Image Test** dashboard (dataset `image_log`), atau
+   **A** = simpan di tab **AI Image Test** dashboard (dataset `ai_all`; setiap baris baharu WAJIB ada `tarikh` + `masa` jana, HH:MM waktu Malaysia — paparan susun terbaru di atas), atau
    **SNC** = daftar di tab **Daftar S/C**: gaya **S** (stor `data/gaya/items`) + warna **C** (stor `data/warna/items`).
    Pengguna padam sendiri yang tidak mahu dalam Daftar S/C. Tujuan: design bagus tidak hilang.
 
