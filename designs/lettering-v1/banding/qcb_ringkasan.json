@@ -1,16 +1,16 @@
 {
  "versi": "SK10_ringkas v1.0",
  "tarikh": "2026-11-28",
- "imej": 388,
+ "imej": 392,
  "gabungan_kad_model": 137,
  "nota": "Calon ubahan daripada QC B (ciri gagal berulang lawan gambar upload). Calon sahaja; ukuran_lemah = ciri yang ujian 384 imej tunjuk lemah sebagai ukuran. Dikira daripada imej betul/ sedia ada.",
  "ringkasan": {
-  "calon": 112,
-  "kad": 49,
-  "model": 53,
+  "calon": 111,
+  "kad": 47,
+  "model": 54,
   "skrip": 10,
   "ukuran_lemah": 42,
-  "kad_ukuran_kuat": 10
+  "kad_ukuran_kuat": 8
  },
  "calon": [
   {
@@ -66,41 +66,21 @@
   },
   {
    "kad": "K20",
-   "ciri": "condong_huruf_utama",
+   "ciri": "saiz_sokongan",
    "jenis": "kad",
    "model_gagal": [
-    "ernie",
     "klein3",
     "klein4b",
     "moss",
     "zturbo"
    ],
    "bil_model": 5,
-   "dapat": "tegak",
-   "sasaran": "condong",
-   "frasa_sasaran": "leaning to the right",
+   "dapat": "sama besar",
+   "sasaran": "lebih tinggi",
+   "frasa_sasaran": "very large and taller than the main lines",
    "kekuatan": "kuat",
    "ukuran_lemah": false,
-   "tindakan": "ubah frasa kad K20: condong_huruf_utama -> leaning to the right"
-  },
-  {
-   "kad": "K20",
-   "ciri": "kontras_strok",
-   "jenis": "kad",
-   "model_gagal": [
-    "ernie",
-    "klein3",
-    "klein4b",
-    "moss",
-    "zturbo"
-   ],
-   "bil_model": 5,
-   "dapat": "kontras tinggi",
-   "sasaran": "kontras sederhana",
-   "frasa_sasaran": "moderate thick-and-thin contrast",
-   "kekuatan": "kuat",
-   "ukuran_lemah": false,
-   "tindakan": "ubah frasa kad K20: kontras_strok -> moderate thick-and-thin contrast"
+   "tindakan": "ubah frasa kad K20: saiz_sokongan -> very large and taller than the main lines"
   },
   {
    "kad": "K21",
@@ -137,12 +117,13 @@
    "tindakan": "ubah frasa kad K22: condong_huruf_utama -> leaning to the right"
   },
   {
-   "kad": "K31",
-   "ciri": "condong_huruf_utama",
+   "kad": "K40",
+   "ciri": "condong_huruf_sokongan",
    "jenis": "kad",
    "model_gagal": [
+    "ernie",
     "klein3",
-    "klein4b",
+    "moss",
     "zturbo"
    ],
    "bil_model": 5,
@@ -151,24 +132,7 @@
    "frasa_sasaran": "slightly slanted to the right",
    "kekuatan": "kuat",
    "ukuran_lemah": false,
-   "tindakan": "ubah frasa kad K31: condong_huruf_utama -> slightly slanted to the right"
-  },
-  {
-   "kad": "K40",
-   "ciri": "condong_huruf_utama",
-   "jenis": "kad",
-   "model_gagal": [
-    "ernie",
-    "klein3",
-    "moss"
-   ],
-   "bil_model": 5,
-   "dapat": "tegak",
-   "sasaran": "condong sedikit",
-   "frasa_sasaran": "slightly slanted to the right",
-   "kekuatan": "kuat",
-   "ukuran_lemah": false,
-   "tindakan": "ubah frasa kad K40: condong_huruf_utama -> slightly slanted to the right"
+   "tindakan": "ubah frasa kad K40: condong_huruf_sokongan -> slightly slanted to the right"
   },
   {
    "kad": "K52",
@@ -264,6 +228,37 @@
    "tindakan": "kad K17: kontras_strok gagal pada zturbo sahaja -> ubah aturan model itu atau tukar model"
   },
   {
+   "kad": "K20",
+   "ciri": "kontras_strok",
+   "jenis": "model",
+   "model_gagal": [
+    "ernie"
+   ],
+   "bil_model": 5,
+   "dapat": "kontras tinggi",
+   "sasaran": "sekata",
+   "frasa_sasaran": "an even stroke width",
+   "kekuatan": "kuat",
+   "ukuran_lemah": false,
+   "tindakan": "kad K20: kontras_strok gagal pada ernie sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K20",
+   "ciri": "condong_huruf_sokongan",
+   "jenis": "model",
+   "model_gagal": [
+    "klein4b",
+    "moss"
+   ],
+   "bil_model": 5,
+   "dapat": "tegak",
+   "sasaran": "condong sedikit",
+   "frasa_sasaran": "slightly slanted to the right",
+   "kekuatan": "kuat",
+   "ukuran_lemah": false,
+   "tindakan": "kad K20: condong_huruf_sokongan gagal pada klein4b, moss sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
    "kad": "K21",
    "ciri": "condong_huruf_utama",
    "jenis": "model",
@@ -280,49 +275,34 @@
   },
   {
    "kad": "K26",
-   "ciri": "condong_huruf_utama",
+   "ciri": "kontras_strok",
    "jenis": "model",
    "model_gagal": [
-    "moss"
+    "ernie"
    ],
    "bil_model": 2,
-   "dapat": "tegak",
-   "sasaran": "condong",
-   "frasa_sasaran": "leaning to the right",
+   "dapat": "kontras tinggi",
+   "sasaran": "sekata",
+   "frasa_sasaran": "an even stroke width",
    "kekuatan": "kuat",
    "ukuran_lemah": false,
-   "tindakan": "kad K26: condong_huruf_utama gagal pada moss sahaja -> ubah aturan model itu atau tukar model"
+   "tindakan": "kad K26: kontras_strok gagal pada ernie sahaja -> ubah aturan model itu atau tukar model"
   },
   {
-   "kad": "K32",
+   "kad": "K31",
    "ciri": "condong_huruf_utama",
-   "jenis": "model",
-   "model_gagal": [
-    "klein3"
-   ],
-   "bil_model": 2,
-   "dapat": "tegak",
-   "sasaran": "condong sedikit",
-   "frasa_sasaran": "slightly slanted to the right",
-   "kekuatan": "kuat",
-   "ukuran_lemah": false,
-   "tindakan": "kad K32: condong_huruf_utama gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
-  },
-  {
-   "kad": "K40",
-   "ciri": "condong_huruf_sokongan",
    "jenis": "model",
    "model_gagal": [
     "klein3",
     "moss"
    ],
    "bil_model": 5,
-   "dapat": "sangat condong",
-   "sasaran": "condong",
-   "frasa_sasaran": "leaning to the right",
+   "dapat": "condong sedikit",
+   "sasaran": "tegak",
+   "frasa_sasaran": "upright",
    "kekuatan": "kuat",
    "ukuran_lemah": false,
-   "tindakan": "kad K40: condong_huruf_sokongan gagal pada klein3, moss sahaja -> ubah aturan model itu atau tukar model"
+   "tindakan": "kad K31: condong_huruf_utama gagal pada klein3, moss sahaja -> ubah aturan model itu atau tukar model"
   },
   {
    "kad": "K40",
@@ -353,21 +333,6 @@
    "kekuatan": "kuat",
    "ukuran_lemah": false,
    "tindakan": "kad K41: penjajaran gagal pada ernie sahaja -> ubah aturan model itu atau tukar model"
-  },
-  {
-   "kad": "K41",
-   "ciri": "condong_huruf_utama",
-   "jenis": "model",
-   "model_gagal": [
-    "moss"
-   ],
-   "bil_model": 3,
-   "dapat": "tegak",
-   "sasaran": "condong sedikit",
-   "frasa_sasaran": "slightly slanted to the right",
-   "kekuatan": "kuat",
-   "ukuran_lemah": false,
-   "tindakan": "kad K41: condong_huruf_utama gagal pada moss sahaja -> ubah aturan model itu atau tukar model"
   },
   {
    "kad": "K42",
@@ -589,6 +554,23 @@
    "kekuatan": "sederhana",
    "ukuran_lemah": false,
    "tindakan": "ubah frasa kad K24: garis_sapuan -> tiada"
+  },
+  {
+   "kad": "K30",
+   "ciri": "jenis_condong",
+   "jenis": "kad",
+   "model_gagal": [
+    "ernie",
+    "klein3",
+    "moss"
+   ],
+   "bil_model": 3,
+   "dapat": "tidak pasti (semua huruf condong)",
+   "sasaran": "putar (tilt)",
+   "frasa_sasaran": null,
+   "kekuatan": "sederhana",
+   "ukuran_lemah": false,
+   "tindakan": "ubah frasa kad K30: jenis_condong -> putar (tilt)"
   },
   {
    "kad": "K30",
@@ -926,21 +908,6 @@
    "tindakan": "kad K22: bentuk_blok gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
   },
   {
-   "kad": "K26",
-   "ciri": "bentuk_blok",
-   "jenis": "model",
-   "model_gagal": [
-    "moss"
-   ],
-   "bil_model": 2,
-   "dapat": "segi empat",
-   "sasaran": "bujur / membulat",
-   "frasa_sasaran": "one tight block with a rounded outline",
-   "kekuatan": "sederhana",
-   "ukuran_lemah": false,
-   "tindakan": "kad K26: bentuk_blok gagal pada moss sahaja -> ubah aturan model itu atau tukar model"
-  },
-  {
    "kad": "K31",
    "ciri": "condong_blok",
    "jenis": "skrip",
@@ -1055,6 +1022,21 @@
    "kekuatan": "sederhana",
    "ukuran_lemah": false,
    "tindakan": "kad K41: bentuk_blok gagal pada ernie sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K41",
+   "ciri": "jenis_condong",
+   "jenis": "model",
+   "model_gagal": [
+    "moss"
+   ],
+   "bil_model": 3,
+   "dapat": "putar (tilt)",
+   "sasaran": "ricih (skew)",
+   "frasa_sasaran": "rises toward the right along slanted baselines while every vertical stroke stays upright, like sheared lettering, not rotated",
+   "kekuatan": "sederhana",
+   "ukuran_lemah": false,
+   "tindakan": "kad K41: jenis_condong gagal pada moss sahaja -> ubah aturan model itu atau tukar model"
   },
   {
    "kad": "K42",
@@ -1291,25 +1273,6 @@
    "kekuatan": "lemah",
    "ukuran_lemah": true,
    "tindakan": "ubah frasa kad K17: tebal_utama -> light"
-  },
-  {
-   "kad": "K20",
-   "ciri": "tepi_strok",
-   "jenis": "kad",
-   "model_gagal": [
-    "ernie",
-    "klein3",
-    "klein4b",
-    "moss",
-    "zturbo"
-   ],
-   "bil_model": 5,
-   "dapat": "licin",
-   "sasaran": "sedikit kasar",
-   "frasa_sasaran": "slightly rough hand-drawn edges",
-   "kekuatan": "lemah",
-   "ukuran_lemah": true,
-   "tindakan": "ubah frasa kad K20: tepi_strok -> slightly rough hand-drawn edges"
   },
   {
    "kad": "K20",
@@ -1732,6 +1695,21 @@
    "kekuatan": "lemah",
    "ukuran_lemah": true,
    "tindakan": "kad K24: hubungan_baris gagal pada moss sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K26",
+   "ciri": "tepi_strok",
+   "jenis": "model",
+   "model_gagal": [
+    "moss"
+   ],
+   "bil_model": 2,
+   "dapat": "sedikit kasar",
+   "sasaran": "licin",
+   "frasa_sasaran": "smooth clean edges",
+   "kekuatan": "lemah",
+   "ukuran_lemah": true,
+   "tindakan": "kad K26: tepi_strok gagal pada moss sahaja -> ubah aturan model itu atau tukar model"
   },
   {
    "kad": "K31",

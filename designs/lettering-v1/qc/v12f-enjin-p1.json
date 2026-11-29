@@ -1,0 +1,29 @@
+{
+ "nota": "Enjin v1.2, K26u pusingan 1 (29 Nov 2026): SATU ubahan = frasa ricih (skew) dalam prompt ('...while every vertical stroke stays upright, like sheared lettering, not rotated'); MOSS dan ERNIE, seed 42 dan 7, CPU. QC A = semakan mata Claude (bukti lemah). Keputusan ubahan: KALAH. Garis dasar imej mentah: ERNIE 4.2 dan 6.6 darjah (pusingan 0: 12.2 dan 8.6), MOSS 2.0 dan 2.0 (pusingan 0: 2.2 dan 2.0), jadi frasa itu tidak menghasilkan ricih; lulus mata 1 / 4 (pusingan 0: 3 / 4). Frasa dibuang; ricih dibuat oleh skrip 5b (SK01 v1.2). Nilai ketiga = id aset dashboard (kosong: menunggu pilihan A atau SNC).",
+ "v12f-enjin-p1": {
+  "ernie": {
+   "K26u_s42": [
+    true,
+    "Ejaan betul; strok tebal licin, hati pejal; hiasan bawah ialah garis nipis berpintal, bukan ekor tebal seperti rujukan",
+    ""
+   ],
+   "K26u_s7": [
+    false,
+    "G2: tanda petikan tambahan di kiri dan kanan 'Raising'. Ejaan huruf betul",
+    ""
+   ]
+  },
+  "moss": {
+   "K26u_s42": [
+    false,
+    "G3: garis luar putih mengelilingi seluruh blok (dilarang kad). Ejaan betul",
+    ""
+   ],
+   "K26u_s7": [
+    false,
+    "G3: garis luar putih mengelilingi seluruh blok (dilarang kad). Ejaan betul",
+    ""
+   ]
+  }
+ }
+}

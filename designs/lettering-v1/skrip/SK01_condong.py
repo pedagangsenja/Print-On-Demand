@@ -24,11 +24,12 @@ HAD_LURUS = 3.0   # kad tiada condong: luruskan ke 0 hanya bila imej condong leb
 
 def matriks(u, ruj, had=asas.HAD):
     """Pulang (matriks 3x3 atau None, catatan). Positif = baris naik ke kanan."""
+    ricih = ruj.get("jenis_condong") == "ricih (skew)"      # ricih: sudut rujukan dipakai walaupun prompt tidak memintanya
     if not ruj["kad_condong"] and ruj["condong_darjah"] is None:
         return None, dict(jalan=False, sebab="kad tiada condong dan tiada sudut rujukan")
     if ruj["condong_darjah"] is None:
         return None, dict(jalan=False, sebab="tiada sudut rujukan (belum diukur daripada upload)")
-    sasaran, h = (ruj["condong_darjah"], had["condong"]) if ruj["kad_condong"] else (0.0, HAD_LURUS)
+    sasaran, h = (ruj["condong_darjah"], had["condong"]) if (ruj["kad_condong"] or ricih) else (0.0, HAD_LURUS)
     beza = round(sasaran - u["condong_darjah"], 1)
     if abs(beza) <= h:
         return None, dict(jalan=False, sebab=f"dalam had: beza {beza} darjah")

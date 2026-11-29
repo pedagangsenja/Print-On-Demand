@@ -717,6 +717,14 @@
 {"sk": "SK01", "versi": "5b v1.5 (28 Nov 2026)", "imej": "v12f-enjin/ernie/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.5 (28 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s42", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.5 (28 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin-p1/ernie/K26u_s42", "larian": "v12f-enjin-p1", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin-p1/ernie/K26u_s7", "larian": "v12f-enjin-p1", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin-p1/moss/K26u_s42", "larian": "v12f-enjin-p1", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin-p1/moss/K26u_s7", "larian": "v12f-enjin-p1", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin/ernie/K26u_s42", "larian": "v12f-enjin", "kad": "K26", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin/ernie/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s42", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/ernie/K24T_s42", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/ernie/K24T_s7", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/moss/K24T_s42", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": false, "gagal": [], "amaran": []}
@@ -1436,6 +1444,14 @@
 {"sk": "SK02", "versi": "5b v1.5 (28 Nov 2026)", "imej": "v12f-enjin/ernie/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.5 (28 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s42", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.5 (28 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin-p1/ernie/K26u_s42", "larian": "v12f-enjin-p1", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin-p1/ernie/K26u_s7", "larian": "v12f-enjin-p1", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin-p1/moss/K26u_s42", "larian": "v12f-enjin-p1", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin-p1/moss/K26u_s7", "larian": "v12f-enjin-p1", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin/ernie/K26u_s42", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin/ernie/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s42", "larian": "v12f-enjin", "kad": "K26", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/ernie/K24T_s42", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/ernie/K24T_s7", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/moss/K24T_s42", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": false, "gagal": [], "amaran": []}
@@ -2155,6 +2171,14 @@
 {"sk": "SK03", "versi": "5b v1.5 (28 Nov 2026)", "imej": "v12f-enjin/ernie/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.5 (28 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s42", "larian": "v12f-enjin", "kad": "K26", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.5 (28 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin-p1/ernie/K26u_s42", "larian": "v12f-enjin-p1", "kad": "K26", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin-p1/ernie/K26u_s7", "larian": "v12f-enjin-p1", "kad": "K26", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin-p1/moss/K26u_s42", "larian": "v12f-enjin-p1", "kad": "K26", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin-p1/moss/K26u_s7", "larian": "v12f-enjin-p1", "kad": "K26", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin/ernie/K26u_s42", "larian": "v12f-enjin", "kad": "K26", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin/ernie/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s42", "larian": "v12f-enjin", "kad": "K26", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/ernie/K24T_s42", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/ernie/K24T_s7", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/moss/K24T_s42", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": false, "gagal": [], "amaran": []}
@@ -2874,6 +2898,14 @@
 {"sk": "SK04", "versi": "5b v1.5 (28 Nov 2026)", "imej": "v12f-enjin/ernie/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.5 (28 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s42", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.5 (28 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin-p1/ernie/K26u_s42", "larian": "v12f-enjin-p1", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin-p1/ernie/K26u_s7", "larian": "v12f-enjin-p1", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin-p1/moss/K26u_s42", "larian": "v12f-enjin-p1", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin-p1/moss/K26u_s7", "larian": "v12f-enjin-p1", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin/ernie/K26u_s42", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin/ernie/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s42", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK06", "versi": "SK06 v1 (27 Nov 2026)", "imej": "v12-cpu/K3K_klein3_s42", "larian": "v12-cpu", "kad": "", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK06", "versi": "SK06 v1 (27 Nov 2026)", "imej": "v12-cpu/K3K_moss_s42", "larian": "v12-cpu", "kad": "", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK06", "versi": "SK06 v1 (27 Nov 2026)", "imej": "v12-cpu/K7M_klein3_s7", "larian": "v12-cpu", "kad": "", "jalan": true, "gagal": [], "amaran": []}

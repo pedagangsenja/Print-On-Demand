@@ -1,7 +1,7 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
  "tarikh": "2026-11-29",
- "imej": 803,
+ "imej": 807,
  "suka": 0,
  "tolak": 0,
  "model": {
@@ -185,25 +185,25 @@
      "design": 34
     },
     "r3": {
-     "imej": 2,
-     "lulus": 2,
-     "pct": 100,
+     "imej": 4,
+     "lulus": 3,
+     "pct": 75,
      "suka": 0,
      "tolak": 0,
      "design": 1
     }
    },
    "semasa": {
-    "imej": 2,
-    "lulus": 2,
-    "pct": 100,
+    "imej": 4,
+    "lulus": 3,
+    "pct": 75,
     "suka": 0,
     "tolak": 0,
     "design": 1
    },
    "semua": {
-    "imej": 184,
-    "lulus": 129,
+    "imej": 186,
+    "lulus": 130,
     "pct": 70,
     "suka": 0,
     "tolak": 0,
@@ -213,7 +213,7 @@
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 2,
+     "imej": 3,
      "gagal": 0,
      "design": [
       "K26u"
@@ -263,26 +263,26 @@
      "design": 1
     },
     "r1": {
-     "imej": 100,
+     "imej": 102,
      "lulus": 89,
-     "pct": 89,
+     "pct": 87,
      "suka": 0,
      "tolak": 0,
      "design": 36
     }
    },
    "semasa": {
-    "imej": 100,
+    "imej": 102,
     "lulus": 89,
-    "pct": 89,
+    "pct": 87,
     "suka": 0,
     "tolak": 0,
     "design": 36
    },
    "semua": {
-    "imej": 148,
+    "imej": 150,
     "lulus": 103,
-    "pct": 70,
+    "pct": 69,
     "suka": 0,
     "tolak": 0,
     "design": 56
@@ -301,21 +301,10 @@
      "cadangan_teks": "Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna"
     },
     {
-     "kelas": "rawak",
-     "nama": "Teks rawak, label atau tanda baca tambahan",
-     "imej": 3,
-     "gagal": 3,
-     "design": [
-      "K32S"
-     ],
-     "cadangan": "had_positif",
-     "cadangan_teks": "Buang perkataan berisiko daripada ayat had (label, logo, signature, watermark); tulis had sebagai ayat positif"
-    },
-    {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 11,
-     "gagal": 2,
+     "imej": 13,
+     "gagal": 4,
      "design": [
       "K23f",
       "K24t",
@@ -326,6 +315,17 @@
      ],
      "cadangan": null,
      "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
+    },
+    {
+     "kelas": "rawak",
+     "nama": "Teks rawak, label atau tanda baca tambahan",
+     "imej": 3,
+     "gagal": 3,
+     "design": [
+      "K32S"
+     ],
+     "cadangan": "had_positif",
+     "cadangan_teks": "Buang perkataan berisiko daripada ayat had (label, logo, signature, watermark); tulis had sebagai ayat positif"
     },
     {
      "kelas": "bentuk",

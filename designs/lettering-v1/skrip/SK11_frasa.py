@@ -266,7 +266,10 @@ def draf_kad(r):
     blok = dict(
         medium="lettering quote poster", gaya="hand-lettered", latar_warna="solid black", latar_isi=None,
         tepi=f("tepi_strok"), bentuk=f("bentuk_blok") or "one tight block",
-        condong=(KATEGORI["jenis_condong"]["frasa"]["ricih (skew)"] if s.get("jenis_condong") == "ricih (skew)" else f("condong_blok")),
+        # Ricih (skew) TIDAK diminta dalam prompt: ujian 29 Nov 2026 (K26u pusingan 1) menunjukkan frasa ricih tidak
+        # menghasilkan ricih (MOSS 2 darjah, ERNIE 4-7 darjah) dan 3 daripada 4 imej gagal mata (garis luar, tanda petikan).
+        # Model menjana mendatar; skrip 5b (SK01 v1.2) yang membuat ricih mengikut sudut rujukan.
+        condong=(None if s.get("jenis_condong") == "ricih (skew)" else f("condong_blok")),
         sentuh=f("hubungan_baris") or "sit close together", margin="wide empty black margins", huruf=huruf,
         tertinggi=None, hierarki=hier, hiasan=None, sisi=None, hiasan_kotak=[],
         tiada=["other colors", "outline", "shadow"], ada="solid white strokes on a clean black background",

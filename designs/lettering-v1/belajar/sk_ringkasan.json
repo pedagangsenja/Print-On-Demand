@@ -1,8 +1,8 @@
 {
  "versi": "s1 (27 Nov 2026)",
  "tarikh": "2026-11-29",
- "baris": 3464,
- "imej": 484,
+ "baris": 3496,
+ "imej": 488,
  "kad_dipakai": [
   "K10",
   "K11",
@@ -48,7 +48,7 @@
    "nama": "condong",
    "fail": "SK01_condong.py",
    "langkah": "5b",
-   "versi": "5b v1.5 (28 Nov 2026)",
+   "versi": "5b v1.6 (29 Nov 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 74,
@@ -81,11 +81,19 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.6 (29 Nov 2026)": {
+     "imej": 7,
+     "lulus": 7,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
-    "imej": 8,
-    "lulus": 8,
+    "imej": 7,
+    "lulus": 7,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -106,7 +114,7 @@
    "nama": "ruang tepi",
    "fail": "SK02_ruang_tepi.py",
    "langkah": "5b",
-   "versi": "5b v1.5 (28 Nov 2026)",
+   "versi": "5b v1.6 (29 Nov 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 248,
@@ -139,11 +147,19 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.6 (29 Nov 2026)": {
+     "imej": 6,
+     "lulus": 6,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
-    "imej": 8,
-    "lulus": 8,
+    "imej": 6,
+    "lulus": 6,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -153,6 +169,10 @@
    "calon": [],
    "ubahan_dicuba": 3,
    "tindakan": [
+    {
+     "jenis": "ukur",
+     "teks": "Kad K26 tiada rujukan ruang tepi: ukur SK05 pada IMG_5845"
+    },
     {
      "jenis": "ukur",
      "teks": "Kad K42 tiada rujukan ruang tepi: ukur SK05 pada IMG_5761"
@@ -168,7 +188,7 @@
    "nama": "kedudukan",
    "fail": "SK03_kedudukan.py",
    "langkah": "5b",
-   "versi": "5b v1.5 (28 Nov 2026)",
+   "versi": "5b v1.6 (29 Nov 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 54,
@@ -201,11 +221,19 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.6 (29 Nov 2026)": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
-    "imej": 5,
-    "lulus": 5,
+    "imej": 0,
+    "lulus": 0,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -226,7 +254,7 @@
    "nama": "hitam putih",
    "fail": "SK04_hitam_putih.py",
    "langkah": "5b",
-   "versi": "5b v1.5 (28 Nov 2026)",
+   "versi": "5b v1.6 (29 Nov 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 308,
@@ -259,11 +287,19 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.6 (29 Nov 2026)": {
+     "imej": 8,
+     "lulus": 8,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
-    "imej": 11,
-    "lulus": 11,
+    "imej": 8,
+    "lulus": 8,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -493,7 +529,7 @@
    "nama": "decode",
    "fail": "SK09_decode.py",
    "langkah": "?",
-   "versi": "SK09 v1.3",
+   "versi": "SK09 v1.4",
    "ikut_versi": {},
    "semasa": {
     "imej": 0,
