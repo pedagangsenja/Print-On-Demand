@@ -1,0 +1,237 @@
+{
+ "versi": "kamus v1.0",
+ "model": [
+  "moss",
+  "ernie",
+  "klein3"
+ ],
+ "ringkas": {
+  "moss": {
+   "boleh": 7,
+   "anggaran": 0,
+   "tidak": 3,
+   "jumlah": 10
+  },
+  "ernie": {
+   "boleh": 8,
+   "anggaran": 0,
+   "tidak": 2,
+   "jumlah": 10
+  },
+  "klein3": {
+   "boleh": 8,
+   "anggaran": 0,
+   "tidak": 2,
+   "jumlah": 10
+  }
+ },
+ "item": [
+  {
+   "kumpulan": "susunan",
+   "kod": "SD",
+   "nama": "skrip dominan (beberapa kata skrip besar)",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "49 / 64 imej lulus",
+    "ernie": "78 / 97 imej lulus",
+    "klein3": "57 / 62 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "SKR",
+   "nama": "skrip berus",
+   "pada": [
+    "Stop",
+    "thinking",
+    "Start",
+    "Doing"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "41 / 46 imej lulus",
+    "ernie": "48 / 60 imej lulus",
+    "klein3": "47 / 47 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "NKT",
+   "nama": "naik ke kanan (ricih atau putar tidak pasti: skrip)",
+   "pada": [
+    "Stop",
+    "thinking",
+    "Start",
+    "Doing"
+   ],
+   "laluan": "skrip",
+   "sampai_draf": null,
+   "status": {
+    "moss": "skrip 5b",
+    "ernie": "skrip 5b",
+    "klein3": "skrip 5b"
+   },
+   "bukti": {
+    "moss": "ikut jenis condong blok",
+    "ernie": "ikut jenis condong blok",
+    "klein3": "ikut jenis condong blok"
+   }
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "TS",
+   "nama": "garis dasar tidak sekata (melantun)",
+   "pada": [
+    "Stop",
+    "thinking",
+    "Start",
+    "Doing"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "lemah",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "5 / 11 imej lulus",
+    "ernie": "14 / 14 imej lulus",
+    "klein3": "8 / 11 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "IT",
+   "nama": "huruf italik (condong ke kanan)",
+   "pada": [
+    "Stop",
+    "thinking",
+    "Start",
+    "Doing"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "18 / 23 imej lulus",
+    "ernie": "19 / 26 imej lulus",
+    "klein3": "18 / 18 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "SWS",
+   "nama": "swash / ekor huruf panjang",
+   "pada": [
+    "bawah"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "28 / 37 imej lulus",
+    "ernie": "45 / 50 imej lulus",
+    "klein3": "34 / 37 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "FLR",
+   "nama": "flourish berhias",
+   "pada": [
+    "sekeliling"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": false,
+   "status": {
+    "moss": "HILANG",
+    "ernie": "HILANG",
+    "klein3": "HILANG"
+   },
+   "bukti": {
+    "moss": "frasa tidak sampai ke draf kad",
+    "ernie": "frasa tidak sampai ke draf kad",
+    "klein3": "frasa tidak sampai ke draf kad"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "TTK",
+   "nama": "titik / bintik",
+   "pada": [
+    "sekeliling"
+   ],
+   "laluan": "belum",
+   "sampai_draf": null,
+   "status": {
+    "moss": "belum",
+    "ernie": "belum",
+    "klein3": "belum"
+   },
+   "bukti": {
+    "moss": "sisi",
+    "ernie": "sisi",
+    "klein3": "sisi"
+   }
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "RATA",
+   "nama": "rata (tiada kesan)",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "93 / 108 imej lulus",
+    "ernie": "124 / 147 imej lulus",
+    "klein3": "99 / 115 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "warna",
+   "kod": "W1",
+   "nama": "satu warna dakwat",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "93 / 108 imej lulus",
+    "ernie": "124 / 147 imej lulus",
+    "klein3": "99 / 115 imej lulus"
+   }
+  }
+ ],
+ "nota": "boleh = teruji atau dibuat skrip 5b; anggaran = masuk prompt sebagai frasa lebih umum; tidak = belum diuji, lemah, belum ada laluan, hilang, atau di luar skop v1.3. Bukti = imej kad yang mengandungi frasa itu lulus QC A, bukan ujian khusus ciri itu: bukti lemah."
+}

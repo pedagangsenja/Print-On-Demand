@@ -1,0 +1,144 @@
+{
+ "nama_gaya": "Skrip berus italik bertindan + swash panjang + bintik percikan",
+ "teks_rujukan": [
+  "Stop",
+  "thinking",
+  "Start",
+  "Doing"
+ ],
+ "kelas_huruf": "empat baris skrip berus tebal licin, condong ke kanan, kontras tebal-nipis kuat; huruf besar S dan D bergelung",
+ "susunan": "empat baris bertindan rapat di tengah, baris bertindih sedikit, blok condong naik ke kanan",
+ "hiasan": [
+  "swash / ekor panjang di bawah 'Start' dan 'Doing'",
+  "garis halus melengkung (flourish nipis) di sekeliling blok",
+  "bintik percikan kecil bertabur"
+ ],
+ "jangan_salin": [
+  "ayat asal",
+  "susun atur tepat",
+  "tandatangan / logo jika ada"
+ ],
+ "nota": "Gambar 750 x 1000 piksel, putih atas hitam. Rujukan gaya sahaja; design orang lain.",
+ "kata": [
+  {
+   "teks": "Stop",
+   "kotak": [
+    30,
+    9,
+    78,
+    31
+   ],
+   "peranan": "utama",
+   "kelas": "skrip berus",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "tidak sekata",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKR",
+    "tambahan": [
+     "IT"
+    ]
+   }
+  },
+  {
+   "teks": "thinking",
+   "kotak": [
+    2,
+    27,
+    94,
+    51
+   ],
+   "peranan": "utama",
+   "kelas": "skrip berus",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "tidak sekata",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKR",
+    "tambahan": [
+     "IT"
+    ]
+   }
+  },
+  {
+   "teks": "Start",
+   "kotak": [
+    32,
+    45,
+    86,
+    63
+   ],
+   "peranan": "utama",
+   "kelas": "skrip berus",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "tidak sekata",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKR",
+    "tambahan": [
+     "IT"
+    ]
+   }
+  },
+  {
+   "teks": "Doing",
+   "kotak": [
+    34,
+    63,
+    84,
+    85
+   ],
+   "peranan": "utama",
+   "kelas": "skrip berus",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "tidak sekata",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKR",
+    "tambahan": [
+     "IT"
+    ]
+   }
+  }
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 SEBELUM decode (semakan bebas).",
+ "resipi": {
+  "susunan": "SD",
+  "hiasan": [
+   {
+    "kod": "SWS",
+    "pada": "bawah"
+   },
+   {
+    "kod": "FLR",
+    "pada": "sekeliling"
+   },
+   {
+    "kod": "TTK",
+    "pada": "sekeliling"
+   }
+  ],
+  "ikon": [],
+  "kesan": [
+   "RATA"
+  ],
+  "warna": "W1",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py)."
+ }
+}
