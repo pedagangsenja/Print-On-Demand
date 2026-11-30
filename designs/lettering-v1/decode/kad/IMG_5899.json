@@ -30,7 +30,7 @@
   },
   "medium": "Hand-lettered quote poster, portrait.",
   "latar": "Solid black background.",
-  "susunan": "Lines stacked in one tight block with a rounded outline; the lines sit close together and overlap slightly.",
+  "susunan": "Lines stacked in one tight block with a rounded overall shape (no drawn border); the lines sit close together and overlap slightly.",
   "huruf": {
    "utama": [
     "title",
@@ -87,7 +87,7 @@
   "latar_warna": "solid black",
   "latar_isi": null,
   "tepi": "smooth clean edges",
-  "bentuk": "one tight block with a rounded outline",
+  "bentuk": "one tight block with a rounded overall shape (no drawn border)",
   "condong": "rises clearly toward the right",
   "sentuh": "sit close together and overlap slightly",
   "margin": "wide empty black margins",
@@ -212,7 +212,7 @@
   "bentuk_blok": {
    "nilai": "bujur / membulat",
    "tong": "bujur / membulat",
-   "frasa": "one tight block with a rounded outline",
+   "frasa": "one tight block with a rounded overall shape (no drawn border)",
    "teras": false,
    "asas": "blok",
    "jadual": "bentuk_blok"
@@ -248,6 +248,7 @@
  },
  "nota": [
   "Draf: frasa daripada angka decode (jadual F1). Semak hiasan dan jenis huruf dengan mata sebelum jadi kad.",
-  "30 Nov 2026: tepi ditukar 'rough textured edges' -> 'smooth clean edges' (keputusan pengguna, gambar rujukan licin); hiasan FLR + TTK ditambah ke frasa hiasan (ujian, belum teruji)."
+  "30 Nov 2026: tepi ditukar 'rough textured edges' -> 'smooth clean edges' (keputusan pengguna, gambar rujukan licin); hiasan FLR + TTK ditambah ke frasa hiasan (ujian, belum teruji).",
+  "30 Nov 2026: 'rounded outline' -> 'rounded overall shape (no drawn border)': PE ERNIE membacanya sebagai garis bingkai."
  ]
 }
