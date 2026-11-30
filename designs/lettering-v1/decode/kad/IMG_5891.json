@@ -122,7 +122,10 @@
    "condong_darjah": 0.0,
    "jenis_condong": "tiada",
    "tepi_upload_pct": 5.2,
-   "sumber": "SK09 v1.6 pada IMG_5891.jpeg"
+   "sumber": "SK05 v1.2 pada IMG_5891 (1024x1536), 30 Nov 2026; baris jenama kecil di bawah tidak termasuk kotak",
+   "tepi_pct": 13.4,
+   "tepi_sisi_pct": 13.5,
+   "tepi_atas_bawah_pct": 14.2
   },
   "ukuran": {
    "utama": [

@@ -1,7 +1,7 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
  "tarikh": "2026-11-30",
- "imej": 836,
+ "imej": 845,
  "suka": 0,
  "tolak": 0,
  "model": {
@@ -185,41 +185,42 @@
      "design": 34
     },
     "r3": {
-     "imej": 13,
-     "lulus": 7,
-     "pct": 54,
+     "imej": 16,
+     "lulus": 10,
+     "pct": 62,
      "suka": 0,
      "tolak": 0,
-     "design": 4
+     "design": 5
     }
    },
    "semasa": {
-    "imej": 13,
-    "lulus": 7,
-    "pct": 54,
+    "imej": 16,
+    "lulus": 10,
+    "pct": 62,
     "suka": 0,
     "tolak": 0,
-    "design": 4
+    "design": 5
    },
    "semua": {
-    "imej": 197,
-    "lulus": 134,
+    "imej": 200,
+    "lulus": 137,
     "pct": 68,
     "suka": 0,
     "tolak": 0,
-    "design": 58
+    "design": 59
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 11,
+     "imej": 14,
      "gagal": 4,
      "design": [
       "K26u",
       "K55d",
       "K55r",
-      "K56w"
+      "K56w",
+      "K58v"
      ],
      "cadangan": null,
      "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
@@ -278,35 +279,35 @@
      "design": 1
     },
     "r1": {
-     "imej": 111,
-     "lulus": 96,
-     "pct": 86,
+     "imej": 114,
+     "lulus": 99,
+     "pct": 87,
      "suka": 0,
      "tolak": 0,
-     "design": 38
+     "design": 39
     }
    },
    "semasa": {
-    "imej": 111,
-    "lulus": 96,
-    "pct": 86,
+    "imej": 114,
+    "lulus": 99,
+    "pct": 87,
     "suka": 0,
     "tolak": 0,
-    "design": 38
+    "design": 39
    },
    "semua": {
-    "imej": 159,
-    "lulus": 110,
-    "pct": 69,
+    "imej": 162,
+    "lulus": 113,
+    "pct": 70,
     "suka": 0,
     "tolak": 0,
-    "design": 58
+    "design": 59
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 22,
+     "imej": 25,
      "gagal": 6,
      "design": [
       "K23f",
@@ -316,7 +317,8 @@
       "K44j",
       "K51m",
       "K55d",
-      "K55r"
+      "K55r",
+      "K58v"
      ],
      "cadangan": null,
      "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
@@ -418,29 +420,29 @@
      "design": 34
     },
     "r2": {
-     "imej": 9,
-     "lulus": 8,
-     "pct": 89,
+     "imej": 12,
+     "lulus": 11,
+     "pct": 92,
      "suka": 0,
      "tolak": 0,
-     "design": 3
+     "design": 4
     }
    },
    "semasa": {
-    "imej": 9,
-    "lulus": 8,
-    "pct": 89,
+    "imej": 12,
+    "lulus": 11,
+    "pct": 92,
     "suka": 0,
     "tolak": 0,
-    "design": 3
+    "design": 4
    },
    "semua": {
-    "imej": 120,
-    "lulus": 103,
+    "imej": 123,
+    "lulus": 106,
     "pct": 86,
     "suka": 0,
     "tolak": 0,
-    "design": 37
+    "design": 38
    },
    "berulang": [
     {
@@ -457,12 +459,13 @@
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 8,
+     "imej": 11,
      "gagal": 0,
      "design": [
       "K55d",
       "K55r",
-      "K56w"
+      "K56w",
+      "K58v"
      ],
      "cadangan": null,
      "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
