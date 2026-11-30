@@ -1,16 +1,16 @@
 {
  "versi": "SK10_ringkas v1.0",
  "tarikh": "2026-11-28",
- "imej": 424,
- "gabungan_kad_model": 147,
+ "imej": 430,
+ "gabungan_kad_model": 150,
  "nota": "Calon ubahan daripada QC B (ciri gagal berulang lawan gambar upload). Calon sahaja; ukuran_lemah = ciri yang ujian 384 imej tunjuk lemah sebagai ukuran. Dikira daripada imej betul/ sedia ada.",
  "ringkasan": {
-  "calon": 123,
-  "kad": 49,
-  "model": 64,
+  "calon": 126,
+  "kad": 51,
+  "model": 65,
   "skrip": 10,
-  "ukuran_lemah": 45,
-  "kad_ukuran_kuat": 8
+  "ukuran_lemah": 47,
+  "kad_ukuran_kuat": 9
  },
  "calon": [
   {
@@ -150,6 +150,22 @@
    "kekuatan": "kuat",
    "ukuran_lemah": false,
    "tindakan": "ubah frasa kad K52: kontras_strok -> high thick-and-thin contrast"
+  },
+  {
+   "kad": "K57",
+   "ciri": "saiz_sokongan",
+   "jenis": "kad",
+   "model_gagal": [
+    "ernie",
+    "klein3"
+   ],
+   "bil_model": 3,
+   "dapat": "sama besar",
+   "sasaran": "lebih kecil",
+   "frasa_sasaran": "large",
+   "kekuatan": "kuat",
+   "ukuran_lemah": false,
+   "tindakan": "ubah frasa kad K57: saiz_sokongan -> large"
   },
   {
    "kad": "K2",
@@ -1637,6 +1653,23 @@
    "tindakan": "ubah frasa kad K53: hubungan_baris -> sit close together"
   },
   {
+   "kad": "K57",
+   "ciri": "tepi_strok",
+   "jenis": "kad",
+   "model_gagal": [
+    "ernie",
+    "klein3",
+    "moss"
+   ],
+   "bil_model": 3,
+   "dapat": "licin",
+   "sasaran": "sedikit kasar",
+   "frasa_sasaran": "slightly rough hand-drawn edges",
+   "kekuatan": "lemah",
+   "ukuran_lemah": true,
+   "tindakan": "ubah frasa kad K57: tepi_strok -> slightly rough hand-drawn edges"
+  },
+  {
    "kad": "K2",
    "ciri": "hubungan_baris",
    "jenis": "model",
@@ -2015,6 +2048,21 @@
    "kekuatan": "lemah",
    "ukuran_lemah": true,
    "tindakan": "kad K55: hubungan_baris gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K57",
+   "ciri": "hubungan_baris",
+   "jenis": "model",
+   "model_gagal": [
+    "klein3"
+   ],
+   "bil_model": 3,
+   "dapat": "terpisah",
+   "sasaran": "rapat",
+   "frasa_sasaran": "sit close together",
+   "kekuatan": "lemah",
+   "ukuran_lemah": true,
+   "tindakan": "kad K57: hubungan_baris gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
   }
  ]
 }
