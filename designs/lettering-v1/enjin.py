@@ -81,7 +81,7 @@ def cmd_decode(a):
         for am in r.get("amaran", []) + d["amaran"]:
             print("  amaran:", am)
         for per, h in d["blok"]["huruf"].items():
-            print("  %-10s %s" % (per, h["penuh"]))
+            print("  %-10s %s" % (per, h.get("penuh") or "%s inside a %s" % (h.get("dalam"), h.get("bekas"))))
         print("  blok       tepi: %s | condong: %s | baris: %s" % (d["blok"]["tepi"], d["blok"]["condong"], d["blok"]["sentuh"]))
         print("  ciri teras:", ", ".join("%s = %s" % (n, d["ciri"][n]["tong"]) for n in d["ciri_teras"]))
         if not (mt.get("teks_rujukan") and mt.get("kelas_huruf")):

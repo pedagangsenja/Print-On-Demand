@@ -1,5 +1,6 @@
 """SK11 Frasa daripada decode (Standard Lettering v1.2, langkah 1c dan 5 QC B). Versi 1.1, 30 Nov 2026.
 v1.1: condong huruf utama untuk rujukan ricih memakai 'condong_asal_darjah' SK09 v1.5 (kata bukan skrip sahaja).
+v1.2: kata dalam bekas (label) daripada mata 'bekas_peranan'; hiasan sisi daripada mata 'blok_mata.sisi' (sedia ada).
 
 Masalah yang dibaiki (audit 28 Nov): angka decode hampir tidak sampai ke prompt. Frasa Kad Gaya ditulis dengan mata,
 jadi boleh bercanggah dengan ukuran. Contoh K24: rekod decode menunjuk tepi strok licin (4%), tetapi frasa mata ialah
@@ -28,7 +29,7 @@ from pathlib import Path
 
 import numpy as np
 
-VERSI = "SK11 v1.1 (jadual F1)"
+VERSI = "SK11 v1.2 (jadual F1)"
 HERE = Path(__file__).resolve().parent
 
 # ciri: (sempadan tong, label BM, frasa Inggeris, jalur toleransi di sempadan, teras)
@@ -82,6 +83,10 @@ KATEGORI = {  # ciri kategori: nilai -> frasa; lulus = nilai sama
 JENIS = [("monoline", "monoline script lettering"), ("skrip", "script lettering"), ("serif", "serif letters"),
          ("sans", "sans-serif letters"), ("marker", "marker lettering"), ("potong", "cut-paper block letters"),
          ("gemuk", "chunky rounded block letters"), ("blok", "block letters"), ("lukisan tangan", "hand-drawn letters")]
+
+
+def cap(t):
+    return t[:1].upper() + t[1:]
 
 
 def _wajaran(senarai, kunci):
@@ -290,6 +295,12 @@ def draf_kad(r):
         if kunci in ("latar_isi", "hiasan", "hiasan_kotak", "sisi", "tertinggi", "medium", "gaya"):
             blok[kunci] = nilai
             sumber[kunci] = "mata (blok_mata)"
+    # v1.2 (30 Nov 2026): kata dalam bekas (label / kotak / reben) daripada mata, medan 'bekas_peranan':
+    # {peranan: {bekas, nama, dalam}}. Dahulu label dikesan mata tetapi tidak sampai ke prompt (IMG_5775: label 'WHERE').
+    for per, bk in (mata.get("bekas_peranan") or {}).items():
+        if per in huruf and bk.get("bekas") and bk.get("nama") and bk.get("dalam"):
+            huruf[per] = dict(bekas=bk["bekas"], nama=bk["nama"], dalam=bk["dalam"])
+            sumber["huruf." + per] = "mata (bekas_peranan): kata dalam " + bk["nama"]
     for n, kunci in (("tepi", "tepi_strok"), ("bentuk", "bentuk_blok"), ("condong", "condong_blok"), ("sentuh", "hubungan_baris")):
         x = c.get(kunci)
         sumber[n] = ("angka: %s = %s -> %s" % (kunci, x["nilai"], x["tong"])) if x else "lalai (tiada ukuran)"
@@ -317,8 +328,13 @@ def draf_kad(r):
         julat="ikut bilangan baris rujukan", warna=dict(latar=("hitam", "#000000", "black"), dakwat=[("putih", "#ffffff", "white")]),
         medium="Hand-lettered quote poster, portrait.", latar="Solid black background.",
         susunan="Lines stacked in %s; the lines %s." % (blok["bentuk"], blok["sentuh"]),
-        huruf={per: (kes.get(per, "title"), h["penuh"], "white") for per, h in huruf.items()},
-        hierarki=hier, hiasan="; ".join(mata.get("hiasan") or []) or "tiada", margin="Wide empty black margins.",
+        huruf={per: (kes.get(per, "title"), h["penuh"], "white") if h.get("penuh") else
+               (kes.get(per, "upper"), "%s inside a %s" % (h["dalam"], h["bekas"]), "black") for per, h in huruf.items()},
+        # v1.2: hiasan kad = ayat Inggeris untuk prompt (rangka am memakainya), BUKAN senarai mata Bahasa Melayu: senarai
+        # mata boleh memetik perkataan rujukan (IMG_5775: "label segi empat untuk 'WHERE'") dan perkataan itu bocor ke prompt.
+        hierarki=hier, hiasan=blok.get("hiasan") or (("%s on each side of the %s line." % (cap(blok["sisi"]["frasa"]), next(
+            (h["nama"] for h in huruf.values() if h.get("bekas")), "middle"))) if blok.get("sisi") else "No icons, no illustrations."),
+        margin="Wide empty black margins.",
         larangan="White on black only, no outline, no shadow.", risiko=[], jangan_salin=mata.get("jangan_salin") or ["ayat asal"],
         qc=[("%s: %s" % (n.replace("_", " "), x["tong"]), True) for n, x in teras])
     for per in ("sokongan", "penyambung"):                 # pembina perlukan ketiga-tiga peranan

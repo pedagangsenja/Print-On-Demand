@@ -208,6 +208,11 @@ def main():
                     p, drop = pe_out[key]
                 elif pe_out:  # 3.6: PE gagal semakan tiga kali -> rangka am tanpa PE, direkod
                     p, drop = kad.bina(kid, aid)[0], pe_out[key][1]
+                    # 30 Nov 2026: prompt sandaran juga disemak (dahulu tidak; K55d: 'WHERE' daripada hiasan draf kad bocor)
+                    e_rangka = pembina.semak_pe(p, kid, aid)
+                    if e_rangka:
+                        print("ernie", kid, aid, "LANGKAU: rangka am gagal semakan:", e_rangka, flush=True)
+                        return
                 else:
                     p, _, drop = fit(tok, kid, aid, c["max_tok"])
                 prompts[key] = (p, drop)

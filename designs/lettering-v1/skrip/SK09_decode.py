@@ -5,7 +5,8 @@ v1.5 (30 Nov 2026, ditemui pengguna pada IMG_5775): 'jenis_condong' kini memakai
       bertangga yang menarik arah tepi ke 0 darjah (END diputar 7.4 darjah terbaca 3.5), jadi strok tegak dalam bingkai
       asal dikira -4.9 darjah dan rujukan RICIH tersilap ditanda PUTAR. 'condong_huruf_darjah' (untuk frasa) tidak diubah.
       Keputusan ricih kini memakai MEDIAN condong asal kata bukan skrip (dahulu: mana-mana satu kata hampir tegak), supaya
-      satu kata kecil yang tersalah ukur tidak menukar design italik (IMG_5761) menjadi ricih.
+      satu kata kecil yang tersalah ukur tidak menukar design italik (IMG_5761) menjadi ricih. Bagi ricih, bentuk blok
+      diukur selepas ricih dibuang (dahulu selepas diputar: blok segi empat yang diricih terbaca "bujur / membulat").
       Diuji pada 11 gambar upload yang ada gambarnya: hanya IMG_5775 berubah (putar -> ricih, disahkan dengan mata:
       strok tegak E, N, D pada END tegak, garis dasar naik); ricih sedia ada (5776, 5819, 5845) kekal; frasa tidak berubah.
 v1.1: design LETTERING (huruf bertaut, baris bertindih, ekor huruf merentas baris). Ujian pada 12 gambar lettering:
@@ -577,6 +578,15 @@ def decode(path, semak=None, teks=None, kata=None, spec=None):
             jenis_condong = "putar (tilt)"                    # strok tegak serenjang dengan garis dasar
         else:
             jenis_condong = "tidak pasti (semua huruf condong)"
+    if jenis_condong == "ricih (skew)":
+        # v1.5: bentuk blok bagi ricih diukur selepas RICIH dibuang (bukan selepas diputar): blok segi empat yang diricih,
+        # bila diputar, menjadi jajaran genjang dan tersilap dibaca "bujur / membulat" (IMG_5775, IMG_5845).
+        hh0, ww0 = m.shape
+        Ms = np.float32([[1, 0, 0], [np.tan(np.radians(sudut)), 1, -np.tan(np.radians(sudut)) * ww0 / 2]])
+        mu = cv2.warpAffine(m, Ms, (ww0, hh0), flags=cv2.INTER_NEAREST)
+        su = ukur_seluruh(mu, n_huruf)
+        seluruh.update(bentuk_blok=su["bentuk_blok"], hull_per_kotak=su["hull_per_kotak"],
+                       bentuk_blok_cara="ricih dibuang")
 
     # ---- warna
     kong = np.bincount(peta.ravel(), minlength=len(pusat)) / peta.size * 100

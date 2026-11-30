@@ -49,7 +49,7 @@
    ]
   },
   "hierarki": "All the lines are about the same size.",
-  "hiasan": "hati kecil dan sederhana bertabur di kiri dan kanan blok; titik huruf i diganti hati; ekor melengkung panjang di bawah baris akhir",
+  "hiasan": "One long curved swash underlines the last line.",
   "margin": "Wide empty black margins.",
   "larangan": "White on black only, no outline, no shadow.",
   "risiko": [],
@@ -273,5 +273,8 @@
    "susun atur tepat rujukan"
   ]
  },
- "nota": "Draf: frasa daripada angka decode (jadual F1). Semak hiasan dan jenis huruf dengan mata sebelum jadi kad."
+ "nota": "Draf: frasa daripada angka decode (jadual F1). Semak hiasan dan jenis huruf dengan mata sebelum jadi kad.",
+ "catatan": [
+  "30 Nov 2026: kad.hiasan ditukar daripada senarai mata Bahasa Melayu kepada ayat Inggeris blok (SK11 v1.2) supaya rangka am tidak membawa teks mata ke prompt. Medan lain tidak diubah (tiada decode semula)."
+ ]
 }

@@ -58,13 +58,14 @@
   "komponen_kecil": 7,
   "kongsi_komponen_terbesar": 0.11,
   "gelung": 11,
-  "bentuk_blok": "bujur / membulat",
-  "hull_per_kotak": 0.81,
+  "bentuk_blok": "segi empat",
+  "hull_per_kotak": 0.88,
   "kepadatan_blok_pct": 53.6,
   "tepi_kasar_pct": 7.0,
   "bil_huruf": 27,
   "indeks_tebal": 0.369,
-  "gelung_setiap_huruf": 0.41
+  "gelung_setiap_huruf": 0.41,
+  "bentuk_blok_cara": "ricih dibuang"
  },
  "kata": [
   {
@@ -616,6 +617,20 @@
     "kelas": "sans pekat sempit"
    }
   ],
+  "bekas_peranan": {
+   "penyambung": {
+    "bekas": "small solid white rectangular label",
+    "nama": "label",
+    "dalam": "small heavy black sans-serif capitals"
+   }
+  },
+  "blok_mata": {
+   "sisi": {
+    "nama": "sparkle",
+    "frasa": "three short white sparkle strokes"
+   }
+  },
+  "nota_mata_30nov": "30 Nov 2026: label dan garis percikan dimasukkan sebagai medan mata untuk prompt (frasa sama seperti kad tangan K3 yang lulus, versi hitam putih: label putih, huruf hitam).",
   "sumber": "mata Claude"
  }
 }

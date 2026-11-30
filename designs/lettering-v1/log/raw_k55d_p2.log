@@ -1,0 +1,266 @@
+Fetching 37 files:   0%|          | 0/37 [00:00<?, ?it/s]Fetching 37 files:   3%|▎         | 1/37 [00:00<00:10,  3.32it/s]Fetching 37 files:   5%|▌         | 2/37 [00:00<00:09,  3.65it/s]Fetching 37 files:  22%|██▏       | 8/37 [00:00<00:01, 16.01it/s]Fetching 37 files:  30%|██▉       | 11/37 [00:00<00:01, 14.10it/s]Fetching 37 files:  35%|███▌      | 13/37 [00:01<00:01, 14.24it/s]Fetching 37 files:  43%|████▎     | 16/37 [00:01<00:01, 17.05it/s]Fetching 37 files:  51%|█████▏    | 19/37 [00:01<00:00, 18.22it/s]Fetching 37 files:  59%|█████▉    | 22/37 [00:01<00:01, 14.90it/s]Fetching 37 files:  65%|██████▍   | 24/37 [00:01<00:01, 11.11it/s]Fetching 37 files:  70%|███████   | 26/37 [00:02<00:02,  5.02it/s]Fetching 37 files:  76%|███████▌  | 28/37 [00:04<00:02,  3.52it/s]Fetching 37 files:  78%|███████▊  | 29/37 [00:04<00:02,  3.04it/s]Fetching 37 files:  81%|████████  | 30/37 [00:13<00:13,  1.95s/it]Fetching 37 files:  84%|████████▍ | 31/37 [00:18<00:15,  2.55s/it]Fetching 37 files:  86%|████████▋ | 32/37 [01:11<01:10, 14.14s/it]Fetching 37 files:  89%|████████▉ | 33/37 [02:46<02:16, 34.09s/it]Fetching 37 files:  92%|█████████▏| 34/37 [03:01<01:27, 29.28s/it]Fetching 37 files:  95%|█████████▍| 35/37 [03:15<00:50, 25.18s/it]Fetching 37 files:  97%|█████████▋| 36/37 [04:40<00:41, 41.87s/it]Fetching 37 files:  97%|█████████▋| 36/37 [10:04<00:16, 16.80s/it]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/httpcore2/_exceptions.py", line 13, in map_exceptions
+    yield
+  File "/usr/local/lib/python3.13/site-packages/httpcore2/_backends/sync.py", line 127, in read
+    return self._sock.recv(max_bytes)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/ssl.py", line 1308, in recv
+    return self.read(buflen)
+           ~~~~~~~~~^^^^^^^^
+  File "/usr/local/lib/python3.13/ssl.py", line 1163, in read
+    return self._sslobj.read(len)
+           ~~~~~~~~~~~~~~~~~^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/httpx2/_transports/default.py", line 98, in map_httpcore_exceptions
+    yield
+  File "/usr/local/lib/python3.13/site-packages/httpx2/_transports/default.py", line 124, in __iter__
+    yield from self._httpcore_stream
+  File "/usr/local/lib/python3.13/site-packages/httpcore2/_sync/connection_pool.py", line 426, in __iter__
+    for chunk in iterator:
+                 ^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/httpcore2/_sync/http11.py", line 320, in __iter__
+    raise exc
+  File "/usr/local/lib/python3.13/site-packages/httpcore2/_sync/http11.py", line 312, in __iter__
+    for chunk in iterator:
+                 ^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/httpcore2/_sync/http11.py", line 188, in _receive_response_body
+    event = self._receive_event(timeout=timeout)
+  File "/usr/local/lib/python3.13/site-packages/httpcore2/_sync/http11.py", line 200, in _receive_event
+    data = self._network_stream.read(self.READ_NUM_BYTES, timeout=timeout)
+  File "/usr/local/lib/python3.13/site-packages/httpcore2/_backends/sync.py", line 125, in read
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/httpcore2/_exceptions.py", line 17, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore2.ReadError: [Errno 104] Connection reset by peer
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-Print-On-Demand/82900507-e830-5857-8a12-4705281d4de2/scratchpad/v12/designs/lettering-v1/gen_moss.py", line 121, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/claude-0/-home-user-Print-On-Demand/82900507-e830-5857-8a12-4705281d4de2/scratchpad/v12/designs/lettering-v1/gen_moss.py", line 54, in main
+    M = snapshot_download(C["repo"])
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/utils/_http.py", line 276, in _inner
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/_snapshot_download.py", line 541, in snapshot_download
+    hf_thread_map(
+    ~~~~~~~~~~~~~^
+        _inner_hf_hub_download,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        tqdm_class=tqdm_class,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/utils/tqdm.py", line 441, in hf_thread_map
+    results[future_to_index[future]] = future.result()
+                                       ~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 453, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/_snapshot_download.py", line 521, in _inner_hf_hub_download
+    hf_hub_download(  # type: ignore
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+        repo_id,
+        ^^^^^^^^
+    ...<14 lines>...
+        dry_run=dry_run,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/utils/_http.py", line 276, in _inner
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/file_download.py", line 1047, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+        # Destination
+    ...<15 lines>...
+        dry_run=dry_run,
+    )
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/file_download.py", line 1285, in _hf_hub_download_to_cache_dir
+    _download_to_tmp_and_move(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        incomplete_path=Path(blob_path + ".incomplete"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+        tqdm_class=tqdm_class,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/file_download.py", line 2033, in _download_to_tmp_and_move
+    http_get(
+    ~~~~~~~~^
+        url_to_download,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        tqdm_class=tqdm_class,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/file_download.py", line 459, in http_get
+    for chunk in response.iter_bytes(chunk_size=constants.DOWNLOAD_CHUNK_SIZE):
+                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/httpx2/_models.py", line 892, in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/httpx2/_models.py", line 947, in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/httpx2/_client.py", line 143, in __iter__
+    yield from self._stream
+  File "/usr/local/lib/python3.13/site-packages/httpx2/_transports/default.py", line 123, in __iter__
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/httpx2/_transports/default.py", line 115, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx2.ReadError: [Errno 104] Connection reset by peer
+== moss gagal rc=1, cubaan 1/3
+Fetching 37 files:   0%|          | 0/37 [00:00<?, ?it/s]Fetching 37 files: 100%|██████████| 37/37 [03:01<00:00,  4.90s/it]Fetching 37 files: 100%|██████████| 37/37 [03:01<00:00,  4.90s/it]
+Loading weights:   0%|          | 0/759 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 561/759 [00:00<00:00, 5598.79it/s]Loading weights: 100%|██████████| 759/759 [00:00<00:00, 5143.23it/s]
+Some parameters are on the meta device because they were offloaded to the disk and cpu.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+enc K55d (1, 575, 4096) 22.6
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 19.42it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 27.91it/s]
+The config attributes {'force_upcast': True} were passed to AutoencoderKLFlux2, but are not expected and will be ignored. Please verify your config.json configuration file.
+moss K55d 42 320.2 s
+moss K55d 7 292.4 s
+== moss selesai, 1567 s
+Fetching 17 files:   0%|          | 0/17 [00:00<?, ?it/s]Fetching 17 files:   6%|▌         | 1/17 [00:00<00:04,  3.59it/s]Fetching 17 files:  12%|█▏        | 2/17 [00:00<00:04,  3.64it/s]Fetching 17 files:  35%|███▌      | 6/17 [00:00<00:00, 11.86it/s]Fetching 17 files:  47%|████▋     | 8/17 [00:00<00:00, 11.40it/s]Fetching 17 files:  65%|██████▍   | 11/17 [00:01<00:00, 12.65it/s]Fetching 17 files:  76%|███████▋  | 13/17 [00:01<00:00, 13.92it/s]Fetching 17 files:  88%|████████▊ | 15/17 [00:01<00:00, 13.68it/s]Fetching 17 files:  94%|█████████▍| 16/17 [00:20<00:00, 13.68it/s]Fetching 17 files: 100%|██████████| 17/17 [04:33<00:00, 40.27s/it]Fetching 17 files: 100%|██████████| 17/17 [04:33<00:00, 16.07s/it]
+/usr/local/lib/python3.13/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Loading pipeline components...:   0%|          | 0/3 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/237 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 237/237 [00:00<00:00, 3105.73it/s]
+Loading pipeline components...:  33%|███▎      | 1/3 [00:00<00:01,  1.36it/s]Loading pipeline components...:  67%|██████▋   | 2/3 [00:01<00:00,  1.36it/s]Loading pipeline components...: 100%|██████████| 3/3 [00:01<00:00,  2.03it/s]
+ernie PE K55d seed 42 94.2 s: 一张黑白字体排版的励志名言海报。画面采用纵向构图，背景为纯黑色实心色块，所有文字元素均为纯白色，呈现出强烈的黑白对比。画面中心位置由五行文字垂直堆叠而成，构成一个紧凑的文字块。从上至下的文字内容依次为：第一行为大写的 'DREAMS'，采用极粗的无衬线大写字母，字体线条厚重且边缘平滑；第二行为大写的 'WORK'，采用极粗的手写体（Script），字体较第一行更高，且向右倾斜，笔画粗壮；第三行为 'WHEN'，字母较小，采用粗体无衬线大写字母，整体被包裹在一个细长的白色实心矩形标签内，标签左右两侧各有一条短小的白色闪烁线条装饰；第四行为 'YOU'，采用极粗的手写体，笔触厚重；第五行为大写的 'HUSTLE'，采用极粗的无衬线大写字母。所有主要词汇的字号均大于连接词的字号。文字风格统一，每个字母都由厚重、饱满、未出现任何细微线条、刮痕或干涩感的笔触构成。画面四周留有宽阔的黑色边距，没有其他图形、线条或边框。整张海报仅包含这五个词汇，没有任何其他文字内容，风格简约且具有视觉冲击力。 | semak: ['PE: "Work" tiada atau ejaan / huruf besar kecil berubah', 'PE: "You" tiada atau ejaan / huruf besar kecil berubah', "PE: perkataan Latin lain dalam petikan: 'WORK'", "PE: perkataan Latin lain dalam petikan: 'YOU'"]
+ernie PE K55d seed 7 88.1 s: 一张黑白字体排版风格的励志名言海报。海报采用纯黑色背景，所有文字均为白色。画面正中央是五行垂直堆叠的文字，构成一个紧凑的文字块。第一行是巨大的、加粗的无衬线大写字母'DREAMS'，字体边缘平滑、干净。第二行是巨大的、加粗的连笔花体字'Work'，字号明显高于第一行，且笔画向右侧倾斜，字母'W'为大写。第三行是较小的加粗无衬线大写字母'WHEN'，该文字被包裹在一个纯白色的小矩形标签内，标签的左右两侧各有三条短促的白色闪烁笔画。第四行是加粗的连笔花体字'You'。第五行是加粗的无衬线大写字母'HUSTLE'。所有主体词汇的字号均大于连接词。所有字母均采用厚重、笔画完全填满的粗体风格，没有任何纤细、刮痕或干枯的笔触。海报背景干净空旷，除了中心的文字及标签外没有其他图形、线条或边框。构图上，文字块周围留有宽阔的黑色空白边距。整体风格为纯手绘字体风格，画面仅包含黑色和白色，无其他颜色、轮廓或阴影。 | semak: ["PE: perkataan Latin lain dalam petikan: 'W'"]
+ernie PE K55d seed 123 82.5 s: 一张黑白字体设计的名言海报。画面采用纯黑色背景，所有文字均为白色，构图简洁且具有强烈的视觉冲击力。海报中心位置垂直堆叠着五行文字，形成一个紧凑的文字块，文字之间保持适当的间距。第一行是巨大的、极粗的无衬线大写字母 'DREAMS'，字形饱满且边缘平滑。第二行是巨大的、极粗的草书字体 'Work'，字母呈现出明显的倾斜感并向右倾斜，字母 'W' 和 'k' 部分采用了大写字母，整体高度远超前后的文字。第三行是一个白色的小矩形标签，标签内部包含小号粗体无衬线大写字母 'WHEN'，标签的左右两侧各有三条短促的白色闪烁线条，模拟星光闪烁的效果。第四行是同样极粗的草书字体 'You'。第五行是巨大的、极粗的无衬线大写字母 'HUSTLE'。所有文字的笔画都极其厚重、完全填充，没有任何细线、刮痕或干涩的笔触。画面四周留有宽阔的黑色边距，整体呈现出纯粹的黑白对比风格，没有任何其他图形、线条或阴影装饰。 | semak: ["PE: perkataan Latin lain dalam petikan: 'W'", "PE: perkataan Latin lain dalam petikan: 'k'"]
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Fetching 16 files:  94%|█████████▍| 15/16 [00:13<00:00,  1.15it/s]Fetching 16 files: 100%|██████████| 16/16 [04:21<00:00, 22.41s/it]Fetching 16 files: 100%|██████████| 16/16 [04:21<00:00, 16.35s/it]
+Loading pipeline components...:   0%|          | 0/4 [00:00<?, ?it/s]Loading pipeline components...:  25%|██▌       | 1/4 [00:00<00:01,  1.63it/s]Loading pipeline components...:  75%|███████▌  | 3/4 [00:01<00:00,  2.24it/s][transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='yarn': {'llama_4_scaling_beta'}
+
+Loading weights:   0%|          | 0/458 [00:00<?, ?it/s][A
+Loading weights:  37%|███▋      | 168/458 [00:00<00:00, 1679.85it/s][ALoading weights: 100%|██████████| 458/458 [00:00<00:00, 3037.53it/s]
+Loading pipeline components...: 100%|██████████| 4/4 [00:02<00:00,  1.92it/s]Loading pipeline components...: 100%|██████████| 4/4 [00:02<00:00,  1.95it/s]
+ernie kod prompt 5.5 s
+/usr/local/lib/python3.13/site-packages/huggingface_hub/file_download.py:773: UserWarning: Not enough free disk space to download the file. The expected file size is: 8694.91 MB. The target location /root/.cache/huggingface/hub/models--unsloth--ERNIE-Image-Turbo-GGUF/blobs only has 8292.43 MB free disk space.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-Print-On-Demand/82900507-e830-5857-8a12-4705281d4de2/scratchpad/v12/designs/lettering-v1/gen.py", line 239, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/claude-0/-home-user-Print-On-Demand/82900507-e830-5857-8a12-4705281d4de2/scratchpad/v12/designs/lettering-v1/gen.py", line 219, in main
+    tr = load_transformer(c)
+  File "/tmp/claude-0/-home-user-Print-On-Demand/82900507-e830-5857-8a12-4705281d4de2/scratchpad/v12/designs/lettering-v1/gen.py", line 128, in load_transformer
+    sd = load_state_dict(hf_hub_download(*c["gguf"]))
+                         ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/utils/_http.py", line 276, in _inner
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/file_download.py", line 1047, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+        # Destination
+    ...<15 lines>...
+        dry_run=dry_run,
+    )
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/file_download.py", line 1285, in _hf_hub_download_to_cache_dir
+    _download_to_tmp_and_move(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        incomplete_path=Path(blob_path + ".incomplete"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+        tqdm_class=tqdm_class,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/file_download.py", line 2033, in _download_to_tmp_and_move
+    http_get(
+    ~~~~~~~~^
+        url_to_download,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        tqdm_class=tqdm_class,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/huggingface_hub/file_download.py", line 464, in http_get
+    temp_file.write(chunk)
+    ~~~~~~~~~~~~~~~^^^^^^^
+OSError: [Errno 28] No space left on device
+== ernie gagal rc=1, cubaan 1/3
+Fetching 17 files:   0%|          | 0/17 [00:00<?, ?it/s]Fetching 17 files: 100%|██████████| 17/17 [00:00<00:00, 2151.83it/s]
+/usr/local/lib/python3.13/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Loading pipeline components...:   0%|          | 0/3 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/237 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 237/237 [00:00<00:00, 3441.88it/s]
+Loading pipeline components...:  33%|███▎      | 1/3 [00:01<00:03,  1.59s/it]Loading pipeline components...: 100%|██████████| 3/3 [00:02<00:00,  1.48it/s]Loading pipeline components...: 100%|██████████| 3/3 [00:02<00:00,  1.30it/s]
+ernie PE K55d seed 42 113.3 s: 一张黑白字体排版的励志名言海报。画面采用纵向构图，背景为纯黑色实心色块，所有文字元素均为纯白色，呈现出强烈的黑白对比。画面中心位置由五行文字垂直堆叠而成，构成一个紧凑的文字块。从上至下的文字内容依次为：第一行为大写的 'DREAMS'，采用极粗的无衬线大写字母，字体线条厚重且边缘平滑；第二行为大写的 'WORK'，采用极粗的手写体（Script），字体较第一行更高，且向右倾斜，笔画粗壮；第三行为 'WHEN'，字母较小，采用粗体无衬线大写字母，整体被包裹在一个细长的白色实心矩形标签内，标签左右两侧各有一条短小的白色闪烁线条装饰；第四行为 'YOU'，采用极粗的手写体，笔触厚重；第五行为大写的 'HUSTLE'，采用极粗的无衬线大写字母。所有主要词汇的字号均大于连接词的字号。文字风格统一，每个字母都由厚重、饱满、未出现任何细微线条、刮痕或干涩感的笔触构成。画面四周留有宽阔的黑色边距，没有其他图形、线条或边框。整张海报仅包含这五个词汇，没有任何其他文字内容，风格简约且具有视觉冲击力。 | semak: ['PE: "Work" tiada atau ejaan / huruf besar kecil berubah', 'PE: "You" tiada atau ejaan / huruf besar kecil berubah', "PE: perkataan Latin lain dalam petikan: 'WORK'", "PE: perkataan Latin lain dalam petikan: 'YOU'"]
+ernie PE K55d seed 7 86.8 s: 一张黑白字体排版风格的励志名言海报。海报采用纯黑色背景，所有文字均为白色。画面正中央是五行垂直堆叠的文字，构成一个紧凑的文字块。第一行是巨大的、加粗的无衬线大写字母'DREAMS'，字体边缘平滑、干净。第二行是巨大的、加粗的连笔花体字'Work'，字号明显高于第一行，且笔画向右侧倾斜，字母'W'为大写。第三行是较小的加粗无衬线大写字母'WHEN'，该文字被包裹在一个纯白色的小矩形标签内，标签的左右两侧各有三条短促的白色闪烁笔画。第四行是加粗的连笔花体字'You'。第五行是加粗的无衬线大写字母'HUSTLE'。所有主体词汇的字号均大于连接词。所有字母均采用厚重、笔画完全填满的粗体风格，没有任何纤细、刮痕或干枯的笔触。海报背景干净空旷，除了中心的文字及标签外没有其他图形、线条或边框。构图上，文字块周围留有宽阔的黑色空白边距。整体风格为纯手绘字体风格，画面仅包含黑色和白色，无其他颜色、轮廓或阴影。 | semak: ["PE: perkataan Latin lain dalam petikan: 'W'"]
+ernie PE K55d seed 123 83.9 s: 一张黑白字体设计的名言海报。画面采用纯黑色背景，所有文字均为白色，构图简洁且具有强烈的视觉冲击力。海报中心位置垂直堆叠着五行文字，形成一个紧凑的文字块，文字之间保持适当的间距。第一行是巨大的、极粗的无衬线大写字母 'DREAMS'，字形饱满且边缘平滑。第二行是巨大的、极粗的草书字体 'Work'，字母呈现出明显的倾斜感并向右倾斜，字母 'W' 和 'k' 部分采用了大写字母，整体高度远超前后的文字。第三行是一个白色的小矩形标签，标签内部包含小号粗体无衬线大写字母 'WHEN'，标签的左右两侧各有三条短促的白色闪烁线条，模拟星光闪烁的效果。第四行是同样极粗的草书字体 'You'。第五行是巨大的、极粗的无衬线大写字母 'HUSTLE'。所有文字的笔画都极其厚重、完全填充，没有任何细线、刮痕或干涩的笔触。画面四周留有宽阔的黑色边距，整体呈现出纯粹的黑白对比风格，没有任何其他图形、线条或阴影装饰。 | semak: ["PE: perkataan Latin lain dalam petikan: 'W'", "PE: perkataan Latin lain dalam petikan: 'k'"]
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Fetching 16 files: 100%|██████████| 16/16 [00:00<00:00, 1875.65it/s]
+Loading pipeline components...:   0%|          | 0/4 [00:00<?, ?it/s]Loading pipeline components...:  50%|█████     | 2/4 [00:00<00:00,  2.72it/s]Loading pipeline components...:  75%|███████▌  | 3/4 [00:01<00:00,  1.78it/s][transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='yarn': {'llama_4_scaling_beta'}
+
+Loading weights:   0%|          | 0/458 [00:00<?, ?it/s][A
+Loading weights:  24%|██▎       | 108/458 [00:00<00:00, 1061.37it/s][A
+Loading weights:  55%|█████▍    | 250/458 [00:00<00:00, 1270.04it/s][ALoading weights: 100%|██████████| 458/458 [00:00<00:00, 1962.54it/s]
+Loading pipeline components...: 100%|██████████| 4/4 [00:01<00:00,  2.04it/s]Loading pipeline components...: 100%|██████████| 4/4 [00:01<00:00,  2.06it/s]
+ernie kod prompt 26.4 s
+/usr/local/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+The config attributes {'lora_rank': 4, 'use_lora': False} were passed to ErnieImageTransformer2DModel, but are not expected and will be ignored. Please verify your config.json configuration file.
+Loading pipeline components...:   0%|          | 0/4 [00:00<?, ?it/s]The config attributes {'force_upcast': True} were passed to AutoencoderKLFlux2, but are not expected and will be ignored. Please verify your config.json configuration file.
+Loading pipeline components...:  75%|███████▌  | 3/4 [00:00<00:00,  3.24it/s]Loading pipeline components...: 100%|██████████| 4/4 [00:00<00:00,  4.32it/s]
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:43<05:02, 43.28s/it] 25%|██▌       | 2/8 [01:21<04:03, 40.51s/it] 38%|███▊      | 3/8 [02:01<03:20, 40.09s/it] 50%|█████     | 4/8 [02:41<02:40, 40.04s/it] 62%|██████▎   | 5/8 [03:22<02:01, 40.54s/it] 75%|███████▌  | 6/8 [04:02<01:20, 40.25s/it] 88%|████████▊ | 7/8 [04:45<00:41, 41.03s/it]100%|██████████| 8/8 [05:26<00:00, 41.14s/it]100%|██████████| 8/8 [05:26<00:00, 40.81s/it]
+ernie K55d 42 340.4 s
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:44<05:09, 44.20s/it] 25%|██▌       | 2/8 [01:29<04:28, 44.79s/it] 38%|███▊      | 3/8 [02:14<03:44, 44.83s/it] 50%|█████     | 4/8 [02:56<02:55, 43.82s/it] 62%|██████▎   | 5/8 [03:40<02:11, 43.85s/it] 75%|███████▌  | 6/8 [04:25<01:28, 44.18s/it] 88%|████████▊ | 7/8 [05:09<00:44, 44.07s/it]== LANGKAU ernie: melebihi had masa
+/usr/local/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+klein3 blok: ['text_encoder', 'vae_encoder', 'denoise', 'decode']
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [03:08<03:08, 188.49s/it]Fetching 2 files: 100%|██████████| 2/2 [03:25<00:00, 87.72s/it] Fetching 2 files: 100%|██████████| 2/2 [03:25<00:00, 102.83s/it]
+Loading weights:   0%|          | 0/713 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 227/713 [00:00<00:00, 2249.90it/s]Loading weights:  65%|██████▌   | 464/713 [00:00<00:00, 2314.90it/s]Loading weights: 100%|██████████| 713/713 [00:00<00:00, 2977.49it/s]
+klein3 kod K55d {'prompt_embeds': (1, 720, 20480)} 215.6 s
+The config attributes {'force_upcast': True} were passed to AutoencoderKLFlux2, but are not expected and will be ignored. Please verify your config.json configuration file.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [01:07<01:07, 67.28s/it]Fetching 2 files: 100%|██████████| 2/2 [05:40<00:00, 188.65s/it]Fetching 2 files: 100%|██████████| 2/2 [05:40<00:00, 170.45s/it]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 72.65it/s]
+klein3 muat 571.0 s
+  0%|          | 0/16 [00:00<?, ?it/s]  6%|▋         | 1/16 [00:19<04:54, 19.60s/it] 12%|█▎        | 2/16 [00:37<04:22, 18.76s/it] 19%|█▉        | 3/16 [00:56<04:04, 18.83s/it] 25%|██▌       | 4/16 [01:15<03:47, 18.93s/it] 31%|███▏      | 5/16 [01:35<03:31, 19.25s/it] 38%|███▊      | 6/16 [01:55<03:15, 19.51s/it] 44%|████▍     | 7/16 [02:14<02:54, 19.38s/it] 50%|█████     | 8/16 [02:33<02:34, 19.26s/it] 56%|█████▋    | 9/16 [02:54<02:17, 19.58s/it] 62%|██████▎   | 10/16 [03:13<01:57, 19.66s/it] 69%|██████▉   | 11/16 [03:32<01:37, 19.43s/it] 75%|███████▌  | 12/16 [03:50<01:16, 19.03s/it] 81%|████████▏ | 13/16 [04:09<00:56, 18.83s/it] 88%|████████▊ | 14/16 [04:28<00:37, 18.81s/it] 94%|█████████▍| 15/16 [04:48<00:19, 19.32s/it]100%|██████████| 16/16 [05:06<00:00, 18.78s/it]100%|██████████| 16/16 [05:06<00:00, 19.13s/it]
+klein3 K55d 42 324.8 s
+  0%|          | 0/16 [00:00<?, ?it/s]  6%|▋         | 1/16 [00:20<05:04, 20.31s/it] 12%|█▎        | 2/16 [00:40<04:41, 20.12s/it] 19%|█▉        | 3/16 [01:00<04:23, 20.23s/it] 25%|██▌       | 4/16 [01:19<03:57, 19.77s/it] 31%|███▏      | 5/16 [01:39<03:36, 19.72s/it] 38%|███▊      | 6/16 [01:58<03:16, 19.62s/it] 44%|████▍     | 7/16 [02:16<02:50, 18.99s/it] 50%|█████     | 8/16 [02:35<02:31, 18.91s/it] 56%|█████▋    | 9/16 [02:53<02:11, 18.83s/it] 62%|██████▎   | 10/16 [03:12<01:52, 18.76s/it] 69%|██████▉   | 11/16 [03:31<01:34, 18.96s/it] 75%|███████▌  | 12/16 [03:52<01:17, 19.32s/it] 81%|████████▏ | 13/16 [04:11<00:58, 19.41s/it] 88%|████████▊ | 14/16 [04:30<00:38, 19.29s/it] 94%|█████████▍| 15/16 [04:50<00:19, 19.48s/it]100%|██████████| 16/16 [05:10<00:00, 19.52s/it]100%|██████████| 16/16 [05:10<00:00, 19.39s/it]
+klein3 K55d 7 329.5 s
+== klein3 selesai, 1233 s
+== RINGKASAN LANGKAU
+{"enjin": "ernie", "sebab": "melebihi had masa", "saat": 2761, "had_saat": 2760, "id": "K55d", "masa": "2026-11-30T01:53:15"}
+jana selesai rc=0; QC:
+== QC enjin v12-k55d-p2 K55d: 5 imej | rujukan IMG_5775
+  ernie    K55d_s42.png   ejaan: semak mata 5b: lulus  ciri teras: 5 / 5 | gagal: condong_huruf_sokongan (condong sedikit, rujukan condong), garis_sapuan (tiada, rujukan ada)
+  klein3   K55d_s42.png   ejaan: semak mata 5b: lulus  ciri teras: 5 / 5 | gagal: hubungan_baris (rapat, rujukan bertindih sedikit)
+  klein3   K55d_s7.png    ejaan: semak mata 5b: lulus  ciri teras: 5 / 5 | gagal: condong_huruf_sokongan (sangat condong, rujukan condong), hubungan_baris (rapat, rujukan bertindih sedikit), garis_sapuan (tiada, rujukan ada)
+  moss     K55d_s42.png   ejaan: semak mata 5b: lulus  ciri teras: 5 / 5 | gagal: hubungan_baris (rapat, rujukan bertindih sedikit)
+  moss     K55d_s7.png    ejaan: semak mata 5b: lulus  ciri teras: 5 / 5 | gagal: hubungan_baris (rapat, rujukan bertindih sedikit)
+  ubahan seterusnya paling kerap: hubungan_baris -> sit close together and overlap slightly (3 / 5 imej)
+  fail: banding/v12-k55d-p2_K55d_qc.json + helaian banding/v12-k55d-p2_K55d_helaian.jpg
+  SETERUSNYA (mata): semak setiap imej pada helaian (QC A), rekod dalam qc/v12-k55d-p2.json, kemudian belajar.py dan belajar_sk.py

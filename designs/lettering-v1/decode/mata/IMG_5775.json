@@ -76,5 +76,19 @@
    "peranan": "utama",
    "kelas": "sans pekat sempit"
   }
- ]
+ ],
+ "bekas_peranan": {
+  "penyambung": {
+   "bekas": "small solid white rectangular label",
+   "nama": "label",
+   "dalam": "small heavy black sans-serif capitals"
+  }
+ },
+ "blok_mata": {
+  "sisi": {
+   "nama": "sparkle",
+   "frasa": "three short white sparkle strokes"
+  }
+ },
+ "nota_mata_30nov": "30 Nov 2026: label dan garis percikan dimasukkan sebagai medan mata untuk prompt (frasa sama seperti kad tangan K3 yang lulus, versi hitam putih: label putih, huruf hitam)."
 }

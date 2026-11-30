@@ -1,5 +1,5 @@
 {
- "versi": "SK11 v1.1 (jadual F1)",
+ "versi": "SK11 v1.2 (jadual F1)",
  "rekod": "IMG_5775.jpeg",
  "id": "K55",
  "lulus": true,
@@ -8,7 +8,7 @@
  "kad": {
   "nama": "Campuran sans tebal + skrip berus + label",
   "ref": "IMG_5775",
-  "versi": "draf SK11 v1.1 (jadual F1) daripada rekod decode IMG_5775.jpeg",
+  "versi": "draf SK11 v1.2 (jadual F1) daripada rekod decode IMG_5775.jpeg",
   "kelas": "F1",
   "dakwat": 1,
   "ruang_tepi": 11,
@@ -30,7 +30,7 @@
   },
   "medium": "Hand-lettered quote poster, portrait.",
   "latar": "Solid black background.",
-  "susunan": "Lines stacked in one tight block with a rounded overall shape; the lines sit close together and overlap slightly.",
+  "susunan": "Lines stacked in one tight block; the lines sit close together and overlap slightly.",
   "huruf": {
    "utama": [
     "upper",
@@ -44,12 +44,12 @@
    ],
    "penyambung": [
     "upper",
-    "smaller very heavy sans-serif capitals with smooth clean edges",
-    "white"
+    "small heavy black sans-serif capitals inside a small solid white rectangular label",
+    "black"
    ]
   },
   "hierarki": "The main words are larger than the small connecting words.",
-  "hiasan": "label segi empat untuk 'WHERE'; garis percikan di kiri dan kanan; bayang kelabu dalam skrip",
+  "hiasan": "Three short white sparkle strokes on each side of the label line.",
   "margin": "Wide empty black margins.",
   "larangan": "White on black only, no outline, no shadow.",
   "risiko": [],
@@ -87,7 +87,7 @@
   "latar_warna": "solid black",
   "latar_isi": null,
   "tepi": "smooth clean edges",
-  "bentuk": "one tight block with a rounded overall shape",
+  "bentuk": "one tight block",
   "condong": null,
   "sentuh": "sit close together and overlap slightly",
   "margin": "wide empty black margins",
@@ -101,14 +101,18 @@
     "ringkas": "very heavy script lettering"
    },
    "penyambung": {
-    "penuh": "smaller very heavy sans-serif capitals with smooth clean edges",
-    "ringkas": "very heavy sans-serif capitals"
+    "bekas": "small solid white rectangular label",
+    "nama": "label",
+    "dalam": "small heavy black sans-serif capitals"
    }
   },
   "tertinggi": null,
   "hierarki": "The main words are larger than the small connecting words.",
   "hiasan": null,
-  "sisi": null,
+  "sisi": {
+   "nama": "sparkle",
+   "frasa": "three short white sparkle strokes"
+  },
   "hiasan_kotak": [],
   "tiada": [
    "other colors",
@@ -141,9 +145,10 @@
  "sumber": {
   "huruf.utama": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
   "huruf.sokongan": "angka: saiz, tebal, tepi, condong; jenis huruf: mata + angka (tepi licin: kata 'brush' dibuang); huruf besar / kecil: teks (mata)",
-  "huruf.penyambung": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
+  "huruf.penyambung": "mata (bekas_peranan): kata dalam label",
+  "sisi": "mata (blok_mata)",
   "tepi": "angka: tepi_strok = 3.921 -> licin",
-  "bentuk": "angka: bentuk_blok = bujur / membulat -> bujur / membulat",
+  "bentuk": "angka: bentuk_blok = segi empat -> segi empat",
   "condong": "angka: condong_blok = 7.4 -> naik sedikit ke kanan",
   "sentuh": "angka: hubungan_baris = 0.0 -> bertindih sedikit",
   "hierarki": "angka: nisbah tinggi kata ikut peranan",
@@ -241,9 +246,9 @@
    "jadual": "garis_sapuan"
   },
   "bentuk_blok": {
-   "nilai": "bujur / membulat",
-   "tong": "bujur / membulat",
-   "frasa": "one tight block with a rounded overall shape",
+   "nilai": "segi empat",
+   "tong": "segi empat",
+   "frasa": "one tight block",
    "teras": false,
    "asas": "blok",
    "jadual": "bentuk_blok"
@@ -281,6 +286,7 @@
  "catatan": [
   "29 Nov 2026 pusingan 1 MOSS: SATU ubahan, frasa blok \"with a rounded outline\" -> \"with a rounded overall shape\" (MOSS melukis garis luar pada 2/2 seed). Ditukar 3 tempat.",
   "30 Nov 2026: decode semula dengan SK09 v1.5 (jenis condong putar -> ricih); ubahan pusingan 1 MOSS dikekalkan (3 tempat).",
-  "30 Nov 2026: decode semula dengan SK11 v1.1 (condong huruf utama ricih 0.5, dahulu -4.9; tong sama). Ubahan MOSS dikekalkan (3 tempat)."
+  "30 Nov 2026: decode semula dengan SK11 v1.1 (condong huruf utama ricih 0.5, dahulu -4.9; tong sama). Ubahan MOSS dikekalkan (3 tempat).",
+  "30 Nov 2026: decode semula dengan SK09 v1.5 (bentuk blok selepas ricih dibuang: segi empat) dan SK11 v1.2 (label WHEN dan garis percikan daripada mata; hiasan kad kini ayat Inggeris, bukan senarai mata). Frasa \"rounded\" tiada lagi."
  ]
 }
