@@ -114,6 +114,10 @@ AYAT = {
                      ("Hustle", "utama")]),
     "t": dict(nama="pendek", laluan=1, ayat="Trust Your Pace",
               baris=[("Trust", "utama"), ("Your", "sokongan"), ("Pace", "utama")]),
+    # 30 Nov 2026: ujian Enjin v1.3 pada IMG_5899 (kad K56), ayat cadangan Claude, diluluskan pengguna. 4 perkataan,
+    # 0 perkataan 7+ huruf, tiada ulangan. Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (bukti lemah).
+    "w": dict(nama="pendek", laluan=1, ayat="Dream Big Work Hard",
+              baris=[("Dream", "utama"), ("Big", "utama"), ("Work", "utama"), ("Hard", "utama")]),
 }
 
 # Langkah 1: Kad Gaya. huruf[peranan] = (kes, frasa bentuk huruf, nama warna untuk prompt)

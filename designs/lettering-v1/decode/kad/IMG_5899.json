@@ -2,7 +2,7 @@
  "versi": "SK11 v1.2 (jadual F1)",
  "rekod": "IMG_5899.jpeg",
  "id": "K56",
- "lulus": false,
+ "lulus": true,
  "jenis_susunan": "lettering bertaut",
  "amaran": [],
  "kad": {
@@ -34,22 +34,22 @@
   "huruf": {
    "utama": [
     "title",
-    "very large very heavy brush script lettering with rough textured edges, strongly slanted to the right, with a big capital",
+    "very large very heavy brush script lettering with smooth clean edges, strongly slanted to the right, with a big capital",
     "white"
    ],
    "sokongan": [
     "lower",
-    "very large very heavy brush script lettering with rough textured edges, strongly slanted to the right",
+    "very large very heavy brush script lettering with smooth clean edges, strongly slanted to the right",
     "white"
    ],
    "penyambung": [
     "lower",
-    "very large very heavy brush script lettering with rough textured edges, strongly slanted to the right",
+    "very large very heavy brush script lettering with smooth clean edges, strongly slanted to the right",
     "white"
    ]
   },
   "hierarki": "All the lines are about the same size.",
-  "hiasan": "One long curved swash underline underlines the last line.",
+  "hiasan": "One long curved swash underline underlines the last line; a few thin curved hairline flourishes and small white splatter dots scattered around the block.",
   "margin": "Wide empty black margins.",
   "larangan": "White on black only, no outline, no shadow.",
   "risiko": [],
@@ -60,7 +60,7 @@
   ],
   "qc": [
    [
-    "tepi strok: kasar / bertekstur",
+    "tepi strok: licin (putusan pengguna 30 Nov 2026; ukuran SK09 kasar disebabkan garis halus dan bintik dalam kotak kata)",
     true
    ],
    [
@@ -86,22 +86,22 @@
   "gaya": "hand-lettered",
   "latar_warna": "solid black",
   "latar_isi": null,
-  "tepi": "rough textured edges",
+  "tepi": "smooth clean edges",
   "bentuk": "one tight block with a rounded outline",
   "condong": "rises clearly toward the right",
   "sentuh": "sit close together and overlap slightly",
   "margin": "wide empty black margins",
   "huruf": {
    "utama": {
-    "penuh": "very large very heavy brush script lettering with rough textured edges, strongly slanted to the right, with a big capital",
+    "penuh": "very large very heavy brush script lettering with smooth clean edges, strongly slanted to the right, with a big capital",
     "ringkas": "very heavy brush script lettering"
    },
    "sokongan": {
-    "penuh": "very large very heavy brush script lettering with rough textured edges, strongly slanted to the right",
+    "penuh": "very large very heavy brush script lettering with smooth clean edges, strongly slanted to the right",
     "ringkas": "very heavy brush script lettering"
    },
    "penyambung": {
-    "penuh": "very large very heavy brush script lettering with rough textured edges, strongly slanted to the right",
+    "penuh": "very large very heavy brush script lettering with smooth clean edges, strongly slanted to the right",
     "ringkas": "very heavy brush script lettering"
    }
   },
@@ -156,7 +156,7 @@
   "tepi_strok": {
    "nilai": 54.671,
    "tong": "kasar / bertekstur",
-   "frasa": "rough textured edges",
+   "frasa": "smooth clean edges",
    "teras": true,
    "asas": "kata utama",
    "jadual": "tepi_strok"
@@ -246,5 +246,8 @@
    "tandatangan / logo jika ada"
   ]
  },
- "nota": "Draf: frasa daripada angka decode (jadual F1). Semak hiasan dan jenis huruf dengan mata sebelum jadi kad."
+ "nota": [
+  "Draf: frasa daripada angka decode (jadual F1). Semak hiasan dan jenis huruf dengan mata sebelum jadi kad.",
+  "30 Nov 2026: tepi ditukar 'rough textured edges' -> 'smooth clean edges' (keputusan pengguna, gambar rujukan licin); hiasan FLR + TTK ditambah ke frasa hiasan (ujian, belum teruji)."
+ ]
 }
