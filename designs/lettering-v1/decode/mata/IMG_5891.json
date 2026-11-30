@@ -1,0 +1,181 @@
+{
+ "nama_gaya": "Sans pekat stensil semburan cat (putih atas hitam) + titisan cat",
+ "teks_rujukan": [
+  "THIS IS",
+  "WHAT",
+  "FOCUS",
+  "LOOKS",
+  "LIKE."
+ ],
+ "kelas_huruf": "sans pekat padat huruf besar, gaya stensil (jambatan celah pada huruf), tepi kabur semburan cat dengan butir halus, titisan cat menitis di bawah huruf",
+ "susunan": "lima baris bertindan rapat di tengah, lebar baris hampir sama (justify), ruang atas dan bawah luas",
+ "hiasan": [
+  "bintik semburan halus di sekeliling huruf (overspray)",
+  "titisan cat kecil di bawah beberapa huruf"
+ ],
+ "jangan_salin": [
+  "ayat asal",
+  "susun atur tepat",
+  "tandatangan / logo jika ada (ABOVE AVERAGE CLUB)"
+ ],
+ "nota": "Gambar 1024 x 1536 piksel, putih atas hitam. Rujukan gaya sahaja; design orang lain. Baris jenama kecil di bawah tidak disalin.",
+ "kata": [
+  {
+   "teks": "THIS",
+   "kotak": [
+    18,
+    16,
+    59,
+    29
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat stensil",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": []
+   }
+  },
+  {
+   "teks": "IS",
+   "kotak": [
+    63,
+    16,
+    86,
+    29
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat stensil",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": []
+   }
+  },
+  {
+   "teks": "WHAT",
+   "kotak": [
+    24,
+    31,
+    79,
+    43
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat stensil",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": []
+   }
+  },
+  {
+   "teks": "FOCUS",
+   "kotak": [
+    18,
+    44,
+    84,
+    57
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat stensil",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": []
+   }
+  },
+  {
+   "teks": "LOOKS",
+   "kotak": [
+    20,
+    58,
+    82,
+    72
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat stensil",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": []
+   },
+   "putusan": {
+    "garis_dasar": "lurus",
+    "sebab": "Putusan Claude atas arahan pengguna ('jalankan sehingga siap', 30 Nov 2026): garis dasar lurus pada mata; skrip terkeliru oleh titisan cat di bawah huruf dan titik '.' (lihat semak/IMG_5891.jpg)."
+   }
+  },
+  {
+   "teks": "LIKE.",
+   "kotak": [
+    28,
+    72,
+    77,
+    85
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat stensil",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": []
+   },
+   "putusan": {
+    "garis_dasar": "lurus",
+    "sebab": "Putusan Claude atas arahan pengguna ('jalankan sehingga siap', 30 Nov 2026): garis dasar lurus pada mata; skrip terkeliru oleh titisan cat di bawah huruf dan titik '.' (lihat semak/IMG_5891.jpg)."
+   }
+  }
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 SEBELUM decode (semakan bebas).",
+ "resipi": {
+  "susunan": "BT",
+  "hiasan": [
+   {
+    "kod": "TTK",
+    "pada": "sekeliling"
+   }
+  ],
+  "ikon": [],
+  "kesan": [
+   "TPK",
+   "KSR"
+  ],
+  "warna": "W1",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py). Stensil + titisan cat tiada kod kamus: dicatat dalam kelas_huruf / hiasan."
+ }
+}

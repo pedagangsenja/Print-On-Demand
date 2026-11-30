@@ -1,0 +1,148 @@
+{
+ "versi": "kamus v1.0",
+ "model": [
+  "moss",
+  "ernie",
+  "klein3"
+ ],
+ "ringkas": {
+  "moss": {
+   "boleh": 4,
+   "anggaran": 0,
+   "tidak": 2,
+   "jumlah": 6
+  },
+  "ernie": {
+   "boleh": 4,
+   "anggaran": 0,
+   "tidak": 2,
+   "jumlah": 6
+  },
+  "klein3": {
+   "boleh": 4,
+   "anggaran": 0,
+   "tidak": 2,
+   "jumlah": 6
+  }
+ },
+ "item": [
+  {
+   "kumpulan": "susunan",
+   "kod": "BT",
+   "nama": "baris bertindan dalam satu blok",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "52 / 67 imej lulus",
+    "ernie": "81 / 102 imej lulus",
+    "klein3": "61 / 67 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "SP",
+   "nama": "sans pekat / padat",
+   "pada": [
+    "THIS",
+    "IS",
+    "WHAT",
+    "FOCUS",
+    "LOOKS",
+    "LIKE."
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "59 / 62 imej lulus",
+    "ernie": "77 / 94 imej lulus",
+    "klein3": "63 / 75 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "TTK",
+   "nama": "titik / bintik",
+   "pada": [
+    "sekeliling"
+   ],
+   "laluan": "belum",
+   "sampai_draf": null,
+   "status": {
+    "moss": "belum",
+    "ernie": "belum",
+    "klein3": "belum"
+   },
+   "bukti": {
+    "moss": "sisi",
+    "ernie": "sisi",
+    "klein3": "sisi"
+   }
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "TPK",
+   "nama": "tepi huruf kasar (berus kering)",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "21 / 28 imej lulus",
+    "ernie": "35 / 38 imej lulus",
+    "klein3": "24 / 28 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "KSR",
+   "nama": "tekstur kasar / grunge dalam huruf",
+   "pada": [],
+   "laluan": "luar",
+   "sampai_draf": null,
+   "status": {
+    "moss": "luar skop",
+    "ernie": "luar skop",
+    "klein3": "luar skop"
+   },
+   "bukti": {
+    "moss": "tekstur: workflow Cetak v1 (SK06)",
+    "ernie": "tekstur: workflow Cetak v1 (SK06)",
+    "klein3": "tekstur: workflow Cetak v1 (SK06)"
+   }
+  },
+  {
+   "kumpulan": "warna",
+   "kod": "W1",
+   "nama": "satu warna dakwat",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "96 / 111 imej lulus",
+    "ernie": "127 / 152 imej lulus",
+    "klein3": "103 / 120 imej lulus"
+   }
+  }
+ ],
+ "nota": "boleh = teruji atau dibuat skrip 5b; anggaran = masuk prompt sebagai frasa lebih umum; tidak = belum diuji, lemah, belum ada laluan, hilang, atau di luar skop v1.3. Bukti = imej kad yang mengandungi frasa itu lulus QC A, bukan ujian khusus ciri itu: bukti lemah."
+}
