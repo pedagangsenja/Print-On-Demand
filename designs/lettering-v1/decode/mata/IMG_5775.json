@@ -37,6 +37,9 @@
     "condong": "ricih",
     "saiz": "mengecil ke kanan",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
    }
   },
   {
@@ -55,6 +58,9 @@
     "condong": "tidak pasti",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKR"
    }
   },
   {
@@ -73,6 +79,10 @@
     "condong": "tidak pasti",
     "saiz": "sama",
     "bekas": "ya"
+   },
+   "resipi": {
+    "huruf": "sn",
+    "bekas": "LBL"
    }
   },
   {
@@ -91,6 +101,9 @@
     "condong": "tidak pasti",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKR"
    }
   },
   {
@@ -109,6 +122,9 @@
     "condong": "ricih",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
    }
   }
  ],
@@ -126,5 +142,20 @@
   }
  },
  "nota_mata_30nov": "30 Nov 2026: label dan garis percikan dimasukkan sebagai medan mata untuk prompt (frasa sama seperti kad tangan K3 yang lulus, versi hitam putih: label putih, huruf hitam).",
- "borang_mata": "Borang mata diisi Claude 30 Nov 2026 SELEPAS melihat angka SK09 v1.6 (gambar ini dipakai untuk membina skrip): bukan semakan bebas."
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 SELEPAS melihat angka SK09 v1.6 (gambar ini dipakai untuk membina skrip): bukan semakan bebas.",
+ "resipi": {
+  "susunan": "BT",
+  "hiasan": [
+   {
+    "kod": "PRC",
+    "pada": "sisi"
+   }
+  ],
+  "ikon": [],
+  "kesan": [
+   "BYG"
+  ],
+  "warna": "W2",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py kamus v1.0)."
+ }
 }

@@ -41,6 +41,9 @@
     "condong": "tidak pasti",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKR"
    }
   },
   {
@@ -60,6 +63,9 @@
     "condong": "tidak pasti",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKR"
    }
   },
   {
@@ -79,8 +85,27 @@
     "condong": "tidak pasti",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKR"
    }
   }
  ],
- "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6."
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6.",
+ "resipi": {
+  "susunan": "SD",
+  "hiasan": [
+   {
+    "kod": "GRB",
+    "pada": "bawah"
+   }
+  ],
+  "ikon": [],
+  "kesan": [
+   "TPK",
+   "BYG"
+  ],
+  "warna": "W1",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py kamus v1.0)."
+ }
 }

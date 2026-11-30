@@ -38,6 +38,9 @@
     "condong": "tiada",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "GRL"
    }
   },
   {
@@ -56,6 +59,9 @@
     "condong": "tiada",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKT"
    }
   },
   {
@@ -74,6 +80,10 @@
     "condong": "putar",
     "saiz": "sama",
     "bekas": "ya"
+   },
+   "resipi": {
+    "huruf": "sn",
+    "bekas": "RBN"
    }
   },
   {
@@ -92,6 +102,9 @@
     "condong": "ricih",
     "saiz": "tidak pasti",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "GRL"
    }
   },
   {
@@ -110,8 +123,27 @@
     "condong": "tiada",
     "saiz": "sama",
     "bekas": "ya"
+   },
+   "resipi": {
+    "huruf": "sn",
+    "bekas": "RBL"
    }
   }
  ],
- "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6."
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6.",
+ "resipi": {
+  "susunan": "BT",
+  "hiasan": [
+   {
+    "kod": "SNR",
+    "pada": "atas"
+   }
+  ],
+  "ikon": [],
+  "kesan": [
+   "RATA"
+  ],
+  "warna": "W2",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py kamus v1.0)."
+ }
 }

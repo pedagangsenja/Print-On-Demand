@@ -1,4 +1,4 @@
-"""Tab FC > Design v1.2 dalam dashboard: carta aliran lettering Standard v1.2 (carta lorong / swimlane).
+"""Tab FC > Design v1.3 (dahulu v1.2) dalam dashboard: carta aliran lettering Standard v1.2 (carta lorong / swimlane).
 
 Lajur = siapa buat (Anda, Claude, Skrip Python, Model AI, Platform luar). Baris = turutan langkah 1 → 9.
 Garisan: aliran utama, gelung ulang, tolak (kembali), suapan balik. Klik kotak untuk butiran penuh.
@@ -49,8 +49,25 @@ NODES = [
     dict(id="1b", lorong=C, baris=1, tajuk="Semak pendua dalam S&C",
          butiran=["1b semak pendua dalam S&C", "Gaya lama: guna kad dalam S&C; gaya baharu: decode (1u) dan isi kad (1c)"],
          alat=[("Tab Daftar S/C", "1b semak pendua", OK)]),
-    dict(id="1u", lorong=S, baris=1, tajuk="Decode gambar upload (SK09)",
-         butiran=["Enjin decode (28 Nov 2026): satu gambar → satu rekod decode, disimpan SEBELUM prompt ditulis",
+    dict(id="1r", lorong=C, baris=2, tajuk="Isi borang: garis + resipi (kamus gaya)",
+         butiran=["Design v1.3 (30 Nov 2026, keputusan anda): Claude mengisi borang dengan mata SEBELUM skrip mengukur, daripada gambar bernombor tanpa angka (enjin.py borang)",
+                  "Borang garis setiap kata: arah (mendatar / naik / turun), garis dasar (lurus / melengkung / tidak sekata), condong (ricih / putar), saiz (sama / mengecil / membesar), dalam bekas (ya / tidak)",
+                  "Borang resipi: jenis susunan, jenis huruf setiap kata, bekas (label, kotak, reben), hiasan, ikon, kesan, warna",
+                  "Semua jawapan resipi = kod daripada kamus gaya (61 kod, 8 kumpulan), bukan ayat bebas; kod yang tiada dalam kamus ditolak",
+                  "Kamus bermula daripada kod tab Etsy dan frasa kad yang sudah diuji; ciri baharu = tambah satu entri kamus",
+                  "Sebab: ayat bebas Bahasa Melayu pernah hilang atau bocor ke prompt (IMG_5775: label tidak sampai ke prompt; perkataan rujukan 'WHERE' muncul dalam imej ERNIE)",
+                  "Diisi untuk 11 gambar upload (58 kata); satu penilai mata (Claude): bukti lemah"],
+         alat=[("kamus.py (Python)", "kamus gaya v1.0: 61 kod; setiap kod ada frasa prompt, laluan dan bukti QC setiap model", PART),
+               ("enjin.py borang", "gambar bernombor tanpa angka skrip + senarai kod kamus", OK),
+               ("decode/mata/<gambar>.json", "borang garis dan resipi; 11 gambar diisi", PART)]),
+    dict(id="1u", lorong=S, baris=2, tajuk="Decode gambar upload (SK09)",
+         butiran=["SK09 v1.6 (30 Nov 2026): GARIS SETIAP KATA. Sudut garis dasar, lengkung (% tinggi huruf), tirus, ricih lawan putar bagi kata itu, kata dalam label, dan keyakinan (tinggi / sederhana / rendah)",
+                  "Tiga cara ukur: huruf terasing (yakin), kata bersambung / skrip (keyakinan rendah: mata sahaja), kata 1–2 huruf (tidak diukur)",
+                  "Ukuran dibanding dengan borang mata (1r), medan demi medan: padan / hampir ambang / CANGGAH / mata sahaja",
+                  "Ujian jawapan diketahui (uji_garis.py): huruf terasing lengkung 575 / 576, sudut 570 / 576, ricih lawan putar 574 / 576; kata 3 huruf dengan lengkung sederhana gagal dikesan",
+                  "Ujian 11 gambar upload (290 medan): 176 padan, 17 CANGGAH, 97 mata sahaja (kata skrip dan kata pendek); bila skrip yakin tinggi 83 padan lawan 3 CANGGAH",
+                  "Ditemui anda pada IMG_5775: 'SUCCESS' melengkung dan diricih; v1.4 membaca ricih sebagai putar dan tidak mengukur lengkung",
+                  "Enjin decode (28 Nov 2026): satu gambar → satu rekod decode, disimpan SEBELUM prompt ditulis",
                   "Lima kumpulan: susunan (condong, ruang tepi, penjajaran, sela baris), huruf setiap baris (tebal strok, lebar huruf, condong huruf, huruf besar / campur, tepi kasar), elemen (kotak pejal, kotak garis luar, garis, sapuan), warna (latar, dakwat, kod hex, peranan), tekstur (latar, huruf, bayang)",
                   "Setiap medan bertanda sumbernya: diukur skrip, atau mata Claude",
                   "Warna diukur dan disimpan sekali, tetapi TIDAK dipakai dalam v1.2 (hitam putih); ia untuk workflow Warna v1",
@@ -59,13 +76,16 @@ NODES = [
                   "Untuk lettering, medan mata Claude (nama gaya, kelas huruf, cara kata bertaut, hiasan) ialah sumber utama; angka skrip menyokong",
                   "Diuji pada 16 gambar upload (4 baris lurus, 12 lettering): bukti lemah",
                   "Angka condong dan ruang tepi terus dipakai oleh pembetulan skrip (5b)"],
-         alat=[("skrip/SK09_decode.py (Python)", "v1.2: rekod decode 5 kumpulan + ciri seluruh blok + ukuran dalam kotak kata; diuji pada 16 gambar upload", PART),
+         alat=[("skrip/SK09_decode.py (Python)", "v1.6: rekod decode 5 kumpulan + garis setiap kata + semakan mata lawan skrip; diuji pada 11 gambar upload", PART),
+               ("skrip/garis_kata.py + uji_garis.py", "ukur garis setiap kata; ujian jawapan diketahui (4 font, 2 saiz)", PART),
+               ("decode/semak/<gambar>.jpg", "gambar semakan: garis yang diukur dilukis atas gambar upload + jadual mata lawan skrip", OK),
                ("skrip/SK05_ukur.py (Python)", "ukur ruang tepi, kedudukan, condong, kelabu untuk 5b", OK),
                ("decode/<gambar>.json", "rekod decode disimpan dalam repo; 16 rekod", PART),
                ("Kotak kata lettering (mata Claude)", "12 gambar lettering ditanda; skrip mengukur dalam setiap kotak; kata bertaut = anggaran", PART)]),
-    dict(id="1c", lorong=C, baris=2, tajuk="Isi Kad Gaya daripada rekod decode",
+    dict(id="1c", lorong=C, baris=3, tajuk="Isi Kad Gaya daripada rekod decode",
          butiran=["1c Kad Gaya diisi daripada rekod decode (1u), bukan ditaip daripada ingatan",
                   "Frasa prompt daripada angka (SK11, 28 Nov): tepi strok, condong huruf, condong blok, tebal, hubungan baris dan saiz kata ditukar kepada frasa oleh satu jadual tetap; angka mengatasi mata (kata 'brush' hanya bila tepi diukur kasar)",
+                  "Design v1.3: jenis huruf, bekas dan hiasan dalam kad diterbitkan daripada kod resipi (1r); medan yang sudah diisi tangan pada kad lulus tidak diubah",
                   "Claude menambah medan 'mata' yang skrip tidak boleh ukur: nama gaya, kelas huruf (sans / serif / skrip), hiasan, senarai jangan salin",
                   "Kad pertama daripada rekod decode: K24 (IMG_5840); diluluskan anda 28 Nov 2026",
                   "Kad 16 medan; setiap medan = semakan QC (ya / tidak) + frasa prompt",
@@ -74,24 +94,37 @@ NODES = [
          alat=[("kad.py (Python)", "Kad Gaya, ciri QC + frasa prompt", PART),
                ("decode/mata/<gambar>.json", "medan mata Claude, digabung ke rekod decode", PART),
                ("skrip/SK11_frasa.py (Python)", "jadual tetap angka → frasa prompt; draf kad daripada rekod decode (16 draf); belum diuji dengan jana", PART)]),
-    dict(id="1d", lorong=A, baris=3, jenis="kep", tajuk="Lulus rekod decode + Kad Gaya?",
-         butiran=["1d anda semak rekod decode dan luluskan kad (~2 minit)", "Titik kelulusan 1 daripada 2 dalam v1.2",
-                  "Tolak: kembali kepada Claude (1c)"],
-         alat=[]),
-    dict(id="1e", lorong=M, baris=4, tajuk="Imej bukti → imej sauh",
+    dict(id="1t", lorong=S, baris=4, tajuk="Boleh tiru? (sebelum jana)",
+         butiran=["Design v1.3: setiap item resipi disemak sebelum jana: ada frasa prompt yang sudah diuji untuk model itu, atau skrip pembetulan?",
+                  "Status setiap item bagi setiap model: teruji / anggaran (frasa lebih umum) / skrip 5b / belum / lemah / HILANG (frasa tidak sampai ke draf kad) / luar skop",
+                  "Luar skop v1.3 (hitam putih, lettering sahaja): ikon, warna, bayang, tekstur cetak",
+                  "IMG_5775: MOSS 8 / 12, ERNIE 6 / 12 (label dan garis percikan lemah pada ERNIE), FLUX 3 Klein 8 / 12; belum: lengkung dan tirus",
+                  "11 gambar upload (99 item, MOSS): 64 boleh, 1 anggaran, 10 belum, 4 HILANG, 1 belum diuji, 19 luar skop",
+                  "4 HILANG yang ditemui: label pada gambar baris lurus tanpa peranan kata (2), sans kecil (1), dua jenis huruf dalam satu peranan (1): satu frasa bagi setiap peranan tidak cukup",
+                  "Bukti = imej kad yang mengandungi frasa itu lulus QC A, bukan ujian khusus ciri itu: bukti lemah"],
+         alat=[("kamus.py tiru + enjin.py tiru", "semakan boleh tiru; hasil di decode/tiru/<gambar>.json dan di bawah gambar semakan", PART),
+               ("Bukti daripada qc/*.json", "622 imej QC A sedia ada, dikira bagi setiap kod dan model", PART)]),
+    dict(id="1d", lorong=A, baris=5, jenis="kep", tajuk="Lulus gambar semakan + Kad Gaya?",
+         butiran=["1d anda lihat SATU gambar semakan: garis yang diukur, jadual mata lawan skrip, dan senarai boleh tiru",
+                  "Kad TIDAK didaftar selagi ada CANGGAH, medan mata belum isi, atau resipi belum lengkap (enjin.py lulus menolak)",
+                  "Anda memutuskan setiap CANGGAH; putusan direkod dalam fail mata",
+                  "Titik kelulusan 1 daripada 2 dalam v1.3",
+                  "Tolak: kembali kepada Claude (1r atau 1c)"],
+         alat=[("enjin.py lulus", "menolak kad yang ada CANGGAH atau resipi tidak lengkap", OK)]),
+    dict(id="1e", lorong=M, baris=6, tajuk="Imej bukti → imej sauh",
          butiran=["1e imej bukti (ayat pendek, 2 seed) jadi imej sauh",
                   "Imej sauh dipakai sebagai banding semasa QC (5a) dan helaian kelulusan (5d)"],
          alat=[("gen_moss.py / gen.py", "1e imej bukti, 2 seed", OK)]),
 
     # ---------- 2. Ayat ----------
-    dict(id="2a", lorong=C, baris=5, tajuk="Ayat asal + saringan trademark",
+    dict(id="2a", lorong=C, baris=7, tajuk="Ayat asal + saringan trademark",
          butiran=["Ayat asal; saringan trademark bertulis, hasil direkod"],
          alat=[("USPTO", "saringan bertulis, hasil direkod", NO)]),
-    dict(id="2b", lorong=S, baris=6, tajuk="Spesifikasi Teks + ukur kesukaran",
+    dict(id="2b", lorong=S, baris=8, tajuk="Spesifikasi Teks + ukur kesukaran",
          butiran=["Ukur kesukaran: bilangan perkataan, perkataan 7+ huruf, perkataan berulang",
                   "Hasil: Spesifikasi Teks (rujukan ejaan untuk QC)"],
          alat=[("kad.py (Python)", "Spesifikasi Teks + ukur kesukaran", PART)]),
-    dict(id="2c", lorong=C, baris=7, tajuk="Peranan perkataan + pilih laluan",
+    dict(id="2c", lorong=C, baris=9, tajuk="Peranan perkataan + pilih laluan",
          butiran=["Kata isi = utama; kata fungsi = penyambung; perkataan 7+ huruf jadi utama",
                   "Sokongan dan penyambung HURUF BESAR kecuali kad wajibkan skrip",
                   "Laluan 1 (standard v1): 1–4 perkataan. AI penuh, satu blok",
@@ -101,7 +134,7 @@ NODES = [
          alat=[("Font berlesen", "laluan 3–4 (percubaan)", NO)]),
 
     # ---------- 3. Prompt ----------
-    dict(id="3c", lorong=C, baris=8, tajuk="Model baharu: tulis aturan r0",
+    dict(id="3c", lorong=C, baris=10, tajuk="Model baharu: tulis aturan r0",
          butiran=["Kaedah model baharu (3.12): kaji sumber rasmi → jawab borang 10 soalan → tulis aturan r0 → simpan untuk model itu sahaja → ujian kelayakan",
                   "Setiap model ada standard prompt sendiri dalam daftar aturan; model belum berdaftar memakai rangka am (rev am)",
                   "Ujian kelayakan sekali bagi setiap model baharu: setiap gaya × ayat pendek dan sederhana × 2 seed; sah untuk gabungan tetapan yang dikunci sahaja",
@@ -110,7 +143,7 @@ NODES = [
                   "Menunggu ujian kelayakan: Qwen-Image-2512, GLM-Image (aturan r0); FLUX 3 Image Klein lulus 27 Nov (9/9 lawan rangka am 6/9) → r1"],
          alat=[("Borang 10 soalan model baharu", "standard 3.12; aturan baharu disimpan di 3.14", OK),
                ("gen.py + run_k6.py", "ujian kelayakan setiap enjin", OK)]),
-    dict(id="3a", lorong=S, baris=8, tajuk="Bina prompt ikut aturan model",
+    dict(id="3a", lorong=S, baris=10, tajuk="Bina prompt ikut aturan model",
          butiran=["Isi sama untuk semua model: Kad Gaya + Spesifikasi Teks (8 blok isi)",
                   "Cara menulis ikut aturan model; aturan tidak boleh menambah atau membuang ciri gaya",
                   "7 model ada aturan: 5 sudah diuji (r1), 2 daripada sumber rasmi sahaja dan belum diuji (r0)",
@@ -129,17 +162,17 @@ NODES = [
          alat=[("pembina.py (Python)", "prompt 7 model daripada 8 kad + semakan 3.11; larian pertama: 33/45 imej lulus ejaan", OK),
                ("pembina.py --daftar", "daftar aturan setiap model: bahagian standard, rev, status, sumber", OK),
                ("khas.py (Python)", "7 aturan sebagai contoh tulisan tangan (K3 × ayat H); rekod ujian pertama sahaja", PART)]),
-    dict(id="3b", lorong=S, baris=9, tajuk="Semak prompt sebelum jana",
+    dict(id="3b", lorong=S, baris=11, tajuk="Semak prompt sebelum jana",
          butiran=["Semak automatik sebelum jana; prompt yang gagal tidak dijana"],
          alat=[("kad.py: bina() + semak() (Python)", "rangka am hitam putih (v1.1) + semakan automatik", PART)]),
 
     # ---------- 4. Jana ----------
-    dict(id="4b", lorong=S, baris=10, tajuk="Langkau model bermasalah",
+    dict(id="4b", lorong=S, baris=12, tajuk="Langkau model bermasalah",
          butiran=["Peraturan langkau (26 Nov): turutan MOSS → ERNIE → Z-Image → klein 4B; model terlalu lama atau gagal 3 cubaan dilangkau, model seterusnya terus jalan",
                   "Terlalu lama = lebih 20 minit muat turun + 13 minit setiap imej (disahkan anda 26 Nov)",
                   "Setiap langkau direkod (langkau.jsonl) dan dilaporkan dalam chat; langkau bukan gagal QC"],
          alat=[("run_v12.sh", "jana ikut pembina, satu model satu masa, dengan langkau; dipakai untuk larian pertama", OK)]),
-    dict(id="4a", lorong=M, baris=10, tajuk="Jana hitam putih",
+    dict(id="4a", lorong=M, baris=12, tajuk="Jana hitam putih",
          butiran=["Jana hitam putih dahulu: dakwat putih atas latar hitam, tiada warna lain",
                   "Tetapan dikunci dalam profil model; enjin diffusers",
                   "Profil dikunci v1.2: klein 4B, Z-Image Turbo, ERNIE Turbo, MOSS + LoRA; setiap satu dengan aturan prompt sendiri",
@@ -160,11 +193,11 @@ NODES = [
                ("gen_hf_space.py", "profil Space untuk FLUX 3 Klein, Qwen-Image-2512, GLM-Image", NO)]),
 
     # ---------- 5. QC hitam putih ----------
-    dict(id="5c", lorong=A, baris=11, jenis="kep", tajuk="Masih gagal: anda putuskan",
+    dict(id="5c", lorong=A, baris=13, jenis="kep", tajuk="Masih gagal: anda putuskan",
          butiran=["Had 2 pusingan → tukar model → pendekkan ayat → lapor kepada anda",
                   "Anda putuskan langkah seterusnya"],
          alat=[]),
-    dict(id="5a", lorong=C, baris=11, tajuk="QC A: pintu wajib (ejaan, teks rawak, cacat)",
+    dict(id="5a", lorong=C, baris=13, tajuk="QC A: pintu wajib (ejaan, teks rawak, cacat)",
          butiran=["QC bahagian A = pintu wajib pada imej hitam putih; gagal satu = imej gagal",
                   "G1 ejaan 100%: huruf demi huruf ikut Spesifikasi Teks; OCR hanya menanda",
                   "Semakan ejaan automatik (SK12, 28 Nov): menyusun kerja mata. Ia tidak nampak titik dan garis rawak, huruf besar / kecil atau noktah hilang, dan jarang dapat membaca skrip. Setiap imej tetap disemak mata",
@@ -180,7 +213,7 @@ NODES = [
                ("skrip/SK12_ejaan.py (OCR)", "lulus auto / tanda / semak mata; diuji pada 574 imej: menangkap 86% cacat perkataan, tetapi 25% imej gagal terlepas, jadi menanda sahaja", PART),
                ("qc/<model>.json", "rekod QC setiap imej; hasil → jadual model × gaya", PART),
                ("belajar.py", "belajar selepas setiap batch; TINDAKAN setiap model (3.15)", OK)]),
-    dict(id="5b", lorong=S, baris=12, tajuk="Pembetulan skrip (SK01–SK04)",
+    dict(id="5b", lorong=S, baris=14, tajuk="Pembetulan skrip (SK01–SK04)",
          butiran=["5b Pembetulan skrip (v1.2), selepas pintu wajib lulus: condong, ruang tepi, kedudukan, hitam putih bersih",
                   "5b hanya jalan bila ukuran tersasar daripada ukuran rujukan kad; ejaan dan bentuk huruf mesti jana semula",
                   "SK01 v1.1 (28 Nov, keputusan anda): kad 'tiada condong' yang ada sudut rujukan terukur diluruskan ke 0 darjah bila imej condong lebih 3 darjah; larian K24t: 9 daripada 10 imej lulus semakan akhir",
@@ -189,7 +222,7 @@ NODES = [
                   "Skrip baharu: bila gambar upload ada ciri yang tiada skrip → tulis, simpan di skrip/<ID>_<nama>.py, uji pada imej sedia ada, daftar, kemas kini standard + dashboard, beritahu anda"],
          alat=[("skrip/betulkan.py: SK01–SK04 (Python)", "ukur, betulkan, ukur semula; dipakai pada 33 imej larian pertama; had toleransi diluluskan 27 Nov", OK),
                ("Daftar skrip + kaedah skrip baharu", "dalam standard, selepas langkah 6", OK)]),
-    dict(id="5e", lorong=S, baris=13, tajuk="QC B: banding dengan upload (SK10)",
+    dict(id="5e", lorong=S, baris=15, tajuk="QC B: banding dengan upload (SK10)",
          butiran=["QC bahagian B (28 Nov 2026): imej jana di-decode dengan enjin yang sama (SK09), kemudian dibanding dengan rekod decode gambar upload",
                   "Hasil utama (v1.3): ciri teras lulus n / m. Ciri lulus jika imej jatuh dalam tong yang sama dengan upload, iaitu dihuraikan dengan frasa yang sama (jadual SK11)",
                   "Ujian 384 imej: ciri tidak lebih tepat daripada skor lama sebagai pembeza gaya (18% lawan 23%); nilainya ialah laporan yang boleh dibaca dan frasa sasaran. Hanya 31% imej sedia ada lulus semua ciri teras, jadi ia menanda sahaja",
@@ -210,7 +243,7 @@ NODES = [
                ("skrip/tentukur_sk10.py (Python)", "ujian rujukan sendiri lawan rujukan lain; AUC setiap medan; jadual kad pendua", OK),
                ("skrip/SK09_decode.py (Python)", "decode imej jana, cara sama dengan upload", PART),
                ("skrip/SK10_ringkas.py", "ciri gagal berulang → calon ubahan frasa kad, dipapar di hujung belajar.py; 110 calon pada 384 imej, perlu ditapis mata", PART)]),
-    dict(id="5d", lorong=A, baris=14, jenis="kep", tajuk="Lulus design hitam putih?",
+    dict(id="5d", lorong=A, baris=16, jenis="kep", tajuk="Lulus design hitam putih?",
          butiran=["Mata anda pintu terakhir (v1.2): imej lulus QC tetapi nampak buruk = gagal",
                   "Papar upload, imej sauh dan hasil sebelah-menyebelah + skor persamaan (5e); anda pilih daripada satu helaian",
                   "Sebab tolak daripada senarai tetap; disalur balik ke kad, aturan model, jadual model × gaya atau ulangan",
@@ -220,12 +253,12 @@ NODES = [
          alat=[("Paparan sebelah-menyebelah", "upload, imej sauh, hasil + skor persamaan", NO)]),
 
     # ---------- 6. Simpan ----------
-    dict(id="6a", lorong=A, baris=15, jenis="kep", tajuk="Simpan: A atau SNC",
+    dict(id="6a", lorong=A, baris=17, jenis="kep", tajuk="Simpan: A atau SNC",
          butiran=["Selepas setiap jana imej: A = simpan di tab AI Image Test",
                   "SNC = daftar di tab Daftar S/C: gaya S (warna C didaftar dalam Warna v1)",
                   "Anda padam sendiri yang tidak mahu dalam Daftar S/C"],
          alat=[("Tab AI Image Test / Daftar S/C", "pilih A atau SNC selepas setiap jana", OK)]),
-    dict(id="6b", lorong=C, baris=16, tajuk="Simpan rekod S, decode + design",
+    dict(id="6b", lorong=C, baris=18, tajuk="Simpan rekod S, decode + design",
          butiran=["Rekod S: Kad Gaya + rekod decode + templat prompt tanpa perkataan + model lulus + versi kad",
                   "Daftar design lulus: ayat, S, model, seed, skor persamaan, fail hitam putih",
                   "Semua fail disimpan sebelum sesi tamat"],
@@ -234,7 +267,7 @@ NODES = [
                ("Daftar design", "ayat, S, model, seed, fail induk", NO)]),
 
     # ---------- 7. Serahan ----------
-    dict(id="7a", lorong=C, baris=17, tajuk="Serahan ke Warna v1",
+    dict(id="7a", lorong=C, baris=19, tajuk="Serahan ke Warna v1",
          butiran=["v1.2 berhenti di sini: design hitam putih yang lulus + rekod decode (termasuk data warna upload)",
                   "Seterusnya, workflow berasingan (belum dibina sebagai carta): Warna v1 = pilih warna C, warna ikut peranan (SK07), bayang (SK08), QC berwarna, anda lulus",
                   "Kemudian Cetak v1 = vektor + tekstur + saiz cetak (SK06), mockup, upload Printify, pin Pinterest, prestasi ikut kod S / C",
@@ -246,10 +279,11 @@ NODES = [
 # (dari, ke, jenis, label, bentuk[, gap])
 EDGES = [
     ("1a", "1b", "utama", "", "hv"),
-    ("1a", "1u", "utama", "gambar upload", "hv"),
-    ("1b", "1c", "utama", "", "v"),
-    ("1u", "1c", "balik", "rekod decode", "vh"),
-    ("1c", "1d", "utama", "", "hv"),
+    ("1b", "1r", "utama", "gaya baharu", "v"),
+    ("1r", "1u", "utama", "borang + gambar", "h"),
+    ("1u", "1c", "balik", "rekod decode + semakan", "vh"),
+    ("1c", "1t", "utama", "draf kad", "vh"),
+    ("1t", "1d", "utama", "gambar semakan", "vh"),
     ("1d", "1c", "tolak", "tolak", "back"),
     ("1d", "1e", "utama", "lulus", "hv"),
     ("1e", "2a", "utama", "", "hv"),
@@ -530,10 +564,10 @@ def content():
         ("ok", "alat ada dan dipakai"), ("warn", "separuh siap / sedang diuji"), ("bad", "belum dibina")))
     legend_s += '<span><i class="fd-kep-ic"></i>titik keputusan / kelulusan</span>'
     return f"""<div class="fc-intro">
-<h2>Design v1.2: aliran kerja lettering (hitam putih sahaja)</h2>
+<h2>Design v1.3: aliran kerja lettering (hitam putih sahaja)</h2>
 <p class="fc-how"><b>Cara baca:</b> mula di atas (1a), ikut garisan ke bawah hingga 7a. Setiap <b>lajur = siapa buat</b>. Garisan kelabu = aliran utama; <b class="fd-t-ulang">oren putus-putus</b> = gelung ulang; <b class="fd-t-tolak">merah putus-putus</b> = tolak, kembali ke langkah awal; <b class="fd-t-balik">biru bertitik</b> = suapan balik data. Halakan tetikus pada kotak untuk lihat garisannya sahaja; <b>klik kotak</b> untuk butiran penuh, alat dan sambungan. Mahu ubah? Sebut ID kotak dalam chat (cth. "ubah 5b: …").</p>
 <p class="pod-muted"><b>Enjin (29 Nov 2026):</b> satu arahan bagi setiap peringkat, <code>enjin.py decode</code> (1u, 1c) → <code>lulus</code> (1d) → <code>jana</code> (4a) → <code>qc</code> (5a ejaan automatik, 5b, 5e). Semakan mata dan kelulusan anda kekal.</p>
-<p class="pod-muted">Sumber: docs/lettering-standard.md (v1 dipersetujui 25 Nov 2026; v1.2 diluluskan pengguna 26 Nov 2026; K7 dan K8 diluluskan 27 Nov) dan audit 28 Nov 2026: v1.2 kini hitam putih sahaja, dengan decode gambar upload (1u) dan QC banding dengan upload (5e). Warna dan fail cetak dipindah ke workflow berasingan (7a). Laluan 3–4 percubaan. Status alat = keadaan 28 Nov 2026.</p>
+<p class="pod-muted">Sumber: docs/lettering-standard.md (v1 dipersetujui 25 Nov 2026; v1.2 diluluskan pengguna 26 Nov 2026; K7 dan K8 diluluskan 27 Nov) dan audit 28 Nov 2026: v1.2 kini hitam putih sahaja, dengan decode gambar upload (1u) dan QC banding dengan upload (5e). Warna dan fail cetak dipindah ke workflow berasingan (7a). Laluan 3–4 percubaan. Status alat = keadaan 28 Nov 2026. <b>Design v1.3 (30 Nov 2026):</b> aliran sama; yang berubah hanya langkah decode: Claude mengisi borang garis dan resipi dengan kod kamus gaya (1r), SK09 v1.6 mengukur setiap kata (1u), dan semakan boleh tiru dijalankan sebelum jana (1t).</p>
 </div>
 <div class="fc-bar-top">
 <div class="fd-legends"><div class="fc-legend">{legend_t}</div><div class="fc-legend">{legend_s}</div></div>
@@ -545,7 +579,7 @@ def content():
 SECTION = """<!-- FC:TAB START -->
 <section id="tab-fc" class="pod-tab" role="tabpanel" aria-labelledby="btn-fc" hidden>
 <div class="fc-subbar" role="tablist" aria-label="Sub tab FC">
-  <button type="button" class="fc-sub-btn" role="tab" id="btn-fc-design" data-sub="fc-design" aria-controls="fc-design" aria-selected="true">Design v1.2</button>
+  <button type="button" class="fc-sub-btn" role="tab" id="btn-fc-design" data-sub="fc-design" aria-controls="fc-design" aria-selected="true">Design v1.3</button>
 </div>
 <section id="fc-design" class="pod-section pod-first fc-sub" role="tabpanel" aria-labelledby="btn-fc-design"><div class="fc-host" data-draw="fc-design">—</div></section>
 </section>

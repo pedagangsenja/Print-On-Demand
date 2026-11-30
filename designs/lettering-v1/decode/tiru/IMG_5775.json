@@ -1,0 +1,270 @@
+{
+ "versi": "kamus v1.0",
+ "model": [
+  "moss",
+  "ernie",
+  "klein3"
+ ],
+ "ringkas": {
+  "moss": {
+   "boleh": 8,
+   "anggaran": 0,
+   "tidak": 4,
+   "jumlah": 12
+  },
+  "ernie": {
+   "boleh": 6,
+   "anggaran": 0,
+   "tidak": 6,
+   "jumlah": 12
+  },
+  "klein3": {
+   "boleh": 8,
+   "anggaran": 0,
+   "tidak": 4,
+   "jumlah": 12
+  }
+ },
+ "item": [
+  {
+   "kumpulan": "susunan",
+   "kod": "BT",
+   "nama": "baris bertindan dalam satu blok",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "49 / 64 imej lulus",
+    "ernie": "78 / 97 imej lulus",
+    "klein3": "57 / 62 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "SP",
+   "nama": "sans pekat / padat",
+   "pada": [
+    "SUCCESS",
+    "END"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "56 / 59 imej lulus",
+    "ernie": "76 / 91 imej lulus",
+    "klein3": "60 / 72 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "NK",
+   "nama": "naik ke kanan, ricih (huruf kekal tegak)",
+   "pada": [
+    "SUCCESS",
+    "END"
+   ],
+   "laluan": "skrip",
+   "sampai_draf": null,
+   "status": {
+    "moss": "skrip 5b",
+    "ernie": "skrip 5b",
+    "klein3": "skrip 5b"
+   },
+   "bukti": {
+    "moss": "SK01 v1.2 mericih SELURUH blok ikut sudut rujukan; sudut berlainan bagi setiap baris belum disokong",
+    "ernie": "SK01 v1.2 mericih SELURUH blok ikut sudut rujukan; sudut berlainan bagi setiap baris belum disokong",
+    "klein3": "SK01 v1.2 mericih SELURUH blok ikut sudut rujukan; sudut berlainan bagi setiap baris belum disokong"
+   }
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "LK",
+   "nama": "melengkung ke atas",
+   "pada": [
+    "SUCCESS"
+   ],
+   "laluan": "belum",
+   "sampai_draf": null,
+   "status": {
+    "moss": "belum",
+    "ernie": "belum",
+    "klein3": "belum"
+   },
+   "bukti": {
+    "moss": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung",
+    "ernie": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung",
+    "klein3": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung"
+   }
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "TR",
+   "nama": "huruf mengecil / membesar ke kanan (tirus)",
+   "pada": [
+    "SUCCESS"
+   ],
+   "laluan": "belum",
+   "sampai_draf": null,
+   "status": {
+    "moss": "belum",
+    "ernie": "belum",
+    "klein3": "belum"
+   },
+   "bukti": {
+    "moss": "diukur SK09 v1.6; belum ada frasa teruji atau skrip",
+    "ernie": "diukur SK09 v1.6; belum ada frasa teruji atau skrip",
+    "klein3": "diukur SK09 v1.6; belum ada frasa teruji atau skrip"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "SKR",
+   "nama": "skrip berus",
+   "pada": [
+    "Grows",
+    "Excuses"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "41 / 46 imej lulus",
+    "ernie": "48 / 60 imej lulus",
+    "klein3": "47 / 47 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "NKT",
+   "nama": "naik ke kanan (ricih atau putar tidak pasti: skrip)",
+   "pada": [
+    "Grows",
+    "WHERE",
+    "Excuses"
+   ],
+   "laluan": "skrip",
+   "sampai_draf": null,
+   "status": {
+    "moss": "skrip 5b",
+    "ernie": "skrip 5b",
+    "klein3": "skrip 5b"
+   },
+   "bukti": {
+    "moss": "ikut jenis condong blok",
+    "ernie": "ikut jenis condong blok",
+    "klein3": "ikut jenis condong blok"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "sn",
+   "nama": "sans kecil (kata sambung)",
+   "pada": [
+    "WHERE"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "23 / 26 imej lulus",
+    "ernie": "36 / 49 imej lulus",
+    "klein3": "32 / 33 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "bekas",
+   "kod": "LBL",
+   "nama": "label pejal segi empat kecil",
+   "pada": [
+    "WHERE"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "lemah",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "7 / 9 imej lulus",
+    "ernie": "3 / 10 imej lulus",
+    "klein3": "10 / 10 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "PRC",
+   "nama": "garis percikan / kilau pendek di sisi",
+   "pada": [
+    "sisi"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "lemah",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "10 / 12 imej lulus",
+    "ernie": "6 / 13 imej lulus",
+    "klein3": "13 / 13 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "BYG",
+   "nama": "bayang (dalam huruf atau di bawah)",
+   "pada": [],
+   "laluan": "luar",
+   "sampai_draf": null,
+   "status": {
+    "moss": "luar skop",
+    "ernie": "luar skop",
+    "klein3": "luar skop"
+   },
+   "bukti": {
+    "moss": "bayang: workflow Warna v1 (SK08)",
+    "ernie": "bayang: workflow Warna v1 (SK08)",
+    "klein3": "bayang: workflow Warna v1 (SK08)"
+   }
+  },
+  {
+   "kumpulan": "warna",
+   "kod": "W2",
+   "nama": "dua warna dakwat atau lebih (peranan warna)",
+   "pada": [],
+   "laluan": "luar",
+   "sampai_draf": null,
+   "status": {
+    "moss": "luar skop",
+    "ernie": "luar skop",
+    "klein3": "luar skop"
+   },
+   "bukti": {
+    "moss": "warna: workflow Warna v1 (SK07)",
+    "ernie": "warna: workflow Warna v1 (SK07)",
+    "klein3": "warna: workflow Warna v1 (SK07)"
+   }
+  }
+ ],
+ "nota": "boleh = teruji atau dibuat skrip 5b; anggaran = masuk prompt sebagai frasa lebih umum; tidak = belum diuji, lemah, belum ada laluan, hilang, atau di luar skop v1.3. Bukti = imej kad yang mengandungi frasa itu lulus QC A, bukan ujian khusus ciri itu: bukti lemah."
+}

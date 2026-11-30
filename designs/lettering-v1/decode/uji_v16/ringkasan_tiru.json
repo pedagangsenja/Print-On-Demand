@@ -1,0 +1,383 @@
+{
+ "versi": "kamus v1.0",
+ "nota": "Semakan boleh tiru (Design v1.3) pada 11 gambar upload, model MOSS / ERNIE / FLUX 3 Klein. Bukti lemah.",
+ "gambar": [
+  {
+   "gambar": "IMG_5761",
+   "susunan": "BT",
+   "moss": "7/11",
+   "ernie": "7/11",
+   "klein3": "7/11",
+   "anggaran": 0,
+   "tidak": [
+    [
+     "KSR",
+     "luar skop"
+    ],
+    [
+     "BYG",
+     "luar skop"
+    ],
+    [
+     "LTR",
+     "luar skop"
+    ],
+    [
+     "W2",
+     "luar skop"
+    ]
+   ]
+  },
+  {
+   "gambar": "IMG_5775",
+   "susunan": "BT",
+   "moss": "8/12",
+   "ernie": "6/12",
+   "klein3": "8/12",
+   "anggaran": 0,
+   "tidak": [
+    [
+     "LK",
+     "belum"
+    ],
+    [
+     "TR",
+     "belum"
+    ],
+    [
+     "BYG",
+     "luar skop"
+    ],
+    [
+     "W2",
+     "luar skop"
+    ]
+   ]
+  },
+  {
+   "gambar": "IMG_5776",
+   "susunan": "RB",
+   "moss": "9/15",
+   "ernie": "8/15",
+   "klein3": "9/15",
+   "anggaran": 1,
+   "tidak": [
+    [
+     "BTG",
+     "belum"
+    ],
+    [
+     "TTK",
+     "belum"
+    ],
+    [
+     "CVR",
+     "belum"
+    ],
+    [
+     "KSR",
+     "luar skop"
+    ],
+    [
+     "W2",
+     "luar skop"
+    ]
+   ]
+  },
+  {
+   "gambar": "IMG_5796",
+   "susunan": "BT",
+   "moss": "4/7",
+   "ernie": "4/7",
+   "klein3": "4/7",
+   "anggaran": 0,
+   "tidak": [
+    [
+     "SPB",
+     "HILANG"
+    ],
+    [
+     "sn",
+     "HILANG"
+    ],
+    [
+     "W2",
+     "luar skop"
+    ]
+   ]
+  },
+  {
+   "gambar": "IMG_5797",
+   "susunan": "BT",
+   "moss": "3/5",
+   "ernie": "3/5",
+   "klein3": "3/5",
+   "anggaran": 0,
+   "tidak": [
+    [
+     "KTK",
+     "HILANG"
+    ],
+    [
+     "W2",
+     "luar skop"
+    ]
+   ]
+  },
+  {
+   "gambar": "IMG_5804",
+   "susunan": "BT",
+   "moss": "3/5",
+   "ernie": "3/5",
+   "klein3": "3/5",
+   "anggaran": 0,
+   "tidak": [
+    [
+     "KSR",
+     "luar skop"
+    ],
+    [
+     "LTR",
+     "luar skop"
+    ]
+   ]
+  },
+  {
+   "gambar": "IMG_5810",
+   "susunan": "SD",
+   "moss": "6/7",
+   "ernie": "6/7",
+   "klein3": "6/7",
+   "anggaran": 0,
+   "tidak": [
+    [
+     "BYG",
+     "luar skop"
+    ]
+   ]
+  },
+  {
+   "gambar": "IMG_5819",
+   "susunan": "BT",
+   "moss": "2/8",
+   "ernie": "2/8",
+   "klein3": "2/8",
+   "anggaran": 0,
+   "tidak": [
+    [
+     "PTG",
+     "belum diuji"
+    ],
+    [
+     "TR",
+     "belum"
+    ],
+    [
+     "BYG",
+     "luar skop"
+    ],
+    [
+     "GRD",
+     "luar skop"
+    ],
+    [
+     "LTR",
+     "luar skop"
+    ],
+    [
+     "W2",
+     "luar skop"
+    ]
+   ]
+  },
+  {
+   "gambar": "IMG_5838",
+   "susunan": "BT",
+   "moss": "7/13",
+   "ernie": "7/13",
+   "klein3": "7/13",
+   "anggaran": 0,
+   "tidak": [
+    [
+     "GRL",
+     "belum"
+    ],
+    [
+     "TR",
+     "belum"
+    ],
+    [
+     "SKT",
+     "HILANG"
+    ],
+    [
+     "RBL",
+     "belum"
+    ],
+    [
+     "LKB",
+     "belum"
+    ],
+    [
+     "W2",
+     "luar skop"
+    ]
+   ]
+  },
+  {
+   "gambar": "IMG_5840",
+   "susunan": "SD",
+   "moss": "6/6",
+   "ernie": "6/6",
+   "klein3": "6/6",
+   "anggaran": 0,
+   "tidak": []
+  },
+  {
+   "gambar": "IMG_5845",
+   "susunan": "BT",
+   "moss": "9/10",
+   "ernie": "9/10",
+   "klein3": "9/10",
+   "anggaran": 0,
+   "tidak": [
+    [
+     "IGH",
+     "luar skop"
+    ]
+   ]
+  }
+ ],
+ "status_moss": {
+  "teruji": 52,
+  "skrip 5b": 11,
+  "luar skop": 19,
+  "belum": 10,
+  "anggaran": 1,
+  "HILANG": 4,
+  "belum diuji": 1,
+  "teruji (sedikit)": 1
+ },
+ "tidak_moss": [
+  {
+   "kumpulan": "warna",
+   "kod": "W2",
+   "status": "luar skop",
+   "gambar": 7
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "BYG",
+   "status": "luar skop",
+   "gambar": 4
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "KSR",
+   "status": "luar skop",
+   "gambar": 3
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "LTR",
+   "status": "luar skop",
+   "gambar": 3
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "TR",
+   "status": "belum",
+   "gambar": 3
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "LK",
+   "status": "belum",
+   "gambar": 1
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "BC",
+   "status": "anggaran",
+   "gambar": 1
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "BTG",
+   "status": "belum",
+   "gambar": 1
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "TTK",
+   "status": "belum",
+   "gambar": 1
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "CVR",
+   "status": "belum",
+   "gambar": 1
+  },
+  {
+   "kumpulan": "bekas",
+   "kod": "SPB",
+   "status": "HILANG",
+   "gambar": 1
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "sn",
+   "status": "HILANG",
+   "gambar": 1
+  },
+  {
+   "kumpulan": "bekas",
+   "kod": "KTK",
+   "status": "HILANG",
+   "gambar": 1
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "PTG",
+   "status": "belum diuji",
+   "gambar": 1
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "GRD",
+   "status": "luar skop",
+   "gambar": 1
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "GRL",
+   "status": "belum",
+   "gambar": 1
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "SKT",
+   "status": "HILANG",
+   "gambar": 1
+  },
+  {
+   "kumpulan": "bekas",
+   "kod": "RBL",
+   "status": "belum",
+   "gambar": 1
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "LKB",
+   "status": "belum",
+   "gambar": 1
+  },
+  {
+   "kumpulan": "ikon",
+   "kod": "IGH",
+   "status": "luar skop",
+   "gambar": 1
+  }
+ ]
+}

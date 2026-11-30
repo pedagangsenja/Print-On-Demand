@@ -1,11 +1,20 @@
-"""Enjin Design v1.2 (hitam putih): satu pintu masuk yang memakai decode dan QC baharu. Versi 1.1, 30 Nov 2026 (v1.1: 5b dijalankan semula bila kad / decode rujukan berubah).
+"""Enjin Design v1.3 (hitam putih): satu pintu masuk yang memakai decode dan QC baharu. Versi 1.3, 30 Nov 2026.
+v1.3 (keputusan pengguna 30 Nov 2026): BORANG RESIPI dengan kamus gaya (kamus.py) dan semakan BOLEH TIRU sebelum jana.
+  Aliran lain (prompt, jana, QC, skrip SK) sama seperti v1.2. Perintah baharu: `tiru`.
+v1.1: 5b dijalankan semula bila kad / decode rujukan berubah.
 
 Sebelum ini decode (SK09), frasa daripada angka (SK11), semakan ejaan (SK12) dan QC banding (SK10) ialah skrip
 berasingan yang dijalankan dengan tangan. Fail ini menyambungkannya mengikut turutan Standard Lettering v1.2:
 
   0. python3 enjin.py borang <gambar upload>            (v1.6, 30 Nov 2026)
-        gambar bernombor TANPA angka skrip (decode/borang/<nama>.jpg). Claude mengisi borang mata setiap kata
-        (arah, garis_dasar, condong, saiz, bekas) dalam decode/mata/<nama>.json SEBELUM decode dijalankan.
+        gambar bernombor TANPA angka skrip (decode/borang/<nama>.jpg). Claude mengisi dalam decode/mata/<nama>.json,
+        SEBELUM decode dijalankan: (a) borang garis setiap kata: mata = {arah, garis_dasar, condong, saiz, bekas};
+        (b) BORANG RESIPI (v1.3), semua jawapan = kod kamus gaya (python3 kamus.py --borang):
+            resipi = {susunan, hiasan [{kod, pada}], ikon [{kod, pada}], kesan [kod], warna};
+            setiap kata: resipi = {huruf, bekas (jika ada), tambahan [kod rawatan, cth. IT]}.
+  1b. python3 enjin.py tiru <nama gambar> [model ...]     (v1.3)
+        semakan BOLEH TIRU: setiap item resipi -> teruji / anggaran / skrip 5b / belum / luar skop bagi setiap model.
+        Dijalankan sendiri oleh `decode`; hasil di decode/tiru/<nama>.json dan di bawah gambar semakan.
   1. python3 enjin.py decode <gambar upload> [--id K26]
         decode gambar -> rekod (decode/<nama>.json) -> draf kad dengan frasa daripada angka (decode/kad/<nama>.json).
         Jika tiada fail mata, templat mata dibuat untuk diisi Claude (jenis huruf, teks, kotak kata, hiasan).
@@ -29,7 +38,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "skrip"))
-VERSI = "enjin v1.2-e3"
+VERSI = "enjin v1.3-e1"
 MATA_TEMPLAT = dict(nama_gaya="", teks_rujukan=[], kelas_huruf="", susunan="", hiasan=[], jangan_salin=["ayat asal", "susun atur tepat"],
                     kata=[], _cara="Isi dengan mata: teks_rujukan = teks setiap baris; kata = [{teks, kotak [x0,y0,x1,y1] dalam % gambar, "
                                    "peranan utama / sokongan / penyambung, kelas (cth. skrip berus, sans pekat), "
@@ -71,9 +80,25 @@ def cmd_decode(a):
             print("  templat mata dibuat:", mf.relative_to(HERE), "(isi dengan mata, kemudian jalankan decode semula)")
         mt = json.loads(mf.read_text())
         teks = " ".join(mt.get("teks_rujukan") or []) or None
-        r = S9.gabung_mata(S9.decode(g, HERE / "decode" / "semak" / (nama + ".jpg"), teks, mt.get("kata") or None), HERE / "decode")
-        (HERE / "decode" / (nama + ".json")).write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n")
+        # v1.3: borang resipi. Kod disahkan dengan kamus; medan yang dibaca SK11 diterbitkan daripada resipi HANYA bila
+        # belum diisi tangan (kad yang sudah lulus tidak berubah).
+        import kamus
+        ralat_resipi = kamus.sahkan(mt)
+        mt2, terbit = kamus.terbit_mata(mt) if mt.get("resipi") else (mt, [])
+        r = S9.gabung_mata(S9.decode(g, HERE / "decode" / "semak" / (nama + ".jpg"), teks, mt2.get("kata") or None), HERE / "decode")
+        if terbit:
+            r["mata"] = dict(mt2, sumber="mata Claude", diterbitkan_daripada_resipi=terbit)
         d = S11.draf_kad(r)
+        tr = kamus.tiru(r, d) if mt.get("resipi") else None
+        if tr:
+            r["boleh_tiru"] = dict(versi=tr["versi"], ringkas=tr["ringkas"],
+                                   tidak=[dict(kod=b["kod"], nama=b["nama"], pada=b["pada"], status=b["status"]) for b in tr["item"]
+                                          if any(v not in ("teruji", "teruji (sedikit)", "skrip 5b") for v in b["status"].values())])
+            (HERE / "decode" / "tiru").mkdir(exist_ok=True)
+            (HERE / "decode" / "tiru" / (nama + ".json")).write_text(json.dumps(tr, ensure_ascii=False, indent=1) + "\n")
+            _panel_tiru(HERE / "decode" / "semak" / (nama + ".jpg"), tr)
+        r["resipi_ralat"] = ralat_resipi
+        (HERE / "decode" / (nama + ".json")).write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n")
         lama = HERE / "decode" / "kad" / (nama + ".json")
         if lama.exists():                                  # kekalkan id, kelulusan dan catatan yang sudah diberi
             l = json.loads(lama.read_text())
@@ -106,8 +131,72 @@ def cmd_decode(a):
                     print("    %s: kata %d %s, %s: mata = %s, skrip = %s (yakin %s)" % (
                         b["status"], b["n"], b["kata"], b["medan"], b["mata"], b["skrip"], b["keyakinan"]))
             print("  gambar semakan: decode/semak/%s.jpg" % nama)
+        for e in ralat_resipi:
+            print("  BORANG RESIPI:", e)
+        for t in terbit:
+            print("  diterbitkan daripada resipi:", t)
+        if tr:
+            _cetak_tiru(tr)
         if not (mt.get("teks_rujukan") and mt.get("kelas_huruf")):
             print("  BELUM LENGKAP: medan mata kosong (jenis huruf dan teks). Frasa jenis huruf masih 'lettering'.")
+
+
+def _cetak_tiru(tr):
+    for m, x in tr["ringkas"].items():
+        print("  boleh tiru %-7s %d / %d boleh | %d anggaran | %d tidak" % (m, x["boleh"], x["jumlah"], x["anggaran"], x["tidak"]))
+    for b in tr["item"]:
+        if any(v not in ("teruji", "teruji (sedikit)", "skrip 5b") for v in b["status"].values()):
+            print("    %-8s %-5s %-44s %s%s" % (b["kumpulan"], b["kod"], b["nama"][:44],
+                  " | ".join("%s: %s" % (m, v) for m, v in b["status"].items()) if len(set(b["status"].values())) > 1
+                  else next(iter(b["status"].values())), (" (pada: %s)" % ", ".join(b["pada"])) if b.get("pada") else ""))
+
+
+def _panel_tiru(gambar, tr):
+    """Tambah jadual BOLEH TIRU di bawah gambar semakan."""
+    from PIL import Image, ImageDraw, ImageFont
+    if not Path(gambar).exists():
+        return
+    im = Image.open(gambar).convert("RGB")
+    try:
+        f1 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 22)
+        f2 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
+    except OSError:
+        f1 = f2 = ImageFont.load_default()
+    W = {"teruji": (30, 120, 50), "teruji (sedikit)": (30, 120, 50), "skrip 5b": (30, 120, 50)}
+    baris = [("b", "BOLEH TIRU? (sebelum jana; %s)" % tr["versi"], (0, 0, 0))]
+    for m, x in tr["ringkas"].items():
+        baris.append(("b", "  %s: %d / %d boleh, %d anggaran, %d tidak" % (m, x["boleh"], x["jumlah"], x["anggaran"], x["tidak"]), (0, 0, 0)))
+    for b in tr["item"]:
+        st = sorted(set(b["status"].values()))
+        teks = " | ".join("%s: %s" % (m, v) for m, v in b["status"].items()) if len(st) > 1 else st[0]
+        warna = W.get(st[0], (170, 100, 0) if st[0].startswith("anggaran") else (190, 30, 30)) if len(st) == 1 else (170, 100, 0)
+        baris.append(("n", "  %-8s %s: %s%s" % (b["kumpulan"], b["nama"][:46], teks,
+                                                 (" [%s]" % ", ".join(b["pada"])[:40]) if b.get("pada") else ""), warna))
+    baris.append(("n", "  Hijau = teruji atau dibuat skrip. Jingga = anggaran (frasa lebih umum). Merah = belum / lemah / luar skop v1.3.", (90, 90, 90)))
+    lebar = int(max([im.width] + [(f2 if g == "b" else f1).getlength(t) + 40 for g, t, _ in baris]))
+    panel = Image.new("RGB", (lebar, 30 * len(baris) + 30), (255, 255, 255))
+    dr = ImageDraw.Draw(panel)
+    for j, (g, t, w) in enumerate(baris):
+        dr.text((16, 14 + j * 30), t, fill=w, font=f2 if g == "b" else f1)
+    out = Image.new("RGB", (lebar, im.height + panel.height), (255, 255, 255))
+    out.paste(im, (0, 0))
+    out.paste(panel, (0, im.height))
+    out.save(gambar, quality=88)
+
+
+def cmd_tiru(a):
+    """Semakan boleh tiru tanpa decode semula: python3 enjin.py tiru <nama gambar> [model ...]"""
+    import kamus
+    nama, model = Path(a[0]).stem, tuple(a[1:]) or ("moss", "ernie", "klein3")
+    r = json.loads((HERE / "decode" / (nama + ".json")).read_text())
+    mf = HERE / "decode" / "mata" / (nama + ".json")
+    if mf.exists():                                         # resipi terkini daripada fail mata
+        r["mata"] = dict(r.get("mata") or {}, **{k: v for k, v in json.loads(mf.read_text()).items() if k in ("resipi", "kata")})
+    df = HERE / "decode" / "kad" / (nama + ".json")
+    tr = kamus.tiru(r, json.loads(df.read_text()) if df.exists() else None, model)
+    print("== boleh tiru: %s" % nama)
+    _cetak_tiru(tr)
+    return tr
 
 
 def cmd_borang(a):
@@ -142,6 +231,12 @@ def cmd_borang(a):
         out.parent.mkdir(parents=True, exist_ok=True)
         cv2.imwrite(str(out), im, [cv2.IMWRITE_JPEG_QUALITY, 88])
         print("borang:", out.relative_to(HERE), "| kata:", [k["teks"] for k in mt.get("kata") or []])
+    import kamus
+    print("BORANG RESIPI (v1.3): pilih kod daripada kamus gaya:")
+    for g_ in kamus.KUMPULAN:
+        print("  " + g_.upper() + ": " + " | ".join("%s = %s" % (e["kod"], e["nama"]) for e in kamus.KAMUS.values()
+                                                 if e["kumpulan"] == g_ and g_ != "rawatan"))
+    print("  (rawatan baris diterbitkan daripada borang garis; tambahan yang boleh ditaip: IT = italik)")
     print("Isi setiap kata: mata = {arah: mendatar | naik ke kanan | turun ke kanan, garis_dasar: lurus | melengkung ke atas | melengkung ke bawah | tidak sekata, "
           "condong: tiada | ricih | putar, saiz: sama | mengecil ke kanan | membesar ke kanan, bekas: ya | tidak}; "
           "'tidak pasti' dibenarkan.")
@@ -156,6 +251,11 @@ def cmd_lulus(a):
         sys.exit("ID %s sudah dipakai oleh kad lain (%s). Pilih ID lain." % (kid, kad.KAD[kid]["nama"]))
     rf = HERE / "decode" / (nama + ".json")
     sm = (json.loads(rf.read_text()).get("semakan") if rf.exists() else None) or {}
+    rekod = json.loads(rf.read_text()) if rf.exists() else {}
+    if "--paksa" not in a and (not (rekod.get("mata") or {}).get("resipi") or rekod.get("resipi_ralat")):
+        sys.exit("TIDAK didaftar: borang resipi (v1.3) belum lengkap untuk %s: %s. Isi 'resipi' dalam mata/%s.json dengan kod "
+                 "kamus (python3 kamus.py --borang) dan jalankan decode semula." % (
+                     nama, "; ".join(rekod.get("resipi_ralat") or ["tiada resipi"]), nama))
     if (sm.get("canggah") or sm.get("belum_isi")) and "--paksa" not in a:
         # v1.6: kad tidak didaftar selagi mata dan skrip bercanggah. Putuskan setiap satu dalam mata/<nama>.json:
         # kata[i]["putusan"] = {medan: nilai, "sebab": "..."} (keputusan pengguna), kemudian jalankan decode semula.
@@ -273,7 +373,7 @@ def _helaian(kepingan, rujukan, keluar):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    perintah = dict(borang=cmd_borang, decode=cmd_decode, lulus=cmd_lulus, jana=cmd_jana, qc=cmd_qc)
+    perintah = dict(borang=cmd_borang, decode=cmd_decode, tiru=cmd_tiru, lulus=cmd_lulus, jana=cmd_jana, qc=cmd_qc)
     if not a or a[0] not in perintah:
         sys.exit(__doc__)
     perintah[a[0]](a[1:])

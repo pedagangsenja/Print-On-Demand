@@ -39,6 +39,12 @@
     "condong": "tidak pasti",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "sn",
+    "tambahan": [
+     "IT"
+    ]
    }
   },
   {
@@ -57,6 +63,12 @@
     "condong": "tidak pasti",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": [
+     "IT"
+    ]
    }
   },
   {
@@ -75,6 +87,12 @@
     "condong": "tidak pasti",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": [
+     "IT"
+    ]
    }
   },
   {
@@ -93,6 +111,12 @@
     "condong": "tidak pasti",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "sn",
+    "tambahan": [
+     "IT"
+    ]
    }
   },
   {
@@ -111,6 +135,12 @@
     "condong": "tidak pasti",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": [
+     "IT"
+    ]
    }
   },
   {
@@ -129,8 +159,35 @@
     "condong": "tidak pasti",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": [
+     "IT"
+    ]
    }
   }
  ],
- "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6."
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6.",
+ "resipi": {
+  "susunan": "BT",
+  "hiasan": [
+   {
+    "kod": "SPS",
+    "pada": "sisi"
+   },
+   {
+    "kod": "GRB",
+    "pada": "bawah"
+   }
+  ],
+  "ikon": [],
+  "kesan": [
+   "KSR",
+   "BYG",
+   "LTR"
+  ],
+  "warna": "W2",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py kamus v1.0)."
+ }
 }

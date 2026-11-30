@@ -750,6 +750,9 @@
      "condong": "ricih",
      "saiz": "mengecil ke kanan",
      "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SP"
     }
    },
    {
@@ -768,6 +771,9 @@
      "condong": "tidak pasti",
      "saiz": "sama",
      "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SKR"
     }
    },
    {
@@ -786,6 +792,10 @@
      "condong": "tidak pasti",
      "saiz": "sama",
      "bekas": "ya"
+    },
+    "resipi": {
+     "huruf": "sn",
+     "bekas": "LBL"
     }
    },
    {
@@ -804,6 +814,9 @@
      "condong": "tidak pasti",
      "saiz": "sama",
      "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SKR"
     }
    },
    {
@@ -822,6 +835,9 @@
      "condong": "ricih",
      "saiz": "sama",
      "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SP"
     }
    }
   ],
@@ -840,6 +856,21 @@
   },
   "nota_mata_30nov": "30 Nov 2026: label dan garis percikan dimasukkan sebagai medan mata untuk prompt (frasa sama seperti kad tangan K3 yang lulus, versi hitam putih: label putih, huruf hitam).",
   "borang_mata": "Borang mata diisi Claude 30 Nov 2026 SELEPAS melihat angka SK09 v1.6 (gambar ini dipakai untuk membina skrip): bukan semakan bebas.",
+  "resipi": {
+   "susunan": "BT",
+   "hiasan": [
+    {
+     "kod": "PRC",
+     "pada": "sisi"
+    }
+   ],
+   "ikon": [],
+   "kesan": [
+    "BYG"
+   ],
+   "warna": "W2",
+   "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py kamus v1.0)."
+  },
   "sumber": "mata Claude"
  },
  "semakan": {
@@ -1103,5 +1134,99 @@
    }
   ],
   "nota": "Kad tidak boleh diluluskan selagi ada CANGGAH atau 'mata belum isi' (enjin.py lulus)."
- }
+ },
+ "boleh_tiru": {
+  "versi": "kamus v1.0",
+  "ringkas": {
+   "moss": {
+    "boleh": 8,
+    "anggaran": 0,
+    "tidak": 4,
+    "jumlah": 12
+   },
+   "ernie": {
+    "boleh": 6,
+    "anggaran": 0,
+    "tidak": 6,
+    "jumlah": 12
+   },
+   "klein3": {
+    "boleh": 8,
+    "anggaran": 0,
+    "tidak": 4,
+    "jumlah": 12
+   }
+  },
+  "tidak": [
+   {
+    "kod": "LK",
+    "nama": "melengkung ke atas",
+    "pada": [
+     "SUCCESS"
+    ],
+    "status": {
+     "moss": "belum",
+     "ernie": "belum",
+     "klein3": "belum"
+    }
+   },
+   {
+    "kod": "TR",
+    "nama": "huruf mengecil / membesar ke kanan (tirus)",
+    "pada": [
+     "SUCCESS"
+    ],
+    "status": {
+     "moss": "belum",
+     "ernie": "belum",
+     "klein3": "belum"
+    }
+   },
+   {
+    "kod": "LBL",
+    "nama": "label pejal segi empat kecil",
+    "pada": [
+     "WHERE"
+    ],
+    "status": {
+     "moss": "teruji",
+     "ernie": "lemah",
+     "klein3": "teruji"
+    }
+   },
+   {
+    "kod": "PRC",
+    "nama": "garis percikan / kilau pendek di sisi",
+    "pada": [
+     "sisi"
+    ],
+    "status": {
+     "moss": "teruji",
+     "ernie": "lemah",
+     "klein3": "teruji"
+    }
+   },
+   {
+    "kod": "BYG",
+    "nama": "bayang (dalam huruf atau di bawah)",
+    "pada": [],
+    "status": {
+     "moss": "luar skop",
+     "ernie": "luar skop",
+     "klein3": "luar skop"
+    }
+   },
+   {
+    "kod": "W2",
+    "nama": "dua warna dakwat atau lebih (peranan warna)",
+    "pada": [],
+    "status": {
+     "moss": "luar skop",
+     "ernie": "luar skop",
+     "klein3": "luar skop"
+    }
+   }
+  ]
+ },
+ "resipi_ralat": []
 }

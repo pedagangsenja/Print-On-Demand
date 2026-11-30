@@ -39,6 +39,9 @@
     "condong": "tiada",
     "saiz": "tidak pasti",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "PTG"
    }
   },
   {
@@ -57,6 +60,9 @@
     "condong": "ricih",
     "saiz": "mengecil ke kanan",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "PTG"
    }
   },
   {
@@ -75,6 +81,9 @@
     "condong": "tiada",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "PTG"
    }
   },
   {
@@ -93,6 +102,9 @@
     "condong": "tiada",
     "saiz": "tidak pasti",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "PTG"
    }
   },
   {
@@ -111,6 +123,9 @@
     "condong": "tiada",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "PTG"
    }
   },
   {
@@ -129,6 +144,9 @@
     "condong": "ricih",
     "saiz": "mengecil ke kanan",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "PTG"
    }
   },
   {
@@ -147,6 +165,9 @@
     "condong": "tiada",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "PTG"
    }
   },
   {
@@ -165,6 +186,9 @@
     "condong": "tiada",
     "saiz": "tidak pasti",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "PTG"
    }
   },
   {
@@ -183,6 +207,9 @@
     "condong": "tiada",
     "saiz": "sama",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "PTG"
    }
   },
   {
@@ -201,8 +228,23 @@
     "condong": "tiada",
     "saiz": "mengecil ke kanan",
     "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "PTG"
    }
   }
  ],
- "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6."
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6.",
+ "resipi": {
+  "susunan": "BT",
+  "hiasan": [],
+  "ikon": [],
+  "kesan": [
+   "BYG",
+   "GRD",
+   "LTR"
+  ],
+  "warna": "W2",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py kamus v1.0)."
+ }
 }
