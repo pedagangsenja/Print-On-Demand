@@ -1,0 +1,56 @@
+{
+ "nota": "Enjin v1.3 kedua, K57s (IMG_5875, ayat 'Stop Waiting. Start Building Your Future.'), MOSS + ERNIE + FLUX 3 Image Klein, seed 42, 7, 123, CPU, 30 Nov 2026. QC A = semakan mata Claude (bukti lemah). Ejaan betul pada 9 / 9 imej (SK12 lulus auto 9 / 9). QC B: ciri teras 4 / 5 pada 7 imej; gagal paling kerap tepi_strok (MOSS dan klein3 licin, ERNIE kasar). Tekstur grunge (KSR) dan warna mustard (W2) luar skop v1.3 (Cetak v1 / Warna v1). Nilai ketiga = id aset dashboard (kosong: menunggu pilihan A atau SNC).",
+ "v13-k57": {
+  "ernie": {
+   "K57s_s123": [
+    true,
+    "Ejaan betul; 6 baris, dua kotak pejal (WAITING., FUTURE.). Tepi huruf kasar lukisan tangan (lebih kasar daripada rujukan). Tiada tekstur grunge (luar skop v1.3).",
+    ""
+   ],
+   "K57s_s42": [
+    true,
+    "Ejaan betul; dua kotak pejal, blok rapat sama lebar. Tepi sedikit kasar, hampir rujukan. Baris rapat (rujukan terpisah sedikit).",
+    ""
+   ],
+   "K57s_s7": [
+    true,
+    "Ejaan betul; kotak ada pada mata (QC B baca 'tiada' kerana tepi kotak kasar). Tepi huruf kasar.",
+    ""
+   ]
+  },
+  "klein3": {
+   "K57s_s123": [
+    true,
+    "Ejaan betul; dua kotak pejal, tepi licin (rujukan sedikit kasar). Kata dalam kotak lebih kecil daripada baris putih.",
+    ""
+   ],
+   "K57s_s42": [
+    true,
+    "Ejaan betul; blok rapat, tepi licin; kotak pejal betul.",
+    ""
+   ],
+   "K57s_s7": [
+    true,
+    "Ejaan betul; blok rapat, tepi licin; kotak pejal betul.",
+    ""
+   ]
+  },
+  "moss": {
+   "K57s_s123": [
+    true,
+    "Ejaan betul; blok sama lebar paling hampir rujukan; tepi licin; kotak pejal betul.",
+    ""
+   ],
+   "K57s_s42": [
+    true,
+    "Ejaan betul; blok sama lebar, kotak pejal betul; tepi licin. Terbaik pada mata Claude.",
+    ""
+   ],
+   "K57s_s7": [
+    true,
+    "Ejaan betul; blok sama lebar, kotak pejal betul; tepi licin.",
+    ""
+   ]
+  }
+ }
+}

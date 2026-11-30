@@ -1,4 +1,7 @@
-"""SK01 Condong (Standard Lettering v1.2, langkah 5b, pembetulan 1 daripada 4). Versi 1.2, 29 Nov 2026.
+"""SK01 Condong (Standard Lettering v1.2, langkah 5b, pembetulan 1 daripada 4). Versi 1.3, 30 Nov 2026.
+v1.3 (belajar_sk BAIKI, 30 Nov 2026): rujukan dengan jenis_condong "tidak pasti ..." (SK09: semua huruf condong, cth.
+     skrip italik IMG_5899) TIDAK diputar: sudut blok yang diukur bercampur dengan condong huruf (24 darjah pada K56,
+     mata: blok hampir mendatar), jadi putaran menjadikan blok tangga menurun (4 / 4 imej v13-k56).
 v1.2 (ditemui pengguna pada IMG_5845): kad yang rujukannya RICIH (skew: garis dasar naik, strok tegak kekal tegak)
      dibetulkan dengan RICIH MENEGAK, bukan putaran. Dahulu imej mendatar diputar 9-11 darjah, jadi strok tegak ikut
      condong ke kiri: jenis condong yang salah. Parameter: rujukan.jenis_condong = "ricih (skew)" (SK09 v1.4).
@@ -22,6 +25,11 @@ ID = "SK01"
 HAD_LURUS = 3.0   # kad tiada condong: luruskan ke 0 hanya bila imej condong lebih daripada ini (darjah)
 
 
+def tidak_pasti(ruj):
+    """v1.3: SK09 tidak dapat memisahkan condong huruf daripada condong blok; sudut rujukan tidak dipakai."""
+    return str(ruj.get("jenis_condong") or "").startswith("tidak pasti")
+
+
 def matriks(u, ruj, had=asas.HAD):
     """Pulang (matriks 3x3 atau None, catatan). Positif = baris naik ke kanan."""
     ricih = ruj.get("jenis_condong") == "ricih (skew)"      # ricih: sudut rujukan dipakai walaupun prompt tidak memintanya
@@ -29,6 +37,8 @@ def matriks(u, ruj, had=asas.HAD):
         return None, dict(jalan=False, sebab="kad tiada condong dan tiada sudut rujukan")
     if ruj["condong_darjah"] is None:
         return None, dict(jalan=False, sebab="tiada sudut rujukan (belum diukur daripada upload)")
+    if tidak_pasti(ruj):
+        return None, dict(jalan=False, sebab="sudut rujukan tidak dipercayai: " + ruj["jenis_condong"])
     sasaran, h = (ruj["condong_darjah"], had["condong"]) if (ruj["kad_condong"] or ricih) else (0.0, HAD_LURUS)
     beza = round(sasaran - u["condong_darjah"], 1)
     if abs(beza) <= h:
