@@ -1,20 +1,56 @@
 {
- "nota": "Enjin v1.3 pada IMG_5775 (kad K55), K55r 'Strong Minds Never Give Up' (ayat dipilih Claude atas arahan pengguna), MOSS + ERNIE + FLUX 3 Image Klein, seed 42, 7, 123, CPU, 30 Nov 2026. QC A = semakan mata Claude pada helaian banding (bukti lemah). Ejaan betul pada kesemua 9 imej; label NEVER dan garis percikan sisi ada pada semua. ERNIE s123 dan s7 gagal kerana tepi skrip berus kering kasar (rujukan licin), sama dengan aturan K56. Nilai ketiga = id aset dashboard (kosong: menunggu pilihan A atau SNC).",
+ "nota": "Enjin v1.3 pada IMG_5775 (kad K55), K55r 'Strong Minds Never Give Up' (ayat dipilih Claude atas arahan pengguna), MOSS + ERNIE + FLUX 3 Image Klein, seed 42, 7, 123, CPU, 30 Nov 2026. QC A = semakan mata Claude pada helaian banding (bukti lemah). Ejaan betul pada kesemua 9 imej; label NEVER dan garis percikan sisi ada pada semua. ERNIE s123 dan s7 gagal kerana tepi skrip berus kering kasar (rujukan licin), sama dengan aturan K56. Nilai ketiga = id aset dashboard (kosong: menunggu pilihan A atau SNC). Tambahan selepas soalan pengguna 30 Nov 2026: baris pertama (STRONG) LURUS pada kesemua 9 imej, sedangkan SUCCESS dalam rujukan melengkung ke atas (+36%) dan mengecil ke kanan (tirus -29%). Kod LK dan TR berstatus 'belum' dalam semakan boleh tiru (tiada frasa teruji atau skrip), jadi tidak dimasukkan dalam prompt; QC B tiada ciri lengkung, jadi tidak ditanda. Decode K55 ada 1 CANGGAH (garis dasar WHERE: skrip melengkung, mata lurus) dan tidak dijalankan semula melalui 'lulus' v1.3.",
  "v13-k55r": {
   "moss": {
-   "K55r_s42": [true, "Ejaan betul; sans pekat + skrip licin + label + percikan sisi; paling hampir rujukan. Blok tegak (rujukan naik ke kanan).", ""],
-   "K55r_s7": [true, "Ejaan betul; skrip sangat condong, baris sedikit terpisah; label dan percikan ada.", ""],
-   "K55r_s123": [true, "Ejaan betul; susunan kemas, label dan percikan ada; swash ekor pada 'Give'.", ""]
+   "K55r_s42": [
+    true,
+    "Ejaan betul; sans pekat + skrip licin + label + percikan sisi; paling hampir rujukan. Blok tegak (rujukan naik ke kanan).",
+    ""
+   ],
+   "K55r_s7": [
+    true,
+    "Ejaan betul; skrip sangat condong, baris sedikit terpisah; label dan percikan ada.",
+    ""
+   ],
+   "K55r_s123": [
+    true,
+    "Ejaan betul; susunan kemas, label dan percikan ada; swash ekor pada 'Give'.",
+    ""
+   ]
   },
   "ernie": {
-   "K55r_s42": [true, "Ejaan betul; sans sempit tinggi + skrip berus; label dan percikan ada. Tepi skrip sedikit kasar.", ""],
-   "K55r_s7": [false, "Ejaan betul tetapi skrip 'Minds' / 'Give' bertekstur berus kering kasar (rujukan licin).", ""],
-   "K55r_s123": [false, "Ejaan betul tetapi tepi skrip kasar bertekstur (rujukan licin); kontras strok sederhana.", ""]
+   "K55r_s42": [
+    true,
+    "Ejaan betul; sans sempit tinggi + skrip berus; label dan percikan ada. Tepi skrip sedikit kasar.",
+    ""
+   ],
+   "K55r_s7": [
+    false,
+    "Ejaan betul tetapi skrip 'Minds' / 'Give' bertekstur berus kering kasar (rujukan licin).",
+    ""
+   ],
+   "K55r_s123": [
+    false,
+    "Ejaan betul tetapi tepi skrip kasar bertekstur (rujukan licin); kontras strok sederhana.",
+    ""
+   ]
   },
   "klein3": {
-   "K55r_s42": [true, "Ejaan betul; skrip tebal licin besar, UP sangat besar; label dan percikan ada.", ""],
-   "K55r_s7": [true, "Ejaan betul; percikan sisi diganti bintang kilau 4 bucu (rujukan garis pendek); skrip sangat condong.", ""],
-   "K55r_s123": [true, "Ejaan betul; skrip tebal licin, label dan percikan ada; baris rapat.", ""]
+   "K55r_s42": [
+    true,
+    "Ejaan betul; skrip tebal licin besar, UP sangat besar; label dan percikan ada.",
+    ""
+   ],
+   "K55r_s7": [
+    true,
+    "Ejaan betul; percikan sisi diganti bintang kilau 4 bucu (rujukan garis pendek); skrip sangat condong.",
+    ""
+   ],
+   "K55r_s123": [
+    true,
+    "Ejaan betul; skrip tebal licin, label dan percikan ada; baris rapat.",
+    ""
+   ]
   }
  }
 }
