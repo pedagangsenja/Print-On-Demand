@@ -1,14 +1,14 @@
 {
- "versi": "SK11 v1.0 (jadual F1)",
- "rekod": "IMG_5775.jpg",
- "id": null,
- "lulus": false,
+ "versi": "SK11 v1.1 (jadual F1)",
+ "rekod": "IMG_5775.jpeg",
+ "id": "K55",
+ "lulus": true,
  "jenis_susunan": "lettering bertaut",
  "amaran": [],
  "kad": {
   "nama": "Campuran sans tebal + skrip berus + label",
   "ref": "IMG_5775",
-  "versi": "draf SK11 v1.0 (jadual F1) daripada rekod decode IMG_5775.jpg",
+  "versi": "draf SK11 v1.1 (jadual F1) daripada rekod decode IMG_5775.jpeg",
   "kelas": "F1",
   "dakwat": 1,
   "ruang_tepi": 11,
@@ -30,7 +30,7 @@
   },
   "medium": "Hand-lettered quote poster, portrait.",
   "latar": "Solid black background.",
-  "susunan": "Lines stacked in one tight block with a rounded outline; the lines sit close together and overlap slightly.",
+  "susunan": "Lines stacked in one tight block with a rounded overall shape; the lines sit close together and overlap slightly.",
   "huruf": {
    "utama": [
     "upper",
@@ -74,6 +74,10 @@
    [
     "bekas: tiada",
     true
+   ],
+   [
+    "jenis condong: ricih (skew)",
+    true
    ]
   ]
  },
@@ -83,8 +87,8 @@
   "latar_warna": "solid black",
   "latar_isi": null,
   "tepi": "smooth clean edges",
-  "bentuk": "one tight block with a rounded outline",
-  "condong": "tilts slightly so each line rises toward the right",
+  "bentuk": "one tight block with a rounded overall shape",
+  "condong": null,
   "sentuh": "sit close together and overlap slightly",
   "margin": "wide empty black margins",
   "huruf": {
@@ -115,10 +119,9 @@
   "sama_lebar": false,
   "rujukan": {
    "condong_darjah": 7.4,
-   "tepi_pct": 12.7,
-   "tepi_sisi_pct": 12.7,
-   "tepi_atas_bawah_pct": 14.7,
-   "sumber": "SK09 v1.3 pada IMG_5775.jpg"
+   "jenis_condong": "ricih (skew)",
+   "tepi_upload_pct": 12.7,
+   "sumber": "SK09 v1.5 pada IMG_5775.jpeg"
   },
   "ukuran": {
    "utama": [
@@ -158,7 +161,7 @@
    "jadual": "tepi_strok"
   },
   "condong_huruf_utama": {
-   "nilai": 2.5,
+   "nilai": 0.458,
    "tong": "tegak",
    "frasa": "upright",
    "teras": true,
@@ -166,7 +169,7 @@
    "jadual": "condong_huruf_utama"
   },
   "condong_huruf_sokongan": {
-   "nilai": 27.994,
+   "nilai": 20.594,
    "tong": "condong",
    "frasa": "leaning to the right",
    "teras": false,
@@ -240,17 +243,26 @@
   "bentuk_blok": {
    "nilai": "bujur / membulat",
    "tong": "bujur / membulat",
-   "frasa": "one tight block with a rounded outline",
+   "frasa": "one tight block with a rounded overall shape",
    "teras": false,
    "asas": "blok",
    "jadual": "bentuk_blok"
+  },
+  "jenis_condong": {
+   "nilai": "ricih (skew)",
+   "tong": "ricih (skew)",
+   "frasa": "rises toward the right along slanted baselines while every vertical stroke stays upright, like sheared lettering, not rotated",
+   "teras": true,
+   "asas": "blok",
+   "jadual": "jenis_condong"
   }
  },
  "ciri_teras": [
   "tepi_strok",
   "condong_huruf_utama",
   "condong_blok",
-  "bekas"
+  "bekas",
+  "jenis_condong"
  ],
  "mata": {
   "nama_gaya": "Campuran sans tebal + skrip berus + label",
@@ -265,5 +277,10 @@
    "tandatangan / logo jika ada"
   ]
  },
- "nota": "Draf: frasa daripada angka decode (jadual F1). Semak hiasan dan jenis huruf dengan mata sebelum jadi kad."
+ "nota": "Draf: frasa daripada angka decode (jadual F1). Semak hiasan dan jenis huruf dengan mata sebelum jadi kad.",
+ "catatan": [
+  "29 Nov 2026 pusingan 1 MOSS: SATU ubahan, frasa blok \"with a rounded outline\" -> \"with a rounded overall shape\" (MOSS melukis garis luar pada 2/2 seed). Ditukar 3 tempat.",
+  "30 Nov 2026: decode semula dengan SK09 v1.5 (jenis condong putar -> ricih); ubahan pusingan 1 MOSS dikekalkan (3 tempat).",
+  "30 Nov 2026: decode semula dengan SK11 v1.1 (condong huruf utama ricih 0.5, dahulu -4.9; tong sama). Ubahan MOSS dikekalkan (3 tempat)."
+ ]
 }

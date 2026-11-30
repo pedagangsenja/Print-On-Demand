@@ -1,0 +1,17 @@
+{
+ "nota": "Enjin v1.2, K55d pusingan 1 MOSS (29 Nov 2026): SATU ubahan = frasa blok 'with a rounded outline' -> 'with a rounded overall shape'; seed 42, 7, CPU. Keputusan ubahan: MENANG (garis luar hilang 2/2; pusingan 0: garis luar 2/2). ERNIE seed 123 dilangkau: sambungan muat turun terputus, melebihi had masa (bukan gagal QC). QC A = mata Claude (bukti lemah).",
+ "v12-k55d-p1m": {
+  "moss": {
+   "K55d_s42": [
+    true,
+    "Ejaan betul; tiada garis luar; sans tebal + skrip tebal licin",
+    ""
+   ],
+   "K55d_s7": [
+    true,
+    "Ejaan betul; tiada garis luar; sama seperti s42",
+    ""
+   ]
+  }
+ }
+}

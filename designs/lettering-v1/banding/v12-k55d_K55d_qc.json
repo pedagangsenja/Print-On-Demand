@@ -1,0 +1,244 @@
+{
+ "versi": "enjin v1.2-e2",
+ "batch": "v12-k55d",
+ "kod": "K55d",
+ "ayat": "Dreams Work When You Hustle",
+ "rujukan": "IMG_5775",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "ernie",
+   "imej": "K55d_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "you"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "11 / 12",
+   "ciri_gagal": [
+    [
+     "bentuk_blok",
+     "segi empat",
+     "bujur / membulat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "bentuk_blok",
+    "teras": false,
+    "dari": "segi empat",
+    "ke": "bujur / membulat",
+    "frasa_sasaran": "one tight block with a rounded outline"
+   },
+   "skor_maklumat": 83.4
+  },
+  {
+   "model": "ernie",
+   "imej": "K55d_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "you"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "9 / 12",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "sedikit kasar",
+     "licin"
+    ],
+    [
+     "garis_sapuan",
+     "tiada",
+     "ada"
+    ],
+    [
+     "bentuk_blok",
+     "segi empat",
+     "bujur / membulat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "sedikit kasar",
+    "ke": "licin",
+    "frasa_sasaran": "smooth clean edges"
+   },
+   "skor_maklumat": 76.6
+  },
+  {
+   "model": "klein3",
+   "imej": "K55d_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "work",
+    "you",
+    "hustle"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "9 / 12",
+   "ciri_gagal": [
+    [
+     "hubungan_baris",
+     "rapat",
+     "bertindih sedikit"
+    ],
+    [
+     "garis_sapuan",
+     "tiada",
+     "ada"
+    ],
+    [
+     "bentuk_blok",
+     "segi empat",
+     "bujur / membulat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "hubungan_baris",
+    "teras": false,
+    "dari": "rapat",
+    "ke": "bertindih sedikit",
+    "frasa_sasaran": "sit close together and overlap slightly"
+   },
+   "skor_maklumat": 82.5
+  },
+  {
+   "model": "klein3",
+   "imej": "K55d_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "when",
+    "you"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "9 / 12",
+   "ciri_gagal": [
+    [
+     "hubungan_baris",
+     "rapat",
+     "bertindih sedikit"
+    ],
+    [
+     "garis_sapuan",
+     "tiada",
+     "ada"
+    ],
+    [
+     "bentuk_blok",
+     "segi empat",
+     "bujur / membulat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "hubungan_baris",
+    "teras": false,
+    "dari": "rapat",
+    "ke": "bertindih sedikit",
+    "frasa_sasaran": "sit close together and overlap slightly"
+   },
+   "skor_maklumat": 83.8
+  },
+  {
+   "model": "moss",
+   "imej": "K55d_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "work",
+    "you"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "5 / 9",
+   "ciri_gagal": [
+    [
+     "bekas",
+     "pejal",
+     "tiada"
+    ],
+    [
+     "kontras_strok",
+     "kontras tinggi",
+     "sekata"
+    ],
+    [
+     "garis_sapuan",
+     "tiada",
+     "ada"
+    ],
+    [
+     "bentuk_blok",
+     "segi empat",
+     "bujur / membulat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "bekas",
+    "teras": true,
+    "dari": "pejal",
+    "ke": "tiada",
+    "frasa_sasaran": null
+   },
+   "skor_maklumat": 63.8
+  },
+  {
+   "model": "moss",
+   "imej": "K55d_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "when",
+    "you"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "11 / 12",
+   "ciri_gagal": [
+    [
+     "bentuk_blok",
+     "segi empat",
+     "bujur / membulat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "bentuk_blok",
+    "teras": false,
+    "dari": "segi empat",
+    "ke": "bujur / membulat",
+    "frasa_sasaran": "one tight block with a rounded outline"
+   },
+   "skor_maklumat": 74.7
+  }
+ ]
+}

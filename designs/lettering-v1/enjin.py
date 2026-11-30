@@ -1,4 +1,4 @@
-"""Enjin Design v1.2 (hitam putih): satu pintu masuk yang memakai decode dan QC baharu. Versi 1.0, 29 Nov 2026.
+"""Enjin Design v1.2 (hitam putih): satu pintu masuk yang memakai decode dan QC baharu. Versi 1.1, 30 Nov 2026 (v1.1: 5b dijalankan semula bila kad / decode rujukan berubah).
 
 Sebelum ini decode (SK09), frasa daripada angka (SK11), semakan ejaan (SK12) dan QC banding (SK10) ialah skrip
 berasingan yang dijalankan dengan tangan. Fail ini menyambungkannya mengikut turutan Standard Lettering v1.2:
@@ -26,7 +26,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "skrip"))
-VERSI = "enjin v1.2-e1"
+VERSI = "enjin v1.2-e2"
 MATA_TEMPLAT = dict(nama_gaya="", teks_rujukan=[], kelas_huruf="", susunan="", hiasan=[], jangan_salin=["ayat asal", "susun atur tepat"],
                     kata=[], _cara="Isi dengan mata: teks_rujukan = teks setiap baris; kata = [{teks, kotak [x0,y0,x1,y1] dalam % gambar, "
                                    "peranan utama / sokongan / penyambung, kelas (cth. skrip berus, sans pekat)}]")
@@ -125,7 +125,13 @@ def cmd_qc(a):
         if not imej:
             continue
         keluar = HERE / "betul" / batch / mdir.name
-        perlu = [str(f) for f in imej if not (keluar / f.name).exists() or (keluar / f.name).stat().st_mtime < f.stat().st_mtime]
+        # v1.1 (30 Nov 2026): 5b dijalankan semula juga bila kad / rekod decode rujukan lebih baharu daripada hasil 5b
+        # (dahulu hanya bila imej mentah berubah, jadi pembetulan kad tidak sampai ke 5b).
+        sumber = [HERE / "kad.py"] + ([HERE / "decode" / (nama_ruj + ".json"), HERE / "decode" / "kad" / (nama_ruj + ".json")]
+                                      if nama_ruj else [])
+        t_kad = max([x.stat().st_mtime for x in sumber if x.exists()] or [0])
+        perlu = [str(f) for f in imej if not (keluar / f.name).exists()
+                 or (keluar / f.name).stat().st_mtime < max(f.stat().st_mtime, t_kad)]
         if perlu:
             subprocess.run([sys.executable, str(HERE / "skrip" / "betulkan.py"), kid, str(keluar), *perlu], check=False,
                            stdout=subprocess.DEVNULL)

@@ -108,6 +108,10 @@ AYAT = {
               baris=[("Raising", "sokongan"), ("Tiny", "utama"), ("Humans", "utama"), ("Takes Real", "sokongan"),
                      ("Courage", "sokongan")]),
     # ID 't' (bukan 'T'): 'T' sudah dipakai hab untuk "Little Wins Build Brave Days" (ditukar semasa gabung, 28 Nov).
+    # 29 Nov 2026: ujian enjin v1.2 pada IMG_5775 (kad K55), ayat dipilih pengguna. Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
+    "d": dict(nama="sederhana", laluan=2, ayat="Dreams Work When You Hustle",
+              baris=[("Dreams", "utama"), ("Work", "sokongan"), ("When", "penyambung"), ("You", "sokongan"),
+                     ("Hustle", "utama")]),
     "t": dict(nama="pendek", laluan=1, ayat="Trust Your Pace",
               baris=[("Trust", "utama"), ("Your", "sokongan"), ("Pace", "utama")]),
 }

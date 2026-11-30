@@ -1,0 +1,74 @@
+{
+ "versi": "enjin v1.2-e2",
+ "batch": "v12-k55d-p1m",
+ "kod": "K55d",
+ "ayat": "Dreams Work When You Hustle",
+ "rujukan": "IMG_5775",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "moss",
+   "imej": "K55d_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "you"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "9 / 10",
+   "ciri_gagal": [
+    [
+     "bentuk_blok",
+     "segi empat",
+     "bujur / membulat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "bentuk_blok",
+    "teras": false,
+    "dari": "segi empat",
+    "ke": "bujur / membulat",
+    "frasa_sasaran": "one tight block with a rounded outline"
+   },
+   "skor_maklumat": 87.9
+  },
+  {
+   "model": "moss",
+   "imej": "K55d_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "you"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "11 / 12",
+   "ciri_gagal": [
+    [
+     "bentuk_blok",
+     "segi empat",
+     "bujur / membulat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "bentuk_blok",
+    "teras": false,
+    "dari": "segi empat",
+    "ke": "bujur / membulat",
+    "frasa_sasaran": "one tight block with a rounded outline"
+   },
+   "skor_maklumat": 86.3
+  }
+ ]
+}

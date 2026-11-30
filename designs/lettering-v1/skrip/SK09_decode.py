@@ -1,4 +1,13 @@
-"""SK09 Decode (Standard Lettering v1.2, langkah 1: decode gambar upload). Versi 1.1, 28 Nov 2026.
+"""SK09 Decode (Standard Lettering v1.2, langkah 1: decode gambar upload). Versi 1.5, 30 Nov 2026.
+v1.5 (30 Nov 2026, ditemui pengguna pada IMG_5775): 'jenis_condong' kini memakai medan baharu setiap kata,
+      'condong_asal_darjah' = condong strok diukur terus pada topeng GAMBAR ASAL (tidak diputar). Dahulu ia dikira
+      sebagai (condong selepas topeng diputar NEAREST) - sudut; pada gambar kecil putaran NEAREST menghasilkan tepi
+      bertangga yang menarik arah tepi ke 0 darjah (END diputar 7.4 darjah terbaca 3.5), jadi strok tegak dalam bingkai
+      asal dikira -4.9 darjah dan rujukan RICIH tersilap ditanda PUTAR. 'condong_huruf_darjah' (untuk frasa) tidak diubah.
+      Keputusan ricih kini memakai MEDIAN condong asal kata bukan skrip (dahulu: mana-mana satu kata hampir tegak), supaya
+      satu kata kecil yang tersalah ukur tidak menukar design italik (IMG_5761) menjadi ricih.
+      Diuji pada 11 gambar upload yang ada gambarnya: hanya IMG_5775 berubah (putar -> ricih, disahkan dengan mata:
+      strok tegak E, N, D pada END tegak, garis dasar naik); ricih sedia ada (5776, 5819, 5845) kekal; frasa tidak berubah.
 v1.1: design LETTERING (huruf bertaut, baris bertindih, ekor huruf merentas baris). Ujian pada 12 gambar lettering:
       pecahan baris betul hanya pada sebahagian, dan gagal pada 3 (seluruh blok jadi satu baris). Jadi ditambah:
       (1) kumpulan 'seluruh' = ciri huruf diukur pada SELURUH blok, tidak bergantung pada pecahan baris;
@@ -44,7 +53,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from SK05_ukur import _skor  # noqa: E402
 
-VERSI = "SK09 v1.4"
+VERSI = "SK09 v1.5"
 HERE = Path(__file__).resolve().parent
 KELUAR = HERE.parent / "decode"
 
@@ -324,6 +333,7 @@ def ukur_kata(m, kata, sudut, blok_h):
     h, w = m.shape
     M = cv2.getRotationMatrix2D((w / 2, h / 2), -sudut, 1)
     mr = cv2.warpAffine(m, M, (w, h), flags=cv2.INTER_NEAREST)
+    Mi = cv2.invertAffineTransform(M)                    # v1.5: bentuk terpilih dibawa balik ke bingkai asal
     n, lb, st, _ = cv2.connectedComponentsWithStats(mr, 8)
     keluar = []
     for k in kata:
@@ -350,6 +360,10 @@ def ukur_kata(m, kata, sudut, blok_h):
         if u:
             ys, xs = np.nonzero(c)
             cc = np.ascontiguousarray(c[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
+            pilih = cv2.dilate(cv2.warpAffine(t, Mi, (w, h), flags=cv2.INTER_NEAREST), np.ones((5, 5), np.uint8))
+            ya, xa = np.nonzero(pilih)
+            ca = np.ascontiguousarray((m * pilih)[ya.min():ya.max() + 1, xa.min():xa.max() + 1])
+            condong_asal = condong_strok(ca)                     # v1.5: bingkai asal, untuk jenis_condong
             nh = sum(ch.isalnum() for ch in k["teks"]) or 1
             kt = max(3, int(cc.shape[0] * 0.03)) | 1          # v1.3: tutup bintik tekstur dahulu (dakwat grunge)
             dtk = cv2.distanceTransform(cv2.morphologyEx(cc, cv2.MORPH_CLOSE, np.ones((kt, kt), np.uint8)), cv2.DIST_L2, 5)
@@ -358,7 +372,7 @@ def ukur_kata(m, kata, sudut, blok_h):
             r.update(tinggi_pct=round(u["tinggi_px"] / blok_h * 100, 1), tinggi_px=u["tinggi_px"],
                      lebar_px=u["lebar_px"], indeks_tebal=round(tebal / float(np.sqrt(cc.sum() / nh)), 3),
                      tebal_strok_pct=round(tebal / u["tinggi_px"] * 100, 1), kontras_strok=u["kontras_strok"],
-                     condong_huruf_darjah=condong_strok(cc), bersambung=u["bersambung"],
+                     condong_huruf_darjah=condong_strok(cc), condong_asal_darjah=condong_asal, bersambung=u["bersambung"],
                      lebar_setiap_huruf=round(u["lebar_px"] / nh / u["tinggi_px"], 2),
                      tepi_kasar_pct=u["tepi_kasar_pct"], ukuran_kasar=u["ukuran_kasar"])
         keluar.append(r)
@@ -550,9 +564,12 @@ def decode(path, semak=None, teks=None, kata=None, spec=None):
     if abs(sudut) >= 3:
         if kata_ukur:
             cond = [k["condong_huruf_darjah"] for k in kata_ukur if k.get("condong_huruf_darjah") is not None]
+            ka = [k for k in kata_ukur if k.get("condong_asal_darjah") is not None]
+            bs = [k for k in ka if "skrip" not in (k.get("kelas_mata") or "")] or ka   # skrip memang condong
+            asal = [float(np.median([k["condong_asal_darjah"] for k in bs]))] if bs else []
         else:
             cond = [r["condong_huruf_darjah"] for r in baris] or [seluruh["condong_huruf_darjah"]]
-        asal = [c - sudut for c in cond]                      # condong strok dalam bingkai gambar asal
+            asal = [c - sudut for c in cond]                  # tiada kotak kata: cara v1.4
         tegak_asal = round(float(min(asal, key=abs)), 1) if asal else None
         if asal and min(abs(v) for v in asal) <= 4:
             jenis_condong = "ricih (skew)"                    # ada huruf yang strok tegaknya kekal tegak

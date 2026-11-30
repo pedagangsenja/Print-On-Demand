@@ -1,0 +1,41 @@
+{
+ "nota": "Enjin v1.2, K55d pusingan 0 (29 Nov 2026): kad K55 = draf decode SK09 v1.4 daripada IMG_5775 (gambar kecil 236 px, ukuran kasar), ayat d 'Dreams Work When You Hustle' (pilihan pengguna); MOSS, ERNIE, FLUX 3 Klein, seed 42 dan 7, CPU. QC A = semakan mata Claude (bukti lemah). Nilai ketiga = id aset dashboard (kosong: menunggu pilihan A atau SNC).",
+ "v12-k55d": {
+  "ernie": {
+   "K55d_s42": [
+    true,
+    "Ejaan betul; sans tebal + skrip tebal licin; tiada teks liar; hiasan (label, percikan) tiada kerana tidak diminta prompt",
+    ""
+   ],
+   "K55d_s7": [
+    false,
+    "Gaya: strok kering / bertekstur pada 'Work' dan 'DREAMS', kad minta tepi licin (QC B juga tanda tepi strok); cacat satu seed = tukar seed",
+    ""
+   ]
+  },
+  "klein3": {
+   "K55d_s42": [
+    true,
+    "Ejaan betul; hierarki jelas, skrip condong kanan, tepi licin, blok rapat",
+    ""
+   ],
+   "K55d_s7": [
+    true,
+    "Ejaan betul; sama seperti s42, skrip lebih condong (QC B tanda condong sokongan)",
+    ""
+   ]
+  },
+  "moss": {
+   "K55d_s42": [
+    false,
+    "G3: garis luar putih (gaya pelekat) mengelilingi blok; kad larang outline",
+    ""
+   ],
+   "K55d_s7": [
+    false,
+    "G3: garis luar putih mengelilingi blok, sama seperti s42; cacat sama 2/2 seed = reka semula prompt MOSS (punca disyaki frasa 'rounded outline' dalam bentuk blok)",
+    ""
+   ]
+  }
+ }
+}

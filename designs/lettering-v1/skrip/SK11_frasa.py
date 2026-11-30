@@ -1,4 +1,5 @@
-"""SK11 Frasa daripada decode (Standard Lettering v1.2, langkah 1c dan 5 QC B). Versi 1.0, 28 Nov 2026.
+"""SK11 Frasa daripada decode (Standard Lettering v1.2, langkah 1c dan 5 QC B). Versi 1.1, 30 Nov 2026.
+v1.1: condong huruf utama untuk rujukan ricih memakai 'condong_asal_darjah' SK09 v1.5 (kata bukan skrip sahaja).
 
 Masalah yang dibaiki (audit 28 Nov): angka decode hampir tidak sampai ke prompt. Frasa Kad Gaya ditulis dengan mata,
 jadi boleh bercanggah dengan ukuran. Contoh K24: rekod decode menunjuk tepi strok licin (4%), tetapi frasa mata ialah
@@ -27,7 +28,7 @@ from pathlib import Path
 
 import numpy as np
 
-VERSI = "SK11 v1.0 (jadual F1)"
+VERSI = "SK11 v1.1 (jadual F1)"
 HERE = Path(__file__).resolve().parent
 
 # ciri: (sempadan tong, label BM, frasa Inggeris, jalur toleransi di sempadan, teras)
@@ -123,7 +124,13 @@ def ciri(r):
     tolak = s["condong_darjah"] if ricih else 0.0
     _c = lambda v: None if v is None else v - tolak
     tambah("tepi_strok", ambil("tepi_kasar_pct"), asas_u[0])
-    tambah("condong_huruf_utama", _c(ambil("condong_huruf_darjah")), asas_u[0])
+    # v1.1 (30 Nov 2026): bila ricih dan kata utama ada 'condong_asal_darjah' (SK09 v1.5, diukur terus pada gambar asal),
+    # pakai nilai itu; cara lama (tolak sudut) mewarisi ralat putaran NEAREST (IMG_5775: -4.9, sebenarnya kira-kira 0).
+    ua = [k for k in U if k.get("condong_asal_darjah") is not None]
+    if ricih and ua:
+        tambah("condong_huruf_utama", _wajaran(ua, "condong_asal_darjah"), asas_u[0])
+    else:
+        tambah("condong_huruf_utama", _c(ambil("condong_huruf_darjah")), asas_u[0])
     if S:
         tambah("condong_huruf_sokongan", _c(_wajaran(S, "condong_huruf_darjah")), "kata sokongan")
     tambah("condong_blok", s["condong_darjah"], "blok")
