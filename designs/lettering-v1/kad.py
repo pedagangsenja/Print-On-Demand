@@ -118,6 +118,12 @@ AYAT = {
     # 0 perkataan 7+ huruf, tiada ulangan. Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (bukti lemah).
     "w": dict(nama="pendek", laluan=1, ayat="Dream Big Work Hard",
               baris=[("Dream", "utama"), ("Big", "utama"), ("Work", "utama"), ("Hard", "utama")]),
+    # 30 Nov 2026: ujian Enjin v1.3 pada IMG_5775 (kad K55), ayat dipilih Claude atas arahan pengguna ("kamu sendiri
+    # tentukan"). 5 perkataan (laluan 2), 0 perkataan 7+ huruf, tiada ulangan; susunan ikut rujukan: sans / skrip /
+    # label / skrip / sans. Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
+    "r": dict(nama="sederhana", laluan=2, ayat="Strong Minds Never Give Up",
+              baris=[("Strong", "utama"), ("Minds", "sokongan"), ("Never", "penyambung"), ("Give", "sokongan"),
+                     ("Up", "utama")]),
 }
 
 # Langkah 1: Kad Gaya. huruf[peranan] = (kes, frasa bentuk huruf, nama warna untuk prompt)
