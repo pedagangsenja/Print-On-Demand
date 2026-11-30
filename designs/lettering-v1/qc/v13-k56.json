@@ -1,0 +1,29 @@
+{
+ "nota": "Enjin v1.3 pertama, K56w (IMG_5899, ayat 'Dream Big Work Hard'), ERNIE + FLUX 3 Image Klein, seed 42 dan 7, CPU, 30 Nov 2026. QC A = semakan mata Claude (bukti lemah). Ejaan betul pada keempat-empat imej. Masalah utama: skrip 5b (SK01) memutar blok 24 darjah kerana decode SK09 membaca condong italik + baris bertindih sebagai blok naik 24 darjah; imej mentah (tegak) lebih hampir dengan rujukan. Semua imej tiada bintik percikan dan garis halus berhias (FLR, TTK). Nilai ketiga = id aset dashboard (kosong: menunggu pilihan A atau SNC).",
+ "v13-k56": {
+  "ernie": {
+   "K56w_s42": [
+    true,
+    "Ejaan betul; skrip berus tebal licin, swash bawah ada. Selepas 5b blok diputar 24 darjah (tangga menurun), tidak seperti rujukan; mentah lebih baik. Tiada bintik / flourish halus.",
+    ""
+   ],
+   "K56w_s7": [
+    true,
+    "Ejaan betul; skrip berus licin, swash bawah ada. Sama: putaran 5b 24 darjah salah; tiada bintik / flourish halus.",
+    ""
+   ]
+  },
+  "klein3": {
+   "K56w_s42": [
+    false,
+    "Ejaan betul tetapi tepi berus kering kelabu bertekstur (rujukan licin) dan putaran 5b 24 darjah; tiada bintik.",
+    ""
+   ],
+   "K56w_s7": [
+    true,
+    "Ejaan betul; skrip berus dengan sedikit tekstur tepi; swash bawah ada. Putaran 5b 24 darjah salah; tiada bintik / flourish.",
+    ""
+   ]
+  }
+ }
+}
