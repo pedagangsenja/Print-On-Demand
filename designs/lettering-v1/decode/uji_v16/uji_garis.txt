@@ -1,0 +1,9 @@
+Ujian jawapan diketahui (garis_kata.py): lulus / jumlah
+  huruf 600 px   sudut 282/288 | lengkung 288/288 | kategori garis 284/288 | tirus 288/288 | kategori saiz 288/288 | ricih / putar 287/288
+  huruf 150 px   sudut 288/288 | lengkung 287/288 | kategori garis 284/288 | tirus 288/288 | kategori saiz 288/288 | ricih / putar 287/288
+  huruf kecil 600 px sudut 80/80 | lengkung 80/80 | kategori garis 75/80
+  huruf kecil 150 px sudut 80/80 | lengkung 77/80 | kategori garis 73/80
+  bersambung 600 px sudut 60/60 | lengkung 60/60 | kategori garis 60/60
+  bersambung 150 px sudut 60/60 | lengkung 60/60 | kategori garis 60/60
+  label 600 px   sudut 120/120 | lengkung 120/120 | kategori garis 110/120
+  label 150 px   sudut 120/120 | lengkung 120/120 | kategori garis 109/120

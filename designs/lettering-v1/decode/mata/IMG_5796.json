@@ -25,5 +25,103 @@
   "susun atur tepat",
   "tandatangan / logo jika ada"
  ],
- "nota": "Hampir penuh kanvas; baris hampir bersentuh. Kotak lebih lebar daripada baris teks."
+ "nota": "Hampir penuh kanvas; baris hampir bersentuh. Kotak lebih lebar daripada baris teks.",
+ "kata": [
+  {
+   "teks": "START",
+   "kotak": [
+    6.2,
+    2.5,
+    94.0,
+    23.2
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "MESSY.",
+   "kotak": [
+    2.4,
+    23.4,
+    97.7,
+    46.3
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "ya"
+   }
+  },
+  {
+   "teks": "FINISH",
+   "kotak": [
+    4.6,
+    46.5,
+    95.2,
+    67.1
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "PROUD.",
+   "kotak": [
+    4.6,
+    67.9,
+    98.0,
+    88.5
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "Your first draft counts.",
+   "kotak": [
+    9.9,
+    91.6,
+    90.0,
+    93.8
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  }
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6."
 }

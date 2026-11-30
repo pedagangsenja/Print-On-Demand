@@ -1,0 +1,310 @@
+{
+ "versi": "SK09 v1.6",
+ "tarikh": "2026-11-30",
+ "nota": "Ujian SK09 v1.6 pada 11 gambar upload: borang mata (Claude, sebelum melihat angka; IMG_5775 selepas) lawan ukuran skrip, 5 medan setiap kata. Bukti lemah: satu penilai mata, 58 kata.",
+ "jumlah": {
+  "padan": 172,
+  "mata sahaja": 97,
+  "CANGGAH": 17,
+  "padan (hampir ambang)": 4
+ },
+ "ikut_medan": {
+  "arah": {
+   "padan": 33,
+   "mata sahaja": 21,
+   "CANGGAH": 3,
+   "padan (hampir ambang)": 1
+  },
+  "garis_dasar": {
+   "padan": 27,
+   "mata sahaja": 21,
+   "CANGGAH": 8,
+   "padan (hampir ambang)": 2
+  },
+  "condong": {
+   "mata sahaja": 33,
+   "padan": 24,
+   "CANGGAH": 1
+  },
+  "saiz": {
+   "padan": 31,
+   "mata sahaja": 22,
+   "CANGGAH": 4,
+   "padan (hampir ambang)": 1
+  },
+  "bekas": {
+   "padan": 57,
+   "CANGGAH": 1
+  }
+ },
+ "ikut_keyakinan_tanpa_bekas": {
+  "sederhana": {
+   "padan": 33,
+   "mata sahaja": 7,
+   "CANGGAH": 13,
+   "padan (hampir ambang)": 3
+  },
+  "tinggi": {
+   "padan": 82,
+   "mata sahaja": 6,
+   "padan (hampir ambang)": 1,
+   "CANGGAH": 3
+  },
+  "tiada": {
+   "mata sahaja": 28
+  },
+  "rendah": {
+   "mata sahaja": 56
+  }
+ },
+ "gambar": [
+  {
+   "gambar": "IMG_5761",
+   "jenis_condong_blok": "tidak pasti (semua huruf condong)",
+   "kata": 6,
+   "padan": 20,
+   "hampir_ambang": 0,
+   "canggah": 1,
+   "mata_sahaja": 9,
+   "belum_isi": 0
+  },
+  {
+   "gambar": "IMG_5775",
+   "jenis_condong_blok": "ricih (skew)",
+   "kata": 5,
+   "padan": 15,
+   "hampir_ambang": 0,
+   "canggah": 1,
+   "mata_sahaja": 9,
+   "belum_isi": 0
+  },
+  {
+   "gambar": "IMG_5776",
+   "jenis_condong_blok": "ricih (skew)",
+   "kata": 7,
+   "padan": 25,
+   "hampir_ambang": 1,
+   "canggah": 1,
+   "mata_sahaja": 8,
+   "belum_isi": 0
+  },
+  {
+   "gambar": "IMG_5796",
+   "jenis_condong_blok": "tiada",
+   "kata": 5,
+   "padan": 25,
+   "hampir_ambang": 0,
+   "canggah": 0,
+   "mata_sahaja": 0,
+   "belum_isi": 0
+  },
+  {
+   "gambar": "IMG_5797",
+   "jenis_condong_blok": "tiada",
+   "kata": 5,
+   "padan": 25,
+   "hampir_ambang": 0,
+   "canggah": 0,
+   "mata_sahaja": 0,
+   "belum_isi": 0
+  },
+  {
+   "gambar": "IMG_5804",
+   "jenis_condong_blok": "tiada",
+   "kata": 4,
+   "padan": 12,
+   "hampir_ambang": 0,
+   "canggah": 0,
+   "mata_sahaja": 8,
+   "belum_isi": 0
+  },
+  {
+   "gambar": "IMG_5810",
+   "jenis_condong_blok": "tidak pasti (semua huruf condong)",
+   "kata": 3,
+   "padan": 3,
+   "hampir_ambang": 0,
+   "canggah": 0,
+   "mata_sahaja": 12,
+   "belum_isi": 0
+  },
+  {
+   "gambar": "IMG_5819",
+   "jenis_condong_blok": "tidak pasti",
+   "kata": 10,
+   "padan": 23,
+   "hampir_ambang": 3,
+   "canggah": 8,
+   "mata_sahaja": 16,
+   "belum_isi": 0
+  },
+  {
+   "gambar": "IMG_5838",
+   "jenis_condong_blok": "tiada",
+   "kata": 5,
+   "padan": 13,
+   "hampir_ambang": 0,
+   "canggah": 5,
+   "mata_sahaja": 7,
+   "belum_isi": 0
+  },
+  {
+   "gambar": "IMG_5840",
+   "jenis_condong_blok": "tiada",
+   "kata": 3,
+   "padan": 3,
+   "hampir_ambang": 0,
+   "canggah": 0,
+   "mata_sahaja": 12,
+   "belum_isi": 0
+  },
+  {
+   "gambar": "IMG_5845",
+   "jenis_condong_blok": "ricih (skew)",
+   "kata": 5,
+   "padan": 8,
+   "hampir_ambang": 0,
+   "canggah": 1,
+   "mata_sahaja": 16,
+   "belum_isi": 0
+  }
+ ],
+ "canggah": [
+  {
+   "gambar": "IMG_5761",
+   "kata": "MASSIVE",
+   "medan": "garis_dasar",
+   "mata": "lurus",
+   "skrip": "tidak sekata",
+   "keyakinan": "sederhana"
+  },
+  {
+   "gambar": "IMG_5775",
+   "kata": "WHERE",
+   "medan": "garis_dasar",
+   "mata": "lurus",
+   "skrip": "melengkung ke atas",
+   "keyakinan": "sederhana"
+  },
+  {
+   "gambar": "IMG_5776",
+   "kata": "WORK",
+   "medan": "saiz",
+   "mata": "sama",
+   "skrip": "mengecil ke kanan",
+   "keyakinan": "sederhana"
+  },
+  {
+   "gambar": "IMG_5819",
+   "kata": "need",
+   "medan": "garis_dasar",
+   "mata": "lurus",
+   "skrip": "tidak sekata",
+   "keyakinan": "sederhana"
+  },
+  {
+   "gambar": "IMG_5819",
+   "kata": "SURVIVE",
+   "medan": "arah",
+   "mata": "mendatar",
+   "skrip": "naik ke kanan",
+   "keyakinan": "tinggi"
+  },
+  {
+   "gambar": "IMG_5819",
+   "kata": "SURVIVE",
+   "medan": "saiz",
+   "mata": "sama",
+   "skrip": "mengecil ke kanan",
+   "keyakinan": "tinggi"
+  },
+  {
+   "gambar": "IMG_5819",
+   "kata": "REALITY",
+   "medan": "garis_dasar",
+   "mata": "lurus",
+   "skrip": "tidak sekata",
+   "keyakinan": "sederhana"
+  },
+  {
+   "gambar": "IMG_5819",
+   "kata": "REALITY",
+   "medan": "condong",
+   "mata": "tiada",
+   "skrip": "ricih",
+   "keyakinan": "sederhana"
+  },
+  {
+   "gambar": "IMG_5819",
+   "kata": "REALITY",
+   "medan": "saiz",
+   "mata": "sama",
+   "skrip": "membesar ke kanan",
+   "keyakinan": "sederhana"
+  },
+  {
+   "gambar": "IMG_5819",
+   "kata": "TOO",
+   "medan": "arah",
+   "mata": "mendatar",
+   "skrip": "turun ke kanan",
+   "keyakinan": "sederhana"
+  },
+  {
+   "gambar": "IMG_5819",
+   "kata": "DIFFICULT",
+   "medan": "garis_dasar",
+   "mata": "lurus",
+   "skrip": "tidak sekata",
+   "keyakinan": "sederhana"
+  },
+  {
+   "gambar": "IMG_5838",
+   "kata": "CHOOSE",
+   "medan": "garis_dasar",
+   "mata": "tidak sekata",
+   "skrip": "melengkung ke atas",
+   "keyakinan": "sederhana"
+  },
+  {
+   "gambar": "IMG_5838",
+   "kata": "WHO",
+   "medan": "garis_dasar",
+   "mata": "lurus",
+   "skrip": "melengkung ke bawah",
+   "keyakinan": "sederhana"
+  },
+  {
+   "gambar": "IMG_5838",
+   "kata": "WHO",
+   "medan": "bekas",
+   "mata": "ya",
+   "skrip": "tidak",
+   "keyakinan": "sederhana"
+  },
+  {
+   "gambar": "IMG_5838",
+   "kata": "CHOOSE",
+   "medan": "garis_dasar",
+   "mata": "melengkung ke atas",
+   "skrip": "lurus",
+   "keyakinan": "tinggi"
+  },
+  {
+   "gambar": "IMG_5838",
+   "kata": "YOU",
+   "medan": "arah",
+   "mata": "mendatar",
+   "skrip": "naik ke kanan",
+   "keyakinan": "sederhana"
+  },
+  {
+   "gambar": "IMG_5845",
+   "kata": "WEIRD",
+   "medan": "saiz",
+   "mata": "sama",
+   "skrip": "mengecil ke kanan",
+   "keyakinan": "sederhana"
+  }
+ ]
+}

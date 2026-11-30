@@ -27,7 +27,14 @@
     43
    ],
    "peranan": "utama",
-   "kelas": "skrip berus tebal"
+   "kelas": "skrip berus tebal",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "your",
@@ -38,7 +45,14 @@
     66
    ],
    "peranan": "utama",
-   "kelas": "skrip berus tebal"
+   "kelas": "skrip berus tebal",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "Worth",
@@ -49,7 +63,15 @@
     90
    ],
    "peranan": "utama",
-   "kelas": "skrip berus tebal"
+   "kelas": "skrip berus tebal",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   }
- ]
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6."
 }

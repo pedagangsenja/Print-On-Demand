@@ -125,7 +125,7 @@
    "condong_darjah": 7.4,
    "jenis_condong": "ricih (skew)",
    "tepi_upload_pct": 12.7,
-   "sumber": "SK09 v1.5 pada IMG_5775.jpeg"
+   "sumber": "SK09 v1.6 pada IMG_5775.jpeg"
   },
   "ukuran": {
    "utama": [
@@ -166,7 +166,7 @@
    "jadual": "tepi_strok"
   },
   "condong_huruf_utama": {
-   "nilai": 0.458,
+   "nilai": 0.479,
    "tong": "tegak",
    "frasa": "upright",
    "teras": true,

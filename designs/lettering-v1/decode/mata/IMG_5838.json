@@ -31,7 +31,14 @@
     39
    ],
    "peranan": "utama",
-   "kelas": "sans berhias garis dalam"
+   "kelas": "sans berhias garis dalam",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "tidak sekata",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "People",
@@ -42,7 +49,14 @@
     60
    ],
    "peranan": "utama",
-   "kelas": "skrip tebal"
+   "kelas": "skrip tebal",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "WHO",
@@ -53,7 +67,14 @@
     67
    ],
    "peranan": "penyambung",
-   "kelas": "sans dalam reben"
+   "kelas": "sans dalam reben",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "putar",
+    "saiz": "sama",
+    "bekas": "ya"
+   }
   },
   {
    "teks": "CHOOSE",
@@ -64,7 +85,14 @@
     91
    ],
    "peranan": "utama",
-   "kelas": "huruf besar garis berkembar"
+   "kelas": "huruf besar garis berkembar",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "melengkung ke atas",
+    "condong": "ricih",
+    "saiz": "tidak pasti",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "YOU",
@@ -75,7 +103,15 @@
     90
    ],
    "peranan": "penyambung",
-   "kelas": "sans dalam label"
+   "kelas": "sans dalam label",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "melengkung ke bawah",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "ya"
+   }
   }
- ]
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6."
 }

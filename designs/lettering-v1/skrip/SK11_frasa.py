@@ -75,7 +75,8 @@ KATEGORI = {  # ciri kategori: nilai -> frasa; lulus = nilai sama
                                           "sama lebar (kiri dan kanan rata)": "every line stretched to the same width"}),
     "jenis_condong": dict(teras=True, frasa={
         "ricih (skew)": "rises toward the right along slanted baselines while every vertical stroke stays upright, like sheared lettering, not rotated",
-        "putar (tilt)": None, "tiada": None, "tidak pasti (semua huruf condong)": None}),
+        "putar (tilt)": None, "tiada": None, "tidak pasti (semua huruf condong)": None,
+        "tidak pasti": None}),
     "bentuk_blok": dict(teras=False, frasa={"segi empat": "one tight block", "bujur / membulat":
                                             "one tight block with a rounded outline", "tidak sekata": "one loose block"}),
 }
@@ -103,7 +104,7 @@ def _tong(nama, nilai):
 def ciri(r):
     """Ciri terukur satu rekod decode. Pulang {nama: dict(nilai, tong, frasa, teras, asas)}."""
     s, g, B = r["susunan"], r.get("seluruh") or {}, r["baris"]
-    K = [k for k in r.get("kata") or [] if k.get("tinggi_px")]
+    K = [k for k in r.get("kata") or [] if k.get("tinggi_px") and not k.get("auto_baris")]   # auto_baris: SK09 v1.6
     U = [k for k in K if k.get("peranan") == "utama"]
     S = [k for k in K if k.get("peranan") == "sokongan"]
     P = [k for k in K if k.get("peranan") == "penyambung"]
@@ -222,7 +223,7 @@ def _kes(teks):
 def draf_kad(r):
     """Draf isi Kad Gaya (bentuk kad.BLOK) daripada rekod decode. Setiap medan ada sumbernya."""
     c, mata, s = ciri(r), r.get("mata") or {}, r["susunan"]
-    K = [k for k in r.get("kata") or [] if k.get("tinggi_px")]
+    K = [k for k in r.get("kata") or [] if k.get("tinggi_px") and not k.get("auto_baris")]   # auto_baris: SK09 v1.6
     sumber = {}
     f = lambda n: c.get(n, {}).get("frasa")
     ti = c.get("tepi_strok", {}).get("indeks_tong", 0)

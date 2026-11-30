@@ -30,7 +30,14 @@
     33
    ],
    "peranan": "utama",
-   "kelas": "sans pekat sempit"
+   "kelas": "sans pekat sempit",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "melengkung ke atas",
+    "condong": "ricih",
+    "saiz": "mengecil ke kanan",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "Grows",
@@ -41,7 +48,14 @@
     49
    ],
    "peranan": "sokongan",
-   "kelas": "skrip berus"
+   "kelas": "skrip berus",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "WHERE",
@@ -52,7 +66,14 @@
     52
    ],
    "peranan": "penyambung",
-   "kelas": "sans dalam label"
+   "kelas": "sans dalam label",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "ya"
+   }
   },
   {
    "teks": "Excuses",
@@ -63,7 +84,14 @@
     72
    ],
    "peranan": "sokongan",
-   "kelas": "skrip berus"
+   "kelas": "skrip berus",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "END",
@@ -74,7 +102,14 @@
     84
    ],
    "peranan": "utama",
-   "kelas": "sans pekat sempit"
+   "kelas": "sans pekat sempit",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "ricih",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   }
  ],
  "bekas_peranan": {
@@ -90,5 +125,6 @@
    "frasa": "three short white sparkle strokes"
   }
  },
- "nota_mata_30nov": "30 Nov 2026: label dan garis percikan dimasukkan sebagai medan mata untuk prompt (frasa sama seperti kad tangan K3 yang lulus, versi hitam putih: label putih, huruf hitam)."
+ "nota_mata_30nov": "30 Nov 2026: label dan garis percikan dimasukkan sebagai medan mata untuk prompt (frasa sama seperti kad tangan K3 yang lulus, versi hitam putih: label putih, huruf hitam).",
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 SELEPAS melihat angka SK09 v1.6 (gambar ini dipakai untuk membina skrip): bukan semakan bebas."
 }

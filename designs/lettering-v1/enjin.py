@@ -3,6 +3,9 @@
 Sebelum ini decode (SK09), frasa daripada angka (SK11), semakan ejaan (SK12) dan QC banding (SK10) ialah skrip
 berasingan yang dijalankan dengan tangan. Fail ini menyambungkannya mengikut turutan Standard Lettering v1.2:
 
+  0. python3 enjin.py borang <gambar upload>            (v1.6, 30 Nov 2026)
+        gambar bernombor TANPA angka skrip (decode/borang/<nama>.jpg). Claude mengisi borang mata setiap kata
+        (arah, garis_dasar, condong, saiz, bekas) dalam decode/mata/<nama>.json SEBELUM decode dijalankan.
   1. python3 enjin.py decode <gambar upload> [--id K26]
         decode gambar -> rekod (decode/<nama>.json) -> draf kad dengan frasa daripada angka (decode/kad/<nama>.json).
         Jika tiada fail mata, templat mata dibuat untuk diisi Claude (jenis huruf, teks, kotak kata, hiasan).
@@ -26,10 +29,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "skrip"))
-VERSI = "enjin v1.2-e2"
+VERSI = "enjin v1.2-e3"
 MATA_TEMPLAT = dict(nama_gaya="", teks_rujukan=[], kelas_huruf="", susunan="", hiasan=[], jangan_salin=["ayat asal", "susun atur tepat"],
                     kata=[], _cara="Isi dengan mata: teks_rujukan = teks setiap baris; kata = [{teks, kotak [x0,y0,x1,y1] dalam % gambar, "
-                                   "peranan utama / sokongan / penyambung, kelas (cth. skrip berus, sans pekat)}]")
+                                   "peranan utama / sokongan / penyambung, kelas (cth. skrip berus, sans pekat), "
+                                   "mata {arah, garis_dasar, condong, saiz, bekas}}]. Borang 'mata' setiap kata diisi daripada gambar "
+                                   "'enjin.py borang <gambar>' SEBELUM decode dijalankan.")
 
 
 def _rujukan(kid):
@@ -70,9 +75,11 @@ def cmd_decode(a):
         (HERE / "decode" / (nama + ".json")).write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n")
         d = S11.draf_kad(r)
         lama = HERE / "decode" / "kad" / (nama + ".json")
-        if lama.exists():                                  # kekalkan id dan kelulusan yang sudah diberi
+        if lama.exists():                                  # kekalkan id, kelulusan dan catatan yang sudah diberi
             l = json.loads(lama.read_text())
             d["id"], d["lulus"] = l.get("id"), l.get("lulus", False)
+            if l.get("catatan"):
+                d["catatan"] = l["catatan"]
         if kid:
             d["id"] = kid
         lama.parent.mkdir(exist_ok=True)
@@ -84,8 +91,60 @@ def cmd_decode(a):
             print("  %-10s %s" % (per, h.get("penuh") or "%s inside a %s" % (h.get("dalam"), h.get("bekas"))))
         print("  blok       tepi: %s | condong: %s | baris: %s" % (d["blok"]["tepi"], d["blok"]["condong"], d["blok"]["sentuh"]))
         print("  ciri teras:", ", ".join("%s = %s" % (n, d["ciri"][n]["tong"]) for n in d["ciri_teras"]))
+        sm = r.get("semakan")
+        if sm:                                             # v1.6: garis setiap kata + borang mata
+            for k in r.get("kata", []):
+                gk = k.get("garis") or {}
+                print("  kata %-10s %s" % (k["teks"][:10], "garis tidak diukur (%s)" % gk.get("sebab") if gk.get("garis_dasar") in (None, "tidak diukur")
+                      else "naik %s, lengkung %s%% (%s), tirus %s, %s, yakin %s" % (
+                          gk.get("sudut_dasar_darjah"), gk.get("lengkung_dasar_pct"), gk.get("garis_dasar"), gk.get("tirus_pct"),
+                          gk.get("jenis_condong"), gk.get("keyakinan"))))
+            print("  semakan mata lawan skrip: padan %d | hampir ambang %d | CANGGAH %d | mata sahaja %d | mata belum isi %d" % (
+                sm["padan"], sm["hampir_ambang"], sm["canggah"], sm["mata_sahaja"], sm["belum_isi"]))
+            for b in sm["butir"]:
+                if b["status"] in ("CANGGAH", "mata belum isi"):
+                    print("    %s: kata %d %s, %s: mata = %s, skrip = %s (yakin %s)" % (
+                        b["status"], b["n"], b["kata"], b["medan"], b["mata"], b["skrip"], b["keyakinan"]))
+            print("  gambar semakan: decode/semak/%s.jpg" % nama)
         if not (mt.get("teks_rujukan") and mt.get("kelas_huruf")):
             print("  BELUM LENGKAP: medan mata kosong (jenis huruf dan teks). Frasa jenis huruf masih 'lettering'.")
+
+
+def cmd_borang(a):
+    """Gambar untuk BORANG MATA: gambar upload dibesarkan dengan kotak kata bernombor, TANPA angka skrip.
+    Claude melihat gambar ini dan mengisi kata[i]["mata"] = {garis_dasar, condong, saiz, bekas} dalam
+    decode/mata/<nama>.json SEBELUM menjalankan decode (supaya mata tidak terikut angka)."""
+    import cv2
+    for g in a:
+        nama = Path(g).stem
+        mf = HERE / "decode" / "mata" / (nama + ".json")
+        mt = json.loads(mf.read_text()) if mf.exists() else {}
+        if not mt.get("kata") and mt.get("teks_rujukan"):
+            # gambar baris lurus tanpa kotak mata: kotak diambil daripada pecahan baris skrip (jika bilangannya padan)
+            import SK09_decode as S9
+            r = S9.decode(str(g), None, " ".join(mt["teks_rujukan"]), None, [(t, None) for t in mt["teks_rujukan"]])
+            if r.get("kata"):
+                mt["kata"] = [dict(teks=k["teks"], kotak=k["kotak"], peranan=None, kelas=None, auto_baris=True) for k in r["kata"]]
+                mf.write_text(json.dumps(mt, ensure_ascii=False, indent=1) + "\n")
+                print("  kotak baris automatik disimpan:", len(mt["kata"]))
+            else:
+                print("  TIADA kotak: bilangan baris skrip tidak padan dengan teks_rujukan; tanda kotak dengan mata")
+        im = cv2.imread(str(g))
+        F = max(1.0, 900.0 / im.shape[1])
+        im = cv2.resize(im, None, fx=F, fy=F, interpolation=cv2.INTER_CUBIC)
+        h, w = im.shape[:2]
+        for i, k in enumerate(mt.get("kata") or []):
+            x0, y0, x1, y1 = [int(v / 100 * d) for v, d in zip(k["kotak"], (w, h, w, h))]
+            cv2.rectangle(im, (x0, y0), (x1, y1), (255, 200, 0), 1)
+            cv2.circle(im, (x0 - 4, y0 + 14), 16, (0, 0, 0), -1)
+            cv2.putText(im, str(i + 1), (x0 - 14, y0 + 22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2, cv2.LINE_AA)
+        out = HERE / "decode" / "borang" / (nama + ".jpg")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        cv2.imwrite(str(out), im, [cv2.IMWRITE_JPEG_QUALITY, 88])
+        print("borang:", out.relative_to(HERE), "| kata:", [k["teks"] for k in mt.get("kata") or []])
+    print("Isi setiap kata: mata = {arah: mendatar | naik ke kanan | turun ke kanan, garis_dasar: lurus | melengkung ke atas | melengkung ke bawah | tidak sekata, "
+          "condong: tiada | ricih | putar, saiz: sama | mengecil ke kanan | membesar ke kanan, bekas: ya | tidak}; "
+          "'tidak pasti' dibenarkan.")
 
 
 def cmd_lulus(a):
@@ -95,6 +154,14 @@ def cmd_lulus(a):
     d = json.loads(f.read_text())
     if kid in kad.KAD and d.get("id") != kid:
         sys.exit("ID %s sudah dipakai oleh kad lain (%s). Pilih ID lain." % (kid, kad.KAD[kid]["nama"]))
+    rf = HERE / "decode" / (nama + ".json")
+    sm = (json.loads(rf.read_text()).get("semakan") if rf.exists() else None) or {}
+    if (sm.get("canggah") or sm.get("belum_isi")) and "--paksa" not in a:
+        # v1.6: kad tidak didaftar selagi mata dan skrip bercanggah. Putuskan setiap satu dalam mata/<nama>.json:
+        # kata[i]["putusan"] = {medan: nilai, "sebab": "..."} (keputusan pengguna), kemudian jalankan decode semula.
+        sys.exit("TIDAK didaftar: %d CANGGAH dan %d medan mata belum isi dalam rekod decode %s. Putuskan dahulu "
+                 "(mata/%s.json, kata[i]['putusan']) dan jalankan decode semula." % (
+                     sm.get("canggah", 0), sm.get("belum_isi", 0), nama, nama))
     d["id"], d["lulus"] = kid, True
     f.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
     print("kad %s didaftar daripada draf %s (dimuat oleh kad.py)" % (kid, f.relative_to(HERE)))
@@ -206,7 +273,7 @@ def _helaian(kepingan, rujukan, keluar):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    perintah = dict(decode=cmd_decode, lulus=cmd_lulus, jana=cmd_jana, qc=cmd_qc)
+    perintah = dict(borang=cmd_borang, decode=cmd_decode, lulus=cmd_lulus, jana=cmd_jana, qc=cmd_qc)
     if not a or a[0] not in perintah:
         sys.exit(__doc__)
     perintah[a[0]](a[1:])

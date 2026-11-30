@@ -32,7 +32,14 @@
     19
    ],
    "peranan": "penyambung",
-   "kelas": "sans italik"
+   "kelas": "sans italik",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "BEST",
@@ -43,7 +50,14 @@
     36
    ],
    "peranan": "utama",
-   "kelas": "sans italik pekat"
+   "kelas": "sans italik pekat",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "REVENGE",
@@ -54,7 +68,14 @@
     52
    ],
    "peranan": "utama",
-   "kelas": "sans italik pekat"
+   "kelas": "sans italik pekat",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "IS",
@@ -65,7 +86,14 @@
     57
    ],
    "peranan": "penyambung",
-   "kelas": "sans italik"
+   "kelas": "sans italik",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "MASSIVE",
@@ -76,7 +104,14 @@
     72
    ],
    "peranan": "utama",
-   "kelas": "sans italik pekat"
+   "kelas": "sans italik pekat",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "SUCCESS",
@@ -87,7 +122,15 @@
     89
    ],
    "peranan": "utama",
-   "kelas": "sans italik pekat"
+   "kelas": "sans italik pekat",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   }
- ]
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6."
 }

@@ -1,4 +1,13 @@
-"""SK09 Decode (Standard Lettering v1.2, langkah 1: decode gambar upload). Versi 1.5, 30 Nov 2026.
+"""SK09 Decode (Standard Lettering v1.2, langkah 1: decode gambar upload). Versi 1.6, 30 Nov 2026.
+v1.6 (30 Nov 2026, ditemui pengguna pada IMG_5775: 'SUCCESS' melengkung, decode tidak mengukurnya): GARIS SETIAP KATA.
+      Dahulu hanya ada satu sudut untuk seluruh blok. Kini setiap kata ada kumpulan 'garis' (garis_kata.py): sudut garis
+      dasar, lengkung (% tinggi huruf), tirus (huruf mengecil / membesar ke kanan), ricih lawan putar bagi kata itu,
+      kata dalam label, dan keyakinan (tinggi / sederhana / rendah). Ukuran dibuat pada topeng LEMBUT yang dibesarkan
+      (tepi tidak bertangga) dan, bila gambar berwarna, hanya pada warna utama kata itu (dakwat kata jiran dibuang).
+      Arah strok ('condong_asal_darjah') kini cara unjuran lajur: ukuran lama tertarik ke 0 pada putaran kecil.
+      BORANG MATA: setiap kata dalam mata/<nama>.json boleh membawa "mata": {arah, garis_dasar, condong, saiz, bekas};
+      rekod mendapat kumpulan 'semakan' (padan / CANGGAH bagi setiap medan). Gambar semakan baharu melukis garis yang
+      diukur di atas gambar upload. Diuji: uji_garis.py (jawapan diketahui) dan 11 gambar upload.
 v1.5 (30 Nov 2026, ditemui pengguna pada IMG_5775): 'jenis_condong' kini memakai medan baharu setiap kata,
       'condong_asal_darjah' = condong strok diukur terus pada topeng GAMBAR ASAL (tidak diputar). Dahulu ia dikira
       sebagai (condong selepas topeng diputar NEAREST) - sudut; pada gambar kecil putaran NEAREST menghasilkan tepi
@@ -53,8 +62,9 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from SK05_ukur import _skor  # noqa: E402
+import garis_kata as G  # noqa: E402
 
-VERSI = "SK09 v1.5"
+VERSI = "SK09 v1.6"
 HERE = Path(__file__).resolve().parent
 KELUAR = HERE.parent / "decode"
 
@@ -329,7 +339,110 @@ def ukur_seluruh(mr, n_huruf=None):
     return r
 
 
-def ukur_kata(m, kata, sudut, blok_h):
+KATA_BEKAS = ("label", "kotak", "reben", "sepanduk", "banner")
+
+
+def _pejal(mask):
+    """Bentuk terbesar selepas lubang diisi, dan betapa pejal / cembung ia (0..1)."""
+    penuh = isi_lubang(mask)
+    n_, lb_, st_, _ = cv2.connectedComponentsWithStats(penuh, 8)
+    if n_ < 2:
+        return penuh, 0.0, 0.0
+    besar = 1 + int(np.argmax(st_[1:, cv2.CC_STAT_AREA]))
+    bentuk = (lb_ == besar).astype(np.uint8)
+    kon = cv2.findContours(bentuk, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]
+    hull = float(cv2.contourArea(cv2.convexHull(np.vstack(kon)))) if kon else 0.0
+    return bentuk, float(bentuk.sum()) / max(1.0, hull), float(bentuk.sum()) / max(1.0, float(penuh.sum()))
+
+
+def _garis_kata(m, pilih, lembut, peta, ibg, pusat, kelas_mata, kongsi, teks=None):
+    """v1.6: garis satu kata dalam bingkai gambar asal. pilih = topeng pilihan kata (sudah dikembangkan).
+    Kata dalam label pejal: HURUF yang diukur (lubang label, atau dakwat warna lain di dalam label); tepi label
+    dilapor berasingan (tepi label berus tidak sekata dan bukan garis dasar huruf).
+    Pulang (garis untuk rekod, bahan lukisan, arah strok) atau (None, None, None)."""
+    sel = (pilih > 0) & (m > 0)
+    if sel.sum() < 30:
+        return None, None, None
+    h, w = m.shape
+    ys, xs = np.nonzero(sel)
+    y0, y1, x0, x1 = max(0, ys.min() - 2), min(h, ys.max() + 3), max(0, xs.min() - 2), min(w, xs.max() + 3)
+    lem_penuh = lembut if lembut is not None else m.astype(np.float32)
+    potong = lambda topeng: (lem_penuh * cv2.dilate(topeng.astype(np.uint8), np.ones((3, 3), np.uint8)))[y0:y1, x0:x1]
+    mu, f = G.sedia(potong(sel))
+    if mu.sum() < 30:
+        return None, None, None
+    naik = lambda a: cv2.resize(a.astype(np.uint8), (mu.shape[1], mu.shape[0]), interpolation=cv2.INTER_NEAREST)
+    # warna utama kata + rona yang hampir (Delta E < 22)
+    sel_w = None
+    if peta is not None:
+        idx = peta[sel]
+        idx = idx[idx != ibg]
+        if len(idx):
+            dom = int(np.bincount(idx, minlength=len(pusat)).argmax())
+            serupa = [i for i in range(len(pusat)) if np.linalg.norm(pusat[i] - pusat[dom]) < 22 and i != ibg]
+            s2 = sel & np.isin(peta, serupa)
+            if 0.2 * sel.sum() <= s2.sum() < 0.97 * sel.sum():
+                sel_w = cv2.morphologyEx(s2.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)) > 0
+    # ---- kata dalam label pejal?
+    bentuk, pejal, kongsi_bentuk = _pejal(mu)
+    bekas, huruf, tapis, cara_bekas = False, mu, False, None
+    if pejal > 0.80 and kongsi_bentuk > 0.8:
+        lubang = (bentuk > 0) & (mu == 0)
+        nis_l = float(lubang.sum()) / max(1.0, float(bentuk.sum()))
+        if 0.06 < nis_l < 0.65:                               # huruf = lubang (warna latar) dalam label
+            bekas, huruf, cara_bekas = True, lubang.astype(np.uint8), "huruf tembus"
+        elif sel_w is not None:                               # huruf = dakwat warna lain di atas label
+            a_ = naik(sel_w[y0:y1, x0:x1]) & mu
+            b_ = mu & (1 - a_)
+            tepi = bentuk - cv2.erode(bentuk, np.ones((5, 5), np.uint8))
+            dalam = a_ if (a_ * tepi).sum() < (b_ * tepi).sum() else b_      # warna yang TIDAK di tepi = huruf
+            nis = float(dalam.sum()) / max(1.0, float(bentuk.sum()))
+            if 0.06 < nis < 0.65:
+                bekas, huruf, cara_bekas = True, dalam.astype(np.uint8), "huruf warna lain"
+    if not bekas and sel_w is not None and sel_w.sum() >= 0.55 * sel.sum():
+        # bukan label: buang dakwat warna lain (kata jiran, bayang) supaya huruf kata ini terasing
+        mu2, f2 = G.sedia(potong(sel_w))
+        if mu2.sum() >= 30:
+            mu, f, huruf, tapis = mu2, f2, mu2, True
+    n_huruf = sum(ch.isalnum() for ch in teks) if teks else None
+    g = G.ukur(huruf, bekas=False, faktor=f, n_huruf=n_huruf, skrip="skrip" in (kelas_mata or "").lower())
+    asal = G.condong_unjur(huruf)
+    tepi_label = G.ukur(bentuk, bekas=True, faktor=f) if bekas else None
+    if not g or g.get("garis_dasar") == "tidak diukur":
+        r = dict(cara=(g or {}).get("cara", "tiada"), garis_dasar="tidak diukur", keyakinan="tiada",
+                 sebab=(g or {}).get("sebab", "terlalu sedikit dakwat"), bekas_skrip=bool(bekas))
+        if g and "sudut_kasar_darjah" in g:
+            r["sudut_kasar_darjah"] = g["sudut_kasar_darjah"]
+        return r, None, asal
+    ke_asal = lambda pts: [[round(float(x) / f + x0, 1), round(float(y) / f + y0, 1)] for x, y in pts]
+    lukis = dict(titik=ke_asal(g.get("_titik_bawah", []) + g.get("_titik_atas", [])))
+    for nama, kunci in (("dasar", "_dasar"), ("atas", "_atas")):
+        gg = g.get(kunci)
+        if gg:
+            xl = np.linspace(gg["julat_x"][0], gg["julat_x"][1], 24)
+            lukis[nama] = ke_asal(zip(xl, np.polyval(gg["p2"], xl)))
+    if g.get("_garis_lukis"):
+        lukis["dasar"] = ke_asal(g["_garis_lukis"])
+    garis = {k: v for k, v in g.items() if not k.startswith("_")}
+    garis["tinggi_huruf_px"] = round(g["tinggi_huruf_px"] / f, 1)
+    garis.update(bekas_skrip=bool(bekas), tapis_warna=tapis, pembesaran=f,
+                 jenis_condong=G.jenis_condong(g.get("sudut_dasar_darjah"), asal))
+    if bekas:
+        garis["bekas_cara"] = cara_bekas
+        if tepi_label and tepi_label.get("garis_dasar") != "tidak diukur":
+            garis["tepi_label"] = dict(sudut_bawah=tepi_label.get("sudut_dasar_darjah"), sudut_atas=tepi_label.get("sudut_atas_darjah"),
+                                       lengkung_bawah_pct=tepi_label.get("lengkung_dasar_pct"),
+                                       lengkung_atas_pct=tepi_label.get("lengkung_atas_pct"))
+    if kongsi > 25 and not tapis and not bekas and garis["keyakinan"] not in ("rendah", "tiada"):
+        garis["keyakinan"] = "sederhana" if garis["keyakinan"] == "tinggi" else "rendah"
+        garis["sebab"] = (garis.get("sebab") + "; " if garis.get("sebab") else "") + \
+            "kata bertindih dengan baris lain (%d%% dakwat dikongsi)" % kongsi
+    lukis["pusat"] = [round((x0 + x1) / 2.0, 1), round((y0 + y1) / 2.0, 1)]
+    lukis["tinggi"] = float(y1 - y0)
+    return garis, lukis, asal
+
+
+def ukur_kata(m, kata, sudut, blok_h, lembut=None, peta=None, ibg=None, pusat=None):
     """Ukur ciri huruf dalam setiap kotak kata yang ditanda dengan mata. m = topeng dakwat gambar asal."""
     h, w = m.shape
     M = cv2.getRotationMatrix2D((w / 2, h / 2), -sudut, 1)
@@ -348,6 +461,7 @@ def ukur_kata(m, kata, sudut, blok_h):
         dalam = (mr > 0) & (poli > 0)
         jum = max(1, int(dalam.sum()))
         t = np.zeros((h, w), np.uint8)
+        separa = 0
         for i in np.unique(lb[dalam]):
             if i == 0:
                 continue
@@ -355,16 +469,27 @@ def ukur_kata(m, kata, sudut, blok_h):
             # simpan bentuk yang kebanyakannya di dalam kotak, atau yang menjadi sebahagian besar dakwat kotak
             if bah.sum() >= 0.5 * st[i, cv2.CC_STAT_AREA] or bah.sum() >= 0.15 * jum:
                 t[bah] = 1
+                if bah.sum() < 0.8 * st[i, cv2.CC_STAT_AREA]:      # bentuk yang berkongsi dengan kata / baris lain
+                    separa += int(bah.sum())
         c = t[b0:b1, a0:a1]
         u = ukur_baris(c, 1, 1, 0) if c.sum() >= 20 else None
         r = dict(teks=k["teks"], peranan=k.get("peranan"), kelas_mata=k.get("kelas"), kotak=k["kotak"])
+        if k.get("auto_baris"):
+            r["auto_baris"] = True                      # kotak daripada pecahan baris skrip, bukan ditanda mata
+        if k.get("mata"):
+            r["borang_mata"] = k["mata"]
+        if k.get("putusan"):
+            r["putusan"] = k["putusan"]
         if u:
             ys, xs = np.nonzero(c)
             cc = np.ascontiguousarray(c[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
             pilih = cv2.dilate(cv2.warpAffine(t, Mi, (w, h), flags=cv2.INTER_NEAREST), np.ones((5, 5), np.uint8))
             ya, xa = np.nonzero(pilih)
             ca = np.ascontiguousarray((m * pilih)[ya.min():ya.max() + 1, xa.min():xa.max() + 1])
-            condong_asal = condong_strok(ca)                     # v1.5: bingkai asal, untuk jenis_condong
+            garis, lukis, asal = _garis_kata(m, pilih, lembut, peta, ibg, pusat, k.get("kelas"),
+                                             round(100.0 * separa / max(1, int(t.sum()))), k.get("teks"))
+            # v1.6: arah strok cara unjuran lajur (ukuran v1.5, arah kecerunan tepi, tertarik ke 0 pada putaran kecil)
+            condong_asal = asal if asal is not None else condong_strok(ca)
             nh = sum(ch.isalnum() for ch in k["teks"]) or 1
             kt = max(3, int(cc.shape[0] * 0.03)) | 1          # v1.3: tutup bintik tekstur dahulu (dakwat grunge)
             dtk = cv2.distanceTransform(cv2.morphologyEx(cc, cv2.MORPH_CLOSE, np.ones((kt, kt), np.uint8)), cv2.DIST_L2, 5)
@@ -376,6 +501,10 @@ def ukur_kata(m, kata, sudut, blok_h):
                      condong_huruf_darjah=condong_strok(cc), condong_asal_darjah=condong_asal, bersambung=u["bersambung"],
                      lebar_setiap_huruf=round(u["lebar_px"] / nh / u["tinggi_px"], 2),
                      tepi_kasar_pct=u["tepi_kasar_pct"], ukuran_kasar=u["ukuran_kasar"])
+            if garis:
+                r["garis"] = garis
+            if lukis:
+                r["_lukis"] = lukis
         keluar.append(r)
     return keluar
 
@@ -530,7 +659,8 @@ def decode(path, semak=None, teks=None, kata=None, spec=None):
                                     round(float(np.clip(q[:, 0].max() / w * 100, 0, 100)), 1),
                                     round(float(np.clip(q[:, 1].max() / h * 100, 0, 100)), 1)]))
 
-    kata_ukur = ukur_kata(m, kata, sudut, bh) if kata else []
+    lembut = np.clip((d - 0.5 * amb) / amb, 0, 1).astype(np.float32)     # 0.5 tepat di ambang topeng
+    kata_ukur = ukur_kata(m, kata, sudut, bh, lembut, peta, ibg, pusat) if kata else []
 
     # ---- hierarki, jarak, penjajaran
     tg = [r["tinggi_pct"] for r in baris]
@@ -572,7 +702,12 @@ def decode(path, semak=None, teks=None, kata=None, spec=None):
             cond = [r["condong_huruf_darjah"] for r in baris] or [seluruh["condong_huruf_darjah"]]
             asal = [c - sudut for c in cond]                  # tiada kotak kata: cara v1.4
         tegak_asal = round(float(min(asal, key=abs)), 1) if asal else None
-        if asal and min(abs(v) for v in asal) <= 4:
+        if kata_ukur and asal:
+            # v1.6: hipotesis yang lebih hampir menang (ricih: strok 0; putar: strok = -sudut)
+            jenis_condong = G.jenis_condong(sudut, asal[0])
+            if jenis_condong.startswith("tidak pasti ("):
+                jenis_condong = "tidak pasti (semua huruf condong)"
+        elif asal and min(abs(v) for v in asal) <= 4:
             jenis_condong = "ricih (skew)"                    # ada huruf yang strok tegaknya kekal tegak
         elif cond and min(abs(c) for c in cond) <= 4:
             jenis_condong = "putar (tilt)"                    # strok tegak serenjang dengan garis dasar
@@ -674,9 +809,171 @@ def decode(path, semak=None, teks=None, kata=None, spec=None):
                      dakwat=kelas_t(sd_dakwat), huruf_pecah_pct=round(pecah_utama, 1),
                      bayang_lembut_pct=round(antara, 2)),
         mata={})
+    if kata_ukur:
+        rekod["semakan"] = semak_mata(kata_ukur)
     if semak:
-        _lukis_semak(rr, baris, elemen, (bx0, by0, bw, bh), semak)
+        if any(k.get("_lukis") for k in kata_ukur):
+            _lukis_semak_kata(rgb, kata_ukur, rekod.get("semakan"), rekod, semak)
+        else:
+            _lukis_semak(rr, baris, elemen, (bx0, by0, bw, bh), semak)
+    for k in kata_ukur:
+        k.pop("_lukis", None)
     return rekod
+
+
+MEDAN_MATA = dict(arah=("mendatar", "naik ke kanan", "turun ke kanan"), garis_dasar=("lurus", "melengkung ke atas", "melengkung ke bawah", "tidak sekata"),
+                  condong=("tiada", "ricih", "putar"), saiz=("sama", "mengecil ke kanan", "membesar ke kanan"),
+                  bekas=("ya", "tidak"))
+
+
+def _nilai_skrip(k):
+    """Empat medan borang mata, dibaca daripada ukuran skrip. None = skrip tidak dapat mengukur / tidak pasti."""
+    g = k.get("garis") or {}
+    jc = g.get("jenis_condong")
+    sd = g.get("sudut_dasar_darjah")
+    return dict(arah=None if sd is None else ("naik ke kanan" if sd >= 3 else "turun ke kanan" if sd <= -3 else "mendatar"),
+                garis_dasar=g.get("garis_dasar") if g.get("garis_dasar") in MEDAN_MATA["garis_dasar"] else None,
+                condong={"tiada": "tiada", "ricih (skew)": "ricih", "putar (tilt)": "putar"}.get(jc),
+                saiz=g.get("saiz_huruf"),
+                bekas=("ya" if g.get("bekas_skrip") else "tidak") if g else None)
+
+
+def _serasi(medan, vm, g):
+    """Nilai mata serasi dengan ukuran skrip yang HAMPIR dengan ambang? (zon kelabu: kedua-dua jawapan diterima)"""
+    sd, L, t = g.get("sudut_dasar_darjah"), g.get("lengkung_dasar_pct"), g.get("tirus_pct")
+    if medan == "arah" and sd is not None and 1.5 <= abs(sd) < 5:
+        return vm in ("mendatar", "naik ke kanan" if sd > 0 else "turun ke kanan")
+    if medan == "garis_dasar" and L is not None and 2.5 <= abs(L) < 8 and g.get("garis_dasar") != "tidak sekata":
+        return vm in ("lurus", "melengkung ke atas" if L > 0 else "melengkung ke bawah")
+    if medan == "saiz" and t is not None and 7 <= abs(t) < 20:
+        return vm in ("sama", "mengecil ke kanan" if t < 0 else "membesar ke kanan")
+    return False
+
+
+def semak_mata(kata_ukur):
+    """Banding borang mata (diisi Claude SEBELUM melihat angka) dengan ukuran skrip, medan demi medan.
+    Status: padan | padan (hampir ambang) | CANGGAH | mata sahaja (skrip tidak mengukur, atau keyakinan rendah) |
+            diputuskan | mata belum isi.
+    Nilai akhir = putusan > mata bila padan / hampir ambang / mata sahaja; CANGGAH tanpa putusan = None.
+    CANGGAH hanya dikira bila keyakinan skrip sederhana atau tinggi: ukuran berkeyakinan rendah tidak boleh menolak mata."""
+    butir = []
+    kira = dict(padan=0, hampir_ambang=0, canggah=0, mata_sahaja=0, belum_isi=0, diputuskan=0)
+    for i, k in enumerate(kata_ukur):
+        mata, put, skrip = k.get("borang_mata") or {}, k.get("putusan") or {}, _nilai_skrip(k)
+        g = k.get("garis") or {}
+        rendah = g.get("keyakinan") in (None, "rendah", "tiada")
+        akhir = {}
+        for medan in MEDAN_MATA:
+            vm, vs = mata.get(medan), skrip.get(medan)
+            if vm is None:
+                status = "mata belum isi"
+            elif vs is None or vm == "tidak pasti" or (rendah and medan != "bekas"):
+                status = "mata sahaja"
+            elif vm == vs:
+                status = "padan"
+            elif _serasi(medan, vm, g):
+                status = "padan (hampir ambang)"
+            else:
+                status = "CANGGAH"
+            if medan in put and status in ("CANGGAH", "mata sahaja"):
+                akhir[medan], status = put[medan], ("diputuskan" if status == "CANGGAH" else status)
+            elif status in ("padan", "padan (hampir ambang)", "mata sahaja"):
+                akhir[medan] = vm if vm not in (None, "tidak pasti") else vs
+            else:
+                akhir[medan] = None
+            kira[{"padan": "padan", "padan (hampir ambang)": "hampir_ambang", "CANGGAH": "canggah",
+                  "mata sahaja": "mata_sahaja", "mata belum isi": "belum_isi", "diputuskan": "diputuskan"}[status]] += 1
+            butir.append(dict(n=i + 1, kata=k["teks"], medan=medan, mata=vm, skrip=vs, status=status,
+                              keyakinan=g.get("keyakinan"), nilai_akhir=akhir[medan]))
+        k["garis_akhir"] = akhir
+    return dict(versi=VERSI, **kira, butir=butir,
+                nota="Kad tidak boleh diluluskan selagi ada CANGGAH atau 'mata belum isi' (enjin.py lulus).")
+
+
+def _lukis_semak_kata(rgb, kata_ukur, semakan, rekod, path):
+    """Gambar semakan v1.6: gambar upload dibesarkan; garis dasar dan garis atas yang DIUKUR dilukis bagi setiap kata
+    (hijau = lurus, jingga = melengkung, merah = tidak sekata), arah strok (biru), dan jadual mata lawan skrip."""
+    from PIL import ImageDraw, ImageFont
+    h, w = rgb.shape[:2]
+    F = max(1.0, 1000.0 / w)
+    im = cv2.resize(rgb, None, fx=F, fy=F, interpolation=cv2.INTER_CUBIC)
+    im = (im * 0.55).astype(np.uint8)                       # digelapkan supaya garis jelas
+    W = {"lurus": (60, 220, 90), "melengkung ke atas": (255, 165, 0), "melengkung ke bawah": (255, 165, 0),
+         "tidak sekata": (255, 60, 60)}
+    for i, k in enumerate(kata_ukur):
+        lk, g = k.get("_lukis"), k.get("garis") or {}
+        if not lk:
+            continue
+        col = W.get(g.get("garis_dasar"), (200, 200, 200))
+        tebal = 4 if g.get("keyakinan") != "rendah" else 2
+        for nama in ("dasar", "atas"):
+            if lk.get(nama):
+                pts = (np.array(lk[nama]) * F).astype(np.int32)
+                cv2.polylines(im, [pts], False, col, tebal if nama == "dasar" else 2, cv2.LINE_AA)
+        for x, y in lk.get("titik", []):
+            cv2.circle(im, (int(x * F), int(y * F)), 5, (255, 255, 255), -1, cv2.LINE_AA)
+        ca = k.get("condong_asal_darjah")
+        if ca is not None:                                  # arah strok tegak kata itu
+            cx, cy = lk["pusat"][0] * F, lk["pusat"][1] * F
+            dy = 0.42 * lk["tinggi"] * F
+            dx = dy * np.tan(np.radians(ca))
+            cv2.line(im, (int(cx - dx), int(cy + dy)), (int(cx + dx), int(cy - dy)), (70, 150, 255), 3, cv2.LINE_AA)
+        if lk.get("dasar"):
+            x, y = lk["dasar"][0]
+            cv2.circle(im, (int(x * F) - 26, int(y * F) - 8), 20, (0, 0, 0), -1, cv2.LINE_AA)
+            cv2.putText(im, str(i + 1), (int(x * F) - 36, int(y * F)), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (255, 255, 255), 2,
+                        cv2.LINE_AA)
+    fp = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    fb = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    try:
+        f1, f2 = ImageFont.truetype(fp, 22), ImageFont.truetype(fb, 22)
+    except OSError:
+        f1 = f2 = ImageFont.load_default()
+    baris = [("b", "%s | decode %s | blok: naik %.1f darjah, %s" % (
+        rekod["fail"], VERSI, rekod["susunan"]["condong_darjah"], rekod["susunan"].get("jenis_condong"))),
+        ("n", "Garis tebal = garis dasar diukur; garis nipis = garis atas. Hijau lurus, jingga melengkung, merah tidak sekata."),
+        ("n", "Garis biru = arah strok tegak. Titik putih = titik huruf yang diukur. Garis nipis sahaja = keyakinan rendah."),
+        ("n", "")]
+    for i, k in enumerate(kata_ukur):
+        g = k.get("garis") or {}
+        if g.get("garis_dasar") in (None, "tidak diukur"):
+            baris.append(("b", "%d  %s: garis tidak diukur (%s); strok %s\u00b0" % (
+                i + 1, k["teks"], g.get("sebab", "tiada dakwat"), k.get("condong_asal_darjah"))))
+            for b in (semakan or {}).get("butir", []):
+                if b["n"] == i + 1:
+                    baris.append(("n", "      %-12s skrip: %-20s mata: %-20s %s" % (b["medan"], b["skrip"], b["mata"], b["status"])))
+            continue
+        ukur = "naik %.1f\u00b0, lengkung %+.1f%%" % (g["sudut_dasar_darjah"], g["lengkung_dasar_pct"])
+        if "tirus_pct" in g:
+            ukur += ", tirus %+.0f%%" % g["tirus_pct"]
+        ukur += ", strok %s\u00b0" % k.get("condong_asal_darjah")
+        baris.append(("b", "%d  %s  [%s, yakin %s%s]  %s" % (
+            i + 1, k["teks"], g["cara"], g["keyakinan"], ", label" if g.get("bekas_skrip") else "", ukur)))
+        for b in (semakan or {}).get("butir", []):
+            if b["n"] == i + 1:
+                baris.append(("r" if b["status"] in ("CANGGAH", "mata belum isi") else "n",
+                              "      %-12s skrip: %-20s mata: %-20s %s" % (b["medan"], b["skrip"], b["mata"], b["status"].upper()
+                                                                         if b["status"] == "CANGGAH" else b["status"])))
+        if g.get("sebab"):
+            baris.append(("n", "      catatan: " + g["sebab"]))
+    if semakan:
+        baris.append(("n", ""))
+        baris.append(("b", "Jumlah: padan %d | hampir ambang %d | CANGGAH %d | diputuskan %d | mata sahaja %d | mata belum isi %d" % (
+            semakan["padan"], semakan["hampir_ambang"], semakan["canggah"], semakan["diputuskan"], semakan["mata_sahaja"],
+            semakan["belum_isi"])))
+    for am in rekod.get("amaran", []):
+        baris.append(("r", "Amaran: " + am))
+    lh = 30
+    lebar = int(max([im.shape[1], 1000] + [(f2 if gy == "b" else f1).getlength(t) + 40 for gy, t in baris]))
+    panel = Image.new("RGB", (lebar, lh * len(baris) + 30), (255, 255, 255))
+    dr = ImageDraw.Draw(panel)
+    for j, (gaya, t) in enumerate(baris):
+        dr.text((16, 14 + j * lh), t, fill=(190, 30, 30) if gaya == "r" else (0, 0, 0), font=f2 if gaya == "b" else f1)
+    out = Image.new("RGB", (lebar, im.shape[0] + panel.height), (255, 255, 255))
+    out.paste(Image.fromarray(im), ((lebar - im.shape[1]) // 2, 0))
+    out.paste(panel, (0, im.shape[0]))
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    out.save(path, quality=88)
 
 
 def _kpct(ax0, ay0, ax1, ay1, bx0, by0, bw, bh):

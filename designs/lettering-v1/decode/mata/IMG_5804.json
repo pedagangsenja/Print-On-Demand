@@ -22,5 +22,84 @@
   "susun atur tepat",
   "tandatangan / logo jika ada"
  ],
- "nota": "Setiap baris diregang supaya sama lebar; baris 2 huruf jadi tinggi, baris 4 huruf jadi rendah. Tekstur calar dalam huruf dan latar batu gelap. Retakan gelap melintasi huruf dikira tekstur."
+ "nota": "Setiap baris diregang supaya sama lebar; baris 2 huruf jadi tinggi, baris 4 huruf jadi rendah. Tekstur calar dalam huruf dan latar batu gelap. Retakan gelap melintasi huruf dikira tekstur.",
+ "kata": [
+  {
+   "teks": "BE",
+   "kotak": [
+    20.5,
+    6.9,
+    79.2,
+    37.2
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "MORE",
+   "kotak": [
+    20.5,
+    37.8,
+    79.2,
+    50.5
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "DO",
+   "kotak": [
+    20.7,
+    51.3,
+    79.2,
+    79.6
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "MORE",
+   "kotak": [
+    20.8,
+    80.4,
+    79.2,
+    93.0
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  }
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6."
 }

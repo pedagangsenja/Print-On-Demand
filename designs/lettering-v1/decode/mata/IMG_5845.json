@@ -41,7 +41,14 @@
     31
    ],
    "peranan": "sokongan",
-   "kelas": "skrip tebal"
+   "kelas": "skrip tebal",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "WEIRD",
@@ -52,7 +59,14 @@
     45
    ],
    "peranan": "utama",
-   "kelas": "huruf besar gemuk membulat"
+   "kelas": "huruf besar gemuk membulat",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "ricih",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "MOM",
@@ -63,7 +77,14 @@
     58
    ],
    "peranan": "utama",
-   "kelas": "huruf besar gemuk membulat"
+   "kelas": "huruf besar gemuk membulat",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "ricih",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "Builds",
@@ -74,7 +95,14 @@
     71
    ],
    "peranan": "sokongan",
-   "kelas": "skrip tebal"
+   "kelas": "skrip tebal",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "Character",
@@ -85,7 +113,15 @@
     84
    ],
    "peranan": "sokongan",
-   "kelas": "skrip tebal"
+   "kelas": "skrip tebal",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   }
- ]
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6."
 }

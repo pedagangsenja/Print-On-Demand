@@ -32,7 +32,14 @@
     34
    ],
    "peranan": "penyambung",
-   "kelas": "huruf potong"
+   "kelas": "huruf potong",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "tidak pasti",
+    "condong": "tiada",
+    "saiz": "tidak pasti",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "need",
@@ -43,7 +50,14 @@
     19
    ],
    "peranan": "sokongan",
-   "kelas": "huruf potong"
+   "kelas": "huruf potong",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "ricih",
+    "saiz": "mengecil ke kanan",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "FANTASY",
@@ -54,7 +68,14 @@
     33
    ],
    "peranan": "utama",
-   "kelas": "huruf potong"
+   "kelas": "huruf potong",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "TO",
@@ -65,7 +86,14 @@
     52
    ],
    "peranan": "penyambung",
-   "kelas": "huruf potong"
+   "kelas": "huruf potong",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "tidak pasti",
+    "condong": "tiada",
+    "saiz": "tidak pasti",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "SURVIVE",
@@ -76,7 +104,14 @@
     49
    ],
    "peranan": "utama",
-   "kelas": "huruf potong"
+   "kelas": "huruf potong",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "BECAUSE",
@@ -87,7 +122,14 @@
     62
    ],
    "peranan": "utama",
-   "kelas": "huruf potong"
+   "kelas": "huruf potong",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "ricih",
+    "saiz": "mengecil ke kanan",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "REALITY",
@@ -98,7 +140,14 @@
     74
    ],
    "peranan": "sokongan",
-   "kelas": "huruf potong"
+   "kelas": "huruf potong",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "IS",
@@ -109,7 +158,14 @@
     69
    ],
    "peranan": "penyambung",
-   "kelas": "huruf potong"
+   "kelas": "huruf potong",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "tidak pasti",
+    "condong": "tiada",
+    "saiz": "tidak pasti",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "TOO",
@@ -120,7 +176,14 @@
     79
    ],
    "peranan": "penyambung",
-   "kelas": "huruf potong"
+   "kelas": "huruf potong",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "DIFFICULT",
@@ -131,7 +194,15 @@
     92
    ],
    "peranan": "utama",
-   "kelas": "huruf potong"
+   "kelas": "huruf potong",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "mengecil ke kanan",
+    "bekas": "tidak"
+   }
   }
- ]
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6."
 }
