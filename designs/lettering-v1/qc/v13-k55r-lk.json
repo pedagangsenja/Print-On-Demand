@@ -1,0 +1,56 @@
+{
+ "nota": "Ujian lengkung K55r (SATU ubahan atas keputusan pengguna 30 Nov 2026): frasa kamus LK + TR bagi baris pertama ditambah ke blok.hierarki; seed sama dengan v13-k55r (42, 7, 123), MOSS + ERNIE + FLUX 3 Image Klein, CPU. QC A = mata Claude (bukti lemah) + ukuran tepi atas baris pertama (lengkung = tengah lebih tinggi daripada hujung, % lebar baris; skrip ad hoc, bukti lemah). Lengkung: v13-k55r -1.0 hingga -1.5 (lurus) pada 9/9; v13-k55r-lk +1.0 hingga +4.8 (melengkung) pada 9/9; rujukan IMG_5775 +6.9. Tirus (mengecil ke kanan) TIDAK muncul pada mana-mana imej. QC A lulus 8/9 (dahulu 7/9). Keputusan: frasa LK dikekalkan (menang); TR kekal 'belum'.",
+ "v13-k55r-lk": {
+  "moss": {
+   "K55r_s42": [
+    true,
+    "Ejaan betul; STRONG melengkung ke atas (+3.2); label dan percikan ada.",
+    ""
+   ],
+   "K55r_s7": [
+    true,
+    "Ejaan betul; STRONG melengkung (+4.8); UP sangat tebal.",
+    ""
+   ],
+   "K55r_s123": [
+    true,
+    "Ejaan betul; STRONG melengkung (+4.6); garis kecil di atas Minds.",
+    ""
+   ]
+  },
+  "ernie": {
+   "K55r_s42": [
+    true,
+    "Ejaan betul; STRONG melengkung sedikit (+1.0); bintang kilau ganti garis percikan.",
+    ""
+   ],
+   "K55r_s7": [
+    false,
+    "Teks lebih 'UIP' dalam label tambahan; tepi skrip berus kering kasar.",
+    ""
+   ],
+   "K55r_s123": [
+    true,
+    "Ejaan betul; STRONG melengkung (+4.2); tepi licin; NEVER tanpa label, bintang kilau.",
+    ""
+   ]
+  },
+  "klein3": {
+   "K55r_s42": [
+    true,
+    "Ejaan betul; STRONG melengkung (+2.6); tekstur bijian halus pada huruf.",
+    ""
+   ],
+   "K55r_s7": [
+    true,
+    "Ejaan betul; STRONG melengkung (+2.1); bintang kecil di sisi label.",
+    ""
+   ],
+   "K55r_s123": [
+    true,
+    "Ejaan betul; STRONG melengkung (+2.5); tekstur bijian halus.",
+    ""
+   ]
+  }
+ }
+}

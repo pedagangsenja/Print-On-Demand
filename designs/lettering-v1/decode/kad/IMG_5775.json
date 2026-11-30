@@ -125,7 +125,9 @@
    "condong_darjah": 7.4,
    "jenis_condong": "ricih (skew)",
    "tepi_upload_pct": 12.7,
-   "sumber": "SK09 v1.6 pada IMG_5775.jpeg"
+   "sumber": "SK09 v1.6 pada IMG_5775.jpeg",
+   "tepi_pct": 13.1,
+   "sumber_tepi": "SK05 v1.2 pada IMG_5775.jpeg (30 Nov 2026; kiri 12.7, kanan 13.6, atas 14.7, bawah 16.4)"
   },
   "ukuran": {
    "utama": [
@@ -288,6 +290,7 @@
   "30 Nov 2026: decode semula dengan SK09 v1.5 (jenis condong putar -> ricih); ubahan pusingan 1 MOSS dikekalkan (3 tempat).",
   "30 Nov 2026: decode semula dengan SK11 v1.1 (condong huruf utama ricih 0.5, dahulu -4.9; tong sama). Ubahan MOSS dikekalkan (3 tempat).",
   "30 Nov 2026: decode semula dengan SK09 v1.5 (bentuk blok selepas ricih dibuang: segi empat) dan SK11 v1.2 (label WHEN dan garis percikan daripada mata; hiasan kad kini ayat Inggeris, bukan senarai mata). Frasa \"rounded\" tiada lagi.",
-  "30 Nov 2026 ujian v13-k55r-lk: SATU ubahan atas keputusan pengguna, frasa kamus LK ('arched gently upward') + TR ('letters getting smaller toward the right') bagi baris pertama ditambah ke susunan; banding dengan v13-k55r (seed sama). Kekal jika lengkung muncul dan ejaan tidak rosak; jika kalah, buang. Frasa dimasukkan ke blok.hierarki (dibaca pembina untuk moss, ernie, klein3) dan kad.susunan."
+  "30 Nov 2026 ujian v13-k55r-lk: SATU ubahan atas keputusan pengguna, frasa kamus LK ('arched gently upward') + TR ('letters getting smaller toward the right') bagi baris pertama ditambah ke susunan; banding dengan v13-k55r (seed sama). Kekal jika lengkung muncul dan ejaan tidak rosak; jika kalah, buang. Frasa dimasukkan ke blok.hierarki (dibaca pembina untuk moss, ernie, klein3) dan kad.susunan.",
+  "30 Nov 2026 keputusan ujian v13-k55r-lk: LK MENANG (lengkung tepi atas baris 1: lurus -1.0..-1.5 pada 9/9 -> +1.0..+4.8 pada 9/9; rujukan +6.9), ejaan tidak rosak, QC A 8/9 (dahulu 7/9). TR tidak berkesan (tiada tirus) tetapi tidak merosakkan; frasa dikekalkan."
  ]
 }
