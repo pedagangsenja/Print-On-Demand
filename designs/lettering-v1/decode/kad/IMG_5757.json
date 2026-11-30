@@ -122,7 +122,11 @@
    "condong_darjah": 0.0,
    "jenis_condong": "tiada",
    "tepi_upload_pct": 7.5,
-   "sumber": "SK09 v1.6 pada IMG_5757.jpeg"
+   "sumber": "SK09 v1.6 pada IMG_5757.jpeg",
+   "tepi_pct": 13.2,
+   "tepi_sisi_pct": 14.9,
+   "tepi_atas_bawah_pct": 13.2,
+   "sumber_tepi": "SK05 v1.2 pada upload/IMG_5757.jpeg (30 Nov 2026), tindakan belajar_sk"
   },
   "ukuran": {
    "utama": [

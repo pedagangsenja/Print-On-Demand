@@ -1,0 +1,190 @@
+{
+ "versi": "enjin v1.3-e1",
+ "batch": "v13-k57",
+ "kod": "K57r",
+ "ayat": "Train Hard, Rest Well. Stay Strong, Never Quit.",
+ "rujukan": "IMG_5757",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "ernie",
+   "imej": "K57r_s42.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "8 / 12",
+   "ciri_gagal": [
+    [
+     "penjajaran",
+     "sama lebar (kiri dan kanan rata)",
+     "tengah"
+    ],
+    [
+     "hubungan_baris",
+     "rapat",
+     "terpisah"
+    ],
+    [
+     "saiz_sokongan",
+     "lebih kecil",
+     "sama besar"
+    ],
+    [
+     "garis_sapuan",
+     "tiada",
+     "ada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "penjajaran",
+    "teras": true,
+    "dari": "sama lebar (kiri dan kanan rata)",
+    "ke": "tengah",
+    "frasa_sasaran": "centered"
+   },
+   "skor_maklumat": 88.6
+  },
+  {
+   "model": "ernie",
+   "imej": "K57r_s7.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "8 / 12",
+   "ciri_gagal": [
+    [
+     "penjajaran",
+     "sama lebar (kiri dan kanan rata)",
+     "tengah"
+    ],
+    [
+     "hubungan_baris",
+     "rapat",
+     "terpisah"
+    ],
+    [
+     "saiz_sokongan",
+     "lebih kecil",
+     "sama besar"
+    ],
+    [
+     "garis_sapuan",
+     "tiada",
+     "ada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "penjajaran",
+    "teras": true,
+    "dari": "sama lebar (kiri dan kanan rata)",
+    "ke": "tengah",
+    "frasa_sasaran": "centered"
+   },
+   "skor_maklumat": 88.7
+  },
+  {
+   "model": "klein3",
+   "imej": "K57r_s42.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "8 / 9",
+   "ciri_gagal": [
+    [
+     "penjajaran",
+     "sama lebar (kiri dan kanan rata)",
+     "tengah"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "penjajaran",
+    "teras": true,
+    "dari": "sama lebar (kiri dan kanan rata)",
+    "ke": "tengah",
+    "frasa_sasaran": "centered"
+   },
+   "skor_maklumat": 88.0
+  },
+  {
+   "model": "klein3",
+   "imej": "K57r_s7.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "8 / 9",
+   "ciri_gagal": [
+    [
+     "penjajaran",
+     "sama lebar (kiri dan kanan rata)",
+     "tengah"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "penjajaran",
+    "teras": true,
+    "dari": "sama lebar (kiri dan kanan rata)",
+    "ke": "tengah",
+    "frasa_sasaran": "centered"
+   },
+   "skor_maklumat": 88.8
+  },
+  {
+   "model": "moss",
+   "imej": "K57r_s42.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "8 / 9",
+   "ciri_gagal": [
+    [
+     "hubungan_baris",
+     "rapat",
+     "terpisah"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "hubungan_baris",
+    "teras": false,
+    "dari": "rapat",
+    "ke": "terpisah",
+    "frasa_sasaran": "are clearly separated"
+   },
+   "skor_maklumat": 86.7
+  },
+  {
+   "model": "moss",
+   "imej": "K57r_s7.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "9 / 9",
+   "ciri_gagal": [],
+   "ubahan_seterusnya": null,
+   "skor_maklumat": 89.1
+  }
+ ]
+}
