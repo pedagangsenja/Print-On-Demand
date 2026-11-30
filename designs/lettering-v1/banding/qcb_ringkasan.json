@@ -1,13 +1,13 @@
 {
  "versi": "SK10_ringkas v1.0",
  "tarikh": "2026-11-28",
- "imej": 424,
+ "imej": 433,
  "gabungan_kad_model": 147,
  "nota": "Calon ubahan daripada QC B (ciri gagal berulang lawan gambar upload). Calon sahaja; ukuran_lemah = ciri yang ujian 384 imej tunjuk lemah sebagai ukuran. Dikira daripada imej betul/ sedia ada.",
  "ringkasan": {
-  "calon": 123,
+  "calon": 122,
   "kad": 49,
-  "model": 64,
+  "model": 63,
   "skrip": 10,
   "ukuran_lemah": 45,
   "kad_ukuran_kuat": 8
@@ -1222,21 +1222,6 @@
    "kekuatan": "sederhana",
    "ukuran_lemah": false,
    "tindakan": "kad K53: bekas gagal pada ernie sahaja -> ubah aturan model itu atau tukar model"
-  },
-  {
-   "kad": "K55",
-   "ciri": "garis_sapuan",
-   "jenis": "model",
-   "model_gagal": [
-    "klein3"
-   ],
-   "bil_model": 3,
-   "dapat": "tiada",
-   "sasaran": "ada",
-   "frasa_sasaran": "a long swash or short dash strokes",
-   "kekuatan": "sederhana",
-   "ukuran_lemah": false,
-   "tindakan": "kad K55: garis_sapuan gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
   },
   {
    "kad": "K56",

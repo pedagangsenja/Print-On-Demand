@@ -1,7 +1,7 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
  "tarikh": "2026-11-30",
- "imej": 827,
+ "imej": 836,
  "suka": 0,
  "tolak": 0,
  "model": {
@@ -185,39 +185,40 @@
      "design": 34
     },
     "r3": {
-     "imej": 10,
-     "lulus": 6,
-     "pct": 60,
+     "imej": 13,
+     "lulus": 7,
+     "pct": 54,
      "suka": 0,
      "tolak": 0,
-     "design": 3
+     "design": 4
     }
    },
    "semasa": {
-    "imej": 10,
-    "lulus": 6,
-    "pct": 60,
+    "imej": 13,
+    "lulus": 7,
+    "pct": 54,
     "suka": 0,
     "tolak": 0,
-    "design": 3
+    "design": 4
    },
    "semua": {
-    "imej": 194,
-    "lulus": 133,
-    "pct": 69,
+    "imej": 197,
+    "lulus": 134,
+    "pct": 68,
     "suka": 0,
     "tolak": 0,
-    "design": 57
+    "design": 58
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 9,
-     "gagal": 3,
+     "imej": 11,
+     "gagal": 4,
      "design": [
       "K26u",
       "K55d",
+      "K55r",
       "K56w"
      ],
      "cadangan": null,
@@ -277,35 +278,35 @@
      "design": 1
     },
     "r1": {
-     "imej": 108,
-     "lulus": 93,
+     "imej": 111,
+     "lulus": 96,
      "pct": 86,
      "suka": 0,
      "tolak": 0,
-     "design": 37
+     "design": 38
     }
    },
    "semasa": {
-    "imej": 108,
-    "lulus": 93,
+    "imej": 111,
+    "lulus": 96,
     "pct": 86,
     "suka": 0,
     "tolak": 0,
-    "design": 37
+    "design": 38
    },
    "semua": {
-    "imej": 156,
-    "lulus": 107,
+    "imej": 159,
+    "lulus": 110,
     "pct": 69,
     "suka": 0,
     "tolak": 0,
-    "design": 57
+    "design": 58
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 19,
+     "imej": 22,
      "gagal": 6,
      "design": [
       "K23f",
@@ -314,7 +315,8 @@
       "K42h",
       "K44j",
       "K51m",
-      "K55d"
+      "K55d",
+      "K55r"
      ],
      "cadangan": null,
      "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
@@ -416,29 +418,29 @@
      "design": 34
     },
     "r2": {
-     "imej": 6,
-     "lulus": 5,
-     "pct": 83,
+     "imej": 9,
+     "lulus": 8,
+     "pct": 89,
      "suka": 0,
      "tolak": 0,
-     "design": 2
+     "design": 3
     }
    },
    "semasa": {
-    "imej": 6,
-    "lulus": 5,
-    "pct": 83,
+    "imej": 9,
+    "lulus": 8,
+    "pct": 89,
     "suka": 0,
     "tolak": 0,
-    "design": 2
+    "design": 3
    },
    "semua": {
-    "imej": 117,
-    "lulus": 100,
-    "pct": 85,
+    "imej": 120,
+    "lulus": 103,
+    "pct": 86,
     "suka": 0,
     "tolak": 0,
-    "design": 36
+    "design": 37
    },
    "berulang": [
     {
@@ -455,14 +457,27 @@
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 5,
+     "imej": 8,
      "gagal": 0,
      "design": [
       "K55d",
+      "K55r",
       "K56w"
      ],
      "cadangan": null,
      "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
+    },
+    {
+     "kelas": "hiasan_lebih",
+     "nama": "Hiasan yang tidak diminta",
+     "imej": 2,
+     "gagal": 0,
+     "design": [
+      "K55d",
+      "K55r"
+     ],
+     "cadangan": "hiasan_tepat",
+     "cadangan_teks": "Nyatakan hiasan yang dibenarkan dengan tepat, tambah \"clean empty background\""
     }
    ],
    "ubahan_dicuba": 4,
