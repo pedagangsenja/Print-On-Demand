@@ -1,0 +1,264 @@
+{
+ "versi": "SK11 v1.2 (jadual F1)",
+ "rekod": "IMG_5875.jpeg",
+ "id": "K57",
+ "lulus": true,
+ "jenis_susunan": "baris lurus",
+ "amaran": [],
+ "kad": {
+  "nama": "Blok sans pekat sempit sama lebar + dua kata dalam kotak pejal + tekstur grunge",
+  "ref": "IMG_5875",
+  "versi": "draf SK11 v1.2 (jadual F1) daripada rekod decode IMG_5875.jpeg",
+  "kelas": "F1",
+  "dakwat": 1,
+  "ruang_tepi": 11,
+  "tekstur": "tiada",
+  "julat": "ikut bilangan baris rujukan",
+  "warna": {
+   "latar": [
+    "hitam",
+    "#000000",
+    "black"
+   ],
+   "dakwat": [
+    [
+     "putih",
+     "#ffffff",
+     "white"
+    ]
+   ]
+  },
+  "medium": "Hand-lettered quote poster, portrait.",
+  "latar": "Solid black background.",
+  "susunan": "Lines stacked in one tight block; the lines are clearly separated.",
+  "huruf": {
+   "utama": [
+    "upper",
+    "very large very heavy sans-serif capitals with slightly rough hand-drawn edges",
+    "white"
+   ],
+   "sokongan": [
+    "upper",
+    "huge heavy condensed black sans-serif capitals inside a full-width solid white rectangular box",
+    "black"
+   ],
+   "penyambung": [
+    "lower",
+    "very large very heavy sans-serif capitals with slightly rough hand-drawn edges",
+    "white"
+   ]
+  },
+  "hierarki": "All the lines are about the same size.",
+  "hiasan": "No icons, no illustrations.",
+  "margin": "Wide empty black margins.",
+  "larangan": "White on black only, no outline, no shadow.",
+  "risiko": [],
+  "jangan_salin": [
+   "ayat asal",
+   "susun atur tepat"
+  ],
+  "qc": [
+   [
+    "tepi strok: sedikit kasar",
+    true
+   ],
+   [
+    "condong huruf utama: tegak",
+    true
+   ],
+   [
+    "condong blok: mendatar",
+    true
+   ],
+   [
+    "bekas: pejal",
+    true
+   ],
+   [
+    "penjajaran: sama lebar (kiri dan kanan rata)",
+    true
+   ]
+  ]
+ },
+ "blok": {
+  "medium": "lettering quote poster",
+  "gaya": "hand-lettered",
+  "latar_warna": "solid black",
+  "latar_isi": null,
+  "tepi": "slightly rough hand-drawn edges",
+  "bentuk": "one tight block",
+  "condong": null,
+  "sentuh": "are clearly separated",
+  "margin": "wide empty black margins",
+  "huruf": {
+   "utama": {
+    "penuh": "very large very heavy sans-serif capitals with slightly rough hand-drawn edges",
+    "ringkas": "very heavy sans-serif capitals"
+   },
+   "sokongan": {
+    "bekas": "full-width solid white rectangular box",
+    "nama": "box",
+    "dalam": "huge heavy condensed black sans-serif capitals"
+   },
+   "penyambung": {
+    "penuh": "very large very heavy sans-serif capitals with slightly rough hand-drawn edges",
+    "ringkas": "very heavy sans-serif capitals"
+   }
+  },
+  "tertinggi": null,
+  "hierarki": "All the lines are about the same size.",
+  "hiasan": null,
+  "sisi": null,
+  "hiasan_kotak": [],
+  "tiada": [
+   "other colors",
+   "outline",
+   "shadow"
+  ],
+  "ada": "solid white strokes on a clean black background",
+  "sama_lebar": true,
+  "rujukan": {
+   "condong_darjah": 0.0,
+   "jenis_condong": "tiada",
+   "tepi_upload_pct": 6.0,
+   "sumber": "SK09 v1.6 pada IMG_5875.jpeg"
+  },
+  "ukuran": {
+   "utama": [
+    544,
+    144
+   ],
+   "sokongan": [
+    560,
+    144
+   ]
+  }
+ },
+ "sumber": {
+  "huruf.utama": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
+  "huruf.sokongan": "mata (bekas_peranan): kata dalam box",
+  "tepi": "angka: tepi_strok = 11.939 -> sedikit kasar",
+  "bentuk": "angka: bentuk_blok = segi empat -> segi empat",
+  "condong": "angka: condong_blok = 0.0 -> mendatar",
+  "sentuh": "angka: hubungan_baris = 2.0 -> terpisah",
+  "hierarki": "angka: nisbah tinggi kata ikut peranan",
+  "medium, latar, margin, tiada, ada": "tetap v1.2 (hitam putih; ruang tepi ialah keputusan cetak dalam kad)",
+  "hiasan": "mata (senarai hiasan); skrip hanya mengesan ada / tiada",
+  "ukuran": "angka: kotak kata (mata menanda kotak, skrip mengukur) dan tinggi blok / bilangan baris",
+  "huruf.penyambung": "salinan utama (tiada kata peranan ini pada rujukan)"
+ },
+ "ciri": {
+  "tepi_strok": {
+   "nilai": 11.939,
+   "tong": "sedikit kasar",
+   "frasa": "slightly rough hand-drawn edges",
+   "teras": true,
+   "asas": "kata utama",
+   "jadual": "tepi_strok"
+  },
+  "condong_huruf_utama": {
+   "nilai": -0.147,
+   "tong": "tegak",
+   "frasa": "upright",
+   "teras": true,
+   "asas": "kata utama",
+   "jadual": "condong_huruf_utama"
+  },
+  "condong_huruf_sokongan": {
+   "nilai": 1.5,
+   "tong": "tegak",
+   "frasa": "upright",
+   "teras": false,
+   "asas": "kata sokongan",
+   "jadual": "condong_huruf_sokongan"
+  },
+  "condong_blok": {
+   "nilai": 0.0,
+   "tong": "mendatar",
+   "frasa": null,
+   "teras": true,
+   "asas": "blok",
+   "jadual": "condong_blok"
+  },
+  "tebal_utama": {
+   "nilai": 0.367,
+   "tong": "sangat tebal",
+   "frasa": "very heavy",
+   "teras": false,
+   "asas": "kata utama",
+   "jadual": "tebal_utama_kata"
+  },
+  "kontras_strok": {
+   "nilai": 1.517,
+   "tong": "sekata",
+   "frasa": "an even stroke width",
+   "teras": false,
+   "asas": "kata utama",
+   "jadual": "kontras_strok"
+  },
+  "hubungan_baris": {
+   "nilai": 2.0,
+   "tong": "terpisah",
+   "frasa": "are clearly separated",
+   "teras": false,
+   "asas": "blok",
+   "jadual": "hubungan_baris"
+  },
+  "saiz_sokongan": {
+   "nilai": 1.251,
+   "tong": "lebih tinggi",
+   "frasa": "very large and taller than the main lines",
+   "teras": false,
+   "asas": "kata",
+   "jadual": "saiz_sokongan"
+  },
+  "bekas": {
+   "nilai": "pejal",
+   "tong": "pejal",
+   "frasa": "a small solid rectangular label",
+   "teras": true,
+   "asas": "blok",
+   "jadual": "bekas"
+  },
+  "garis_sapuan": {
+   "nilai": "tiada",
+   "tong": "tiada",
+   "frasa": null,
+   "teras": false,
+   "asas": "blok",
+   "jadual": "garis_sapuan"
+  },
+  "bentuk_blok": {
+   "nilai": "segi empat",
+   "tong": "segi empat",
+   "frasa": "one tight block",
+   "teras": false,
+   "asas": "blok",
+   "jadual": "bentuk_blok"
+  },
+  "penjajaran": {
+   "nilai": "sama lebar (kiri dan kanan rata)",
+   "tong": "sama lebar (kiri dan kanan rata)",
+   "frasa": "every line stretched to the same width",
+   "teras": true,
+   "asas": "blok",
+   "jadual": "penjajaran"
+  }
+ },
+ "ciri_teras": [
+  "tepi_strok",
+  "condong_huruf_utama",
+  "condong_blok",
+  "bekas",
+  "penjajaran"
+ ],
+ "mata": {
+  "nama_gaya": "Blok sans pekat sempit sama lebar + dua kata dalam kotak pejal + tekstur grunge",
+  "hiasan": [],
+  "jangan_salin": [
+   "ayat asal",
+   "susun atur tepat"
+  ]
+ },
+ "nota": "Draf: frasa daripada angka decode (jadual F1). Semak hiasan dan jenis huruf dengan mata sebelum jadi kad."
+}
