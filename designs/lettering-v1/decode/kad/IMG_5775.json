@@ -30,7 +30,7 @@
   },
   "medium": "Hand-lettered quote poster, portrait.",
   "latar": "Solid black background.",
-  "susunan": "Lines stacked in one tight block; the lines sit close together and overlap slightly.",
+  "susunan": "Lines stacked in one tight block; the lines sit close together and overlap slightly. The first line is arched gently upward, its letters getting smaller toward the right.",
   "huruf": {
    "utama": [
     "upper",
@@ -107,7 +107,7 @@
    }
   },
   "tertinggi": null,
-  "hierarki": "The main words are larger than the small connecting words.",
+  "hierarki": "The main words are larger than the small connecting words. The first line is arched gently upward, its letters getting smaller toward the right.",
   "hiasan": null,
   "sisi": {
    "nama": "sparkle",
@@ -287,6 +287,7 @@
   "29 Nov 2026 pusingan 1 MOSS: SATU ubahan, frasa blok \"with a rounded outline\" -> \"with a rounded overall shape\" (MOSS melukis garis luar pada 2/2 seed). Ditukar 3 tempat.",
   "30 Nov 2026: decode semula dengan SK09 v1.5 (jenis condong putar -> ricih); ubahan pusingan 1 MOSS dikekalkan (3 tempat).",
   "30 Nov 2026: decode semula dengan SK11 v1.1 (condong huruf utama ricih 0.5, dahulu -4.9; tong sama). Ubahan MOSS dikekalkan (3 tempat).",
-  "30 Nov 2026: decode semula dengan SK09 v1.5 (bentuk blok selepas ricih dibuang: segi empat) dan SK11 v1.2 (label WHEN dan garis percikan daripada mata; hiasan kad kini ayat Inggeris, bukan senarai mata). Frasa \"rounded\" tiada lagi."
+  "30 Nov 2026: decode semula dengan SK09 v1.5 (bentuk blok selepas ricih dibuang: segi empat) dan SK11 v1.2 (label WHEN dan garis percikan daripada mata; hiasan kad kini ayat Inggeris, bukan senarai mata). Frasa \"rounded\" tiada lagi.",
+  "30 Nov 2026 ujian v13-k55r-lk: SATU ubahan atas keputusan pengguna, frasa kamus LK ('arched gently upward') + TR ('letters getting smaller toward the right') bagi baris pertama ditambah ke susunan; banding dengan v13-k55r (seed sama). Kekal jika lengkung muncul dan ejaan tidak rosak; jika kalah, buang. Frasa dimasukkan ke blok.hierarki (dibaca pembina untuk moss, ernie, klein3) dan kad.susunan."
  ]
 }

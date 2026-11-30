@@ -83,6 +83,10 @@
    "resipi": {
     "huruf": "sn",
     "bekas": "LBL"
+   },
+   "putusan": {
+    "garis_dasar": "lurus",
+    "sebab": "Keputusan pengguna 30 Nov 2026 (ikut cadangan Claude): huruf label hanya 19 px pada gambar 236 px; lengkung skrip dianggap hingar, mata = lurus."
    }
   },
   {

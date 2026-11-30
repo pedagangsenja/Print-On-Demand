@@ -196,6 +196,10 @@
     "saiz": "sama",
     "bekas": "ya"
    },
+   "putusan": {
+    "garis_dasar": "lurus",
+    "sebab": "Keputusan pengguna 30 Nov 2026 (ikut cadangan Claude): huruf label hanya 19 px pada gambar 236 px; lengkung skrip dianggap hingar, mata = lurus."
+   },
    "tinggi_pct": 13.4,
    "tinggi_px": 32,
    "lebar_px": 95,
@@ -239,7 +243,7 @@
    },
    "garis_akhir": {
     "arah": "naik ke kanan",
-    "garis_dasar": null,
+    "garis_dasar": "lurus",
     "condong": null,
     "saiz": "sama",
     "bekas": "ya"
@@ -796,6 +800,10 @@
     "resipi": {
      "huruf": "sn",
      "bekas": "LBL"
+    },
+    "putusan": {
+     "garis_dasar": "lurus",
+     "sebab": "Keputusan pengguna 30 Nov 2026 (ikut cadangan Claude): huruf label hanya 19 px pada gambar 236 px; lengkung skrip dianggap hingar, mata = lurus."
     }
    },
    {
@@ -877,10 +885,10 @@
   "versi": "SK09 v1.6",
   "padan": 15,
   "hampir_ambang": 0,
-  "canggah": 1,
+  "canggah": 0,
   "mata_sahaja": 9,
   "belum_isi": 0,
-  "diputuskan": 0,
+  "diputuskan": 1,
   "butir": [
    {
     "n": 1,
@@ -998,9 +1006,9 @@
     "medan": "garis_dasar",
     "mata": "lurus",
     "skrip": "melengkung ke atas",
-    "status": "CANGGAH",
+    "status": "diputuskan",
     "keyakinan": "sederhana",
-    "nilai_akhir": null
+    "nilai_akhir": "lurus"
    },
    {
     "n": 3,
