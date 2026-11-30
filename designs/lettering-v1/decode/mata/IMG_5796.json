@@ -1,0 +1,158 @@
+{
+ "nama_gaya": "Sans pekat besar + satu kata dalam kotak berus + baris kecil",
+ "medium": "poster tipografi rata",
+ "teks_rujukan": [
+  "START",
+  "MESSY.",
+  "FINISH",
+  "PROUD.",
+  "Your first draft counts."
+ ],
+ "kelas_huruf": {
+  "1": "sans pekat sempit, huruf besar",
+  "2": "sans pekat sempit, huruf besar, warna latar di dalam kotak",
+  "3": "sans pekat sempit, huruf besar",
+  "4": "sans pekat sempit, huruf besar",
+  "5": "sans tebal, huruf campur, kecil"
+ },
+ "hiasan": [
+  "kotak berus bertepi kasar di belakang baris 2",
+  "dua garis berus pendek di kiri dan kanan baris kecil"
+ ],
+ "tanda_baca": "noktah selepas baris 2, 4 dan 5",
+ "jangan_salin": [
+  "ayat asal",
+  "susun atur tepat",
+  "tandatangan / logo jika ada"
+ ],
+ "nota": "Hampir penuh kanvas; baris hampir bersentuh. Kotak lebih lebar daripada baris teks.",
+ "kata": [
+  {
+   "teks": "START",
+   "kotak": [
+    6.2,
+    2.5,
+    94.0,
+    23.2
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "MESSY.",
+   "kotak": [
+    2.4,
+    23.4,
+    97.7,
+    46.3
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "ya"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "bekas": "SPB"
+   }
+  },
+  {
+   "teks": "FINISH",
+   "kotak": [
+    4.6,
+    46.5,
+    95.2,
+    67.1
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "PROUD.",
+   "kotak": [
+    4.6,
+    67.9,
+    98.0,
+    88.5
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "Your first draft counts.",
+   "kotak": [
+    9.9,
+    91.6,
+    90.0,
+    93.8
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "sn"
+   }
+  }
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6.",
+ "resipi": {
+  "susunan": "BT",
+  "hiasan": [
+   {
+    "kod": "GRS",
+    "pada": "sisi"
+   }
+  ],
+  "ikon": [],
+  "kesan": [
+   "RATA"
+  ],
+  "warna": "W2",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py kamus v1.0)."
+ }
+}

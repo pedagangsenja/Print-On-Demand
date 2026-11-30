@@ -1,0 +1,510 @@
+{
+ "versi": "SK09 v1.4",
+ "fail": "IMG_5845.jpg",
+ "sha1": "7665920f73f2",
+ "tarikh": "2026-11-29",
+ "sumber_medan": "diukur skrip (kecuali kumpulan 'mata' = mata Claude)",
+ "kanvas": {
+  "w": 1199,
+  "h": 1799,
+  "nisbah": 0.666
+ },
+ "amaran": [
+  "lettering bertaut: medan 'baris' hanya anggaran; guna kumpulan 'seluruh' dan medan 'mata'"
+ ],
+ "susunan": {
+  "condong_darjah": 11.4,
+  "jenis_condong": "ricih (skew)",
+  "strok_tegak_asal_darjah": 0.1,
+  "kotak_blok": [
+   45,
+   259,
+   1154,
+   1526
+  ],
+  "tepi_pct": {
+   "kiri": 3.8,
+   "kanan": 3.8,
+   "atas": 14.4,
+   "bawah": 15.2
+  },
+  "tepi_min_pct": 3.8,
+  "pusat_dx_pct": 0.0,
+  "pusat_dy_pct": -0.4,
+  "nisbah_blok": 0.875,
+  "liputan_dakwat_pct": 26.4,
+  "isian_blok_pct": 40.6,
+  "jenis_susunan": "lettering bertaut",
+  "bil_baris": 5,
+  "penjajaran": "rata kanan",
+  "serakan_penjajaran_pct": 4.2,
+  "sela_baris_pct": [
+   0.0,
+   0.2,
+   0.0,
+   0.0
+  ],
+  "hierarki_nisbah": 1.43,
+  "baris_tertinggi": 2,
+  "ambang_dakwat": 29.4
+ },
+ "seluruh": {
+  "tebal_strok_px": 52.0,
+  "kontras_strok": 2.27,
+  "strok_nipis_pct": 3.5,
+  "condong_huruf_darjah": 19.5,
+  "komponen": 27,
+  "komponen_kecil": 2,
+  "kongsi_komponen_terbesar": 0.1,
+  "gelung": 12,
+  "bentuk_blok": "bujur / membulat",
+  "hull_per_kotak": 0.82,
+  "kepadatan_blok_pct": 44.3,
+  "tepi_kasar_pct": 8.5,
+  "bil_huruf": 30,
+  "indeks_tebal": 0.379,
+  "gelung_setiap_huruf": 0.4
+ },
+ "kata": [
+  {
+   "teks": "Having a",
+   "peranan": "sokongan",
+   "kelas_mata": "skrip tebal",
+   "kotak": [
+    16,
+    15,
+    81,
+    31
+   ],
+   "tinggi_pct": 23.4,
+   "tinggi_px": 304,
+   "lebar_px": 781,
+   "indeks_tebal": 0.28,
+   "tebal_strok_pct": 9.1,
+   "kontras_strok": 1.3,
+   "condong_huruf_darjah": 20.5,
+   "bersambung": true,
+   "lebar_setiap_huruf": 0.37,
+   "tepi_kasar_pct": 7.7,
+   "ukuran_kasar": false
+  },
+  {
+   "teks": "WEIRD",
+   "peranan": "utama",
+   "kelas_mata": "huruf besar gemuk membulat",
+   "kotak": [
+    15,
+    29,
+    79,
+    45
+   ],
+   "tinggi_pct": 20.2,
+   "tinggi_px": 263,
+   "lebar_px": 676,
+   "indeks_tebal": 0.416,
+   "tebal_strok_pct": 21.4,
+   "kontras_strok": 1.17,
+   "condong_huruf_darjah": 12.5,
+   "bersambung": false,
+   "lebar_setiap_huruf": 0.51,
+   "tepi_kasar_pct": 5.1,
+   "ukuran_kasar": false
+  },
+  {
+   "teks": "MOM",
+   "peranan": "utama",
+   "kelas_mata": "huruf besar gemuk membulat",
+   "kotak": [
+    25,
+    44,
+    81,
+    58
+   ],
+   "tinggi_pct": 23.4,
+   "tinggi_px": 304,
+   "lebar_px": 668,
+   "indeks_tebal": 0.355,
+   "tebal_strok_pct": 19.1,
+   "kontras_strok": 1.16,
+   "condong_huruf_darjah": 11.5,
+   "bersambung": false,
+   "lebar_setiap_huruf": 0.73,
+   "tepi_kasar_pct": 5.5,
+   "ukuran_kasar": false
+  },
+  {
+   "teks": "Builds",
+   "peranan": "sokongan",
+   "kelas_mata": "skrip tebal",
+   "kotak": [
+    29,
+    57,
+    73,
+    71
+   ],
+   "tinggi_pct": 26.0,
+   "tinggi_px": 338,
+   "lebar_px": 558,
+   "indeks_tebal": 0.291,
+   "tebal_strok_pct": 8.4,
+   "kontras_strok": 1.36,
+   "condong_huruf_darjah": 22.5,
+   "bersambung": false,
+   "lebar_setiap_huruf": 0.28,
+   "tepi_kasar_pct": 9.0,
+   "ukuran_kasar": false
+  },
+  {
+   "teks": "Character",
+   "peranan": "sokongan",
+   "kelas_mata": "skrip tebal",
+   "kotak": [
+    5,
+    66,
+    96,
+    84
+   ],
+   "tinggi_pct": 33.3,
+   "tinggi_px": 433,
+   "lebar_px": 1083,
+   "indeks_tebal": 0.307,
+   "tebal_strok_pct": 8.4,
+   "kontras_strok": 1.63,
+   "condong_huruf_darjah": 18.5,
+   "bersambung": true,
+   "lebar_setiap_huruf": 0.28,
+   "tepi_kasar_pct": 8.8,
+   "ukuran_kasar": false
+  }
+ ],
+ "kata_sumber": "kotak mata Claude",
+ "baris": [
+  {
+   "n": 1,
+   "atas_pct": 0.5,
+   "tinggi_pct": 16.2,
+   "jalur_tinggi_pct": 16.2,
+   "warna_teks": "#fdfdfd",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    14.6,
+    95.2
+   ],
+   "tinggi_px": 211,
+   "lebar_px": 965,
+   "ukuran_kasar": false,
+   "lebar_pct": 80.6,
+   "tebal_strok_pct": 12.3,
+   "kontras_strok": 1.25,
+   "isian_pct": 32.8,
+   "condong_huruf_darjah": 19.0,
+   "komponen": 6,
+   "komponen_besar": 3,
+   "bersambung": true,
+   "nisbah_lebar_huruf": null,
+   "beza_tinggi_huruf": 0.274,
+   "huruf": "huruf campur (tinggi tidak seragam)",
+   "tepi_kasar_pct": 6.4,
+   "pecah_pct": 1.4,
+   "kelas_anggaran": "skrip / tulisan sambung",
+   "peranan_saiz": "utama"
+  },
+  {
+   "n": 2,
+   "atas_pct": 16.8,
+   "tinggi_pct": 22.0,
+   "jalur_tinggi_pct": 22.0,
+   "warna_teks": "#fdfdfd",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    7.6,
+    100.0
+   ],
+   "tinggi_px": 286,
+   "lebar_px": 1106,
+   "ukuran_kasar": false,
+   "lebar_pct": 92.4,
+   "tebal_strok_pct": 18.9,
+   "kontras_strok": 1.19,
+   "isian_pct": 48.3,
+   "condong_huruf_darjah": 11.0,
+   "komponen": 12,
+   "komponen_besar": 5,
+   "bersambung": false,
+   "nisbah_lebar_huruf": 0.8,
+   "beza_tinggi_huruf": 0.141,
+   "huruf": "huruf campur (tinggi tidak seragam)",
+   "tepi_kasar_pct": 6.8,
+   "pecah_pct": 1.1,
+   "kelas_anggaran": "skrip / tulisan sambung",
+   "peranan_saiz": "utama"
+  },
+  {
+   "n": 3,
+   "atas_pct": 38.9,
+   "tinggi_pct": 18.4,
+   "jalur_tinggi_pct": 18.4,
+   "warna_teks": "#fdfdfd",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    5.8,
+    96.0
+   ],
+   "tinggi_px": 239,
+   "lebar_px": 1079,
+   "ukuran_kasar": false,
+   "lebar_pct": 90.1,
+   "tebal_strok_pct": 23.6,
+   "kontras_strok": 1.43,
+   "isian_pct": 53.3,
+   "condong_huruf_darjah": 10.0,
+   "komponen": 7,
+   "komponen_besar": 5,
+   "bersambung": false,
+   "nisbah_lebar_huruf": 0.96,
+   "beza_tinggi_huruf": 0.15,
+   "huruf": "huruf campur (tinggi tidak seragam)",
+   "tepi_kasar_pct": 5.8,
+   "pecah_pct": 0.5,
+   "kelas_anggaran": "skrip / tulisan sambung",
+   "peranan_saiz": "utama"
+  },
+  {
+   "n": 4,
+   "atas_pct": 57.3,
+   "tinggi_pct": 16.7,
+   "jalur_tinggi_pct": 16.8,
+   "warna_teks": "#fdfdfd",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    0.0,
+    87.7
+   ],
+   "tinggi_px": 217,
+   "lebar_px": 1050,
+   "ukuran_kasar": false,
+   "lebar_pct": 87.7,
+   "tebal_strok_pct": 12.0,
+   "kontras_strok": 1.53,
+   "isian_pct": 37.1,
+   "condong_huruf_darjah": 18.5,
+   "komponen": 8,
+   "komponen_besar": 3,
+   "bersambung": true,
+   "nisbah_lebar_huruf": null,
+   "beza_tinggi_huruf": 0.129,
+   "huruf": "huruf campur (tinggi tidak seragam)",
+   "tepi_kasar_pct": 5.9,
+   "pecah_pct": 0.7,
+   "kelas_anggaran": "skrip / tulisan sambung",
+   "peranan_saiz": "utama"
+  },
+  {
+   "n": 5,
+   "atas_pct": 74.0,
+   "tinggi_pct": 15.4,
+   "jalur_tinggi_pct": 15.4,
+   "warna_teks": "#fdfdfd",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    0.0,
+    91.0
+   ],
+   "tinggi_px": 201,
+   "lebar_px": 1089,
+   "ukuran_kasar": false,
+   "lebar_pct": 91.0,
+   "tebal_strok_pct": 17.1,
+   "kontras_strok": 1.46,
+   "isian_pct": 47.2,
+   "condong_huruf_darjah": 18.0,
+   "komponen": 3,
+   "komponen_besar": 2,
+   "bersambung": true,
+   "nisbah_lebar_huruf": null,
+   "beza_tinggi_huruf": 0.01,
+   "huruf": "HURUF BESAR (tinggi seragam)",
+   "tepi_kasar_pct": 6.4,
+   "pecah_pct": 0.9,
+   "kelas_anggaran": "skrip / tulisan sambung",
+   "peranan_saiz": "utama"
+  }
+ ],
+ "elemen": [
+  {
+   "jenis": "garis",
+   "kotak_pct": [
+    72.8,
+    57.3,
+    77.7,
+    58.1
+   ],
+   "warna": "#fdfdfd"
+  },
+  {
+   "jenis": "garis / sapuan",
+   "kotak_pct": [
+    21.2,
+    91.4,
+    76.1,
+    95.8
+   ],
+   "warna": "#fdfdfd"
+  }
+ ],
+ "warna": {
+  "latar": "#000000",
+  "bil_dakwat": 1,
+  "dakwat": [
+   {
+    "hex": "#fdfdfd",
+    "kongsi_pct": 25.0,
+    "peranan": "teks",
+    "ton": 1
+   }
+  ],
+  "palet": [
+   {
+    "hex": "#010101",
+    "kongsi_pct": 72.9,
+    "peranan": "latar",
+    "beza_dari_latar": 0.2
+   },
+   {
+    "hex": "#fdfdfd",
+    "kongsi_pct": 25.0,
+    "peranan": "teks",
+    "beza_dari_latar": 99.3
+   },
+   {
+    "hex": "#333333",
+    "kongsi_pct": 0.7,
+    "peranan": "ton latar (bayang atau tekstur latar)",
+    "beza_dari_latar": 21.2
+   },
+   {
+    "hex": "#d1d1d1",
+    "kongsi_pct": 0.5,
+    "peranan": "peralihan tepi (antialias)",
+    "beza_dari_latar": 83.7
+   },
+   {
+    "hex": "#676767",
+    "kongsi_pct": 0.4,
+    "peranan": "peralihan tepi (antialias)",
+    "beza_dari_latar": 43.6
+   },
+   {
+    "hex": "#9c9c9c",
+    "kongsi_pct": 0.4,
+    "peranan": "peralihan tepi (antialias)",
+    "beza_dari_latar": 64.4
+   }
+  ]
+ },
+ "tekstur": {
+  "latar_sd": 0.71,
+  "latar": "rata",
+  "dakwat_sd": 0.48,
+  "dakwat": "rata",
+  "huruf_pecah_pct": 0.9,
+  "bayang_lembut_pct": 0.0
+ },
+ "mata": {
+  "nama_gaya": "Skrip tebal + huruf besar gemuk membulat + hati bertabur",
+  "teks_rujukan": [
+   "Having a",
+   "WEIRD",
+   "MOM",
+   "Builds",
+   "Character"
+  ],
+  "kelas_huruf": "campuran: skrip tebal bersambung (baris 1, 4, 5) dan huruf besar gemuk membulat (baris 2, 3)",
+  "susunan": "lima baris tengah, rapat; baris skrip dan baris huruf besar berselang; seluruh blok naik sedikit ke kanan; baris akhir paling lebar",
+  "hiasan": [
+   "hati kecil dan sederhana bertabur di kiri dan kanan blok",
+   "titik huruf i diganti hati",
+   "ekor melengkung panjang di bawah baris akhir"
+  ],
+  "jangan_salin": [
+   "ayat Having a weird mom builds character",
+   "susun atur tepat rujukan"
+  ],
+  "blok_mata": {
+   "medium": "lettering quote poster",
+   "latar_isi": "small white hearts of different sizes scattered on both sides of the block",
+   "hiasan": "One long curved swash underlines the last line.",
+   "hiasan_kotak": [
+    {
+     "pada": "bawah",
+     "nama": "swash",
+     "frasa": "a long curved swash underline",
+     "ayat": "One long curved swash underlines the last line"
+    }
+   ]
+  },
+  "kata": [
+   {
+    "teks": "Having a",
+    "kotak": [
+     16,
+     15,
+     81,
+     31
+    ],
+    "peranan": "sokongan",
+    "kelas": "skrip tebal"
+   },
+   {
+    "teks": "WEIRD",
+    "kotak": [
+     15,
+     29,
+     79,
+     45
+    ],
+    "peranan": "utama",
+    "kelas": "huruf besar gemuk membulat"
+   },
+   {
+    "teks": "MOM",
+    "kotak": [
+     25,
+     44,
+     81,
+     58
+    ],
+    "peranan": "utama",
+    "kelas": "huruf besar gemuk membulat"
+   },
+   {
+    "teks": "Builds",
+    "kotak": [
+     29,
+     57,
+     73,
+     71
+    ],
+    "peranan": "sokongan",
+    "kelas": "skrip tebal"
+   },
+   {
+    "teks": "Character",
+    "kotak": [
+     5,
+     66,
+     96,
+     84
+    ],
+    "peranan": "sokongan",
+    "kelas": "skrip tebal"
+   }
+  ],
+  "sumber": "mata Claude"
+ }
+}

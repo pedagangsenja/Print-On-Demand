@@ -1,0 +1,152 @@
+{
+ "nama_gaya": "Sans pekat sempit rata kiri + satu kata dalam kotak penuh",
+ "medium": "poster tipografi rata",
+ "teks_rujukan": [
+  "WORK",
+  "IN SILENCE.",
+  "LET YOUR",
+  "RESULTS",
+  "SPEAK."
+ ],
+ "kelas_huruf": {
+  "1": "sans pekat sempit, huruf besar",
+  "2": "sans pekat sempit, huruf besar",
+  "3": "sans pekat sempit, huruf besar",
+  "4": "sans pekat sempit, huruf besar",
+  "5": "sans pekat sempit, huruf besar"
+ },
+ "hiasan": [
+  "kotak segi empat tepat pejal bertepi tajam di belakang baris 4"
+ ],
+ "tanda_baca": "noktah selepas baris 2 dan 5",
+ "jangan_salin": [
+  "ayat asal",
+  "susun atur tepat",
+  "tandatangan / logo jika ada"
+ ],
+ "nota": "Semua baris sama tinggi; lebar baris berbeza ikut panjang perkataan; rata kiri.",
+ "kata": [
+  {
+   "teks": "WORK",
+   "kotak": [
+    2.6,
+    15.2,
+    64.0,
+    30.9
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "IN SILENCE.",
+   "kotak": [
+    3.6,
+    31.8,
+    96.6,
+    46.3
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "LET YOUR",
+   "kotak": [
+    3.6,
+    47.1,
+    79.4,
+    60.9
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "RESULTS",
+   "kotak": [
+    3.4,
+    61.8,
+    86.8,
+    79.2
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "ya"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "bekas": "KTK"
+   }
+  },
+  {
+   "teks": "SPEAK.",
+   "kotak": [
+    3.4,
+    79.8,
+    71.0,
+    94.9
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  }
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6.",
+ "resipi": {
+  "susunan": "BT",
+  "hiasan": [],
+  "ikon": [],
+  "kesan": [
+   "RATA"
+  ],
+  "warna": "W2",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py kamus v1.0)."
+ }
+}

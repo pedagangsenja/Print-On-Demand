@@ -1,0 +1,68 @@
+{
+ "nama_gaya": "Skrip monoline berpusar, blok membulat",
+ "teks_rujukan": [
+  "You're",
+  "one",
+  "in a",
+  "Million"
+ ],
+ "kelas_huruf": "skrip sambung satu ketebalan (monoline), huruf awal besar berpusar",
+ "susunan": "empat baris bertindih dalam bentuk bulat; baris naik ke kanan; ekor huruf melingkar ke baris sebelah",
+ "hiasan": [
+  "pusaran panjang pada huruf awal dan akhir",
+  "satu hati kecil",
+  "pusaran bawah seperti reben"
+ ],
+ "jangan_salin": [
+  "ayat asal",
+  "susun atur tepat",
+  "tandatangan / logo jika ada"
+ ],
+ "nota": "",
+ "kata": [
+  {
+   "teks": "You're",
+   "kotak": [
+    22,
+    9,
+    84,
+    35
+   ],
+   "peranan": "utama",
+   "kelas": "skrip monoline"
+  },
+  {
+   "teks": "one",
+   "kotak": [
+    20,
+    30,
+    62,
+    50
+   ],
+   "peranan": "sokongan",
+   "kelas": "skrip monoline"
+  },
+  {
+   "teks": "in a",
+   "kotak": [
+    30,
+    42,
+    70,
+    58
+   ],
+   "peranan": "penyambung",
+   "kelas": "skrip monoline"
+  },
+  {
+   "teks": "Million",
+   "kotak": [
+    16,
+    52,
+    82,
+    76
+   ],
+   "peranan": "utama",
+   "kelas": "skrip monoline"
+  }
+ ]
+}

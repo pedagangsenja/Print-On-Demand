@@ -1,0 +1,111 @@
+{
+ "nama_gaya": "Skrip berus tebal condong + garis bawah berus",
+ "medium": "lettering berus",
+ "teks_rujukan": [
+  "Make",
+  "it",
+  "happen"
+ ],
+ "kelas_huruf": {
+  "1": "skrip berus tebal, huruf awal besar",
+  "2": "skrip berus, huruf kecil",
+  "3": "skrip berus tebal, huruf kecil"
+ },
+ "hiasan": [
+  "sapuan berus kering di bawah baris akhir",
+  "sapuan pendek di bawah 'it'",
+  "bayang lembut di bawah huruf"
+ ],
+ "tanda_baca": "tiada",
+ "jangan_salin": [
+  "ayat asal",
+  "susun atur tepat",
+  "tandatangan / logo jika ada"
+ ],
+ "nota": "Seluruh blok naik ke kanan; baris bertindih (ekor huruf masuk ke baris sebelah). Bayang lembut tidak dijana dalam v1.2 (hitam putih); ia urusan Warna v1.",
+ "kata": [
+  {
+   "teks": "Make",
+   "kotak": [
+    3.6,
+    16.3,
+    93.7,
+    53.3
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKR"
+   }
+  },
+  {
+   "teks": "it",
+   "kotak": [
+    14.1,
+    46.0,
+    69.3,
+    62.8
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKR"
+   }
+  },
+  {
+   "teks": "happen",
+   "kotak": [
+    5.6,
+    52.1,
+    97.4,
+    79.5
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKR"
+   }
+  }
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6.",
+ "resipi": {
+  "susunan": "SD",
+  "hiasan": [
+   {
+    "kod": "GRB",
+    "pada": "bawah"
+   }
+  ],
+  "ikon": [],
+  "kesan": [
+   "TPK",
+   "BYG"
+  ],
+  "warna": "W1",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py kamus v1.0)."
+ }
+}

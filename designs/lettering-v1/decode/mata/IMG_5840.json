@@ -1,0 +1,101 @@
+{
+ "nama_gaya": "Skrip berus tebal licin, tiga baris",
+ "teks_rujukan": [
+  "Know",
+  "your",
+  "Worth"
+ ],
+ "kelas_huruf": "skrip berus tebal bersambung, kontras sederhana, huruf awal besar",
+ "susunan": "tiga baris rapat, sedikit bertindih, tengah; garis dasar hampir mendatar, huruf condong ke kanan",
+ "hiasan": [
+  "ekor mendatar panjang pada huruf akhir setiap baris",
+  "garis lintang 't' panjang"
+ ],
+ "jangan_salin": [
+  "ayat asal",
+  "susun atur tepat",
+  "tandatangan / logo jika ada"
+ ],
+ "nota": "",
+ "kata": [
+  {
+   "teks": "Know",
+   "kotak": [
+    12,
+    13,
+    90,
+    43
+   ],
+   "peranan": "utama",
+   "kelas": "skrip berus tebal",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKT"
+   }
+  },
+  {
+   "teks": "your",
+   "kotak": [
+    16,
+    38,
+    76,
+    66
+   ],
+   "peranan": "utama",
+   "kelas": "skrip berus tebal",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKT"
+   }
+  },
+  {
+   "teks": "Worth",
+   "kotak": [
+    12,
+    60,
+    90,
+    90
+   ],
+   "peranan": "utama",
+   "kelas": "skrip berus tebal",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKT"
+   }
+  }
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6.",
+ "resipi": {
+  "susunan": "SD",
+  "hiasan": [
+   {
+    "kod": "SWS",
+    "pada": "bawah"
+   }
+  ],
+  "ikon": [],
+  "kesan": [
+   "RATA"
+  ],
+  "warna": "W1",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py kamus v1.0)."
+ }
+}

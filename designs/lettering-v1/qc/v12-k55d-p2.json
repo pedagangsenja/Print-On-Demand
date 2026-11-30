@@ -1,0 +1,55 @@
+{
+ "nota": "Enjin v1.2, K55d pusingan 2 (30 Nov 2026): kad K55 dengan label WHEN + garis percikan (SK11 v1.2) dan bentuk blok segi empat (SK09 v1.5), tanpa 'rounded'; MOSS, FLUX 3 Klein, ERNIE x seed 42, 7, CPU. ERNIE: PE gagal semakan 3 seed, rangka am dipakai (selepas pembaikan bocor 'WHERE'). QC A = mata Claude (bukti lemah). Nilai ketiga = id aset dashboard (kosong: menunggu A atau SNC).",
+ "v12-k55d-p2": {
+  "moss": {
+   "K55d_s42": [
+    true,
+    "Ejaan betul; label putih berhuruf hitam untuk WHEN; garis percikan kiri dan kanan; tiada garis luar",
+    ""
+   ],
+   "K55d_s7": [
+    true,
+    "Ejaan betul; sama seperti s42",
+    ""
+   ]
+  },
+  "klein3": {
+   "K55d_s42": [
+    true,
+    "Ejaan betul; label WHEN; garis percikan kiri dan kanan",
+    ""
+   ],
+   "K55d_s7": [
+    true,
+    "Ejaan betul; label WHEN; hiasan sisi berbentuk bintang kilau (bukan garis), masih dalam frasa 'sparkle'",
+    ""
+   ]
+  },
+  "ernie": {
+   "K55d_s42": [
+    false,
+    "G2: glyph liar '1' selepas 'You'; label tanpa garis percikan sisi (bintang di tempat lain)",
+    ""
+   ],
+   "K55d_s7": [
+    false,
+    "G2: teks liar 'IN' sebelum label WHEN",
+    ""
+   ]
+  }
+ },
+ "v12-k55d-p2-ernie-bocor": {
+  "ernie": {
+   "K55d_s42": [
+    false,
+    "G2: perkataan rujukan 'WHERE' (bocor daripada hiasan draf kad melalui rangka am)",
+    ""
+   ],
+   "K55d_s7": [
+    false,
+    "G2: sama, 'WHERE'",
+    ""
+   ]
+  }
+ }
+}

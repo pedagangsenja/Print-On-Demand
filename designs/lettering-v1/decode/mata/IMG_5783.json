@@ -1,0 +1,126 @@
+{
+ "nama_gaya": "Huruf gemuk membulat tidak sekata + tekstur kapur",
+ "teks_rujukan": [
+  "Life is",
+  "a series",
+  "of obstacles",
+  "preventing",
+  "me from",
+  "crafting"
+ ],
+ "kelas_huruf": "huruf blok gemuk membulat, lukisan tangan, lubang huruf kecil; kata kecil ('is', 'of', 'a') diletak dalam bentuk bujur",
+ "susunan": "enam baris sama lebar, rapat, rata kiri dan kanan",
+ "hiasan": [
+  "kata kecil dalam kapsul bujur",
+  "hati dan titik kecil",
+  "tekstur kapur dalam huruf",
+  "latar kertas berserat"
+ ],
+ "jangan_salin": [
+  "ayat asal",
+  "susun atur tepat",
+  "tandatangan / logo jika ada"
+ ],
+ "nota": "Tiga warna dakwat berselang baris.",
+ "kata": [
+  {
+   "teks": "LIFE",
+   "kotak": [
+    18,
+    6,
+    60,
+    25
+   ],
+   "peranan": "utama",
+   "kelas": "blok gemuk membulat"
+  },
+  {
+   "teks": "IS",
+   "kotak": [
+    66,
+    8,
+    76,
+    24
+   ],
+   "peranan": "penyambung",
+   "kelas": "dalam kapsul"
+  },
+  {
+   "teks": "A",
+   "kotak": [
+    19,
+    26,
+    29,
+    38
+   ],
+   "peranan": "penyambung",
+   "kelas": "dalam kapsul"
+  },
+  {
+   "teks": "SERIES",
+   "kotak": [
+    30,
+    25,
+    80,
+    39
+   ],
+   "peranan": "utama",
+   "kelas": "blok gemuk membulat"
+  },
+  {
+   "teks": "OF",
+   "kotak": [
+    18,
+    40,
+    25,
+    53
+   ],
+   "peranan": "penyambung",
+   "kelas": "dalam kapsul"
+  },
+  {
+   "teks": "OBSTACLES",
+   "kotak": [
+    25,
+    39,
+    81,
+    54
+   ],
+   "peranan": "utama",
+   "kelas": "blok gemuk membulat"
+  },
+  {
+   "teks": "PREVENTING",
+   "kotak": [
+    17,
+    54,
+    81,
+    70
+   ],
+   "peranan": "utama",
+   "kelas": "blok gemuk membulat"
+  },
+  {
+   "teks": "ME FROM",
+   "kotak": [
+    17,
+    70,
+    81,
+    81
+   ],
+   "peranan": "sokongan",
+   "kelas": "blok gemuk membulat"
+  },
+  {
+   "teks": "CRAFTING",
+   "kotak": [
+    17,
+    80,
+    82,
+    94
+   ],
+   "peranan": "utama",
+   "kelas": "blok gemuk membulat"
+  }
+ ]
+}

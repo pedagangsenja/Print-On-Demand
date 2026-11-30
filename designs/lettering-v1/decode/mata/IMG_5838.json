@@ -1,0 +1,149 @@
+{
+ "nama_gaya": "Campuran: huruf besar berhias garis dalam + skrip tebal + reben",
+ "teks_rujukan": [
+  "CHOOSE",
+  "People",
+  "WHO",
+  "CHOOSE",
+  "YOU"
+ ],
+ "kelas_huruf": "baris 1 sans huruf besar dengan garis dan titik di dalam strok; baris 2 skrip tebal; baris 4 huruf besar garis berkembar (inline); kata kecil dalam reben",
+ "susunan": "lima baris tengah, lebar hampir sama; ekor 'S' besar melingkar keluar",
+ "hiasan": [
+  "sinaran garis di atas",
+  "reben untuk 'WHO'",
+  "label melengkung untuk 'YOU'",
+  "garis kecil di kiri dan kanan"
+ ],
+ "jangan_salin": [
+  "ayat asal",
+  "susun atur tepat",
+  "tandatangan / logo jika ada"
+ ],
+ "nota": "Tiga warna dakwat; dalam v1.2 semuanya putih.",
+ "kata": [
+  {
+   "teks": "CHOOSE",
+   "kotak": [
+    16,
+    19,
+    84,
+    39
+   ],
+   "peranan": "utama",
+   "kelas": "sans berhias garis dalam",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "tidak sekata",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "GRL"
+   }
+  },
+  {
+   "teks": "People",
+   "kotak": [
+    18,
+    36,
+    84,
+    60
+   ],
+   "peranan": "utama",
+   "kelas": "skrip tebal",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKT"
+   }
+  },
+  {
+   "teks": "WHO",
+   "kotak": [
+    20,
+    58,
+    48,
+    67
+   ],
+   "peranan": "penyambung",
+   "kelas": "sans dalam reben",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "putar",
+    "saiz": "sama",
+    "bekas": "ya"
+   },
+   "resipi": {
+    "huruf": "sn",
+    "bekas": "RBN"
+   }
+  },
+  {
+   "teks": "CHOOSE",
+   "kotak": [
+    16,
+    62,
+    84,
+    91
+   ],
+   "peranan": "utama",
+   "kelas": "huruf besar garis berkembar",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "melengkung ke atas",
+    "condong": "ricih",
+    "saiz": "tidak pasti",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "GRL"
+   }
+  },
+  {
+   "teks": "YOU",
+   "kotak": [
+    50,
+    82,
+    84,
+    90
+   ],
+   "peranan": "penyambung",
+   "kelas": "sans dalam label",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "melengkung ke bawah",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "ya"
+   },
+   "resipi": {
+    "huruf": "sn",
+    "bekas": "RBL"
+   }
+  }
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6.",
+ "resipi": {
+  "susunan": "BT",
+  "hiasan": [
+   {
+    "kod": "SNR",
+    "pada": "atas"
+   }
+  ],
+  "ikon": [],
+  "kesan": [
+   "RATA"
+  ],
+  "warna": "W2",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py kamus v1.0)."
+ }
+}

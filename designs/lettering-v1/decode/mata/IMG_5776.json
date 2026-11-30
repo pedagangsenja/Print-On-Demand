@@ -1,0 +1,213 @@
+{
+ "nama_gaya": "Poster grunge: sans pekat + sepanduk berus + skrip berus",
+ "teks_rujukan": [
+  "WORK",
+  "IN SILENCE",
+  "LET YOUR",
+  "SUCCESS",
+  "MAKE THE",
+  "NOISE",
+  "FOCUS BELIEVE ACHIEVE"
+ ],
+ "kelas_huruf": "sans pekat huruf besar bertekstur; satu kata skrip berus condong ('SUCCESS'); kata dalam sepanduk berus",
+ "susunan": "tujuh baris tengah, lebar hampir sama, sedikit naik ke kanan",
+ "hiasan": [
+  "dua sepanduk sapuan berus",
+  "garis percikan di tepi",
+  "titik dan bintang di sisi kata kecil",
+  "anak panah berganda di baris bawah",
+  "tekstur lusuh"
+ ],
+ "jangan_salin": [
+  "ayat asal",
+  "susun atur tepat",
+  "tandatangan / logo jika ada"
+ ],
+ "nota": "",
+ "kata": [
+  {
+   "teks": "WORK",
+   "kotak": [
+    8,
+    4,
+    88,
+    28
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "ricih",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "IN SILENCE",
+   "kotak": [
+    20,
+    24,
+    90,
+    39
+   ],
+   "peranan": "sokongan",
+   "kelas": "sans pekat dalam sepanduk",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "ricih",
+    "saiz": "sama",
+    "bekas": "ya"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "bekas": "SPB"
+   }
+  },
+  {
+   "teks": "LET YOUR",
+   "kotak": [
+    28,
+    36,
+    74,
+    45
+   ],
+   "peranan": "penyambung",
+   "kelas": "sans pekat",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "ricih",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "sn"
+   }
+  },
+  {
+   "teks": "SUCCESS",
+   "kotak": [
+    8,
+    40,
+    92,
+    62
+   ],
+   "peranan": "sokongan",
+   "kelas": "skrip berus",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "BC",
+    "tambahan": [
+     "IT"
+    ]
+   }
+  },
+  {
+   "teks": "MAKE THE",
+   "kotak": [
+    26,
+    59,
+    82,
+    69
+   ],
+   "peranan": "sokongan",
+   "kelas": "sans pekat dalam sepanduk",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "ricih",
+    "saiz": "sama",
+    "bekas": "ya"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "bekas": "SPB"
+   }
+  },
+  {
+   "teks": "NOISE",
+   "kotak": [
+    14,
+    67,
+    90,
+    91
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "ricih",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "FOCUS BELIEVE ACHIEVE",
+   "kotak": [
+    18,
+    92,
+    82,
+    97
+   ],
+   "peranan": "penyambung",
+   "kelas": "sans kecil",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "sn"
+   }
+  }
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6.",
+ "resipi": {
+  "susunan": "RB",
+  "hiasan": [
+   {
+    "kod": "PRC",
+    "pada": "sisi"
+   },
+   {
+    "kod": "GRB",
+    "pada": "bawah"
+   },
+   {
+    "kod": "BTG",
+    "pada": "sisi"
+   },
+   {
+    "kod": "TTK",
+    "pada": "sisi"
+   },
+   {
+    "kod": "CVR",
+    "pada": "sisi"
+   }
+  ],
+  "ikon": [],
+  "kesan": [
+   "KSR"
+  ],
+  "warna": "W2",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py kamus v1.0)."
+ }
+}

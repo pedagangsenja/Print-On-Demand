@@ -1,0 +1,193 @@
+{
+ "nama_gaya": "Sans italik pekat + tekstur logam retak + sapuan berus",
+ "teks_rujukan": [
+  "THE",
+  "BEST",
+  "REVENGE",
+  "IS",
+  "MASSIVE",
+  "SUCCESS"
+ ],
+ "kelas_huruf": "sans pekat italik huruf besar; kata kecil ('THE', 'IS') jauh lebih kecil",
+ "susunan": "enam baris tengah, seluruh blok naik ke kanan; baris besar hampir sama lebar",
+ "hiasan": [
+  "garis berus di kiri dan kanan kata kecil",
+  "sapuan berus di bawah baris akhir",
+  "tekstur retak dalam huruf",
+  "latar gelap bercahaya di bucu"
+ ],
+ "jangan_salin": [
+  "ayat asal",
+  "susun atur tepat",
+  "tandatangan / logo jika ada"
+ ],
+ "nota": "Latar bercahaya mengganggu ukuran skrip (bucu dikira dakwat).",
+ "kata": [
+  {
+   "teks": "THE",
+   "kotak": [
+    38,
+    11,
+    60,
+    19
+   ],
+   "peranan": "penyambung",
+   "kelas": "sans italik",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "sn",
+    "tambahan": [
+     "IT"
+    ]
+   }
+  },
+  {
+   "teks": "BEST",
+   "kotak": [
+    18,
+    16,
+    86,
+    36
+   ],
+   "peranan": "utama",
+   "kelas": "sans italik pekat",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": [
+     "IT"
+    ]
+   }
+  },
+  {
+   "teks": "REVENGE",
+   "kotak": [
+    6,
+    33,
+    95,
+    52
+   ],
+   "peranan": "utama",
+   "kelas": "sans italik pekat",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": [
+     "IT"
+    ]
+   }
+  },
+  {
+   "teks": "IS",
+   "kotak": [
+    42,
+    50,
+    58,
+    57
+   ],
+   "peranan": "penyambung",
+   "kelas": "sans italik",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "sn",
+    "tambahan": [
+     "IT"
+    ]
+   }
+  },
+  {
+   "teks": "MASSIVE",
+   "kotak": [
+    10,
+    54,
+    92,
+    72
+   ],
+   "peranan": "utama",
+   "kelas": "sans italik pekat",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": [
+     "IT"
+    ]
+   }
+  },
+  {
+   "teks": "SUCCESS",
+   "kotak": [
+    4,
+    68,
+    96,
+    89
+   ],
+   "peranan": "utama",
+   "kelas": "sans italik pekat",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": [
+     "IT"
+    ]
+   }
+  }
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6.",
+ "resipi": {
+  "susunan": "BT",
+  "hiasan": [
+   {
+    "kod": "SPS",
+    "pada": "sisi"
+   },
+   {
+    "kod": "GRB",
+    "pada": "bawah"
+   }
+  ],
+  "ikon": [],
+  "kesan": [
+   "KSR",
+   "BYG",
+   "LTR"
+  ],
+  "warna": "W2",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py kamus v1.0)."
+ }
+}

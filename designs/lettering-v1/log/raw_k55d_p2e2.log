@@ -1,0 +1,30 @@
+Fetching 17 files:   0%|          | 0/17 [00:00<?, ?it/s]Fetching 17 files: 100%|██████████| 17/17 [00:00<00:00, 1930.56it/s]
+/usr/local/lib/python3.13/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Loading pipeline components...:   0%|          | 0/3 [00:00<?, ?it/s]Loading pipeline components...:  67%|██████▋   | 2/3 [00:00<00:00,  3.27it/s]
+Loading weights:   0%|          | 0/237 [00:00<?, ?it/s][A
+Loading weights:  60%|█████▉    | 142/237 [00:00<00:00, 1411.46it/s][ALoading weights: 100%|██████████| 237/237 [00:00<00:00, 2039.15it/s]
+Loading pipeline components...: 100%|██████████| 3/3 [00:01<00:00,  1.60it/s]Loading pipeline components...: 100%|██████████| 3/3 [00:01<00:00,  1.78it/s]
+ernie PE K55d seed 42 90.6 s: 一张黑白字体排版的励志名言海报。画面采用纵向构图，背景为纯黑色实心色块，所有文字元素均为纯白色，呈现出强烈的黑白对比。画面中心位置由五行文字垂直堆叠而成，构成一个紧凑的文字块。从上至下的文字内容依次为：第一行为大写的 'DREAMS'，采用极粗的无衬线大写字母，字体线条厚重且边缘平滑；第二行为大写的 'WORK'，采用极粗的手写体（Script），字体较第一行更高，且向右倾斜，笔画粗壮；第三行为 'WHEN'，字母较小，采用粗体无衬线大写字母，整体被包裹在一个细长的白色实心矩形标签内，标签左右两侧各有一条短小的白色闪烁线条装饰；第四行为 'YOU'，采用极粗的手写体，笔触厚重；第五行为大写的 'HUSTLE'，采用极粗的无衬线大写字母。所有主要词汇的字号均大于连接词的字号。文字风格统一，每个字母都由厚重、饱满、未出现任何细微线条、刮痕或干涩感的笔触构成。画面四周留有宽阔的黑色边距，没有其他图形、线条或边框。整张海报仅包含这五个词汇，没有任何其他文字内容，风格简约且具有视觉冲击力。 | semak: ['PE: "Work" tiada atau ejaan / huruf besar kecil berubah', 'PE: "You" tiada atau ejaan / huruf besar kecil berubah', "PE: perkataan Latin lain dalam petikan: 'WORK'", "PE: perkataan Latin lain dalam petikan: 'YOU'"]
+ernie PE K55d seed 7 82.5 s: 一张黑白字体排版风格的励志名言海报。海报采用纯黑色背景，所有文字均为白色。画面正中央是五行垂直堆叠的文字，构成一个紧凑的文字块。第一行是巨大的、加粗的无衬线大写字母'DREAMS'，字体边缘平滑、干净。第二行是巨大的、加粗的连笔花体字'Work'，字号明显高于第一行，且笔画向右侧倾斜，字母'W'为大写。第三行是较小的加粗无衬线大写字母'WHEN'，该文字被包裹在一个纯白色的小矩形标签内，标签的左右两侧各有三条短促的白色闪烁笔画。第四行是加粗的连笔花体字'You'。第五行是加粗的无衬线大写字母'HUSTLE'。所有主体词汇的字号均大于连接词。所有字母均采用厚重、笔画完全填满的粗体风格，没有任何纤细、刮痕或干枯的笔触。海报背景干净空旷，除了中心的文字及标签外没有其他图形、线条或边框。构图上，文字块周围留有宽阔的黑色空白边距。整体风格为纯手绘字体风格，画面仅包含黑色和白色，无其他颜色、轮廓或阴影。 | semak: ["PE: perkataan Latin lain dalam petikan: 'W'"]
+ernie PE K55d seed 123 78.0 s: 一张黑白字体设计的名言海报。画面采用纯黑色背景，所有文字均为白色，构图简洁且具有强烈的视觉冲击力。海报中心位置垂直堆叠着五行文字，形成一个紧凑的文字块，文字之间保持适当的间距。第一行是巨大的、极粗的无衬线大写字母 'DREAMS'，字形饱满且边缘平滑。第二行是巨大的、极粗的草书字体 'Work'，字母呈现出明显的倾斜感并向右倾斜，字母 'W' 和 'k' 部分采用了大写字母，整体高度远超前后的文字。第三行是一个白色的小矩形标签，标签内部包含小号粗体无衬线大写字母 'WHEN'，标签的左右两侧各有三条短促的白色闪烁线条，模拟星光闪烁的效果。第四行是同样极粗的草书字体 'You'。第五行是巨大的、极粗的无衬线大写字母 'HUSTLE'。所有文字的笔画都极其厚重、完全填充，没有任何细线、刮痕或干涩的笔触。画面四周留有宽阔的黑色边距，整体呈现出纯粹的黑白对比风格，没有任何其他图形、线条或阴影装饰。 | semak: ["PE: perkataan Latin lain dalam petikan: 'W'", "PE: perkataan Latin lain dalam petikan: 'k'"]
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Fetching 16 files: 100%|██████████| 16/16 [00:00<00:00, 2377.98it/s]
+Loading pipeline components...:   0%|          | 0/4 [00:00<?, ?it/s]Loading pipeline components...:  50%|█████     | 2/4 [00:00<00:00,  3.73it/s][transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='yarn': {'llama_4_scaling_beta'}
+
+Loading weights:   0%|          | 0/458 [00:00<?, ?it/s][A
+Loading weights:  28%|██▊       | 129/458 [00:00<00:00, 1289.36it/s][A
+Loading weights:  56%|█████▋    | 258/458 [00:00<00:00, 1015.53it/s][ALoading weights: 100%|██████████| 458/458 [00:00<00:00, 1652.47it/s]
+Loading pipeline components...:  75%|███████▌  | 3/4 [00:00<00:00,  3.14it/s]Loading pipeline components...: 100%|██████████| 4/4 [00:01<00:00,  2.48it/s]Loading pipeline components...: 100%|██████████| 4/4 [00:01<00:00,  2.72it/s]
+ernie kod prompt 5.6 s
+/usr/local/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+The config attributes {'lora_rank': 4, 'use_lora': False} were passed to ErnieImageTransformer2DModel, but are not expected and will be ignored. Please verify your config.json configuration file.
+Loading pipeline components...:   0%|          | 0/4 [00:00<?, ?it/s]Loading pipeline components...:  50%|█████     | 2/4 [00:00<00:00,  2.52it/s]The config attributes {'force_upcast': True} were passed to AutoencoderKLFlux2, but are not expected and will be ignored. Please verify your config.json configuration file.
+Loading pipeline components...: 100%|██████████| 4/4 [00:00<00:00,  4.76it/s]
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:38<04:30, 38.68s/it] 25%|██▌       | 2/8 [01:17<03:52, 38.81s/it] 38%|███▊      | 3/8 [01:56<03:13, 38.76s/it] 50%|█████     | 4/8 [02:33<02:32, 38.19s/it] 62%|██████▎   | 5/8 [03:11<01:53, 37.93s/it] 75%|███████▌  | 6/8 [03:49<01:16, 38.11s/it] 88%|████████▊ | 7/8 [04:29<00:38, 38.66s/it]100%|██████████| 8/8 [05:06<00:00, 38.26s/it]100%|██████████| 8/8 [05:06<00:00, 38.34s/it]
+ernie K55d 42 319.7 s
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:38<04:26, 38.14s/it] 25%|██▌       | 2/8 [01:19<03:59, 39.93s/it] 38%|███▊      | 3/8 [02:00<03:21, 40.37s/it] 50%|█████     | 4/8 [02:41<02:42, 40.68s/it] 62%|██████▎   | 5/8 [03:19<01:59, 39.72s/it] 75%|███████▌  | 6/8 [04:00<01:20, 40.18s/it] 88%|████████▊ | 7/8 [04:41<00:40, 40.56s/it]100%|██████████| 8/8 [05:22<00:00, 40.59s/it]100%|██████████| 8/8 [05:22<00:00, 40.31s/it]
+ernie K55d 7 334.2 s
+== ernie selesai, 931 s
+== RINGKASAN LANGKAU
+{"enjin": "ernie", "sebab": "melebihi had masa", "saat": 2761, "had_saat": 2760, "id": "K55d", "masa": "2026-11-30T01:53:15"}

@@ -1,0 +1,248 @@
+{
+ "versi": "enjin v1.2-e1",
+ "batch": "v12d-decode",
+ "kod": "K24t",
+ "ayat": "Trust Your Pace",
+ "rujukan": "IMG_5840",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "ernie",
+   "imej": "K24t_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "your",
+    "pace"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "GAGAL: condong 3.5 masih di luar had (sasaran 0.0)",
+   "tindakan_5b": [
+    "SK03",
+    "SK04"
+   ],
+   "ciri_teras": "2 / 4",
+   "ciri_semua": "5 / 8",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "kasar / bertekstur",
+     "licin"
+    ],
+    [
+     "condong_huruf_utama",
+     "sangat condong",
+     "condong"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "kasar / bertekstur",
+    "ke": "licin",
+    "frasa_sasaran": "smooth clean edges"
+   },
+   "skor_maklumat": 79.3
+  },
+  {
+   "model": "ernie",
+   "imej": "K24t_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "pace"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK03",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "5 / 8",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "kasar / bertekstur",
+     "licin"
+    ],
+    [
+     "tebal_utama",
+     "sangat tebal",
+     "tebal"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "kasar / bertekstur",
+    "ke": "licin",
+    "frasa_sasaran": "smooth clean edges"
+   },
+   "skor_maklumat": 79.8
+  },
+  {
+   "model": "klein3",
+   "imej": "K24t_s42.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK03",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "5 / 8",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "kasar / bertekstur",
+     "licin"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "segi empat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "kasar / bertekstur",
+    "ke": "licin",
+    "frasa_sasaran": "smooth clean edges"
+   },
+   "skor_maklumat": 77.8
+  },
+  {
+   "model": "klein3",
+   "imej": "K24t_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "your"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "6 / 8",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "kasar / bertekstur",
+     "licin"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "kasar / bertekstur",
+    "ke": "licin",
+    "frasa_sasaran": "smooth clean edges"
+   },
+   "skor_maklumat": 81.5
+  },
+  {
+   "model": "moss",
+   "imej": "K24t_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "your"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "5 / 8",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "kasar / bertekstur",
+     "licin"
+    ],
+    [
+     "tebal_utama",
+     "sangat tebal",
+     "tebal"
+    ],
+    [
+     "hubungan_baris",
+     "terpisah",
+     "bertindih sedikit"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "kasar / bertekstur",
+    "ke": "licin",
+    "frasa_sasaran": "smooth clean edges"
+   },
+   "skor_maklumat": 82.9
+  },
+  {
+   "model": "moss",
+   "imej": "K24t_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "your"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "5 / 8",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "kasar / bertekstur",
+     "licin"
+    ],
+    [
+     "tebal_utama",
+     "sangat tebal",
+     "tebal"
+    ],
+    [
+     "hubungan_baris",
+     "rapat",
+     "bertindih sedikit"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "kasar / bertekstur",
+    "ke": "licin",
+    "frasa_sasaran": "smooth clean edges"
+   },
+   "skor_maklumat": 80.5
+  }
+ ]
+}

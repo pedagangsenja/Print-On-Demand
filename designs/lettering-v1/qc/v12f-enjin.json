@@ -1,0 +1,29 @@
+{
+ "nota": "Ujian hujung ke hujung enjin v1.2 (enjin.py decode -> lulus -> jana -> qc), 29 Nov 2026. Kad K26 = draf daripada rekod decode IMG_5845 (frasa daripada angka, SK11), ayat u 'Raising Tiny Humans Takes Real Courage', seed 42 dan 7, CPU, hitam putih. QC A = semakan mata Claude pada helaian dan potongan besar (bukti lemah): ok = G1 ejaan + G2 tiada teks / tanda rawak + G3 tiada cacat. Nilai ketiga = id aset dashboard (kosong: menunggu pilihan A atau SNC). QC automatik enjin: banding/v12f-enjin_K26u_qc.json. Kemas kini 29 Nov: pengguna menunjukkan rujukan ialah RICIH (skew), bukan putar; 5b v1.6 (SK01 v1.2) kini meluruskan dengan ricih. Imej MOSS dibetulkan semula dengan ricih (2.1 -> 11.4 darjah, strok tegak kekal tegak).",
+ "v12f-enjin": {
+  "ernie": {
+   "K26u_s42": [
+    true,
+    "Ejaan betul; hati kebanyakannya garis luar, bukan pejal seperti rujukan. Skrip mengukur garis dasar 12.3 darjah (tiada pembetulan), tetapi pada mata Claude blok nampak hampir mendatar: ukuran sudut imej ini mungkin salah.",
+    ""
+   ],
+   "K26u_s7": [
+    true,
+    "Ejaan betul; strok bertekstur berus kering (rujukan licin); hati garis luar. QC B: ciri teras 3 / 4",
+    ""
+   ]
+  },
+  "moss": {
+   "K26u_s42": [
+    true,
+    "Ejaan betul; hati pejal; selepas 5b v1.6 garis dasar naik dengan strok tegak kekal tegak (ricih) seperti rujukan; paling hampir dengan upload pada mata Claude. Imej mentah hampir mendatar (2.1 darjah).",
+    ""
+   ],
+   "K26u_s7": [
+    false,
+    "G3: garis luar putih nipis mengelilingi seluruh blok (kesan pelekat), dilarang kad; G2: tanda kecil seperti hati di atas 's' dalam 'Takes'. Ejaan huruf betul. QC B: ciri teras 2 / 4",
+    ""
+   ]
+  }
+ }
+}

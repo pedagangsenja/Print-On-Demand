@@ -1,0 +1,166 @@
+{
+ "nama_gaya": "Skrip tebal + huruf besar gemuk membulat + hati bertabur",
+ "teks_rujukan": [
+  "Having a",
+  "WEIRD",
+  "MOM",
+  "Builds",
+  "Character"
+ ],
+ "kelas_huruf": "campuran: skrip tebal bersambung (baris 1, 4, 5) dan huruf besar gemuk membulat (baris 2, 3)",
+ "susunan": "lima baris tengah, rapat; baris skrip dan baris huruf besar berselang; seluruh blok naik sedikit ke kanan; baris akhir paling lebar",
+ "hiasan": [
+  "hati kecil dan sederhana bertabur di kiri dan kanan blok",
+  "titik huruf i diganti hati",
+  "ekor melengkung panjang di bawah baris akhir"
+ ],
+ "jangan_salin": [
+  "ayat Having a weird mom builds character",
+  "susun atur tepat rujukan"
+ ],
+ "blok_mata": {
+  "medium": "lettering quote poster",
+  "latar_isi": "small white hearts of different sizes scattered on both sides of the block",
+  "hiasan": "One long curved swash underlines the last line.",
+  "hiasan_kotak": [
+   {
+    "pada": "bawah",
+    "nama": "swash",
+    "frasa": "a long curved swash underline",
+    "ayat": "One long curved swash underlines the last line"
+   }
+  ]
+ },
+ "kata": [
+  {
+   "teks": "Having a",
+   "kotak": [
+    16,
+    15,
+    81,
+    31
+   ],
+   "peranan": "sokongan",
+   "kelas": "skrip tebal",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKT"
+   }
+  },
+  {
+   "teks": "WEIRD",
+   "kotak": [
+    15,
+    29,
+    79,
+    45
+   ],
+   "peranan": "utama",
+   "kelas": "huruf besar gemuk membulat",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "ricih",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "GMK"
+   }
+  },
+  {
+   "teks": "MOM",
+   "kotak": [
+    25,
+    44,
+    81,
+    58
+   ],
+   "peranan": "utama",
+   "kelas": "huruf besar gemuk membulat",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "ricih",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "GMK"
+   }
+  },
+  {
+   "teks": "Builds",
+   "kotak": [
+    29,
+    57,
+    73,
+    71
+   ],
+   "peranan": "sokongan",
+   "kelas": "skrip tebal",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKT"
+   }
+  },
+  {
+   "teks": "Character",
+   "kotak": [
+    5,
+    66,
+    96,
+    84
+   ],
+   "peranan": "sokongan",
+   "kelas": "skrip tebal",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKT"
+   }
+  }
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6.",
+ "resipi": {
+  "susunan": "BT",
+  "hiasan": [
+   {
+    "kod": "HTI",
+    "pada": "latar"
+   },
+   {
+    "kod": "SWS",
+    "pada": "bawah"
+   }
+  ],
+  "ikon": [
+   {
+    "kod": "IGH",
+    "pada": "titik huruf i"
+   }
+  ],
+  "kesan": [
+   "RATA"
+  ],
+  "warna": "W1",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py kamus v1.0)."
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "nama_gaya": "Blok sans pekat sempit sama lebar + tekstur grunge",
+ "medium": "poster tipografi bertekstur",
+ "teks_rujukan": [
+  "BE",
+  "MORE",
+  "DO",
+  "MORE"
+ ],
+ "kelas_huruf": {
+  "1": "sans pekat sempit, huruf besar",
+  "2": "sans pekat sempit, huruf besar",
+  "3": "sans pekat sempit, huruf besar",
+  "4": "sans pekat sempit, huruf besar"
+ },
+ "hiasan": [
+  "tiada"
+ ],
+ "tanda_baca": "tiada",
+ "jangan_salin": [
+  "ayat asal",
+  "susun atur tepat",
+  "tandatangan / logo jika ada"
+ ],
+ "nota": "Setiap baris diregang supaya sama lebar; baris 2 huruf jadi tinggi, baris 4 huruf jadi rendah. Tekstur calar dalam huruf dan latar batu gelap. Retakan gelap melintasi huruf dikira tekstur.",
+ "kata": [
+  {
+   "teks": "BE",
+   "kotak": [
+    20.5,
+    6.9,
+    79.2,
+    37.2
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "MORE",
+   "kotak": [
+    20.5,
+    37.8,
+    79.2,
+    50.5
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "DO",
+   "kotak": [
+    20.7,
+    51.3,
+    79.2,
+    79.6
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "MORE",
+   "kotak": [
+    20.8,
+    80.4,
+    79.2,
+    93.0
+   ],
+   "peranan": null,
+   "kelas": null,
+   "auto_baris": true,
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  }
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09 v1.6.",
+ "resipi": {
+  "susunan": "BT",
+  "hiasan": [],
+  "ikon": [],
+  "kesan": [
+   "KSR",
+   "LTR"
+  ],
+  "warna": "W1",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py kamus v1.0)."
+ }
+}

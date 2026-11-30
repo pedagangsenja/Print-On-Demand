@@ -1,0 +1,224 @@
+{
+ "versi": "enjin v1.2-e3",
+ "batch": "v12-k55d-p2",
+ "kod": "K55d",
+ "ayat": "Dreams Work When You Hustle",
+ "rujukan": "IMG_5775",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "ernie",
+   "imej": "K55d_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "work",
+    "when",
+    "you"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK03",
+    "SK04"
+   ],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "8 / 10",
+   "ciri_gagal": [
+    [
+     "kontras_strok",
+     "kontras sederhana",
+     "sekata"
+    ],
+    [
+     "garis_sapuan",
+     "tiada",
+     "ada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "kontras_strok",
+    "teras": false,
+    "dari": "kontras sederhana",
+    "ke": "sekata",
+    "frasa_sasaran": "an even stroke width"
+   },
+   "skor_maklumat": 87.8
+  },
+  {
+   "model": "ernie",
+   "imej": "K55d_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "work",
+    "you"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "11 / 12",
+   "ciri_gagal": [
+    [
+     "saiz_sokongan",
+     "sama besar",
+     "lebih tinggi"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "saiz_sokongan",
+    "teras": false,
+    "dari": "sama besar",
+    "ke": "lebih tinggi",
+    "frasa_sasaran": "very large and taller than the main lines"
+   },
+   "skor_maklumat": 88.7
+  },
+  {
+   "model": "klein3",
+   "imej": "K55d_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "you",
+    "hustle"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "11 / 12",
+   "ciri_gagal": [
+    [
+     "hubungan_baris",
+     "rapat",
+     "bertindih sedikit"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "hubungan_baris",
+    "teras": false,
+    "dari": "rapat",
+    "ke": "bertindih sedikit",
+    "frasa_sasaran": "sit close together and overlap slightly"
+   },
+   "skor_maklumat": 93.1
+  },
+  {
+   "model": "klein3",
+   "imej": "K55d_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "you"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "9 / 12",
+   "ciri_gagal": [
+    [
+     "condong_huruf_sokongan",
+     "sangat condong",
+     "condong"
+    ],
+    [
+     "hubungan_baris",
+     "rapat",
+     "bertindih sedikit"
+    ],
+    [
+     "garis_sapuan",
+     "tiada",
+     "ada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_sokongan",
+    "teras": false,
+    "dari": "sangat condong",
+    "ke": "condong",
+    "frasa_sasaran": "leaning to the right"
+   },
+   "skor_maklumat": 88.5
+  },
+  {
+   "model": "moss",
+   "imej": "K55d_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "you"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "11 / 12",
+   "ciri_gagal": [
+    [
+     "hubungan_baris",
+     "rapat",
+     "bertindih sedikit"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "hubungan_baris",
+    "teras": false,
+    "dari": "rapat",
+    "ke": "bertindih sedikit",
+    "frasa_sasaran": "sit close together and overlap slightly"
+   },
+   "skor_maklumat": 96.7
+  },
+  {
+   "model": "moss",
+   "imej": "K55d_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "work",
+    "when",
+    "you"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "11 / 12",
+   "ciri_gagal": [
+    [
+     "hubungan_baris",
+     "rapat",
+     "bertindih sedikit"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "hubungan_baris",
+    "teras": false,
+    "dari": "rapat",
+    "ke": "bertindih sedikit",
+    "frasa_sasaran": "sit close together and overlap slightly"
+   },
+   "skor_maklumat": 96.5
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "nama_gaya": "Campuran sans tebal + skrip berus + label",
+ "teks_rujukan": [
+  "SUCCESS",
+  "Grows",
+  "WHERE",
+  "Excuses",
+  "END"
+ ],
+ "kelas_huruf": "baris 1 dan 5 sans pekat sempit huruf besar; baris 2 dan 4 skrip berus tebal; baris 3 huruf kecil dalam label",
+ "susunan": "lima baris tengah, blok naik ke kanan, baris bersentuh",
+ "hiasan": [
+  "label segi empat untuk 'WHERE'",
+  "garis percikan di kiri dan kanan",
+  "bayang kelabu dalam skrip"
+ ],
+ "jangan_salin": [
+  "ayat asal",
+  "susun atur tepat",
+  "tandatangan / logo jika ada"
+ ],
+ "nota": "Fail ini kecil (236 x 354 piksel): ukuran kasar.",
+ "kata": [
+  {
+   "teks": "SUCCESS",
+   "kotak": [
+    16,
+    14,
+    86,
+    33
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat sempit",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "melengkung ke atas",
+    "condong": "ricih",
+    "saiz": "mengecil ke kanan",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "Grows",
+   "kotak": [
+    18,
+    29,
+    86,
+    49
+   ],
+   "peranan": "sokongan",
+   "kelas": "skrip berus",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKR"
+   }
+  },
+  {
+   "teks": "WHERE",
+   "kotak": [
+    34,
+    42,
+    74,
+    52
+   ],
+   "peranan": "penyambung",
+   "kelas": "sans dalam label",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "ya"
+   },
+   "resipi": {
+    "huruf": "sn",
+    "bekas": "LBL"
+   }
+  },
+  {
+   "teks": "Excuses",
+   "kotak": [
+    14,
+    49,
+    86,
+    72
+   ],
+   "peranan": "sokongan",
+   "kelas": "skrip berus",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKR"
+   }
+  },
+  {
+   "teks": "END",
+   "kotak": [
+    28,
+    66,
+    76,
+    84
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat sempit",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "ricih",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  }
+ ],
+ "bekas_peranan": {
+  "penyambung": {
+   "bekas": "small solid white rectangular label",
+   "nama": "label",
+   "dalam": "small heavy black sans-serif capitals"
+  }
+ },
+ "blok_mata": {
+  "sisi": {
+   "nama": "sparkle",
+   "frasa": "three short white sparkle strokes"
+  }
+ },
+ "nota_mata_30nov": "30 Nov 2026: label dan garis percikan dimasukkan sebagai medan mata untuk prompt (frasa sama seperti kad tangan K3 yang lulus, versi hitam putih: label putih, huruf hitam).",
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 SELEPAS melihat angka SK09 v1.6 (gambar ini dipakai untuk membina skrip): bukan semakan bebas.",
+ "resipi": {
+  "susunan": "BT",
+  "hiasan": [
+   {
+    "kod": "PRC",
+    "pada": "sisi"
+   }
+  ],
+  "ikon": [],
+  "kesan": [
+   "BYG"
+  ],
+  "warna": "W2",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py kamus v1.0)."
+ }
+}
