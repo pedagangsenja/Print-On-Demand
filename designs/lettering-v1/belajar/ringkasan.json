@@ -1,7 +1,7 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
  "tarikh": "2026-12-01",
- "imej": 854,
+ "imej": 863,
  "suka": 0,
  "tolak": 0,
  "model": {
@@ -153,12 +153,12 @@
    "status": "diuji: K3H, CPU, 3 seed; r2 ketebalan huruf (sleepy-edison, K7M + K8G) + hiasan_tepat (lucid-galileo, K14X) = r3; gabungan belum diuji bersama",
    "ikut_rev": {
     "?": {
-     "imej": 33,
-     "lulus": 0,
-     "pct": 0,
+     "imej": 36,
+     "lulus": 3,
+     "pct": 8,
      "suka": 0,
      "tolak": 0,
-     "design": 17
+     "design": 18
     },
     "am": {
      "imej": 11,
@@ -202,8 +202,8 @@
     "design": 6
    },
    "semua": {
-    "imej": 203,
-    "lulus": 140,
+    "imej": 206,
+    "lulus": 143,
     "pct": 69,
     "suka": 0,
     "tolak": 0,
@@ -257,12 +257,12 @@
    "status": "diuji: K3H, CPU, 3 seed",
    "ikut_rev": {
     "?": {
-     "imej": 30,
-     "lulus": 0,
-     "pct": 0,
+     "imej": 33,
+     "lulus": 3,
+     "pct": 9,
      "suka": 0,
      "tolak": 0,
-     "design": 15
+     "design": 16
     },
     "am": {
      "imej": 15,
@@ -298,9 +298,9 @@
     "design": 40
    },
    "semua": {
-    "imej": 165,
-    "lulus": 116,
-    "pct": 70,
+    "imej": 168,
+    "lulus": 119,
+    "pct": 71,
     "suka": 0,
     "tolak": 0,
     "design": 60
@@ -406,6 +406,14 @@
    "rev": "r2",
    "status": "lulus kelayakan: 9/9 lawan rangka am 6/9, CPU; lesen diterima 27 Nov 2026; r2 hiasan_kedudukan menang K14X",
    "ikut_rev": {
+    "?": {
+     "imej": 3,
+     "lulus": 3,
+     "pct": 100,
+     "suka": 0,
+     "tolak": 0,
+     "design": 1
+    },
     "am": {
      "imej": 9,
      "lulus": 6,
@@ -440,8 +448,8 @@
     "design": 5
    },
    "semua": {
-    "imej": 126,
-    "lulus": 109,
+    "imej": 129,
+    "lulus": 112,
     "pct": 87,
     "suka": 0,
     "tolak": 0,

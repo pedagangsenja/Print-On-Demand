@@ -3674,3 +3674,12 @@
 {"sk": "SK08", "versi": "SK08 v1 (27 Nov 2026)", "imej": "v12-cpu/moss/K3K_s7", "larian": "v12-cpu-sk07", "kad": "K3", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK08", "versi": "SK08 v1 (27 Nov 2026)", "imej": "v12-cpu/zturbo/K3K_s123", "larian": "v12-cpu-sk07", "kad": "K3", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK08", "versi": "SK08 v1 (27 Nov 2026)", "imej": "v12-cpu/zturbo/K3K_s42", "larian": "v12-cpu-sk07", "kad": "K3", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK13", "versi": "SK13 v1.0 (1 Dis 2026)", "imej": "v13-k58b-sk13/ernie_K58x_s123", "larian": "v13-k58b-sk13", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK13", "versi": "SK13 v1.0 (1 Dis 2026)", "imej": "v13-k58b-sk13/ernie_K58x_s42", "larian": "v13-k58b-sk13", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['work'], tambahan [] (semak mata)"]}
+{"sk": "SK13", "versi": "SK13 v1.0 (1 Dis 2026)", "imej": "v13-k58b-sk13/ernie_K58x_s7", "larian": "v13-k58b-sk13", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['work'], tambahan [] (semak mata)"]}
+{"sk": "SK13", "versi": "SK13 v1.0 (1 Dis 2026)", "imej": "v13-k58b-sk13/klein3_K58x_s123", "larian": "v13-k58b-sk13", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK13", "versi": "SK13 v1.0 (1 Dis 2026)", "imej": "v13-k58b-sk13/klein3_K58x_s42", "larian": "v13-k58b-sk13", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK13", "versi": "SK13 v1.0 (1 Dis 2026)", "imej": "v13-k58b-sk13/klein3_K58x_s7", "larian": "v13-k58b-sk13", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK13", "versi": "SK13 v1.0 (1 Dis 2026)", "imej": "v13-k58b-sk13/moss_K58x_s123", "larian": "v13-k58b-sk13", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['talk'], tambahan [] (semak mata)"]}
+{"sk": "SK13", "versi": "SK13 v1.0 (1 Dis 2026)", "imej": "v13-k58b-sk13/moss_K58x_s42", "larian": "v13-k58b-sk13", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['work'], tambahan [] (semak mata)"]}
+{"sk": "SK13", "versi": "SK13 v1.0 (1 Dis 2026)", "imej": "v13-k58b-sk13/moss_K58x_s7", "larian": "v13-k58b-sk13", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['work'], tambahan [] (semak mata)"]}

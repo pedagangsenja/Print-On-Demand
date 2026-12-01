@@ -202,5 +202,22 @@
   "tindakan": "Tiada tindakan: tiada cacat berulang",
   "ubahan_dicuba": 0,
   "tarikh": "2026-12-01"
+ },
+ {
+  "sk": "SK13",
+  "nama": "stensil",
+  "langkah": "6",
+  "versi": "SK13 v1.0 (1 Dis 2026)",
+  "imej": 9,
+  "lulus": 9,
+  "cacat_sk": 0,
+  "input_rosak": 0,
+  "belum_semak": 0,
+  "tolak": 0,
+  "suka": 0,
+  "cacat_berulang": "-",
+  "tindakan": "Tiada tindakan: tiada cacat berulang",
+  "ubahan_dicuba": 0,
+  "tarikh": "2026-12-01"
  }
 ]

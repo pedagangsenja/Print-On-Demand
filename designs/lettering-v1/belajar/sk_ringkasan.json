@@ -1,8 +1,8 @@
 {
  "versi": "s1 (27 Nov 2026)",
  "tarikh": "2026-12-01",
- "baris": 3676,
- "imej": 533,
+ "baris": 3685,
+ "imej": 542,
  "kad_dipakai": [
   "K10",
   "K11",
@@ -638,6 +638,40 @@
    "semasa": {
     "imej": 0,
     "lulus": 0,
+    "cacat": 0,
+    "input_rosak": 0,
+    "belum": 0,
+    "tolak": 0
+   },
+   "berulang": [],
+   "calon": [],
+   "ubahan_dicuba": 0,
+   "tindakan": [
+    {
+     "jenis": "tiada",
+     "teks": "Tiada tindakan: tiada cacat berulang"
+    }
+   ]
+  },
+  "SK13": {
+   "sk": "SK13",
+   "nama": "stensil",
+   "fail": "SK13_stensil.py",
+   "langkah": "6",
+   "versi": "SK13 v1.0 (1 Dis 2026)",
+   "ikut_versi": {
+    "SK13 v1.0 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    }
+   },
+   "semasa": {
+    "imej": 9,
+    "lulus": 9,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
