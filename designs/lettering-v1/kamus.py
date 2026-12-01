@@ -30,7 +30,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSI = "kamus v1.3"  # v1.3 (1 Dis 2026, gabungan cawangan): laluan "tekstur" (KSR + 5 kod tekstur -> SK13 + SK06; dahulu "v1.1" sesi cuba-buat-guna) + STN, TSB, TTS laluan skrip SK15 (dahulu "v1.1 / v1.2" sesi charming-pascal). TSB = tepi semburan (dahulu SMB dalam sesi charming-pascal; SMB kekal = bintik semburan halus, tekstur). LK prompt + SK16, TR skrip SK14
+VERSI = "kamus v1.4"  # v1.4 (1 Dis 2026): + 15 kod daripada ujian liputan (LGK, SLK, TGK, RBA, PNL, BKS, KBL, PTK, JLR, GTK, EKB, TKC, LCR, FTO; lihat decode/liputan/). v1.3: v1.3 (1 Dis 2026, gabungan cawangan): laluan "tekstur" (KSR + 5 kod tekstur -> SK13 + SK06; dahulu "v1.1" sesi cuba-buat-guna) + STN, TSB, TTS laluan skrip SK15 (dahulu "v1.1 / v1.2" sesi charming-pascal). TSB = tepi semburan (dahulu SMB dalam sesi charming-pascal; SMB kekal = bintik semburan halus, tekstur). LK prompt + SK16, TR skrip SK14
 MODEL = ("moss", "ernie", "klein3", "zturbo", "klein4b")
 
 # (kumpulan, kod, nama, frasa, laluan, cari, kelas SK11 / catatan)
@@ -42,6 +42,9 @@ _E = [
     ("susunan", "IT", "ikon di tengah, teks di sekeliling", None, "luar", None, "ikon di luar skop"),
     ("susunan", "IA", "ikon di atas, teks di bawah", None, "luar", None, "ikon di luar skop"),
     ("susunan", "LN", "lencana / perisai / bulatan", None, "luar", None, "teks ikut bulatan belum disokong"),
+    # v1.4 (1 Dis 2026, ujian liputan 39 gambar upload): kod baharu supaya decode boleh MENCATAT ciri ini; laluan belum dibina.
+    ("susunan", "LGK", "teks mengikut bulatan (melingkar di atas dan di bawah)", "text set on a circular path around the center", "belum", r"circular path", "v1.4: IMG_5846"),
+    ("susunan", "SLK", "baris saling mengisi: huruf diherot / dibesarkan mengisi satu bentuk padat (interlock, warp)", "words interlock tightly, letters stretched and squeezed to fill one compact shape", "belum", r"interlock", "v1.4: IMG_5739, IMG_5745, IMG_5762, IMG_5727"),
     # ---- jenis huruf (kelas = teks yang difahami SK11._nama)
     ("huruf", "SP", "sans pekat / padat", "heavy sans-serif capitals", "prompt", r"sans-serif", "sans pekat"),
     ("huruf", "SPS", "sans pekat sempit (condensed, cth. poster blok sama lebar)", "heavy condensed sans-serif capitals", "anggaran",
@@ -74,6 +77,7 @@ _E = [
     ("rawatan", "TS", "garis dasar tidak sekata (melantun)", "bouncy uneven baseline", "prompt", r"bouncy|uneven baseline", None),
     ("rawatan", "IT", "huruf italik (condong ke kanan)", "leaning to the right", "prompt", r"leaning|slanted|italic", None),
     ("rawatan", "STN", "huruf stensil (celah jambatan memecah huruf)", "stencil-cut capitals with thin gaps (bridges) splitting each letter", "skrip", r"stencil", "v1.1: IMG_5891; frasa 'stencil' tidak muncul pada K58v 0/9 (MOSS, ERNIE, Klein3); dibuat SK15 v1.0 (langkah 6)"),
+    ("rawatan", "TGK", "kata diputar menegak (dibaca ke atas)", "rotated vertically, reading upward", "belum", r"rotated vertically", "v1.4: IMG_5739"),
     # ---- bekas (kata di dalam bentuk)
     ("bekas", "LBL", "label pejal segi empat kecil", "small solid white rectangular label", "prompt", r"rectangular label", "label"),
     ("bekas", "KTK", "kotak pejal", "solid white rectangular box", "prompt", r"solid white (rectangular )?box|full-width solid white box", "box"),
@@ -82,6 +86,10 @@ _E = [
     ("bekas", "RBL", "reben / label melengkung", "curved white banner", "belum", r"curved (white )?banner", "banner"),
     ("bekas", "KTG", "kotak garis luar", "thin outlined box", "belum", r"outlined box", "box"),
     ("bekas", "PIL", "pil (hujung bulat)", "solid white pill-shaped label", "belum", r"pill", "label"),
+    ("bekas", "RBA", "reben / kotak berbentuk anak panah atau bucu serong", "arrow-shaped solid banner", "belum", r"arrow-shaped", "v1.4: IMG_5755, IMG_5786"),
+    ("bekas", "PNL", "panel pejal di belakang SELURUH blok", "the whole block sits on one solid rectangular panel", "belum", r"rectangular panel", "v1.4: IMG_5793"),
+    ("bekas", "BKS", "bingkai garis tebal mengelilingi blok (penuh atau separa)", "a thick line frame around the block", "belum", r"line frame", "v1.4: IMG_5743"),
+    ("bekas", "KBL", "kontur tebal mengelilingi seluruh blok (gaya pelekat)", "one thick outline wrapping the whole lettering block like a sticker", "belum", r"like a sticker", "v1.4: IMG_5745"),
     # ---- hiasan
     ("hiasan", "PRC", "garis percikan / kilau pendek di sisi", "three short white sparkle strokes", "prompt", r"sparkle strokes|burst strokes", "sisi"),
     ("hiasan", "SNR", "sinar / sunburst", "a fan of short white sunburst rays", "prompt", r"sunburst", "atas"),
@@ -95,6 +103,11 @@ _E = [
     ("hiasan", "CVR", "chevron / anak panah", "small white chevrons", "belum", r"chevron", "sisi"),
     ("hiasan", "FLR", "flourish berhias", "a symmetrical Victorian flourish ornament", "prompt", r"flourish", "atas"),
     ("hiasan", "TTS", "titisan cat menitis di bawah huruf", "small paint drips running down from the bottom of some letters", "skrip", r"drips?", "bawah; dibuat SK15 v1.0 (langkah 6) kerana prompt gagal 18/18"),
+    ("hiasan", "PTK", "tanda petik besar", "two oversized quotation marks", "belum", r"quotation marks", "v1.4: IMG_5755"),
+    ("hiasan", "JLR", "jalur serong (hazard)", "short diagonal hazard stripes", "belum", r"hazard stripes", "v1.4: IMG_5789"),
+    ("hiasan", "GTK", "grid titik (halftone)", "a small grid of dots", "belum", r"grid of dots", "v1.4: IMG_5786"),
+    ("hiasan", "EKB", "garis / ekor belon ucapan", "a speech-bubble tail line", "belum", r"speech-bubble", "v1.4: IMG_5789"),
+    ("hiasan", "TKC", "teks kecil tambahan berbilang baris (tagline / perenggan)", "a small tagline in plain capitals", "belum", r"tagline", "v1.4: IMG_5786, IMG_5727, IMG_5751"),
     # ---- ikon
     ("ikon", "IKN", "ikon / ilustrasi", None, "luar", None, "Design v1.3 lettering sahaja"),
     ("ikon", "IGH", "ikon mengganti huruf atau titik huruf", None, "luar", None, "Design v1.3 lettering sahaja"),
@@ -111,6 +124,8 @@ _E = [
     ("kesan", "BYG", "bayang (dalam huruf atau di bawah)", None, "luar", None, "bayang: workflow Warna v1 (SK08)"),
     ("kesan", "GRD", "gradien warna dalam huruf", None, "luar", None, "warna: workflow Warna v1"),
     ("kesan", "LTR", "latar bertekstur / bergambar", None, "luar", None, "v1.3 latar hitam rata"),
+    ("kesan", "LCR", "latar cerah, dakwat gelap (polariti songsang)", None, "luar", None, "v1.4: v1.3 menjana putih atas hitam; songsang = workflow Warna v1. IMG_5743, 5745, 5755, 5762, 5786, 5791"),
+    ("kesan", "FTO", "gambar ialah FOTO poster (bingkai, meja, perspektif), bukan fail rata", None, "luar", None, "v1.4: potong dahulu sebelum decode; ukuran tekstur dan tepi tidak boleh dipercayai. IMG_5727, IMG_5764"),
     ("warna", "W1", "satu warna dakwat", None, "prompt", r".", "v1.3 hitam putih"),
     ("warna", "W2", "dua warna dakwat atau lebih (peranan warna)", None, "luar", None, "warna: workflow Warna v1 (SK07)"),
 ]

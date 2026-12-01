@@ -1,0 +1,186 @@
+{
+ "versi": "kod kasar 1 Dis 2026",
+ "sumber": "mata Claude daripada helaian 4 gambar (bukan zum, bukan borang penuh); kata mana memakai kod tidak dicatat",
+ "gambar": {
+  "IMG_5727": [
+   "susunan:SLK",
+   "huruf:WST",
+   "huruf:sn",
+   "rawatan:LK",
+   "rawatan:LKB",
+   "bekas:RBL",
+   "hiasan:FLR",
+   "hiasan:TTK",
+   "hiasan:TKC",
+   "ikon:IKN",
+   "kesan:LTR",
+   "kesan:FTO",
+   "warna:W1"
+  ],
+  "IMG_5764": [
+   "susunan:SLK",
+   "huruf:WST",
+   "huruf:sn",
+   "rawatan:LK",
+   "rawatan:LKB",
+   "bekas:RBL",
+   "hiasan:FLR",
+   "hiasan:TTK",
+   "hiasan:TKC",
+   "ikon:IKN",
+   "kesan:LTR",
+   "kesan:FTO",
+   "warna:W1"
+  ],
+  "IMG_5739": [
+   "susunan:SLK",
+   "huruf:HT",
+   "huruf:SLB",
+   "rawatan:TS",
+   "rawatan:TGK",
+   "hiasan:GRB",
+   "kesan:KSR",
+   "warna:W2"
+  ],
+  "IMG_5743": [
+   "susunan:BT",
+   "huruf:HT",
+   "rawatan:PT",
+   "bekas:BKS",
+   "hiasan:CVR",
+   "kesan:KSR",
+   "kesan:LCR",
+   "kesan:LTR",
+   "warna:W1"
+  ],
+  "IMG_5745": [
+   "susunan:SLK",
+   "huruf:GMK",
+   "rawatan:TS",
+   "bekas:KBL",
+   "hiasan:TTK",
+   "kesan:BYG",
+   "kesan:LCR",
+   "kesan:LTR",
+   "warna:W2"
+  ],
+  "IMG_5751": [
+   "susunan:BT",
+   "huruf:BC",
+   "huruf:SKR",
+   "huruf:sn",
+   "rawatan:PT",
+   "bekas:PIL",
+   "hiasan:BTG",
+   "hiasan:CVR",
+   "hiasan:HTI",
+   "hiasan:PRC",
+   "hiasan:GRB",
+   "hiasan:TKC",
+   "ikon:IKN",
+   "kesan:KPR",
+   "warna:W2"
+  ],
+  "IMG_5755": [
+   "susunan:BT",
+   "huruf:SPS",
+   "bekas:SPB",
+   "bekas:RBA",
+   "hiasan:PTK",
+   "kesan:KSR",
+   "kesan:LCR",
+   "kesan:LTR",
+   "warna:W2"
+  ],
+  "IMG_5762": [
+   "susunan:SLK",
+   "huruf:HT",
+   "rawatan:TS",
+   "hiasan:PRC",
+   "hiasan:SWS",
+   "kesan:RATA",
+   "kesan:LCR",
+   "warna:W1"
+  ],
+  "IMG_5777": [
+   "susunan:BT",
+   "huruf:SPS",
+   "rawatan:PT",
+   "kesan:LSH",
+   "warna:W2"
+  ],
+  "IMG_5786": [
+   "susunan:BT",
+   "huruf:SPS",
+   "huruf:SP",
+   "huruf:sn",
+   "bekas:RBA",
+   "bekas:KTK",
+   "hiasan:GRS",
+   "hiasan:BTG",
+   "hiasan:CVR",
+   "hiasan:GTK",
+   "hiasan:GRB",
+   "hiasan:TKC",
+   "kesan:LCR",
+   "kesan:LTR",
+   "warna:W2"
+  ],
+  "IMG_5789": [
+   "susunan:BT",
+   "huruf:SPS",
+   "huruf:sn",
+   "bekas:KTK",
+   "hiasan:JLR",
+   "hiasan:EKB",
+   "hiasan:GRS",
+   "kesan:LSH",
+   "warna:W2"
+  ],
+  "IMG_5791": [
+   "susunan:BT",
+   "huruf:SL",
+   "kesan:SMB",
+   "kesan:LCR",
+   "warna:W1"
+  ],
+  "IMG_5792": [
+   "susunan:BT",
+   "huruf:SP",
+   "bekas:KTK",
+   "kesan:KSR",
+   "warna:W2"
+  ],
+  "IMG_5793": [
+   "susunan:BT",
+   "huruf:SPS",
+   "bekas:PNL",
+   "kesan:CLR",
+   "kesan:LTR",
+   "warna:W1"
+  ],
+  "IMG_5817": [
+   "susunan:BT",
+   "huruf:SL",
+   "kesan:RATA",
+   "warna:W2"
+  ],
+  "IMG_5846": [
+   "susunan:LGK",
+   "huruf:SKT",
+   "huruf:sn",
+   "hiasan:BTG",
+   "hiasan:HTI",
+   "kesan:RATA",
+   "warna:W1"
+  ],
+  "IMG_5852": [
+   "susunan:SD",
+   "huruf:SKT",
+   "rawatan:PT",
+   "hiasan:SWS",
+   "kesan:RATA",
+   "warna:W1"
+  ]
+ }
+}
