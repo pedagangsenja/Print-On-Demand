@@ -20,6 +20,12 @@
    "sebab": "Pengguna 1 Dis 2026: ya, terima tanpa hujung label serong",
    "nama": "hujung label dipotong serong (bukan segi empat tepat)",
    "status": "tiada kod kamus: tiada frasa prompt dan tiada skrip"
+  },
+  "RBL": {
+   "tarikh": "2026-12-01 14:30",
+   "sebab": "Pengguna 1 Dis 2026: ya, tukar frasa label kepada reben melengkung DAN UJI (frasa belum teruji; batch seterusnya = ujian frasa ini, bukan terima tanpa ciri)",
+   "nama": "reben / label melengkung",
+   "status": "moss: belum; ernie: belum; klein3: belum"
   }
  }
 }
