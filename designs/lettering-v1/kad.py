@@ -133,6 +133,13 @@ AYAT = {
     # Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
     "x": dict(nama="pendek", laluan=1, ayat="Less Talk More Work Do It Daily",
               baris=[("Less", "utama"), ("Talk", "utama"), ("More", "utama"), ("Work", "utama"), ("Do It Daily", "penyambung")]),
+    # 1 Dis 2026: Design v1.3 pada K58 (stensil semburan; upload pengguna IMG_5911/5898/5895/5896, siri sama IMG_5891),
+    # ayat dipilih Claude atas arahan pengguna ("kamu sendiri tentukan"). Nada pengakuan + noktah seperti rujukan;
+    # 5 perkataan (tiada perkataan 6+ huruf), tiada ulangan. Tanpa tagline: pembina laluan 1 melukisnya sebesar baris
+    # utama (v13-k58b), dan teks jenama rujukan tidak disalin.
+    # Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
+    "o": dict(nama="pendek", laluan=1, ayat="I Chose Peace Over Noise.",
+              baris=[("I Chose", "utama"), ("Peace Over", "utama"), ("Noise.", "utama")]),
 }
 
 # Langkah 1: Kad Gaya. huruf[peranan] = (kes, frasa bentuk huruf, nama warna untuk prompt)
