@@ -87,7 +87,7 @@
   "latar_warna": "solid black",
   "latar_isi": null,
   "tepi": "smooth clean edges",
-  "bentuk": "one tight block",
+  "bentuk": "one tight, wide rectangular block",
   "condong": null,
   "sentuh": "sit close together and overlap slightly",
   "margin": "wide empty black margins",
@@ -307,6 +307,7 @@
   "1 Dis 2026 ujian v13-k55r-23 (keputusan pengguna): huruf utama + 'sharp-cornered' (SUCCESS bersudut tajam; MOSS / Klein3 membuat STRONG bersudut bulat) dan kanvas 768x1152 (2:3 ikut upload); 5b v1.7 dengan SK13. Dua ubahan serentak atas arahan pengguna (bukan satu ubahan 3.15).",
   "1 Dis 2026: rujukan tirus baris pertama -27.7 (SK14) ditambah; 5b v1.8 menskala baris pertama ke sasaran ini sebelum SK13. Frasa TR ternyata berkesan pada ERNIE (v13-k55r-lk tirus -10 hingga -26, tanpa frasa kira-kira 0) tetapi tidak pada MOSS / Klein3 (-4 hingga +3).",
   "1 Dis 2026 v13-k55r-23 (kanvas 2:3 + 'sharp-cornered' + 5b v1.8): ejaan 9/9; lengkung 5.9-6.4, tirus -27 hingga -28 pada 8/9 (Klein3 s123 -11); sudut tajam jelas pada ERNIE 3/3 sahaja; blok teks lebih sempit daripada rujukan.",
-  "1 Dis 2026: SK02 v1.2 'sisi diutamakan' (keputusan pengguna: blok sama lebar dengan rujukan): tepi sisi 13.1, atas/bawah 15.5 dengan lantai 7.0, had 1.0."
+  "1 Dis 2026: SK02 v1.2 'sisi diutamakan' (keputusan pengguna: blok sama lebar dengan rujukan): tepi sisi 13.1, atas/bawah 15.5 dengan lantai 7.0, had 1.0.",
+  "1 Dis 2026 ujian v13-k55r-sg (keputusan pengguna, SATU ubahan): blok.bentuk 'one tight block' -> 'one tight, wide rectangular block' supaya blok ERNIE kurang bujur / sempit (QC B bentuk_blok bujur 3/3 ERNIE pada v13-k55r-23). Diisi tangan; decode semula akan menulis semula medan ini."
  ]
 }
