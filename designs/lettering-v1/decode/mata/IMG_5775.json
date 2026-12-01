@@ -39,7 +39,7 @@
     "bekas": "tidak"
    },
    "resipi": {
-    "huruf": "SP"
+    "huruf": "SPS"
    }
   },
   {
@@ -82,7 +82,7 @@
    },
    "resipi": {
     "huruf": "sn",
-    "bekas": "LBL"
+    "bekas": "RBL"
    },
    "putusan": {
     "garis_dasar": "lurus",
@@ -167,10 +167,8 @@
    "potongan": 6,
    "besar": "10x",
    "catatan": "Gambar asal 236x354 px: zum hanya membesarkan piksel, butiran halus tidak bertambah (had). Dilihat: (1) SUCCESS kuning, sans pekat SEMPIT, melengkung ke atas dan mengecil ke kanan, tepi bersih, tiada tekstur; (2) Grows dan Excuses skrip berus putih dengan bayang kelabu DI DALAM strok (dua tona), tepi bersih; (3) WHERE huruf hitam dalam label kuning: tepi atas dan bawah label MELENGKUNG (reben), hujung kiri dan kanan dipotong serong; keputusan 30 Nov 'lurus' dibuat sebelum zum; (4) garis percikan kuning: 5 di kiri Grows, 2 di kanan WHERE; (5) END kuning, sans pekat lebar biasa (lebih lebar daripada SUCCESS), naik ke kanan, ricih; (6) latar hitam rata, tiada tekstur, tiada ikon, tiada font ketiga.",
-   "beza_dengan_resipi": [
-    "SUCCESS: resipi SP, zum nampak SPS (sempit)",
-    "WHERE: resipi LBL (segi empat), zum nampak RBL (reben melengkung)"
-   ]
+   "beza_dengan_resipi": [],
+   "pembetulan": "1 Dis 2026 (keputusan pengguna selepas zum): SUCCESS SP -> SPS (sans pekat sempit); WHERE LBL -> RBL (reben melengkung)."
   },
   "tiada_kod": [
    "hujung label dipotong serong (bukan segi empat tepat)"
