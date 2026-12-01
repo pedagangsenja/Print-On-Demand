@@ -1,0 +1,129 @@
+{
+ "nama_gaya": "Huruf tangan cop kering dalam bingkai kurungan tebal terbuka + anak panah (hijau tua atas biru air)",
+ "teks_rujukan": [
+  "LiFE",
+  "is",
+  "RAD!"
+ ],
+ "kelas_huruf": "SATU keluarga: huruf besar lukisan tangan tebal padat bertepi tidak sekata (i kecil bertitik bulat), tekstur cop kering lusuh berbintik dalam strok; 'is' kecil huruf kecil tebal yang sama.",
+ "susunan": "dua kata utama bertindan rapat (LiFE atas, RAD! bawah) dalam satu blok tegak; kata kecil 'is' di kanan, di hujung anak panah pendek antara dua baris; bingkai kurungan tebal terbuka (garis atas + sisi kanan atas, garis bawah + sisi kiri bawah) mengelilingi blok, bingkai condong sedikit",
+ "hiasan": [
+  "bingkai kurungan tebal kasar terbuka di atas dan di bawah blok",
+  "anak panah pendek lukisan tangan menunjuk ke kata kecil"
+ ],
+ "jangan_salin": [
+  "ayat Life is Rad!",
+  "susun atur tepat rujukan"
+ ],
+ "nota": "Gambar 800 x 800 piksel, dakwat hijau tua #043e3f atas latar biru air pucat #ccfcfe. Rujukan gaya sahaja; design orang lain. Design v1.3 = hitam putih (putih atas hitam ikut kad K33).",
+ "blok_mata": {
+  "medium": "stamped typography poster",
+  "hiasan": "A short hand-drawn arrow points to the small word.",
+  "hiasan_kotak": [
+   {
+    "pada": "atas",
+    "nama": "bracket",
+    "frasa": "a thick rough hand-drawn bracket stroke",
+    "ayat": "A thick rough hand-drawn bracket stroke runs along the top of the block"
+   },
+   {
+    "pada": "bawah",
+    "nama": "bracket",
+    "frasa": "a thick rough hand-drawn bracket stroke",
+    "ayat": "A matching bracket stroke runs along the bottom of the block"
+   }
+  ]
+ },
+ "borang_mata": "Borang mata diisi Claude 1 Dis 2026 daripada gambar borang (enjin.py borang), SEBELUM decode SK09 v1.6. Blok_mata (bingkai, anak panah) disalin daripada kad K33 yang lulus QC A 14/15.",
+ "resipi": {
+  "susunan": "BT",
+  "hiasan": [
+   {
+    "kod": "CVR",
+    "pada": "antara baris"
+   }
+  ],
+  "ikon": [],
+  "kesan": [
+   "TPK",
+   "KSR"
+  ],
+  "warna": "W1",
+  "_sumber": "Resipi diisi Claude dengan mata, 1 Dis 2026. Bingkai kurungan tebal terbuka: tiada kod kamus padan (GRS = rule nipis, HILANG); dibawa melalui blok_mata.hiasan_kotak (frasa K33 'bracket stroke', lulus QC A 14/15). CVR = anak panah pendek (belum). KSR = tekstur cop kering (luar: SK06)."
+ },
+ "kata": [
+  {
+   "teks": "LIFE",
+   "kotak": [
+    28,
+    21,
+    69,
+    49
+   ],
+   "peranan": "utama",
+   "kelas": "huruf tangan tebal",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "HT"
+   },
+   "putusan": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): pada mata kaki L, F, E sebaris; skrip terkeliru oleh anak panah dan titik i di bawah / atas kata (lihat semak/IMG_5743.jpg)."
+   }
+  },
+  {
+   "teks": "IS",
+   "kotak": [
+    57,
+    48,
+    68,
+    56
+   ],
+   "peranan": "penyambung",
+   "kelas": "huruf tangan tebal kecil",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "tidak pasti",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "HT"
+   }
+  },
+  {
+   "teks": "RAD!",
+   "kotak": [
+    24,
+    54,
+    75,
+    77
+   ],
+   "peranan": "utama",
+   "kelas": "huruf tangan tebal",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "tidak sekata",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "HT"
+   },
+   "putusan": {
+    "garis_dasar": "lurus",
+    "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): ikut skrip (kaki R, A, D sebaris; hanya '!' sedikit tinggi)."
+   }
+  }
+ ]
+}

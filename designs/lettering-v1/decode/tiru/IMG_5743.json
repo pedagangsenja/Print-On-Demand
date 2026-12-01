@@ -1,0 +1,145 @@
+{
+ "versi": "kamus v1.2",
+ "model": [
+  "moss",
+  "ernie",
+  "klein3"
+ ],
+ "ringkas": {
+  "moss": {
+   "boleh": 4,
+   "anggaran": 0,
+   "tidak": 2,
+   "jumlah": 6
+  },
+  "ernie": {
+   "boleh": 4,
+   "anggaran": 0,
+   "tidak": 2,
+   "jumlah": 6
+  },
+  "klein3": {
+   "boleh": 4,
+   "anggaran": 0,
+   "tidak": 2,
+   "jumlah": 6
+  }
+ },
+ "item": [
+  {
+   "kumpulan": "susunan",
+   "kod": "BT",
+   "nama": "baris bertindan dalam satu blok",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "61 / 76 imej lulus",
+    "ernie": "90 / 111 imej lulus",
+    "klein3": "70 / 76 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "HT",
+   "nama": "huruf lukisan tangan",
+   "pada": [
+    "LIFE",
+    "IS",
+    "RAD!"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "13 / 22 imej lulus",
+    "ernie": "22 / 25 imej lulus",
+    "klein3": "18 / 22 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "CVR",
+   "nama": "chevron / anak panah",
+   "pada": [
+    "antara baris"
+   ],
+   "laluan": "belum",
+   "sampai_draf": null,
+   "status": {
+    "moss": "belum",
+    "ernie": "belum",
+    "klein3": "belum"
+   },
+   "bukti": {
+    "moss": "sisi",
+    "ernie": "sisi",
+    "klein3": "sisi"
+   }
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "TPK",
+   "nama": "tepi huruf kasar (berus kering)",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "30 / 37 imej lulus",
+    "ernie": "44 / 47 imej lulus",
+    "klein3": "33 / 37 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "KSR",
+   "nama": "tekstur kasar / grunge dalam huruf",
+   "pada": [],
+   "laluan": "luar",
+   "sampai_draf": null,
+   "status": {
+    "moss": "luar skop",
+    "ernie": "luar skop",
+    "klein3": "luar skop"
+   },
+   "bukti": {
+    "moss": "tekstur: workflow Cetak v1 (SK06)",
+    "ernie": "tekstur: workflow Cetak v1 (SK06)",
+    "klein3": "tekstur: workflow Cetak v1 (SK06)"
+   }
+  },
+  {
+   "kumpulan": "warna",
+   "kod": "W1",
+   "nama": "satu warna dakwat",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "105 / 120 imej lulus",
+    "ernie": "136 / 161 imej lulus",
+    "klein3": "112 / 129 imej lulus"
+   }
+  }
+ ],
+ "nota": "boleh = teruji atau dibuat skrip 5b; anggaran = masuk prompt sebagai frasa lebih umum; tidak = belum diuji, lemah, belum ada laluan, hilang, atau di luar skop v1.3. Bukti = imej kad yang mengandungi frasa itu lulus QC A, bukan ujian khusus ciri itu: bukti lemah."
+}

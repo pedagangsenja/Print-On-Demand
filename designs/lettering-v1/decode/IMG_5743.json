@@ -1,0 +1,677 @@
+{
+ "versi": "SK09 v1.6",
+ "fail": "IMG_5743.jpeg",
+ "sha1": "8945b646a573",
+ "tarikh": "2026-12-01",
+ "sumber_medan": "diukur skrip (kecuali kumpulan 'mata' = mata Claude)",
+ "kanvas": {
+  "w": 800,
+  "h": 800,
+  "nisbah": 1.0
+ },
+ "amaran": [
+  "hanya 1 baris dikesan pada blok tinggi: baris mungkin bertindih dan tergabung",
+  "lettering bertaut: medan 'baris' hanya anggaran; guna kumpulan 'seluruh' dan medan 'mata'"
+ ],
+ "susunan": {
+  "condong_darjah": 4.8,
+  "jenis_condong": "putar (tilt)",
+  "strok_tegak_asal_darjah": -5.5,
+  "kotak_blok": [
+   185,
+   118,
+   599,
+   674
+  ],
+  "tepi_pct": {
+   "kiri": 23.1,
+   "kanan": 25.1,
+   "atas": 14.8,
+   "bawah": 15.8
+  },
+  "tepi_min_pct": 14.8,
+  "pusat_dx_pct": -1.0,
+  "pusat_dy_pct": -0.5,
+  "nisbah_blok": 0.745,
+  "liputan_dakwat_pct": 20.4,
+  "isian_blok_pct": 56.8,
+  "jenis_susunan": "lettering bertaut",
+  "bil_baris": 1,
+  "penjajaran": "satu baris",
+  "serakan_penjajaran_pct": null,
+  "sela_baris_pct": [],
+  "hierarki_nisbah": 1.0,
+  "baris_tertinggi": 1,
+  "ambang_dakwat": 20.4
+ },
+ "seluruh": {
+  "tebal_strok_px": 38.0,
+  "kontras_strok": 1.25,
+  "strok_nipis_pct": 7.1,
+  "condong_huruf_darjah": 1.5,
+  "komponen": 15,
+  "komponen_kecil": 0,
+  "kongsi_komponen_terbesar": 0.23,
+  "gelung": 3,
+  "bentuk_blok": "segi empat",
+  "hull_per_kotak": 0.92,
+  "kepadatan_blok_pct": 63.0,
+  "tepi_kasar_pct": 235.1,
+  "bil_huruf": 9,
+  "indeks_tebal": 0.315,
+  "gelung_setiap_huruf": 0.33
+ },
+ "kata": [
+  {
+   "teks": "LIFE",
+   "peranan": "utama",
+   "kelas_mata": "huruf tangan tebal",
+   "kotak": [
+    28,
+    21,
+    69,
+    49
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "putusan": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): pada mata kaki L, F, E sebaris; skrip terkeliru oleh anak panah dan titik i di bawah / atas kata (lihat semak/IMG_5743.jpg)."
+   },
+   "tinggi_pct": 38.2,
+   "tinggi_px": 201,
+   "lebar_px": 309,
+   "indeks_tebal": 0.433,
+   "tebal_strok_pct": 19.9,
+   "kontras_strok": 3.57,
+   "condong_huruf_darjah": 2.5,
+   "condong_asal_darjah": -1.5,
+   "bersambung": false,
+   "lebar_setiap_huruf": 0.38,
+   "tepi_kasar_pct": 346.4,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "huruf",
+    "n_titik": 3,
+    "tinggi_huruf_px": 196.0,
+    "sudut_dasar_darjah": 11.0,
+    "lengkung_dasar_pct": -10.1,
+    "sisa_lurus_pct": 1.7,
+    "sisa_lengkung_pct": 0.0,
+    "garis_dasar": "melengkung ke bawah",
+    "sudut_atas_darjah": 5.3,
+    "lengkung_atas_pct": -0.0,
+    "garis_atas": "lurus",
+    "sudut_tengah_darjah": 8.2,
+    "tirus_pct": -18.8,
+    "saiz_huruf": "mengecil ke kanan",
+    "keyakinan": "sederhana",
+    "sebab": "3 titik sahaja: lengkung tidak boleh dibezakan daripada hingar",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "ricih (skew)"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "IS",
+   "peranan": "penyambung",
+   "kelas_mata": "huruf tangan tebal kecil",
+   "kotak": [
+    57,
+    48,
+    68,
+    56
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "tidak pasti",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "tinggi_pct": 13.1,
+   "tinggi_px": 69,
+   "lebar_px": 78,
+   "indeks_tebal": 0.681,
+   "tebal_strok_pct": 39.7,
+   "kontras_strok": 2.5,
+   "condong_huruf_darjah": 1.5,
+   "condong_asal_darjah": -5.5,
+   "bersambung": false,
+   "lebar_setiap_huruf": 0.57,
+   "tepi_kasar_pct": 136.2,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "terlalu pendek",
+    "garis_dasar": "tidak diukur",
+    "keyakinan": "tiada",
+    "sebab": "kata 1-2 huruf: garis dasar tidak boleh diukur",
+    "bekas_skrip": false,
+    "sudut_kasar_darjah": -31.5
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": null,
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "RAD!",
+   "peranan": "utama",
+   "kelas_mata": "huruf tangan tebal",
+   "kotak": [
+    24,
+    54,
+    75,
+    77
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "tidak sekata",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "putusan": {
+    "garis_dasar": "lurus",
+    "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): ikut skrip (kaki R, A, D sebaris; hanya '!' sedikit tinggi)."
+   },
+   "tinggi_pct": 38.2,
+   "tinggi_px": 201,
+   "lebar_px": 393,
+   "indeks_tebal": 0.289,
+   "tebal_strok_pct": 16.9,
+   "kontras_strok": 2.91,
+   "condong_huruf_darjah": -11.5,
+   "condong_asal_darjah": -7.0,
+   "bersambung": false,
+   "lebar_setiap_huruf": 0.65,
+   "tepi_kasar_pct": 222.5,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "huruf",
+    "n_titik": 4,
+    "tinggi_huruf_px": 179.0,
+    "sudut_dasar_darjah": 0.8,
+    "lengkung_dasar_pct": -9.2,
+    "sisa_lurus_pct": 0.6,
+    "sisa_lengkung_pct": 0.6,
+    "garis_dasar": "lurus",
+    "sudut_atas_darjah": -1.8,
+    "lengkung_atas_pct": 3.9,
+    "garis_atas": "lurus",
+    "sudut_tengah_darjah": -0.5,
+    "tirus_pct": -10.6,
+    "saiz_huruf": "sama",
+    "keyakinan": "sederhana",
+    "sebab": "3 titik sahaja: lengkung tidak boleh dibezakan daripada hingar",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  }
+ ],
+ "kata_sumber": "kotak mata Claude",
+ "baris": [
+  {
+   "n": 1,
+   "atas_pct": 0.0,
+   "tinggi_pct": 92.4,
+   "jalur_tinggi_pct": 100.0,
+   "warna_teks": "#164e4f",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    0.0,
+    100.0
+   ],
+   "tinggi_px": 486,
+   "lebar_px": 429,
+   "ukuran_kasar": false,
+   "lebar_pct": 100.0,
+   "tebal_strok_pct": 1.3,
+   "kontras_strok": 2.73,
+   "isian_pct": 56.4,
+   "condong_huruf_darjah": 3.0,
+   "komponen": 14,
+   "komponen_besar": 1,
+   "bersambung": false,
+   "nisbah_lebar_huruf": 1.3,
+   "beza_tinggi_huruf": null,
+   "huruf": "tidak pasti",
+   "tepi_kasar_pct": 270.1,
+   "pecah_pct": 13.1,
+   "kelas_anggaran": "nipis",
+   "peranan_saiz": "utama"
+  }
+ ],
+ "elemen": [
+  {
+   "jenis": "garis",
+   "kotak_pct": [
+    2.1,
+    87.5,
+    87.4,
+    100.0
+   ],
+   "warna": "#164e4f"
+  }
+ ],
+ "warna": {
+  "latar": "#ccfcfe",
+  "bil_dakwat": 1,
+  "dakwat": [
+   {
+    "hex": "#164e4f",
+    "kongsi_pct": 18.8,
+    "peranan": "teks",
+    "ton": 2
+   }
+  ],
+  "palet": [
+   {
+    "hex": "#cafafc",
+    "kongsi_pct": 78.5,
+    "peranan": "latar",
+    "beza_dari_latar": 0.6
+   },
+   {
+    "hex": "#164e4f",
+    "kongsi_pct": 17.1,
+    "peranan": "teks",
+    "beza_dari_latar": 66.0
+   },
+   {
+    "hex": "#407475",
+    "kongsi_pct": 1.7,
+    "peranan": "dakwat lain (hiasan, bayang atau tekstur huruf)",
+    "beza_dari_latar": 50.4
+   },
+   {
+    "hex": "#98c9ca",
+    "kongsi_pct": 1.5,
+    "peranan": "ton latar (bayang atau tekstur latar)",
+    "beza_dari_latar": 18.1
+   },
+   {
+    "hex": "#669799",
+    "kongsi_pct": 1.2,
+    "peranan": "peralihan tepi (antialias)",
+    "beza_dari_latar": 36.4
+   }
+  ]
+ },
+ "tekstur": {
+  "latar_sd": 1.69,
+  "latar": "rata",
+  "dakwat_sd": 4.94,
+  "dakwat": "berbutir halus",
+  "huruf_pecah_pct": 13.1,
+  "bayang_lembut_pct": 0.03
+ },
+ "mata": {
+  "nama_gaya": "Huruf tangan cop kering dalam bingkai kurungan tebal terbuka + anak panah (hijau tua atas biru air)",
+  "teks_rujukan": [
+   "LiFE",
+   "is",
+   "RAD!"
+  ],
+  "kelas_huruf": "SATU keluarga: huruf besar lukisan tangan tebal padat bertepi tidak sekata (i kecil bertitik bulat), tekstur cop kering lusuh berbintik dalam strok; 'is' kecil huruf kecil tebal yang sama.",
+  "susunan": "dua kata utama bertindan rapat (LiFE atas, RAD! bawah) dalam satu blok tegak; kata kecil 'is' di kanan, di hujung anak panah pendek antara dua baris; bingkai kurungan tebal terbuka (garis atas + sisi kanan atas, garis bawah + sisi kiri bawah) mengelilingi blok, bingkai condong sedikit",
+  "hiasan": [
+   "bingkai kurungan tebal kasar terbuka di atas dan di bawah blok",
+   "anak panah pendek lukisan tangan menunjuk ke kata kecil"
+  ],
+  "jangan_salin": [
+   "ayat Life is Rad!",
+   "susun atur tepat rujukan"
+  ],
+  "nota": "Gambar 800 x 800 piksel, dakwat hijau tua #043e3f atas latar biru air pucat #ccfcfe. Rujukan gaya sahaja; design orang lain. Design v1.3 = hitam putih (putih atas hitam ikut kad K33).",
+  "blok_mata": {
+   "medium": "stamped typography poster",
+   "hiasan": "A short hand-drawn arrow points to the small word.",
+   "hiasan_kotak": [
+    {
+     "pada": "atas",
+     "nama": "bracket",
+     "frasa": "a thick rough hand-drawn bracket stroke",
+     "ayat": "A thick rough hand-drawn bracket stroke runs along the top of the block"
+    },
+    {
+     "pada": "bawah",
+     "nama": "bracket",
+     "frasa": "a thick rough hand-drawn bracket stroke",
+     "ayat": "A matching bracket stroke runs along the bottom of the block"
+    }
+   ]
+  },
+  "borang_mata": "Borang mata diisi Claude 1 Dis 2026 daripada gambar borang (enjin.py borang), SEBELUM decode SK09 v1.6. Blok_mata (bingkai, anak panah) disalin daripada kad K33 yang lulus QC A 14/15.",
+  "resipi": {
+   "susunan": "BT",
+   "hiasan": [
+    {
+     "kod": "CVR",
+     "pada": "antara baris"
+    }
+   ],
+   "ikon": [],
+   "kesan": [
+    "TPK",
+    "KSR"
+   ],
+   "warna": "W1",
+   "_sumber": "Resipi diisi Claude dengan mata, 1 Dis 2026. Bingkai kurungan tebal terbuka: tiada kod kamus padan (GRS = rule nipis, HILANG); dibawa melalui blok_mata.hiasan_kotak (frasa K33 'bracket stroke', lulus QC A 14/15). CVR = anak panah pendek (belum). KSR = tekstur cop kering (luar: SK06)."
+  },
+  "kata": [
+   {
+    "teks": "LIFE",
+    "kotak": [
+     28,
+     21,
+     69,
+     49
+    ],
+    "peranan": "utama",
+    "kelas": "huruf tangan tebal",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tiada",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "HT"
+    },
+    "putusan": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tiada",
+     "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): pada mata kaki L, F, E sebaris; skrip terkeliru oleh anak panah dan titik i di bawah / atas kata (lihat semak/IMG_5743.jpg)."
+    }
+   },
+   {
+    "teks": "IS",
+    "kotak": [
+     57,
+     48,
+     68,
+     56
+    ],
+    "peranan": "penyambung",
+    "kelas": "huruf tangan tebal kecil",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "tidak pasti",
+     "condong": "tiada",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "HT"
+    }
+   },
+   {
+    "teks": "RAD!",
+    "kotak": [
+     24,
+     54,
+     75,
+     77
+    ],
+    "peranan": "utama",
+    "kelas": "huruf tangan tebal",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "tidak sekata",
+     "condong": "tiada",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "HT"
+    },
+    "putusan": {
+     "garis_dasar": "lurus",
+     "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): ikut skrip (kaki R, A, D sebaris; hanya '!' sedikit tinggi)."
+    }
+   }
+  ],
+  "sumber": "mata Claude"
+ },
+ "semakan": {
+  "versi": "SK09 v1.6",
+  "padan": 6,
+  "hampir_ambang": 1,
+  "canggah": 0,
+  "mata_sahaja": 4,
+  "belum_isi": 0,
+  "diputuskan": 4,
+  "butir": [
+   {
+    "n": 1,
+    "kata": "LIFE",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "naik ke kanan",
+    "status": "diputuskan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 1,
+    "kata": "LIFE",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "melengkung ke bawah",
+    "status": "diputuskan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 1,
+    "kata": "LIFE",
+    "medan": "condong",
+    "mata": "tiada",
+    "skrip": "ricih",
+    "status": "diputuskan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 1,
+    "kata": "LIFE",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": "mengecil ke kanan",
+    "status": "padan (hampir ambang)",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 1,
+    "kata": "LIFE",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 2,
+    "kata": "IS",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "tiada",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 2,
+    "kata": "IS",
+    "medan": "garis_dasar",
+    "mata": "tidak pasti",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "tiada",
+    "nilai_akhir": null
+   },
+   {
+    "n": 2,
+    "kata": "IS",
+    "medan": "condong",
+    "mata": "tiada",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "tiada",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 2,
+    "kata": "IS",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "tiada",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 2,
+    "kata": "IS",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "tiada",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 3,
+    "kata": "RAD!",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "padan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 3,
+    "kata": "RAD!",
+    "medan": "garis_dasar",
+    "mata": "tidak sekata",
+    "skrip": "lurus",
+    "status": "diputuskan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 3,
+    "kata": "RAD!",
+    "medan": "condong",
+    "mata": "tiada",
+    "skrip": "tiada",
+    "status": "padan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 3,
+    "kata": "RAD!",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": "sama",
+    "status": "padan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 3,
+    "kata": "RAD!",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "tidak"
+   }
+  ],
+  "nota": "Kad tidak boleh diluluskan selagi ada CANGGAH atau 'mata belum isi' (enjin.py lulus)."
+ },
+ "boleh_tiru": {
+  "versi": "kamus v1.2",
+  "ringkas": {
+   "moss": {
+    "boleh": 4,
+    "anggaran": 0,
+    "tidak": 2,
+    "jumlah": 6
+   },
+   "ernie": {
+    "boleh": 4,
+    "anggaran": 0,
+    "tidak": 2,
+    "jumlah": 6
+   },
+   "klein3": {
+    "boleh": 4,
+    "anggaran": 0,
+    "tidak": 2,
+    "jumlah": 6
+   }
+  },
+  "tidak": [
+   {
+    "kod": "CVR",
+    "nama": "chevron / anak panah",
+    "pada": [
+     "antara baris"
+    ],
+    "status": {
+     "moss": "belum",
+     "ernie": "belum",
+     "klein3": "belum"
+    }
+   },
+   {
+    "kod": "KSR",
+    "nama": "tekstur kasar / grunge dalam huruf",
+    "pada": [],
+    "status": {
+     "moss": "luar skop",
+     "ernie": "luar skop",
+     "klein3": "luar skop"
+    }
+   }
+  ]
+ },
+ "resipi_ralat": []
+}

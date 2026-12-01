@@ -140,6 +140,12 @@ AYAT = {
     # Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
     "o": dict(nama="pendek", laluan=1, ayat="I Chose Peace Over Noise.",
               baris=[("I Chose", "utama"), ("Peace Over", "utama"), ("Noise.", "utama")]),
+    # 1 Dis 2026: Design v1.3 pada K61 (huruf cop kering + bingkai kurungan + anak panah; upload IMG_5743), ayat dipilih
+    # Claude atas arahan pengguna ("kamu sendiri tentukan"). Bentuk sama dengan rujukan: kata utama / kata kecil di
+    # hujung anak panah / kata utama + tanda seru; 3 perkataan pendek (3, 2, 3 huruf) supaya ejaan mudah dijaga.
+    # Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
+    "I": dict(nama="pendek", laluan=1, ayat="Joy Is Now!",
+              baris=[("Joy", "utama"), ("Is", "penyambung"), ("Now!", "utama")]),
 }
 
 # Langkah 1: Kad Gaya. huruf[peranan] = (kes, frasa bentuk huruf, nama warna untuk prompt)
