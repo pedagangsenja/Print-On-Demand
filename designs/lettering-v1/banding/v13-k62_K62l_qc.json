@@ -7,6 +7,95 @@
  "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
  "imej": [
   {
+   "model": "ernie",
+   "imej": "K62l_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "caring",
+    "heart"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK03",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "5 / 8",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "kasar / bertekstur",
+     "licin"
+    ],
+    [
+     "hubungan_baris",
+     "rapat",
+     "terpisah"
+    ],
+    [
+     "bentuk_blok",
+     "segi empat",
+     "tidak sekata"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "kasar / bertekstur",
+    "ke": "licin",
+    "frasa_sasaran": "smooth clean edges"
+   },
+   "skor_maklumat": 76.9
+  },
+  {
+   "model": "ernie",
+   "imej": "K62l_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "caring"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "4 / 8",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "kasar / bertekstur",
+     "licin"
+    ],
+    [
+     "hubungan_baris",
+     "rapat",
+     "terpisah"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ],
+    [
+     "bentuk_blok",
+     "segi empat",
+     "tidak sekata"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "kasar / bertekstur",
+    "ke": "licin",
+    "frasa_sasaran": "smooth clean edges"
+   },
+   "skor_maklumat": 71.2
+  },
+  {
    "model": "klein3",
    "imej": "K62l_s42.png",
    "ejaan_auto": "semak mata",

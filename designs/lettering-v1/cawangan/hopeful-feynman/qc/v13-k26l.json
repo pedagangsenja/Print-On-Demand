@@ -1,0 +1,47 @@
+{
+ "nota": "Enjin v1.3, K26l (IMG_5845, ayat 'Life With a Silly Mom Is Never Boring' dipilih Claude), MOSS + ERNIE + FLUX 3 Image Klein, seed 42, 7, 123, CPU, 1 Dis 2026. QC A = semakan mata Claude (bukti lemah). Ejaan betul 9 / 9 (SK12 lulus auto 1 / 9, selebihnya mata). Kata 'a' ditulis 'A' oleh pembina (cap) pada semua model, bukan cacat model. QC B: ciri teras 4-5 / 5 pada 8 imej (klein3 s42 2 / 5). ERNIE: bingkai segi empat 3 / 3 (frasa 'block with a rounded outline' dibaca sebagai bingkai). MOSS: garis luar pelekat 3 / 3. klein3: paling hampir rujukan, tepi strok berbutir kapur. Hati pada titik i (IGH) luar skop v1.3.",
+ "v13-k26l": {
+  "ernie": {
+   "K26l_s123": [
+    true,
+    "Ejaan betul; susunan skrip / BESAR / BESAR / skrip / skrip ikut rujukan. Garis tambahan: bingkai segi empat bulat mengelilingi blok (tiada dalam rujukan). Hati kiri kanan baik; garis sapuan di bawah baris akhir."
+   ],
+   "K26l_s42": [
+    true,
+    "Ejaan betul; garis tambahan: bingkai segi empat bulat mengelilingi blok. Hati bertabur kiri kanan, garis sapuan ada."
+   ],
+   "K26l_s7": [
+    true,
+    "Ejaan betul; garis tambahan: bingkai segi empat bulat; hati banyak di sisi. Huruf skrip sedikit kasar."
+   ]
+  },
+  "klein3": {
+   "K26l_s123": [
+    true,
+    "Ejaan betul; tiada bingkai, tiada garis luar. Hati kecil kiri kanan; ekor sapuan dari 'Boring'. Tepi strok berbutir halus."
+   ],
+   "K26l_s42": [
+    true,
+    "Ejaan betul; paling hampir rujukan: skrip tebal + huruf besar gemuk membulat, hati bertabur, garis sapuan bawah. Tepi strok berbutir kapur."
+   ],
+   "K26l_s7": [
+    true,
+    "Ejaan betul; hati kecil bertabur rapat di sisi; skrip lebih condong daripada rujukan. Tepi strok berbutir halus."
+   ]
+  },
+  "moss": {
+   "K26l_s123": [
+    true,
+    "Ejaan betul; susunan dan hati hampir rujukan. Garis tambahan: garis luar pelekat hitam-putih mengelilingi setiap baris (kad: no outline)."
+   ],
+   "K26l_s42": [
+    true,
+    "Ejaan betul; skrip + huruf besar gemuk, hati kiri kanan, garis sapuan bawah. Garis tambahan: garis luar pelekat mengelilingi blok."
+   ],
+   "K26l_s7": [
+    true,
+    "Ejaan betul; hati di sisi, garis sapuan bawah. Garis tambahan: garis luar pelekat mengelilingi blok."
+   ]
+  }
+ }
+}

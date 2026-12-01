@@ -1,9 +1,9 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
  "tarikh": "2026-12-01",
- "imej": 1008,
+ "imej": 1023,
  "suka": 0,
- "tolak": 14,
+ "tolak": 0,
  "model": {
   "klein4b": {
    "model": "klein4b",
@@ -38,10 +38,10 @@
     },
     "r1": {
      "imej": 93,
-     "lulus": 53,
-     "pct": 57,
+     "lulus": 56,
+     "pct": 60,
      "suka": 0,
-     "tolak": 3,
+     "tolak": 0,
      "design": 33
     },
     "r2": {
@@ -71,10 +71,10 @@
    },
    "semua": {
     "imej": 168,
-    "lulus": 84,
-    "pct": 50,
+    "lulus": 87,
+    "pct": 52,
     "suka": 0,
-    "tolak": 3,
+    "tolak": 0,
     "design": 56
    },
    "berulang": [],
@@ -82,8 +82,8 @@
    "suka_imej": [],
    "tindakan": [
     {
-     "jenis": "tolak",
-     "teks": "3 imej ditolak pengguna; sebab yang sama pada 2 design model ini masuk ke aturan (kitaran QC butir 9)"
+     "jenis": "tiada",
+     "teks": "Tiada tindakan: tiada cacat berulang pada aturan semasa"
     }
    ]
   },
@@ -120,10 +120,10 @@
     },
     "r1": {
      "imej": 93,
-     "lulus": 60,
-     "pct": 65,
+     "lulus": 63,
+     "pct": 68,
      "suka": 0,
-     "tolak": 3,
+     "tolak": 0,
      "design": 33
     },
     "r2": {
@@ -145,10 +145,10 @@
    },
    "semua": {
     "imej": 173,
-    "lulus": 82,
-    "pct": 47,
+    "lulus": 85,
+    "pct": 49,
     "suka": 0,
-    "tolak": 3,
+    "tolak": 0,
     "design": 57
    },
    "berulang": [
@@ -170,10 +170,6 @@
     {
      "jenis": "habis",
      "teks": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
-    },
-    {
-     "jenis": "tolak",
-     "teks": "3 imej ditolak pengguna; sebab yang sama pada 2 design model ini masuk ke aturan (kitaran QC butir 9)"
     }
    ]
   },
@@ -210,42 +206,42 @@
     },
     "r1": {
      "imej": 98,
-     "lulus": 84,
-     "pct": 86,
+     "lulus": 86,
+     "pct": 88,
      "suka": 0,
-     "tolak": 2,
+     "tolak": 0,
      "design": 34
     },
     "r3": {
-     "imej": 55,
-     "lulus": 47,
-     "pct": 85,
+     "imej": 60,
+     "lulus": 50,
+     "pct": 83,
      "suka": 0,
      "tolak": 0,
-     "design": 17
+     "design": 19
     }
    },
    "semasa": {
-    "imej": 55,
-    "lulus": 47,
-    "pct": 85,
+    "imej": 60,
+    "lulus": 50,
+    "pct": 83,
     "suka": 0,
     "tolak": 0,
-    "design": 17
+    "design": 19
    },
    "semua": {
-    "imej": 251,
-    "lulus": 184,
-    "pct": 73,
+    "imej": 256,
+    "lulus": 189,
+    "pct": 74,
     "suka": 0,
-    "tolak": 2,
-    "design": 72
+    "tolak": 0,
+    "design": 74
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 48,
+     "imej": 51,
      "gagal": 5,
      "design": [
       "K26u",
@@ -261,12 +257,28 @@
       "ecstatic-mayer:K56w",
       "ecstatic-mayer:K57s",
       "focused-hamilton:K57s",
+      "hopeful-feynman:K26l",
       "nifty-hamilton:K57r",
       "nifty-lovelace:K50k",
       "serene-carson:K55r"
      ],
      "cadangan": null,
      "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
+    },
+    {
+     "kelas": "hiasan_lebih",
+     "nama": "Hiasan yang tidak diminta",
+     "imej": 9,
+     "gagal": 4,
+     "design": [
+      "K55d",
+      "K62l",
+      "hopeful-feynman:K26l",
+      "nifty-lovelace:K22c",
+      "serene-carson:K55r"
+     ],
+     "cadangan": null,
+     "cadangan_teks": "Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna"
     },
     {
      "kelas": "rawak",
@@ -285,17 +297,18 @@
      "cadangan_teks": "Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna"
     },
     {
-     "kelas": "hiasan_lebih",
-     "nama": "Hiasan yang tidak diminta",
-     "imej": 4,
+     "kelas": "baris",
+     "nama": "Bilangan baris salah (baris dipisah)",
+     "imej": 5,
      "gagal": 2,
      "design": [
-      "K55d",
-      "nifty-lovelace:K22c",
-      "serene-carson:K55r"
+      "K61I",
+      "K62l",
+      "cuba-buat-guna-v1-3:K57s",
+      "ecstatic-mayer:K57s"
      ],
-     "cadangan": null,
-     "cadangan_teks": "Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna"
+     "cadangan": "dua_kata_sebaris",
+     "cadangan_teks": "Nyatakan dua perkataan sebaris (\"as two words side by side on one line\")"
     },
     {
      "kelas": "bentuk",
@@ -309,19 +322,6 @@
      ],
      "cadangan": null,
      "cadangan_teks": "Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna"
-    },
-    {
-     "kelas": "baris",
-     "nama": "Bilangan baris salah (baris dipisah)",
-     "imej": 3,
-     "gagal": 0,
-     "design": [
-      "K61I",
-      "cuba-buat-guna-v1-3:K57s",
-      "ecstatic-mayer:K57s"
-     ],
-     "cadangan": "dua_kata_sebaris",
-     "cadangan_teks": "Nyatakan dua perkataan sebaris (\"as two words side by side on one line\")"
     },
     {
      "kelas": "hiasan_tempat",
@@ -341,10 +341,6 @@
     {
      "jenis": "habis",
      "teks": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
-    },
-    {
-     "jenis": "tolak",
-     "teks": "2 imej ditolak pengguna; sebab yang sama pada 2 design model ini masuk ke aturan (kitaran QC butir 9)"
     }
    ]
   },
@@ -380,35 +376,35 @@
      "design": 1
     },
     "r1": {
-     "imej": 145,
-     "lulus": 124,
-     "pct": 86,
+     "imej": 150,
+     "lulus": 135,
+     "pct": 90,
      "suka": 0,
-     "tolak": 6,
-     "design": 49
+     "tolak": 0,
+     "design": 51
     }
    },
    "semasa": {
-    "imej": 145,
-    "lulus": 124,
-    "pct": 86,
+    "imej": 150,
+    "lulus": 135,
+    "pct": 90,
     "suka": 0,
-    "tolak": 6,
-    "design": 49
+    "tolak": 0,
+    "design": 51
    },
    "semua": {
-    "imej": 205,
-    "lulus": 150,
-    "pct": 73,
+    "imej": 210,
+    "lulus": 161,
+    "pct": 77,
     "suka": 0,
-    "tolak": 6,
-    "design": 70
+    "tolak": 0,
+    "design": 72
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 52,
+     "imej": 57,
      "gagal": 6,
      "design": [
       "K23f",
@@ -422,25 +418,15 @@
       "K58v",
       "K58x",
       "K61I",
+      "K62l",
       "charming-pascal:K58x",
       "cuba-buat-guna-v1-3:K57s",
       "ecstatic-mayer:K57s",
       "focused-hamilton:K57s",
+      "hopeful-feynman:K26l",
       "nifty-hamilton:K57r",
       "nifty-lovelace:K50k",
       "serene-carson:K55r"
-     ],
-     "cadangan": null,
-     "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
-    },
-    {
-     "kelas": "ditolak",
-     "nama": "Ditolak pengguna tanpa sebab",
-     "imej": 6,
-     "gagal": 6,
-     "design": [
-      "K3K",
-      "K7M"
      ],
      "cadangan": null,
      "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
@@ -487,6 +473,19 @@
      "cadangan_teks": "Frasa bentuk huruf dalam aturan model"
     },
     {
+     "kelas": "hiasan_lebih",
+     "nama": "Hiasan yang tidak diminta",
+     "imej": 8,
+     "gagal": 0,
+     "design": [
+      "K62l",
+      "K9B",
+      "hopeful-feynman:K26l"
+     ],
+     "cadangan": "hiasan_tepat",
+     "cadangan_teks": "Nyatakan hiasan yang dibenarkan dengan tepat, tambah \"clean empty background\""
+    },
+    {
      "kelas": "hiasan_tempat",
      "nama": "Hiasan di tempat salah",
      "imej": 5,
@@ -499,15 +498,16 @@
      "cadangan_teks": "Nyatakan kedudukan hiasan (kiri dan kanan, di luar label)"
     },
     {
-     "kelas": "hiasan_lebih",
-     "nama": "Hiasan yang tidak diminta",
+     "kelas": "baris",
+     "nama": "Bilangan baris salah (baris dipisah)",
      "imej": 3,
      "gagal": 0,
      "design": [
-      "K9B"
+      "K58v",
+      "K62l"
      ],
-     "cadangan": "hiasan_tepat",
-     "cadangan_teks": "Nyatakan hiasan yang dibenarkan dengan tepat, tambah \"clean empty background\""
+     "cadangan": "dua_kata_sebaris",
+     "cadangan_teks": "Nyatakan dua perkataan sebaris (\"as two words side by side on one line\")"
     }
    ],
    "ubahan_dicuba": 7,
@@ -516,10 +516,6 @@
     {
      "jenis": "habis",
      "teks": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
-    },
-    {
-     "jenis": "tolak",
-     "teks": "6 imej ditolak pengguna; sebab yang sama pada 2 design model ini masuk ke aturan (kitaran QC butir 9)"
     }
    ]
   },
@@ -555,47 +551,44 @@
      "design": 34
     },
     "r2": {
-     "imej": 46,
+     "imej": 48,
      "lulus": 45,
-     "pct": 98,
+     "pct": 94,
      "suka": 0,
      "tolak": 0,
-     "design": 15
+     "design": 16
+    },
+    "r3": {
+     "imej": 3,
+     "lulus": 3,
+     "pct": 100,
+     "suka": 0,
+     "tolak": 0,
+     "design": 1
     }
    },
    "semasa": {
-    "imej": 46,
+    "imej": 48,
     "lulus": 45,
-    "pct": 98,
+    "pct": 94,
     "suka": 0,
     "tolak": 0,
-    "design": 15
+    "design": 16
    },
    "semua": {
-    "imej": 169,
-    "lulus": 152,
-    "pct": 90,
+    "imej": 174,
+    "lulus": 155,
+    "pct": 89,
     "suka": 0,
     "tolak": 0,
-    "design": 50
+    "design": 52
    },
    "berulang": [
     {
-     "kelas": "rawak",
-     "nama": "Teks rawak, label atau tanda baca tambahan",
-     "imej": 2,
-     "gagal": 1,
-     "design": [
-      "K56w"
-     ],
-     "cadangan": "had_positif",
-     "cadangan_teks": "Buang perkataan berisiko daripada ayat had (label, logo, signature, watermark); tulis had sebagai ayat positif"
-    },
-    {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 45,
-     "gagal": 0,
+     "imej": 46,
+     "gagal": 1,
      "design": [
       "K55d",
       "K55r",
@@ -603,6 +596,7 @@
       "K58v",
       "K58x",
       "K61I",
+      "K62l",
       "charming-pascal:K58x",
       "cuba-buat-guna-v1-3:K57s",
       "dazzling-ritchie:K58o",
@@ -615,6 +609,17 @@
      ],
      "cadangan": null,
      "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
+    },
+    {
+     "kelas": "rawak",
+     "nama": "Teks rawak, label atau tanda baca tambahan",
+     "imej": 2,
+     "gagal": 1,
+     "design": [
+      "K56w"
+     ],
+     "cadangan": "had_positif",
+     "cadangan_teks": "Buang perkataan berisiko daripada ayat had (label, logo, signature, watermark); tulis had sebagai ayat positif"
     },
     {
      "kelas": "hiasan_lebih",
@@ -645,9 +650,8 @@
    "suka_imej": [],
    "tindakan": [
     {
-     "jenis": "cuba",
-     "ubahan": "had_positif",
-     "teks": "Satu ubahan untuk jana seterusnya model ini: PEMBINA_UJI=klein3_had_positif (Buang perkataan berisiko daripada ayat had (label, logo, signature, watermark); tulis had sebagai ayat positif) bagi cacat 'Teks rawak, label atau tanda baca tambahan' (2 imej, 1 design); jana bersama aturan semasa, seed sama"
+     "jenis": "habis",
+     "teks": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
     }
    ]
   },

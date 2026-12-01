@@ -1,0 +1,35 @@
+{
+ "nota": "Enjin v1.3, K62l (IMG_5846, ayat 'Every Shift & Every Day / Caring with / Heart / #CARE TEAM' dipilih Claude), MOSS + ERNIE + FLUX 3 Image Klein, seed 42, 7, CPU, 1 Dis 2026. QC A = semakan mata Claude (bukti lemah). Ejaan betul 6 / 6; lulus 2 / 6 (MOSS 2 / 2). Gagal: baris atas pecah dua (ERNIE 2, klein3 s42), tiada jarak sekitar '&' (klein3 s7). Lengkung lencana bulat (LK / LKB, susunan LN) tidak ditiru oleh semua model: luar skop v1.3 / tiada frasa. ERNIE jana semula selepas pepijat semak_pe (& / #) dibaiki.",
+ "v13-k62": {
+  "moss": {
+   "K62l_s42": [
+    true,
+    "Ejaan betul; 4 baris ikut spesifikasi. Baris atas sans sempit melengkung sedikit (paling hampir lengkung rujukan); bintang kilau + 2 hati betul. Blok segi empat, bukan bulatan."
+   ],
+   "K62l_s7": [
+    true,
+    "Ejaan betul; 4 baris; bintang kilau banyak + 2 hati di bawah Heart; garis pemisah kecil di bawah (tambahan kecil). Tiada lengkung bawah."
+   ]
+  },
+  "ernie": {
+   "K62l_s42": [
+    false,
+    "Baris atas pecah dua ('EVERY SHIFT' / '& EVERY DAY'): spesifikasi 4 baris jadi 5 (G1 baris). Ejaan betul; tekstur berus kering pada Heart (rujukan licin); bintang + 2 hati di bawah."
+   ],
+   "K62l_s7": [
+    false,
+    "Baris atas pecah dua ('EVERY SHIFT' / '& EVERY DAY'): spesifikasi 4 baris jadi 5 (G1 baris). Ejaan betul; tekstur berus kering; bintang di sekeliling."
+   ]
+  },
+  "klein3": {
+   "K62l_s42": [
+    false,
+    "Baris atas pecah dua ('EVERY SHIFT' / '& EVERY DAY'): spesifikasi 4 baris jadi 5 (G1 baris). Ejaan betul; Heart condong, ekor panjang."
+   ],
+   "K62l_s7": [
+    false,
+    "Tiada jarak perkataan sekitar '&' ('SHIFT&EVERY' bercantum; G1 jarak perkataan). Ejaan betul; sapuan di bawah Heart (tiada dalam rujukan)."
+   ]
+  }
+ }
+}

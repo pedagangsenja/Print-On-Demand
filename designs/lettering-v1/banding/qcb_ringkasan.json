@@ -1,15 +1,15 @@
 {
  "versi": "SK10_ringkas v1.0",
  "tarikh": "2026-11-28",
- "imej": 460,
- "gabungan_kad_model": 153,
+ "imej": 466,
+ "gabungan_kad_model": 156,
  "nota": "Calon ubahan daripada QC B (ciri gagal berulang lawan gambar upload). Calon sahaja; ukuran_lemah = ciri yang ujian 384 imej tunjuk lemah sebagai ukuran. Dikira daripada imej betul/ sedia ada.",
  "ringkasan": {
-  "calon": 127,
-  "kad": 51,
-  "model": 66,
+  "calon": 132,
+  "kad": 53,
+  "model": 69,
   "skrip": 10,
-  "ukuran_lemah": 46,
+  "ukuran_lemah": 48,
   "kad_ukuran_kuat": 9
  },
  "calon": [
@@ -84,7 +84,7 @@
   },
   {
    "kad": "K21",
-   "ciri": "kontras_strok",
+   "ciri": "condong_huruf_utama",
    "jenis": "kad",
    "model_gagal": [
     "ernie",
@@ -93,12 +93,12 @@
     "zturbo"
    ],
    "bil_model": 5,
-   "dapat": "kontras sederhana",
-   "sasaran": "kontras tinggi",
-   "frasa_sasaran": "high thick-and-thin contrast",
+   "dapat": "condong sedikit",
+   "sasaran": "tegak",
+   "frasa_sasaran": "upright",
    "kekuatan": "kuat",
    "ukuran_lemah": false,
-   "tindakan": "ubah frasa kad K21: kontras_strok -> high thick-and-thin contrast"
+   "tindakan": "ubah frasa kad K21: condong_huruf_utama -> upright"
   },
   {
    "kad": "K22",
@@ -321,7 +321,7 @@
   },
   {
    "kad": "K21",
-   "ciri": "condong_huruf_utama",
+   "ciri": "condong_huruf_sokongan",
    "jenis": "model",
    "model_gagal": [
     "klein3"
@@ -329,10 +329,25 @@
    "bil_model": 5,
    "dapat": "condong",
    "sasaran": "condong sedikit",
-   "frasa_sasaran": "slightly slanted to the right",
+   "frasa_sasaran": "slightly slanted to the left",
    "kekuatan": "kuat",
    "ukuran_lemah": false,
-   "tindakan": "kad K21: condong_huruf_utama gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
+   "tindakan": "kad K21: condong_huruf_sokongan gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K21",
+   "ciri": "saiz_sokongan",
+   "jenis": "model",
+   "model_gagal": [
+    "klein3"
+   ],
+   "bil_model": 5,
+   "dapat": "jauh lebih kecil",
+   "sasaran": "lebih kecil",
+   "frasa_sasaran": "large",
+   "kekuatan": "kuat",
+   "ukuran_lemah": false,
+   "tindakan": "kad K21: saiz_sokongan gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
   },
   {
    "kad": "K26",
@@ -837,6 +852,23 @@
    "tindakan": "ubah frasa kad K61: jenis_condong -> putar (tilt)"
   },
   {
+   "kad": "K62",
+   "ciri": "bentuk_blok",
+   "jenis": "kad",
+   "model_gagal": [
+    "ernie",
+    "klein3",
+    "moss"
+   ],
+   "bil_model": 3,
+   "dapat": "segi empat",
+   "sasaran": "tidak sekata",
+   "frasa_sasaran": "one loose block",
+   "kekuatan": "sederhana",
+   "ukuran_lemah": false,
+   "tindakan": "ubah frasa kad K62: bentuk_blok -> one loose block"
+  },
+  {
    "kad": "K2",
    "ciri": "bekas",
    "jenis": "model",
@@ -1332,6 +1364,21 @@
    "tindakan": "kad K61: bentuk_blok gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
   },
   {
+   "kad": "K62",
+   "ciri": "garis_sapuan",
+   "jenis": "model",
+   "model_gagal": [
+    "moss"
+   ],
+   "bil_model": 3,
+   "dapat": "ada",
+   "sasaran": "tiada",
+   "frasa_sasaran": null,
+   "kekuatan": "sederhana",
+   "ukuran_lemah": false,
+   "tindakan": "kad K62: garis_sapuan gagal pada moss sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
    "kad": "K2",
    "ciri": "tepi_strok",
    "jenis": "kad",
@@ -1683,6 +1730,22 @@
    "kekuatan": "lemah",
    "ukuran_lemah": true,
    "tindakan": "ubah frasa kad K53: hubungan_baris -> sit close together"
+  },
+  {
+   "kad": "K62",
+   "ciri": "hubungan_baris",
+   "jenis": "kad",
+   "model_gagal": [
+    "ernie",
+    "klein3"
+   ],
+   "bil_model": 3,
+   "dapat": "rapat",
+   "sasaran": "terpisah",
+   "frasa_sasaran": "are clearly separated",
+   "kekuatan": "lemah",
+   "ukuran_lemah": true,
+   "tindakan": "ubah frasa kad K62: hubungan_baris -> are clearly separated"
   },
   {
    "kad": "K2",
@@ -2078,6 +2141,21 @@
    "kekuatan": "lemah",
    "ukuran_lemah": true,
    "tindakan": "kad K58: hubungan_baris gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K62",
+   "ciri": "tepi_strok",
+   "jenis": "model",
+   "model_gagal": [
+    "ernie"
+   ],
+   "bil_model": 3,
+   "dapat": "kasar / bertekstur",
+   "sasaran": "licin",
+   "frasa_sasaran": "smooth clean edges",
+   "kekuatan": "lemah",
+   "ukuran_lemah": true,
+   "tindakan": "kad K62: tepi_strok gagal pada ernie sahaja -> ubah aturan model itu atau tukar model"
   }
  ]
 }

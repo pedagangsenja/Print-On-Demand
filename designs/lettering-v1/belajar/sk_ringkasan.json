@@ -1,8 +1,8 @@
 {
  "versi": "s1 (27 Nov 2026)",
  "tarikh": "2026-12-01",
- "baris": 5973,
- "imej": 1030,
+ "baris": 6033,
+ "imej": 1045,
  "kad_dipakai": [
   "K10",
   "K11",
@@ -41,6 +41,7 @@
   "K58",
   "K6",
   "K61",
+  "K62",
   "K7",
   "K8",
   "K9"
@@ -103,8 +104,8 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 72,
-     "lulus": 63,
+     "imej": 83,
+     "lulus": 74,
      "cacat": 9,
      "input_rosak": 0,
      "belum": 4,
@@ -144,8 +145,8 @@
     }
    },
    "semasa": {
-    "imej": 72,
-    "lulus": 63,
+    "imej": 83,
+    "lulus": 74,
     "cacat": 9,
     "input_rosak": 0,
     "belum": 4,
@@ -240,8 +241,8 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 112,
-     "lulus": 112,
+     "imej": 123,
+     "lulus": 123,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -281,8 +282,8 @@
     }
    },
    "semasa": {
-    "imej": 112,
-    "lulus": 112,
+    "imej": 123,
+    "lulus": 123,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -311,6 +312,10 @@
     {
      "jenis": "ukur",
      "teks": "Kad K56 tiada rujukan ruang tepi: ukur SK05 pada IMG_5899"
+    },
+    {
+     "jenis": "ukur",
+     "teks": "Kad K62 tiada rujukan ruang tepi: ukur SK05 pada IMG_5846"
     }
    ]
   },
@@ -370,8 +375,8 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 9,
-     "lulus": 9,
+     "imej": 12,
+     "lulus": 12,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -411,8 +416,8 @@
     }
    },
    "semasa": {
-    "imej": 9,
-    "lulus": 9,
+    "imej": 12,
+    "lulus": 12,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -484,8 +489,8 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 131,
-     "lulus": 131,
+     "imej": 144,
+     "lulus": 144,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -525,8 +530,8 @@
     }
    },
    "semasa": {
-    "imej": 131,
-    "lulus": 131,
+    "imej": 144,
+    "lulus": 144,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
