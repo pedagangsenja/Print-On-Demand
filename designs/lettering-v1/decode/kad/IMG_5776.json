@@ -135,7 +135,11 @@
    "condong_darjah": 8.0,
    "jenis_condong": "ricih (skew)",
    "tepi_upload_pct": 1.7,
-   "sumber": "SK09 v1.6 pada IMG_5776.jpg"
+   "sumber": "SK09 v1.6 pada IMG_5776.jpg",
+   "tepi_pct": 2.0,
+   "tepi_sisi_pct": 2.5,
+   "tepi_atas_bawah_pct": 1.7,
+   "sumber_tepi": "SK05 v1.2 pada IMG_5776 (1 Dis 2026; Belajar SK TINDAKAN ukur)"
   },
   "ukuran": {
    "utama": [

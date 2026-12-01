@@ -1,7 +1,7 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
  "tarikh": "2026-12-01",
- "imej": 1008,
+ "imej": 1026,
  "suka": 0,
  "tolak": 14,
  "model": {
@@ -217,35 +217,35 @@
      "design": 34
     },
     "r3": {
-     "imej": 55,
-     "lulus": 47,
-     "pct": 85,
+     "imej": 61,
+     "lulus": 53,
+     "pct": 87,
      "suka": 0,
      "tolak": 0,
-     "design": 17
+     "design": 19
     }
    },
    "semasa": {
-    "imej": 55,
-    "lulus": 47,
-    "pct": 85,
+    "imej": 61,
+    "lulus": 53,
+    "pct": 87,
     "suka": 0,
     "tolak": 0,
-    "design": 17
+    "design": 19
    },
    "semua": {
-    "imej": 251,
-    "lulus": 184,
-    "pct": 73,
+    "imej": 257,
+    "lulus": 190,
+    "pct": 74,
     "suka": 0,
     "tolak": 2,
-    "design": 72
+    "design": 74
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 48,
+     "imej": 54,
      "gagal": 5,
      "design": [
       "K26u",
@@ -255,12 +255,14 @@
       "K58v",
       "K58x",
       "K61I",
+      "K63l",
       "charming-pascal:K58x",
       "cuba-buat-guna-v1-3:K57s",
       "dazzling-ritchie:K58o",
       "ecstatic-mayer:K56w",
       "ecstatic-mayer:K57s",
       "focused-hamilton:K57s",
+      "hopeful-feynman:K26l",
       "nifty-hamilton:K57r",
       "nifty-lovelace:K50k",
       "serene-carson:K55r"
@@ -287,10 +289,11 @@
     {
      "kelas": "hiasan_lebih",
      "nama": "Hiasan yang tidak diminta",
-     "imej": 4,
+     "imej": 7,
      "gagal": 2,
      "design": [
       "K55d",
+      "hopeful-feynman:K26l",
       "nifty-lovelace:K22c",
       "serene-carson:K55r"
      ],
@@ -313,10 +316,11 @@
     {
      "kelas": "baris",
      "nama": "Bilangan baris salah (baris dipisah)",
-     "imej": 3,
+     "imej": 4,
      "gagal": 0,
      "design": [
       "K61I",
+      "K63l",
       "cuba-buat-guna-v1-3:K57s",
       "ecstatic-mayer:K57s"
      ],
@@ -380,35 +384,35 @@
      "design": 1
     },
     "r1": {
-     "imej": 145,
-     "lulus": 124,
+     "imej": 151,
+     "lulus": 130,
      "pct": 86,
      "suka": 0,
      "tolak": 6,
-     "design": 49
+     "design": 51
     }
    },
    "semasa": {
-    "imej": 145,
-    "lulus": 124,
+    "imej": 151,
+    "lulus": 130,
     "pct": 86,
     "suka": 0,
     "tolak": 6,
-    "design": 49
+    "design": 51
    },
    "semua": {
-    "imej": 205,
-    "lulus": 150,
-    "pct": 73,
+    "imej": 211,
+    "lulus": 156,
+    "pct": 74,
     "suka": 0,
     "tolak": 6,
-    "design": 70
+    "design": 72
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 52,
+     "imej": 58,
      "gagal": 6,
      "design": [
       "K23f",
@@ -422,10 +426,12 @@
       "K58v",
       "K58x",
       "K61I",
+      "K63l",
       "charming-pascal:K58x",
       "cuba-buat-guna-v1-3:K57s",
       "ecstatic-mayer:K57s",
       "focused-hamilton:K57s",
+      "hopeful-feynman:K26l",
       "nifty-hamilton:K57r",
       "nifty-lovelace:K50k",
       "serene-carson:K55r"
@@ -487,6 +493,18 @@
      "cadangan_teks": "Frasa bentuk huruf dalam aturan model"
     },
     {
+     "kelas": "hiasan_lebih",
+     "nama": "Hiasan yang tidak diminta",
+     "imej": 6,
+     "gagal": 0,
+     "design": [
+      "K9B",
+      "hopeful-feynman:K26l"
+     ],
+     "cadangan": "hiasan_tepat",
+     "cadangan_teks": "Nyatakan hiasan yang dibenarkan dengan tepat, tambah \"clean empty background\""
+    },
+    {
      "kelas": "hiasan_tempat",
      "nama": "Hiasan di tempat salah",
      "imej": 5,
@@ -497,17 +515,6 @@
      ],
      "cadangan": "hiasan_kedudukan",
      "cadangan_teks": "Nyatakan kedudukan hiasan (kiri dan kanan, di luar label)"
-    },
-    {
-     "kelas": "hiasan_lebih",
-     "nama": "Hiasan yang tidak diminta",
-     "imej": 3,
-     "gagal": 0,
-     "design": [
-      "K9B"
-     ],
-     "cadangan": "hiasan_tepat",
-     "cadangan_teks": "Nyatakan hiasan yang dibenarkan dengan tepat, tambah \"clean empty background\""
     }
    ],
    "ubahan_dicuba": 7,
@@ -555,29 +562,37 @@
      "design": 34
     },
     "r2": {
-     "imej": 46,
-     "lulus": 45,
+     "imej": 49,
+     "lulus": 48,
      "pct": 98,
      "suka": 0,
      "tolak": 0,
-     "design": 15
+     "design": 16
+    },
+    "r3": {
+     "imej": 3,
+     "lulus": 3,
+     "pct": 100,
+     "suka": 0,
+     "tolak": 0,
+     "design": 1
     }
    },
    "semasa": {
-    "imej": 46,
-    "lulus": 45,
+    "imej": 49,
+    "lulus": 48,
     "pct": 98,
     "suka": 0,
     "tolak": 0,
-    "design": 15
+    "design": 16
    },
    "semua": {
-    "imej": 169,
-    "lulus": 152,
+    "imej": 175,
+    "lulus": 158,
     "pct": 90,
     "suka": 0,
     "tolak": 0,
-    "design": 50
+    "design": 52
    },
    "berulang": [
     {
@@ -594,7 +609,7 @@
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 45,
+     "imej": 48,
      "gagal": 0,
      "design": [
       "K55d",
@@ -603,6 +618,7 @@
       "K58v",
       "K58x",
       "K61I",
+      "K63l",
       "charming-pascal:K58x",
       "cuba-buat-guna-v1-3:K57s",
       "dazzling-ritchie:K58o",
@@ -619,11 +635,12 @@
     {
      "kelas": "hiasan_lebih",
      "nama": "Hiasan yang tidak diminta",
-     "imej": 3,
+     "imej": 4,
      "gagal": 0,
      "design": [
       "K55d",
       "K55r",
+      "K63l",
       "serene-carson:K55r"
      ],
      "cadangan": "hiasan_tepat",

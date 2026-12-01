@@ -1,16 +1,16 @@
 {
  "versi": "SK10_ringkas v1.0",
  "tarikh": "2026-11-28",
- "imej": 460,
- "gabungan_kad_model": 153,
+ "imej": 469,
+ "gabungan_kad_model": 156,
  "nota": "Calon ubahan daripada QC B (ciri gagal berulang lawan gambar upload). Calon sahaja; ukuran_lemah = ciri yang ujian 384 imej tunjuk lemah sebagai ukuran. Dikira daripada imej betul/ sedia ada.",
  "ringkasan": {
-  "calon": 127,
-  "kad": 51,
+  "calon": 131,
+  "kad": 55,
   "model": 66,
   "skrip": 10,
   "ukuran_lemah": 46,
-  "kad_ukuran_kuat": 9
+  "kad_ukuran_kuat": 12
  },
  "calon": [
   {
@@ -166,6 +166,55 @@
    "kekuatan": "kuat",
    "ukuran_lemah": false,
    "tindakan": "ubah frasa kad K58: penjajaran -> centered"
+  },
+  {
+   "kad": "K63",
+   "ciri": "condong_huruf_sokongan",
+   "jenis": "kad",
+   "model_gagal": [
+    "ernie",
+    "klein3",
+    "moss"
+   ],
+   "bil_model": 3,
+   "dapat": "tegak",
+   "sasaran": "condong sedikit",
+   "frasa_sasaran": "slightly slanted to the right",
+   "kekuatan": "kuat",
+   "ukuran_lemah": false,
+   "tindakan": "ubah frasa kad K63: condong_huruf_sokongan -> slightly slanted to the right"
+  },
+  {
+   "kad": "K63",
+   "ciri": "condong_huruf_utama",
+   "jenis": "kad",
+   "model_gagal": [
+    "klein3",
+    "moss"
+   ],
+   "bil_model": 3,
+   "dapat": "condong sedikit",
+   "sasaran": "tegak",
+   "frasa_sasaran": "upright",
+   "kekuatan": "kuat",
+   "ukuran_lemah": false,
+   "tindakan": "ubah frasa kad K63: condong_huruf_utama -> upright"
+  },
+  {
+   "kad": "K63",
+   "ciri": "saiz_sokongan",
+   "jenis": "kad",
+   "model_gagal": [
+    "klein3",
+    "moss"
+   ],
+   "bil_model": 3,
+   "dapat": "sama besar",
+   "sasaran": "lebih kecil",
+   "frasa_sasaran": "large",
+   "kekuatan": "kuat",
+   "ukuran_lemah": false,
+   "tindakan": "ubah frasa kad K63: saiz_sokongan -> large"
   },
   {
    "kad": "K2",
@@ -835,6 +884,22 @@
    "kekuatan": "sederhana",
    "ukuran_lemah": false,
    "tindakan": "ubah frasa kad K61: jenis_condong -> putar (tilt)"
+  },
+  {
+   "kad": "K63",
+   "ciri": "bentuk_blok",
+   "jenis": "kad",
+   "model_gagal": [
+    "klein3",
+    "moss"
+   ],
+   "bil_model": 3,
+   "dapat": "bujur / membulat",
+   "sasaran": "segi empat",
+   "frasa_sasaran": "one tight block",
+   "kekuatan": "sederhana",
+   "ukuran_lemah": false,
+   "tindakan": "ubah frasa kad K63: bentuk_blok -> one tight block"
   },
   {
    "kad": "K2",
