@@ -109,6 +109,15 @@ Guna: `python3 skrip/SK09_decode.py <gambar> [--semak]`; `python3 skrip/SK10_ban
 - Hanya 30.7% imej sedia ada lulus SEMUA ciri teras dengan rujukan sendiri, jadi ciri teras TIDAK boleh menjadi pintu lulus; ia menanda sahaja.
 - Belum diketahui: sama ada "tepi strok" gagal kerana jana memang kerap bertepi kasar, atau kerana ukurannya hingar pada imej jana. Perlu semakan mata pada sampel.
 
+## Decode tekstur dipisah daripada bentuk (SK13, 1 Dis 2026, keputusan pengguna)
+Masalah: decode v1.3 K57 (IMG_5875) menanda kod grunge (KSR) "luar skop", jadi kad tertulis "tekstur: tiada" dan rupa rustic hilang. Pengguna: gaya rustic akan berjenis-jenis atas font; susunan sudah betul.
+- **Bentuk** (susunan, huruf, bekas) → prompt, seperti dahulu. Prompt meminta huruf bersih ("clean solid edges") bila kad ada tekstur, supaya tepi tidak kasar berganda.
+- **Tekstur** → resipi tekstur dalam kad, BUKAN prompt. Jenis = kod mata (kamus v1.1 laluan "tekstur": KSR grunge, SMB semburan, CLR calar, LSH lusuh, KPR kapur, BTR butir). Kekuatan dan tempat = `skrip/SK13_tekstur.py` (bintik dalam teras huruf / kotak pada saiz asal; tiada < 4%, halus 4–7%, sederhana 7–15%, kasar ≥ 15%; tentukur 18 gambar upload, bukti lemah). Mata dan skrip bercanggah = amaran.
+- Kad: `tekstur` (cth. "grunge sederhana"), `skrip_kemasan` SK06, `resipi_tekstur`, `rujukan.tekstur` (sasaran SK06). Dipasang selepas jana: `SK06_finish.py <imej> S3 <keluar> --kad Kxx` (SK06 v1.10 jenis "grunge": bintik separa kelabu berkelompok, ditentukur ke bintik_pct SK13).
+- Juga (SK11 v1.3, kamus SPS): huruf sans sempit = "condensed"; semua kata ber-kod font = poster tipografi "bold block-letter", bukan "hand-lettered".
+- Ujian: K57s 9 imej → bintik 7.8–9.3% lawan rujukan 8.39%; helaian `banding/v13-k57_K57s_tekstur_helaian.jpg`.
+- v1.11 / SK13 v1.1 (keputusan pengguna 1 Dis 2026): kekuatan berasingan bagi **huruf** dan **kotak** (`tempat_pct`). IMG_5875: huruf 4.9%, kotak 13.7%; 9 imej K57s: huruf 4.7–5.1%, kotak 12.9–13.5%. Kotak dikesan sebagai komponen dakwat selebar ≥ 40% blok yang mengisi ≥ 85% segi empatnya.
+
 ## Enjin v1.2 kini memakai decode dan QC baharu (`designs/lettering-v1/enjin.py`, 29 Nov 2026)
 Sebelum ini SK09–SK12 dijalankan dengan tangan, satu demi satu. Kini satu pintu masuk mengikut turutan standard:
 1. `python3 enjin.py decode <gambar upload> [--id Kxx]`: rekod decode + draf kad dengan frasa daripada angka (`decode/kad/<gambar>.json`). Jika tiada fail mata, templat dibuat untuk diisi Claude.

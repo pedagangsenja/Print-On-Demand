@@ -23,7 +23,7 @@ import SK02_ruang_tepi
 import SK03_kedudukan
 import SK04_hitam_putih
 
-VERSI = "5b v1.6 (29 Nov 2026)"  # v1.4 hab (ukur_semula + had_ikut_skala) + SK01 v1.1: kad tiada condong dengan sudut rujukan terukur diluruskan
+VERSI = "5b v1.7 (30 Nov 2026)"  # v1.7: SK01 v1.3, sudut rujukan "tidak pasti" tidak diputar. v1.4 hab (ukur_semula + had_ikut_skala) + SK01 v1.1: kad tiada condong dengan sudut rujukan terukur diluruskan
 MIN = 0.0005  # had bintik SK05 (bahagian kanvas) pada imej asal
 
 
@@ -62,7 +62,7 @@ def betulkan(rgb, ruj, had=asas.HAD):
         gagal.append("dakwat menyentuh tepi kanvas (huruf mungkin terpotong)")
     if abs(SK02_ruang_tepi.beza_tepi(selepas, ruj)[0]) > had["tepi"]:
         gagal.append(f"ruang tepi masih di luar had: beza {SK02_ruang_tepi.beza_tepi(selepas, ruj)[0]} mata")
-    if ruj["condong_darjah"] is not None:
+    if ruj["condong_darjah"] is not None and not SK01_condong.tidak_pasti(ruj):
         sasaran, h = ((ruj["condong_darjah"], had["condong"]) if (ruj["kad_condong"] or ruj.get("jenis_condong") == "ricih (skew)")
                       else (0.0, SK01_condong.HAD_LURUS))
         if abs(selepas["condong_darjah"] - sasaran) > h:

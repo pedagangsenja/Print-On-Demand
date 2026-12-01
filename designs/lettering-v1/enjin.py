@@ -38,7 +38,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "skrip"))
-VERSI = "enjin v1.3-e1"
+VERSI = "enjin v1.3-e2"  # e2 (1 Dis 2026): decode tekstur SK13 -> resipi tekstur kad -> SK06
 MATA_TEMPLAT = dict(nama_gaya="", teks_rujukan=[], kelas_huruf="", susunan="", hiasan=[], jangan_salin=["ayat asal", "susun atur tepat"],
                     kata=[], _cara="Isi dengan mata: teks_rujukan = teks setiap baris; kata = [{teks, kotak [x0,y0,x1,y1] dalam % gambar, "
                                    "peranan utama / sokongan / penyambung, kelas (cth. skrip berus, sans pekat), "
@@ -88,12 +88,19 @@ def cmd_decode(a):
         r = S9.gabung_mata(S9.decode(g, HERE / "decode" / "semak" / (nama + ".jpg"), teks, mt2.get("kata") or None), HERE / "decode")
         if terbit:
             r["mata"] = dict(mt2, sumber="mata Claude", diterbitkan_daripada_resipi=terbit)
+        # v1.4 (1 Dis 2026): decode TEKSTUR (SK13). Jenis = kod mata (kamus laluan "tekstur"); kekuatan + tempat = skrip.
+        # Resipi tekstur masuk kad (SK11), BUKAN prompt; dipasang selepas jana oleh SK06.
+        import SK13_tekstur as S13
+        uk = S13.ukur(g, mt.get("kata"))
+        rt, am_t = S13.resipi(uk, [x["kod"] if isinstance(x, dict) else x for x in (mt.get("resipi") or {}).get("kesan") or []],
+                              kamus.entri)
+        r["tekstur"] = dict(ukuran=uk, resipi=rt, amaran=am_t)
         d = S11.draf_kad(r)
         tr = kamus.tiru(r, d) if mt.get("resipi") else None
         if tr:
             r["boleh_tiru"] = dict(versi=tr["versi"], ringkas=tr["ringkas"],
                                    tidak=[dict(kod=b["kod"], nama=b["nama"], pada=b["pada"], status=b["status"]) for b in tr["item"]
-                                          if any(v not in ("teruji", "teruji (sedikit)", "skrip 5b") for v in b["status"].values())])
+                                          if any(v not in ("teruji", "teruji (sedikit)", "skrip 5b", "skrip SK06") for v in b["status"].values())])
             (HERE / "decode" / "tiru").mkdir(exist_ok=True)
             (HERE / "decode" / "tiru" / (nama + ".json")).write_text(json.dumps(tr, ensure_ascii=False, indent=1) + "\n")
             _panel_tiru(HERE / "decode" / "semak" / (nama + ".jpg"), tr)

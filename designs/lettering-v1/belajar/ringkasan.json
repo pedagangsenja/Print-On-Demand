@@ -1,7 +1,7 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
  "tarikh": "2026-12-01",
- "imej": 949,
+ "imej": 958,
  "suka": 0,
  "tolak": 0,
  "model": {
@@ -181,12 +181,12 @@
    "status": "diuji: K3H, CPU, 3 seed; r2 ketebalan huruf (sleepy-edison, K7M + K8G) + hiasan_tepat (lucid-galileo, K14X) = r3; gabungan belum diuji bersama",
    "ikut_rev": {
     "?": {
-     "imej": 36,
-     "lulus": 3,
-     "pct": 8,
+     "imej": 39,
+     "lulus": 6,
+     "pct": 15,
      "suka": 0,
      "tolak": 0,
-     "design": 18
+     "design": 19
     },
     "am": {
      "imej": 11,
@@ -230,12 +230,12 @@
     "design": 12
    },
    "semua": {
-    "imej": 228,
-    "lulus": 161,
+    "imej": 231,
+    "lulus": 164,
     "pct": 71,
     "suka": 0,
     "tolak": 0,
-    "design": 67
+    "design": 68
    },
    "berulang": [
     {
@@ -247,10 +247,10 @@
       "K26u",
       "K55d",
       "K56w",
+      "K57s",
       "charming-pascal:K55r",
       "charming-pascal:K58v",
       "charming-pascal:K58x",
-      "cuba-buat-guna-v1-3:K57s",
       "focused-hamilton:K57s",
       "nifty-hamilton:K57r",
       "nifty-lovelace:K50k",
@@ -317,12 +317,12 @@
    "status": "diuji: K3H, CPU, 3 seed",
    "ikut_rev": {
     "?": {
-     "imej": 30,
-     "lulus": 0,
-     "pct": 0,
+     "imej": 33,
+     "lulus": 3,
+     "pct": 9,
      "suka": 0,
      "tolak": 0,
-     "design": 15
+     "design": 16
     },
     "am": {
      "imej": 15,
@@ -358,12 +358,12 @@
     "design": 46
    },
    "semua": {
-    "imej": 187,
-    "lulus": 138,
+    "imej": 190,
+    "lulus": 141,
     "pct": 74,
     "suka": 0,
     "tolak": 0,
-    "design": 66
+    "design": 67
    },
    "berulang": [
     {
@@ -379,10 +379,10 @@
       "K44j",
       "K51m",
       "K55d",
+      "K57s",
       "charming-pascal:K55r",
       "charming-pascal:K58v",
       "charming-pascal:K58x",
-      "cuba-buat-guna-v1-3:K57s",
       "focused-hamilton:K57s",
       "nifty-hamilton:K57r",
       "nifty-lovelace:K50k",
@@ -472,12 +472,12 @@
    "status": "lulus kelayakan: 9/9 lawan rangka am 6/9, CPU; lesen diterima 27 Nov 2026; r2 hiasan_kedudukan menang K14X",
    "ikut_rev": {
     "?": {
-     "imej": 3,
-     "lulus": 3,
+     "imej": 6,
+     "lulus": 6,
      "pct": 100,
      "suka": 0,
      "tolak": 0,
-     "design": 1
+     "design": 2
     },
     "am": {
      "imej": 9,
@@ -513,12 +513,12 @@
     "design": 11
    },
    "semua": {
-    "imej": 151,
-    "lulus": 134,
+    "imej": 154,
+    "lulus": 137,
     "pct": 89,
     "suka": 0,
     "tolak": 0,
-    "design": 46
+    "design": 47
    },
    "berulang": [
     {
@@ -540,10 +540,10 @@
      "design": [
       "K55d",
       "K56w",
+      "K57s",
       "charming-pascal:K55r",
       "charming-pascal:K58v",
       "charming-pascal:K58x",
-      "cuba-buat-guna-v1-3:K57s",
       "focused-hamilton:K57s",
       "nifty-hamilton:K57r",
       "nifty-lovelace:K22c",

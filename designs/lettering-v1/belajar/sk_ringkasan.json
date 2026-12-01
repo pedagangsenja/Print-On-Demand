@@ -1,8 +1,8 @@
 {
  "versi": "s1 (27 Nov 2026)",
  "tarikh": "2026-12-01",
- "baris": 5800,
- "imej": 945,
+ "baris": 5786,
+ "imej": 950,
  "kad_dipakai": [
   "K10",
   "K11",
@@ -38,6 +38,7 @@
   "K54",
   "K55",
   "K56",
+  "K57",
   "K6",
   "K7",
   "K8",
@@ -50,7 +51,7 @@
    "nama": "condong",
    "fail": "SK01_condong.py",
    "langkah": "5b",
-   "versi": "5b v1.7 (1 Dis 2026)",
+   "versi": "5b v1.7 (30 Nov 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 74,
@@ -101,16 +102,16 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 78,
+     "imej": 74,
      "lulus": 65,
-     "cacat": 13,
+     "cacat": 9,
      "input_rosak": 0,
      "belum": 0,
      "tolak": 4
     },
     "5b v1.7 (1 Dis 2026)": {
-     "imej": 13,
-     "lulus": 13,
+     "imej": 9,
+     "lulus": 9,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -142,8 +143,8 @@
     }
    },
    "semasa": {
-    "imej": 13,
-    "lulus": 13,
+    "imej": 9,
+    "lulus": 9,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -164,7 +165,7 @@
    "nama": "ruang tepi",
    "fail": "SK02_ruang_tepi.py",
    "langkah": "5b",
-   "versi": "5b v1.7 (1 Dis 2026)",
+   "versi": "5b v1.7 (30 Nov 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 248,
@@ -215,16 +216,16 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 97,
-     "lulus": 97,
+     "imej": 93,
+     "lulus": 93,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
     },
     "5b v1.7 (1 Dis 2026)": {
-     "imej": 8,
-     "lulus": 8,
+     "imej": 6,
+     "lulus": 6,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -256,8 +257,8 @@
     }
    },
    "semasa": {
-    "imej": 8,
-    "lulus": 8,
+    "imej": 4,
+    "lulus": 4,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -286,6 +287,10 @@
     {
      "jenis": "ukur",
      "teks": "Kad K56 tiada rujukan ruang tepi: ukur SK05 pada IMG_5899"
+    },
+    {
+     "jenis": "ukur",
+     "teks": "Kad K57 tiada rujukan ruang tepi: ukur SK05 pada IMG_5875"
     }
    ]
   },
@@ -294,7 +299,7 @@
    "nama": "kedudukan",
    "fail": "SK03_kedudukan.py",
    "langkah": "5b",
-   "versi": "5b v1.7 (1 Dis 2026)",
+   "versi": "5b v1.7 (30 Nov 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 54,
@@ -345,16 +350,16 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 8,
-     "lulus": 8,
+     "imej": 6,
+     "lulus": 6,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
     },
     "5b v1.7 (1 Dis 2026)": {
-     "imej": 4,
-     "lulus": 4,
+     "imej": 0,
+     "lulus": 0,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -386,8 +391,8 @@
     }
    },
    "semasa": {
-    "imej": 4,
-    "lulus": 4,
+    "imej": 3,
+    "lulus": 3,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -408,7 +413,7 @@
    "nama": "hitam putih",
    "fail": "SK04_hitam_putih.py",
    "langkah": "5b",
-   "versi": "5b v1.7 (1 Dis 2026)",
+   "versi": "5b v1.7 (30 Nov 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 308,
@@ -459,16 +464,16 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 113,
-     "lulus": 113,
+     "imej": 109,
+     "lulus": 109,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
     },
     "5b v1.7 (1 Dis 2026)": {
-     "imej": 13,
-     "lulus": 13,
+     "imej": 9,
+     "lulus": 9,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -500,8 +505,8 @@
     }
    },
    "semasa": {
-    "imej": 13,
-    "lulus": 13,
+    "imej": 4,
+    "lulus": 4,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -547,7 +552,7 @@
    "nama": "finish",
    "fail": "SK06_finish.py",
    "langkah": "6",
-   "versi": "SK06 v1.9 (28 Nov 2026)",
+   "versi": "SK06 v1.11 (1 Dis 2026)",
    "ikut_versi": {
     "SK06 v1 (27 Nov 2026)": {
      "imej": 22,
@@ -565,9 +570,17 @@
      "belum": 0,
      "tolak": 0
     },
-    "SK06 v1.11 (1 Dis 2026)": {
+    "SK06 v1.10 (1 Dis 2026)": {
      "imej": 9,
      "lulus": 9,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "SK06 v1.11 (1 Dis 2026)": {
+     "imej": 18,
+     "lulus": 18,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -631,54 +644,17 @@
     }
    },
    "semasa": {
-    "imej": 203,
-    "lulus": 184,
-    "cacat": 19,
+    "imej": 18,
+    "lulus": 18,
+    "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
     "tolak": 0
    },
-   "berulang": [
-    {
-     "kelas": "tekstur",
-     "nama": "Tekstur lain daripada kad",
-     "imej": [
-      "nifty-lovelace:v12-cpu-ref6/ernie/K23f_s123",
-      "nifty-lovelace:v12-cpu-ref6/klein3/K23f_s42",
-      "nifty-lovelace:v12-cpu-ref6/klein4b/K23f_s123",
-      "nifty-lovelace:v12-cpu-ref6/zturbo/K23f_s123",
-      "nifty-lovelace:v12e-cpu/ernie/K42h_s123",
-      "nifty-lovelace:v12e-cpu/ernie/K42h_s42",
-      "nifty-lovelace:v12e-cpu/ernie/K42h_s7",
-      "nifty-lovelace:v12e-cpu/klein3/K42h_s123",
-      "nifty-lovelace:v12e-cpu/klein3/K42h_s42",
-      "nifty-lovelace:v12e-cpu/klein3/K42h_s7",
-      "nifty-lovelace:v12e-cpu/klein4b/K42h_s123",
-      "nifty-lovelace:v12e-cpu/klein4b/K42h_s42",
-      "nifty-lovelace:v12e-cpu/klein4b/K42h_s7",
-      "nifty-lovelace:v12e-cpu/moss/K42h_s123",
-      "nifty-lovelace:v12e-cpu/moss/K42h_s42",
-      "nifty-lovelace:v12e-cpu/moss/K42h_s7",
-      "nifty-lovelace:v12e-cpu/zturbo/K42h_s123",
-      "nifty-lovelace:v12e-cpu/zturbo/K42h_s42",
-      "nifty-lovelace:v12e-cpu/zturbo/K42h_s7"
-     ],
-     "n": 19,
-     "kalah": [
-      "tala_calar",
-      "tala_calar",
-      "tala_calar",
-      "tala_calar"
-     ]
-    }
-   ],
+   "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 42,
+   "ubahan_dicuba": 44,
    "tindakan": [
-    {
-     "jenis": "habis",
-     "teks": "Cacat 'Tekstur lain daripada kad' (19 imej): 4 ubahan kalah (tala_calar, tala_calar, tala_calar, tala_calar). Lapor pengguna; imej itu jana semula"
-    },
     {
      "jenis": "ukur",
      "medan": "tekstur_had",
@@ -835,7 +811,7 @@
    "nama": "frasa",
    "fail": "SK11_frasa.py",
    "langkah": "?",
-   "versi": "SK11 v1.2 (jadual F1)",
+   "versi": "SK11 v1.3 (jadual F1)",
    "ikut_versi": {},
    "semasa": {
     "imej": 0,
@@ -873,6 +849,31 @@
    "berulang": [],
    "calon": [],
    "ubahan_dicuba": 0,
+   "tindakan": [
+    {
+     "jenis": "tiada",
+     "teks": "Tiada tindakan: tiada cacat berulang"
+    }
+   ]
+  },
+  "SK13": {
+   "sk": "SK13",
+   "nama": "tekstur",
+   "fail": "SK13_tekstur.py",
+   "langkah": "1u",
+   "versi": "SK13 v1.1 (1 Dis 2026)",
+   "ikut_versi": {},
+   "semasa": {
+    "imej": 0,
+    "lulus": 0,
+    "cacat": 0,
+    "input_rosak": 0,
+    "belum": 0,
+    "tolak": 0
+   },
+   "berulang": [],
+   "calon": [],
+   "ubahan_dicuba": 3,
    "tindakan": [
     {
      "jenis": "tiada",

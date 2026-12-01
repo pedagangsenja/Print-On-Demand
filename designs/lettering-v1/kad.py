@@ -118,6 +118,13 @@ AYAT = {
     # 0 perkataan 7+ huruf, tiada ulangan. Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (bukti lemah).
     "w": dict(nama="pendek", laluan=1, ayat="Dream Big Work Hard",
               baris=[("Dream", "utama"), ("Big", "utama"), ("Work", "utama"), ("Hard", "utama")]),
+    # 30 Nov 2026: ujian Enjin v1.3 pada IMG_5875 (kad K57), ayat dipilih Claude (pengguna serah pilihan). 6 perkataan
+    # (laluan 2), 2 perkataan 7+ huruf (Waiting 7, Building 8), tiada ulangan; 'Stop' / 'Start' bermula 'St' (risiko kecil).
+    # Kata dalam kotak = sokongan (peranan bekas kad K57). Saringan trademark: frasa umum, tiada tanda dagangan dikenal
+    # pasti (semakan Claude, bukti lemah).
+    "s": dict(nama="sederhana", laluan=2, ayat="Stop Waiting. Start Building Your Future.",
+              baris=[("Stop", "utama"), ("Waiting.", "sokongan"), ("Start", "utama"), ("Building", "utama"),
+                     ("Your", "utama"), ("Future.", "sokongan")]),
 }
 
 # Langkah 1: Kad Gaya. huruf[peranan] = (kes, frasa bentuk huruf, nama warna untuk prompt)
