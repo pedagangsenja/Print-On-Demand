@@ -270,6 +270,18 @@ def cmd_lulus(a):
 def cmd_jana(a):
     kod, batch, model = a[0], a[1], a[2:] or ["moss", "ernie"]
     env = dict(os.environ, IDS=kod, GEN_OUT=str(HERE / "raw" / batch), GEN_SEEDS=os.environ.get("GEN_SEEDS", "42,7"))
+    # 1 Dis 2026 (keputusan pengguna): kanvas ikut nisbah gambar upload kad (lebar 768, tinggi gandaan 64).
+    env.setdefault("GEN_W", "768")
+    if "GEN_H" not in env:
+        try:
+            import kad
+            ref = kad.KAD[kod[:-1]].get("ref")
+            nis = json.loads((HERE / "decode" / (ref + ".json")).read_text())["kanvas"]["nisbah"]
+            env["GEN_H"] = str(int(round(768 / nis / 64)) * 64)
+        except Exception as e:  # noqa: BLE001
+            env["GEN_H"] = "1024"
+            print("nisbah kanvas tidak dibaca (%s): 768x1024" % e)
+    print("kanvas jana %sx%s" % (env["GEN_W"], env["GEN_H"]))
     (HERE / "raw" / batch).mkdir(parents=True, exist_ok=True)
     rc = subprocess.run(["bash", str(HERE / "run_v12.sh"), *model], env=env).returncode
     print("jana selesai rc=%d; QC:" % rc)
