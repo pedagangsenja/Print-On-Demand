@@ -5,10 +5,10 @@
  "gabungan_kad_model": 147,
  "nota": "Calon ubahan daripada QC B (ciri gagal berulang lawan gambar upload). Calon sahaja; ukuran_lemah = ciri yang ujian 384 imej tunjuk lemah sebagai ukuran. Dikira daripada imej betul/ sedia ada.",
  "ringkasan": {
-  "calon": 123,
+  "calon": 120,
   "kad": 49,
-  "model": 64,
-  "skrip": 10,
+  "model": 60,
+  "skrip": 11,
   "ukuran_lemah": 45,
   "kad_ukuran_kuat": 8
  },
@@ -424,21 +424,6 @@
    "kekuatan": "kuat",
    "ukuran_lemah": false,
    "tindakan": "kad K53: kontras_strok gagal pada klein3, moss sahaja -> ubah aturan model itu atau tukar model"
-  },
-  {
-   "kad": "K56",
-   "ciri": "condong_huruf_utama",
-   "jenis": "model",
-   "model_gagal": [
-    "ernie"
-   ],
-   "bil_model": 2,
-   "dapat": "condong",
-   "sasaran": "sangat condong",
-   "frasa_sasaran": "strongly slanted to the right",
-   "kekuatan": "kuat",
-   "ukuran_lemah": false,
-   "tindakan": "kad K56: condong_huruf_utama gagal pada ernie sahaja -> ubah aturan model itu atau tukar model"
   },
   {
    "kad": "K3",
@@ -1240,48 +1225,19 @@
   },
   {
    "kad": "K56",
-   "ciri": "jenis_condong",
-   "jenis": "model",
+   "ciri": "condong_blok",
+   "jenis": "skrip",
    "model_gagal": [
-    "ernie"
-   ],
-   "bil_model": 2,
-   "dapat": "putar (tilt)",
-   "sasaran": "tidak pasti (semua huruf condong)",
-   "frasa_sasaran": null,
-   "kekuatan": "sederhana",
-   "ukuran_lemah": false,
-   "tindakan": "kad K56: jenis_condong gagal pada ernie sahaja -> ubah aturan model itu atau tukar model"
-  },
-  {
-   "kad": "K56",
-   "ciri": "garis_sapuan",
-   "jenis": "model",
-   "model_gagal": [
+    "ernie",
     "klein3"
    ],
    "bil_model": 2,
-   "dapat": "tiada",
-   "sasaran": "ada",
-   "frasa_sasaran": "a long swash or short dash strokes",
+   "dapat": "mendatar",
+   "sasaran": "naik jelas ke kanan",
+   "frasa_sasaran": "rises clearly toward the right",
    "kekuatan": "sederhana",
    "ukuran_lemah": false,
-   "tindakan": "kad K56: garis_sapuan gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
-  },
-  {
-   "kad": "K56",
-   "ciri": "bentuk_blok",
-   "jenis": "model",
-   "model_gagal": [
-    "klein3"
-   ],
-   "bil_model": 2,
-   "dapat": "segi empat",
-   "sasaran": "bujur / membulat",
-   "frasa_sasaran": "one tight block with a rounded outline",
-   "kekuatan": "sederhana",
-   "ukuran_lemah": false,
-   "tindakan": "kad K56: bentuk_blok gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
+   "tindakan": "skrip 5b (SK01), bukan prompt"
   },
   {
    "kad": "K2",
