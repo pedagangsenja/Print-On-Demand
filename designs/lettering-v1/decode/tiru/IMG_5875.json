@@ -1,5 +1,5 @@
 {
- "versi": "kamus v1.0",
+ "versi": "kamus v1.1",
  "model": [
   "moss",
   "ernie",
@@ -8,20 +8,20 @@
  "ringkas": {
   "moss": {
    "boleh": 3,
-   "anggaran": 0,
-   "tidak": 2,
+   "anggaran": 1,
+   "tidak": 1,
    "jumlah": 5
   },
   "ernie": {
    "boleh": 3,
-   "anggaran": 0,
-   "tidak": 2,
+   "anggaran": 1,
+   "tidak": 1,
    "jumlah": 5
   },
   "klein3": {
    "boleh": 3,
-   "anggaran": 0,
-   "tidak": 2,
+   "anggaran": 1,
+   "tidak": 1,
    "jumlah": 5
   }
  },
@@ -39,15 +39,15 @@
     "klein3": "teruji"
    },
    "bukti": {
-    "moss": "49 / 64 imej lulus",
-    "ernie": "80 / 99 imej lulus",
-    "klein3": "58 / 64 imej lulus"
+    "moss": "52 / 67 imej lulus",
+    "ernie": "83 / 102 imej lulus",
+    "klein3": "61 / 67 imej lulus"
    }
   },
   {
    "kumpulan": "huruf",
-   "kod": "SP",
-   "nama": "sans pekat / padat",
+   "kod": "SPS",
+   "nama": "sans pekat sempit (condensed, cth. poster blok sama lebar)",
    "pada": [
     "DO IT",
     "NOW.",
@@ -56,17 +56,17 @@
     "BECOMES",
     "NEVER."
    ],
-   "laluan": "prompt",
+   "laluan": "anggaran",
    "sampai_draf": true,
    "status": {
-    "moss": "teruji",
-    "ernie": "teruji",
-    "klein3": "teruji"
+    "moss": "anggaran",
+    "ernie": "anggaran",
+    "klein3": "anggaran"
    },
    "bukti": {
-    "moss": "56 / 59 imej lulus",
-    "ernie": "76 / 91 imej lulus",
-    "klein3": "60 / 72 imej lulus"
+    "moss": "40 / 41 imej lulus",
+    "ernie": "48 / 54 imej lulus",
+    "klein3": "38 / 50 imej lulus"
    }
   },
   {
@@ -85,27 +85,27 @@
     "klein3": "teruji"
    },
    "bukti": {
-    "moss": "9 / 9 imej lulus",
-    "ernie": "22 / 25 imej lulus",
-    "klein3": "9 / 9 imej lulus"
+    "moss": "12 / 12 imej lulus",
+    "ernie": "25 / 28 imej lulus",
+    "klein3": "12 / 12 imej lulus"
    }
   },
   {
    "kumpulan": "kesan",
    "kod": "KSR",
-   "nama": "tekstur kasar / grunge dalam huruf",
+   "nama": "tekstur grunge (bintik kasar berkelompok dalam huruf / kotak)",
    "pada": [],
-   "laluan": "luar",
+   "laluan": "tekstur",
    "sampai_draf": null,
    "status": {
-    "moss": "luar skop",
-    "ernie": "luar skop",
-    "klein3": "luar skop"
+    "moss": "skrip SK06",
+    "ernie": "skrip SK06",
+    "klein3": "skrip SK06"
    },
    "bukti": {
-    "moss": "tekstur: workflow Cetak v1 (SK06)",
-    "ernie": "tekstur: workflow Cetak v1 (SK06)",
-    "klein3": "tekstur: workflow Cetak v1 (SK06)"
+    "moss": "resipi tekstur dalam kad (SK13), dipasang selepas jana (SK06)",
+    "ernie": "resipi tekstur dalam kad (SK13), dipasang selepas jana (SK06)",
+    "klein3": "resipi tekstur dalam kad (SK13), dipasang selepas jana (SK06)"
    }
   },
   {

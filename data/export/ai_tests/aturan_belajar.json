@@ -14,7 +14,7 @@
   "cacat_berulang": "-",
   "tindakan": "Tiada tindakan: tiada cacat berulang pada aturan semasa",
   "ubahan_dicuba": 8,
-  "tarikh": "2026-11-30"
+  "tarikh": "2026-12-01"
  },
  {
   "model": "zturbo",
@@ -31,7 +31,7 @@
   "cacat_berulang": "-",
   "tindakan": "Tiada tindakan: tiada cacat berulang pada aturan semasa",
   "ubahan_dicuba": 12,
-  "tarikh": "2026-11-30"
+  "tarikh": "2026-12-01"
  },
  {
   "model": "ernie",
@@ -39,16 +39,16 @@
   "bahagian": "3.6",
   "rev": "r3",
   "status": "diuji: K3H, CPU, 3 seed; r2 ketebalan huruf (sleepy-edison, K7M + K8G) + hiasan_tepat (lucid-galileo, K14X) = r3; gabungan belum diuji bersama",
-  "imej": 201,
-  "imej_semasa": 17,
-  "lulus_semasa": 13,
-  "pct_semasa": 76,
+  "imej": 216,
+  "imej_semasa": 32,
+  "lulus_semasa": 23,
+  "pct_semasa": 72,
   "suka": 0,
   "tolak": 0,
-  "cacat_berulang": "Cacat lain (tiada kelas) (16 imej, 6 design); Teks rawak, label atau tanda baca tambahan (4 imej, 3 design)",
+  "cacat_berulang": "Cacat lain (tiada kelas) (29 imej, 10 design); Teks rawak, label atau tanda baca tambahan (8 imej, 5 design); Hiasan yang tidak diminta (3 imej, 2 design)",
   "tindakan": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC",
   "ubahan_dicuba": 11,
-  "tarikh": "2026-11-30"
+  "tarikh": "2026-12-01"
  },
  {
   "model": "moss",
@@ -56,16 +56,16 @@
   "bahagian": "3.7",
   "rev": "r1",
   "status": "diuji: K3H, CPU, 3 seed",
-  "imej": 163,
-  "imej_semasa": 115,
-  "lulus_semasa": 100,
-  "pct_semasa": 87,
+  "imej": 178,
+  "imej_semasa": 130,
+  "lulus_semasa": 115,
+  "pct_semasa": 88,
   "suka": 0,
   "tolak": 0,
-  "cacat_berulang": "Cacat lain (tiada kelas) (26 imej, 10 design); Perkataan salah eja, rosak, atau huruf besar / kecil salah (6 imej, 2 design); Teks rawak, label atau tanda baca tambahan (3 imej, 1 design); Bentuk huruf atau saiz label lain daripada kad (16 imej, 8 design); Hiasan yang tidak diminta (3 imej, 1 design); Hiasan di tempat salah (2 imej, 1 design)",
+  "cacat_berulang": "Cacat lain (tiada kelas) (41 imej, 14 design); Perkataan salah eja, rosak, atau huruf besar / kecil salah (6 imej, 2 design); Teks rawak, label atau tanda baca tambahan (3 imej, 1 design); Bentuk huruf atau saiz label lain daripada kad (16 imej, 8 design); Hiasan yang tidak diminta (3 imej, 1 design); Hiasan di tempat salah (2 imej, 1 design)",
   "tindakan": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC",
   "ubahan_dicuba": 3,
-  "tarikh": "2026-11-30"
+  "tarikh": "2026-12-01"
  },
  {
   "model": "klein3",
@@ -73,16 +73,16 @@
   "bahagian": "3.8",
   "rev": "r2",
   "status": "lulus kelayakan: 9/9 lawan rangka am 6/9, CPU; lesen diterima 27 Nov 2026; r2 hiasan_kedudukan menang K14X",
-  "imej": 124,
-  "imej_semasa": 13,
-  "lulus_semasa": 12,
-  "pct_semasa": 92,
+  "imej": 139,
+  "imej_semasa": 28,
+  "lulus_semasa": 27,
+  "pct_semasa": 96,
   "suka": 0,
   "tolak": 0,
-  "cacat_berulang": "Teks rawak, label atau tanda baca tambahan (2 imej, 1 design); Cacat lain (tiada kelas) (12 imej, 5 design)",
+  "cacat_berulang": "Teks rawak, label atau tanda baca tambahan (2 imej, 1 design); Cacat lain (tiada kelas) (27 imej, 9 design); Hiasan yang tidak diminta (4 imej, 3 design)",
   "tindakan": "Satu ubahan untuk jana seterusnya model ini: PEMBINA_UJI=klein3_had_positif (Buang perkataan berisiko daripada ayat had (label, logo, signature, watermark); tulis had sebagai ayat positif) bagi cacat 'Teks rawak, label atau tanda baca tambahan' (2 imej, 1 design); jana bersama aturan semasa, seed sama",
   "ubahan_dicuba": 4,
-  "tarikh": "2026-11-30"
+  "tarikh": "2026-12-01"
  },
  {
   "model": "qwen",
@@ -99,7 +99,7 @@
   "cacat_berulang": "-",
   "tindakan": "Belum diuji: ujian kelayakan (rangka am lawan aturan r0; kad sama; seed 42, 7, 123; perlu izin jana)",
   "ubahan_dicuba": 0,
-  "tarikh": "2026-11-30"
+  "tarikh": "2026-12-01"
  },
  {
   "model": "glm",
@@ -116,6 +116,6 @@
   "cacat_berulang": "-",
   "tindakan": "Belum diuji: ujian kelayakan (rangka am lawan aturan r0; kad sama; seed 42, 7, 123; perlu izin jana)",
   "ubahan_dicuba": 0,
-  "tarikh": "2026-11-30"
+  "tarikh": "2026-12-01"
  }
 ]

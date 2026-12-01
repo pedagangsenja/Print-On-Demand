@@ -435,5 +435,45 @@
   ],
   "keputusan": "menang",
   "bukti": "4 / 4 imej v13-k56: putaran 24 darjah (tangga menurun) hilang; blok kekal tegak seperti imej mentah, 5b lulus 4 / 4 (semakan mata Claude pada helaian baharu). Bukti lemah: satu batch, satu kad (K56)."
+ },
+ {
+  "sk": "SK13",
+  "ubahan": "sk_baharu_decode_tekstur",
+  "jenis": "baharu",
+  "medan": "SK13.ukur: bintik_pct (bintik dalam teras huruf / kotak, saiz asal) -> kekuatan tiada / halus / sederhana / kasar; tempat huruf / kotak; resipi tekstur ke kad (bukan prompt)",
+  "kelas": "tekstur",
+  "dari": "tiada (KSR = luar skop, kad 'tekstur: tiada')",
+  "ke": "SK13 v1.0 (1 Dis 2026)",
+  "imej": [
+   "upload/IMG_5875",
+   "rujukan/IMG_5792",
+   "upload/IMG_5804",
+   "rujukan/IMG_5791",
+   "rujukan/IMG_5845"
+  ],
+  "keputusan": "menang",
+  "bukti": "Keputusan pengguna 1 Dis 2026 (decode dipecah dua: bentuk -> prompt, tekstur -> kad -> SK06). Tentukur 18 gambar upload: bersih 0.0-0.2%, hingar skrip nipis 2.0-3.6%, grunge 8.4-12.3% (K2, K10 = 'sederhana' seperti kad lama), semburan kasar 23% (K54 'kasar'). Bacaan palsu pada gambar berbilang warna (IMG_5838 10.8%): jenis datang daripada mata. Bukti lemah."
+ },
+ {
+  "sk": "SK06",
+  "ubahan": "tekstur_grunge_sk13",
+  "jenis": "baiki",
+  "medan": "SK06.texture jenis 'grunge': bintik separa kelabu berkelompok + kelabu halus, sasaran bintik_pct SK13, ukur semula SK13",
+  "kelas": "tekstur",
+  "dari": "SK06 v1.9 (28 Nov 2026)",
+  "ke": "SK06 v1.10 (1 Dis 2026)",
+  "imej": [
+   "v13-k57/ernie_K57s_s123",
+   "v13-k57/ernie_K57s_s42",
+   "v13-k57/ernie_K57s_s7",
+   "v13-k57/klein3_K57s_s123",
+   "v13-k57/klein3_K57s_s42",
+   "v13-k57/klein3_K57s_s7",
+   "v13-k57/moss_K57s_s123",
+   "v13-k57/moss_K57s_s42",
+   "v13-k57/moss_K57s_s7"
+  ],
+  "keputusan": "menang",
+  "bukti": "moss K57s s42: 'semburan' (ukur_lubang 0.093) = bintik hitam pekat rata, lebih kasar daripada IMG_5875 (mata); 'grunge' v1.10 = tompok kelabu berkelompok seperti upload. 9 / 9 imej: bintik_pct hasil 7.8-9.3% lawan rujukan 8.39% (dalam had 30%). Bukti lemah: satu kad."
  }
 ]

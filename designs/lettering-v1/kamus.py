@@ -11,7 +11,9 @@ Kini mata MEMILIH kod daripada kamus ini. Setiap kod ada:
               "anggaran" masuk prompt sebagai frasa yang LEBIH UMUM (ciri khususnya tidak disebut);
               "skrip"    dibuat skrip pembetulan 5b selepas jana (bukan diminta dalam prompt);
               "belum"    belum ada laluan (tiada frasa teruji dan tiada skrip);
-              "luar"     di luar skop Design v1.3 (hitam putih, lettering sahaja): ikon, warna, bayang, tekstur cetak
+              "tekstur"  v1.1 (1 Dis 2026): TIDAK masuk prompt; direkod sebagai resipi tekstur dalam kad (jenis = kod ini,
+                         kekuatan dan tempat = SK13) dan dipasang selepas jana oleh SK06 (langkah 6 / Cetak v1)
+              "luar"     di luar skop Design v1.3 (hitam putih, lettering sahaja): ikon, warna, bayang
   cari    = corak (regex) frasa itu dalam kad; dipakai untuk (a) menyemak ciri itu SAMPAI ke draf kad, dan
             (b) mengumpul bukti: imej QC bagi kad yang mengandungi frasa itu, lulus / jumlah bagi setiap model.
 Bukti = "imej yang kadnya mengandungi frasa itu lulus QC A": ia BUKAN ujian khusus ciri itu. Bukti lemah.
@@ -28,7 +30,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSI = "kamus v1.0"
+VERSI = "kamus v1.1"  # v1.1 (1 Dis 2026): laluan "tekstur" (KSR + 5 kod tekstur baharu) -> SK13 + SK06, bukan luar skop
 MODEL = ("moss", "ernie", "klein3", "zturbo", "klein4b")
 
 # (kumpulan, kod, nama, frasa, laluan, cari, kelas SK11 / catatan)
@@ -42,6 +44,8 @@ _E = [
     ("susunan", "LN", "lencana / perisai / bulatan", None, "luar", None, "teks ikut bulatan belum disokong"),
     # ---- jenis huruf (kelas = teks yang difahami SK11._nama)
     ("huruf", "SP", "sans pekat / padat", "heavy sans-serif capitals", "prompt", r"sans-serif", "sans pekat"),
+    ("huruf", "SPS", "sans pekat sempit (condensed, cth. poster blok sama lebar)", "heavy condensed sans-serif capitals", "anggaran",
+     r"condensed[^\"]{0,20}sans-serif", "sans pekat sempit"),   # v1.1 (1 Dis 2026, K57: 'condensed' hilang dengan SP)
     ("huruf", "SL", "sans lebar", "wide sans-serif capitals", "anggaran", r"sans-serif", "sans lebar"),
     ("huruf", "SB", "sans bulat", "rounded bold sans-serif capitals", "anggaran", r"sans-serif", "sans bulat"),
     ("huruf", "sn", "sans kecil (kata sambung)", "small sans-serif capitals", "prompt", r"small[^\"]{0,40}sans-serif|smaller[^\"]{0,40}sans-serif", "sans kecil"),
@@ -95,7 +99,12 @@ _E = [
     # ---- kesan dan warna
     ("kesan", "RATA", "rata (tiada kesan)", "flat fills", "prompt", r"flat|clean", None),
     ("kesan", "TPK", "tepi huruf kasar (berus kering)", "rough dry-brush edges", "prompt", r"rough|dry[- ]brush", "ikut ukuran tepi strok SK09"),
-    ("kesan", "KSR", "tekstur kasar / grunge dalam huruf", None, "luar", None, "tekstur: workflow Cetak v1 (SK06)"),
+    ("kesan", "KSR", "tekstur grunge (bintik kasar berkelompok dalam huruf / kotak)", None, "tekstur", None, "SK13 ukur, SK06 pasang"),
+    ("kesan", "SMB", "semburan / bintik halus (spray)", None, "tekstur", None, "SK13 ukur, SK06 pasang"),
+    ("kesan", "CLR", "calar (garis halus) + bintik lusuh", None, "tekstur", None, "SK13 ukur, SK06 pasang"),
+    ("kesan", "LSH", "cetakan lusuh (worn print, tompok besar pudar)", None, "tekstur", None, "SK13 ukur, SK06 pasang"),
+    ("kesan", "KPR", "kapur (chalk)", None, "tekstur", None, "SK13 ukur, SK06 pasang"),
+    ("kesan", "BTR", "butir halus (grain)", None, "tekstur", None, "SK13 ukur, SK06 pasang"),
     ("kesan", "BYG", "bayang (dalam huruf atau di bawah)", None, "luar", None, "bayang: workflow Warna v1 (SK08)"),
     ("kesan", "GRD", "gradien warna dalam huruf", None, "luar", None, "warna: workflow Warna v1"),
     ("kesan", "LTR", "latar bertekstur / bergambar", None, "luar", None, "v1.3 latar hitam rata"),
@@ -103,6 +112,11 @@ _E = [
     ("warna", "W2", "dua warna dakwat atau lebih (peranan warna)", None, "luar", None, "warna: workflow Warna v1 (SK07)"),
 ]
 KAMUS = {(g, k): dict(kumpulan=g, kod=k, nama=n, frasa=f, laluan=l, cari=c, catatan=x) for g, k, n, f, l, c, x in _E}
+# v1.1: kod tekstur -> (jenis tekstur SK06, kata untuk medan 'tekstur' kad yang dibaca SK06.tekstur_kad)
+TEKSTUR = {"KSR": ("grunge", "grunge"), "SMB": ("semburan", "bintik semburan"), "CLR": ("calar", "calar"),
+           "LSH": ("worn", "lusuh"), "KPR": ("chalk", "kapur"), "BTR": ("grain", "butir")}
+for _k, (_j, _t) in TEKSTUR.items():
+    KAMUS[("kesan", _k)].update(sk06=_j, kad=_t)
 KUMPULAN = ("susunan", "huruf", "rawatan", "bekas", "hiasan", "ikon", "kesan", "warna")
 
 
@@ -250,6 +264,8 @@ def _tahap(e, model, sampai):
         return "luar skop", e["catatan"] or ""
     if e["laluan"] == "skrip":
         return "skrip 5b", e["catatan"] or ""
+    if e["laluan"] == "tekstur":
+        return "skrip SK06", "resipi tekstur dalam kad (SK13), dipasang selepas jana (SK06)"
     if e["laluan"] == "belum":
         return "belum", e["catatan"] or "tiada frasa teruji"
     if sampai is False:
@@ -309,7 +325,7 @@ def tiru(rekod, draf, model=("moss", "ernie", "klein3")):
         st = {m: _tahap(e, m, sampai) for m in model}
         baris.append(dict(kumpulan=kump, kod=kod, nama=e["nama"], pada=di, laluan=e["laluan"], sampai_draf=sampai,
                           status={m: s[0] for m, s in st.items()}, bukti={m: s[1] for m, s in st.items()}))
-    BOLEH = ("teruji", "teruji (sedikit)", "skrip 5b")
+    BOLEH = ("teruji", "teruji (sedikit)", "skrip 5b", "skrip SK06")
     ringkas = {m: dict(boleh=sum(b["status"][m] in BOLEH for b in baris),
                        anggaran=sum(b["status"][m].startswith("anggaran") for b in baris),
                        tidak=sum(b["status"][m] not in BOLEH and not b["status"][m].startswith("anggaran") for b in baris),

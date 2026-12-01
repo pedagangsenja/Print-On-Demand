@@ -1,8 +1,8 @@
 {
  "versi": "s1 (27 Nov 2026)",
- "tarikh": "2026-11-30",
- "baris": 3668,
- "imej": 527,
+ "tarikh": "2026-12-01",
+ "baris": 3929,
+ "imej": 581,
  "kad_dipakai": [
   "K10",
   "K11",
@@ -86,9 +86,17 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 23,
-     "lulus": 19,
+     "imej": 50,
+     "lulus": 46,
      "cacat": 4,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.7 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
+     "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
@@ -100,11 +108,19 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.8 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
-    "imej": 0,
-    "lulus": 0,
+    "imej": 9,
+    "lulus": 9,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -112,7 +128,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 2,
+   "ubahan_dicuba": 3,
    "tindakan": [
     {
      "jenis": "tiada",
@@ -160,8 +176,16 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 39,
-     "lulus": 39,
+     "imej": 81,
+     "lulus": 81,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.7 (1 Dis 2026)": {
+     "imej": 6,
+     "lulus": 6,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -170,6 +194,14 @@
     "5b v1.7 (30 Nov 2026)": {
      "imej": 4,
      "lulus": 4,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.8 (1 Dis 2026)": {
+     "imej": 6,
+     "lulus": 6,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -186,7 +218,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 3,
+   "ubahan_dicuba": 6,
    "tindakan": [
     {
      "jenis": "ukur",
@@ -261,9 +293,25 @@
      "belum": 0,
      "tolak": 0
     },
+    "5b v1.7 (1 Dis 2026)": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
     "5b v1.7 (30 Nov 2026)": {
      "imej": 3,
      "lulus": 3,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.8 (1 Dis 2026)": {
+     "imej": 0,
+     "lulus": 0,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -328,8 +376,16 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 41,
-     "lulus": 41,
+     "imej": 83,
+     "lulus": 83,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.7 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -338,6 +394,14 @@
     "5b v1.7 (30 Nov 2026)": {
      "imej": 4,
      "lulus": 4,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.8 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -392,7 +456,7 @@
    "nama": "finish",
    "fail": "SK06_finish.py",
    "langkah": "6",
-   "versi": "SK06 v1.9 (28 Nov 2026)",
+   "versi": "SK06 v1.10 (1 Dis 2026)",
    "ikut_versi": {
     "SK06 v1 (27 Nov 2026)": {
      "imej": 22,
@@ -405,6 +469,14 @@
     "SK06 v1.1 (27 Nov 2026)": {
      "imej": 3,
      "lulus": 3,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "SK06 v1.10 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -460,8 +532,8 @@
     }
    },
    "semasa": {
-    "imej": 2,
-    "lulus": 2,
+    "imej": 9,
+    "lulus": 9,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -469,12 +541,8 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 10,
+   "ubahan_dicuba": 21,
    "tindakan": [
-    {
-     "jenis": "uji_semula",
-     "teks": "Kod SK06 kini SK06 v1.9 (28 Nov 2026) tetapi log hanya SK06 v1 (27 Nov 2026), SK06 v1.1 (27 Nov 2026), SK06 v1.2 (27 Nov 2026), SK06 v1.3 (27 Nov 2026), SK06 v1.4 (27 Nov 2026), SK06 v1.5 (27 Nov 2026), SK06 v1.5 (28 Nov 2026), SK06 v1.6 (27 Nov 2026): catat ubahan dalam sk_ubahan.json (cuba) dan jalan semula pada imej yang sama"
-    },
     {
      "jenis": "ukur",
      "medan": "tekstur_had",
@@ -484,6 +552,11 @@
      "jenis": "ukur",
      "medan": "tekstur_had",
      "teks": "Kad K54, had tekstur: JPEG 440x694: bintik bawah 1 px tidak diukur"
+    },
+    {
+     "jenis": "parameter",
+     "medan": "tekstur_jenis",
+     "teks": "Tekstur kad belum ada jenisnya dalam SK06: K16 'kapur kering'; K16 'percikan latar'; K18 'cop getah lusuh'; K18 'butir kertas'; K42 'grunge retak kasar'. Tambah jenis tekstur prosedur (ukur pada gambar upload kad), uji pada imej sedia ada"
     }
    ]
   },
@@ -529,7 +602,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 3,
+   "ubahan_dicuba": 6,
    "tindakan": [
     {
      "jenis": "parameter",
@@ -588,7 +661,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 0,
+   "ubahan_dicuba": 1,
    "tindakan": [
     {
      "jenis": "tiada",
@@ -626,7 +699,7 @@
    "nama": "frasa",
    "fail": "SK11_frasa.py",
    "langkah": "?",
-   "versi": "SK11 v1.2 (jadual F1)",
+   "versi": "SK11 v1.3 (jadual F1)",
    "ikut_versi": {},
    "semasa": {
     "imej": 0,
@@ -664,6 +737,31 @@
    "berulang": [],
    "calon": [],
    "ubahan_dicuba": 0,
+   "tindakan": [
+    {
+     "jenis": "tiada",
+     "teks": "Tiada tindakan: tiada cacat berulang"
+    }
+   ]
+  },
+  "SK13": {
+   "sk": "SK13",
+   "nama": "tekstur",
+   "fail": "SK13_tekstur.py",
+   "langkah": "1u",
+   "versi": "SK13 v1.0 (1 Dis 2026)",
+   "ikut_versi": {},
+   "semasa": {
+    "imej": 0,
+    "lulus": 0,
+    "cacat": 0,
+    "input_rosak": 0,
+    "belum": 0,
+    "tolak": 0
+   },
+   "berulang": [],
+   "calon": [],
+   "ubahan_dicuba": 2,
    "tindakan": [
     {
      "jenis": "tiada",

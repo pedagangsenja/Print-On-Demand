@@ -1,0 +1,56 @@
+{
+ "nota": "Enjin v1.3 + kamus v1.1 (STN, SMB, TTS) pada IMG_5891, kad K58 dibetulkan (tepi semburan lembut, tagline penyambung kecil jarak lebar), K58x 'Less Talk More Work / Do It Daily', MOSS + ERNIE + FLUX 3 Image Klein, seed 42, 7, 123, CPU, 1 Dis 2026. QC A = semakan mata Claude pada helaian (bukti lemah). Pintu QC A (ejaan, teks rawak, cacat) lulus 9/9. JURANG GAYA KEKAL: stensil, semburan kabur, titisan cat TIDAK muncul pada 9/9 walaupun kod kamus baharu ada dalam prompt; tagline muncul tetapi terlalu besar dan tidak jarang. Kesimpulan: tiga model tidak ikut prompt untuk kesan ini; perlu skrip 5b (SK06 tekstur semburan / stensil). Nilai ketiga = id aset dashboard (kosong: menunggu A atau SNC).",
+ "v13-k58b": {
+  "ernie": {
+   "K58x_s42": [
+    true,
+    "ERNIE: tepi kasar/bintik ringan, paling hampir rujukan; tiada jambatan stensil, tiada titisan; tagline besar, tidak jarang.",
+    ""
+   ],
+   "K58x_s7": [
+    true,
+    "ERNIE: tepi kasar/bintik ringan, paling hampir rujukan; tiada jambatan stensil, tiada titisan; tagline besar, tidak jarang.",
+    ""
+   ],
+   "K58x_s123": [
+    true,
+    "ERNIE: tepi kasar/bintik ringan, paling hampir rujukan; tiada jambatan stensil, tiada titisan; tagline besar, tidak jarang.",
+    ""
+   ]
+  },
+  "klein3": {
+   "K58x_s42": [
+    true,
+    "Klein3: huruf bersih licin, tiada stensil / semburan / titisan; tagline sederhana, tidak jarang.",
+    ""
+   ],
+   "K58x_s7": [
+    true,
+    "Klein3: huruf bersih licin, tiada stensil / semburan / titisan; tagline sederhana, tidak jarang.",
+    ""
+   ],
+   "K58x_s123": [
+    true,
+    "Klein3: huruf bersih licin, tiada stensil / semburan / titisan; tagline sederhana, tidak jarang.",
+    ""
+   ]
+  },
+  "moss": {
+   "K58x_s42": [
+    true,
+    "MOSS: huruf bersih licin, tiada stensil / semburan / titisan; tagline sederhana, tidak jarang. s42 dizoom: tiada teks hantu.",
+    ""
+   ],
+   "K58x_s7": [
+    true,
+    "MOSS: huruf bersih licin, tiada stensil / semburan / titisan; tagline sederhana, tidak jarang. s42 dizoom: tiada teks hantu.",
+    ""
+   ],
+   "K58x_s123": [
+    true,
+    "MOSS: huruf bersih licin, tiada stensil / semburan / titisan; tagline sederhana, tidak jarang. s42 dizoom: tiada teks hantu.",
+    ""
+   ]
+  }
+ }
+}

@@ -29,7 +29,7 @@ from pathlib import Path
 
 import numpy as np
 
-VERSI = "SK11 v1.2 (jadual F1)"
+VERSI = "SK11 v1.3 (jadual F1)"  # v1.3 (1 Dis 2026): resipi tekstur (SK13) ke kad; huruf font = bukan hand-lettered; sempit = condensed
 HERE = Path(__file__).resolve().parent
 
 # ciri: (sempadan tong, label BM, frasa Inggeris, jalur toleransi di sempadan, teras)
@@ -207,6 +207,8 @@ def _nama(kelas, tepi_idx):
     k = (kelas or "").lower()
     nama = next((en for bm, en in JENIS if bm in k), "lettering")
     catatan = "mata"
+    if ("sempit" in k or "condensed" in k) and "sans" in nama and "condensed" not in nama:   # v1.3 (1 Dis 2026, K57)
+        nama, catatan = "condensed " + nama, "mata (sempit)"
     if "berus" in k and "skrip" in k:
         if tepi_idx >= 1:
             nama, catatan = "brush script lettering", "mata + angka (tepi kasar: 'brush' dibenarkan)"
@@ -227,6 +229,11 @@ def draf_kad(r):
     sumber = {}
     f = lambda n: c.get(n, {}).get("frasa")
     ti = c.get("tepi_strok", {}).get("indeks_tong", 0)
+    # v1.3: tekstur (SK13) dipasang oleh SK06 selepas jana. Tepi kasar upload datang daripada tekstur itu, jadi prompt
+    # meminta tepi bersih (jika tidak, kasar berganda: prompt + SK06).
+    rt = (r.get("tekstur") or {}).get("resipi")
+    if rt and "tepi_strok" in c:
+        c["tepi_strok"] = dict(c["tepi_strok"], frasa="clean solid edges", nota="tekstur SK06 (SK13): tepi kasar tidak diminta")
     huruf, kes = {}, {}
     for per, saiz_lalai, cond in (("utama", "very large", "condong_huruf_utama"),
                                   ("sokongan", f("saiz_sokongan") or "large", "condong_huruf_sokongan"),
@@ -276,8 +283,12 @@ def draf_kad(r):
     hier = ("All the lines are about the same size." if c.get("saiz_sokongan", {}).get("tong", "sama besar") in ("sama besar", "lebih tinggi")
             and c.get("saiz_penyambung", {}).get("tong", "sama besar") == "sama besar"
             else "The main words are larger than the small connecting words.")
+    # v1.3: semua kata ber-kod huruf font (bukan tulisan tangan / skrip / berus) -> poster tipografi, bukan hand-lettered
+    FONT = {"SP", "SPS", "SL", "SB", "sn", "SLB", "SRF", "VAR", "GMK", "WST", "GRL"}
+    kod_h = {(k.get("resipi") or {}).get("huruf") for k in (mata.get("kata") or [])}
+    font = bool(kod_h) and kod_h <= FONT
     blok = dict(
-        medium="lettering quote poster", gaya="hand-lettered", latar_warna="solid black", latar_isi=None,
+        medium="typographic quote poster" if font else "lettering quote poster", gaya="bold block-letter" if font else "hand-lettered", latar_warna="solid black", latar_isi=None,
         tepi=f("tepi_strok"), bentuk=f("bentuk_blok") or "one tight block",
         # Ricih (skew) TIDAK diminta dalam prompt: ujian 29 Nov 2026 (K26u pusingan 1) menunjukkan frasa ricih tidak
         # menghasilkan ricih (MOSS 2 darjah, ERNIE 4-7 darjah) dan 3 daripada 4 imej gagal mata (garis luar, tanda petikan).
@@ -327,7 +338,8 @@ def draf_kad(r):
         nama=mata.get("nama_gaya") or "Draf daripada decode " + r["fail"], ref=Path(r["fail"]).stem,
         versi="draf " + VERSI + " daripada rekod decode " + r["fail"], kelas="F1", dakwat=1, ruang_tepi=11, tekstur="tiada",
         julat="ikut bilangan baris rujukan", warna=dict(latar=("hitam", "#000000", "black"), dakwat=[("putih", "#ffffff", "white")]),
-        medium="Hand-lettered quote poster, portrait.", latar="Solid black background.",
+        medium="Bold typographic quote poster, portrait." if font else "Hand-lettered quote poster, portrait.",
+        latar="Solid black background.",
         susunan="Lines stacked in %s; the lines %s." % (blok["bentuk"], blok["sentuh"]),
         huruf={per: (kes.get(per, "title"), h["penuh"], "white") if h.get("penuh") else
                (kes.get(per, "upper"), "%s inside a %s" % (h["dalam"], h["bekas"]), "black") for per, h in huruf.items()},
@@ -338,6 +350,15 @@ def draf_kad(r):
         margin="Wide empty black margins.",
         larangan="White on black only, no outline, no shadow.", risiko=[], jangan_salin=mata.get("jangan_salin") or ["ayat asal"],
         qc=[("%s: %s" % (n.replace("_", " "), x["tong"]), True) for n, x in teras])
+    sumber["gaya"] = ("kod huruf mata semua font (%s): poster tipografi" % ", ".join(sorted(kod_h))) if font else "lalai hand-lettered"
+    if rt:                                                  # v1.3: resipi tekstur -> kad (SK06 membaca), bukan prompt
+        kad_min["tekstur"] = rt["kad_teks"]
+        kad_min["skrip_kemasan"] = ["SK06"]
+        kad_min["resipi_tekstur"] = rt
+        if rt.get("sk06"):
+            blok["rujukan"]["tekstur"] = rt["sk06"]
+        sumber["tekstur"] = "resipi tekstur: jenis %s (mata), kekuatan %s, tempat %s (SK13); dipasang SK06 selepas jana" % (
+            "+".join(rt["kod"]), rt["kekuatan"], rt.get("pada"))
     for per in ("sokongan", "penyambung"):                 # pembina perlukan ketiga-tiga peranan
         if per not in huruf:
             tanpa = blok["huruf"]["utama"]["penuh"].replace(", with a big capital", "")

@@ -62,6 +62,7 @@ NODES = [
                ("decode/mata/<gambar>.json", "borang garis dan resipi; 11 gambar diisi", PART)]),
     dict(id="1u", lorong=S, baris=2, tajuk="Decode gambar upload (SK09)",
          butiran=["SK09 v1.6 (30 Nov 2026): GARIS SETIAP KATA. Sudut garis dasar, lengkung (% tinggi huruf), tirus, ricih lawan putar bagi kata itu, kata dalam label, dan keyakinan (tinggi / sederhana / rendah)",
+                  "SK13 v1.0 (1 Dis 2026, keputusan anda): TEKSTUR dipisah daripada bentuk. Jenis = kod mata (KSR grunge, SMB, CLR, LSH, KPR, BTR); kekuatan (tiada / halus / sederhana / kasar) dan tempat (huruf / kotak) = skrip. Resipi tekstur masuk kad, BUKAN prompt; prompt minta huruf bersih; SK06 v1.10 pasang tekstur selepas jana. Ujian K57 (IMG_5875): grunge sederhana 8.4%, hasil 9 imej 7.8–9.3%",
                   "Tiga cara ukur: huruf terasing (yakin), kata bersambung / skrip (keyakinan rendah: mata sahaja), kata 1–2 huruf (tidak diukur)",
                   "Ukuran dibanding dengan borang mata (1r), medan demi medan: padan / hampir ambang / CANGGAH / mata sahaja",
                   "Ujian jawapan diketahui (uji_garis.py): huruf terasing lengkung 575 / 576, sudut 570 / 576, ricih lawan putar 574 / 576; kata 3 huruf dengan lengkung sederhana gagal dikesan",

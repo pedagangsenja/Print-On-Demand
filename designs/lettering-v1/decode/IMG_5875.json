@@ -2,7 +2,7 @@
  "versi": "SK09 v1.6",
  "fail": "IMG_5875.jpeg",
  "sha1": "5acebabdbb7d",
- "tarikh": "2026-11-30",
+ "tarikh": "2026-12-01",
  "sumber_medan": "diukur skrip (kecuali kumpulan 'mata' = mata Claude)",
  "kanvas": {
   "w": 736,
@@ -708,12 +708,72 @@
   ]
  },
  "tekstur": {
-  "latar_sd": 0.16,
-  "latar": "rata",
-  "dakwat_sd": 8.85,
-  "dakwat": "kasar / grunge",
-  "huruf_pecah_pct": 2.1,
-  "bayang_lembut_pct": 0.0
+  "ukuran": {
+   "versi": "SK13 v1.0 (1 Dis 2026)",
+   "fail": "IMG_5875.jpeg",
+   "bintik_pct": 8.39,
+   "teras_pct": 22.0,
+   "kekuatan": "sederhana",
+   "lubang_dakwat": 0.0926,
+   "lebar_blok_lubang": 539,
+   "kata": [
+    {
+     "teks": "DO IT",
+     "tempat": "huruf",
+     "bintik_pct": 4.61,
+     "kekuatan": "halus"
+    },
+    {
+     "teks": "NOW.",
+     "tempat": "kotak",
+     "bintik_pct": 12.47,
+     "kekuatan": "sederhana"
+    },
+    {
+     "teks": "SOMETIMES",
+     "tempat": "huruf",
+     "bintik_pct": 5.12,
+     "kekuatan": "halus"
+    },
+    {
+     "teks": "LATER",
+     "tempat": "huruf",
+     "bintik_pct": 4.89,
+     "kekuatan": "halus"
+    },
+    {
+     "teks": "BECOMES",
+     "tempat": "huruf",
+     "bintik_pct": 5.37,
+     "kekuatan": "halus"
+    },
+    {
+     "teks": "NEVER.",
+     "tempat": "kotak",
+     "bintik_pct": 15.24,
+     "kekuatan": "kasar"
+    }
+   ],
+   "pada": "huruf + kotak"
+  },
+  "resipi": {
+   "kod": [
+    "KSR"
+   ],
+   "nama": "tekstur grunge (bintik kasar berkelompok dalam huruf / kotak)",
+   "kad_teks": "grunge sederhana",
+   "kekuatan": "sederhana",
+   "pada": "huruf + kotak",
+   "bintik_pct": 8.39,
+   "sumber": "SK13 v1.0 (1 Dis 2026) pada IMG_5875.jpeg",
+   "sk06": {
+    "jenis": "grunge",
+    "bintik_pct": 8.39,
+    "lebar_blok": 539,
+    "sumber": "SK13 v1.0 (1 Dis 2026) pada IMG_5875.jpeg"
+   }
+  },
+  "amaran": []
  },
  "mata": {
   "nama_gaya": "Blok sans pekat sempit sama lebar + dua kata dalam kotak pejal + tekstur grunge",
@@ -761,7 +821,7 @@
      "bekas": "tidak"
     },
     "resipi": {
-     "huruf": "SP",
+     "huruf": "SPS",
      "tambahan": []
     }
    },
@@ -783,7 +843,7 @@
      "bekas": "ya"
     },
     "resipi": {
-     "huruf": "SP",
+     "huruf": "SPS",
      "bekas": "KTK",
      "tambahan": []
     }
@@ -806,7 +866,7 @@
      "bekas": "tidak"
     },
     "resipi": {
-     "huruf": "SP",
+     "huruf": "SPS",
      "tambahan": []
     }
    },
@@ -828,7 +888,7 @@
      "bekas": "tidak"
     },
     "resipi": {
-     "huruf": "SP",
+     "huruf": "SPS",
      "tambahan": []
     }
    },
@@ -850,7 +910,7 @@
      "bekas": "tidak"
     },
     "resipi": {
-     "huruf": "SP",
+     "huruf": "SPS",
      "tambahan": []
     }
    },
@@ -872,7 +932,7 @@
      "bekas": "ya"
     },
     "resipi": {
-     "huruf": "SP",
+     "huruf": "SPS",
      "bekas": "KTK",
      "tambahan": []
     }
@@ -1201,36 +1261,43 @@
   "nota": "Kad tidak boleh diluluskan selagi ada CANGGAH atau 'mata belum isi' (enjin.py lulus)."
  },
  "boleh_tiru": {
-  "versi": "kamus v1.0",
+  "versi": "kamus v1.1",
   "ringkas": {
    "moss": {
     "boleh": 3,
-    "anggaran": 0,
-    "tidak": 2,
+    "anggaran": 1,
+    "tidak": 1,
     "jumlah": 5
    },
    "ernie": {
     "boleh": 3,
-    "anggaran": 0,
-    "tidak": 2,
+    "anggaran": 1,
+    "tidak": 1,
     "jumlah": 5
    },
    "klein3": {
     "boleh": 3,
-    "anggaran": 0,
-    "tidak": 2,
+    "anggaran": 1,
+    "tidak": 1,
     "jumlah": 5
    }
   },
   "tidak": [
    {
-    "kod": "KSR",
-    "nama": "tekstur kasar / grunge dalam huruf",
-    "pada": [],
+    "kod": "SPS",
+    "nama": "sans pekat sempit (condensed, cth. poster blok sama lebar)",
+    "pada": [
+     "DO IT",
+     "NOW.",
+     "SOMETIMES",
+     "LATER",
+     "BECOMES",
+     "NEVER."
+    ],
     "status": {
-     "moss": "luar skop",
-     "ernie": "luar skop",
-     "klein3": "luar skop"
+     "moss": "anggaran",
+     "ernie": "anggaran",
+     "klein3": "anggaran"
     }
    },
    {
