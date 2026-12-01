@@ -1,0 +1,224 @@
+{
+ "versi": "enjin v1.3-e1",
+ "batch": "v13-k58b",
+ "kod": "K58x",
+ "ayat": "Less Talk More Work Do It Daily",
+ "rujukan": "IMG_5891",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "ernie",
+   "imej": "K58x_s123.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "4 / 4",
+   "ciri_semua": "8 / 8",
+   "ciri_gagal": [],
+   "ubahan_seterusnya": null,
+   "skor_maklumat": 69.8
+  },
+  {
+   "model": "ernie",
+   "imej": "K58x_s42.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "7 / 8",
+   "ciri_gagal": [
+    [
+     "penjajaran",
+     "sama lebar (kiri dan kanan rata)",
+     "tengah"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "penjajaran",
+    "teras": true,
+    "dari": "sama lebar (kiri dan kanan rata)",
+    "ke": "tengah",
+    "frasa_sasaran": "centered"
+   },
+   "skor_maklumat": 62.4
+  },
+  {
+   "model": "ernie",
+   "imej": "K58x_s7.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "7 / 8",
+   "ciri_gagal": [
+    [
+     "penjajaran",
+     "sama lebar (kiri dan kanan rata)",
+     "tengah"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "penjajaran",
+    "teras": true,
+    "dari": "sama lebar (kiri dan kanan rata)",
+    "ke": "tengah",
+    "frasa_sasaran": "centered"
+   },
+   "skor_maklumat": 62.9
+  },
+  {
+   "model": "klein3",
+   "imej": "K58x_s123.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "6 / 8",
+   "ciri_gagal": [
+    [
+     "penjajaran",
+     "rata kanan",
+     "tengah"
+    ],
+    [
+     "hubungan_baris",
+     "terpisah",
+     "rapat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "penjajaran",
+    "teras": true,
+    "dari": "rata kanan",
+    "ke": "tengah",
+    "frasa_sasaran": "centered"
+   },
+   "skor_maklumat": 61.9
+  },
+  {
+   "model": "klein3",
+   "imej": "K58x_s42.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "6 / 8",
+   "ciri_gagal": [
+    [
+     "penjajaran",
+     "sama lebar (kiri dan kanan rata)",
+     "tengah"
+    ],
+    [
+     "hubungan_baris",
+     "terpisah",
+     "rapat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "penjajaran",
+    "teras": true,
+    "dari": "sama lebar (kiri dan kanan rata)",
+    "ke": "tengah",
+    "frasa_sasaran": "centered"
+   },
+   "skor_maklumat": 61.0
+  },
+  {
+   "model": "klein3",
+   "imej": "K58x_s7.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 4",
+   "ciri_semua": "7 / 8",
+   "ciri_gagal": [
+    [
+     "hubungan_baris",
+     "terpisah",
+     "rapat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "hubungan_baris",
+    "teras": false,
+    "dari": "terpisah",
+    "ke": "rapat",
+    "frasa_sasaran": "sit close together"
+   },
+   "skor_maklumat": 67.6
+  },
+  {
+   "model": "moss",
+   "imej": "K58x_s123.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 4",
+   "ciri_semua": "8 / 8",
+   "ciri_gagal": [],
+   "ubahan_seterusnya": null,
+   "skor_maklumat": 68.3
+  },
+  {
+   "model": "moss",
+   "imej": "K58x_s42.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 4",
+   "ciri_semua": "8 / 8",
+   "ciri_gagal": [],
+   "ubahan_seterusnya": null,
+   "skor_maklumat": 68.1
+  },
+  {
+   "model": "moss",
+   "imej": "K58x_s7.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 4",
+   "ciri_semua": "8 / 8",
+   "ciri_gagal": [],
+   "ubahan_seterusnya": null,
+   "skor_maklumat": 67.6
+  }
+ ]
+}
