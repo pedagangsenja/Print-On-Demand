@@ -1,16 +1,16 @@
 {
  "versi": "SK10_ringkas v1.0",
  "tarikh": "2026-11-28",
- "imej": 460,
- "gabungan_kad_model": 153,
+ "imej": 469,
+ "gabungan_kad_model": 154,
  "nota": "Calon ubahan daripada QC B (ciri gagal berulang lawan gambar upload). Calon sahaja; ukuran_lemah = ciri yang ujian 384 imej tunjuk lemah sebagai ukuran. Dikira daripada imej betul/ sedia ada.",
  "ringkasan": {
-  "calon": 127,
-  "kad": 51,
-  "model": 66,
+  "calon": 131,
+  "kad": 52,
+  "model": 69,
   "skrip": 10,
   "ukuran_lemah": 46,
-  "kad_ukuran_kuat": 9
+  "kad_ukuran_kuat": 10
  },
  "calon": [
   {
@@ -115,6 +115,23 @@
    "kekuatan": "kuat",
    "ukuran_lemah": false,
    "tindakan": "ubah frasa kad K22: condong_huruf_utama -> leaning to the right"
+  },
+  {
+   "kad": "K26",
+   "ciri": "kontras_strok",
+   "jenis": "kad",
+   "model_gagal": [
+    "ernie",
+    "klein3",
+    "moss"
+   ],
+   "bil_model": 3,
+   "dapat": "kontras tinggi",
+   "sasaran": "sekata",
+   "frasa_sasaran": "an even stroke width",
+   "kekuatan": "kuat",
+   "ukuran_lemah": false,
+   "tindakan": "ubah frasa kad K26: kontras_strok -> an even stroke width"
   },
   {
    "kad": "K40",
@@ -336,18 +353,33 @@
   },
   {
    "kad": "K26",
-   "ciri": "kontras_strok",
+   "ciri": "condong_huruf_sokongan",
    "jenis": "model",
    "model_gagal": [
-    "ernie"
+    "klein3"
    ],
-   "bil_model": 2,
-   "dapat": "kontras tinggi",
-   "sasaran": "sekata",
-   "frasa_sasaran": "an even stroke width",
+   "bil_model": 3,
+   "dapat": "condong",
+   "sasaran": "condong sedikit",
+   "frasa_sasaran": "slightly slanted to the right",
    "kekuatan": "kuat",
    "ukuran_lemah": false,
-   "tindakan": "kad K26: kontras_strok gagal pada ernie sahaja -> ubah aturan model itu atau tukar model"
+   "tindakan": "kad K26: condong_huruf_sokongan gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K26",
+   "ciri": "saiz_sokongan",
+   "jenis": "model",
+   "model_gagal": [
+    "klein3"
+   ],
+   "bil_model": 3,
+   "dapat": "sama besar",
+   "sasaran": "lebih tinggi",
+   "frasa_sasaran": "very large and taller than the main lines",
+   "kekuatan": "kuat",
+   "ukuran_lemah": false,
+   "tindakan": "kad K26: saiz_sokongan gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
   },
   {
    "kad": "K30",
@@ -1059,6 +1091,36 @@
    "kekuatan": "sederhana",
    "ukuran_lemah": false,
    "tindakan": "kad K22: bentuk_blok gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K26",
+   "ciri": "garis_sapuan",
+   "jenis": "model",
+   "model_gagal": [
+    "klein3"
+   ],
+   "bil_model": 3,
+   "dapat": "tiada",
+   "sasaran": "ada",
+   "frasa_sasaran": "a long swash or short dash strokes",
+   "kekuatan": "sederhana",
+   "ukuran_lemah": false,
+   "tindakan": "kad K26: garis_sapuan gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K26",
+   "ciri": "bentuk_blok",
+   "jenis": "model",
+   "model_gagal": [
+    "klein3"
+   ],
+   "bil_model": 3,
+   "dapat": "bujur / membulat",
+   "sasaran": "segi empat",
+   "frasa_sasaran": "one tight block",
+   "kekuatan": "sederhana",
+   "ukuran_lemah": false,
+   "tindakan": "kad K26: bentuk_blok gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
   },
   {
    "kad": "K31",
@@ -1917,15 +1979,15 @@
    "ciri": "tepi_strok",
    "jenis": "model",
    "model_gagal": [
-    "moss"
+    "klein3"
    ],
-   "bil_model": 2,
+   "bil_model": 3,
    "dapat": "sedikit kasar",
    "sasaran": "licin",
    "frasa_sasaran": "smooth clean edges",
    "kekuatan": "lemah",
    "ukuran_lemah": true,
-   "tindakan": "kad K26: tepi_strok gagal pada moss sahaja -> ubah aturan model itu atau tukar model"
+   "tindakan": "kad K26: tepi_strok gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
   },
   {
    "kad": "K31",

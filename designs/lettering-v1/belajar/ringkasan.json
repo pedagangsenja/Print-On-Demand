@@ -1,7 +1,7 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
  "tarikh": "2026-12-01",
- "imej": 1008,
+ "imej": 1017,
  "suka": 0,
  "tolak": 14,
  "model": {
@@ -217,37 +217,38 @@
      "design": 34
     },
     "r3": {
-     "imej": 55,
-     "lulus": 47,
-     "pct": 85,
+     "imej": 58,
+     "lulus": 50,
+     "pct": 86,
      "suka": 0,
      "tolak": 0,
-     "design": 17
+     "design": 18
     }
    },
    "semasa": {
-    "imej": 55,
-    "lulus": 47,
-    "pct": 85,
+    "imej": 58,
+    "lulus": 50,
+    "pct": 86,
     "suka": 0,
     "tolak": 0,
-    "design": 17
+    "design": 18
    },
    "semua": {
-    "imej": 251,
-    "lulus": 184,
-    "pct": 73,
+    "imej": 254,
+    "lulus": 187,
+    "pct": 74,
     "suka": 0,
     "tolak": 2,
-    "design": 72
+    "design": 73
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 48,
+     "imej": 51,
      "gagal": 5,
      "design": [
+      "K26l",
       "K26u",
       "K55d",
       "K55r",
@@ -287,9 +288,10 @@
     {
      "kelas": "hiasan_lebih",
      "nama": "Hiasan yang tidak diminta",
-     "imej": 4,
+     "imej": 7,
      "gagal": 2,
      "design": [
+      "K26l",
       "K55d",
       "nifty-lovelace:K22c",
       "serene-carson:K55r"
@@ -380,39 +382,40 @@
      "design": 1
     },
     "r1": {
-     "imej": 145,
-     "lulus": 124,
+     "imej": 148,
+     "lulus": 127,
      "pct": 86,
      "suka": 0,
      "tolak": 6,
-     "design": 49
+     "design": 50
     }
    },
    "semasa": {
-    "imej": 145,
-    "lulus": 124,
+    "imej": 148,
+    "lulus": 127,
     "pct": 86,
     "suka": 0,
     "tolak": 6,
-    "design": 49
+    "design": 50
    },
    "semua": {
-    "imej": 205,
-    "lulus": 150,
-    "pct": 73,
+    "imej": 208,
+    "lulus": 153,
+    "pct": 74,
     "suka": 0,
     "tolak": 6,
-    "design": 70
+    "design": 71
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 52,
+     "imej": 55,
      "gagal": 6,
      "design": [
       "K23f",
       "K24t",
+      "K26l",
       "K26u",
       "K42h",
       "K44j",
@@ -487,6 +490,18 @@
      "cadangan_teks": "Frasa bentuk huruf dalam aturan model"
     },
     {
+     "kelas": "hiasan_lebih",
+     "nama": "Hiasan yang tidak diminta",
+     "imej": 6,
+     "gagal": 0,
+     "design": [
+      "K26l",
+      "K9B"
+     ],
+     "cadangan": "hiasan_tepat",
+     "cadangan_teks": "Nyatakan hiasan yang dibenarkan dengan tepat, tambah \"clean empty background\""
+    },
+    {
      "kelas": "hiasan_tempat",
      "nama": "Hiasan di tempat salah",
      "imej": 5,
@@ -497,17 +512,6 @@
      ],
      "cadangan": "hiasan_kedudukan",
      "cadangan_teks": "Nyatakan kedudukan hiasan (kiri dan kanan, di luar label)"
-    },
-    {
-     "kelas": "hiasan_lebih",
-     "nama": "Hiasan yang tidak diminta",
-     "imej": 3,
-     "gagal": 0,
-     "design": [
-      "K9B"
-     ],
-     "cadangan": "hiasan_tepat",
-     "cadangan_teks": "Nyatakan hiasan yang dibenarkan dengan tepat, tambah \"clean empty background\""
     }
    ],
    "ubahan_dicuba": 7,
@@ -527,8 +531,8 @@
    "model": "klein3",
    "nama": "FLUX 3 Image Klein",
    "bahagian": "3.8",
-   "rev": "r2",
-   "status": "lulus kelayakan: 9/9 lawan rangka am 6/9, CPU; lesen diterima 27 Nov 2026; r2 hiasan_kedudukan menang K14X",
+   "rev": "r3",
+   "status": "lulus kelayakan: 9/9 lawan rangka am 6/9, CPU; lesen diterima 27 Nov 2026; r2 hiasan_kedudukan menang K14X; r3 (1 Dis 2026, K26l): huraian huruf berulang dalam jadual dipendekkan HANYA bila prompt > 350 perkataan (prompt lain sama seperti r2)",
    "ikut_rev": {
     "?": {
      "imej": 12,
@@ -561,93 +565,51 @@
      "suka": 0,
      "tolak": 0,
      "design": 15
+    },
+    "r3": {
+     "imej": 3,
+     "lulus": 3,
+     "pct": 100,
+     "suka": 0,
+     "tolak": 0,
+     "design": 1
     }
    },
    "semasa": {
-    "imej": 46,
-    "lulus": 45,
-    "pct": 98,
+    "imej": 3,
+    "lulus": 3,
+    "pct": 100,
     "suka": 0,
     "tolak": 0,
-    "design": 15
+    "design": 1
    },
    "semua": {
-    "imej": 169,
-    "lulus": 152,
+    "imej": 172,
+    "lulus": 155,
     "pct": 90,
     "suka": 0,
     "tolak": 0,
-    "design": 50
+    "design": 51
    },
    "berulang": [
     {
-     "kelas": "rawak",
-     "nama": "Teks rawak, label atau tanda baca tambahan",
-     "imej": 2,
-     "gagal": 1,
-     "design": [
-      "K56w"
-     ],
-     "cadangan": "had_positif",
-     "cadangan_teks": "Buang perkataan berisiko daripada ayat had (label, logo, signature, watermark); tulis had sebagai ayat positif"
-    },
-    {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 45,
+     "imej": 3,
      "gagal": 0,
      "design": [
-      "K55d",
-      "K55r",
-      "K56w",
-      "K58v",
-      "K58x",
-      "K61I",
-      "charming-pascal:K58x",
-      "cuba-buat-guna-v1-3:K57s",
-      "dazzling-ritchie:K58o",
-      "ecstatic-mayer:K57s",
-      "focused-hamilton:K57s",
-      "nifty-hamilton:K57r",
-      "nifty-lovelace:K22c",
-      "nifty-lovelace:K50k",
-      "serene-carson:K55r"
+      "K26l"
      ],
      "cadangan": null,
      "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
-    },
-    {
-     "kelas": "hiasan_lebih",
-     "nama": "Hiasan yang tidak diminta",
-     "imej": 3,
-     "gagal": 0,
-     "design": [
-      "K55d",
-      "K55r",
-      "serene-carson:K55r"
-     ],
-     "cadangan": "hiasan_tepat",
-     "cadangan_teks": "Nyatakan hiasan yang dibenarkan dengan tepat, tambah \"clean empty background\""
-    },
-    {
-     "kelas": "hiasan_tempat",
-     "nama": "Hiasan di tempat salah",
-     "imej": 3,
-     "gagal": 0,
-     "design": [
-      "K61I"
-     ],
-     "cadangan": null,
-     "cadangan_teks": "Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna"
     }
    ],
    "ubahan_dicuba": 8,
    "suka_imej": [],
    "tindakan": [
     {
-     "jenis": "cuba",
-     "ubahan": "had_positif",
-     "teks": "Satu ubahan untuk jana seterusnya model ini: PEMBINA_UJI=klein3_had_positif (Buang perkataan berisiko daripada ayat had (label, logo, signature, watermark); tulis had sebagai ayat positif) bagi cacat 'Teks rawak, label atau tanda baca tambahan' (2 imej, 1 design); jana bersama aturan semasa, seed sama"
+     "jenis": "habis",
+     "teks": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
     }
    ]
   },
