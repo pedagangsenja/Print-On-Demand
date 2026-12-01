@@ -1,14 +1,14 @@
 {
- "versi": "SK11 v1.0 (jadual F1)",
+ "versi": "SK11 v1.2 (jadual F1)",
  "rekod": "IMG_5818.jpg",
- "id": null,
- "lulus": false,
+ "id": "K64",
+ "lulus": true,
  "jenis_susunan": "lettering bertaut",
  "amaran": [],
  "kad": {
   "nama": "Skrip berus tebal berpusar padat + bayang tindih",
   "ref": "IMG_5818",
-  "versi": "draf SK11 v1.0 (jadual F1) daripada rekod decode IMG_5818.jpg",
+  "versi": "draf SK11 v1.2 (jadual F1) daripada rekod decode IMG_5818.jpg",
   "kelas": "F1",
   "dakwat": 1,
   "ruang_tepi": 11,
@@ -49,7 +49,7 @@
    ]
   },
   "hierarki": "The main words are larger than the small connecting words.",
-  "hiasan": "hujung strok bergulung; bayang gelap di tempat strok bertindih (kesan 3D); tekstur butir kain",
+  "hiasan": "One long curved swash underline underlines the last line.",
   "margin": "Wide empty black margins.",
   "larangan": "White on black only, no outline, no shadow.",
   "risiko": [],
@@ -73,6 +73,10 @@
    ],
    [
     "bekas: tiada",
+    true
+   ],
+   [
+    "jenis condong: tidak pasti (semua huruf condong)",
     true
    ]
   ]
@@ -103,9 +107,17 @@
   },
   "tertinggi": null,
   "hierarki": "The main words are larger than the small connecting words.",
-  "hiasan": null,
+  "hiasan": "One long curved swash underline underlines the last line.",
   "sisi": null,
-  "hiasan_kotak": [],
+  "hiasan_kotak": [
+   {
+    "pada": "bawah",
+    "nama": "underline",
+    "frasa": "a long curved swash underline",
+    "ayat": "One long curved swash underline underlines the last line",
+    "kod": "SWS"
+   }
+  ],
   "tiada": [
    "other colors",
    "outline",
@@ -115,10 +127,9 @@
   "sama_lebar": false,
   "rujukan": {
    "condong_darjah": 14.0,
-   "tepi_pct": 9.2,
-   "tepi_sisi_pct": 16.7,
-   "tepi_atas_bawah_pct": 9.2,
-   "sumber": "SK09 v1.3 pada IMG_5818.jpg"
+   "jenis_condong": "tidak pasti (semua huruf condong)",
+   "tepi_upload_pct": 9.2,
+   "sumber": "SK09 v1.6 pada IMG_5818.jpg"
   },
   "ukuran": {
    "utama": [
@@ -139,13 +150,14 @@
   "huruf.utama": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
   "huruf.sokongan": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
   "huruf.penyambung": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
+  "hiasan_kotak": "mata (blok_mata)",
+  "hiasan": "mata (senarai hiasan); skrip hanya mengesan ada / tiada",
   "tepi": "angka: tepi_strok = 19.488 -> kasar / bertekstur",
   "bentuk": "angka: bentuk_blok = bujur / membulat -> bujur / membulat",
   "condong": "angka: condong_blok = 14.0 -> naik jelas ke kanan",
   "sentuh": "lalai (tiada ukuran)",
   "hierarki": "angka: nisbah tinggi kata ikut peranan",
   "medium, latar, margin, tiada, ada": "tetap v1.2 (hitam putih; ruang tepi ialah keputusan cetak dalam kad)",
-  "hiasan": "mata (senarai hiasan); skrip hanya mengesan ada / tiada",
   "ukuran": "angka: kotak kata (mata menanda kotak, skrip mengukur) dan tinggi blok / bilangan baris"
  },
  "ciri": {
@@ -228,13 +240,22 @@
    "teras": false,
    "asas": "blok",
    "jadual": "bentuk_blok"
+  },
+  "jenis_condong": {
+   "nilai": "tidak pasti (semua huruf condong)",
+   "tong": "tidak pasti (semua huruf condong)",
+   "frasa": null,
+   "teras": true,
+   "asas": "blok",
+   "jadual": "jenis_condong"
   }
  },
  "ciri_teras": [
   "tepi_strok",
   "condong_huruf_utama",
   "condong_blok",
-  "bekas"
+  "bekas",
+  "jenis_condong"
  ],
  "mata": {
   "nama_gaya": "Skrip berus tebal berpusar padat + bayang tindih",

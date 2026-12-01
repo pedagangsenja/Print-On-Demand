@@ -152,6 +152,14 @@ AYAT = {
     # Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
     "l": dict(nama="sederhana", laluan=2, ayat="Rise Up and Own Your Day",
               baris=[("Rise", "utama"), ("Up And", "sokongan"), ("Own Your", "penyambung"), ("Day", "utama")]),
+    # 1 Dis 2026: Design v1.3 pada K64 (skrip tebal bertaut + swash; upload IMG_5818), ayat dipilih Claude atas arahan
+    # pengguna ("kamu sendiri tentukan"). Bentuk ikut rujukan (The / kata besar / You + kata / The / kata + You / kata
+    # besar), 8 perkataan, tiada perkataan lebih 4 huruf supaya ejaan skrip mudah dijaga. Ayat rujukan tidak disalin.
+    # Kunci "1": semua huruf a-z / A-Z sudah dipakai di cawangan lain. Saringan trademark: frasa umum, tiada tanda
+    # dagangan dikenal pasti (semakan Claude, bukti lemah).
+    "1": dict(nama="sederhana", laluan=2, ayat="The Less You Fear the More You Live",
+              baris=[("The", "penyambung"), ("Less", "utama"), ("You Fear", "sokongan"), ("The", "penyambung"),
+                     ("More You", "utama"), ("Live", "utama")]),
 }
 
 # Langkah 1: Kad Gaya. huruf[peranan] = (kes, frasa bentuk huruf, nama warna untuk prompt)

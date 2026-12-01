@@ -1,8 +1,8 @@
 {
- "versi": "SK09 v1.3",
+ "versi": "SK09 v1.6",
  "fail": "IMG_5818.jpg",
  "sha1": "fb03e036b163",
- "tarikh": "2026-11-28",
+ "tarikh": "2026-12-01",
  "sumber_medan": "diukur skrip (kecuali kumpulan 'mata' = mata Claude)",
  "kanvas": {
   "w": 600,
@@ -15,6 +15,8 @@
  ],
  "susunan": {
   "condong_darjah": 14.0,
+  "jenis_condong": "tidak pasti (semua huruf condong)",
+  "strok_tegak_asal_darjah": 10.0,
   "kotak_blok": [
    100,
    100,
@@ -70,6 +72,13 @@
     62,
     34
    ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
    "tinggi_pct": 25.5,
    "tinggi_px": 128,
    "lebar_px": 166,
@@ -77,10 +86,33 @@
    "tebal_strok_pct": 10.3,
    "kontras_strok": 2.12,
    "condong_huruf_darjah": 40.5,
+   "condong_asal_darjah": 0.0,
    "bersambung": false,
    "lebar_setiap_huruf": 0.43,
    "tepi_kasar_pct": 10.3,
-   "ukuran_kasar": false
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "unjuran",
+    "n_titik": 0,
+    "tinggi_huruf_px": 97.7,
+    "sudut_dasar_darjah": 0.0,
+    "sudut_tengah_darjah": 0.0,
+    "lengkung_dasar_pct": -0.0,
+    "garis_dasar": "lurus",
+    "keyakinan": "rendah",
+    "sebab": "kata bersambung: huruf tidak dapat diasingkan (cara unjuran)",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "smarter",
@@ -92,6 +124,13 @@
     80,
     44
    ],
+   "borang_mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
    "tinggi_pct": 33.5,
    "tinggi_px": 168,
    "lebar_px": 307,
@@ -99,10 +138,33 @@
    "tebal_strok_pct": 9.5,
    "kontras_strok": 2.11,
    "condong_huruf_darjah": 40.5,
+   "condong_asal_darjah": 27.0,
    "bersambung": false,
    "lebar_setiap_huruf": 0.26,
    "tepi_kasar_pct": 16.0,
-   "ukuran_kasar": false
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "unjuran",
+    "n_titik": 0,
+    "tinggi_huruf_px": 97.1,
+    "sudut_dasar_darjah": 0.1,
+    "sudut_tengah_darjah": 0.1,
+    "lengkung_dasar_pct": -0.0,
+    "garis_dasar": "lurus",
+    "keyakinan": "rendah",
+    "sebab": "kata bersambung: huruf tidak dapat diasingkan (cara unjuran)",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "You",
@@ -114,6 +176,13 @@
     48,
     57
    ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
    "tinggi_pct": 27.5,
    "tinggi_px": 138,
    "lebar_px": 177,
@@ -121,10 +190,33 @@
    "tebal_strok_pct": 10.1,
    "kontras_strok": 4.64,
    "condong_huruf_darjah": 40.5,
+   "condong_asal_darjah": 12.5,
    "bersambung": false,
    "lebar_setiap_huruf": 0.43,
    "tepi_kasar_pct": 24.3,
-   "ukuran_kasar": false
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "unjuran",
+    "n_titik": 0,
+    "tinggi_huruf_px": 104.2,
+    "sudut_dasar_darjah": 0.0,
+    "sudut_tengah_darjah": 0.0,
+    "lengkung_dasar_pct": -0.0,
+    "garis_dasar": "lurus",
+    "keyakinan": "rendah",
+    "sebab": "kata bersambung: huruf tidak dapat diasingkan (cara unjuran)",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "get",
@@ -136,6 +228,13 @@
     74,
     52
    ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
    "tinggi_pct": 24.0,
    "tinggi_px": 120,
    "lebar_px": 166,
@@ -143,10 +242,33 @@
    "tebal_strok_pct": 10.0,
    "kontras_strok": 2.13,
    "condong_huruf_darjah": 32.5,
+   "condong_asal_darjah": 0.0,
    "bersambung": false,
    "lebar_setiap_huruf": 0.46,
    "tepi_kasar_pct": 8.9,
-   "ukuran_kasar": false
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "unjuran",
+    "n_titik": 0,
+    "tinggi_huruf_px": 79.7,
+    "sudut_dasar_darjah": 0.1,
+    "sudut_tengah_darjah": 0.1,
+    "lengkung_dasar_pct": -0.0,
+    "garis_dasar": "lurus",
+    "keyakinan": "rendah",
+    "sebab": "kata bersambung: huruf tidak dapat diasingkan (cara unjuran)",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 2,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "The",
@@ -158,6 +280,13 @@
     58,
     63
    ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
    "tinggi_pct": 14.2,
    "tinggi_px": 71,
    "lebar_px": 94,
@@ -165,10 +294,33 @@
    "tebal_strok_pct": 14.1,
    "kontras_strok": 2.27,
    "condong_huruf_darjah": 13.5,
+   "condong_asal_darjah": 12.5,
    "bersambung": false,
    "lebar_setiap_huruf": 0.44,
    "tepi_kasar_pct": 24.9,
-   "ukuran_kasar": false
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "unjuran",
+    "n_titik": 0,
+    "tinggi_huruf_px": 46.0,
+    "sudut_dasar_darjah": 2.8,
+    "sudut_tengah_darjah": 2.8,
+    "lengkung_dasar_pct": -8.7,
+    "garis_dasar": "melengkung ke bawah",
+    "keyakinan": "rendah",
+    "sebab": "kata bersambung: huruf tidak dapat diasingkan (cara unjuran)",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 2,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "Less",
@@ -180,6 +332,13 @@
     48,
     72
    ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
    "tinggi_pct": 28.3,
    "tinggi_px": 142,
    "lebar_px": 193,
@@ -187,10 +346,33 @@
    "tebal_strok_pct": 9.9,
    "kontras_strok": 1.95,
    "condong_huruf_darjah": 14.5,
+   "condong_asal_darjah": 0.0,
    "bersambung": false,
    "lebar_setiap_huruf": 0.34,
    "tepi_kasar_pct": 25.9,
-   "ukuran_kasar": false
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "unjuran",
+    "n_titik": 0,
+    "tinggi_huruf_px": 96.0,
+    "sudut_dasar_darjah": 0.0,
+    "sudut_tengah_darjah": 0.0,
+    "lengkung_dasar_pct": -0.0,
+    "garis_dasar": "lurus",
+    "keyakinan": "rendah",
+    "sebab": "kata bersambung: huruf tidak dapat diasingkan (cara unjuran)",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "You",
@@ -202,6 +384,13 @@
     82,
     66
    ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
    "tinggi_pct": 25.3,
    "tinggi_px": 127,
    "lebar_px": 168,
@@ -209,10 +398,33 @@
    "tebal_strok_pct": 10.1,
    "kontras_strok": 1.98,
    "condong_huruf_darjah": 37.5,
+   "condong_asal_darjah": 11.0,
    "bersambung": false,
    "lebar_setiap_huruf": 0.44,
    "tepi_kasar_pct": 12.0,
-   "ukuran_kasar": false
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "unjuran",
+    "n_titik": 0,
+    "tinggi_huruf_px": 90.1,
+    "sudut_dasar_darjah": 0.0,
+    "sudut_tengah_darjah": 0.0,
+    "lengkung_dasar_pct": -0.0,
+    "garis_dasar": "lurus",
+    "keyakinan": "rendah",
+    "sebab": "kata bersambung: huruf tidak dapat diasingkan (cara unjuran)",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 2,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   },
   {
    "teks": "Speak",
@@ -224,6 +436,13 @@
     78,
     90
    ],
+   "borang_mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
    "tinggi_pct": 39.5,
    "tinggi_px": 198,
    "lebar_px": 322,
@@ -231,10 +450,33 @@
    "tebal_strok_pct": 8.5,
    "kontras_strok": 2.63,
    "condong_huruf_darjah": 31.5,
+   "condong_asal_darjah": 9.0,
    "bersambung": true,
    "lebar_setiap_huruf": 0.33,
    "tepi_kasar_pct": 19.3,
-   "ukuran_kasar": false
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "unjuran",
+    "n_titik": 0,
+    "tinggi_huruf_px": 139.8,
+    "sudut_dasar_darjah": 0.0,
+    "sudut_tengah_darjah": 0.0,
+    "lengkung_dasar_pct": -0.0,
+    "garis_dasar": "lurus",
+    "keyakinan": "rendah",
+    "sebab": "kata bersambung: huruf tidak dapat diasingkan (cara unjuran)",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   }
  ],
  "kata_sumber": "kotak mata Claude",
@@ -357,7 +599,20 @@
      34
     ],
     "peranan": "penyambung",
-    "kelas": "skrip berpusar"
+    "kelas": "skrip berpusar",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tidak pasti",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SKT",
+     "tambahan": [
+      "IT"
+     ]
+    }
    },
    {
     "teks": "smarter",
@@ -368,7 +623,20 @@
      44
     ],
     "peranan": "utama",
-    "kelas": "skrip berpusar"
+    "kelas": "skrip berpusar",
+    "mata": {
+     "arah": "naik ke kanan",
+     "garis_dasar": "lurus",
+     "condong": "tidak pasti",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SKT",
+     "tambahan": [
+      "IT"
+     ]
+    }
    },
    {
     "teks": "You",
@@ -379,7 +647,20 @@
      57
     ],
     "peranan": "utama",
-    "kelas": "skrip berpusar"
+    "kelas": "skrip berpusar",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tidak pasti",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SKT",
+     "tambahan": [
+      "IT"
+     ]
+    }
    },
    {
     "teks": "get",
@@ -390,7 +671,20 @@
      52
     ],
     "peranan": "sokongan",
-    "kelas": "skrip berpusar"
+    "kelas": "skrip berpusar",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tidak pasti",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SKT",
+     "tambahan": [
+      "IT"
+     ]
+    }
    },
    {
     "teks": "The",
@@ -401,7 +695,20 @@
      63
     ],
     "peranan": "penyambung",
-    "kelas": "skrip berpusar"
+    "kelas": "skrip berpusar",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tidak pasti",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SKT",
+     "tambahan": [
+      "IT"
+     ]
+    }
    },
    {
     "teks": "Less",
@@ -412,7 +719,20 @@
      72
     ],
     "peranan": "utama",
-    "kelas": "skrip berpusar"
+    "kelas": "skrip berpusar",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tidak pasti",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SKT",
+     "tambahan": [
+      "IT"
+     ]
+    }
    },
    {
     "teks": "You",
@@ -423,7 +743,20 @@
      66
     ],
     "peranan": "utama",
-    "kelas": "skrip berpusar"
+    "kelas": "skrip berpusar",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tidak pasti",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SKT",
+     "tambahan": [
+      "IT"
+     ]
+    }
    },
    {
     "teks": "Speak",
@@ -434,9 +767,512 @@
      90
     ],
     "peranan": "utama",
-    "kelas": "skrip berpusar"
+    "kelas": "skrip berpusar",
+    "mata": {
+     "arah": "naik ke kanan",
+     "garis_dasar": "lurus",
+     "condong": "tidak pasti",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SKT",
+     "tambahan": [
+      "IT"
+     ]
+    }
    }
   ],
-  "sumber": "mata Claude"
- }
+  "resipi": {
+   "susunan": "SD",
+   "hiasan": [
+    {
+     "kod": "SWS",
+     "pada": "bawah"
+    }
+   ],
+   "ikon": [],
+   "kesan": [
+    "BYG",
+    "LTR"
+   ],
+   "warna": "W1",
+   "_sumber": "Resipi diisi Claude dengan mata, 1 Dis 2026 (kod: kamus.py)."
+  },
+  "borang_mata": "Borang mata diisi Claude 1 Dis 2026 daripada gambar bernombor (enjin.py borang), SEBELUM melihat angka SK09.",
+  "blok_mata": {
+   "hiasan_kotak": [
+    {
+     "pada": "bawah",
+     "nama": "underline",
+     "frasa": "a long curved swash underline",
+     "ayat": "One long curved swash underline underlines the last line",
+     "kod": "SWS"
+    }
+   ],
+   "hiasan": "One long curved swash underline underlines the last line."
+  },
+  "sumber": "mata Claude",
+  "diterbitkan_daripada_resipi": [
+   "hiasan bawah = a long curved swash underline"
+  ]
+ },
+ "semakan": {
+  "versi": "SK09 v1.6",
+  "padan": 8,
+  "hampir_ambang": 0,
+  "canggah": 0,
+  "mata_sahaja": 32,
+  "belum_isi": 0,
+  "diputuskan": 0,
+  "butir": [
+   {
+    "n": 1,
+    "kata": "The",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 1,
+    "kata": "The",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "lurus",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 1,
+    "kata": "The",
+    "medan": "condong",
+    "mata": "tidak pasti",
+    "skrip": "tiada",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 1,
+    "kata": "The",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 1,
+    "kata": "The",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 2,
+    "kata": "smarter",
+    "medan": "arah",
+    "mata": "naik ke kanan",
+    "skrip": "mendatar",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "naik ke kanan"
+   },
+   {
+    "n": 2,
+    "kata": "smarter",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "lurus",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 2,
+    "kata": "smarter",
+    "medan": "condong",
+    "mata": "tidak pasti",
+    "skrip": "tiada",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 2,
+    "kata": "smarter",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 2,
+    "kata": "smarter",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 3,
+    "kata": "You",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 3,
+    "kata": "You",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "lurus",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 3,
+    "kata": "You",
+    "medan": "condong",
+    "mata": "tidak pasti",
+    "skrip": "tiada",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 3,
+    "kata": "You",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 3,
+    "kata": "You",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 4,
+    "kata": "get",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 4,
+    "kata": "get",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "lurus",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 4,
+    "kata": "get",
+    "medan": "condong",
+    "mata": "tidak pasti",
+    "skrip": "tiada",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 4,
+    "kata": "get",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 4,
+    "kata": "get",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 5,
+    "kata": "The",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 5,
+    "kata": "The",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "melengkung ke bawah",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 5,
+    "kata": "The",
+    "medan": "condong",
+    "mata": "tidak pasti",
+    "skrip": "tiada",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 5,
+    "kata": "The",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 5,
+    "kata": "The",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 6,
+    "kata": "Less",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 6,
+    "kata": "Less",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "lurus",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 6,
+    "kata": "Less",
+    "medan": "condong",
+    "mata": "tidak pasti",
+    "skrip": "tiada",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 6,
+    "kata": "Less",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 6,
+    "kata": "Less",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 7,
+    "kata": "You",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 7,
+    "kata": "You",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "lurus",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 7,
+    "kata": "You",
+    "medan": "condong",
+    "mata": "tidak pasti",
+    "skrip": "tiada",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 7,
+    "kata": "You",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 7,
+    "kata": "You",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 8,
+    "kata": "Speak",
+    "medan": "arah",
+    "mata": "naik ke kanan",
+    "skrip": "mendatar",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "naik ke kanan"
+   },
+   {
+    "n": 8,
+    "kata": "Speak",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "lurus",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 8,
+    "kata": "Speak",
+    "medan": "condong",
+    "mata": "tidak pasti",
+    "skrip": "tiada",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 8,
+    "kata": "Speak",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 8,
+    "kata": "Speak",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tidak"
+   }
+  ],
+  "nota": "Kad tidak boleh diluluskan selagi ada CANGGAH atau 'mata belum isi' (enjin.py lulus)."
+ },
+ "boleh_tiru": {
+  "versi": "kamus v1.2",
+  "ringkas": {
+   "moss": {
+    "boleh": 6,
+    "anggaran": 0,
+    "tidak": 2,
+    "jumlah": 8
+   },
+   "ernie": {
+    "boleh": 6,
+    "anggaran": 0,
+    "tidak": 2,
+    "jumlah": 8
+   },
+   "klein3": {
+    "boleh": 6,
+    "anggaran": 0,
+    "tidak": 2,
+    "jumlah": 8
+   }
+  },
+  "tidak": [
+   {
+    "kod": "BYG",
+    "nama": "bayang (dalam huruf atau di bawah)",
+    "pada": [],
+    "status": {
+     "moss": "luar skop",
+     "ernie": "luar skop",
+     "klein3": "luar skop"
+    }
+   },
+   {
+    "kod": "LTR",
+    "nama": "latar bertekstur / bergambar",
+    "pada": [],
+    "status": {
+     "moss": "luar skop",
+     "ernie": "luar skop",
+     "klein3": "luar skop"
+    }
+   }
+  ]
+ },
+ "resipi_ralat": []
 }
