@@ -146,6 +146,12 @@ AYAT = {
     # Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
     "I": dict(nama="pendek", laluan=1, ayat="Joy Is Now!",
               baris=[("Joy", "utama"), ("Is", "penyambung"), ("Now!", "utama")]),
+    # 1 Dis 2026: Design v1.3 pada K63 (sans pekat lusuh + jalur berus; upload IMG_5776), ayat dipilih Claude atas arahan
+    # pengguna ("kamu sendiri tentukan"). Bentuk ikut rujukan: kata besar atas / kata dalam jalur / kata kecil / kata
+    # besar bawah; 6 perkataan (laluan 2), tiada perkataan 7+ huruf, tiada ulangan. Ayat rujukan dan baris kaki tidak disalin.
+    # Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
+    "l": dict(nama="sederhana", laluan=2, ayat="Rise Up and Own Your Day",
+              baris=[("Rise", "utama"), ("Up And", "sokongan"), ("Own Your", "penyambung"), ("Day", "utama")]),
 }
 
 # Langkah 1: Kad Gaya. huruf[peranan] = (kes, frasa bentuk huruf, nama warna untuk prompt)

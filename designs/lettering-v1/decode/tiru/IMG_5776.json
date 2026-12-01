@@ -1,0 +1,334 @@
+{
+ "versi": "kamus v1.2",
+ "model": [
+  "moss",
+  "ernie",
+  "klein3"
+ ],
+ "ringkas": {
+  "moss": {
+   "boleh": 9,
+   "anggaran": 1,
+   "tidak": 5,
+   "jumlah": 15
+  },
+  "ernie": {
+   "boleh": 8,
+   "anggaran": 1,
+   "tidak": 6,
+   "jumlah": 15
+  },
+  "klein3": {
+   "boleh": 9,
+   "anggaran": 1,
+   "tidak": 5,
+   "jumlah": 15
+  }
+ },
+ "item": [
+  {
+   "kumpulan": "susunan",
+   "kod": "RB",
+   "nama": "reben / sapuan bertindan (kata berselang dalam bekas)",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "64 / 79 imej lulus",
+    "ernie": "93 / 114 imej lulus",
+    "klein3": "73 / 79 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "SP",
+   "nama": "sans pekat / padat",
+   "pada": [
+    "WORK",
+    "IN SILENCE",
+    "MAKE THE",
+    "NOISE"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "68 / 71 imej lulus",
+    "ernie": "86 / 103 imej lulus",
+    "klein3": "72 / 84 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "NK",
+   "nama": "naik ke kanan, ricih (huruf kekal tegak)",
+   "pada": [
+    "WORK",
+    "IN SILENCE",
+    "LET YOUR",
+    "MAKE THE",
+    "NOISE"
+   ],
+   "laluan": "skrip",
+   "sampai_draf": null,
+   "status": {
+    "moss": "skrip 5b",
+    "ernie": "skrip 5b",
+    "klein3": "skrip 5b"
+   },
+   "bukti": {
+    "moss": "SK01 v1.2 mericih SELURUH blok ikut sudut rujukan; sudut berlainan bagi setiap baris belum disokong",
+    "ernie": "SK01 v1.2 mericih SELURUH blok ikut sudut rujukan; sudut berlainan bagi setiap baris belum disokong",
+    "klein3": "SK01 v1.2 mericih SELURUH blok ikut sudut rujukan; sudut berlainan bagi setiap baris belum disokong"
+   }
+  },
+  {
+   "kumpulan": "bekas",
+   "kod": "SPB",
+   "nama": "sapuan berus pejal (tepi kasar)",
+   "pada": [
+    "IN SILENCE",
+    "MAKE THE"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "6 / 6 imej lulus",
+    "ernie": "13 / 16 imej lulus",
+    "klein3": "6 / 6 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "sn",
+   "nama": "sans kecil (kata sambung)",
+   "pada": [
+    "LET YOUR",
+    "FOCUS BELIEVE ACHIEVE"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "26 / 29 imej lulus",
+    "ernie": "37 / 52 imej lulus",
+    "klein3": "35 / 36 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "BC",
+   "nama": "berus condong (huruf besar berus)",
+   "pada": [
+    "SUCCESS"
+   ],
+   "laluan": "anggaran",
+   "sampai_draf": true,
+   "status": {
+    "moss": "anggaran",
+    "ernie": "anggaran",
+    "klein3": "anggaran"
+   },
+   "bukti": {
+    "moss": "52 / 63 imej lulus",
+    "ernie": "72 / 89 imej lulus",
+    "klein3": "62 / 66 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "NKT",
+   "nama": "naik ke kanan (ricih atau putar tidak pasti: skrip)",
+   "pada": [
+    "SUCCESS"
+   ],
+   "laluan": "skrip",
+   "sampai_draf": null,
+   "status": {
+    "moss": "skrip 5b",
+    "ernie": "skrip 5b",
+    "klein3": "skrip 5b"
+   },
+   "bukti": {
+    "moss": "ikut jenis condong blok",
+    "ernie": "ikut jenis condong blok",
+    "klein3": "ikut jenis condong blok"
+   }
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "IT",
+   "nama": "huruf italik (condong ke kanan)",
+   "pada": [
+    "SUCCESS"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "21 / 26 imej lulus",
+    "ernie": "22 / 31 imej lulus",
+    "klein3": "22 / 23 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "PRC",
+   "nama": "garis percikan / kilau pendek di sisi",
+   "pada": [
+    "sisi"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "lemah",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "13 / 15 imej lulus",
+    "ernie": "7 / 16 imej lulus",
+    "klein3": "16 / 16 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "GRB",
+   "nama": "sapuan berus di bawah",
+   "pada": [
+    "bawah"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "6 / 6 imej lulus",
+    "ernie": "9 / 9 imej lulus",
+    "klein3": "6 / 6 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "BTG",
+   "nama": "bintang kecil",
+   "pada": [
+    "sisi"
+   ],
+   "laluan": "belum",
+   "sampai_draf": null,
+   "status": {
+    "moss": "belum",
+    "ernie": "belum",
+    "klein3": "belum"
+   },
+   "bukti": {
+    "moss": "sisi",
+    "ernie": "sisi",
+    "klein3": "sisi"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "TTK",
+   "nama": "titik / bintik",
+   "pada": [
+    "sisi"
+   ],
+   "laluan": "belum",
+   "sampai_draf": null,
+   "status": {
+    "moss": "belum",
+    "ernie": "belum",
+    "klein3": "belum"
+   },
+   "bukti": {
+    "moss": "sisi",
+    "ernie": "sisi",
+    "klein3": "sisi"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "CVR",
+   "nama": "chevron / anak panah",
+   "pada": [
+    "sisi"
+   ],
+   "laluan": "belum",
+   "sampai_draf": null,
+   "status": {
+    "moss": "belum",
+    "ernie": "belum",
+    "klein3": "belum"
+   },
+   "bukti": {
+    "moss": "sisi",
+    "ernie": "sisi",
+    "klein3": "sisi"
+   }
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "KSR",
+   "nama": "tekstur kasar / grunge dalam huruf",
+   "pada": [],
+   "laluan": "luar",
+   "sampai_draf": null,
+   "status": {
+    "moss": "luar skop",
+    "ernie": "luar skop",
+    "klein3": "luar skop"
+   },
+   "bukti": {
+    "moss": "tekstur: workflow Cetak v1 (SK06)",
+    "ernie": "tekstur: workflow Cetak v1 (SK06)",
+    "klein3": "tekstur: workflow Cetak v1 (SK06)"
+   }
+  },
+  {
+   "kumpulan": "warna",
+   "kod": "W2",
+   "nama": "dua warna dakwat atau lebih (peranan warna)",
+   "pada": [],
+   "laluan": "luar",
+   "sampai_draf": null,
+   "status": {
+    "moss": "luar skop",
+    "ernie": "luar skop",
+    "klein3": "luar skop"
+   },
+   "bukti": {
+    "moss": "warna: workflow Warna v1 (SK07)",
+    "ernie": "warna: workflow Warna v1 (SK07)",
+    "klein3": "warna: workflow Warna v1 (SK07)"
+   }
+  }
+ ],
+ "nota": "boleh = teruji atau dibuat skrip 5b; anggaran = masuk prompt sebagai frasa lebih umum; tidak = belum diuji, lemah, belum ada laluan, hilang, atau di luar skop v1.3. Bukti = imej kad yang mengandungi frasa itu lulus QC A, bukan ujian khusus ciri itu: bukti lemah."
+}
