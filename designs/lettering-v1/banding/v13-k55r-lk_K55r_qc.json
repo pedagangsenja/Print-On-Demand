@@ -16,19 +16,15 @@
    "ejaan_tambahan": [],
    "pembetulan_5b": "lulus",
    "tindakan_5b": [
+    "SK14",
     "SK13",
     "SK01",
     "SK02",
     "SK04"
    ],
-   "ciri_teras": "4 / 5",
-   "ciri_semua": "8 / 10",
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "9 / 10",
    "ciri_gagal": [
-    [
-     "tepi_strok",
-     "sedikit kasar",
-     "licin"
-    ],
     [
      "kontras_strok",
      "kontras tinggi",
@@ -36,13 +32,13 @@
     ]
    ],
    "ubahan_seterusnya": {
-    "ciri": "tepi_strok",
-    "teras": true,
-    "dari": "sedikit kasar",
-    "ke": "licin",
-    "frasa_sasaran": "smooth clean edges"
+    "ciri": "kontras_strok",
+    "teras": false,
+    "dari": "kontras tinggi",
+    "ke": "sekata",
+    "frasa_sasaran": "an even stroke width"
    },
-   "skor_maklumat": 92.8
+   "skor_maklumat": 91.1
   },
   {
    "model": "ernie",
@@ -98,6 +94,7 @@
    "ejaan_tambahan": [],
    "pembetulan_5b": "lulus",
    "tindakan_5b": [
+    "SK14",
     "SK13",
     "SK01",
     "SK02",
@@ -132,6 +129,7 @@
    "ejaan_tambahan": [],
    "pembetulan_5b": "lulus",
    "tindakan_5b": [
+    "SK14",
     "SK13",
     "SK01",
     "SK04"
@@ -180,27 +178,16 @@
    "ejaan_tambahan": [],
    "pembetulan_5b": "lulus",
    "tindakan_5b": [
+    "SK14",
     "SK13",
     "SK01",
     "SK04"
    ],
    "ciri_teras": "5 / 5",
-   "ciri_semua": "11 / 12",
-   "ciri_gagal": [
-    [
-     "bentuk_blok",
-     "bujur / membulat",
-     "segi empat"
-    ]
-   ],
-   "ubahan_seterusnya": {
-    "ciri": "bentuk_blok",
-    "teras": false,
-    "dari": "bujur / membulat",
-    "ke": "segi empat",
-    "frasa_sasaran": "one tight block"
-   },
-   "skor_maklumat": 86.0
+   "ciri_semua": "12 / 12",
+   "ciri_gagal": [],
+   "ubahan_seterusnya": null,
+   "skor_maklumat": 89.2
   },
   {
    "model": "klein3",
@@ -212,13 +199,14 @@
    "ejaan_tambahan": [],
    "pembetulan_5b": "lulus",
    "tindakan_5b": [
+    "SK14",
     "SK13",
     "SK01",
     "SK02",
     "SK04"
    ],
    "ciri_teras": "4 / 5",
-   "ciri_semua": "7 / 12",
+   "ciri_semua": "8 / 12",
    "ciri_gagal": [
     [
      "jenis_condong",
@@ -236,11 +224,6 @@
      "bertindih sedikit"
     ],
     [
-     "garis_sapuan",
-     "tiada",
-     "ada"
-    ],
-    [
      "bentuk_blok",
      "bujur / membulat",
      "segi empat"
@@ -253,7 +236,7 @@
     "ke": "condong",
     "frasa_sasaran": "leaning to the right"
    },
-   "skor_maklumat": 82.2
+   "skor_maklumat": 87.6
   },
   {
    "model": "moss",
@@ -266,6 +249,7 @@
    "ejaan_tambahan": [],
    "pembetulan_5b": "lulus",
    "tindakan_5b": [
+    "SK14",
     "SK13",
     "SK01",
     "SK04"
@@ -275,7 +259,7 @@
    "ciri_gagal": [
     [
      "kontras_strok",
-     "kontras sederhana",
+     "kontras tinggi",
      "sekata"
     ],
     [
@@ -287,7 +271,7 @@
    "ubahan_seterusnya": {
     "ciri": "kontras_strok",
     "teras": false,
-    "dari": "kontras sederhana",
+    "dari": "kontras tinggi",
     "ke": "sekata",
     "frasa_sasaran": "an even stroke width"
    },
@@ -301,6 +285,7 @@
    "ejaan_tambahan": [],
    "pembetulan_5b": "lulus",
    "tindakan_5b": [
+    "SK14",
     "SK13",
     "SK01",
     "SK02",
@@ -332,7 +317,7 @@
     "ke": "bertindih sedikit",
     "frasa_sasaran": "sit close together and overlap slightly"
    },
-   "skor_maklumat": 83.3
+   "skor_maklumat": 82.3
   },
   {
    "model": "moss",
@@ -345,6 +330,7 @@
    "ejaan_tambahan": [],
    "pembetulan_5b": "lulus",
    "tindakan_5b": [
+    "SK14",
     "SK13",
     "SK01",
     "SK02",
@@ -396,7 +382,7 @@
     "ke": "condong",
     "frasa_sasaran": "leaning to the right"
    },
-   "skor_maklumat": 82.7
+   "skor_maklumat": 82.6
   }
  ]
 }

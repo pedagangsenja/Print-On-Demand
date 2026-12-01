@@ -66,7 +66,7 @@ _E = [
     ("rawatan", "TRN", "turun ke kanan", None, "belum", None, None),
     ("rawatan", "LK", "melengkung ke atas", "arched gently upward", "prompt", r"arch", "teruji 30 Nov 2026 v13-k55r-lk: lengkung muncul 9/9 (MOSS, ERNIE, Klein3), lebih landai daripada rujukan; baki ditambah skrip 5b SK13 (1 Dis 2026) bila kad ada rujukan.lengkung_baris1_pct"),
     ("rawatan", "LKB", "melengkung ke bawah", "curved gently downward", "belum", r"curved downward", "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung"),
-    ("rawatan", "TR", "huruf mengecil / membesar ke kanan (tirus)", "letters getting smaller toward the right", "belum", r"getting (smaller|larger)", "diukur SK09 v1.6; frasa diuji 30 Nov 2026 v13-k55r-lk: tiada kesan 0/9; belum ada skrip"),
+    ("rawatan", "TR", "huruf mengecil / membesar ke kanan (tirus)", "letters getting smaller toward the right", "skrip", r"getting (smaller|larger)", "diukur SK09; frasa diuji 30 Nov 2026 v13-k55r-lk: ERNIE tirus -10 hingga -26 (tanpa frasa kira-kira 0), MOSS / Klein3 tiada kesan; skrip 5b SK14 (1 Dis 2026) bila kad ada rujukan.tirus_baris1_pct"),
     ("rawatan", "TS", "garis dasar tidak sekata (melantun)", "bouncy uneven baseline", "prompt", r"bouncy|uneven baseline", None),
     ("rawatan", "IT", "huruf italik (condong ke kanan)", "leaning to the right", "prompt", r"leaning|slanted|italic", None),
     # ---- bekas (kata di dalam bentuk)

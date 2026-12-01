@@ -1,4 +1,4 @@
-"""Langkah 5b penuh: [SK13 lengkung baris pertama, jika kad ada rujukan] -> ukur -> SK01 condong -> SK02 ruang tepi -> SK03 kedudukan -> SK04 hitam putih bersih -> ukur semula.
+"""Langkah 5b penuh: [SK14 tirus, SK13 lengkung baris pertama, jika kad ada rujukan] -> ukur -> SK01 condong -> SK02 ruang tepi -> SK03 kedudukan -> SK04 hitam putih bersih -> ukur semula.
 Standard Lettering v1.2. Versi 1, 26 Nov 2026. v1.2 (27 Nov 2026, Belajar SK, ubahan had_ikut_skala): had bintik ukur ikut
 skala matriks (luas x had asal), supaya hiasan kecil (sinar K9) tidak masuk / keluar kotak selepas SK02 dan SK03 tidak tersasar.
 
@@ -23,17 +23,23 @@ import SK02_ruang_tepi
 import SK03_kedudukan
 import SK04_hitam_putih
 import SK13_lengkung
+import SK14_tirus
 
-VERSI = "5b v1.7 (1 Dis 2026)"  # v1.7: SK13 lengkung baris pertama (kad ada rujukan.lengkung_baris1_pct); v1.6 (29 Nov 2026): v1.4 hab (ukur_semula + had_ikut_skala) + SK01 v1.1: kad tiada condong dengan sudut rujukan terukur diluruskan
+VERSI = "5b v1.8 (1 Dis 2026)"  # v1.8: SK14 tirus baris pertama (rujukan.tirus_baris1_pct); v1.7: SK13 lengkung baris pertama (kad ada rujukan.lengkung_baris1_pct); v1.6 (29 Nov 2026): v1.4 hab (ukur_semula + had_ikut_skala) + SK01 v1.1: kad tiada condong dengan sudut rujukan terukur diluruskan
 MIN = 0.0005  # had bintik SK05 (bahagian kanvas) pada imej asal
 
 
 def betulkan(rgb, ruj, had=asas.HAD):
     # v1.7 (1 Dis 2026, keputusan pengguna): SK13 melenturkan baris pertama dahulu, bila kad ada rujukan lengkung.
-    t13 = None
+    # v1.8 (1 Dis 2026): SK14 tirus baris pertama dahulu (sebelum lenturan), bila kad ada rujukan tirus.
+    t13 = t14 = None
+    if ruj.get("tirus_baris1_pct") is not None:
+        rgb, t14 = SK14_tirus.tirus(rgb, ruj["tirus_baris1_pct"])
     if ruj.get("lengkung_baris1_pct") is not None:
         rgb, t13 = SK13_lengkung.lentur(rgb, ruj["lengkung_baris1_pct"])
     sebelum, M, tindakan, semasa = asas.ukur(rgb), np.eye(3), {}, rgb
+    if t14:
+        tindakan["SK14"] = t14
     if t13:
         tindakan["SK13"] = t13
     luas = 1.0  # v1.2 (ubahan had_ikut_skala): had bintik ikut skala, supaya hiasan kecil tidak masuk / keluar kotak

@@ -458,5 +458,29 @@
   "tarikh": "2026-12-01",
   "nota": "Lebar setiap huruf dibahagi tinggi huruf garis (cara huruf, bukan label), bukan tinggi kotak kata yang membesar bila kata naik / melengkung.",
   "bukti": "IMG_5775: SUCCESS 0.38 -> 0.52, END 0.70 -> 0.67, WHERE (label) kekal 0.59. Imej jana STRONG (cara sama) 0.46-0.66: tiada beza lebar yang jelas dengan SUCCESS. Ubahan tirus dicuba dan KALAH (ujian jawapan diketahui 288 -> 280 / 288; lengkung + ricih memberi tirus palsu), dipulangkan."
+ },
+ {
+  "sk": "SK14",
+  "ubahan": "sk14_tirus_baris1",
+  "jenis": "sk_baharu",
+  "medan": "tirus_baris1_pct",
+  "kelas": "tirus",
+  "dari": "tiada",
+  "ke": "SK14 v1.0 (1 Dis 2026) dalam 5b v1.8",
+  "imej": [
+   "v13-k55r-lk/moss/K55r_s42",
+   "v13-k55r-lk/moss/K55r_s7",
+   "v13-k55r-lk/moss/K55r_s123",
+   "v13-k55r-lk/ernie/K55r_s42",
+   "v13-k55r-lk/ernie/K55r_s7",
+   "v13-k55r-lk/ernie/K55r_s123",
+   "v13-k55r-lk/klein3/K55r_s42",
+   "v13-k55r-lk/klein3/K55r_s7",
+   "v13-k55r-lk/klein3/K55r_s123"
+  ],
+  "keputusan": "menang",
+  "tarikh": "2026-12-01",
+  "nota": "SK baharu atas keputusan pengguna 1 Dis 2026: baris pertama diskala menegak supaya huruf mengecil ke kanan seperti rujukan (IMG_5775 SUCCESS -27.7%).",
+  "bukti": "9 imej v13-k55r-lk: 8 dijalankan (-4.3..+2.5 -> -27.2..-29.0; Klein3 s42 ukuran selepas -9.5 tidak stabil, mata: tirus nampak), ERNIE s42 dalam had (-25.8). 5b lulus 9/9, ejaan auto tidak berubah. Ulang dicuba pada Klein3 s42: berayun (-9.5, -37.5, -17.9), jadi satu laluan sahaja. Semakan mata, bukti lemah."
  }
 ]
