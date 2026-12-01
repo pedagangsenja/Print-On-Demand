@@ -131,7 +131,13 @@
    "lengkung_baris1_pct": 6.74,
    "sumber_lengkung": "SK13 v1.0 ukur() pada IMG_5775.jpeg (1 Dis 2026): tepi atas SUCCESS, % lebar baris",
    "tirus_baris1_pct": -27.7,
-   "sumber_tirus": "SK14 v1.0 ukur() (garis_kata, cara SK09) pada IMG_5775.jpeg (1 Dis 2026); SK09 kata SUCCESS -29.3"
+   "sumber_tirus": "SK14 v1.0 ukur() (garis_kata, cara SK09) pada IMG_5775.jpeg (1 Dis 2026); SK09 kata SUCCESS -29.3",
+   "tepi_sisi_pct": 13.1,
+   "tepi_atas_bawah_pct": 15.5,
+   "tepi_utama": "sisi",
+   "tepi_atas_bawah_min_pct": 7.0,
+   "tepi_had": 1.0,
+   "sumber_tepi_sisi": "SK05 v1.2 pada IMG_5775.jpeg: kiri 12.7, kanan 13.6 (sisi 13.1); atas 14.7, bawah 16.4 (15.5). tepi_utama sisi + lantai atas/bawah 7.0 + had 1.0: keputusan pengguna 1 Dis 2026 (blok sama lebar dengan rujukan), SK02 v1.2"
   },
   "ukuran": {
    "utama": [
@@ -300,6 +306,7 @@
   "1 Dis 2026: rujukan lengkung baris pertama 6.74 (SK13) ditambah; 5b v1.7 melenturkan baris pertama imej jana ke sasaran ini.",
   "1 Dis 2026 ujian v13-k55r-23 (keputusan pengguna): huruf utama + 'sharp-cornered' (SUCCESS bersudut tajam; MOSS / Klein3 membuat STRONG bersudut bulat) dan kanvas 768x1152 (2:3 ikut upload); 5b v1.7 dengan SK13. Dua ubahan serentak atas arahan pengguna (bukan satu ubahan 3.15).",
   "1 Dis 2026: rujukan tirus baris pertama -27.7 (SK14) ditambah; 5b v1.8 menskala baris pertama ke sasaran ini sebelum SK13. Frasa TR ternyata berkesan pada ERNIE (v13-k55r-lk tirus -10 hingga -26, tanpa frasa kira-kira 0) tetapi tidak pada MOSS / Klein3 (-4 hingga +3).",
-  "1 Dis 2026 v13-k55r-23 (kanvas 2:3 + 'sharp-cornered' + 5b v1.8): ejaan 9/9; lengkung 5.9-6.4, tirus -27 hingga -28 pada 8/9 (Klein3 s123 -11); sudut tajam jelas pada ERNIE 3/3 sahaja; blok teks lebih sempit daripada rujukan."
+  "1 Dis 2026 v13-k55r-23 (kanvas 2:3 + 'sharp-cornered' + 5b v1.8): ejaan 9/9; lengkung 5.9-6.4, tirus -27 hingga -28 pada 8/9 (Klein3 s123 -11); sudut tajam jelas pada ERNIE 3/3 sahaja; blok teks lebih sempit daripada rujukan.",
+  "1 Dis 2026: SK02 v1.2 'sisi diutamakan' (keputusan pengguna: blok sama lebar dengan rujukan): tepi sisi 13.1, atas/bawah 15.5 dengan lantai 7.0, had 1.0."
  ]
 }

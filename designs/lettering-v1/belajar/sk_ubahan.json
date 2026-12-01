@@ -482,5 +482,28 @@
   "tarikh": "2026-12-01",
   "nota": "SK baharu atas keputusan pengguna 1 Dis 2026: baris pertama diskala menegak supaya huruf mengecil ke kanan seperti rujukan (IMG_5775 SUCCESS -27.7%).",
   "bukti": "9 imej v13-k55r-lk: 8 dijalankan (-4.3..+2.5 -> -27.2..-29.0; Klein3 s42 ukuran selepas -9.5 tidak stabil, mata: tirus nampak), ERNIE s42 dalam had (-25.8). 5b lulus 9/9, ejaan auto tidak berubah. Ulang dicuba pada Klein3 s42: berayun (-9.5, -37.5, -17.9), jadi satu laluan sahaja. Semakan mata, bukti lemah."
+ },
+ {
+  "sk": "SK02",
+  "ubahan": "sk02_sisi_diutamakan",
+  "jenis": "baiki",
+  "medan": "tepi_utama",
+  "kelas": "ruang tepi",
+  "dari": "SK02 v1.1 (skala ikut sisi yang mengehad)",
+  "ke": "SK02 v1.2 (1 Dis 2026): tepi_utama sisi, lantai atas/bawah 7.0, had 1.0; 5b v1.9",
+  "imej": [
+   "v13-k55r-23/moss/K55r_s42",
+   "v13-k55r-23/moss/K55r_s7",
+   "v13-k55r-23/moss/K55r_s123",
+   "v13-k55r-23/ernie/K55r_s42",
+   "v13-k55r-23/ernie/K55r_s7",
+   "v13-k55r-23/ernie/K55r_s123",
+   "v13-k55r-23/klein3/K55r_s42",
+   "v13-k55r-23/klein3/K55r_s7",
+   "v13-k55r-23/klein3/K55r_s123"
+  ],
+  "keputusan": "menang",
+  "tarikh": "2026-12-01",
+  "nota": "Keputusan pengguna 1 Dis 2026: blok sama lebar dengan rujukan. Ruang tepi sisi selepas 5b: ERNIE 15.2-18.2 -> 11.6-14.6 (atas/bawah 12-14 -> 7.6-10.9); MOSS s123/s7 15.0-15.4 -> 12.8-13.4; Klein3 tidak berubah (13). Rujukan sisi 13.1. 5b lulus 9/9; ejaan tidak berubah. Bukti lemah (9 imej, satu kad)."
  }
 ]

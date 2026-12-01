@@ -1,4 +1,4 @@
-"""Langkah 5b penuh: [SK14 tirus, SK13 lengkung baris pertama, jika kad ada rujukan] -> ukur -> SK01 condong -> SK02 ruang tepi -> SK03 kedudukan -> SK04 hitam putih bersih -> ukur semula.
+"""Langkah 5b penuh (v1.9: SK02 v1.2 sisi diutamakan bila kad set tepi_utama): [SK14 tirus, SK13 lengkung baris pertama, jika kad ada rujukan] -> ukur -> SK01 condong -> SK02 ruang tepi -> SK03 kedudukan -> SK04 hitam putih bersih -> ukur semula.
 Standard Lettering v1.2. Versi 1, 26 Nov 2026. v1.2 (27 Nov 2026, Belajar SK, ubahan had_ikut_skala): had bintik ukur ikut
 skala matriks (luas x had asal), supaya hiasan kecil (sinar K9) tidak masuk / keluar kotak selepas SK02 dan SK03 tidak tersasar.
 
@@ -25,7 +25,7 @@ import SK04_hitam_putih
 import SK13_lengkung
 import SK14_tirus
 
-VERSI = "5b v1.8 (1 Dis 2026)"  # v1.8: SK14 tirus baris pertama (rujukan.tirus_baris1_pct); v1.7: SK13 lengkung baris pertama (kad ada rujukan.lengkung_baris1_pct); v1.6 (29 Nov 2026): v1.4 hab (ukur_semula + had_ikut_skala) + SK01 v1.1: kad tiada condong dengan sudut rujukan terukur diluruskan
+VERSI = "5b v1.9 (1 Dis 2026)"  # v1.8: SK14 tirus baris pertama (rujukan.tirus_baris1_pct); v1.7: SK13 lengkung baris pertama (kad ada rujukan.lengkung_baris1_pct); v1.6 (29 Nov 2026): v1.4 hab (ukur_semula + had_ikut_skala) + SK01 v1.1: kad tiada condong dengan sudut rujukan terukur diluruskan
 MIN = 0.0005  # had bintik SK05 (bahagian kanvas) pada imej asal
 
 

@@ -45,7 +45,7 @@
     "ke": "lebih tinggi",
     "frasa_sasaran": "very large and taller than the main lines"
    },
-   "skor_maklumat": 93.7
+   "skor_maklumat": 92.9
   },
   {
    "model": "ernie",
@@ -122,7 +122,7 @@
     "ke": "lebih tinggi",
     "frasa_sasaran": "very large and taller than the main lines"
    },
-   "skor_maklumat": 90.1
+   "skor_maklumat": 90.9
   },
   {
    "model": "klein3",
@@ -218,7 +218,7 @@
     "ke": "condong",
     "frasa_sasaran": "leaning to the right"
    },
-   "skor_maklumat": 91.2
+   "skor_maklumat": 90.2
   },
   {
    "model": "klein3",
@@ -282,15 +282,21 @@
     "SK14",
     "SK13",
     "SK01",
+    "SK02",
     "SK04"
    ],
    "ciri_teras": "4 / 5",
-   "ciri_semua": "10 / 12",
+   "ciri_semua": "9 / 12",
    "ciri_gagal": [
     [
      "jenis_condong",
      "tidak pasti (semua huruf condong)",
      "ricih (skew)"
+    ],
+    [
+     "condong_huruf_sokongan",
+     "sangat condong",
+     "condong"
     ],
     [
      "bentuk_blok",
@@ -299,13 +305,13 @@
     ]
    ],
    "ubahan_seterusnya": {
-    "ciri": "bentuk_blok",
+    "ciri": "condong_huruf_sokongan",
     "teras": false,
-    "dari": "bujur / membulat",
-    "ke": "segi empat",
-    "frasa_sasaran": "one tight block"
+    "dari": "sangat condong",
+    "ke": "condong",
+    "frasa_sasaran": "leaning to the right"
    },
-   "skor_maklumat": 87.1
+   "skor_maklumat": 87.0
   },
   {
    "model": "moss",
@@ -343,6 +349,7 @@
     "SK14",
     "SK13",
     "SK01",
+    "SK02",
     "SK04"
    ],
    "ciri_teras": "4 / 5",
@@ -376,7 +383,7 @@
     "ke": "condong",
     "frasa_sasaran": "leaning to the right"
    },
-   "skor_maklumat": 82.2
+   "skor_maklumat": 77.3
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "versi": "s1 (27 Nov 2026)",
  "tarikh": "2026-12-01",
- "baris": 5270,
+ "baris": 5324,
  "imej": 533,
  "kad_dipakai": [
   "K10",
@@ -50,7 +50,7 @@
    "nama": "condong",
    "fail": "SK01_condong.py",
    "langkah": "5b",
-   "versi": "5b v1.8 (1 Dis 2026)",
+   "versi": "5b v1.9 (1 Dis 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 74,
@@ -107,11 +107,19 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.9 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
-    "imej": 18,
-    "lulus": 18,
+    "imej": 9,
+    "lulus": 9,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -132,7 +140,7 @@
    "nama": "ruang tepi",
    "fail": "SK02_ruang_tepi.py",
    "langkah": "5b",
-   "versi": "5b v1.8 (1 Dis 2026)",
+   "versi": "5b v1.9 (1 Dis 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 248,
@@ -183,8 +191,16 @@
      "tolak": 0
     },
     "5b v1.8 (1 Dis 2026)": {
-     "imej": 12,
-     "lulus": 12,
+     "imej": 14,
+     "lulus": 14,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.9 (1 Dis 2026)": {
+     "imej": 8,
+     "lulus": 8,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -192,8 +208,8 @@
     }
    },
    "semasa": {
-    "imej": 12,
-    "lulus": 12,
+    "imej": 8,
+    "lulus": 8,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -201,7 +217,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 3,
+   "ubahan_dicuba": 4,
    "tindakan": [
     {
      "jenis": "ukur",
@@ -226,7 +242,7 @@
    "nama": "kedudukan",
    "fail": "SK03_kedudukan.py",
    "langkah": "5b",
-   "versi": "5b v1.8 (1 Dis 2026)",
+   "versi": "5b v1.9 (1 Dis 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 54,
@@ -283,6 +299,14 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.9 (1 Dis 2026)": {
+     "imej": 2,
+     "lulus": 2,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
@@ -308,7 +332,7 @@
    "nama": "hitam putih",
    "fail": "SK04_hitam_putih.py",
    "langkah": "5b",
-   "versi": "5b v1.8 (1 Dis 2026)",
+   "versi": "5b v1.9 (1 Dis 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 308,
@@ -365,11 +389,19 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.9 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
-    "imej": 18,
-    "lulus": 18,
+    "imej": 9,
+    "lulus": 9,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -699,7 +731,7 @@
    "nama": "lengkung",
    "fail": "SK13_lengkung.py",
    "langkah": "5b (sebelum SK01)",
-   "versi": "5b v1.8 (1 Dis 2026)",
+   "versi": "5b v1.9 (1 Dis 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 0,
@@ -756,11 +788,19 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.9 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
-    "imej": 18,
-    "lulus": 18,
+    "imej": 9,
+    "lulus": 9,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -781,7 +821,7 @@
    "nama": "tirus",
    "fail": "SK14_tirus.py",
    "langkah": "5b (sebelum SK13)",
-   "versi": "5b v1.8 (1 Dis 2026)",
+   "versi": "5b v1.9 (1 Dis 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 0,
@@ -838,11 +878,19 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "5b v1.9 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
-    "imej": 17,
-    "lulus": 17,
+    "imej": 9,
+    "lulus": 9,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
