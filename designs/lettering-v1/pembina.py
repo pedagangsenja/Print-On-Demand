@@ -598,7 +598,10 @@ def semak_pe(hasil, kid, aid):
         mula = max(mula, i)
     for kump in PETIK_PE.findall(hasil):
         for kata in LATIN.findall("".join(kump)):
-            if kata.strip() not in spec and kata.strip() not in tanpa_tanda:  # 'SHAKY' bagi 'SHAKY.' = perkataan sama
+            # 1 Dis 2026 (K62l): baris dengan '&' / '#' dipecah oleh LATIN ('EVERY SHIFT' bagi 'EVERY SHIFT & EVERY DAY');
+            # bahagian yang wujud utuh dalam satu baris ayat bukan perkataan lain (pepijat kod, bukan cacat PE).
+            if kata.strip() not in spec and kata.strip() not in tanpa_tanda and not any(
+                    re.search(r"(?<![A-Za-z])" + re.escape(kata.strip()) + r"(?![A-Za-z])", q) for q in spec):  # 'SHAKY' bagi 'SHAKY.' = perkataan sama
                 err.append(f"PE: perkataan Latin lain dalam petikan: {kata.strip()!r}")
     return err
 
