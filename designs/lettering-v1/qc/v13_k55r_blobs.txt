@@ -52,3 +52,9 @@ betul/v13-k55r-23/ernie/K55r_s123 ffa583993d117f13de815cdcecf7ed6d
 betul/v13-k55r-23/klein3/K55r_s42 3cfa4db1901bad433d5bda5ce673aae1
 betul/v13-k55r-23/klein3/K55r_s7 aff8d61069b3b6c3c74ece5d229e3afd
 betul/v13-k55r-23/klein3/K55r_s123 c4bff4115080ea7edc6b217e2c5ad26a
+raw/v13-k55r-sg/ernie/K55r_s42 c0d0d78ec7c56f68a639d9cb2497705b
+raw/v13-k55r-sg/ernie/K55r_s7 35a6bbb7da3ea77ffde74b414d51cae9
+raw/v13-k55r-sg/ernie/K55r_s123 705028ad336a7c738f82c15ebe78dc01
+betul/v13-k55r-sg/ernie/K55r_s42 ad78866dfe432b37a1c658dac69b99f4
+betul/v13-k55r-sg/ernie/K55r_s7 ed35d8ffb09c889ae434000fb65ea49b
+betul/v13-k55r-sg/ernie/K55r_s123 41d1d7b265fd04372c3fb48428717578
