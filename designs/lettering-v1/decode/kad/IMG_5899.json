@@ -85,7 +85,7 @@
   "medium": "lettering quote poster",
   "gaya": "hand-lettered",
   "latar_warna": "solid black",
-  "latar_isi": null,
+  "latar_isi": "a few small white splatter dots scattered around the lettering",
   "tepi": "smooth clean edges",
   "bentuk": "one tight block with a rounded overall shape (no drawn border)",
   "condong": "rises clearly toward the right",
@@ -249,6 +249,7 @@
  "nota": [
   "Draf: frasa daripada angka decode (jadual F1). Semak hiasan dan jenis huruf dengan mata sebelum jadi kad.",
   "30 Nov 2026: tepi ditukar 'rough textured edges' -> 'smooth clean edges' (keputusan pengguna, gambar rujukan licin); hiasan FLR + TTK ditambah ke frasa hiasan (ujian, belum teruji).",
-  "30 Nov 2026: 'rounded outline' -> 'rounded overall shape (no drawn border)': PE ERNIE membacanya sebagai garis bingkai."
+  "30 Nov 2026: 'rounded outline' -> 'rounded overall shape (no drawn border)': PE ERNIE membacanya sebagai garis bingkai.",
+  "1 Dis 2026 (pilihan pengguna: ulang jana ernie dengan bintik): SATU ubahan = blok.latar_isi bintik percikan (TTK). Flourish halus (FLR) tidak ditambah (satu ubahan sahaja)."
  ]
 }
