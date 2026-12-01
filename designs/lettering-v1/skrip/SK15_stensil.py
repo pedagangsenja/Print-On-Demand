@@ -28,7 +28,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as nd
 
-ID, VERSI = "SK15", "SK15 v1.1 (1 Dis 2026)"  # v1.1: ikut zoom kedua IMG_5891 (pengguna): tiada tompok karat, titisan nipis banyak, celah O/C/S/U/A dan tiang kanan, kabus lebih luas
+ID, VERSI = "SK15", "SK15 v1.3 (1 Dis 2026)"  # v1.3: huruf batang padu (I) tidak dibelah. v1.2: baris kecil dikira tagline HANYA jika ayat ada peranan penyambung (v13-k58c: baris tengah ERNIE lebih rendah tersalah dikira tagline, tiada stensil). v1.1: ikut zoom kedua IMG_5891 (pengguna): tiada tompok karat, titisan nipis banyak, celah O/C/S/U/A dan tiang kanan, kabus lebih luas
 LANGKAH = "6"
 SASAR = 2048       # tinggi kerja (px); imej lebih kecil dibesarkan dahulu
 KECIL = 0.8        # baris lebih rendah daripada ini x baris terbesar = tagline, kekal bersih
@@ -70,7 +70,7 @@ def _potong_pusat(c, cut, gap, h):
     return n
 
 
-def stensil(g, rng):
+def stensil(g, rng, kecil_had=KECIL):
     if g.shape[0] < SASAR:                                         # v1.1: besarkan dahulu supaya bijian halus seperti upload
         k = SASAR / g.shape[0]
         g = np.asarray(Image.fromarray(g).resize((round(g.shape[1] * k), SASAR), Image.LANCZOS))
@@ -89,13 +89,15 @@ def stensil(g, rng):
         for i in ids:
             sl = objs[i - 1]
             c = lab[sl] == i
-            if t < hmax * KECIL or (sl[0].stop - sl[0].start) < t * 0.5:   # tagline, atau titik / koma
-                (kecil if t < hmax * KECIL else besar)[sl] |= c
+            if t < hmax * kecil_had or (sl[0].stop - sl[0].start) < t * 0.5:   # tagline, atau titik / koma
+                (kecil if t < hmax * kecil_had else besar)[sl] |= c
                 continue
             besar[sl] |= c
             h, w = c.shape
             fill = c.mean(0)
             stem = np.where(fill > 0.85)[0]
+            if len(stem) > w * 0.7:                                 # v1.3: batang padu (I, 1, !) tidak dibelah (v13-k58c: 'I' nampak 'II')
+                continue
             kiri = stem[stem < w * 0.45] if len(stem) else stem
             kanan = stem[stem > w * 0.55] if len(stem) else stem
             if len(kiri) and kiri[0] < w * 0.35:                    # tiang kiri + lengan (L, E, K, R, B, D, P, H, F)
@@ -137,7 +139,7 @@ def stensil(g, rng):
     ink[(rng.random((H, W)) < BINTIK) & m3] = False                # bijian halus dalam huruf (tiada tompok karat)
     ink |= kecil
     out = (ink * 238).astype("uint8")
-    return out, dict(tinggi_huruf=hmax, baris=len(garis), baris_kecil=sum(t < hmax * KECIL for t in tinggi),
+    return out, dict(tinggi_huruf=hmax, baris=len(garis), baris_kecil=sum(t < hmax * kecil_had for t in tinggi),
                      celah=celah, titisan=titis, lebar_celah=gap)
 
 
@@ -163,7 +165,7 @@ def main():
             nama = f"{model}_{p.stem}"
             rng = np.random.default_rng(a.seed)
             g = np.asarray(Image.open(p).convert("L"))
-            out, info = stensil(g, rng)
+            out, info = stensil(g, rng, KECIL if any(r == "penyambung" for _, r in ay["baris"]) else 0)
             gagal, amaran = [], []
             if out is None:
                 gagal.append("Tiada huruf dikesan")

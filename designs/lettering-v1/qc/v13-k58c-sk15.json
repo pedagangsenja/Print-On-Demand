@@ -1,0 +1,56 @@
+{
+ "nota": "SK15 v1.3 pada 9 imej v13-k58c selepas 5b. QC A = semakan mata Claude pada helaian banding/v13-k58c-sk15_helaian.jpg (bukti lemah): ejaan betul 9/9; stensil + semburan + titisan muncul 9/9; 'I' padu. OCR SK12 terlepas perkataan pada 7 imej (celah stensil, amaran sahaja). Nilai ketiga = id aset dashboard (kosong: menunggu A atau SNC).",
+ "v13-k58c-sk15": {
+  "ernie": {
+   "K58o_s123": [
+    true,
+    "stensil + semburan + titisan muncul; ejaan betul",
+    ""
+   ],
+   "K58o_s42": [
+    true,
+    "stensil + semburan + titisan muncul; ejaan betul",
+    ""
+   ],
+   "K58o_s7": [
+    true,
+    "stensil + semburan + titisan muncul; ejaan betul",
+    ""
+   ]
+  },
+  "klein3": {
+   "K58o_s123": [
+    true,
+    "stensil + semburan + titisan muncul; ejaan betul",
+    ""
+   ],
+   "K58o_s42": [
+    true,
+    "stensil + semburan + titisan muncul; ejaan betul",
+    ""
+   ],
+   "K58o_s7": [
+    true,
+    "stensil + semburan + titisan muncul; ejaan betul",
+    ""
+   ]
+  },
+  "moss": {
+   "K58o_s123": [
+    true,
+    "stensil + semburan + titisan muncul; ejaan betul",
+    ""
+   ],
+   "K58o_s42": [
+    true,
+    "stensil + semburan + titisan muncul; ejaan betul",
+    ""
+   ],
+   "K58o_s7": [
+    true,
+    "stensil + semburan + titisan muncul; ejaan betul",
+    ""
+   ]
+  }
+ }
+}

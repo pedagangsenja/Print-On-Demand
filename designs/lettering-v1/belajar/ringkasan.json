@@ -1,7 +1,7 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
  "tarikh": "2026-12-01",
- "imej": 949,
+ "imej": 967,
  "suka": 0,
  "tolak": 0,
  "model": {
@@ -181,12 +181,12 @@
    "status": "diuji: K3H, CPU, 3 seed; r2 ketebalan huruf (sleepy-edison, K7M + K8G) + hiasan_tepat (lucid-galileo, K14X) = r3; gabungan belum diuji bersama",
    "ikut_rev": {
     "?": {
-     "imej": 39,
-     "lulus": 6,
-     "pct": 15,
+     "imej": 42,
+     "lulus": 9,
+     "pct": 21,
      "suka": 0,
      "tolak": 0,
-     "design": 19
+     "design": 20
     },
     "am": {
      "imej": 11,
@@ -213,41 +213,42 @@
      "design": 34
     },
     "r3": {
-     "imej": 38,
-     "lulus": 30,
-     "pct": 79,
+     "imej": 41,
+     "lulus": 33,
+     "pct": 80,
      "suka": 0,
      "tolak": 0,
-     "design": 12
+     "design": 13
     }
    },
    "semasa": {
-    "imej": 38,
-    "lulus": 30,
-    "pct": 79,
+    "imej": 41,
+    "lulus": 33,
+    "pct": 80,
     "suka": 0,
     "tolak": 0,
-    "design": 12
+    "design": 13
    },
    "semua": {
-    "imej": 228,
-    "lulus": 163,
-    "pct": 71,
+    "imej": 234,
+    "lulus": 169,
+    "pct": 72,
     "suka": 0,
     "tolak": 0,
-    "design": 67
+    "design": 68
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 31,
+     "imej": 34,
      "gagal": 5,
      "design": [
       "K26u",
       "K55d",
       "K55r",
       "K56w",
+      "K58o",
       "K58v",
       "K58x",
       "cuba-buat-guna-v1-3:K57s",
@@ -290,10 +291,11 @@
     {
      "kelas": "bentuk",
      "nama": "Bentuk huruf atau saiz label lain daripada kad",
-     "imej": 2,
+     "imej": 5,
      "gagal": 0,
      "design": [
       "K26u",
+      "K58o",
       "nifty-lovelace:K22c"
      ],
      "cadangan": null,
@@ -317,12 +319,12 @@
    "status": "diuji: K3H, CPU, 3 seed",
    "ikut_rev": {
     "?": {
-     "imej": 33,
-     "lulus": 3,
-     "pct": 9,
+     "imej": 36,
+     "lulus": 6,
+     "pct": 17,
      "suka": 0,
      "tolak": 0,
-     "design": 16
+     "design": 17
     },
     "am": {
      "imej": 15,
@@ -341,35 +343,35 @@
      "design": 1
     },
     "r1": {
-     "imej": 136,
-     "lulus": 121,
+     "imej": 139,
+     "lulus": 124,
      "pct": 89,
      "suka": 0,
      "tolak": 0,
-     "design": 46
+     "design": 47
     }
    },
    "semasa": {
-    "imej": 136,
-    "lulus": 121,
+    "imej": 139,
+    "lulus": 124,
     "pct": 89,
     "suka": 0,
     "tolak": 0,
-    "design": 46
+    "design": 47
    },
    "semua": {
-    "imej": 187,
-    "lulus": 138,
-    "pct": 74,
+    "imej": 193,
+    "lulus": 144,
+    "pct": 75,
     "suka": 0,
     "tolak": 0,
-    "design": 66
+    "design": 67
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 43,
+     "imej": 46,
      "gagal": 6,
      "design": [
       "K23f",
@@ -380,6 +382,7 @@
       "K51m",
       "K55d",
       "K55r",
+      "K58o",
       "K58v",
       "K58x",
       "cuba-buat-guna-v1-3:K57s",
@@ -472,12 +475,12 @@
    "status": "lulus kelayakan: 9/9 lawan rangka am 6/9, CPU; lesen diterima 27 Nov 2026; r2 hiasan_kedudukan menang K14X",
    "ikut_rev": {
     "?": {
-     "imej": 6,
-     "lulus": 6,
+     "imej": 9,
+     "lulus": 9,
      "pct": 100,
      "suka": 0,
      "tolak": 0,
-     "design": 2
+     "design": 3
     },
     "am": {
      "imej": 9,
@@ -496,29 +499,29 @@
      "design": 34
     },
     "r2": {
-     "imej": 34,
-     "lulus": 33,
+     "imej": 37,
+     "lulus": 36,
      "pct": 97,
      "suka": 0,
      "tolak": 0,
-     "design": 11
+     "design": 12
     }
    },
    "semasa": {
-    "imej": 34,
-    "lulus": 33,
+    "imej": 37,
+    "lulus": 36,
     "pct": 97,
     "suka": 0,
     "tolak": 0,
-    "design": 11
+    "design": 12
    },
    "semua": {
-    "imej": 151,
-    "lulus": 134,
+    "imej": 157,
+    "lulus": 140,
     "pct": 89,
     "suka": 0,
     "tolak": 0,
-    "design": 46
+    "design": 47
    },
    "berulang": [
     {
@@ -535,12 +538,13 @@
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 33,
+     "imej": 36,
      "gagal": 0,
      "design": [
       "K55d",
       "K55r",
       "K56w",
+      "K58o",
       "K58v",
       "K58x",
       "cuba-buat-guna-v1-3:K57s",
