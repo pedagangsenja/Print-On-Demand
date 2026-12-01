@@ -1,8 +1,8 @@
 {
  "versi": "s1 (27 Nov 2026)",
  "tarikh": "2026-12-01",
- "baris": 5786,
- "imej": 950,
+ "baris": 5812,
+ "imej": 970,
  "kad_dipakai": [
   "K10",
   "K11",
@@ -232,8 +232,8 @@
      "tolak": 0
     },
     "5b v1.7 (30 Nov 2026)": {
-     "imej": 4,
-     "lulus": 4,
+     "imej": 6,
+     "lulus": 6,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -257,8 +257,8 @@
     }
    },
    "semasa": {
-    "imej": 4,
-    "lulus": 4,
+    "imej": 6,
+    "lulus": 6,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -266,7 +266,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 13,
+   "ubahan_dicuba": 14,
    "tindakan": [
     {
      "jenis": "ukur",
@@ -366,8 +366,8 @@
      "tolak": 0
     },
     "5b v1.7 (30 Nov 2026)": {
-     "imej": 3,
-     "lulus": 3,
+     "imej": 5,
+     "lulus": 5,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -391,8 +391,8 @@
     }
    },
    "semasa": {
-    "imej": 3,
-    "lulus": 3,
+    "imej": 5,
+    "lulus": 5,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -480,8 +480,8 @@
      "tolak": 0
     },
     "5b v1.7 (30 Nov 2026)": {
-     "imej": 4,
-     "lulus": 4,
+     "imej": 6,
+     "lulus": 6,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -505,8 +505,8 @@
     }
    },
    "semasa": {
-    "imej": 4,
-    "lulus": 4,
+    "imej": 6,
+    "lulus": 6,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -773,7 +773,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 1,
+   "ubahan_dicuba": 2,
    "tindakan": [
     {
      "jenis": "tiada",

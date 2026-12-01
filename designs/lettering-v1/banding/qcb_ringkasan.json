@@ -1,13 +1,13 @@
 {
  "versi": "SK10_ringkas v1.0",
  "tarikh": "2026-11-28",
- "imej": 433,
+ "imej": 435,
  "gabungan_kad_model": 150,
  "nota": "Calon ubahan daripada QC B (ciri gagal berulang lawan gambar upload). Calon sahaja; ukuran_lemah = ciri yang ujian 384 imej tunjuk lemah sebagai ukuran. Dikira daripada imej betul/ sedia ada.",
  "ringkasan": {
-  "calon": 123,
+  "calon": 124,
   "kad": 52,
-  "model": 61,
+  "model": 62,
   "skrip": 10,
   "ukuran_lemah": 47,
   "kad_ukuran_kuat": 9
@@ -440,6 +440,21 @@
    "kekuatan": "kuat",
    "ukuran_lemah": false,
    "tindakan": "kad K53: kontras_strok gagal pada klein3, moss sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K56",
+   "ciri": "condong_huruf_utama",
+   "jenis": "model",
+   "model_gagal": [
+    "ernie"
+   ],
+   "bil_model": 2,
+   "dapat": "condong",
+   "sasaran": "sangat condong",
+   "frasa_sasaran": "strongly slanted to the right",
+   "kekuatan": "kuat",
+   "ukuran_lemah": false,
+   "tindakan": "kad K56: condong_huruf_utama gagal pada ernie sahaja -> ubah aturan model itu atau tukar model"
   },
   {
    "kad": "K3",

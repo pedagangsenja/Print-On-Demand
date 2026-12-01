@@ -1,0 +1,93 @@
+{
+ "versi": "enjin v1.3-e2",
+ "batch": "v13-k56b",
+ "kod": "K56w",
+ "ayat": "Dream Big Work Hard",
+ "rujukan": "IMG_5899",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "ernie",
+   "imej": "K56w_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "dream",
+    "big",
+    "work"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK03",
+    "SK04"
+   ],
+   "ciri_teras": "2 / 4",
+   "ciri_semua": "5 / 8",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "condong",
+     "sangat condong"
+    ],
+    [
+     "condong_blok",
+     "naik sedikit ke kanan",
+     "naik jelas ke kanan"
+    ],
+    [
+     "tebal_utama",
+     "tebal",
+     "sangat tebal"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "condong",
+    "ke": "sangat condong",
+    "frasa_sasaran": "strongly slanted to the right"
+   },
+   "skor_maklumat": 55.0
+  },
+  {
+   "model": "ernie",
+   "imej": "K56w_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "big",
+    "work",
+    "hard"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK03",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "6 / 8",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "condong",
+     "sangat condong"
+    ],
+    [
+     "tebal_utama",
+     "tebal",
+     "sangat tebal"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "condong",
+    "ke": "sangat condong",
+    "frasa_sasaran": "strongly slanted to the right"
+   },
+   "skor_maklumat": 60.4
+  }
+ ]
+}
