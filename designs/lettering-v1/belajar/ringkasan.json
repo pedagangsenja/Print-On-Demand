@@ -1,7 +1,7 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
  "tarikh": "2026-12-01",
- "imej": 854,
+ "imej": 857,
  "suka": 0,
  "tolak": 0,
  "model": {
@@ -185,26 +185,26 @@
      "design": 34
     },
     "r3": {
-     "imej": 19,
-     "lulus": 12,
-     "pct": 63,
+     "imej": 22,
+     "lulus": 15,
+     "pct": 68,
      "suka": 0,
      "tolak": 0,
      "design": 4
     }
    },
    "semasa": {
-    "imej": 19,
-    "lulus": 12,
-    "pct": 63,
+    "imej": 22,
+    "lulus": 15,
+    "pct": 68,
     "suka": 0,
     "tolak": 0,
     "design": 4
    },
    "semua": {
-    "imej": 203,
-    "lulus": 139,
-    "pct": 68,
+    "imej": 206,
+    "lulus": 142,
+    "pct": 69,
     "suka": 0,
     "tolak": 0,
     "design": 58
@@ -213,7 +213,7 @@
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 17,
+     "imej": 20,
      "gagal": 5,
      "design": [
       "K26u",

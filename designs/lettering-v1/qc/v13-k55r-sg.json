@@ -1,0 +1,22 @@
+{
+ "nota": "Ujian satu ubahan (keputusan pengguna 1 Dis 2026): blok.bentuk K55 'one tight block' -> 'one tight, wide rectangular block', ERNIE sahaja, seed 42 / 7 / 123, kanvas 768x1152, 5b v1.9, CPU. Ukuran: nisbah lebar/tinggi blok mentah (SK05 sebelum 5b) 0.605 / 0.578 / 0.596 lawan v13-k55r-23 0.605 / 0.592 / 0.626; rujukan IMG_5775 0.713. Keputusan: KALAH (tiada kesan; frasa lama dikembalikan). QC A mata Claude (bukti lemah): ejaan betul 3/3; label NEVER lebih besar dan garis percikan jadi kilat; huruf T dalam STRONG s123 sedikit lebih kecil. Selepas 5b: tepi sisi 11.6-13.9, lengkung 5.9-6.0, tirus -26.8 hingga -28.4.",
+ "v13-k55r-sg": {
+  "ernie": {
+   "K55r_s42": [
+    true,
+    "Ejaan betul; STRONG sempit sudut tajam; label NEVER besar, percikan jadi kilat. Blok masih bujur (0.578).",
+    ""
+   ],
+   "K55r_s7": [
+    true,
+    "Ejaan betul; STRONG sempit; blok masih bujur (0.596).",
+    ""
+   ],
+   "K55r_s123": [
+    true,
+    "Ejaan betul; T dalam STRONG sedikit kecil; blok masih bujur (0.605).",
+    ""
+   ]
+  }
+ }
+}
