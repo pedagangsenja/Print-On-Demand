@@ -1,8 +1,8 @@
 {
  "versi": "s1 (27 Nov 2026)",
  "tarikh": "2026-12-01",
- "baris": 3947,
- "imej": 603,
+ "baris": 5750,
+ "imej": 954,
  "kad_dipakai": [
   "K10",
   "K11",
@@ -77,6 +77,14 @@
      "belum": 0,
      "tolak": 0
     },
+    "5b v1.4 (28 Nov 2026)": {
+     "imej": 70,
+     "lulus": 68,
+     "cacat": 2,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
     "5b v1.5 (28 Nov 2026)": {
      "imej": 8,
      "lulus": 8,
@@ -85,10 +93,18 @@
      "belum": 0,
      "tolak": 0
     },
+    "5b v1.5 (29 Nov 2026)": {
+     "imej": 2,
+     "lulus": 1,
+     "cacat": 1,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 41,
-     "lulus": 37,
-     "cacat": 4,
+     "imej": 65,
+     "lulus": 56,
+     "cacat": 9,
      "input_rosak": 0,
      "belum": 4,
      "tolak": 0
@@ -127,9 +143,9 @@
     }
    },
    "semasa": {
-    "imej": 41,
-    "lulus": 37,
-    "cacat": 4,
+    "imej": 65,
+    "lulus": 56,
+    "cacat": 9,
     "input_rosak": 0,
     "belum": 4,
     "tolak": 0
@@ -139,17 +155,22 @@
      "kelas": "condong",
      "nama": "Sudut condong lain daripada kad",
      "imej": [
+      "nifty-lovelace:v12-cpu-italik/ernie/K50k_s7",
+      "nifty-lovelace:v12-cpu-italik/klein3/K22c_s123",
+      "nifty-lovelace:v12-cpu-italik/zturbo/K22c_s42",
+      "nifty-lovelace:v12-cpu-italik/zturbo/K22c_s7",
+      "nifty-lovelace:v12-cpu-italik/zturbo/K50k_s42",
       "v13-k56/ernie/K56w_s42",
       "v13-k56/ernie/K56w_s7",
       "v13-k56/klein3/K56w_s42",
       "v13-k56/klein3/K56w_s7"
      ],
-     "n": 4,
+     "n": 9,
      "kalah": []
     }
    ],
    "calon": [],
-   "ubahan_dicuba": 4,
+   "ubahan_dicuba": 6,
    "tindakan": [
     {
      "jenis": "semak",
@@ -158,7 +179,7 @@
     {
      "jenis": "baiki",
      "kelas": "condong",
-     "teks": "BAIKI SK01 bagi cacat 'Sudut condong lain daripada kad' (4 imej: v13-k56/ernie/K56w_s42, v13-k56/ernie/K56w_s7, v13-k56/klein3/K56w_s42, v13-k56/klein3/K56w_s7). Satu ubahan kod, versi naik, catat sk_ubahan.json (cuba), jalan semula pada imej yang sama"
+     "teks": "BAIKI SK01 bagi cacat 'Sudut condong lain daripada kad' (9 imej: nifty-lovelace:v12-cpu-italik/ernie/K50k_s7, nifty-lovelace:v12-cpu-italik/klein3/K22c_s123, nifty-lovelace:v12-cpu-italik/zturbo/K22c_s42, nifty-lovelace:v12-cpu-italik/zturbo/K22c_s7). Satu ubahan kod, versi naik, catat sk_ubahan.json (cuba), jalan semula pada imej yang sama"
     }
    ]
   },
@@ -193,6 +214,14 @@
      "belum": 0,
      "tolak": 0
     },
+    "5b v1.4 (28 Nov 2026)": {
+     "imej": 196,
+     "lulus": 196,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
     "5b v1.5 (28 Nov 2026)": {
      "imej": 8,
      "lulus": 8,
@@ -201,9 +230,17 @@
      "belum": 0,
      "tolak": 0
     },
+    "5b v1.5 (29 Nov 2026)": {
+     "imej": 1,
+     "lulus": 1,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 72,
-     "lulus": 72,
+     "imej": 84,
+     "lulus": 84,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -243,8 +280,8 @@
     }
    },
    "semasa": {
-    "imej": 72,
-    "lulus": 72,
+    "imej": 84,
+    "lulus": 84,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -252,7 +289,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 10,
+   "ubahan_dicuba": 13,
    "tindakan": [
     {
      "jenis": "ukur",
@@ -307,6 +344,14 @@
      "belum": 0,
      "tolak": 0
     },
+    "5b v1.4 (28 Nov 2026)": {
+     "imej": 36,
+     "lulus": 36,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
     "5b v1.5 (28 Nov 2026)": {
      "imej": 5,
      "lulus": 5,
@@ -315,9 +360,17 @@
      "belum": 0,
      "tolak": 0
     },
+    "5b v1.5 (29 Nov 2026)": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 3,
-     "lulus": 3,
+     "imej": 6,
+     "lulus": 6,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -357,8 +410,8 @@
     }
    },
    "semasa": {
-    "imej": 3,
-    "lulus": 3,
+    "imej": 6,
+    "lulus": 6,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -405,6 +458,14 @@
      "belum": 0,
      "tolak": 0
     },
+    "5b v1.4 (28 Nov 2026)": {
+     "imej": 246,
+     "lulus": 246,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
     "5b v1.5 (28 Nov 2026)": {
      "imej": 11,
      "lulus": 11,
@@ -413,9 +474,17 @@
      "belum": 0,
      "tolak": 0
     },
+    "5b v1.5 (29 Nov 2026)": {
+     "imej": 2,
+     "lulus": 2,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 74,
-     "lulus": 74,
+     "imej": 100,
+     "lulus": 100,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -455,8 +524,8 @@
     }
    },
    "semasa": {
-    "imej": 74,
-    "lulus": 74,
+    "imej": 100,
+    "lulus": 100,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -489,7 +558,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 0,
+   "ubahan_dicuba": 1,
    "tindakan": [
     {
      "jenis": "tiada",
@@ -575,23 +644,64 @@
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
+    },
+    "SK06 v1.9 (28 Nov 2026)": {
+     "imej": 203,
+     "lulus": 184,
+     "cacat": 19,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
     }
    },
    "semasa": {
-    "imej": 2,
-    "lulus": 2,
-    "cacat": 0,
+    "imej": 203,
+    "lulus": 184,
+    "cacat": 19,
     "input_rosak": 0,
     "belum": 0,
     "tolak": 0
    },
-   "berulang": [],
+   "berulang": [
+    {
+     "kelas": "tekstur",
+     "nama": "Tekstur lain daripada kad",
+     "imej": [
+      "nifty-lovelace:v12-cpu-ref6/ernie/K23f_s123",
+      "nifty-lovelace:v12-cpu-ref6/klein3/K23f_s42",
+      "nifty-lovelace:v12-cpu-ref6/klein4b/K23f_s123",
+      "nifty-lovelace:v12-cpu-ref6/zturbo/K23f_s123",
+      "nifty-lovelace:v12e-cpu/ernie/K42h_s123",
+      "nifty-lovelace:v12e-cpu/ernie/K42h_s42",
+      "nifty-lovelace:v12e-cpu/ernie/K42h_s7",
+      "nifty-lovelace:v12e-cpu/klein3/K42h_s123",
+      "nifty-lovelace:v12e-cpu/klein3/K42h_s42",
+      "nifty-lovelace:v12e-cpu/klein3/K42h_s7",
+      "nifty-lovelace:v12e-cpu/klein4b/K42h_s123",
+      "nifty-lovelace:v12e-cpu/klein4b/K42h_s42",
+      "nifty-lovelace:v12e-cpu/klein4b/K42h_s7",
+      "nifty-lovelace:v12e-cpu/moss/K42h_s123",
+      "nifty-lovelace:v12e-cpu/moss/K42h_s42",
+      "nifty-lovelace:v12e-cpu/moss/K42h_s7",
+      "nifty-lovelace:v12e-cpu/zturbo/K42h_s123",
+      "nifty-lovelace:v12e-cpu/zturbo/K42h_s42",
+      "nifty-lovelace:v12e-cpu/zturbo/K42h_s7"
+     ],
+     "n": 19,
+     "kalah": [
+      "tala_calar",
+      "tala_calar",
+      "tala_calar",
+      "tala_calar"
+     ]
+    }
+   ],
    "calon": [],
-   "ubahan_dicuba": 32,
+   "ubahan_dicuba": 42,
    "tindakan": [
     {
-     "jenis": "uji_semula",
-     "teks": "Kod SK06 kini SK06 v1.9 (28 Nov 2026) tetapi log hanya SK06 v1 (27 Nov 2026), SK06 v1.1 (27 Nov 2026), SK06 v1.11 (1 Dis 2026), SK06 v1.2 (27 Nov 2026), SK06 v1.3 (27 Nov 2026), SK06 v1.4 (27 Nov 2026), SK06 v1.5 (27 Nov 2026), SK06 v1.5 (28 Nov 2026), SK06 v1.6 (27 Nov 2026): catat ubahan dalam sk_ubahan.json (cuba) dan jalan semula pada imej yang sama"
+     "jenis": "habis",
+     "teks": "Cacat 'Tekstur lain daripada kad' (19 imej): 4 ubahan kalah (tala_calar, tala_calar, tala_calar, tala_calar). Lapor pengguna; imej itu jana semula"
     },
     {
      "jenis": "ukur",
@@ -602,6 +712,11 @@
      "jenis": "ukur",
      "medan": "tekstur_had",
      "teks": "Kad K54, had tekstur: JPEG 440x694: bintik bawah 1 px tidak diukur"
+    },
+    {
+     "jenis": "parameter",
+     "medan": "tekstur_jenis",
+     "teks": "Tekstur kad belum ada jenisnya dalam SK06: K16 'kapur kering'; K16 'percikan latar'; K18 'cop getah lusuh'; K18 'butir kertas'; K42 'grunge retak kasar'. Tambah jenis tekstur prosedur (ukur pada gambar upload kad), uji pada imej sedia ada"
     }
    ]
   },
@@ -629,8 +744,8 @@
      "tolak": 0
     },
     "SK07 v1.3 (27 Nov 2026)": {
-     "imej": 53,
-     "lulus": 53,
+     "imej": 264,
+     "lulus": 264,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -638,8 +753,8 @@
     }
    },
    "semasa": {
-    "imej": 53,
-    "lulus": 53,
+    "imej": 264,
+    "lulus": 264,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -647,7 +762,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 9,
+   "ubahan_dicuba": 12,
    "tindakan": [
     {
      "jenis": "parameter",
@@ -663,8 +778,8 @@
    "versi": "SK08 v1 (27 Nov 2026)",
    "ikut_versi": {
     "SK08 v1 (27 Nov 2026)": {
-     "imej": 14,
-     "lulus": 14,
+     "imej": 27,
+     "lulus": 27,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -672,8 +787,8 @@
     }
    },
    "semasa": {
-    "imej": 14,
-    "lulus": 14,
+    "imej": 27,
+    "lulus": 27,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
