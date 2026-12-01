@@ -1,7 +1,7 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
  "tarikh": "2026-12-01",
- "imej": 845,
+ "imej": 854,
  "suka": 0,
  "tolak": 0,
  "model": {
@@ -185,25 +185,25 @@
      "design": 34
     },
     "r3": {
-     "imej": 16,
-     "lulus": 9,
-     "pct": 56,
+     "imej": 19,
+     "lulus": 12,
+     "pct": 63,
      "suka": 0,
      "tolak": 0,
      "design": 4
     }
    },
    "semasa": {
-    "imej": 16,
-    "lulus": 9,
-    "pct": 56,
+    "imej": 19,
+    "lulus": 12,
+    "pct": 63,
     "suka": 0,
     "tolak": 0,
     "design": 4
    },
    "semua": {
-    "imej": 200,
-    "lulus": 136,
+    "imej": 203,
+    "lulus": 139,
     "pct": 68,
     "suka": 0,
     "tolak": 0,
@@ -213,7 +213,7 @@
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 14,
+     "imej": 17,
      "gagal": 5,
      "design": [
       "K26u",
@@ -291,8 +291,8 @@
      "design": 1
     },
     "r1": {
-     "imej": 114,
-     "lulus": 99,
+     "imej": 117,
+     "lulus": 102,
      "pct": 87,
      "suka": 0,
      "tolak": 0,
@@ -300,16 +300,16 @@
     }
    },
    "semasa": {
-    "imej": 114,
-    "lulus": 99,
+    "imej": 117,
+    "lulus": 102,
     "pct": 87,
     "suka": 0,
     "tolak": 0,
     "design": 38
    },
    "semua": {
-    "imej": 162,
-    "lulus": 113,
+    "imej": 165,
+    "lulus": 116,
     "pct": 70,
     "suka": 0,
     "tolak": 0,
@@ -319,7 +319,7 @@
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 25,
+     "imej": 28,
      "gagal": 6,
      "design": [
       "K23f",
@@ -431,26 +431,26 @@
      "design": 34
     },
     "r2": {
-     "imej": 12,
-     "lulus": 11,
-     "pct": 92,
+     "imej": 15,
+     "lulus": 14,
+     "pct": 93,
      "suka": 0,
      "tolak": 0,
      "design": 3
     }
    },
    "semasa": {
-    "imej": 12,
-    "lulus": 11,
-    "pct": 92,
+    "imej": 15,
+    "lulus": 14,
+    "pct": 93,
     "suka": 0,
     "tolak": 0,
     "design": 3
    },
    "semua": {
-    "imej": 123,
-    "lulus": 106,
-    "pct": 86,
+    "imej": 126,
+    "lulus": 109,
+    "pct": 87,
     "suka": 0,
     "tolak": 0,
     "design": 37
@@ -470,7 +470,7 @@
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 11,
+     "imej": 14,
      "gagal": 0,
      "design": [
       "K55d",
