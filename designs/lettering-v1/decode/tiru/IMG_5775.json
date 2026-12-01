@@ -39,9 +39,9 @@
     "klein3": "teruji"
    },
    "bukti": {
-    "moss": "52 / 67 imej lulus",
-    "ernie": "81 / 102 imej lulus",
-    "klein3": "61 / 67 imej lulus"
+    "moss": "55 / 70 imej lulus",
+    "ernie": "83 / 105 imej lulus",
+    "klein3": "64 / 70 imej lulus"
    }
   },
   {
@@ -60,9 +60,9 @@
     "klein3": "teruji"
    },
    "bukti": {
-    "moss": "59 / 62 imej lulus",
-    "ernie": "77 / 94 imej lulus",
-    "klein3": "63 / 75 imej lulus"
+    "moss": "62 / 65 imej lulus",
+    "ernie": "79 / 97 imej lulus",
+    "klein3": "66 / 78 imej lulus"
    }
   },
   {
@@ -93,17 +93,17 @@
    "pada": [
     "SUCCESS"
    ],
-   "laluan": "belum",
+   "laluan": "prompt",
    "sampai_draf": null,
    "status": {
-    "moss": "belum",
-    "ernie": "belum",
-    "klein3": "belum"
+    "moss": "belum diuji",
+    "ernie": "belum diuji",
+    "klein3": "belum diuji"
    },
    "bukti": {
-    "moss": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung",
-    "ernie": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung",
-    "klein3": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung"
+    "moss": "tiada imej QC bagi model ini",
+    "ernie": "tiada imej QC bagi model ini",
+    "klein3": "tiada imej QC bagi model ini"
    }
   },
   {
@@ -121,9 +121,9 @@
     "klein3": "belum"
    },
    "bukti": {
-    "moss": "diukur SK09 v1.6; belum ada frasa teruji atau skrip",
-    "ernie": "diukur SK09 v1.6; belum ada frasa teruji atau skrip",
-    "klein3": "diukur SK09 v1.6; belum ada frasa teruji atau skrip"
+    "moss": "diukur SK09 v1.6; frasa diuji 30 Nov 2026 v13-k55r-lk: tiada kesan 0/9; belum ada skrip",
+    "ernie": "diukur SK09 v1.6; frasa diuji 30 Nov 2026 v13-k55r-lk: tiada kesan 0/9; belum ada skrip",
+    "klein3": "diukur SK09 v1.6; frasa diuji 30 Nov 2026 v13-k55r-lk: tiada kesan 0/9; belum ada skrip"
    }
   },
   {
@@ -142,9 +142,9 @@
     "klein3": "teruji"
    },
    "bukti": {
-    "moss": "44 / 49 imej lulus",
-    "ernie": "51 / 65 imej lulus",
-    "klein3": "51 / 52 imej lulus"
+    "moss": "47 / 52 imej lulus",
+    "ernie": "53 / 68 imej lulus",
+    "klein3": "54 / 55 imej lulus"
    }
   },
   {
@@ -184,9 +184,9 @@
     "klein3": "teruji"
    },
    "bukti": {
-    "moss": "26 / 29 imej lulus",
-    "ernie": "37 / 52 imej lulus",
-    "klein3": "35 / 36 imej lulus"
+    "moss": "29 / 32 imej lulus",
+    "ernie": "39 / 55 imej lulus",
+    "klein3": "38 / 39 imej lulus"
    }
   },
   {
@@ -204,9 +204,9 @@
     "klein3": "teruji"
    },
    "bukti": {
-    "moss": "10 / 12 imej lulus",
-    "ernie": "4 / 13 imej lulus",
-    "klein3": "13 / 13 imej lulus"
+    "moss": "13 / 15 imej lulus",
+    "ernie": "6 / 16 imej lulus",
+    "klein3": "16 / 16 imej lulus"
    }
   },
   {
@@ -224,9 +224,9 @@
     "klein3": "teruji"
    },
    "bukti": {
-    "moss": "13 / 15 imej lulus",
-    "ernie": "7 / 16 imej lulus",
-    "klein3": "16 / 16 imej lulus"
+    "moss": "16 / 18 imej lulus",
+    "ernie": "9 / 19 imej lulus",
+    "klein3": "19 / 19 imej lulus"
    }
   },
   {

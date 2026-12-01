@@ -418,5 +418,45 @@
   "tarikh": "2026-11-27",
   "nota": "Jenis tekstur 'calar' (K10, IMG_5793) dan 'semburan' (K13, IMG_5791): pecahan lubang dalam dakwat diukur pada gambar upload (--ukur-tekstur --songsang), dijana pada skala rujukan, ditentukur dan diukur semula",
   "bukti": "19 imej (K51m 8, K54p 11): 19/19 -> 19/19 tanpa cacat SK; jurang 'tekstur K10 / K13 tiada jenis' tertutup; lubang dakwat diukur semula pada skala rujukan: K10 0.0252-0.0276 (rujukan 0.0271), K13 0.1039-0.1146 (rujukan 0.106), semua dalam 30%. Cubaan pertama: bintik petak piksel dan calar bertangga (dibesarkan dari skala rujukan), jadi bintik dilicinkan dan calar dilukis pada saiz akhir. Had: arah / panjang calar prosedur; bintik < 1 px tidak diukur (JPEG kecil). Semakan mata, bukti lemah."
+ },
+ {
+  "sk": "SK13",
+  "ubahan": "sk13_lengkung_baris1",
+  "jenis": "sk_baharu",
+  "medan": "lengkung_baris1_pct",
+  "kelas": "lengkung",
+  "dari": "tiada",
+  "ke": "SK13 v1.0 (1 Dis 2026) dalam 5b v1.7",
+  "imej": [
+   "v13-k55r-lk/moss/K55r_s42",
+   "v13-k55r-lk/moss/K55r_s7",
+   "v13-k55r-lk/moss/K55r_s123",
+   "v13-k55r-lk/ernie/K55r_s42",
+   "v13-k55r-lk/ernie/K55r_s7",
+   "v13-k55r-lk/ernie/K55r_s123",
+   "v13-k55r-lk/klein3/K55r_s42",
+   "v13-k55r-lk/klein3/K55r_s7",
+   "v13-k55r-lk/klein3/K55r_s123"
+  ],
+  "keputusan": "menang",
+  "tarikh": "2026-12-01",
+  "nota": "SK baharu atas keputusan pengguna 1 Dis 2026: baris pertama dilenturkan ke lengkung rujukan (IMG_5775 SUCCESS 6.74% lebar baris). Hanya piksel baris pertama dianjak; baris lain tidak disentuh.",
+  "bukti": "9 imej v13-k55r-lk (seed sama): lengkung baris 1 sebelum 1.17-4.82, selepas 5.81-6.35 (sasaran 6.74, had 1.0; ukuran sebelum ricih SK01). 5b lulus 9/9; ejaan tidak berubah; tepi strok ERNIE 9.4-19.7 -> 10.1-17.1 (tong sama). Semakan mata pada helaian, bukti lemah. Tirus tidak dibuat."
+ },
+ {
+  "sk": "SK09",
+  "ubahan": "lebar_huruf_tinggi_garis",
+  "jenis": "baiki",
+  "medan": "lebar_setiap_huruf",
+  "kelas": "ukur",
+  "dari": "SK09 v1.6",
+  "ke": "SK09 v1.7",
+  "imej": [
+   "upload/IMG_5775"
+  ],
+  "keputusan": "menang",
+  "tarikh": "2026-12-01",
+  "nota": "Lebar setiap huruf dibahagi tinggi huruf garis (cara huruf, bukan label), bukan tinggi kotak kata yang membesar bila kata naik / melengkung.",
+  "bukti": "IMG_5775: SUCCESS 0.38 -> 0.52, END 0.70 -> 0.67, WHERE (label) kekal 0.59. Imej jana STRONG (cara sama) 0.46-0.66: tiada beza lebar yang jelas dengan SUCCESS. Ubahan tirus dicuba dan KALAH (ujian jawapan diketahui 288 -> 280 / 288; lengkung + ricih memberi tirus palsu), dipulangkan."
  }
 ]

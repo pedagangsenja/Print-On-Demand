@@ -1,54 +1,54 @@
 {
- "nota": "Ujian lengkung K55r (SATU ubahan atas keputusan pengguna 30 Nov 2026): frasa kamus LK + TR bagi baris pertama ditambah ke blok.hierarki; seed sama dengan v13-k55r (42, 7, 123), MOSS + ERNIE + FLUX 3 Image Klein, CPU. QC A = mata Claude (bukti lemah) + ukuran tepi atas baris pertama (lengkung = tengah lebih tinggi daripada hujung, % lebar baris; skrip ad hoc, bukti lemah). Lengkung: v13-k55r -1.0 hingga -1.5 (lurus) pada 9/9; v13-k55r-lk +1.0 hingga +4.8 (melengkung) pada 9/9; rujukan IMG_5775 +6.9. Tirus (mengecil ke kanan) TIDAK muncul pada mana-mana imej. QC A lulus 8/9 (dahulu 7/9). Keputusan: frasa LK dikekalkan (menang); TR kekal 'belum'.",
+ "nota": "Ujian lengkung K55r (SATU ubahan atas keputusan pengguna 30 Nov 2026): frasa kamus LK + TR bagi baris pertama ditambah ke blok.hierarki; seed sama dengan v13-k55r (42, 7, 123), MOSS + ERNIE + FLUX 3 Image Klein, CPU. QC A = mata Claude (bukti lemah) + ukuran tepi atas baris pertama (lengkung = tengah lebih tinggi daripada hujung, % lebar baris; skrip ad hoc, bukti lemah). Lengkung: v13-k55r -1.0 hingga -1.5 (lurus) pada 9/9; v13-k55r-lk +1.0 hingga +4.8 (melengkung) pada 9/9; rujukan IMG_5775 +6.9. Tirus (mengecil ke kanan) TIDAK muncul pada mana-mana imej. QC A lulus 8/9 (dahulu 7/9). Keputusan: frasa LK dikekalkan (menang); TR kekal 'belum'. Kemas kini 1 Dis 2026: 5b v1.7 dengan SK13 (lengkung baris pertama) dijalankan semula pada 9 imej mentah yang sama: lengkung STRONG 1.2-4.8 -> 5.8-6.4 (rujukan 6.7); kini jelas melengkung dan naik ke kanan seperti SUCCESS. QC A mata kekal 8/9 (ERNIE s7 gagal: teks lebih 'UIP').",
  "v13-k55r-lk": {
   "moss": {
    "K55r_s42": [
     true,
-    "Ejaan betul; STRONG melengkung ke atas (+3.2); label dan percikan ada.",
+    "Ejaan betul; STRONG (sebelum SK13) melengkung ke atas (+3.2); label dan percikan ada. Selepas SK13: lengkung hampir rujukan.",
     ""
    ],
    "K55r_s7": [
     true,
-    "Ejaan betul; STRONG melengkung (+4.8); UP sangat tebal.",
+    "Ejaan betul; STRONG (sebelum SK13) melengkung (+4.8); UP sangat tebal. Selepas SK13: lengkung hampir rujukan.",
     ""
    ],
    "K55r_s123": [
     true,
-    "Ejaan betul; STRONG melengkung (+4.6); garis kecil di atas Minds.",
+    "Ejaan betul; STRONG (sebelum SK13) melengkung (+4.6); garis kecil di atas Minds. Selepas SK13: lengkung hampir rujukan.",
     ""
    ]
   },
   "ernie": {
    "K55r_s42": [
     true,
-    "Ejaan betul; STRONG melengkung sedikit (+1.0); bintang kilau ganti garis percikan.",
+    "Ejaan betul; STRONG (sebelum SK13) melengkung sedikit (+1.0); bintang kilau ganti garis percikan. Selepas SK13: lengkung hampir rujukan.",
     ""
    ],
    "K55r_s7": [
     false,
-    "Teks lebih 'UIP' dalam label tambahan; tepi skrip berus kering kasar.",
+    "Teks lebih 'UIP' dalam label tambahan; tepi skrip berus kering kasar. Selepas SK13: lengkung hampir rujukan.",
     ""
    ],
    "K55r_s123": [
     true,
-    "Ejaan betul; STRONG melengkung (+4.2); tepi licin; NEVER tanpa label, bintang kilau.",
+    "Ejaan betul; STRONG (sebelum SK13) melengkung (+4.2); tepi licin; NEVER tanpa label, bintang kilau. Selepas SK13: lengkung hampir rujukan.",
     ""
    ]
   },
   "klein3": {
    "K55r_s42": [
     true,
-    "Ejaan betul; STRONG melengkung (+2.6); tekstur bijian halus pada huruf.",
+    "Ejaan betul; STRONG (sebelum SK13) melengkung (+2.6); tekstur bijian halus pada huruf. Selepas SK13: lengkung hampir rujukan.",
     ""
    ],
    "K55r_s7": [
     true,
-    "Ejaan betul; STRONG melengkung (+2.1); bintang kecil di sisi label.",
+    "Ejaan betul; STRONG (sebelum SK13) melengkung (+2.1); bintang kecil di sisi label. Selepas SK13: lengkung hampir rujukan.",
     ""
    ],
    "K55r_s123": [
     true,
-    "Ejaan betul; STRONG melengkung (+2.5); tekstur bijian halus.",
+    "Ejaan betul; STRONG (sebelum SK13) melengkung (+2.5); tekstur bijian halus. Selepas SK13: lengkung hampir rujukan.",
     ""
    ]
   }
