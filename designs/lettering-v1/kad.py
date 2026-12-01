@@ -146,6 +146,13 @@ AYAT = {
     # Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
     "I": dict(nama="pendek", laluan=1, ayat="Joy Is Now!",
               baris=[("Joy", "utama"), ("Is", "penyambung"), ("Now!", "utama")]),
+    # 1 Dis 2026: Design v1.3 pada K62 (lencana bulat: sans sempit melengkung atas + bawah, skrip berus di tengah; upload
+    # IMG_5846), ayat dipilih Claude atas arahan pengguna ("kamu sendiri tentukan"). Bentuk sama dengan rujukan: baris atas
+    # melengkung / skrip kecil / skrip besar / hashtag melengkung bawah; kata utama 5 huruf supaya ejaan mudah dijaga.
+    # Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
+    "l": dict(nama="sederhana", laluan=2, ayat="Every Shift & Every Day Caring with Heart #CARE TEAM",
+              baris=[("EVERY SHIFT & EVERY DAY", "sokongan"), ("Caring with", "penyambung"), ("Heart", "utama"),
+                     ("#CARE TEAM", "sokongan")]),
 }
 
 # Langkah 1: Kad Gaya. huruf[peranan] = (kes, frasa bentuk huruf, nama warna untuk prompt)

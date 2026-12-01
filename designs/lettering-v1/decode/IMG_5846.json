@@ -1,0 +1,1038 @@
+{
+ "versi": "SK09 v1.6",
+ "fail": "IMG_5846.jpeg",
+ "sha1": "89b649e0a019",
+ "tarikh": "2026-12-01",
+ "sumber_medan": "diukur skrip (kecuali kumpulan 'mata' = mata Claude)",
+ "kanvas": {
+  "w": 1200,
+  "h": 1200,
+  "nisbah": 1.0
+ },
+ "amaran": [
+  "lettering bertaut: medan 'baris' hanya anggaran; guna kumpulan 'seluruh' dan medan 'mata'"
+ ],
+ "susunan": {
+  "condong_darjah": 0.0,
+  "jenis_condong": "tiada",
+  "strok_tegak_asal_darjah": null,
+  "kotak_blok": [
+   38,
+   43,
+   1128,
+   1149
+  ],
+  "tepi_pct": {
+   "kiri": 3.2,
+   "kanan": 6.0,
+   "atas": 3.6,
+   "bawah": 4.2
+  },
+  "tepi_min_pct": 3.2,
+  "pusat_dx_pct": -1.4,
+  "pusat_dy_pct": -0.3,
+  "nisbah_blok": 0.986,
+  "liputan_dakwat_pct": 11.6,
+  "isian_blok_pct": 13.9,
+  "jenis_susunan": "lettering bertaut",
+  "bil_baris": 7,
+  "penjajaran": "tengah",
+  "serakan_penjajaran_pct": 25.8,
+  "sela_baris_pct": [
+   0.0,
+   3.4,
+   0.0,
+   0.0,
+   3.7,
+   8.0
+  ],
+  "hierarki_nisbah": 10.83,
+  "baris_tertinggi": 5,
+  "ambang_dakwat": 28.5
+ },
+ "seluruh": {
+  "tebal_strok_px": 16.8,
+  "kontras_strok": 4.67,
+  "strok_nipis_pct": 20.6,
+  "condong_huruf_darjah": 7.5,
+  "komponen": 76,
+  "komponen_kecil": 3,
+  "kongsi_komponen_terbesar": 0.31,
+  "gelung": 36,
+  "bentuk_blok": "tidak sekata",
+  "hull_per_kotak": 0.7,
+  "kepadatan_blok_pct": 20.0,
+  "tepi_kasar_pct": 6.0,
+  "bil_huruf": 51,
+  "indeks_tebal": 0.293,
+  "gelung_setiap_huruf": 0.71
+ },
+ "kata": [
+  {
+   "teks": "TODAY, TOMORROW & ALWAYS",
+   "peranan": "sokongan",
+   "kelas_mata": "sans pekat",
+   "kotak": [
+    15,
+    13,
+    84,
+    37
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "melengkung ke bawah",
+    "condong": "putar",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "putusan": {
+    "arah": "mendatar",
+    "garis_dasar": "melengkung ke bawah",
+    "saiz": "sama",
+    "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): teks atas mengikut lengkung bulatan (tengah paling tinggi, dua hujung turun sama rata); skrip mengukur satu garis lurus pada lengkung panjang, jadi arah / tirus terkeliru. Saiz huruf sama di sepanjang lengkung (lihat upload)."
+   },
+   "tinggi_pct": 25.9,
+   "tinggi_px": 286,
+   "lebar_px": 820,
+   "indeks_tebal": 0.462,
+   "tebal_strok_pct": 7.0,
+   "kontras_strok": 1.28,
+   "condong_huruf_darjah": 7.5,
+   "condong_asal_darjah": 42.0,
+   "bersambung": true,
+   "lebar_setiap_huruf": 0.15,
+   "tepi_kasar_pct": 15.9,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "huruf",
+    "n_titik": 22,
+    "tinggi_huruf_px": 93.9,
+    "sudut_dasar_darjah": -9.3,
+    "lengkung_dasar_pct": 1.0,
+    "sisa_lurus_pct": 0.2,
+    "sisa_lengkung_pct": 0.2,
+    "garis_dasar": "tidak sekata",
+    "sudut_atas_darjah": -14.6,
+    "lengkung_atas_pct": -0.2,
+    "garis_atas": "tidak sekata",
+    "sudut_tengah_darjah": -11.9,
+    "tirus_pct": -84.2,
+    "saiz_huruf": "mengecil ke kanan",
+    "keyakinan": "sederhana",
+    "sebab": "3 titik sahaja: lengkung tidak boleh dibezakan daripada hingar",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "tidak pasti (huruf condong)"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "melengkung ke bawah",
+    "condong": "putar",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "Making a",
+   "peranan": "penyambung",
+   "kelas_mata": "skrip berus",
+   "kotak": [
+    33,
+    30,
+    72,
+    47
+   ],
+   "borang_mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "tidak sekata",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "tinggi_pct": 15.6,
+   "tinggi_px": 173,
+   "lebar_px": 468,
+   "indeks_tebal": 0.297,
+   "tebal_strok_pct": 9.2,
+   "kontras_strok": 2.07,
+   "condong_huruf_darjah": 12.5,
+   "condong_asal_darjah": 8.0,
+   "bersambung": true,
+   "lebar_setiap_huruf": 0.39,
+   "tepi_kasar_pct": 5.4,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "unjuran",
+    "n_titik": 0,
+    "tinggi_huruf_px": 111.8,
+    "sudut_dasar_darjah": 3.3,
+    "sudut_tengah_darjah": 3.3,
+    "lengkung_dasar_pct": -1.6,
+    "garis_dasar": "lurus",
+    "keyakinan": "rendah",
+    "sebab": "kata bersambung: huruf tidak dapat diasingkan (cara unjuran)",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "tidak pasti (huruf condong)"
+   },
+   "garis_akhir": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "tidak sekata",
+    "condong": null,
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "Difference",
+   "peranan": "utama",
+   "kelas_mata": "skrip berus",
+   "kotak": [
+    17,
+    45,
+    84,
+    71
+   ],
+   "borang_mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "tidak sekata",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "tinggi_pct": 28.2,
+   "tinggi_px": 312,
+   "lebar_px": 804,
+   "indeks_tebal": 0.372,
+   "tebal_strok_pct": 10.3,
+   "kontras_strok": 2.05,
+   "condong_huruf_darjah": 1.5,
+   "condong_asal_darjah": 5.5,
+   "bersambung": true,
+   "lebar_setiap_huruf": 0.26,
+   "tepi_kasar_pct": 6.1,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "unjuran",
+    "n_titik": 0,
+    "tinggi_huruf_px": 222.6,
+    "sudut_dasar_darjah": 8.5,
+    "sudut_tengah_darjah": 8.5,
+    "lengkung_dasar_pct": 8.6,
+    "garis_dasar": "melengkung ke atas",
+    "keyakinan": "rendah",
+    "sebab": "kata bersambung: huruf tidak dapat diasingkan (cara unjuran)",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "tidak pasti (huruf condong)"
+   },
+   "garis_akhir": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "tidak sekata",
+    "condong": null,
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "#HEALTHCARE SQUAD",
+   "peranan": "sokongan",
+   "kelas_mata": "sans pekat",
+   "kotak": [
+    20,
+    70,
+    80,
+    92
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "melengkung ke atas",
+    "condong": "putar",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "putusan": {
+    "garis_dasar": "melengkung ke atas",
+    "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): teks bawah mengikut lengkung bulatan (tengah paling rendah, hujung naik): ikut skrip; mata asal tersalah konvensyen."
+   },
+   "tinggi_pct": 17.7,
+   "tinggi_px": 196,
+   "lebar_px": 658,
+   "indeks_tebal": 0.301,
+   "tebal_strok_pct": 6.1,
+   "kontras_strok": 1.2,
+   "condong_huruf_darjah": -34.5,
+   "condong_asal_darjah": 38.0,
+   "bersambung": true,
+   "lebar_setiap_huruf": 0.22,
+   "tepi_kasar_pct": 5.4,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "huruf",
+    "n_titik": 18,
+    "tinggi_huruf_px": 67.0,
+    "sudut_dasar_darjah": 4.8,
+    "lengkung_dasar_pct": 6.1,
+    "sisa_lurus_pct": 5.2,
+    "sisa_lengkung_pct": 0.0,
+    "garis_dasar": "melengkung ke atas",
+    "sudut_atas_darjah": 4.2,
+    "lengkung_atas_pct": -2.2,
+    "garis_atas": "tidak sekata",
+    "sudut_tengah_darjah": 4.5,
+    "tirus_pct": -13.4,
+    "saiz_huruf": "mengecil ke kanan",
+    "keyakinan": "sederhana",
+    "sebab": "3 titik sahaja: lengkung tidak boleh dibezakan daripada hingar",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "tidak pasti (huruf condong)"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "melengkung ke atas",
+    "condong": "putar",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  }
+ ],
+ "kata_sumber": "kotak mata Claude",
+ "baris": [
+  {
+   "n": 1,
+   "atas_pct": 0.0,
+   "tinggi_pct": 4.8,
+   "jalur_tinggi_pct": 4.8,
+   "warna_teks": "#919191",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    0.0,
+    18.7
+   ],
+   "tinggi_px": 53,
+   "lebar_px": 204,
+   "ukuran_kasar": false,
+   "lebar_pct": 18.7,
+   "tebal_strok_pct": 11.3,
+   "kontras_strok": 3.67,
+   "isian_pct": 45.5,
+   "condong_huruf_darjah": 0.0,
+   "komponen": 9,
+   "komponen_besar": 2,
+   "bersambung": true,
+   "nisbah_lebar_huruf": null,
+   "beza_tinggi_huruf": 0.377,
+   "huruf": "huruf campur (tinggi tidak seragam)",
+   "tepi_kasar_pct": 3.4,
+   "pecah_pct": 1.2,
+   "kelas_anggaran": "skrip / tulisan sambung",
+   "peranan_saiz": "kecil"
+  },
+  {
+   "n": 2,
+   "atas_pct": 4.8,
+   "tinggi_pct": 2.4,
+   "jalur_tinggi_pct": 2.4,
+   "warna_teks": "#919191",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    2.7,
+    20.2
+   ],
+   "tinggi_px": 26,
+   "lebar_px": 191,
+   "ukuran_kasar": true,
+   "lebar_pct": 17.5,
+   "tebal_strok_pct": 23.1,
+   "kontras_strok": 1.67,
+   "isian_pct": 43.2,
+   "condong_huruf_darjah": 0.0,
+   "komponen": 7,
+   "komponen_besar": 7,
+   "bersambung": false,
+   "nisbah_lebar_huruf": 0.92,
+   "beza_tinggi_huruf": 0.043,
+   "huruf": "HURUF BESAR (tinggi seragam)",
+   "tepi_kasar_pct": 1.8,
+   "pecah_pct": 1.3,
+   "kelas_anggaran": "blok pekat",
+   "peranan_saiz": "kecil"
+  },
+  {
+   "n": 3,
+   "atas_pct": 10.6,
+   "tinggi_pct": 9.5,
+   "jalur_tinggi_pct": 9.5,
+   "warna_teks": "#fafafa",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    24.7,
+    75.5
+   ],
+   "tinggi_px": 105,
+   "lebar_px": 554,
+   "ukuran_kasar": false,
+   "lebar_pct": 50.8,
+   "tebal_strok_pct": 10.3,
+   "kontras_strok": 1.2,
+   "isian_pct": 25.6,
+   "condong_huruf_darjah": 0.0,
+   "komponen": 11,
+   "komponen_besar": 9,
+   "bersambung": false,
+   "nisbah_lebar_huruf": 0.74,
+   "beza_tinggi_huruf": 0.113,
+   "huruf": "huruf campur (tinggi tidak seragam)",
+   "tepi_kasar_pct": 4.2,
+   "pecah_pct": 1.2,
+   "kelas_anggaran": "blok sederhana",
+   "peranan_saiz": "kecil"
+  },
+  {
+   "n": 4,
+   "atas_pct": 20.1,
+   "tinggi_pct": 21.9,
+   "jalur_tinggi_pct": 21.9,
+   "warna_teks": "#fafafa",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    13.3,
+    88.5
+   ],
+   "tinggi_px": 242,
+   "lebar_px": 820,
+   "ukuran_kasar": false,
+   "lebar_pct": 75.2,
+   "tebal_strok_pct": 4.5,
+   "kontras_strok": 1.6,
+   "isian_pct": 18.5,
+   "condong_huruf_darjah": 20.0,
+   "komponen": 21,
+   "komponen_besar": 2,
+   "bersambung": true,
+   "nisbah_lebar_huruf": null,
+   "beza_tinggi_huruf": 0.066,
+   "huruf": "HURUF BESAR (tinggi seragam)",
+   "tepi_kasar_pct": 10.1,
+   "pecah_pct": 5.7,
+   "kelas_anggaran": "skrip / tulisan sambung",
+   "peranan_saiz": "utama"
+  },
+  {
+   "n": 5,
+   "atas_pct": 42.0,
+   "tinggi_pct": 26.0,
+   "jalur_tinggi_pct": 26.0,
+   "warna_teks": "#fafafa",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    8.1,
+    94.6
+   ],
+   "tinggi_px": 288,
+   "lebar_px": 943,
+   "ukuran_kasar": false,
+   "lebar_pct": 86.5,
+   "tebal_strok_pct": 8.3,
+   "kontras_strok": 2.22,
+   "isian_pct": 30.6,
+   "condong_huruf_darjah": 5.0,
+   "komponen": 11,
+   "komponen_besar": 2,
+   "bersambung": true,
+   "nisbah_lebar_huruf": null,
+   "beza_tinggi_huruf": 0.025,
+   "huruf": "HURUF BESAR (tinggi seragam)",
+   "tepi_kasar_pct": 5.4,
+   "pecah_pct": 2.4,
+   "kelas_anggaran": "skrip / tulisan sambung",
+   "peranan_saiz": "utama"
+  },
+  {
+   "n": 6,
+   "atas_pct": 71.7,
+   "tinggi_pct": 17.8,
+   "jalur_tinggi_pct": 17.8,
+   "warna_teks": "#fafafa",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    21.6,
+    81.9
+   ],
+   "tinggi_px": 197,
+   "lebar_px": 658,
+   "ukuran_kasar": false,
+   "lebar_pct": 60.4,
+   "tebal_strok_pct": 5.5,
+   "kontras_strok": 1.2,
+   "isian_pct": 18.4,
+   "condong_huruf_darjah": 37.5,
+   "komponen": 19,
+   "komponen_besar": 0,
+   "bersambung": true,
+   "nisbah_lebar_huruf": null,
+   "beza_tinggi_huruf": null,
+   "huruf": "tidak pasti",
+   "tepi_kasar_pct": 5.2,
+   "pecah_pct": 2.7,
+   "kelas_anggaran": "skrip / tulisan sambung",
+   "peranan_saiz": "utama"
+  },
+  {
+   "n": 7,
+   "atas_pct": 97.5,
+   "tinggi_pct": 2.5,
+   "jalur_tinggi_pct": 2.5,
+   "warna_teks": "#919191",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    81.7,
+    100.0
+   ],
+   "tinggi_px": 28,
+   "lebar_px": 199,
+   "ukuran_kasar": true,
+   "lebar_pct": 18.3,
+   "tebal_strok_pct": 10.0,
+   "kontras_strok": 1.43,
+   "isian_pct": 24.7,
+   "condong_huruf_darjah": 0.0,
+   "komponen": 7,
+   "komponen_besar": 7,
+   "bersambung": false,
+   "nisbah_lebar_huruf": 0.79,
+   "beza_tinggi_huruf": 0.0,
+   "huruf": "HURUF BESAR (tinggi seragam)",
+   "tepi_kasar_pct": 3.0,
+   "pecah_pct": 7.0,
+   "kelas_anggaran": "blok sederhana",
+   "peranan_saiz": "kecil"
+  }
+ ],
+ "elemen": [],
+ "warna": {
+  "latar": "#000000",
+  "bil_dakwat": 1,
+  "dakwat": [
+   {
+    "hex": "#fafafa",
+    "kongsi_pct": 10.8,
+    "peranan": "teks",
+    "ton": 2
+   }
+  ],
+  "palet": [
+   {
+    "hex": "#000000",
+    "kongsi_pct": 87.9,
+    "peranan": "latar",
+    "beza_dari_latar": 0.1
+   },
+   {
+    "hex": "#fafafa",
+    "kongsi_pct": 10.0,
+    "peranan": "teks",
+    "beza_dari_latar": 98.3
+   },
+   {
+    "hex": "#919191",
+    "kongsi_pct": 0.8,
+    "peranan": "teks",
+    "beza_dari_latar": 60.0
+   },
+   {
+    "hex": "#2d2d2d",
+    "kongsi_pct": 0.4,
+    "peranan": "ton latar (bayang atau tekstur latar)",
+    "beza_dari_latar": 18.7
+   },
+   {
+    "hex": "#cacaca",
+    "kongsi_pct": 0.4,
+    "peranan": "peralihan tepi (antialias)",
+    "beza_dari_latar": 81.2
+   },
+   {
+    "hex": "#5c5c5c",
+    "kongsi_pct": 0.4,
+    "peranan": "peralihan tepi (antialias)",
+    "beza_dari_latar": 39.0
+   }
+  ]
+ },
+ "tekstur": {
+  "latar_sd": 0.08,
+  "latar": "rata",
+  "dakwat_sd": 6.03,
+  "dakwat": "kasar / grunge",
+  "huruf_pecah_pct": 3.6,
+  "bayang_lembut_pct": 0.0
+ },
+ "mata": {
+  "nama_gaya": "Lencana bulat: sans sempit melengkung atas + bawah, skrip berus besar di tengah, bintang kilau dan hati",
+  "teks_rujukan": [
+   "TODAY, TOMORROW & ALWAYS",
+   "Making a",
+   "Difference",
+   "#HEALTHCARE SQUAD"
+  ],
+  "kelas_huruf": "baris atas dan bawah sans pekat sempit huruf besar mengikut lengkung bulatan; tengah skrip berus kontras sederhana, kata utama sangat besar, kata sambung skrip kecil",
+  "susunan": "lencana bulat: teks atas melengkung ke atas, teks bawah melengkung ke bawah, dua baris skrip di tengah; blok tengah sedikit naik ke kanan",
+  "hiasan": [
+   "bintang kilau empat bucu kecil bertabur di sekeliling skrip",
+   "dua hati kecil di bawah kanan kata utama"
+  ],
+  "jangan_salin": [
+   "ayat asal",
+   "susun atur tepat",
+   "logo / nama kedai di bucu kiri atas",
+   "teks 'SVG & PNG' di bucu kanan bawah"
+  ],
+  "nota": "Gambar 1200 x 1200 piksel, putih atas hitam. Rujukan gaya sahaja; design orang lain.",
+  "kata": [
+   {
+    "teks": "TODAY, TOMORROW & ALWAYS",
+    "kotak": [
+     15,
+     13,
+     84,
+     37
+    ],
+    "peranan": "sokongan",
+    "kelas": "sans pekat",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "melengkung ke bawah",
+     "condong": "putar",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SP",
+     "tambahan": []
+    },
+    "putusan": {
+     "arah": "mendatar",
+     "garis_dasar": "melengkung ke bawah",
+     "saiz": "sama",
+     "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): teks atas mengikut lengkung bulatan (tengah paling tinggi, dua hujung turun sama rata); skrip mengukur satu garis lurus pada lengkung panjang, jadi arah / tirus terkeliru. Saiz huruf sama di sepanjang lengkung (lihat upload)."
+    }
+   },
+   {
+    "teks": "Making a",
+    "kotak": [
+     33,
+     30,
+     72,
+     47
+    ],
+    "peranan": "penyambung",
+    "kelas": "skrip berus",
+    "mata": {
+     "arah": "naik ke kanan",
+     "garis_dasar": "tidak sekata",
+     "condong": "tidak pasti",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SKR",
+     "tambahan": []
+    }
+   },
+   {
+    "teks": "Difference",
+    "kotak": [
+     17,
+     45,
+     84,
+     71
+    ],
+    "peranan": "utama",
+    "kelas": "skrip berus",
+    "mata": {
+     "arah": "naik ke kanan",
+     "garis_dasar": "tidak sekata",
+     "condong": "tidak pasti",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SKR",
+     "tambahan": []
+    }
+   },
+   {
+    "teks": "#HEALTHCARE SQUAD",
+    "kotak": [
+     20,
+     70,
+     80,
+     92
+    ],
+    "peranan": "sokongan",
+    "kelas": "sans pekat",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "melengkung ke atas",
+     "condong": "putar",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SP",
+     "tambahan": []
+    },
+    "putusan": {
+     "garis_dasar": "melengkung ke atas",
+     "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): teks bawah mengikut lengkung bulatan (tengah paling rendah, hujung naik): ikut skrip; mata asal tersalah konvensyen."
+    }
+   }
+  ],
+  "borang_mata": "Borang mata diisi Claude 1 Dis 2026 SEBELUM decode (semakan bebas).",
+  "resipi": {
+   "susunan": "LN",
+   "hiasan": [
+    {
+     "kod": "BTG",
+     "pada": "sekeliling"
+    },
+    {
+     "kod": "HTI",
+     "pada": "bawah"
+    }
+   ],
+   "ikon": [],
+   "kesan": [
+    "RATA"
+   ],
+   "warna": "W1",
+   "_sumber": "Resipi diisi Claude dengan mata, 1 Dis 2026 (kod: kamus.py)."
+  },
+  "blok_mata": {
+   "hiasan_kotak": [
+    {
+     "pada": "bawah",
+     "nama": "block",
+     "frasa": "small white hearts of different sizes scattered on both sides of the block",
+     "ayat": "One small white hearts of different sizes scattered on both sides of the block underlines the last line",
+     "kod": "HTI"
+    }
+   ],
+   "hiasan": "One small white hearts of different sizes scattered on both sides of the block underlines the last line."
+  },
+  "sumber": "mata Claude",
+  "diterbitkan_daripada_resipi": [
+   "hiasan bawah = small white hearts of different sizes scattered on both sides of the block"
+  ]
+ },
+ "semakan": {
+  "versi": "SK09 v1.6",
+  "padan": 5,
+  "hampir_ambang": 2,
+  "canggah": 0,
+  "mata_sahaja": 10,
+  "belum_isi": 0,
+  "diputuskan": 3,
+  "butir": [
+   {
+    "n": 1,
+    "kata": "TODAY, TOMORROW & ALWAYS",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "turun ke kanan",
+    "status": "diputuskan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 1,
+    "kata": "TODAY, TOMORROW & ALWAYS",
+    "medan": "garis_dasar",
+    "mata": "melengkung ke bawah",
+    "skrip": "tidak sekata",
+    "status": "diputuskan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "melengkung ke bawah"
+   },
+   {
+    "n": 1,
+    "kata": "TODAY, TOMORROW & ALWAYS",
+    "medan": "condong",
+    "mata": "putar",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "putar"
+   },
+   {
+    "n": 1,
+    "kata": "TODAY, TOMORROW & ALWAYS",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": "mengecil ke kanan",
+    "status": "diputuskan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 1,
+    "kata": "TODAY, TOMORROW & ALWAYS",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 2,
+    "kata": "Making a",
+    "medan": "arah",
+    "mata": "naik ke kanan",
+    "skrip": "naik ke kanan",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "naik ke kanan"
+   },
+   {
+    "n": 2,
+    "kata": "Making a",
+    "medan": "garis_dasar",
+    "mata": "tidak sekata",
+    "skrip": "lurus",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tidak sekata"
+   },
+   {
+    "n": 2,
+    "kata": "Making a",
+    "medan": "condong",
+    "mata": "tidak pasti",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": null
+   },
+   {
+    "n": 2,
+    "kata": "Making a",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 2,
+    "kata": "Making a",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 3,
+    "kata": "Difference",
+    "medan": "arah",
+    "mata": "naik ke kanan",
+    "skrip": "naik ke kanan",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "naik ke kanan"
+   },
+   {
+    "n": 3,
+    "kata": "Difference",
+    "medan": "garis_dasar",
+    "mata": "tidak sekata",
+    "skrip": "melengkung ke atas",
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tidak sekata"
+   },
+   {
+    "n": 3,
+    "kata": "Difference",
+    "medan": "condong",
+    "mata": "tidak pasti",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": null
+   },
+   {
+    "n": 3,
+    "kata": "Difference",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "rendah",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 3,
+    "kata": "Difference",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "rendah",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 4,
+    "kata": "#HEALTHCARE SQUAD",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "naik ke kanan",
+    "status": "padan (hampir ambang)",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 4,
+    "kata": "#HEALTHCARE SQUAD",
+    "medan": "garis_dasar",
+    "mata": "melengkung ke atas",
+    "skrip": "melengkung ke atas",
+    "status": "padan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "melengkung ke atas"
+   },
+   {
+    "n": 4,
+    "kata": "#HEALTHCARE SQUAD",
+    "medan": "condong",
+    "mata": "putar",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "putar"
+   },
+   {
+    "n": 4,
+    "kata": "#HEALTHCARE SQUAD",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": "mengecil ke kanan",
+    "status": "padan (hampir ambang)",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 4,
+    "kata": "#HEALTHCARE SQUAD",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "tidak"
+   }
+  ],
+  "nota": "Kad tidak boleh diluluskan selagi ada CANGGAH atau 'mata belum isi' (enjin.py lulus)."
+ },
+ "boleh_tiru": {
+  "versi": "kamus v1.2",
+  "ringkas": {
+   "moss": {
+    "boleh": 6,
+    "anggaran": 0,
+    "tidak": 5,
+    "jumlah": 11
+   },
+   "ernie": {
+    "boleh": 7,
+    "anggaran": 0,
+    "tidak": 4,
+    "jumlah": 11
+   },
+   "klein3": {
+    "boleh": 7,
+    "anggaran": 0,
+    "tidak": 4,
+    "jumlah": 11
+   }
+  },
+  "tidak": [
+   {
+    "kod": "LN",
+    "nama": "lencana / perisai / bulatan",
+    "pada": [],
+    "status": {
+     "moss": "luar skop",
+     "ernie": "luar skop",
+     "klein3": "luar skop"
+    }
+   },
+   {
+    "kod": "LKB",
+    "nama": "melengkung ke bawah",
+    "pada": [
+     "TODAY, TOMORROW & ALWAYS"
+    ],
+    "status": {
+     "moss": "belum",
+     "ernie": "belum",
+     "klein3": "belum"
+    }
+   },
+   {
+    "kod": "TS",
+    "nama": "garis dasar tidak sekata (melantun)",
+    "pada": [
+     "Making a",
+     "Difference"
+    ],
+    "status": {
+     "moss": "lemah",
+     "ernie": "teruji",
+     "klein3": "teruji"
+    }
+   },
+   {
+    "kod": "LK",
+    "nama": "melengkung ke atas",
+    "pada": [
+     "#HEALTHCARE SQUAD"
+    ],
+    "status": {
+     "moss": "belum",
+     "ernie": "belum",
+     "klein3": "belum"
+    }
+   },
+   {
+    "kod": "BTG",
+    "nama": "bintang kecil",
+    "pada": [
+     "sekeliling"
+    ],
+    "status": {
+     "moss": "belum",
+     "ernie": "belum",
+     "klein3": "belum"
+    }
+   }
+  ]
+ },
+ "resipi_ralat": []
+}

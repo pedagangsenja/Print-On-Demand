@@ -1,0 +1,142 @@
+{
+ "nama_gaya": "Lencana bulat: sans sempit melengkung atas + bawah, skrip berus besar di tengah, bintang kilau dan hati",
+ "teks_rujukan": [
+  "TODAY, TOMORROW & ALWAYS",
+  "Making a",
+  "Difference",
+  "#HEALTHCARE SQUAD"
+ ],
+ "kelas_huruf": "baris atas dan bawah sans pekat sempit huruf besar mengikut lengkung bulatan; tengah skrip berus kontras sederhana, kata utama sangat besar, kata sambung skrip kecil",
+ "susunan": "lencana bulat: teks atas melengkung ke atas, teks bawah melengkung ke bawah, dua baris skrip di tengah; blok tengah sedikit naik ke kanan",
+ "hiasan": [
+  "bintang kilau empat bucu kecil bertabur di sekeliling skrip",
+  "dua hati kecil di bawah kanan kata utama"
+ ],
+ "jangan_salin": [
+  "ayat asal",
+  "susun atur tepat",
+  "logo / nama kedai di bucu kiri atas",
+  "teks 'SVG & PNG' di bucu kanan bawah"
+ ],
+ "nota": "Gambar 1200 x 1200 piksel, putih atas hitam. Rujukan gaya sahaja; design orang lain.",
+ "kata": [
+  {
+   "teks": "TODAY, TOMORROW & ALWAYS",
+   "kotak": [
+    15,
+    13,
+    84,
+    37
+   ],
+   "peranan": "sokongan",
+   "kelas": "sans pekat",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "melengkung ke bawah",
+    "condong": "putar",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": []
+   },
+   "putusan": {
+    "arah": "mendatar",
+    "garis_dasar": "melengkung ke bawah",
+    "saiz": "sama",
+    "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): teks atas mengikut lengkung bulatan (tengah paling tinggi, dua hujung turun sama rata); skrip mengukur satu garis lurus pada lengkung panjang, jadi arah / tirus terkeliru. Saiz huruf sama di sepanjang lengkung (lihat upload)."
+   }
+  },
+  {
+   "teks": "Making a",
+   "kotak": [
+    33,
+    30,
+    72,
+    47
+   ],
+   "peranan": "penyambung",
+   "kelas": "skrip berus",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "tidak sekata",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKR",
+    "tambahan": []
+   }
+  },
+  {
+   "teks": "Difference",
+   "kotak": [
+    17,
+    45,
+    84,
+    71
+   ],
+   "peranan": "utama",
+   "kelas": "skrip berus",
+   "mata": {
+    "arah": "naik ke kanan",
+    "garis_dasar": "tidak sekata",
+    "condong": "tidak pasti",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SKR",
+    "tambahan": []
+   }
+  },
+  {
+   "teks": "#HEALTHCARE SQUAD",
+   "kotak": [
+    20,
+    70,
+    80,
+    92
+   ],
+   "peranan": "sokongan",
+   "kelas": "sans pekat",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "melengkung ke atas",
+    "condong": "putar",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": []
+   },
+   "putusan": {
+    "garis_dasar": "melengkung ke atas",
+    "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): teks bawah mengikut lengkung bulatan (tengah paling rendah, hujung naik): ikut skrip; mata asal tersalah konvensyen."
+   }
+  }
+ ],
+ "borang_mata": "Borang mata diisi Claude 1 Dis 2026 SEBELUM decode (semakan bebas).",
+ "resipi": {
+  "susunan": "LN",
+  "hiasan": [
+   {
+    "kod": "BTG",
+    "pada": "sekeliling"
+   },
+   {
+    "kod": "HTI",
+    "pada": "bawah"
+   }
+  ],
+  "ikon": [],
+  "kesan": [
+   "RATA"
+  ],
+  "warna": "W1",
+  "_sumber": "Resipi diisi Claude dengan mata, 1 Dis 2026 (kod: kamus.py)."
+ }
+}

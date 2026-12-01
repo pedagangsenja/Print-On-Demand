@@ -1,0 +1,278 @@
+{
+ "versi": "SK11 v1.2 (jadual F1)",
+ "rekod": "IMG_5846.jpeg",
+ "id": "K62",
+ "lulus": true,
+ "jenis_susunan": "lettering bertaut",
+ "amaran": [],
+ "kad": {
+  "nama": "Lencana bulat: sans sempit melengkung atas + bawah, skrip berus besar di tengah, bintang kilau dan hati",
+  "ref": "IMG_5846",
+  "versi": "draf SK11 v1.2 (jadual F1) daripada rekod decode IMG_5846.jpeg",
+  "kelas": "F1",
+  "dakwat": 1,
+  "ruang_tepi": 11,
+  "tekstur": "tiada",
+  "julat": "ikut bilangan baris rujukan",
+  "warna": {
+   "latar": [
+    "hitam",
+    "#000000",
+    "black"
+   ],
+   "dakwat": [
+    [
+     "putih",
+     "#ffffff",
+     "white"
+    ]
+   ]
+  },
+  "medium": "Hand-lettered quote poster, portrait.",
+  "latar": "Solid black background.",
+  "susunan": "Round badge layout: the first line is bent along the top of an invisible circle like an arch, the last line is bent along the bottom of the same circle like a smile, and the script lines sit centered inside the circle.",
+  "huruf": {
+   "utama": [
+    "title",
+    "very large heavy brush script lettering with smooth clean edges, with a big capital and a long tail stroke",
+    "white"
+   ],
+   "sokongan": [
+    "upper",
+    "medium-size bold condensed sans-serif capitals with smooth clean edges, upright letters set along a gentle curve like a round badge",
+    "white"
+   ],
+   "penyambung": [
+    "asal",
+    "smaller medium-weight brush script lettering with smooth clean edges",
+    "white"
+   ]
+  },
+  "hierarki": "The main script word is by far the largest; the curved capital lines and the small script line are much smaller.",
+  "hiasan": "Small white four-pointed sparkle stars are scattered around the script, and two small white hearts sit just below the main word.",
+  "margin": "Wide empty black margins.",
+  "larangan": "White on black only, no outline, no shadow.",
+  "risiko": [],
+  "jangan_salin": [
+   "ayat asal",
+   "susun atur tepat",
+   "logo / nama kedai di bucu kiri atas",
+   "teks 'SVG & PNG' di bucu kanan bawah"
+  ],
+  "qc": [
+   [
+    "tepi strok: licin",
+    true
+   ],
+   [
+    "condong huruf utama: tegak",
+    true
+   ],
+   [
+    "condong blok: mendatar",
+    true
+   ],
+   [
+    "bekas: tiada",
+    true
+   ]
+  ]
+ },
+ "blok": {
+  "medium": "lettering quote poster",
+  "gaya": "hand-lettered",
+  "latar_warna": "solid black",
+  "latar_isi": null,
+  "tepi": "smooth clean edges",
+  "bentuk": "one loose block",
+  "condong": null,
+  "sentuh": "are clearly separated",
+  "margin": "wide empty black margins",
+  "huruf": {
+   "utama": {
+    "penuh": "very large heavy brush script lettering with smooth clean edges, with a big capital and a long tail stroke",
+    "ringkas": "heavy brush script lettering"
+   },
+   "sokongan": {
+    "penuh": "medium-size bold condensed sans-serif capitals with smooth clean edges, upright letters set along a gentle curve like a round badge",
+    "ringkas": "bold condensed sans-serif capitals"
+   },
+   "penyambung": {
+    "penuh": "smaller medium-weight brush script lettering with smooth clean edges",
+    "ringkas": "medium-weight brush script lettering"
+   }
+  },
+  "tertinggi": null,
+  "hierarki": "The main script word is by far the largest; the curved capital lines and the small script line are much smaller.",
+  "hiasan": "Small white four-pointed sparkle stars are scattered around the script, and two small white hearts sit just below the main word.",
+  "sisi": null,
+  "hiasan_kotak": [
+   {
+    "pada": "bawah",
+    "nama": "block",
+    "frasa": "small white four-pointed sparkle stars scattered around the script and two small white hearts just below the main word",
+    "ayat": "Small white four-pointed sparkle stars are scattered around the script, and two small white hearts sit just below the main word",
+    "kod": "HTI"
+   }
+  ],
+  "tiada": [
+   "other colors",
+   "outline",
+   "shadow"
+  ],
+  "ada": "solid white strokes on a clean black background",
+  "sama_lebar": false,
+  "rujukan": {
+   "condong_darjah": 0.0,
+   "jenis_condong": "tiada",
+   "tepi_upload_pct": 3.2,
+   "sumber": "SK09 v1.6 pada IMG_5846.jpeg"
+  },
+  "ukuran": {
+   "utama": [
+    512,
+    240
+   ],
+   "sokongan": [
+    496,
+    192
+   ],
+   "penyambung": [
+    296,
+    128
+   ]
+  }
+ },
+ "sumber": {
+  "huruf.utama": "angka: saiz, tebal, tepi, condong; jenis huruf: mata + angka (tepi licin: kata 'brush' dibuang); huruf besar / kecil: teks (mata)",
+  "huruf.sokongan": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
+  "huruf.penyambung": "angka: saiz, tebal, tepi, condong; jenis huruf: mata + angka (tepi licin: kata 'brush' dibuang); huruf besar / kecil: teks (mata)",
+  "hiasan_kotak": "mata (blok_mata)",
+  "hiasan": "mata (senarai hiasan); skrip hanya mengesan ada / tiada",
+  "tepi": "angka: tepi_strok = 6.1 -> licin",
+  "bentuk": "angka: bentuk_blok = tidak sekata -> tidak sekata",
+  "condong": "angka: condong_blok = 0.0 -> mendatar",
+  "sentuh": "angka: hubungan_baris = 1.7 -> terpisah",
+  "hierarki": "angka: nisbah tinggi kata ikut peranan",
+  "medium, latar, margin, tiada, ada": "tetap v1.2 (hitam putih; ruang tepi ialah keputusan cetak dalam kad)",
+  "ukuran": "angka: kotak kata (mata menanda kotak, skrip mengukur) dan tinggi blok / bilangan baris"
+ },
+ "ciri": {
+  "tepi_strok": {
+   "nilai": 6.1,
+   "tong": "licin",
+   "frasa": "smooth clean edges",
+   "teras": true,
+   "asas": "kata utama",
+   "jadual": "tepi_strok"
+  },
+  "condong_huruf_utama": {
+   "nilai": 1.5,
+   "tong": "tegak",
+   "frasa": "upright",
+   "teras": true,
+   "asas": "kata utama",
+   "jadual": "condong_huruf_utama"
+  },
+  "condong_huruf_sokongan": {
+   "nilai": -9.579,
+   "tong": "condong sedikit",
+   "frasa": "slightly slanted to the left",
+   "teras": false,
+   "asas": "kata sokongan",
+   "jadual": "condong_huruf_sokongan"
+  },
+  "condong_blok": {
+   "nilai": 0.0,
+   "tong": "mendatar",
+   "frasa": null,
+   "teras": true,
+   "asas": "blok",
+   "jadual": "condong_blok"
+  },
+  "tebal_utama": {
+   "nilai": 0.372,
+   "tong": "sangat tebal",
+   "frasa": "very heavy",
+   "teras": false,
+   "asas": "kata utama",
+   "jadual": "tebal_utama_kata"
+  },
+  "kontras_strok": {
+   "nilai": 2.05,
+   "tong": "kontras sederhana",
+   "frasa": "moderate thick-and-thin contrast",
+   "teras": false,
+   "asas": "kata utama",
+   "jadual": "kontras_strok"
+  },
+  "hubungan_baris": {
+   "nilai": 1.7,
+   "tong": "terpisah",
+   "frasa": "are clearly separated",
+   "teras": false,
+   "asas": "blok",
+   "jadual": "hubungan_baris"
+  },
+  "saiz_sokongan": {
+   "nilai": 0.799,
+   "tong": "lebih kecil",
+   "frasa": "large",
+   "teras": false,
+   "asas": "kata",
+   "jadual": "saiz_sokongan"
+  },
+  "saiz_penyambung": {
+   "nilai": 0.554,
+   "tong": "lebih kecil",
+   "frasa": "smaller",
+   "teras": false,
+   "asas": "kata",
+   "jadual": "saiz_penyambung"
+  },
+  "bekas": {
+   "nilai": "tiada",
+   "tong": "tiada",
+   "frasa": null,
+   "teras": true,
+   "asas": "blok",
+   "jadual": "bekas"
+  },
+  "garis_sapuan": {
+   "nilai": "tiada",
+   "tong": "tiada",
+   "frasa": null,
+   "teras": false,
+   "asas": "blok",
+   "jadual": "garis_sapuan"
+  },
+  "bentuk_blok": {
+   "nilai": "tidak sekata",
+   "tong": "tidak sekata",
+   "frasa": "one loose block",
+   "teras": false,
+   "asas": "blok",
+   "jadual": "bentuk_blok"
+  }
+ },
+ "ciri_teras": [
+  "tepi_strok",
+  "condong_huruf_utama",
+  "condong_blok",
+  "bekas"
+ ],
+ "mata": {
+  "nama_gaya": "Lencana bulat: sans sempit melengkung atas + bawah, skrip berus besar di tengah, bintang kilau dan hati",
+  "hiasan": [
+   "bintang kilau empat bucu kecil bertabur di sekeliling skrip",
+   "dua hati kecil di bawah kanan kata utama"
+  ],
+  "jangan_salin": [
+   "ayat asal",
+   "susun atur tepat",
+   "logo / nama kedai di bucu kiri atas",
+   "teks 'SVG & PNG' di bucu kanan bawah"
+  ]
+ },
+ "nota": "Draf: frasa daripada angka decode (jadual F1). Semak hiasan dan jenis huruf dengan mata sebelum jadi kad. Disemak mata Claude 1 Dis 2026 sebelum lulus (arahan pengguna 'jalankan kerja ini sehingga siap'): susunan lencana bulat, sokongan sans sempit tegak (bukan condong kiri), penyambung skrip sederhana tebal, hiasan bintang kilau + 2 hati."
+}

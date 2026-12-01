@@ -1,0 +1,249 @@
+{
+ "versi": "kamus v1.2",
+ "model": [
+  "moss",
+  "ernie",
+  "klein3"
+ ],
+ "ringkas": {
+  "moss": {
+   "boleh": 6,
+   "anggaran": 0,
+   "tidak": 5,
+   "jumlah": 11
+  },
+  "ernie": {
+   "boleh": 7,
+   "anggaran": 0,
+   "tidak": 4,
+   "jumlah": 11
+  },
+  "klein3": {
+   "boleh": 7,
+   "anggaran": 0,
+   "tidak": 4,
+   "jumlah": 11
+  }
+ },
+ "item": [
+  {
+   "kumpulan": "susunan",
+   "kod": "LN",
+   "nama": "lencana / perisai / bulatan",
+   "pada": [],
+   "laluan": "luar",
+   "sampai_draf": null,
+   "status": {
+    "moss": "luar skop",
+    "ernie": "luar skop",
+    "klein3": "luar skop"
+   },
+   "bukti": {
+    "moss": "teks ikut bulatan belum disokong",
+    "ernie": "teks ikut bulatan belum disokong",
+    "klein3": "teks ikut bulatan belum disokong"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "SP",
+   "nama": "sans pekat / padat",
+   "pada": [
+    "TODAY, TOMORROW & ALWAYS",
+    "#HEALTHCARE SQUAD"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "68 / 71 imej lulus",
+    "ernie": "86 / 103 imej lulus",
+    "klein3": "72 / 84 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "LKB",
+   "nama": "melengkung ke bawah",
+   "pada": [
+    "TODAY, TOMORROW & ALWAYS"
+   ],
+   "laluan": "belum",
+   "sampai_draf": null,
+   "status": {
+    "moss": "belum",
+    "ernie": "belum",
+    "klein3": "belum"
+   },
+   "bukti": {
+    "moss": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung",
+    "ernie": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung",
+    "klein3": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "SKR",
+   "nama": "skrip berus",
+   "pada": [
+    "Making a",
+    "Difference"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "44 / 49 imej lulus",
+    "ernie": "51 / 65 imej lulus",
+    "klein3": "51 / 52 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "NKT",
+   "nama": "naik ke kanan (ricih atau putar tidak pasti: skrip)",
+   "pada": [
+    "Making a",
+    "Difference"
+   ],
+   "laluan": "skrip",
+   "sampai_draf": null,
+   "status": {
+    "moss": "skrip 5b",
+    "ernie": "skrip 5b",
+    "klein3": "skrip 5b"
+   },
+   "bukti": {
+    "moss": "ikut jenis condong blok",
+    "ernie": "ikut jenis condong blok",
+    "klein3": "ikut jenis condong blok"
+   }
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "TS",
+   "nama": "garis dasar tidak sekata (melantun)",
+   "pada": [
+    "Making a",
+    "Difference"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "lemah",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "5 / 11 imej lulus",
+    "ernie": "14 / 14 imej lulus",
+    "klein3": "8 / 11 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "LK",
+   "nama": "melengkung ke atas",
+   "pada": [
+    "#HEALTHCARE SQUAD"
+   ],
+   "laluan": "belum",
+   "sampai_draf": null,
+   "status": {
+    "moss": "belum",
+    "ernie": "belum",
+    "klein3": "belum"
+   },
+   "bukti": {
+    "moss": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung",
+    "ernie": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung",
+    "klein3": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "BTG",
+   "nama": "bintang kecil",
+   "pada": [
+    "sekeliling"
+   ],
+   "laluan": "belum",
+   "sampai_draf": null,
+   "status": {
+    "moss": "belum",
+    "ernie": "belum",
+    "klein3": "belum"
+   },
+   "bukti": {
+    "moss": "sisi",
+    "ernie": "sisi",
+    "klein3": "sisi"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "HTI",
+   "nama": "hati bertabur",
+   "pada": [
+    "bawah"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "7 / 10 imej lulus",
+    "ernie": "9 / 10 imej lulus",
+    "klein3": "6 / 6 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "RATA",
+   "nama": "rata (tiada kesan)",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "108 / 123 imej lulus",
+    "ernie": "139 / 164 imej lulus",
+    "klein3": "115 / 132 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "warna",
+   "kod": "W1",
+   "nama": "satu warna dakwat",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "108 / 123 imej lulus",
+    "ernie": "139 / 164 imej lulus",
+    "klein3": "115 / 132 imej lulus"
+   }
+  }
+ ],
+ "nota": "boleh = teruji atau dibuat skrip 5b; anggaran = masuk prompt sebagai frasa lebih umum; tidak = belum diuji, lemah, belum ada laluan, hilang, atau di luar skop v1.3. Bukti = imej kad yang mengandungi frasa itu lulus QC A, bukan ujian khusus ciri itu: bukti lemah."
+}
