@@ -14,6 +14,7 @@ Langkah (imej hitam putih selepas 5b, huruf cerah atas latar gelap):
   5. Bijian halus dalam huruf. v1.0 ada tompok karat; v1.1 dibuang kerana upload tiada tompok (zoom kedua pengguna).
 Semakan: ejaan dibaca semula dengan SK12 (OCR); stensil boleh menyukarkan OCR, jadi hasil bukan "lulus auto"
 dicatat sebagai amaran (semak mata), bukan gagal. Gagal hanya jika tiada huruf besar dikesan.
+v1.2: langkah 0 = susun semula (blok ke lebar 71%, tagline 11% tinggi huruf, jarak lebar, pada 92% tinggi).
 Had (bukti lemah): bentuk celah ikut peraturan mudah, bukan font stensil sebenar; T, W, V, K (pepenjuru) tanpa celah.
 
 Guna: python3 SK15_stensil.py --kad K58x --keluar final/<larian> <imej> [...] [--seed 7]
@@ -28,14 +29,20 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as nd
 
-ID, VERSI = "SK15", "SK15 v1.1 (1 Dis 2026)"  # v1.1: ikut zoom kedua IMG_5891 (pengguna): tiada tompok karat, titisan nipis banyak, celah O/C/S/U/A dan tiang kanan, kabus lebih luas
+ID, VERSI = "SK15", "SK15 v1.2 (1 Dis 2026)"  # v1.2: susun semula tagline (kecil, jarak lebar, dekat tepi bawah) + blok huruf ikut lebar upload, kerana 9/9 imej v13-k58c abai prompt tagline
+# v1.1:  # v1.1: ikut zoom kedua IMG_5891 (pengguna): tiada tompok karat, titisan nipis banyak, celah O/C/S/U/A dan tiang kanan, kabus lebih luas
 LANGKAH = "6"
 SASAR = 2048       # tinggi kerja (px); imej lebih kecil dibesarkan dahulu
 KECIL = 0.8        # baris lebih rendah daripada ini x baris terbesar = tagline, kekal bersih
-GAP = 0.025        # lebar celah stensil = GAP x tinggi huruf terbesar
+GAP = 0.035        # lebar celah stensil = GAP x tinggi huruf terbesar (v1.2: 0.025 -> 0.035, celah upload lebih tebal)
 TITIS = (14, 22)     # bilangan titisan (min, maks)
 BINTIK = 0.012     # pecahan piksel huruf jadi bintik gelap
 KABUS = 0.22       # ketumpatan kabus overspray
+BLOK_W = 0.71      # baris terlebar = 71% lebar poster (ukuran IMG_5891, zoom kedua)
+BLOK_H = (0.10, 0.80)  # had atas / bawah blok huruf (pecahan tinggi)
+TAG_H = 0.11       # tinggi tagline = 11% tinggi huruf besar (upload: kira-kira 1/10)
+TAG_Y = 0.92       # pusat tagline pada 92% tinggi poster
+TAG_JARAK = 0.9    # jarak tambahan antara huruf tagline = 0.9 x tinggi tagline
 
 
 def baris_komponen(lab, n):
@@ -70,10 +77,107 @@ def _potong_pusat(c, cut, gap, h):
     return n
 
 
-def stensil(g, rng):
+def _ruang_asas(m):
+    on = m.any(0)
+    seg, x = [], 0
+    while x < len(on):
+        if on[x]:
+            x0 = x
+            while x < len(on) and on[x]:
+                x += 1
+            seg.append((x0, x))
+        x += 1
+    return seg
+
+
+def _ruang(m):
+    """Pecah topeng tagline kepada huruf: senarai (x0, x1, topeng huruf) ikut lajur kosong.
+    Huruf bercantum (cth. LY) dipotong pada lajur paling nipis; serpihan kecil di belahan kanan
+    (hujung kaki L) dikembalikan ke huruf kiri supaya tiada titik terapung."""
+    seg = [(a, b, m[:, a:b]) for a, b in _ruang_asas(m)]
+    if len(seg) <= 2:
+        return seg
+    med = np.median([b - a for a, b, _ in seg])
+    out = []
+    for a, b, t in seg:
+        if b - a <= 1.6 * med:
+            out.append((a, b, t))
+            continue
+        cols = t.sum(0)
+        lo, hi = int(t.shape[1] * 0.3), int(t.shape[1] * 0.7)
+        x = lo + int(np.argmin(cols[lo:hi]))
+        kiri, kanan = t.copy(), t.copy()
+        kiri[:, x:] = False
+        kanan[:, :x] = False
+        lab, n = nd.label(kanan)
+        if n > 1:
+            luas = nd.sum(kanan, lab, range(1, n + 1))
+            for i, l in enumerate(luas, 1):
+                if l < 0.15 * luas.max():
+                    kiri |= lab == i
+                    kanan &= lab != i
+        for h in (kiri, kanan):
+            c = np.where(h.any(0))[0]
+            if len(c):
+                out.append((a + c[0], a + c[-1] + 1, h[:, c[0]:c[-1] + 1]))
+    return out
+
+
+def susun(g, kata=None):
+    """v1.2: susun semula ikut IMG_5891 - blok huruf besar dibesarkan ke lebar BLOK_W, tagline dikecilkan,
+    jarak huruf dilebarkan dan diletak dekat tepi bawah. Tiada baris kecil = hanya blok disusun."""
+    H, W = g.shape
+    m = g > 128
+    lab, n = nd.label(m)
+    if n == 0:
+        return g, {}
+    garis, objs = baris_komponen(lab, n)
+    tinggi = [max(objs[i - 1][0].stop - objs[i - 1][0].start for i in ids) for _, _, ids in garis]
+    hmax = max(tinggi)
+    besar, tag = np.zeros_like(m), np.zeros_like(m)
+    for (a, b, ids), t in zip(garis, tinggi):
+        dst = tag if t < hmax * KECIL else besar
+        for i in ids:
+            dst |= lab == i
+    out = Image.new("L", (W, H), 0)
+    r, c = np.where(besar.any(1))[0], np.where(besar.any(0))[0]
+    blok = Image.fromarray((besar[r[0]:r[-1] + 1, c[0]:c[-1] + 1] * 255).astype("uint8"))
+    k = min(BLOK_W * W / blok.width, (BLOK_H[1] - BLOK_H[0]) * H / blok.height)
+    blok = blok.resize((round(blok.width * k), round(blok.height * k)), Image.LANCZOS)
+    y0 = int(BLOK_H[0] * H + ((BLOK_H[1] - BLOK_H[0]) * H - blok.height) / 2)
+    out.paste(blok, ((W - blok.width) // 2, y0))
+    info = dict(skala_blok=round(k, 3))
+    if tag.any():
+        r = np.where(tag.any(1))[0]
+        t = tag[r[0]:r[-1] + 1]
+        th = max(6, round(hmax * k * TAG_H))
+        kt = th / t.shape[0]
+        seg = _ruang(t)
+        jurang = [seg[j + 1][0] - seg[j][1] for j in range(len(seg) - 1)]
+        biasa = np.median(jurang) if jurang else 0
+        lebar = [round((x1 - x0) * kt) for x0, x1, _ in seg]
+        if kata and sum(kata) == len(seg):                         # sempadan perkataan ikut teks kad (cth. DO IT DAILY = 2, 2, 5)
+            hujung = set(np.cumsum(kata)[:-1] - 1)
+            antara = [j in hujung for j in range(len(jurang))]
+        else:
+            antara = [j > 2 * biasa for j in jurang]
+        sela = [round(th * TAG_JARAK * (2.5 if a else 1)) for a in antara]
+        jum = sum(lebar) + sum(sela)
+        x = (W - jum) // 2
+        yt = int(TAG_Y * H - th / 2)
+        for j, (x0, x1, th_m) in enumerate(seg):
+            h = Image.fromarray((th_m * 255).astype("uint8")).resize((max(1, lebar[j]), th), Image.LANCZOS)
+            out.paste(h, (x, yt), h)
+            x += lebar[j] + (sela[j] if j < len(sela) else 0)
+        info.update(tagline_disusun=True, tinggi_tagline=th)
+    return np.asarray(out), info
+
+
+def stensil(g, rng, kata=None):
     if g.shape[0] < SASAR:                                         # v1.1: besarkan dahulu supaya bijian halus seperti upload
         k = SASAR / g.shape[0]
         g = np.asarray(Image.fromarray(g).resize((round(g.shape[1] * k), SASAR), Image.LANCZOS))
+    g, info_s = susun(g, kata)
     H, W = g.shape
     m = g > 128
     lab, n = nd.label(m)
@@ -98,6 +202,10 @@ def stensil(g, rng):
             stem = np.where(fill > 0.85)[0]
             kiri = stem[stem < w * 0.45] if len(stem) else stem
             kanan = stem[stem > w * 0.55] if len(stem) else stem
+            bulat = len(kiri) and len(kanan) and not c[h // 2, w // 2]      # v1.2: O / D / Q - celah atas + bawah sahaja
+            if bulat:
+                celah += _potong_pusat(c, cut[sl], gap, h)
+                continue
             if len(kiri) and kiri[0] < w * 0.35:                    # tiang kiri + lengan (L, E, K, R, B, D, P, H, F)
                 x = kiri.max() + 1
                 if x < w - 3 and c[:, x + gap:].any():
@@ -138,7 +246,7 @@ def stensil(g, rng):
     ink |= kecil
     out = (ink * 238).astype("uint8")
     return out, dict(tinggi_huruf=hmax, baris=len(garis), baris_kecil=sum(t < hmax * KECIL for t in tinggi),
-                     celah=celah, titisan=titis, lebar_celah=gap)
+                     celah=celah, titisan=titis, lebar_celah=gap, **info_s)
 
 
 def main():
@@ -163,7 +271,9 @@ def main():
             nama = f"{model}_{p.stem}"
             rng = np.random.default_rng(a.seed)
             g = np.asarray(Image.open(p).convert("L"))
-            out, info = stensil(g, rng)
+            tag = [b for b, p in ay["baris"] if p == "penyambung"]
+            kata = [len(w) for w in tag[-1].split()] if tag else None
+            out, info = stensil(g, rng, kata)
             gagal, amaran = [], []
             if out is None:
                 gagal.append("Tiada huruf dikesan")

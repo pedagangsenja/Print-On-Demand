@@ -1,7 +1,7 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
  "tarikh": "2026-12-01",
- "imej": 949,
+ "imej": 967,
  "suka": 0,
  "tolak": 0,
  "model": {
@@ -181,9 +181,9 @@
    "status": "diuji: K3H, CPU, 3 seed; r2 ketebalan huruf (sleepy-edison, K7M + K8G) + hiasan_tepat (lucid-galileo, K14X) = r3; gabungan belum diuji bersama",
    "ikut_rev": {
     "?": {
-     "imej": 39,
-     "lulus": 6,
-     "pct": 15,
+     "imej": 42,
+     "lulus": 9,
+     "pct": 21,
      "suka": 0,
      "tolak": 0,
      "design": 19
@@ -213,26 +213,26 @@
      "design": 34
     },
     "r3": {
-     "imej": 38,
-     "lulus": 30,
-     "pct": 79,
+     "imej": 41,
+     "lulus": 33,
+     "pct": 80,
      "suka": 0,
      "tolak": 0,
      "design": 12
     }
    },
    "semasa": {
-    "imej": 38,
-    "lulus": 30,
-    "pct": 79,
+    "imej": 41,
+    "lulus": 33,
+    "pct": 80,
     "suka": 0,
     "tolak": 0,
     "design": 12
    },
    "semua": {
-    "imej": 228,
-    "lulus": 163,
-    "pct": 71,
+    "imej": 234,
+    "lulus": 169,
+    "pct": 72,
     "suka": 0,
     "tolak": 0,
     "design": 67
@@ -241,7 +241,7 @@
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 31,
+     "imej": 34,
      "gagal": 5,
      "design": [
       "K26u",
@@ -317,9 +317,9 @@
    "status": "diuji: K3H, CPU, 3 seed",
    "ikut_rev": {
     "?": {
-     "imej": 33,
-     "lulus": 3,
-     "pct": 9,
+     "imej": 36,
+     "lulus": 6,
+     "pct": 17,
      "suka": 0,
      "tolak": 0,
      "design": 16
@@ -341,8 +341,8 @@
      "design": 1
     },
     "r1": {
-     "imej": 136,
-     "lulus": 121,
+     "imej": 139,
+     "lulus": 124,
      "pct": 89,
      "suka": 0,
      "tolak": 0,
@@ -350,17 +350,17 @@
     }
    },
    "semasa": {
-    "imej": 136,
-    "lulus": 121,
+    "imej": 139,
+    "lulus": 124,
     "pct": 89,
     "suka": 0,
     "tolak": 0,
     "design": 46
    },
    "semua": {
-    "imej": 187,
-    "lulus": 138,
-    "pct": 74,
+    "imej": 193,
+    "lulus": 144,
+    "pct": 75,
     "suka": 0,
     "tolak": 0,
     "design": 66
@@ -369,7 +369,7 @@
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 43,
+     "imej": 46,
      "gagal": 6,
      "design": [
       "K23f",
@@ -472,8 +472,8 @@
    "status": "lulus kelayakan: 9/9 lawan rangka am 6/9, CPU; lesen diterima 27 Nov 2026; r2 hiasan_kedudukan menang K14X",
    "ikut_rev": {
     "?": {
-     "imej": 6,
-     "lulus": 6,
+     "imej": 9,
+     "lulus": 9,
      "pct": 100,
      "suka": 0,
      "tolak": 0,
@@ -496,8 +496,8 @@
      "design": 34
     },
     "r2": {
-     "imej": 34,
-     "lulus": 33,
+     "imej": 37,
+     "lulus": 36,
      "pct": 97,
      "suka": 0,
      "tolak": 0,
@@ -505,16 +505,16 @@
     }
    },
    "semasa": {
-    "imej": 34,
-    "lulus": 33,
+    "imej": 37,
+    "lulus": 36,
     "pct": 97,
     "suka": 0,
     "tolak": 0,
     "design": 11
    },
    "semua": {
-    "imej": 151,
-    "lulus": 134,
+    "imej": 157,
+    "lulus": 140,
     "pct": 89,
     "suka": 0,
     "tolak": 0,
@@ -535,7 +535,7 @@
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 33,
+     "imej": 36,
      "gagal": 0,
      "design": [
       "K55d",
