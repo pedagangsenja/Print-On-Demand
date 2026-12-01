@@ -1,13 +1,13 @@
 {
  "versi": "SK10_ringkas v1.0",
  "tarikh": "2026-11-28",
- "imej": 442,
+ "imej": 451,
  "gabungan_kad_model": 150,
  "nota": "Calon ubahan daripada QC B (ciri gagal berulang lawan gambar upload). Calon sahaja; ukuran_lemah = ciri yang ujian 384 imej tunjuk lemah sebagai ukuran. Dikira daripada imej betul/ sedia ada.",
  "ringkasan": {
   "calon": 124,
-  "kad": 51,
-  "model": 63,
+  "kad": 50,
+  "model": 64,
   "skrip": 10,
   "ukuran_lemah": 46,
   "kad_ukuran_kuat": 9
@@ -157,8 +157,7 @@
    "jenis": "kad",
    "model_gagal": [
     "ernie",
-    "klein3",
-    "moss"
+    "klein3"
    ],
    "bil_model": 3,
    "dapat": "sama lebar (kiri dan kanan rata)",
@@ -1639,22 +1638,6 @@
    "tindakan": "ubah frasa kad K53: hubungan_baris -> sit close together"
   },
   {
-   "kad": "K58",
-   "ciri": "hubungan_baris",
-   "jenis": "kad",
-   "model_gagal": [
-    "ernie",
-    "klein3"
-   ],
-   "bil_model": 3,
-   "dapat": "terpisah",
-   "sasaran": "rapat",
-   "frasa_sasaran": "sit close together",
-   "kekuatan": "lemah",
-   "ukuran_lemah": true,
-   "tindakan": "ubah frasa kad K58: hubungan_baris -> sit close together"
-  },
-  {
    "kad": "K2",
    "ciri": "hubungan_baris",
    "jenis": "model",
@@ -2033,6 +2016,21 @@
    "kekuatan": "lemah",
    "ukuran_lemah": true,
    "tindakan": "kad K55: hubungan_baris gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K58",
+   "ciri": "hubungan_baris",
+   "jenis": "model",
+   "model_gagal": [
+    "klein3"
+   ],
+   "bil_model": 3,
+   "dapat": "terpisah",
+   "sasaran": "rapat",
+   "frasa_sasaran": "sit close together",
+   "kekuatan": "lemah",
+   "ukuran_lemah": true,
+   "tindakan": "kad K58: hubungan_baris gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
   }
  ]
 }

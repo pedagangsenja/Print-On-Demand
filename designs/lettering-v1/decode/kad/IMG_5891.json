@@ -48,7 +48,7 @@
     "white"
    ]
   },
-  "hierarki": "The stencil lines are about the same size; the tagline is very small and sits far below the block.",
+  "hierarki": "The stencil lines are about the same size and each line is centered, so the line widths differ; the tagline is very small and sits far below the block.",
   "hiasan": "A fine overspray mist around the stencil letters and small paint drips running down from the bottom of some letters. No icons, no illustrations.",
   "margin": "Wide empty black margins.",
   "larangan": "White on black only, no outline, no shadow.",
@@ -80,7 +80,7 @@
     true
    ]
   ],
-  "nota_mata": "1 Dis 2026: draf SK11 dibetulkan dengan mata selepas zoom (permintaan pengguna): stensil (STN), tepi lembut semburan (SMB, bukan 'rough textured edges' SK09), titisan (TTS), font kedua tagline sans kecil jarak lebar (peranan sokongan). Kamus v1.1."
+  "nota_mata": "1 Dis 2026: draf SK11 dibetulkan dengan mata selepas zoom (permintaan pengguna): stensil (STN), tepi lembut semburan (SMB, bukan 'rough textured edges' SK09), titisan (TTS), font kedua tagline sans kecil jarak lebar (peranan sokongan). Kamus v1.1. | 1 Dis 2026: belajar.py CALON penjajaran -> centered (v13-k58b, 4/9 imej sama lebar) diletak dalam hierarki; satu ubahan untuk jana seterusnya."
  },
  "blok": {
   "medium": "lettering quote poster",
