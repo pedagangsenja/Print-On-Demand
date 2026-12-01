@@ -1,5 +1,5 @@
 {
- "versi": "SK11 v1.2 (jadual F1)",
+ "versi": "SK11 v1.3 (jadual F1)",
  "rekod": "IMG_5846.jpeg",
  "id": "K62",
  "lulus": true,
@@ -8,7 +8,7 @@
  "kad": {
   "nama": "Lencana bulat: sans sempit melengkung atas + bawah, skrip berus besar di tengah, bintang kilau dan hati",
   "ref": "IMG_5846",
-  "versi": "draf SK11 v1.2 (jadual F1) daripada rekod decode IMG_5846.jpeg",
+  "versi": "draf SK11 v1.3 (jadual F1) daripada rekod decode IMG_5846.jpeg",
   "kelas": "F1",
   "dakwat": 1,
   "ruang_tepi": 11,
@@ -30,26 +30,26 @@
   },
   "medium": "Hand-lettered quote poster, portrait.",
   "latar": "Solid black background.",
-  "susunan": "Round badge layout: the first line is bent along the top of an invisible circle like an arch, the last line is bent along the bottom of the same circle like a smile, and the script lines sit centered inside the circle.",
+  "susunan": "Lines stacked in a round badge; the lines are clearly separated.",
   "huruf": {
    "utama": [
     "title",
-    "very large heavy brush script lettering with smooth clean edges, with a big capital and a long tail stroke",
+    "very large very heavy connected script lettering with smooth clean edges, with a big capital",
     "white"
    ],
    "sokongan": [
     "upper",
-    "medium-size bold condensed sans-serif capitals with smooth clean edges, upright letters set along a gentle curve like a round badge",
+    "large very heavy sans-serif capitals with smooth clean edges",
     "white"
    ],
    "penyambung": [
     "asal",
-    "smaller medium-weight brush script lettering with smooth clean edges",
+    "smaller very heavy connected script lettering with smooth clean edges",
     "white"
    ]
   },
-  "hierarki": "The main script word is by far the largest; the curved capital lines and the small script line are much smaller.",
-  "hiasan": "Small white four-pointed sparkle stars are scattered around the script, and two small white hearts sit just below the main word.",
+  "hierarki": "The main words are larger than the small connecting words.",
+  "hiasan": "Small white four-pointed sparkle stars scattered around the lettering; small white hearts of different sizes just below the main word.",
   "margin": "Wide empty black margins.",
   "larangan": "White on black only, no outline, no shadow.",
   "risiko": [],
@@ -84,37 +84,29 @@
   "latar_warna": "solid black",
   "latar_isi": null,
   "tepi": "smooth clean edges",
-  "bentuk": "one loose block",
+  "bentuk": "a round badge",
   "condong": null,
   "sentuh": "are clearly separated",
   "margin": "wide empty black margins",
   "huruf": {
    "utama": {
-    "penuh": "very large heavy brush script lettering with smooth clean edges, with a big capital and a long tail stroke",
-    "ringkas": "heavy brush script lettering"
+    "penuh": "very large very heavy connected script lettering with smooth clean edges, with a big capital",
+    "ringkas": "very heavy connected script lettering"
    },
    "sokongan": {
-    "penuh": "medium-size bold condensed sans-serif capitals with smooth clean edges, upright letters set along a gentle curve like a round badge",
-    "ringkas": "bold condensed sans-serif capitals"
+    "penuh": "large very heavy sans-serif capitals with smooth clean edges",
+    "ringkas": "very heavy sans-serif capitals"
    },
    "penyambung": {
-    "penuh": "smaller medium-weight brush script lettering with smooth clean edges",
-    "ringkas": "medium-weight brush script lettering"
+    "penuh": "smaller very heavy connected script lettering with smooth clean edges",
+    "ringkas": "very heavy connected script lettering"
    }
   },
   "tertinggi": null,
-  "hierarki": "The main script word is by far the largest; the curved capital lines and the small script line are much smaller.",
-  "hiasan": "Small white four-pointed sparkle stars are scattered around the script, and two small white hearts sit just below the main word.",
+  "hierarki": "The main words are larger than the small connecting words.",
+  "hiasan": "Small white four-pointed sparkle stars scattered around the lettering; small white hearts of different sizes just below the main word.",
   "sisi": null,
-  "hiasan_kotak": [
-   {
-    "pada": "bawah",
-    "nama": "block",
-    "frasa": "small white four-pointed sparkle stars scattered around the script and two small white hearts just below the main word",
-    "ayat": "Small white four-pointed sparkle stars are scattered around the script, and two small white hearts sit just below the main word",
-    "kod": "HTI"
-   }
-  ],
+  "hiasan_kotak": [],
   "tiada": [
    "other colors",
    "outline",
@@ -126,7 +118,11 @@
    "condong_darjah": 0.0,
    "jenis_condong": "tiada",
    "tepi_upload_pct": 3.2,
-   "sumber": "SK09 v1.6 pada IMG_5846.jpeg"
+   "sumber": "SK09 v1.7 pada IMG_5846.jpeg"
+  },
+  "lengkung_baris": {
+   "pertama": "bent into an arch along the top of an invisible circle, each letter tilted to follow the curve",
+   "akhir": "bent into a smile-shaped curve along the bottom of the same invisible circle, each letter tilted to follow the curve"
   },
   "ukuran": {
    "utama": [
@@ -147,10 +143,10 @@
   "huruf.utama": "angka: saiz, tebal, tepi, condong; jenis huruf: mata + angka (tepi licin: kata 'brush' dibuang); huruf besar / kecil: teks (mata)",
   "huruf.sokongan": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
   "huruf.penyambung": "angka: saiz, tebal, tepi, condong; jenis huruf: mata + angka (tepi licin: kata 'brush' dibuang); huruf besar / kecil: teks (mata)",
-  "hiasan_kotak": "mata (blok_mata)",
+  "lengkung_baris": "angka: SK09 garis setiap kata (cara bulatan / kuadratik) + putusan mata",
+  "bentuk": "angka: bentuk_blok = tidak sekata -> tidak sekata",
   "hiasan": "mata (senarai hiasan); skrip hanya mengesan ada / tiada",
   "tepi": "angka: tepi_strok = 6.1 -> licin",
-  "bentuk": "angka: bentuk_blok = tidak sekata -> tidak sekata",
   "condong": "angka: condong_blok = 0.0 -> mendatar",
   "sentuh": "angka: hubungan_baris = 1.7 -> terpisah",
   "hierarki": "angka: nisbah tinggi kata ikut peranan",
@@ -274,5 +270,5 @@
    "teks 'SVG & PNG' di bucu kanan bawah"
   ]
  },
- "nota": "Draf: frasa daripada angka decode (jadual F1). Semak hiasan dan jenis huruf dengan mata sebelum jadi kad. Disemak mata Claude 1 Dis 2026 sebelum lulus (arahan pengguna 'jalankan kerja ini sehingga siap'): susunan lencana bulat, sokongan sans sempit tegak (bukan condong kiri), penyambung skrip sederhana tebal, hiasan bintang kilau + 2 hati."
+ "nota": "Draf: frasa daripada angka decode (jadual F1). Semak hiasan dan jenis huruf dengan mata sebelum jadi kad."
 }

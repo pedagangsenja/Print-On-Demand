@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSI = "kamus v1.2"  # v1.2 (1 Dis 2026, keputusan pengguna AI + skrip): STN, SMB, TTS laluan skrip SK15 (langkah 6). v1.1 (1 Dis 2026, keputusan pengguna): + STN stensil, SMB tepi semburan, TTS titisan cat (IMG_5891)
+VERSI = "kamus v1.3"  # v1.3 (1 Dis 2026, IMG_5846, keputusan pengguna): LN, LK, LKB, BTG ada frasa (laluan prompt, belum diuji); hiasan pada "sekeliling" / "bawah utama" diterbitkan; ayat hiasan jamak dibaiki. v1.2 (1 Dis 2026, keputusan pengguna AI + skrip): STN, SMB, TTS laluan skrip SK15 (langkah 6). v1.1 (1 Dis 2026, keputusan pengguna): + STN stensil, SMB tepi semburan, TTS titisan cat (IMG_5891)
 MODEL = ("moss", "ernie", "klein3", "zturbo", "klein4b")
 
 # (kumpulan, kod, nama, frasa, laluan, cari, kelas SK11 / catatan)
@@ -39,7 +39,8 @@ _E = [
     ("susunan", "RB", "reben / sapuan bertindan (kata berselang dalam bekas)", "lines stacked in one tight block", "prompt", r"tight block|stacked", None),
     ("susunan", "IT", "ikon di tengah, teks di sekeliling", None, "luar", None, "ikon di luar skop"),
     ("susunan", "IA", "ikon di atas, teks di bawah", None, "luar", None, "ikon di luar skop"),
-    ("susunan", "LN", "lencana / perisai / bulatan", None, "luar", None, "teks ikut bulatan belum disokong"),
+    ("susunan", "LN", "lencana / perisai / bulatan", "a round badge", "prompt", r"round badge",
+     "v1.3 (1 Dis 2026, IMG_5846): baris pertama / akhir ikut bulatan = frasa LK / LKB setiap baris (SK11 lengkung_baris); perisai belum"),
     # ---- jenis huruf (kelas = teks yang difahami SK11._nama)
     ("huruf", "SP", "sans pekat / padat", "heavy sans-serif capitals", "prompt", r"sans-serif", "sans pekat"),
     ("huruf", "SL", "sans lebar", "wide sans-serif capitals", "anggaran", r"sans-serif", "sans lebar"),
@@ -64,8 +65,10 @@ _E = [
     ("rawatan", "PT", "naik ke kanan, putar (huruf ikut condong)", "tilts slightly so each line rises toward the right", "prompt", r"tilt", None),
     ("rawatan", "NKT", "naik ke kanan (ricih atau putar tidak pasti: skrip)", None, "skrip", None, "ikut jenis condong blok"),
     ("rawatan", "TRN", "turun ke kanan", None, "belum", None, None),
-    ("rawatan", "LK", "melengkung ke atas", "arched gently upward", "belum", r"arch", "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung"),
-    ("rawatan", "LKB", "melengkung ke bawah", "curved gently downward", "belum", r"curved downward", "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung"),
+    ("rawatan", "LK", "melengkung ke atas", "bent into an arch along the top of an invisible circle", "prompt", r"arch",
+     "v1.3 (1 Dis 2026): diukur SK09 v1.7 (cara bulatan); lengkung lembut = 'arched gently upward' (SK11)"),
+    ("rawatan", "LKB", "melengkung ke bawah", "bent into a smile-shaped curve along the bottom of an invisible circle", "prompt",
+     r"curved (gently )?downward|smile-shaped", "v1.3 (1 Dis 2026): diukur SK09 v1.7 (cara bulatan); lengkung lembut = 'curved gently downward' (SK11)"),
     ("rawatan", "TR", "huruf mengecil / membesar ke kanan (tirus)", "letters getting smaller toward the right", "belum", r"getting (smaller|larger)", "diukur SK09 v1.6; belum ada frasa teruji atau skrip"),
     ("rawatan", "TS", "garis dasar tidak sekata (melantun)", "bouncy uneven baseline", "prompt", r"bouncy|uneven baseline", None),
     ("rawatan", "IT", "huruf italik (condong ke kanan)", "leaning to the right", "prompt", r"leaning|slanted|italic", None),
@@ -86,7 +89,7 @@ _E = [
     ("hiasan", "SPS", "sapuan berus pendek di sisi", "short rough white brush strokes", "prompt", r"short rough white brush stroke|bracket stroke", "sisi"),
     ("hiasan", "GRS", "garis pembahagi / rule", "a thin double rule", "prompt", r"double rule|thin solid white bar", "atas"),
     ("hiasan", "HTI", "hati bertabur", "small white hearts of different sizes scattered on both sides of the block", "prompt", r"hearts", "latar"),
-    ("hiasan", "BTG", "bintang kecil", "small white stars", "belum", r"\bstars?\b", "sisi"),
+    ("hiasan", "BTG", "bintang kecil", "small white four-pointed sparkle stars", "prompt", r"sparkle stars|\bstars?\b", "sekeliling"),
     ("hiasan", "TTK", "titik / bintik", "small white dots", "belum", r"\bdots\b", "sisi"),
     ("hiasan", "CVR", "chevron / anak panah", "small white chevrons", "belum", r"chevron", "sisi"),
     ("hiasan", "FLR", "flourish berhias", "a symmetrical Victorian flourish ornament", "prompt", r"flourish", "atas"),
@@ -176,24 +179,35 @@ def terbit_mata(mata):
                                         if kr.get("huruf") in ("sn", "SP", "SL", "SB") else "heavy black lettering")
                 terbit.append("bekas_peranan %s = %s" % (k["peranan"], b["frasa"]))
     bm = m.setdefault("blok_mata", {})
+    ayat_hiasan = []                     # v1.3: semua hiasan dalam satu ayat (dahulu hanya yang pertama; 'sekeliling' hilang)
     for h in rs.get("hiasan") or []:
         e = entri("hiasan", h["kod"])
         if not e or e["laluan"] != "prompt":
             continue
         pada = h.get("pada") or e["catatan"]
+        satu = e["frasa"].startswith(("a ", "an ", "one "))
         if pada == "sisi" and "sisi" not in bm:
             bm["sisi"] = dict(nama=e["frasa"].split()[-2] if "strokes" in e["frasa"] else "mark", frasa=e["frasa"])
             terbit.append("sisi = " + e["frasa"])
-        elif pada in ("atas", "bawah") and not any(x.get("kod") == h["kod"] for x in bm.get("hiasan_kotak") or []) \
-                and not (bm.get("hiasan_kotak") and bm.get("hiasan")):
-            ayat = ("One %s %s the %s line" % (e["frasa"].split(" ", 1)[1] if e["frasa"].startswith("a ") else e["frasa"],
-                                               "underlines" if pada == "bawah" else "sits above", "last" if pada == "bawah" else "first"))
-            bm.setdefault("hiasan_kotak", []).append(dict(pada=pada, nama=e["frasa"].split()[-1], frasa=e["frasa"], ayat=ayat, kod=h["kod"]))
-            bm.setdefault("hiasan", ayat + ".")
+        elif pada in ("atas", "bawah", "bawah utama") and not any(x.get("kod") == h["kod"] for x in bm.get("hiasan_kotak") or []):
+            tempat_ = {"atas": "above the first line", "bawah": "below the last line", "bawah utama": "just below the main word"}[pada]
+            # v1.3: frasa jamak ('small white hearts ...') dahulu jadi 'One small white hearts ... underlines the last line'
+            ayat = ("One %s %s the %s line" % (e["frasa"].split(" ", 1)[1], "underlines" if pada == "bawah" else "sits above",
+                                                "last" if pada == "bawah" else "first")) if satu and pada != "bawah utama" \
+                else "%s %s" % ((e["frasa"].split(" scattered")[0] if pada == "bawah utama" else e["frasa"])[:1].upper() +
+                                (e["frasa"].split(" scattered")[0] if pada == "bawah utama" else e["frasa"])[1:], tempat_)
+            if pada != "bawah utama":
+                bm.setdefault("hiasan_kotak", []).append(dict(pada=pada, nama=e["frasa"].split()[-1], frasa=e["frasa"], ayat=ayat, kod=h["kod"]))
+            ayat_hiasan.append(ayat)
             terbit.append("hiasan %s = %s" % (pada, e["frasa"]))
+        elif pada == "sekeliling":
+            ayat_hiasan.append("%s scattered around the lettering" % (e["frasa"][:1].upper() + e["frasa"][1:]))
+            terbit.append("hiasan sekeliling = " + e["frasa"])
         elif pada == "latar" and not bm.get("latar_isi"):
             bm["latar_isi"] = e["frasa"]
             terbit.append("latar_isi = " + e["frasa"])
+    if ayat_hiasan and not bm.get("hiasan"):
+        bm["hiasan"] = "; ".join(ayat_hiasan[:1] + [a[:1].lower() + a[1:] for a in ayat_hiasan[1:]]) + "."
     if not bm:
         m.pop("blok_mata")
     return m, terbit

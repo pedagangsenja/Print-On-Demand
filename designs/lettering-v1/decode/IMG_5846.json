@@ -1,5 +1,5 @@
 {
- "versi": "SK09 v1.6",
+ "versi": "SK09 v1.7",
  "fail": "IMG_5846.jpeg",
  "sha1": "89b649e0a019",
  "tarikh": "2026-12-01",
@@ -80,16 +80,10 @@
    ],
    "borang_mata": {
     "arah": "mendatar",
-    "garis_dasar": "melengkung ke bawah",
+    "garis_dasar": "melengkung ke atas",
     "condong": "putar",
     "saiz": "sama",
     "bekas": "tidak"
-   },
-   "putusan": {
-    "arah": "mendatar",
-    "garis_dasar": "melengkung ke bawah",
-    "saiz": "sama",
-    "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): teks atas mengikut lengkung bulatan (tengah paling tinggi, dua hujung turun sama rata); skrip mengukur satu garis lurus pada lengkung panjang, jadi arah / tirus terkeliru. Saiz huruf sama di sepanjang lengkung (lihat upload)."
    },
    "tinggi_pct": 25.9,
    "tinggi_px": 286,
@@ -104,30 +98,29 @@
    "tepi_kasar_pct": 15.9,
    "ukuran_kasar": false,
    "garis": {
-    "cara": "huruf",
-    "n_titik": 22,
-    "tinggi_huruf_px": 93.9,
-    "sudut_dasar_darjah": -9.3,
-    "lengkung_dasar_pct": 1.0,
-    "sisa_lurus_pct": 0.2,
-    "sisa_lengkung_pct": 0.2,
-    "garis_dasar": "tidak sekata",
-    "sudut_atas_darjah": -14.6,
-    "lengkung_atas_pct": -0.2,
-    "garis_atas": "tidak sekata",
-    "sudut_tengah_darjah": -11.9,
-    "tirus_pct": -84.2,
-    "saiz_huruf": "mengecil ke kanan",
-    "keyakinan": "sederhana",
-    "sebab": "3 titik sahaja: lengkung tidak boleh dibezakan daripada hingar",
+    "cara": "bulatan",
+    "n_titik": 18,
+    "tinggi_huruf_px": 68.0,
+    "sudut_dasar_darjah": 0.0,
+    "sudut_tengah_darjah": 0.0,
+    "lengkung_dasar_pct": 311.7,
+    "lengkung_darjah": 122.7,
+    "jejari_tinggi": 5.99,
+    "sisa_bulatan_pct": 4.2,
+    "garis_dasar": "melengkung ke atas",
+    "ikut_bulatan": true,
+    "tirus_pct": -1.9,
+    "saiz_huruf": "sama",
+    "keyakinan": "tinggi",
+    "sebab": "",
     "bekas_skrip": false,
     "tapis_warna": true,
     "pembesaran": 1,
-    "jenis_condong": "tidak pasti (huruf condong)"
+    "jenis_condong": "putar (tilt)"
    },
    "garis_akhir": {
     "arah": "mendatar",
-    "garis_dasar": "melengkung ke bawah",
+    "garis_dasar": "melengkung ke atas",
     "condong": "putar",
     "saiz": "sama",
     "bekas": "tidak"
@@ -144,7 +137,7 @@
     47
    ],
    "borang_mata": {
-    "arah": "naik ke kanan",
+    "arah": "mendatar",
     "garis_dasar": "tidak sekata",
     "condong": "tidak pasti",
     "saiz": "sama",
@@ -178,7 +171,7 @@
     "jenis_condong": "tidak pasti (huruf condong)"
    },
    "garis_akhir": {
-    "arah": "naik ke kanan",
+    "arah": "mendatar",
     "garis_dasar": "tidak sekata",
     "condong": null,
     "saiz": "sama",
@@ -196,7 +189,7 @@
     71
    ],
    "borang_mata": {
-    "arah": "naik ke kanan",
+    "arah": "mendatar",
     "garis_dasar": "tidak sekata",
     "condong": "tidak pasti",
     "saiz": "sama",
@@ -230,7 +223,7 @@
     "jenis_condong": "tidak pasti (huruf condong)"
    },
    "garis_akhir": {
-    "arah": "naik ke kanan",
+    "arah": "mendatar",
     "garis_dasar": "tidak sekata",
     "condong": null,
     "saiz": "sama",
@@ -249,14 +242,10 @@
    ],
    "borang_mata": {
     "arah": "mendatar",
-    "garis_dasar": "melengkung ke atas",
+    "garis_dasar": "melengkung ke bawah",
     "condong": "putar",
     "saiz": "sama",
     "bekas": "tidak"
-   },
-   "putusan": {
-    "garis_dasar": "melengkung ke atas",
-    "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): teks bawah mengikut lengkung bulatan (tengah paling rendah, hujung naik): ikut skrip; mata asal tersalah konvensyen."
    },
    "tinggi_pct": 17.7,
    "tinggi_px": 196,
@@ -271,30 +260,29 @@
    "tepi_kasar_pct": 5.4,
    "ukuran_kasar": false,
    "garis": {
-    "cara": "huruf",
-    "n_titik": 18,
-    "tinggi_huruf_px": 67.0,
-    "sudut_dasar_darjah": 4.8,
-    "lengkung_dasar_pct": 6.1,
-    "sisa_lurus_pct": 5.2,
-    "sisa_lengkung_pct": 0.0,
-    "garis_dasar": "melengkung ke atas",
-    "sudut_atas_darjah": 4.2,
-    "lengkung_atas_pct": -2.2,
-    "garis_atas": "tidak sekata",
-    "sudut_tengah_darjah": 4.5,
-    "tirus_pct": -13.4,
-    "saiz_huruf": "mengecil ke kanan",
-    "keyakinan": "sederhana",
-    "sebab": "3 titik sahaja: lengkung tidak boleh dibezakan daripada hingar",
+    "cara": "bulatan",
+    "n_titik": 16,
+    "tinggi_huruf_px": 69.0,
+    "sudut_dasar_darjah": 1.2,
+    "sudut_tengah_darjah": 1.2,
+    "lengkung_dasar_pct": -186.8,
+    "lengkung_darjah": 93.5,
+    "jejari_tinggi": 5.93,
+    "sisa_bulatan_pct": 3.2,
+    "garis_dasar": "melengkung ke bawah",
+    "ikut_bulatan": true,
+    "tirus_pct": 6.3,
+    "saiz_huruf": "sama",
+    "keyakinan": "tinggi",
+    "sebab": "",
     "bekas_skrip": false,
     "tapis_warna": true,
     "pembesaran": 1,
-    "jenis_condong": "tidak pasti (huruf condong)"
+    "jenis_condong": "putar (tilt)"
    },
    "garis_akhir": {
     "arah": "mendatar",
-    "garis_dasar": "melengkung ke atas",
+    "garis_dasar": "melengkung ke bawah",
     "condong": "putar",
     "saiz": "sama",
     "bekas": "tidak"
@@ -614,7 +602,7 @@
     "kelas": "sans pekat",
     "mata": {
      "arah": "mendatar",
-     "garis_dasar": "melengkung ke bawah",
+     "garis_dasar": "melengkung ke atas",
      "condong": "putar",
      "saiz": "sama",
      "bekas": "tidak"
@@ -622,12 +610,6 @@
     "resipi": {
      "huruf": "SP",
      "tambahan": []
-    },
-    "putusan": {
-     "arah": "mendatar",
-     "garis_dasar": "melengkung ke bawah",
-     "saiz": "sama",
-     "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): teks atas mengikut lengkung bulatan (tengah paling tinggi, dua hujung turun sama rata); skrip mengukur satu garis lurus pada lengkung panjang, jadi arah / tirus terkeliru. Saiz huruf sama di sepanjang lengkung (lihat upload)."
     }
    },
    {
@@ -641,7 +623,7 @@
     "peranan": "penyambung",
     "kelas": "skrip berus",
     "mata": {
-     "arah": "naik ke kanan",
+     "arah": "mendatar",
      "garis_dasar": "tidak sekata",
      "condong": "tidak pasti",
      "saiz": "sama",
@@ -663,7 +645,7 @@
     "peranan": "utama",
     "kelas": "skrip berus",
     "mata": {
-     "arah": "naik ke kanan",
+     "arah": "mendatar",
      "garis_dasar": "tidak sekata",
      "condong": "tidak pasti",
      "saiz": "sama",
@@ -686,7 +668,7 @@
     "kelas": "sans pekat",
     "mata": {
      "arah": "mendatar",
-     "garis_dasar": "melengkung ke atas",
+     "garis_dasar": "melengkung ke bawah",
      "condong": "putar",
      "saiz": "sama",
      "bekas": "tidak"
@@ -694,14 +676,10 @@
     "resipi": {
      "huruf": "SP",
      "tambahan": []
-    },
-    "putusan": {
-     "garis_dasar": "melengkung ke atas",
-     "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): teks bawah mengikut lengkung bulatan (tengah paling rendah, hujung naik): ikut skrip; mata asal tersalah konvensyen."
     }
    }
   ],
-  "borang_mata": "Borang mata diisi Claude 1 Dis 2026 SEBELUM decode (semakan bebas).",
+  "borang_mata": "Borang mata diisi Claude 1 Dis 2026 SEBELUM decode (semakan bebas). Semakan 2 (1 Dis 2026): arah lengkung asal dipulihkan (atas = melengkung ke atas, bawah = melengkung ke bawah; ikut konvensyen garis_kata: positif = tengah lebih tinggi); putusan lama dibuang kerana SK09 v1.7 kini mengukur bulatan.",
   "resipi": {
    "susunan": "LN",
    "hiasan": [
@@ -711,7 +689,7 @@
     },
     {
      "kod": "HTI",
-     "pada": "bawah"
+     "pada": "bawah utama"
     }
    ],
    "ikon": [],
@@ -722,59 +700,51 @@
    "_sumber": "Resipi diisi Claude dengan mata, 1 Dis 2026 (kod: kamus.py)."
   },
   "blok_mata": {
-   "hiasan_kotak": [
-    {
-     "pada": "bawah",
-     "nama": "block",
-     "frasa": "small white hearts of different sizes scattered on both sides of the block",
-     "ayat": "One small white hearts of different sizes scattered on both sides of the block underlines the last line",
-     "kod": "HTI"
-    }
-   ],
-   "hiasan": "One small white hearts of different sizes scattered on both sides of the block underlines the last line."
+   "hiasan": "Small white four-pointed sparkle stars scattered around the lettering; small white hearts of different sizes just below the main word."
   },
   "sumber": "mata Claude",
   "diterbitkan_daripada_resipi": [
-   "hiasan bawah = small white hearts of different sizes scattered on both sides of the block"
+   "hiasan sekeliling = small white four-pointed sparkle stars",
+   "hiasan bawah utama = small white hearts of different sizes scattered on both sides of the block"
   ]
  },
  "semakan": {
-  "versi": "SK09 v1.6",
-  "padan": 5,
-  "hampir_ambang": 2,
+  "versi": "SK09 v1.7",
+  "padan": 12,
+  "hampir_ambang": 0,
   "canggah": 0,
-  "mata_sahaja": 10,
+  "mata_sahaja": 8,
   "belum_isi": 0,
-  "diputuskan": 3,
+  "diputuskan": 0,
   "butir": [
    {
     "n": 1,
     "kata": "TODAY, TOMORROW & ALWAYS",
     "medan": "arah",
     "mata": "mendatar",
-    "skrip": "turun ke kanan",
-    "status": "diputuskan",
-    "keyakinan": "sederhana",
+    "skrip": "mendatar",
+    "status": "padan",
+    "keyakinan": "tinggi",
     "nilai_akhir": "mendatar"
    },
    {
     "n": 1,
     "kata": "TODAY, TOMORROW & ALWAYS",
     "medan": "garis_dasar",
-    "mata": "melengkung ke bawah",
-    "skrip": "tidak sekata",
-    "status": "diputuskan",
-    "keyakinan": "sederhana",
-    "nilai_akhir": "melengkung ke bawah"
+    "mata": "melengkung ke atas",
+    "skrip": "melengkung ke atas",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "melengkung ke atas"
    },
    {
     "n": 1,
     "kata": "TODAY, TOMORROW & ALWAYS",
     "medan": "condong",
     "mata": "putar",
-    "skrip": null,
-    "status": "mata sahaja",
-    "keyakinan": "sederhana",
+    "skrip": "putar",
+    "status": "padan",
+    "keyakinan": "tinggi",
     "nilai_akhir": "putar"
    },
    {
@@ -782,9 +752,9 @@
     "kata": "TODAY, TOMORROW & ALWAYS",
     "medan": "saiz",
     "mata": "sama",
-    "skrip": "mengecil ke kanan",
-    "status": "diputuskan",
-    "keyakinan": "sederhana",
+    "skrip": "sama",
+    "status": "padan",
+    "keyakinan": "tinggi",
     "nilai_akhir": "sama"
    },
    {
@@ -794,18 +764,18 @@
     "mata": "tidak",
     "skrip": "tidak",
     "status": "padan",
-    "keyakinan": "sederhana",
+    "keyakinan": "tinggi",
     "nilai_akhir": "tidak"
    },
    {
     "n": 2,
     "kata": "Making a",
     "medan": "arah",
-    "mata": "naik ke kanan",
+    "mata": "mendatar",
     "skrip": "naik ke kanan",
     "status": "mata sahaja",
     "keyakinan": "rendah",
-    "nilai_akhir": "naik ke kanan"
+    "nilai_akhir": "mendatar"
    },
    {
     "n": 2,
@@ -851,11 +821,11 @@
     "n": 3,
     "kata": "Difference",
     "medan": "arah",
-    "mata": "naik ke kanan",
+    "mata": "mendatar",
     "skrip": "naik ke kanan",
     "status": "mata sahaja",
     "keyakinan": "rendah",
-    "nilai_akhir": "naik ke kanan"
+    "nilai_akhir": "mendatar"
    },
    {
     "n": 3,
@@ -902,29 +872,29 @@
     "kata": "#HEALTHCARE SQUAD",
     "medan": "arah",
     "mata": "mendatar",
-    "skrip": "naik ke kanan",
-    "status": "padan (hampir ambang)",
-    "keyakinan": "sederhana",
+    "skrip": "mendatar",
+    "status": "padan",
+    "keyakinan": "tinggi",
     "nilai_akhir": "mendatar"
    },
    {
     "n": 4,
     "kata": "#HEALTHCARE SQUAD",
     "medan": "garis_dasar",
-    "mata": "melengkung ke atas",
-    "skrip": "melengkung ke atas",
+    "mata": "melengkung ke bawah",
+    "skrip": "melengkung ke bawah",
     "status": "padan",
-    "keyakinan": "sederhana",
-    "nilai_akhir": "melengkung ke atas"
+    "keyakinan": "tinggi",
+    "nilai_akhir": "melengkung ke bawah"
    },
    {
     "n": 4,
     "kata": "#HEALTHCARE SQUAD",
     "medan": "condong",
     "mata": "putar",
-    "skrip": null,
-    "status": "mata sahaja",
-    "keyakinan": "sederhana",
+    "skrip": "putar",
+    "status": "padan",
+    "keyakinan": "tinggi",
     "nilai_akhir": "putar"
    },
    {
@@ -932,9 +902,9 @@
     "kata": "#HEALTHCARE SQUAD",
     "medan": "saiz",
     "mata": "sama",
-    "skrip": "mengecil ke kanan",
-    "status": "padan (hampir ambang)",
-    "keyakinan": "sederhana",
+    "skrip": "sama",
+    "status": "padan",
+    "keyakinan": "tinggi",
     "nilai_akhir": "sama"
    },
    {
@@ -944,55 +914,45 @@
     "mata": "tidak",
     "skrip": "tidak",
     "status": "padan",
-    "keyakinan": "sederhana",
+    "keyakinan": "tinggi",
     "nilai_akhir": "tidak"
    }
   ],
   "nota": "Kad tidak boleh diluluskan selagi ada CANGGAH atau 'mata belum isi' (enjin.py lulus)."
  },
  "boleh_tiru": {
-  "versi": "kamus v1.2",
+  "versi": "kamus v1.3",
   "ringkas": {
    "moss": {
-    "boleh": 6,
+    "boleh": 7,
     "anggaran": 0,
-    "tidak": 5,
-    "jumlah": 11
+    "tidak": 3,
+    "jumlah": 10
    },
    "ernie": {
-    "boleh": 7,
+    "boleh": 8,
     "anggaran": 0,
-    "tidak": 4,
-    "jumlah": 11
+    "tidak": 2,
+    "jumlah": 10
    },
    "klein3": {
-    "boleh": 7,
+    "boleh": 8,
     "anggaran": 0,
-    "tidak": 4,
-    "jumlah": 11
+    "tidak": 2,
+    "jumlah": 10
    }
   },
   "tidak": [
    {
-    "kod": "LN",
-    "nama": "lencana / perisai / bulatan",
-    "pada": [],
-    "status": {
-     "moss": "luar skop",
-     "ernie": "luar skop",
-     "klein3": "luar skop"
-    }
-   },
-   {
-    "kod": "LKB",
-    "nama": "melengkung ke bawah",
+    "kod": "LK",
+    "nama": "melengkung ke atas",
     "pada": [
      "TODAY, TOMORROW & ALWAYS"
     ],
     "status": {
-     "moss": "belum",
-     "ernie": "belum",
-     "klein3": "belum"
+     "moss": "belum diuji",
+     "ernie": "belum diuji",
+     "klein3": "belum diuji"
     }
    },
    {
@@ -1009,27 +969,15 @@
     }
    },
    {
-    "kod": "LK",
-    "nama": "melengkung ke atas",
+    "kod": "LKB",
+    "nama": "melengkung ke bawah",
     "pada": [
      "#HEALTHCARE SQUAD"
     ],
     "status": {
-     "moss": "belum",
-     "ernie": "belum",
-     "klein3": "belum"
-    }
-   },
-   {
-    "kod": "BTG",
-    "nama": "bintang kecil",
-    "pada": [
-     "sekeliling"
-    ],
-    "status": {
-     "moss": "belum",
-     "ernie": "belum",
-     "klein3": "belum"
+     "moss": "belum diuji",
+     "ernie": "belum diuji",
+     "klein3": "belum diuji"
     }
    }
   ]

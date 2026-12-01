@@ -1,4 +1,6 @@
-"""SK09 Decode (Standard Lettering v1.2, langkah 1: decode gambar upload). Versi 1.6, 30 Nov 2026.
+"""SK09 Decode (Standard Lettering v1.2, langkah 1: decode gambar upload). Versi 1.7, 1 Dis 2026.
+v1.7 (1 Dis 2026, ditemui pengguna pada IMG_5846: teks lencana bulat dibaca salah): garis_kata cara "bulatan" (pusat huruf
+      dipadankan pada bulatan, RANSAC); huruf yang diputar ikut bulatan = putar (tilt), bukan condong.
 v1.6 (30 Nov 2026, ditemui pengguna pada IMG_5775: 'SUCCESS' melengkung, decode tidak mengukurnya): GARIS SETIAP KATA.
       Dahulu hanya ada satu sudut untuk seluruh blok. Kini setiap kata ada kumpulan 'garis' (garis_kata.py): sudut garis
       dasar, lengkung (% tinggi huruf), tirus (huruf mengecil / membesar ke kanan), ricih lawan putar bagi kata itu,
@@ -64,7 +66,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from SK05_ukur import _skor  # noqa: E402
 import garis_kata as G  # noqa: E402
 
-VERSI = "SK09 v1.6"
+VERSI = "SK09 v1.7"
 HERE = Path(__file__).resolve().parent
 KELUAR = HERE.parent / "decode"
 
@@ -426,7 +428,7 @@ def _garis_kata(m, pilih, lembut, peta, ibg, pusat, kelas_mata, kongsi, teks=Non
     garis = {k: v for k, v in g.items() if not k.startswith("_")}
     garis["tinggi_huruf_px"] = round(g["tinggi_huruf_px"] / f, 1)
     garis.update(bekas_skrip=bool(bekas), tapis_warna=tapis, pembesaran=f,
-                 jenis_condong=G.jenis_condong(g.get("sudut_dasar_darjah"), asal))
+                 jenis_condong=("putar (tilt)" if g.get("ikut_bulatan") else G.jenis_condong(g.get("sudut_dasar_darjah"), asal)))
     if bekas:
         garis["bekas_cara"] = cara_bekas
         if tepi_label and tepi_label.get("garis_dasar") != "tidak diukur":

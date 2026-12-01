@@ -1,6 +1,8 @@
 """SK11 Frasa daripada decode (Standard Lettering v1.2, langkah 1c dan 5 QC B). Versi 1.1, 30 Nov 2026.
 v1.1: condong huruf utama untuk rujukan ricih memakai 'condong_asal_darjah' SK09 v1.5 (kata bukan skrip sahaja).
 v1.2: kata dalam bekas (label) daripada mata 'bekas_peranan'; hiasan sisi daripada mata 'blok_mata.sisi' (sedia ada).
+v1.3 (1 Dis 2026, IMG_5846): 'lengkung_baris' (baris pertama / akhir melengkung; ikut bulatan = lencana, bentuk 'a round badge');
+      huruf yang diputar ikut bulatan tidak lagi diberi frasa condong.
 
 Masalah yang dibaiki (audit 28 Nov): angka decode hampir tidak sampai ke prompt. Frasa Kad Gaya ditulis dengan mata,
 jadi boleh bercanggah dengan ukuran. Contoh K24: rekod decode menunjuk tepi strok licin (4%), tetapi frasa mata ialah
@@ -29,7 +31,7 @@ from pathlib import Path
 
 import numpy as np
 
-VERSI = "SK11 v1.2 (jadual F1)"
+VERSI = "SK11 v1.3 (jadual F1)"
 HERE = Path(__file__).resolve().parent
 
 # ciri: (sempadan tong, label BM, frasa Inggeris, jalur toleransi di sempadan, teras)
@@ -217,7 +219,14 @@ def _nama(kelas, tepi_idx):
 
 def _kes(teks):
     t = "".join(ch for ch in teks if ch.isalpha())
-    return "upper" if t.isupper() else "lower" if t.islower() else "title"
+    if t.isupper():
+        return "upper"
+    if t.islower():
+        return "lower"
+    # v1.3 (1 Dis 2026, IMG_5846 'Making a'): kata kecil selepas kata pertama = huruf besar pada kata pertama SAHAJA
+    # ('asal': teks ayat dipakai seperti ditulis). Dahulu 'title' -> 'Caring With'.
+    kata = [w for w in teks.split() if any(ch.isalpha() for ch in w)]
+    return "asal" if len(kata) > 1 and any(w[:1].islower() for w in kata[1:]) else "title"
 
 
 def draf_kad(r):
@@ -248,13 +257,15 @@ def draf_kad(r):
             it = _wajaran(kk, "indeks_tebal")
             tebal = _tong("tebal_utama_kata", it)[2] if it is not None else None
         teks_semua = " ".join(mata.get("teks_rujukan") or [])
-        kes[per] = (max((_kes(k["teks"]) for k in kk), key=["lower", "title", "upper"].index) if kk
+        kes[per] = (max((_kes(k["teks"]) for k in kk), key=["lower", "asal", "title", "upper"].index) if kk
                     else _kes(teks_semua) if teks_semua else "title")
         if kes[per] == "upper" and "letters" in nama:
             nama = nama.replace("letters", "capitals")
         slant = f(cond) if cond else None
         if per == "sokongan" and slant is None:
             slant = f("condong_huruf_utama")
+        if kk and all((k.get("garis") or {}).get("ikut_bulatan") for k in kk):
+            slant = None     # v1.3 (1 Dis 2026, IMG_5846): huruf diputar ikut bulatan, bukan condong ('slanted to the left' salah)
         lebih_tinggi = "taller than the main lines" in saiz_lalai
         saiz = saiz_lalai.replace(" and taller than the main lines", "")
         bahagian = [saiz, tebal, (sambung + nama).strip()]
@@ -290,6 +301,26 @@ def draf_kad(r):
         # ruang tepi TIDAK diambil daripada upload (kebanyakan upload dipotong rapat): 5b memakai ruang_tepi kad.
         rujukan=dict(condong_darjah=s["condong_darjah"], jenis_condong=s.get("jenis_condong"), tepi_upload_pct=s["tepi_min_pct"],
                      sumber=r["versi"] + " pada " + r["fail"]))
+    # v1.3 (1 Dis 2026, IMG_5846): baris PERTAMA / AKHIR yang melengkung (garis_akhir: ukuran skrip atau putusan mata).
+    # Frasa diletak pada baris itu sahaja oleh pembina (bahan). Teks ikut bulatan (SK09 v1.7 cara bulatan) = lencana.
+    ikut_y = sorted(K, key=lambda k: k["kotak"][1])
+    lb = {}
+    for nama_, k in (("pertama", ikut_y[0] if ikut_y else None), ("akhir", ikut_y[-1] if len(ikut_y) > 1 else None)):
+        gd = ((k or {}).get("garis_akhir") or {}).get("garis_dasar")
+        bul = bool(((k or {}).get("garis") or {}).get("ikut_bulatan")) or \
+            ((mata.get("resipi") or {}).get("susunan") == "LN" and gd in ("melengkung ke atas", "melengkung ke bawah"))
+        if gd == "melengkung ke atas":
+            lb[nama_] = ("bent into an arch along the top of an invisible circle, each letter tilted to follow the curve"
+                         if bul else "arched gently upward")
+        elif gd == "melengkung ke bawah":
+            lb[nama_] = ("bent into a smile-shaped curve along the bottom of the same invisible circle, each letter tilted to "
+                         "follow the curve" if bul else "curved gently downward")
+    if lb:
+        blok["lengkung_baris"] = lb
+        sumber["lengkung_baris"] = "angka: SK09 garis setiap kata (cara bulatan / kuadratik) + putusan mata"
+        if len(lb) == 2 and all("circle" in v for v in lb.values()):
+            blok["bentuk"] = "a round badge"
+            sumber["bentuk"] = "angka: baris pertama dan akhir ikut satu bulatan (lencana)"
     # hiasan untuk prompt: skrip hanya mengesan ada / tiada, jadi ayatnya datang daripada mata (medan 'blok_mata':
     # latar_isi, hiasan, hiasan_kotak, sisi, tertinggi). Ditanda sumber "mata".
     for kunci, nilai in (mata.get("blok_mata") or {}).items():

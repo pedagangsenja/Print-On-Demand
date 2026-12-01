@@ -17,7 +17,8 @@ Arah strok (ricih lawan putar) = ricih mendatar yang menjadikan unjuran LAJUR pa
 Gambar kecil: topeng LEMBUT (0..1) dibesarkan dahulu supaya tepi tidak bertangga (sedia()).
 Semua sudut: positif = naik ke kanan. Lengkung: positif = tengah lebih TINGGI daripada hujung (melengkung ke atas),
 dalam peratus tinggi huruf. Tirus: positif = huruf membesar ke kanan, dalam peratus tinggi huruf.
-Had: perlu sekurang-kurangnya 3 titik; dengan 3 titik lengkung tidak boleh dibezakan daripada hingar (keyakinan sederhana).
+v1.7 (1 Dis 2026): cara "bulatan" bagi teks lencana (pusat huruf dipadankan pada bulatan; huruf diputar ikut
+lengkung = putar). Had: perlu sekurang-kurangnya 3 titik; dengan 3 titik lengkung tidak boleh dibezakan daripada hingar (keyakinan sederhana).
 """
 import cv2
 import numpy as np
@@ -202,6 +203,52 @@ def _kelas(g, n):
     return "lurus"
 
 
+def _bulatan(pts, tinggi, berat=None):
+    """v1.7 (1 Dis 2026, IMG_5846 ditemui pengguna): teks yang mengikut BULATAN (lencana). Titik = pusat setiap huruf
+    (pusat kekal pada bulatan sepusat walaupun huruf diputar ikut lengkung; titik paling bawah tidak). RANSAC tiga
+    titik + padanan Kasa pada titik dalaman. Pulang dict(cx, cy, r, dalam, rms, span) atau None."""
+    P = np.asarray(pts, float)
+    n = len(P)
+    if n < 6:
+        return None
+    tol = 0.28 * tinggi
+    terbaik = None
+    idx = range(n)
+    import itertools
+    for a, b, c in itertools.combinations(idx, 3):
+        (x1, y1), (x2, y2), (x3, y3) = P[a], P[b], P[c]
+        d = 2 * (x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2))
+        if abs(d) < 1e-6:
+            continue
+        s1, s2, s3 = x1 * x1 + y1 * y1, x2 * x2 + y2 * y2, x3 * x3 + y3 * y3
+        cx = (s1 * (y2 - y3) + s2 * (y3 - y1) + s3 * (y1 - y2)) / d
+        cy = (s1 * (x3 - x2) + s2 * (x1 - x3) + s3 * (x2 - x1)) / d
+        r = np.hypot(x1 - cx, y1 - cy)
+        if r > 25 * tinggi or r < 1.5 * tinggi:
+            continue
+        dalam = np.abs(np.hypot(P[:, 0] - cx, P[:, 1] - cy) - r) < tol
+        sk = (int(dalam.sum()), -float(np.abs(np.hypot(P[dalam, 0] - cx, P[dalam, 1] - cy) - r).mean()))
+        if terbaik is None or sk > terbaik[0]:
+            terbaik = (sk, dalam)
+    if terbaik is None:
+        return None
+    dalam = terbaik[1]
+    Q = P[dalam]
+    if len(Q) < max(6, 0.55 * n):
+        return None
+    A = np.c_[2 * Q[:, 0], 2 * Q[:, 1], np.ones(len(Q))]
+    sol = np.linalg.lstsq(A, (Q ** 2).sum(1), rcond=None)[0]
+    cx, cy = sol[0], sol[1]
+    r = float(np.sqrt(sol[2] + cx * cx + cy * cy))
+    rms = float(np.sqrt(np.mean((np.hypot(Q[:, 0] - cx, Q[:, 1] - cy) - r) ** 2)))
+    sud = np.degrees(np.arctan2(Q[:, 1] - cy, Q[:, 0] - cx))
+    sud = np.sort((sud - np.median(sud) + 180) % 360 - 180)
+    span = float(sud[-1] - sud[0])
+    if span < 60 or rms > 0.2 * tinggi:   # lengkung lembut (< 60 darjah): cara kuadratik lama lebih tepat
+        return None
+    return dict(cx=float(cx), cy=float(cy), r=r, dalam=dalam, rms=rms, span=span)
+
+
 def ukur(c, bekas=False, faktor=1, n_huruf=None, skrip=False):
     """c = topeng satu kata (0/1) dalam bingkai gambar asal. bekas=True: kata dalam label pejal (ukur tepi label).
     faktor = pembesaran topeng (sedia()); keyakinan dinilai pada tinggi huruf dalam piksel gambar ASAL.
@@ -239,6 +286,41 @@ def ukur(c, bekas=False, faktor=1, n_huruf=None, skrip=False):
                                  "melengkung ke atas" if L > 0 else "melengkung ke bawah"),
                     keyakinan="rendah", sebab="kata bersambung: huruf tidak dapat diasingkan (cara unjuran)",
                     _garis_lukis=u["garis"])
+    if (not bekas) and (not skrip) and len(huruf) >= 8:
+        # v1.7: teks lencana (huruf mengikut bulatan, diputar ikut lengkung). Garis kuadratik dalam x gagal pada
+        # lengkung curam (IMG_5846: 23 huruf, hanya 3 titik dipakai, arah dan lengkung terbalik).
+        _, _, _, pus = cv2.connectedComponentsWithStats(c, 8)
+        pts = [tuple(pus[i]) for i in huruf]
+        bl = _bulatan(pts, h_ruj)
+        if bl:
+            Q = np.asarray(pts, float)[bl["dalam"]]
+            atas_ = bl["cy"] > float(np.median(Q[:, 1]))          # pusat bulatan di BAWAH huruf = tengah lebih tinggi
+            sag = bl["r"] * (1 - np.cos(np.radians(bl["span"] / 2)))
+            L = round(float(sag / h_ruj * 100) * (1 if atas_ else -1), 1)
+            o = Q[np.argsort(Q[:, 0])]
+            sd = round(-float(np.degrees(np.arctan2(o[-1][1] - o[0][1], o[-1][0] - o[0][0]))), 1)
+            sa = np.array([np.sqrt(st[i, cv2.CC_STAT_AREA]) for i in np.array(huruf)[bl["dalam"]]], float)[np.argsort(Q[:, 0])]
+            k3 = max(1, len(sa) // 3)
+            tir = round(float((np.median(sa[-k3:]) - np.median(sa[:k3])) / max(1.0, np.median(sa)) * 100), 1)
+            t0 = np.degrees(np.arctan2(o[0][1] - bl["cy"], o[0][0] - bl["cx"]))
+            t1 = np.degrees(np.arctan2(o[-1][1] - bl["cy"], o[-1][0] - bl["cx"]))
+            if atas_ and t1 < t0:
+                t1 += 360
+            if (not atas_) and t1 > t0:
+                t1 -= 360
+            lk = [(bl["cx"] + (bl["r"] + (0.5 if atas_ else -0.5) * h_ruj) * np.cos(np.radians(t)),
+                   bl["cy"] + (bl["r"] + (0.5 if atas_ else -0.5) * h_ruj) * np.sin(np.radians(t))) for t in np.linspace(t0, t1, 32)]
+            n_in = int(bl["dalam"].sum())
+            ta = h_ruj / faktor
+            ky = "tinggi" if (n_in >= 8 and ta >= 24) else "sederhana"
+            return dict(cara="bulatan", n_titik=n_in, tinggi_huruf_px=round(h_ruj, 1), sudut_dasar_darjah=sd,
+                        sudut_tengah_darjah=sd, lengkung_dasar_pct=L, lengkung_darjah=round(bl["span"], 1),
+                        jejari_tinggi=round(bl["r"] / h_ruj, 2), sisa_bulatan_pct=round(bl["rms"] / h_ruj * 100, 1),
+                        garis_dasar="melengkung ke atas" if atas_ else "melengkung ke bawah", ikut_bulatan=True,
+                        tirus_pct=tir, saiz_huruf=("mengecil ke kanan" if tir <= -AMBANG_TIRUS else
+                                                   "membesar ke kanan" if tir >= AMBANG_TIRUS else "sama"),
+                        keyakinan=ky, sebab="" if ky == "tinggi" else "huruf kecil atau titik sedikit",
+                        _titik_bawah=[tuple(map(float, q)) for q in Q], _garis_lukis=lk)
     if terasing:
         cara = "huruf"
         for i in sorted(huruf, key=lambda i: st[i, cv2.CC_STAT_LEFT]):

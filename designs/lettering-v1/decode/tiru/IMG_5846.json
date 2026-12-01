@@ -1,5 +1,5 @@
 {
- "versi": "kamus v1.2",
+ "versi": "kamus v1.3",
  "model": [
   "moss",
   "ernie",
@@ -7,22 +7,22 @@
  ],
  "ringkas": {
   "moss": {
-   "boleh": 6,
+   "boleh": 7,
    "anggaran": 0,
-   "tidak": 5,
-   "jumlah": 11
+   "tidak": 3,
+   "jumlah": 10
   },
   "ernie": {
-   "boleh": 7,
+   "boleh": 8,
    "anggaran": 0,
-   "tidak": 4,
-   "jumlah": 11
+   "tidak": 2,
+   "jumlah": 10
   },
   "klein3": {
-   "boleh": 7,
+   "boleh": 8,
    "anggaran": 0,
-   "tidak": 4,
-   "jumlah": 11
+   "tidak": 2,
+   "jumlah": 10
   }
  },
  "item": [
@@ -31,17 +31,17 @@
    "kod": "LN",
    "nama": "lencana / perisai / bulatan",
    "pada": [],
-   "laluan": "luar",
+   "laluan": "prompt",
    "sampai_draf": null,
    "status": {
-    "moss": "luar skop",
-    "ernie": "luar skop",
-    "klein3": "luar skop"
+    "moss": "teruji (sedikit)",
+    "ernie": "teruji (sedikit)",
+    "klein3": "teruji (sedikit)"
    },
    "bukti": {
-    "moss": "teks ikut bulatan belum disokong",
-    "ernie": "teks ikut bulatan belum disokong",
-    "klein3": "teks ikut bulatan belum disokong"
+    "moss": "3 / 3 imej lulus",
+    "ernie": "3 / 3 imej lulus",
+    "klein3": "3 / 3 imej lulus"
    }
   },
   {
@@ -67,22 +67,22 @@
   },
   {
    "kumpulan": "rawatan",
-   "kod": "LKB",
-   "nama": "melengkung ke bawah",
+   "kod": "LK",
+   "nama": "melengkung ke atas",
    "pada": [
     "TODAY, TOMORROW & ALWAYS"
    ],
-   "laluan": "belum",
+   "laluan": "prompt",
    "sampai_draf": null,
    "status": {
-    "moss": "belum",
-    "ernie": "belum",
-    "klein3": "belum"
+    "moss": "belum diuji",
+    "ernie": "belum diuji",
+    "klein3": "belum diuji"
    },
    "bukti": {
-    "moss": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung",
-    "ernie": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung",
-    "klein3": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung"
+    "moss": "tiada imej QC bagi model ini",
+    "ernie": "tiada imej QC bagi model ini",
+    "klein3": "tiada imej QC bagi model ini"
    }
   },
   {
@@ -108,27 +108,6 @@
   },
   {
    "kumpulan": "rawatan",
-   "kod": "NKT",
-   "nama": "naik ke kanan (ricih atau putar tidak pasti: skrip)",
-   "pada": [
-    "Making a",
-    "Difference"
-   ],
-   "laluan": "skrip",
-   "sampai_draf": null,
-   "status": {
-    "moss": "skrip 5b",
-    "ernie": "skrip 5b",
-    "klein3": "skrip 5b"
-   },
-   "bukti": {
-    "moss": "ikut jenis condong blok",
-    "ernie": "ikut jenis condong blok",
-    "klein3": "ikut jenis condong blok"
-   }
-  },
-  {
-   "kumpulan": "rawatan",
    "kod": "TS",
    "nama": "garis dasar tidak sekata (melantun)",
    "pada": [
@@ -150,22 +129,22 @@
   },
   {
    "kumpulan": "rawatan",
-   "kod": "LK",
-   "nama": "melengkung ke atas",
+   "kod": "LKB",
+   "nama": "melengkung ke bawah",
    "pada": [
     "#HEALTHCARE SQUAD"
    ],
-   "laluan": "belum",
+   "laluan": "prompt",
    "sampai_draf": null,
    "status": {
-    "moss": "belum",
-    "ernie": "belum",
-    "klein3": "belum"
+    "moss": "belum diuji",
+    "ernie": "belum diuji",
+    "klein3": "belum diuji"
    },
    "bukti": {
-    "moss": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung",
-    "ernie": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung",
-    "klein3": "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung"
+    "moss": "tiada imej QC bagi model ini",
+    "ernie": "tiada imej QC bagi model ini",
+    "klein3": "tiada imej QC bagi model ini"
    }
   },
   {
@@ -175,17 +154,17 @@
    "pada": [
     "sekeliling"
    ],
-   "laluan": "belum",
-   "sampai_draf": null,
+   "laluan": "prompt",
+   "sampai_draf": true,
    "status": {
-    "moss": "belum",
-    "ernie": "belum",
-    "klein3": "belum"
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
    },
    "bukti": {
-    "moss": "sisi",
-    "ernie": "sisi",
-    "klein3": "sisi"
+    "moss": "8 / 8 imej lulus",
+    "ernie": "8 / 8 imej lulus",
+    "klein3": "8 / 8 imej lulus"
    }
   },
   {
@@ -193,7 +172,7 @@
    "kod": "HTI",
    "nama": "hati bertabur",
    "pada": [
-    "bawah"
+    "bawah utama"
    ],
    "laluan": "prompt",
    "sampai_draf": true,

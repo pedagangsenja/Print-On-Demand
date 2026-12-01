@@ -1,4 +1,6 @@
-"""Enjin Design v1.3 (hitam putih): satu pintu masuk yang memakai decode dan QC baharu. Versi 1.3, 30 Nov 2026.
+"""Enjin Design v1.3 (hitam putih): satu pintu masuk yang memakai decode dan QC baharu. Versi 1.4, 1 Dis 2026.
+v1.4 (1 Dis 2026, keputusan pengguna): `jana` BERHENTI jika semakan boleh tiru menunjukkan ciri susunan / huruf / rawatan /
+  bekas luar skop, belum atau HILANG; `--teruskan` hanya selepas pengguna bersetuju.
 v1.3 (keputusan pengguna 30 Nov 2026): BORANG RESIPI dengan kamus gaya (kamus.py) dan semakan BOLEH TIRU sebelum jana.
   Aliran lain (prompt, jana, QC, skrip SK) sama seperti v1.2. Perintah baharu: `tiru`.
 v1.1: 5b dijalankan semula bila kad / decode rujukan berubah.
@@ -38,7 +40,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "skrip"))
-VERSI = "enjin v1.3-e1"
+VERSI = "enjin v1.4"
 MATA_TEMPLAT = dict(nama_gaya="", teks_rujukan=[], kelas_huruf="", susunan="", hiasan=[], jangan_salin=["ayat asal", "susun atur tepat"],
                     kata=[], _cara="Isi dengan mata: teks_rujukan = teks setiap baris; kata = [{teks, kotak [x0,y0,x1,y1] dalam % gambar, "
                                    "peranan utama / sokongan / penyambung, kelas (cth. skrip berus, sans pekat), "
@@ -267,8 +269,41 @@ def cmd_lulus(a):
     print("kad %s didaftar daripada draf %s (dimuat oleh kad.py)" % (kid, f.relative_to(HERE)))
 
 
+TIDAK_TIRU = ("luar skop", "belum", "HILANG")
+CIRI_UTAMA = ("susunan", "huruf", "rawatan", "bekas")
+
+
+def sekat_tiru(kid, model):
+    """v1.4 (1 Dis 2026, keputusan pengguna selepas K62l): BERHENTI sebelum jana jika semakan boleh tiru menunjukkan
+    ciri susunan / huruf / rawatan / bekas 'luar skop', 'belum' atau 'HILANG' bagi mana-mana model yang dijana.
+    (IMG_5846: lencana bulat 'luar skop' dan lengkung 'belum', tetapi 6 imej tetap dijana, ~70 minit sia-sia.)
+    Pulang senarai sekatan (kosong = boleh jana). Hiasan / ikon / kesan / warna hanya amaran."""
+    try:
+        _, nama = _rujukan(kid)
+    except KeyError:
+        return [(True, "kad %s tiada dalam kad.py: semakan boleh tiru tidak dapat dibuat" % kid)]
+    f = HERE / "decode" / "tiru" / ((nama or "") + ".json")
+    if not nama or not f.exists():
+        return []
+    sek = []
+    for it in json.loads(f.read_text()).get("item") or []:
+        st = {m: it.get("status", {}).get(m) for m in model if it.get("status", {}).get(m) in TIDAK_TIRU}
+        if st:
+            sek.append((it["kumpulan"] in CIRI_UTAMA, "%s %s %s (%s)%s" % (it["kumpulan"], it["kod"], it.get("nama", ""),
+                       ", ".join("%s: %s" % x for x in st.items()), " pada " + ", ".join(it["pada"]) if it.get("pada") else "")))
+    return sek
+
+
 def cmd_jana(a):
+    teruskan = "--teruskan" in a
+    a = [x for x in a if x != "--teruskan"]
     kod, batch, model = a[0], a[1], a[2:] or ["moss", "ernie"]
+    sek = sekat_tiru(kod[:-1], model)
+    for utama, t in sek:
+        print(("  SEKAT  " if utama else "  amaran ") + t)
+    if any(u for u, _ in sek) and not teruskan:
+        sys.exit("BERHENTI sebelum jana (enjin v1.4): ciri susunan / huruf / rawatan / bekas di atas tidak boleh ditiru. "
+                 "Lapor kepada pengguna dahulu; jalankan semula dengan --teruskan HANYA selepas pengguna bersetuju.")
     env = dict(os.environ, IDS=kod, GEN_OUT=str(HERE / "raw" / batch), GEN_SEEDS=os.environ.get("GEN_SEEDS", "42,7"))
     (HERE / "raw" / batch).mkdir(parents=True, exist_ok=True)
     rc = subprocess.run(["bash", str(HERE / "run_v12.sh"), *model], env=env).returncode

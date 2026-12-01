@@ -98,6 +98,11 @@ def bahan(kid, aid, model=None):
                  ke=sum(1 for x in baris if x["peranan"] == r),
                  tertinggi=b.get("tertinggi") == "akhir" and bool(utama) and i == utama[-1] and len(utama) > 1,
                  tengah=bool(h.get("bekas")) and n % 2 == 1 and i == n // 2)
+        # v1.3 (1 Dis 2026, IMG_5846): lengkung baris pertama / akhir (kad blok 'lengkung_baris', SK11 v1.3) masuk ke
+        # frasa huruf baris itu sahaja, jadi semua model (moss, ernie, klein3 ...) membawanya.
+        lk = (b.get("lengkung_baris") or {}).get("pertama" if i == 0 else "akhir" if i == n - 1 and n > 1 else "")
+        if lk and l["penuh"]:
+            l["penuh"], l["ringkas"], l["dulu"] = l["penuh"] + ", " + lk, l["ringkas"] + ", " + lk, None
         l["kata"], l["ialah"] = ("words", "are") if " " in l["q"] else ("word", "is")
         nampak.setdefault(kunci, i)
         baris.append(l)

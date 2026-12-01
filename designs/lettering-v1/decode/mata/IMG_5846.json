@@ -32,7 +32,7 @@
    "kelas": "sans pekat",
    "mata": {
     "arah": "mendatar",
-    "garis_dasar": "melengkung ke bawah",
+    "garis_dasar": "melengkung ke atas",
     "condong": "putar",
     "saiz": "sama",
     "bekas": "tidak"
@@ -40,12 +40,6 @@
    "resipi": {
     "huruf": "SP",
     "tambahan": []
-   },
-   "putusan": {
-    "arah": "mendatar",
-    "garis_dasar": "melengkung ke bawah",
-    "saiz": "sama",
-    "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): teks atas mengikut lengkung bulatan (tengah paling tinggi, dua hujung turun sama rata); skrip mengukur satu garis lurus pada lengkung panjang, jadi arah / tirus terkeliru. Saiz huruf sama di sepanjang lengkung (lihat upload)."
    }
   },
   {
@@ -59,7 +53,7 @@
    "peranan": "penyambung",
    "kelas": "skrip berus",
    "mata": {
-    "arah": "naik ke kanan",
+    "arah": "mendatar",
     "garis_dasar": "tidak sekata",
     "condong": "tidak pasti",
     "saiz": "sama",
@@ -81,7 +75,7 @@
    "peranan": "utama",
    "kelas": "skrip berus",
    "mata": {
-    "arah": "naik ke kanan",
+    "arah": "mendatar",
     "garis_dasar": "tidak sekata",
     "condong": "tidak pasti",
     "saiz": "sama",
@@ -104,7 +98,7 @@
    "kelas": "sans pekat",
    "mata": {
     "arah": "mendatar",
-    "garis_dasar": "melengkung ke atas",
+    "garis_dasar": "melengkung ke bawah",
     "condong": "putar",
     "saiz": "sama",
     "bekas": "tidak"
@@ -112,14 +106,10 @@
    "resipi": {
     "huruf": "SP",
     "tambahan": []
-   },
-   "putusan": {
-    "garis_dasar": "melengkung ke atas",
-    "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): teks bawah mengikut lengkung bulatan (tengah paling rendah, hujung naik): ikut skrip; mata asal tersalah konvensyen."
    }
   }
  ],
- "borang_mata": "Borang mata diisi Claude 1 Dis 2026 SEBELUM decode (semakan bebas).",
+ "borang_mata": "Borang mata diisi Claude 1 Dis 2026 SEBELUM decode (semakan bebas). Semakan 2 (1 Dis 2026): arah lengkung asal dipulihkan (atas = melengkung ke atas, bawah = melengkung ke bawah; ikut konvensyen garis_kata: positif = tengah lebih tinggi); putusan lama dibuang kerana SK09 v1.7 kini mengukur bulatan.",
  "resipi": {
   "susunan": "LN",
   "hiasan": [
@@ -129,7 +119,7 @@
    },
    {
     "kod": "HTI",
-    "pada": "bawah"
+    "pada": "bawah utama"
    }
   ],
   "ikon": [],

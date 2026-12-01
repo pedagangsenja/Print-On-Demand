@@ -160,5 +160,34 @@ def jalan(senarai=False):
     return kira, gagal
 
 
+def uji_bulatan():
+    """v1.7 (1 Dis 2026): teks lencana. Huruf dilukis satu-satu, diputar ikut bulatan (atas = lengkung ke atas,
+    bawah = lengkung ke bawah). Jangka: cara 'bulatan', kategori garis betul, arah mendatar (|sudut| <= 3)."""
+    kira = [0, 0]
+    for atas in (True, False):
+        for span in (70, 110, 150):
+            for H in (40, 90):
+                W = 2000; m = np.zeros((W, W), np.uint8); R = 6 * H; cx = cy = W // 2
+                teks = "TODAYTOMORROWALWAYS"[:int(span / 8)]
+                for j, ch in enumerate(teks):
+                    t = np.radians((-90 if atas else 90) + (-1 if atas else 1) * (-span / 2 + span * j / max(1, len(teks) - 1)))
+                    hur = np.zeros((3 * H, 3 * H), np.uint8)
+                    cv2.putText(hur, ch, (H, 2 * H), cv2.FONT_HERSHEY_DUPLEX, H / 22, 1, max(2, H // 8))
+                    sud = -np.degrees(t) - 90 if atas else -np.degrees(t) + 90
+                    hur = cv2.warpAffine(hur, cv2.getRotationMatrix2D((1.5 * H, 1.5 * H), sud, 1), (3 * H, 3 * H), flags=cv2.INTER_NEAREST)
+                    px, py = int(cx + R * np.cos(t) - 1.5 * H), int(cy + R * np.sin(t) - 1.5 * H)
+                    m[py:py + 3 * H, px:px + 3 * H] |= hur
+                ys, xs = np.nonzero(m)
+                r = G.ukur(m[ys.min():ys.max() + 1, xs.min():xs.max() + 1], n_huruf=len(teks))
+                ok = bool(r) and r.get("cara") == "bulatan" and r["garis_dasar"] == ("melengkung ke atas" if atas else "melengkung ke bawah") \
+                    and abs(r["sudut_dasar_darjah"]) <= 3
+                kira[0] += ok; kira[1] += 1
+                if not ok:
+                    print("  GAGAL bulatan", "atas" if atas else "bawah", span, H, {k: v for k, v in (r or {}).items() if not k.startswith("_")})
+    print("  bulatan        kategori + arah %d/%d" % tuple(kira))
+    return kira
+
+
 if __name__ == "__main__":
     jalan("--senarai" in sys.argv)
+    uji_bulatan()
