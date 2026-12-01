@@ -1,8 +1,8 @@
 {
  "versi": "s1 (27 Nov 2026)",
  "tarikh": "2026-12-01",
- "baris": 5786,
- "imej": 950,
+ "baris": 8391,
+ "imej": 1016,
  "kad_dipakai": [
   "K10",
   "K11",
@@ -39,7 +39,10 @@
   "K55",
   "K56",
   "K57",
+  "K58",
+  "K59",
   "K6",
+  "K60",
   "K7",
   "K8",
   "K9"
@@ -51,7 +54,7 @@
    "nama": "condong",
    "fail": "SK01_condong.py",
    "langkah": "5b",
-   "versi": "5b v1.7 (30 Nov 2026)",
+   "versi": "5b v1.10 (1 Dis 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 74,
@@ -102,16 +105,16 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 74,
-     "lulus": 65,
+     "imej": 92,
+     "lulus": 83,
      "cacat": 9,
      "input_rosak": 0,
      "belum": 0,
      "tolak": 4
     },
     "5b v1.7 (1 Dis 2026)": {
-     "imej": 9,
-     "lulus": 9,
+     "imej": 18,
+     "lulus": 18,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -126,16 +129,16 @@
      "tolak": 0
     },
     "5b v1.8 (1 Dis 2026)": {
-     "imej": 9,
-     "lulus": 9,
+     "imej": 18,
+     "lulus": 18,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
     },
     "5b v1.9 (1 Dis 2026)": {
-     "imej": 9,
-     "lulus": 9,
+     "imej": 18,
+     "lulus": 18,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -143,8 +146,8 @@
     }
    },
    "semasa": {
-    "imej": 9,
-    "lulus": 9,
+    "imej": 18,
+    "lulus": 18,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -152,11 +155,11 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 7,
+   "ubahan_dicuba": 4,
    "tindakan": [
     {
-     "jenis": "tiada",
-     "teks": "Tiada tindakan: tiada cacat berulang"
+     "jenis": "uji_semula",
+     "teks": "Kod SK01 kini 5b v1.10 (1 Dis 2026) tetapi log hanya 5b v1.1, 5b v1.2, 5b v1.3 (28 Nov 2026), 5b v1.4 (28 Nov 2026), 5b v1.5 (28 Nov 2026), 5b v1.5 (29 Nov 2026), 5b v1.6 (29 Nov 2026), 5b v1.7 (1 Dis 2026), 5b v1.7 (30 Nov 2026), 5b v1.8 (1 Dis 2026), 5b v1.9 (1 Dis 2026): catat ubahan dalam sk_ubahan.json (cuba) dan jalan semula pada imej yang sama"
     }
    ]
   },
@@ -165,7 +168,7 @@
    "nama": "ruang tepi",
    "fail": "SK02_ruang_tepi.py",
    "langkah": "5b",
-   "versi": "5b v1.7 (30 Nov 2026)",
+   "versi": "5b v1.10 (1 Dis 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 248,
@@ -216,16 +219,16 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 93,
-     "lulus": 93,
+     "imej": 134,
+     "lulus": 134,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
     },
     "5b v1.7 (1 Dis 2026)": {
-     "imej": 6,
-     "lulus": 6,
+     "imej": 12,
+     "lulus": 12,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -240,16 +243,16 @@
      "tolak": 0
     },
     "5b v1.8 (1 Dis 2026)": {
-     "imej": 6,
-     "lulus": 6,
+     "imej": 12,
+     "lulus": 12,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
     },
     "5b v1.9 (1 Dis 2026)": {
-     "imej": 8,
-     "lulus": 8,
+     "imej": 16,
+     "lulus": 16,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -257,8 +260,8 @@
     }
    },
    "semasa": {
-    "imej": 4,
-    "lulus": 4,
+    "imej": 16,
+    "lulus": 16,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -266,8 +269,12 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 13,
+   "ubahan_dicuba": 7,
    "tindakan": [
+    {
+     "jenis": "uji_semula",
+     "teks": "Kod SK02 kini 5b v1.10 (1 Dis 2026) tetapi log hanya 5b v1.1, 5b v1.2, 5b v1.3 (28 Nov 2026), 5b v1.4 (28 Nov 2026), 5b v1.5 (28 Nov 2026), 5b v1.5 (29 Nov 2026), 5b v1.6 (29 Nov 2026), 5b v1.7 (1 Dis 2026), 5b v1.7 (30 Nov 2026), 5b v1.8 (1 Dis 2026), 5b v1.9 (1 Dis 2026): catat ubahan dalam sk_ubahan.json (cuba) dan jalan semula pada imej yang sama"
+    },
     {
      "jenis": "ukur",
      "teks": "Kad K26 tiada rujukan ruang tepi: ukur SK05 pada IMG_5845"
@@ -282,15 +289,15 @@
     },
     {
      "jenis": "ukur",
-     "teks": "Kad K55 tiada rujukan ruang tepi: ukur SK05 pada IMG_5775"
-    },
-    {
-     "jenis": "ukur",
      "teks": "Kad K56 tiada rujukan ruang tepi: ukur SK05 pada IMG_5899"
     },
     {
      "jenis": "ukur",
      "teks": "Kad K57 tiada rujukan ruang tepi: ukur SK05 pada IMG_5875"
+    },
+    {
+     "jenis": "ukur",
+     "teks": "Kad K59 tiada rujukan ruang tepi: ukur SK05 pada IMG_5884"
     }
    ]
   },
@@ -299,7 +306,7 @@
    "nama": "kedudukan",
    "fail": "SK03_kedudukan.py",
    "langkah": "5b",
-   "versi": "5b v1.7 (30 Nov 2026)",
+   "versi": "5b v1.10 (1 Dis 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 54,
@@ -382,8 +389,8 @@
      "tolak": 0
     },
     "5b v1.9 (1 Dis 2026)": {
-     "imej": 2,
-     "lulus": 2,
+     "imej": 4,
+     "lulus": 4,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -391,8 +398,8 @@
     }
    },
    "semasa": {
-    "imej": 3,
-    "lulus": 3,
+    "imej": 4,
+    "lulus": 4,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -403,8 +410,8 @@
    "ubahan_dicuba": 0,
    "tindakan": [
     {
-     "jenis": "tiada",
-     "teks": "Tiada tindakan: tiada cacat berulang"
+     "jenis": "uji_semula",
+     "teks": "Kod SK03 kini 5b v1.10 (1 Dis 2026) tetapi log hanya 5b v1.1, 5b v1.2, 5b v1.3 (28 Nov 2026), 5b v1.4 (28 Nov 2026), 5b v1.5 (28 Nov 2026), 5b v1.5 (29 Nov 2026), 5b v1.6 (29 Nov 2026), 5b v1.7 (1 Dis 2026), 5b v1.7 (30 Nov 2026), 5b v1.8 (1 Dis 2026), 5b v1.9 (1 Dis 2026): catat ubahan dalam sk_ubahan.json (cuba) dan jalan semula pada imej yang sama"
     }
    ]
   },
@@ -413,7 +420,7 @@
    "nama": "hitam putih",
    "fail": "SK04_hitam_putih.py",
    "langkah": "5b",
-   "versi": "5b v1.7 (30 Nov 2026)",
+   "versi": "5b v1.10 (1 Dis 2026)",
    "ikut_versi": {
     "5b v1.1": {
      "imej": 308,
@@ -464,16 +471,16 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 109,
-     "lulus": 109,
+     "imej": 150,
+     "lulus": 150,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
     },
     "5b v1.7 (1 Dis 2026)": {
-     "imej": 9,
-     "lulus": 9,
+     "imej": 18,
+     "lulus": 18,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -488,16 +495,16 @@
      "tolak": 0
     },
     "5b v1.8 (1 Dis 2026)": {
-     "imej": 9,
-     "lulus": 9,
+     "imej": 18,
+     "lulus": 18,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
      "tolak": 0
     },
     "5b v1.9 (1 Dis 2026)": {
-     "imej": 9,
-     "lulus": 9,
+     "imej": 18,
+     "lulus": 18,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -505,8 +512,8 @@
     }
    },
    "semasa": {
-    "imej": 4,
-    "lulus": 4,
+    "imej": 18,
+    "lulus": 18,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -517,8 +524,8 @@
    "ubahan_dicuba": 0,
    "tindakan": [
     {
-     "jenis": "tiada",
-     "teks": "Tiada tindakan: tiada cacat berulang"
+     "jenis": "uji_semula",
+     "teks": "Kod SK04 kini 5b v1.10 (1 Dis 2026) tetapi log hanya 5b v1.1, 5b v1.2, 5b v1.3 (28 Nov 2026), 5b v1.4 (28 Nov 2026), 5b v1.5 (28 Nov 2026), 5b v1.5 (29 Nov 2026), 5b v1.6 (29 Nov 2026), 5b v1.7 (1 Dis 2026), 5b v1.7 (30 Nov 2026), 5b v1.8 (1 Dis 2026), 5b v1.9 (1 Dis 2026): catat ubahan dalam sk_ubahan.json (cuba) dan jalan semula pada imej yang sama"
     }
    ]
   },
@@ -653,7 +660,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 44,
+   "ubahan_dicuba": 22,
    "tindakan": [
     {
      "jenis": "ukur",
@@ -714,7 +721,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 12,
+   "ubahan_dicuba": 6,
    "tindakan": [
     {
      "jenis": "parameter",
@@ -761,7 +768,7 @@
    "nama": "decode",
    "fail": "SK09_decode.py",
    "langkah": "?",
-   "versi": "SK09 v1.6",
+   "versi": "SK09 v1.7",
    "ikut_versi": {},
    "semasa": {
     "imej": 0,
@@ -873,11 +880,273 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 3,
+   "ubahan_dicuba": 1,
    "tindakan": [
     {
      "jenis": "tiada",
      "teks": "Tiada tindakan: tiada cacat berulang"
+    }
+   ]
+  },
+  "SK14": {
+   "sk": "SK14",
+   "nama": "tirus",
+   "fail": "SK14_tirus.py",
+   "langkah": "5b (sebelum SK16)",
+   "versi": "5b v1.10 (1 Dis 2026)",
+   "ikut_versi": {
+    "5b v1.1": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.2": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.3 (28 Nov 2026)": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.4 (28 Nov 2026)": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.5 (28 Nov 2026)": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.5 (29 Nov 2026)": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.6 (29 Nov 2026)": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.7 (1 Dis 2026)": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.7 (30 Nov 2026)": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.8 (1 Dis 2026)": {
+     "imej": 8,
+     "lulus": 8,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.9 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    }
+   },
+   "semasa": {
+    "imej": 9,
+    "lulus": 9,
+    "cacat": 0,
+    "input_rosak": 0,
+    "belum": 0,
+    "tolak": 0
+   },
+   "berulang": [],
+   "calon": [],
+   "ubahan_dicuba": 1,
+   "tindakan": [
+    {
+     "jenis": "uji_semula",
+     "teks": "Kod SK14 kini 5b v1.10 (1 Dis 2026) tetapi log hanya 5b v1.1, 5b v1.2, 5b v1.3 (28 Nov 2026), 5b v1.4 (28 Nov 2026), 5b v1.5 (28 Nov 2026), 5b v1.5 (29 Nov 2026), 5b v1.6 (29 Nov 2026), 5b v1.7 (1 Dis 2026), 5b v1.7 (30 Nov 2026), 5b v1.8 (1 Dis 2026), 5b v1.9 (1 Dis 2026): catat ubahan dalam sk_ubahan.json (cuba) dan jalan semula pada imej yang sama"
+    }
+   ]
+  },
+  "SK15": {
+   "sk": "SK15",
+   "nama": "stensil",
+   "fail": "SK15_stensil.py",
+   "langkah": "6",
+   "versi": "SK15 v1.0 (1 Dis 2026)",
+   "ikut_versi": {
+    "SK15 v1.0 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    }
+   },
+   "semasa": {
+    "imej": 9,
+    "lulus": 9,
+    "cacat": 0,
+    "input_rosak": 0,
+    "belum": 0,
+    "tolak": 0
+   },
+   "berulang": [],
+   "calon": [],
+   "ubahan_dicuba": 0,
+   "tindakan": [
+    {
+     "jenis": "tiada",
+     "teks": "Tiada tindakan: tiada cacat berulang"
+    }
+   ]
+  },
+  "SK16": {
+   "sk": "SK16",
+   "nama": "lengkung",
+   "fail": "SK16_lengkung.py",
+   "langkah": "5b (sebelum SK01)",
+   "versi": "5b v1.10 (1 Dis 2026)",
+   "ikut_versi": {
+    "5b v1.1": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.2": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.3 (28 Nov 2026)": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.4 (28 Nov 2026)": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.5 (28 Nov 2026)": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.5 (29 Nov 2026)": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.6 (29 Nov 2026)": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.7 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.7 (30 Nov 2026)": {
+     "imej": 0,
+     "lulus": 0,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.8 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "5b v1.9 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    }
+   },
+   "semasa": {
+    "imej": 9,
+    "lulus": 9,
+    "cacat": 0,
+    "input_rosak": 0,
+    "belum": 0,
+    "tolak": 0
+   },
+   "berulang": [],
+   "calon": [],
+   "ubahan_dicuba": 1,
+   "tindakan": [
+    {
+     "jenis": "uji_semula",
+     "teks": "Kod SK16 kini 5b v1.10 (1 Dis 2026) tetapi log hanya 5b v1.1, 5b v1.2, 5b v1.3 (28 Nov 2026), 5b v1.4 (28 Nov 2026), 5b v1.5 (28 Nov 2026), 5b v1.5 (29 Nov 2026), 5b v1.6 (29 Nov 2026), 5b v1.7 (1 Dis 2026), 5b v1.7 (30 Nov 2026), 5b v1.8 (1 Dis 2026), 5b v1.9 (1 Dis 2026): catat ubahan dalam sk_ubahan.json (cuba) dan jalan semula pada imej yang sama"
     }
    ]
   }

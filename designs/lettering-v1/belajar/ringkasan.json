@@ -1,7 +1,7 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
  "tarikh": "2026-12-01",
- "imej": 958,
+ "imej": 949,
  "suka": 0,
  "tolak": 0,
  "model": {
@@ -213,48 +213,47 @@
      "design": 34
     },
     "r3": {
-     "imej": 41,
-     "lulus": 31,
-     "pct": 76,
+     "imej": 38,
+     "lulus": 30,
+     "pct": 79,
      "suka": 0,
      "tolak": 0,
-     "design": 12
+     "design": 11
     }
    },
    "semasa": {
-    "imej": 41,
-    "lulus": 31,
-    "pct": 76,
+    "imej": 38,
+    "lulus": 30,
+    "pct": 79,
     "suka": 0,
     "tolak": 0,
-    "design": 12
+    "design": 11
    },
    "semua": {
-    "imej": 231,
-    "lulus": 164,
+    "imej": 228,
+    "lulus": 163,
     "pct": 71,
     "suka": 0,
     "tolak": 0,
-    "design": 68
+    "design": 66
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 33,
-     "gagal": 6,
+     "imej": 31,
+     "gagal": 5,
      "design": [
       "K26u",
       "K55d",
+      "K55r",
       "K56w",
       "K57s",
-      "charming-pascal:K55r",
-      "charming-pascal:K58v",
-      "charming-pascal:K58x",
-      "focused-hamilton:K57s",
-      "nifty-hamilton:K57r",
-      "nifty-lovelace:K50k",
-      "serene-carson:K55r"
+      "K58v",
+      "K58x",
+      "K59s",
+      "K60r",
+      "nifty-lovelace:K50k"
      ],
      "cadangan": null,
      "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
@@ -266,10 +265,10 @@
      "gagal": 2,
      "design": [
       "K26u",
+      "K55r",
       "K56w",
-      "charming-pascal:K58x",
-      "focused-hamilton:K57s",
-      "serene-carson:K55r"
+      "K58x",
+      "K59s"
      ],
      "cadangan": null,
      "cadangan_teks": "Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna"
@@ -281,8 +280,8 @@
      "gagal": 2,
      "design": [
       "K55d",
-      "nifty-lovelace:K22c",
-      "serene-carson:K55r"
+      "K55r",
+      "nifty-lovelace:K22c"
      ],
      "cadangan": null,
      "cadangan_teks": "Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna"
@@ -341,35 +340,35 @@
      "design": 1
     },
     "r1": {
-     "imej": 139,
-     "lulus": 124,
+     "imej": 136,
+     "lulus": 121,
      "pct": 89,
      "suka": 0,
      "tolak": 0,
-     "design": 46
+     "design": 45
     }
    },
    "semasa": {
-    "imej": 139,
-    "lulus": 124,
+    "imej": 136,
+    "lulus": 121,
     "pct": 89,
     "suka": 0,
     "tolak": 0,
-    "design": 46
+    "design": 45
    },
    "semua": {
-    "imej": 190,
-    "lulus": 141,
+    "imej": 187,
+    "lulus": 138,
     "pct": 74,
     "suka": 0,
     "tolak": 0,
-    "design": 67
+    "design": 65
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 46,
+     "imej": 43,
      "gagal": 6,
      "design": [
       "K23f",
@@ -379,14 +378,13 @@
       "K44j",
       "K51m",
       "K55d",
+      "K55r",
       "K57s",
-      "charming-pascal:K55r",
-      "charming-pascal:K58v",
-      "charming-pascal:K58x",
-      "focused-hamilton:K57s",
-      "nifty-hamilton:K57r",
-      "nifty-lovelace:K50k",
-      "serene-carson:K55r"
+      "K58v",
+      "K58x",
+      "K59s",
+      "K60r",
+      "nifty-lovelace:K50k"
      ],
      "cadangan": null,
      "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
@@ -496,29 +494,29 @@
      "design": 34
     },
     "r2": {
-     "imej": 37,
-     "lulus": 36,
+     "imej": 34,
+     "lulus": 33,
      "pct": 97,
      "suka": 0,
      "tolak": 0,
-     "design": 11
+     "design": 10
     }
    },
    "semasa": {
-    "imej": 37,
-    "lulus": 36,
+    "imej": 34,
+    "lulus": 33,
     "pct": 97,
     "suka": 0,
     "tolak": 0,
-    "design": 11
+    "design": 10
    },
    "semua": {
-    "imej": 154,
-    "lulus": 137,
+    "imej": 151,
+    "lulus": 134,
     "pct": 89,
     "suka": 0,
     "tolak": 0,
-    "design": 47
+    "design": 45
    },
    "berulang": [
     {
@@ -535,20 +533,19 @@
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 36,
+     "imej": 33,
      "gagal": 0,
      "design": [
       "K55d",
+      "K55r",
       "K56w",
       "K57s",
-      "charming-pascal:K55r",
-      "charming-pascal:K58v",
-      "charming-pascal:K58x",
-      "focused-hamilton:K57s",
-      "nifty-hamilton:K57r",
+      "K58v",
+      "K58x",
+      "K59s",
+      "K60r",
       "nifty-lovelace:K22c",
-      "nifty-lovelace:K50k",
-      "serene-carson:K55r"
+      "nifty-lovelace:K50k"
      ],
      "cadangan": null,
      "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
@@ -556,12 +553,11 @@
     {
      "kelas": "hiasan_lebih",
      "nama": "Hiasan yang tidak diminta",
-     "imej": 4,
+     "imej": 3,
      "gagal": 0,
      "design": [
       "K55d",
-      "charming-pascal:K55r",
-      "serene-carson:K55r"
+      "K55r"
      ],
      "cadangan": "hiasan_tepat",
      "cadangan_teks": "Nyatakan hiasan yang dibenarkan dengan tepat, tambah \"clean empty background\""

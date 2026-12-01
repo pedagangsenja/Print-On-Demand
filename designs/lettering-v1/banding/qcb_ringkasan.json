@@ -1,16 +1,16 @@
 {
  "versi": "SK10_ringkas v1.0",
  "tarikh": "2026-11-28",
- "imej": 433,
- "gabungan_kad_model": 150,
+ "imej": 490,
+ "gabungan_kad_model": 159,
  "nota": "Calon ubahan daripada QC B (ciri gagal berulang lawan gambar upload). Calon sahaja; ukuran_lemah = ciri yang ujian 384 imej tunjuk lemah sebagai ukuran. Dikira daripada imej betul/ sedia ada.",
  "ringkasan": {
-  "calon": 123,
-  "kad": 52,
-  "model": 61,
+  "calon": 131,
+  "kad": 56,
+  "model": 65,
   "skrip": 10,
-  "ukuran_lemah": 47,
-  "kad_ukuran_kuat": 9
+  "ukuran_lemah": 51,
+  "kad_ukuran_kuat": 12
  },
  "calon": [
   {
@@ -166,6 +166,54 @@
    "kekuatan": "kuat",
    "ukuran_lemah": false,
    "tindakan": "ubah frasa kad K57: saiz_sokongan -> very large and taller than the main lines"
+  },
+  {
+   "kad": "K58",
+   "ciri": "penjajaran",
+   "jenis": "kad",
+   "model_gagal": [
+    "ernie",
+    "klein3"
+   ],
+   "bil_model": 3,
+   "dapat": "sama lebar (kiri dan kanan rata)",
+   "sasaran": "tengah",
+   "frasa_sasaran": "centered",
+   "kekuatan": "kuat",
+   "ukuran_lemah": false,
+   "tindakan": "ubah frasa kad K58: penjajaran -> centered"
+  },
+  {
+   "kad": "K59",
+   "ciri": "saiz_sokongan",
+   "jenis": "kad",
+   "model_gagal": [
+    "ernie",
+    "klein3"
+   ],
+   "bil_model": 3,
+   "dapat": "sama besar",
+   "sasaran": "lebih kecil",
+   "frasa_sasaran": "large",
+   "kekuatan": "kuat",
+   "ukuran_lemah": false,
+   "tindakan": "ubah frasa kad K59: saiz_sokongan -> large"
+  },
+  {
+   "kad": "K60",
+   "ciri": "penjajaran",
+   "jenis": "kad",
+   "model_gagal": [
+    "ernie",
+    "klein3"
+   ],
+   "bil_model": 3,
+   "dapat": "sama lebar (kiri dan kanan rata)",
+   "sasaran": "tengah",
+   "frasa_sasaran": "centered",
+   "kekuatan": "kuat",
+   "ukuran_lemah": false,
+   "tindakan": "ubah frasa kad K60: penjajaran -> centered"
   },
   {
    "kad": "K2",
@@ -440,6 +488,21 @@
    "kekuatan": "kuat",
    "ukuran_lemah": false,
    "tindakan": "kad K53: kontras_strok gagal pada klein3, moss sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K60",
+   "ciri": "saiz_sokongan",
+   "jenis": "model",
+   "model_gagal": [
+    "ernie"
+   ],
+   "bil_model": 3,
+   "dapat": "lebih kecil",
+   "sasaran": "sama besar",
+   "frasa_sasaran": "very large",
+   "kekuatan": "kuat",
+   "ukuran_lemah": false,
+   "tindakan": "kad K60: saiz_sokongan gagal pada ernie sahaja -> ubah aturan model itu atau tukar model"
   },
   {
    "kad": "K3",
@@ -1225,21 +1288,6 @@
    "tindakan": "kad K53: bekas gagal pada ernie sahaja -> ubah aturan model itu atau tukar model"
   },
   {
-   "kad": "K55",
-   "ciri": "garis_sapuan",
-   "jenis": "model",
-   "model_gagal": [
-    "klein3"
-   ],
-   "bil_model": 3,
-   "dapat": "tiada",
-   "sasaran": "ada",
-   "frasa_sasaran": "a long swash or short dash strokes",
-   "kekuatan": "sederhana",
-   "ukuran_lemah": false,
-   "tindakan": "kad K55: garis_sapuan gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
-  },
-  {
    "kad": "K57",
    "ciri": "garis_sapuan",
    "jenis": "model",
@@ -1253,6 +1301,21 @@
    "kekuatan": "sederhana",
    "ukuran_lemah": false,
    "tindakan": "kad K57: garis_sapuan gagal pada ernie sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K60",
+   "ciri": "garis_sapuan",
+   "jenis": "model",
+   "model_gagal": [
+    "ernie"
+   ],
+   "bil_model": 3,
+   "dapat": "tiada",
+   "sasaran": "ada",
+   "frasa_sasaran": "a long swash or short dash strokes",
+   "kekuatan": "sederhana",
+   "ukuran_lemah": false,
+   "tindakan": "kad K60: garis_sapuan gagal pada ernie sahaja -> ubah aturan model itu atau tukar model"
   },
   {
    "kad": "K2",
@@ -1641,6 +1704,23 @@
    "tindakan": "ubah frasa kad K57: hubungan_baris -> are clearly separated"
   },
   {
+   "kad": "K59",
+   "ciri": "tepi_strok",
+   "jenis": "kad",
+   "model_gagal": [
+    "ernie",
+    "klein3",
+    "moss"
+   ],
+   "bil_model": 3,
+   "dapat": "licin",
+   "sasaran": "sedikit kasar",
+   "frasa_sasaran": "slightly rough hand-drawn edges",
+   "kekuatan": "lemah",
+   "ukuran_lemah": true,
+   "tindakan": "ubah frasa kad K59: tepi_strok -> slightly rough hand-drawn edges"
+  },
+  {
    "kad": "K2",
    "ciri": "hubungan_baris",
    "jenis": "model",
@@ -2019,6 +2099,51 @@
    "kekuatan": "lemah",
    "ukuran_lemah": true,
    "tindakan": "kad K55: hubungan_baris gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K58",
+   "ciri": "hubungan_baris",
+   "jenis": "model",
+   "model_gagal": [
+    "klein3"
+   ],
+   "bil_model": 3,
+   "dapat": "terpisah",
+   "sasaran": "rapat",
+   "frasa_sasaran": "sit close together",
+   "kekuatan": "lemah",
+   "ukuran_lemah": true,
+   "tindakan": "kad K58: hubungan_baris gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K59",
+   "ciri": "hubungan_baris",
+   "jenis": "model",
+   "model_gagal": [
+    "klein3"
+   ],
+   "bil_model": 3,
+   "dapat": "terpisah",
+   "sasaran": "rapat",
+   "frasa_sasaran": "sit close together",
+   "kekuatan": "lemah",
+   "ukuran_lemah": true,
+   "tindakan": "kad K59: hubungan_baris gagal pada klein3 sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K60",
+   "ciri": "hubungan_baris",
+   "jenis": "model",
+   "model_gagal": [
+    "ernie"
+   ],
+   "bil_model": 3,
+   "dapat": "rapat",
+   "sasaran": "terpisah",
+   "frasa_sasaran": "are clearly separated",
+   "kekuatan": "lemah",
+   "ukuran_lemah": true,
+   "tindakan": "kad K60: hubungan_baris gagal pada ernie sahaja -> ubah aturan model itu atau tukar model"
   }
  ]
 }

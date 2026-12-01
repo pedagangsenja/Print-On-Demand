@@ -109,6 +109,33 @@ Guna: `python3 skrip/SK09_decode.py <gambar> [--semak]`; `python3 skrip/SK10_ban
 - Hanya 30.7% imej sedia ada lulus SEMUA ciri teras dengan rujukan sendiri, jadi ciri teras TIDAK boleh menjadi pintu lulus; ia menanda sahaja.
 - Belum diketahui: sama ada "tepi strok" gagal kerana jana memang kerap bertepi kasar, atau kerana ukurannya hingar pada imej jana. Perlu semakan mata pada sampel.
 
+## Gabungan enam sesi Design v1.3 dan sekatan sebelum jana (1 Dis 2026, keputusan pengguna)
+
+- **Sebab.** Enam sesi serentak membaiki decode pada cawangan berlainan (K55r lengkung dan tirus, K57s grunge, K58 stensil). Nombor kad, nombor skrip, kod kamus dan huruf ayat bertembung. Digabung ke `claude/gracious-darwin-pia8qk`.
+- **Nombor selepas gabungan:**
+
+| Perkara | Dahulu (sesi) | Kini |
+|---|---|---|
+| Skrip lengkung baris pertama | SK13 (serene-carson) | **SK16** (`SK16_lengkung.py`) |
+| Skrip decode tekstur | SK13 (cuba-buat-guna) | SK13 (kekal) |
+| Skrip tirus / stensil | SK14 / SK15 | kekal |
+| Kad IMG_5884, ayat "Work Hard Stay Humble" | K57s (focused-hamilton), batch v13-k57 | **K59y**, batch v13-k59 |
+| Kad IMG_5757, ayat "Train Hard, Rest Well. Stay Strong, Never Quit." | K57r (nifty-hamilton), batch v13-k57 | **K60z**, batch v13-k60 |
+| Kad IMG_5875 / IMG_5891 | K57 / K58 | kekal |
+| Kod kamus tepi semburan cat (IMG_5891) | SMB (charming-pascal) | **TSB**; SMB kekal = bintik semburan halus (tekstur) |
+| Kamus / 5b | v1.1, v1.2 / v1.7, v1.9 (dua sesi memakai nombor sama) | kamus v1.3 / 5b v1.10 |
+
+- Rekod lama sesi itu (log 5b, QC, rekod decode) ditukar kepada nombor baharu. Baris AI Image Test U33 (K57r) dan U35 (K57s "Work Hard") di dashboard BELUM ditukar. Jangan jalankan `gabung_cawangan.py` semula untuk lima cawangan itu (salinan `cawangan/<sesi>/` dibuang supaya rekod tidak dikira dua kali).
+- **Sekatan sebelum jana (`enjin.py`, sekatan v1.0).** Sebab: pada 3 / 3 gambar baharu (K55r, K57s, K58) decode nampak atau patut nampak ciri utama, tetapi ciri bertanda "belum" / "luar skop" hanya dilapor dalam jadual boleh tiru dan jana tetap berjalan; pengguna yang menemui setiap satu. Kini `enjin.py jana` berhenti selagi ada halangan:
+  1. **ZUM** (kerja Claude): `enjin.py zum <gambar>` membuat potongan dibesarkan; Claude melihat setiap potongan dan mengisi `resipi.zum` {tarikh, catatan}. Sebab: K58 (stensil, tepi semburan, titisan) hanya dikesan selepas zum.
+  2. **TIADA_KOD** (kerja Claude): `resipi.tiada_kod` = senarai ciri yang nampak tetapi tiada kod kamus ([] jika tiada). Setiap satu menjadi halangan X1, X2, ... Sebab: kamus senarai tertutup.
+  3. **Item resipi yang tidak akan ditiru**: status bukan teruji / anggaran / skrip bagi mana-mana model yang dijana (belum, luar skop, HILANG, lemah, belum diuji).
+  4. **Laluan skrip tanpa bahan**: lengkung (SK16) atau tirus (SK14) tanpa `rujukan.lengkung_baris1_pct` / `rujukan.tirus_baris1_pct` dalam kad, atau pada kata yang bukan baris pertama; tekstur tanpa `resipi_tekstur` dalam kad.
+- Halangan 3 dan 4 hanya dibuka oleh jawapan pengguna: `enjin.py terima <gambar> KOD[,KOD] --sebab "<jawapan pengguna>"` (rekod `decode/sekatan/<gambar>.json`: tarikh, sebab, status ketika itu). Tiada pilihan paksa. Jika pengguna mahu ciri itu, laluan (frasa atau skrip) dibina dahulu. Selepas jana, enjin mencetak senarai ciri yang tidak ditiru untuk dilapor bersama hasil.
+- `enjin.py lulus` dan `enjin.py sekatan <Kxx>` mencetak senarai yang sama. Kad lama tanpa rekod decode: sekatan tidak berkenaan.
+- **Keadaan 1 Dis 2026:** semua kad decode (K26, K55–K60) ditahan: tiada satu pun ada `resipi.zum` dan `resipi.tiada_kod`. Halangan pengguna: K55 LBL (ERNIE lemah), BYG, W2; K56 TS (MOSS lemah), FLR (HILANG), TTK (belum); K57 W2; K58 sn (HILANG), KSR (kad tiada resipi tekstur; karat dibuat SK15); K59 KSR, BYG, GRD, LTR, W2; K60 KSR, W2; K26 IGH.
+- **Had:** (1) sekatan hanya menahan apa yang ADA dalam resipi; ciri yang mata Claude terlepas walaupun selepas zum tetap lolos; (2) `resipi.zum` ialah akuan Claude, bukan ukuran; (3) gambar upload kecil (IMG_5775: 236 px lebar) tidak bertambah butiran bila dizum: enjin memberi amaran; (4) tiada semakan SELEPAS jana bagi setiap item resipi (lengkung, tirus, tekstur belum ciri QC B); (5) diuji tanpa jana: senarai halangan 8 kad, `jana` ditahan, `terima` menolak ZUM. Bukti lemah.
+
 ## Decode tekstur dipisah daripada bentuk (SK13, 1 Dis 2026, keputusan pengguna)
 Masalah: decode v1.3 K57 (IMG_5875) menanda kod grunge (KSR) "luar skop", jadi kad tertulis "tekstur: tiada" dan rupa rustic hilang. Pengguna: gaya rustic akan berjenis-jenis atas font; susunan sudah betul.
 - **Bentuk** (susunan, huruf, bekas) → prompt, seperti dahulu. Prompt meminta huruf bersih ("clean solid edges") bila kad ada tekstur, supaya tepi tidak kasar berganda.
@@ -731,8 +758,8 @@ Skrip di sini ialah kerja SELEPAS jana (pembetulan 5b dan kemasan langkah 6). Al
 | SK08 | Bayang ikut kad (`SK08_bayang.py`) | 6 | Bayang 3D dalam huruf: bahagian bawah setiap strok peranan yang diminta jadi kelabu | `rujukan.bayang` (arah, nisbah, warna; diukur `--ukur` pada gambar upload) | Dibina 27 Nov 2026; diukur pada IMG_5775; diuji pada 12 imej K3K yang lulus SK07. Bayang lembut K1 belum (lihat bawah) |
 | SK09 | Decode (`SK09_decode.py`) | 1u, 5 (QC B) | Rekod decode satu gambar: susunan, baris, elemen, warna, tekstur | – (skrip ini yang menghasilkan rekod untuk kad) | v1.2 (28 Nov 2026): ciri seluruh blok + kotak kata (mata Claude) untuk lettering. Diuji pada 16 gambar upload dan 24 imej jana. Tidak menamakan font; pecahan baris lettering betul 3 / 12 sahaja. **v1.7 (1 Dis 2026):** lebar setiap huruf dibahagi tinggi huruf garis (bukan tinggi kotak kata; IMG_5775 SUCCESS 0.38 → 0.52); ubahan tirus dicuba dan KALAH (ujian jawapan diketahui 288 → 280), dipulangkan |
 | SK10 | Banding (`SK10_banding.py`) | 5 (QC B) | Banding rekod decode imej jana dengan rekod upload; skor persamaan + satu ubahan seterusnya | – (membaca dua rekod SK09) | v1.2 (28 Nov 2026): dua profil + banding kata ikut peranan. Diuji pada 24 imej jana lawan 6 upload. Had dan berat belum ditentukur; skor keseluruhan belum selari dengan mata |
-| SK13 | Lengkung baris pertama (`SK13_lengkung.py`) | 5b (sebelum SK01) | Anjak piksel baris pertama sahaja ke atas ikut parabola sehingga lengkung tepi atasnya sama dengan rujukan | `rujukan.lengkung_baris1_pct` (diukur `SK13_lengkung.py --ukur` pada gambar upload) | Dibina 1 Dis 2026 (keputusan pengguna, IMG_5775 'SUCCESS'); diuji pada 9 imej v13-k55r-lk (MOSS, ERNIE, Klein3): lengkung 1.2–4.8 → 5.8–6.4 (rujukan 6.7), 5b lulus 9/9, ejaan dan tepi strok tidak berubah. Huruf di hujung condong sedikit (lenturan imej, bukan susun semula huruf). Tirus belum |
-| SK14 | Tirus baris pertama (`SK14_tirus.py`) | 5b (sebelum SK13) | Skala menegak piksel baris pertama sahaja sekitar garis dasarnya, lurus ikut x, sehingga tirus sama dengan rujukan | `rujukan.tirus_baris1_pct` (garis_kata, cara SK09) | Dibina 1 Dis 2026 (keputusan pengguna, IMG_5775 'SUCCESS' -27.7%); diuji pada 9 imej v13-k55r-lk: 8 dijalankan, tirus -4.3..+2.5 → -27.2..-29.0 (Klein3 s42 ukuran selepas -9.5 tidak stabil; mata: tirus nampak), 1 dalam had (ERNIE s42 -25.8); 5b lulus 9/9. Satu laluan sahaja (ulang memberi ukuran berayun) |
+| SK16 | Lengkung baris pertama (`SK16_lengkung.py`; dahulu SK13 dalam sesi serene-carson, dinomborkan semula 1 Dis 2026 kerana SK13 = decode tekstur) | 5b (sebelum SK01) | Anjak piksel baris pertama sahaja ke atas ikut parabola sehingga lengkung tepi atasnya sama dengan rujukan | `rujukan.lengkung_baris1_pct` (diukur `SK13_lengkung.py --ukur` pada gambar upload) | Dibina 1 Dis 2026 (keputusan pengguna, IMG_5775 'SUCCESS'); diuji pada 9 imej v13-k55r-lk (MOSS, ERNIE, Klein3): lengkung 1.2–4.8 → 5.8–6.4 (rujukan 6.7), 5b lulus 9/9, ejaan dan tepi strok tidak berubah. Huruf di hujung condong sedikit (lenturan imej, bukan susun semula huruf). Tirus belum |
+| SK14 | Tirus baris pertama (`SK14_tirus.py`) | 5b (sebelum SK16) | Skala menegak piksel baris pertama sahaja sekitar garis dasarnya, lurus ikut x, sehingga tirus sama dengan rujukan | `rujukan.tirus_baris1_pct` (garis_kata, cara SK09) | Dibina 1 Dis 2026 (keputusan pengguna, IMG_5775 'SUCCESS' -27.7%); diuji pada 9 imej v13-k55r-lk: 8 dijalankan, tirus -4.3..+2.5 → -27.2..-29.0 (Klein3 s42 ukuran selepas -9.5 tidak stabil; mata: tirus nampak), 1 dalam had (ERNIE s42 -25.8); 5b lulus 9/9. Satu laluan sahaja (ulang memberi ukuran berayun) |
 
 Semua skrip di `designs/lettering-v1/skrip/`. Jalan 5b penuh: `python3 skrip/betulkan.py <kad> <folder keluar> <imej…> [--condong D] [--tepi P]` (satu folder keluar bagi setiap model). Ukur gambar upload: `python3 skrip/SK05_ukur.py <gambar>`.
 
