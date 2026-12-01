@@ -1,0 +1,296 @@
+{
+ "versi": "enjin v1.4",
+ "batch": "v13-k62b",
+ "kod": "K62l",
+ "ayat": "Every Shift & Every Day Caring with Heart #CARE TEAM",
+ "rujukan": "IMG_5846",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "ernie",
+   "imej": "K62l_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 4",
+   "ciri_semua": "5 / 9",
+   "ciri_gagal": [
+    [
+     "tebal_utama",
+     "tebal",
+     "sangat tebal"
+    ],
+    [
+     "hubungan_baris",
+     "bertindih sedikit",
+     "terpisah"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "tidak sekata"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tebal_utama",
+    "teras": false,
+    "dari": "tebal",
+    "ke": "sangat tebal",
+    "frasa_sasaran": "very heavy"
+   },
+   "skor_maklumat": 72.6
+  },
+  {
+   "model": "ernie",
+   "imej": "K62l_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "heart"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 4",
+   "ciri_semua": "5 / 9",
+   "ciri_gagal": [
+    [
+     "tebal_utama",
+     "tebal",
+     "sangat tebal"
+    ],
+    [
+     "hubungan_baris",
+     "bertindih sedikit",
+     "terpisah"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ],
+    [
+     "bentuk_blok",
+     "segi empat",
+     "tidak sekata"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tebal_utama",
+    "teras": false,
+    "dari": "tebal",
+    "ke": "sangat tebal",
+    "frasa_sasaran": "very heavy"
+   },
+   "skor_maklumat": 73.4
+  },
+  {
+   "model": "klein3",
+   "imej": "K62l_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "every",
+    "shift",
+    "day"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "7 / 11",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "sangat condong",
+     "tegak"
+    ],
+    [
+     "hubungan_baris",
+     "bertindih sedikit",
+     "terpisah"
+    ],
+    [
+     "saiz_sokongan",
+     "sama besar",
+     "lebih kecil"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "tidak sekata"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "sangat condong",
+    "ke": "tegak",
+    "frasa_sasaran": "upright"
+   },
+   "skor_maklumat": 61.7
+  },
+  {
+   "model": "klein3",
+   "imej": "K62l_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "shift",
+    "heart",
+    "care",
+    "team"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "5 / 9",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "sangat condong",
+     "tegak"
+    ],
+    [
+     "hubungan_baris",
+     "bertindih sedikit",
+     "terpisah"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "tidak sekata"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "sangat condong",
+    "ke": "tegak",
+    "frasa_sasaran": "upright"
+   },
+   "skor_maklumat": 61.9
+  },
+  {
+   "model": "moss",
+   "imej": "K62l_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "every",
+    "shift",
+    "day",
+    "care",
+    "team"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "5 / 9",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "condong sedikit",
+     "tegak"
+    ],
+    [
+     "hubungan_baris",
+     "bertindih sedikit",
+     "terpisah"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "tidak sekata"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "condong sedikit",
+    "ke": "tegak",
+    "frasa_sasaran": "upright"
+   },
+   "skor_maklumat": 70.0
+  },
+  {
+   "model": "moss",
+   "imej": "K62l_s7.png",
+   "ejaan_auto": "tanda",
+   "ejaan_hilang": [
+    "every",
+    "shift",
+    "day",
+    "care",
+    "team"
+   ],
+   "ejaan_tambahan": [
+    "careteam"
+   ],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "5 / 9",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "sedikit kasar",
+     "licin"
+    ],
+    [
+     "kontras_strok",
+     "kontras tinggi",
+     "kontras sederhana"
+    ],
+    [
+     "hubungan_baris",
+     "bertindih sedikit",
+     "terpisah"
+    ],
+    [
+     "bentuk_blok",
+     "segi empat",
+     "tidak sekata"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "sedikit kasar",
+    "ke": "licin",
+    "frasa_sasaran": "smooth clean edges"
+   },
+   "skor_maklumat": 74.0
+  }
+ ]
+}

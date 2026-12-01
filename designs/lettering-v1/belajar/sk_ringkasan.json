@@ -1,8 +1,8 @@
 {
  "versi": "s1 (27 Nov 2026)",
  "tarikh": "2026-12-01",
- "baris": 6033,
- "imej": 1045,
+ "baris": 6141,
+ "imej": 1072,
  "kad_dipakai": [
   "K10",
   "K11",
@@ -104,8 +104,8 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 83,
-     "lulus": 74,
+     "imej": 106,
+     "lulus": 97,
      "cacat": 9,
      "input_rosak": 0,
      "belum": 4,
@@ -145,8 +145,8 @@
     }
    },
    "semasa": {
-    "imej": 83,
-    "lulus": 74,
+    "imej": 106,
+    "lulus": 97,
     "cacat": 9,
     "input_rosak": 0,
     "belum": 4,
@@ -241,8 +241,8 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 123,
-     "lulus": 123,
+     "imej": 147,
+     "lulus": 147,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -282,8 +282,8 @@
     }
    },
    "semasa": {
-    "imej": 123,
-    "lulus": 123,
+    "imej": 147,
+    "lulus": 147,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -312,10 +312,6 @@
     {
      "jenis": "ukur",
      "teks": "Kad K56 tiada rujukan ruang tepi: ukur SK05 pada IMG_5899"
-    },
-    {
-     "jenis": "ukur",
-     "teks": "Kad K62 tiada rujukan ruang tepi: ukur SK05 pada IMG_5846"
     }
    ]
   },
@@ -375,8 +371,8 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 12,
-     "lulus": 12,
+     "imej": 17,
+     "lulus": 17,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -416,8 +412,8 @@
     }
    },
    "semasa": {
-    "imej": 12,
-    "lulus": 12,
+    "imej": 17,
+    "lulus": 17,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -489,8 +485,8 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 144,
-     "lulus": 144,
+     "imej": 170,
+     "lulus": 170,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -530,8 +526,8 @@
     }
    },
    "semasa": {
-    "imej": 144,
-    "lulus": 144,
+    "imej": 170,
+    "lulus": 170,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -817,7 +813,7 @@
    "nama": "decode",
    "fail": "SK09_decode.py",
    "langkah": "?",
-   "versi": "SK09 v1.6",
+   "versi": "SK09 v1.7",
    "ikut_versi": {},
    "semasa": {
     "imej": 0,
@@ -867,7 +863,7 @@
    "nama": "frasa",
    "fail": "SK11_frasa.py",
    "langkah": "?",
-   "versi": "SK11 v1.2 (jadual F1)",
+   "versi": "SK11 v1.3 (jadual F1)",
    "ikut_versi": {},
    "semasa": {
     "imej": 0,

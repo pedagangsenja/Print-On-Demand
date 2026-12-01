@@ -118,7 +118,11 @@
    "condong_darjah": 0.0,
    "jenis_condong": "tiada",
    "tepi_upload_pct": 3.2,
-   "sumber": "SK09 v1.7 pada IMG_5846.jpeg"
+   "sumber": "SK09 v1.7 pada IMG_5846.jpeg",
+   "tepi_pct": 10.7,
+   "tepi_sisi_pct": 10.7,
+   "tepi_atas_bawah_pct": 13.5,
+   "sumber_tepi": "SK05 v1.2 pada IMG_5846 selepas tutup logo kedai + teks 'SVG & PNG' (jangan_salin), 1 Dis 2026; tepi_upload_pct 3.2 terpengaruh logo"
   },
   "lengkung_baris": {
    "pertama": "bent into an arch along the top of an invisible circle, each letter tilted to follow the curve",

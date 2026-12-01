@@ -1,0 +1,17 @@
+{
+ "nota": "Enjin v1.4, K62l jana semula selepas SK09 v1.7 (lengkung bulatan) + SK11 v1.3 (frasa LK / LKB / LN), MOSS + ERNIE + FLUX 3 Image Klein, seed 42, 7, CPU, 1 Dis 2026. QC A = semakan mata Claude (bukti lemah). Ejaan betul 6 / 6; lulus 2 / 6 (MOSS 2 / 2). Lengkung atas + bawah kini muncul pada MOSS 2 / 2 dan klein3 2 / 2 (batch pertama 0 / 6). ERNIE abaikan lengkung, lukis bulatan nampak, baris atas pecah dua (ulang). klein3 pecah baris atas dua. Batch pertama (v13-k62) tidak disimpan atas arahan pengguna.",
+ "v13-k62b": {
+  "moss": {
+   "K62l_s42": [true, "Ejaan betul; 4 baris; baris atas satu baris melengkung ikut bulatan, huruf condong ikut lengkung (paling hampir rujukan); #CARE TEAM melengkung bawah; bintang kilau sekeliling + hati di bawah Heart. Bentuk lencana bulat."],
+   "K62l_s7": [true, "Ejaan betul; 4 baris; baris atas melengkung tetapi huruf diregang tegak (warp sampul, bukan condong ikut lengkung); garis lengkung tambahan di bawah baris atas; #CARE TEAM melengkung bawah; bintang + hati."]
+  },
+  "ernie": {
+   "K62l_s42": [false, "Baris atas pecah dua ('EVERY SHIFT' / '& EVERY DAY'): 4 baris jadi 5 (G1 baris). Tiada lengkung; lukis bulatan bergaris nampak (rujukan tiada garis bulatan). Ejaan betul."],
+   "K62l_s7": [false, "Baris atas pecah dua (G1 baris). Tiada lengkung; bulatan bergaris nampak. Ejaan betul; bintang + hati."]
+  },
+  "klein3": {
+   "K62l_s42": [false, "Baris atas pecah dua ('EVERY SHIFT' / '& EVERY DAY'): 4 baris jadi 5 (G1 baris). Lengkung atas + bawah betul; Heart condong (rujukan tegak). Ejaan betul."],
+   "K62l_s7": [false, "Baris atas pecah dua (G1 baris). Lengkung atas + bawah betul; sapuan di bawah Heart (tiada dalam rujukan). Ejaan betul."]
+  }
+ }
+}

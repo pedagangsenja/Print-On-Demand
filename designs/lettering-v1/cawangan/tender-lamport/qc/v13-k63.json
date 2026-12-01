@@ -1,0 +1,47 @@
+{
+ "nota": "Enjin v1.3, K63l (IMG_5776, ayat 'Rise Up and Own Your Day' dipilih Claude), MOSS + ERNIE + FLUX 3 Image Klein, seed 42, 7, 123, CPU, 1 Dis 2026. QC A = semakan mata Claude (bukti lemah). Ejaan betul 9 / 9 (SK12 lulus auto 1 / 9, selebihnya mata). QC B: ciri teras 4 / 4 ERNIE 3 / 3; klein3 3 / 4; MOSS 2-3 / 4 (condong huruf utama). ERNIE paling hampir (sans sempit lusuh); MOSS dan klein3 sans lebar. Skrip berus (SUCCESS), bintang, titik, anak panah, warna hijau dan baris kaki tidak dalam ayat / luar skop v1.3.",
+ "v13-k63": {
+  "ernie": {
+   "K63l_s123": [
+    true,
+    "Ejaan betul; 4 baris; sans sempit tinggi lusuh paling hampir WORK / NOISE rujukan; UP AND hitam dalam jalur berus putih; garis kilat di sisi jalur; sapuan bawah DAY."
+   ],
+   "K63l_s42": [
+    true,
+    "Ejaan betul; sans sempit lusuh, jalur berus putih dengan huruf hitam, kilat di sisi, sapuan bawah. Paling hampir rujukan."
+   ],
+   "K63l_s7": [
+    true,
+    "Ejaan betul; sama seperti s42; tekstur lusuh lebih kuat pada RISE."
+   ]
+  },
+  "klein3": {
+   "K63l_s123": [
+    true,
+    "Ejaan betul; sans lebar (rujukan sempit), blok condong naik ke kanan; jalur berus putih dengan huruf hitam; percikan kecil di sisi; sapuan bawah."
+   ],
+   "K63l_s42": [
+    true,
+    "Ejaan betul; sans lebar bertekstur berus, jalur putih huruf hitam; kilau bintang kecil di sisi; sapuan bawah."
+   ],
+   "K63l_s7": [
+    true,
+    "Ejaan betul; sans lebar, blok bujur; jalur dan percikan ada; tekstur lusuh lemah."
+   ]
+  },
+  "moss": {
+   "K63l_s123": [
+    true,
+    "Ejaan betul; sans lebar bersih (tekstur lusuh lemah), blok condong naik ke kanan; jalur berus putih huruf hitam; percikan di sisi; sapuan bawah."
+   ],
+   "K63l_s42": [
+    true,
+    "Ejaan betul; sans lebar bersih, jalur putih huruf hitam, percikan di sisi, sapuan bawah. Huruf rujukan lebih sempit dan lusuh."
+   ],
+   "K63l_s7": [
+    true,
+    "Ejaan betul; sama seperti s42; condong naik ke kanan seperti rujukan."
+   ]
+  }
+ }
+}
