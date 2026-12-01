@@ -2,7 +2,7 @@
  "versi": "SK09 v1.6",
  "fail": "IMG_5891.jpeg",
  "sha1": "bcb6759981a7",
- "tarikh": "2026-11-30",
+ "tarikh": "2026-12-01",
  "sumber_medan": "diukur skrip (kecuali kumpulan 'mata' = mata Claude)",
  "kanvas": {
   "w": 1024,
@@ -60,9 +60,9 @@
   "hull_per_kotak": 0.88,
   "kepadatan_blok_pct": 46.8,
   "tepi_kasar_pct": 221.9,
-  "bil_huruf": 24,
-  "indeks_tebal": 0.397,
-  "gelung_setiap_huruf": 0.08
+  "bil_huruf": 40,
+  "indeks_tebal": 0.512,
+  "gelung_setiap_huruf": 0.05
  },
  "kata": [
   {
@@ -412,6 +412,31 @@
     "saiz": "sama",
     "bekas": "tidak"
    }
+  },
+  {
+   "teks": "ABOVE AVERAGE CLUB",
+   "peranan": "sokongan",
+   "kelas_mata": "sans kecil",
+   "kotak": [
+    33,
+    91,
+    67,
+    94
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
   }
  ],
  "kata_sumber": "kotak mata Claude",
@@ -663,13 +688,14 @@
    "WHAT",
    "FOCUS",
    "LOOKS",
-   "LIKE."
+   "LIKE.",
+   "ABOVE AVERAGE CLUB"
   ],
-  "kelas_huruf": "sans pekat padat huruf besar, gaya stensil (jambatan celah pada huruf), tepi kabur semburan cat dengan butir halus, titisan cat menitis di bawah huruf",
-  "susunan": "lima baris bertindan rapat di tengah, lebar baris hampir sama (justify), ruang atas dan bawah luas",
+  "kelas_huruf": "DUA font. (1) Blok utama: sans grotesk pekat sempit huruf besar, STENSIL (celah jambatan: O, C, U terbelah dua; S, A, W ada celah; batang E, F, K, L terpisah daripada lengan), tepi LEMBUT kabur semburan cat (bukan tepi kasar berus), butir bintik hitam halus dalam huruf, kabus overspray di sekeliling, titisan cat kecil di bawah beberapa huruf. (2) Tagline: sans tebal kecil huruf besar, jarak huruf sangat lebar, rata.",
+  "susunan": "lima baris bertindan rapat di tengah, lebar baris berbeza (THIS IS paling lebar, LIKE. paling sempit), dijajar tengah; tagline kecil satu baris jauh di bawah blok",
   "hiasan": [
-   "bintik semburan halus di sekeliling huruf (overspray)",
-   "titisan cat kecil di bawah beberapa huruf"
+   "kabus overspray halus di sekeliling huruf",
+   "titisan cat kecil menitis di bawah beberapa huruf"
   ],
   "jangan_salin": [
    "ayat asal",
@@ -697,7 +723,9 @@
     },
     "resipi": {
      "huruf": "SP",
-     "tambahan": []
+     "tambahan": [
+      "STN"
+     ]
     }
    },
    {
@@ -719,7 +747,9 @@
     },
     "resipi": {
      "huruf": "SP",
-     "tambahan": []
+     "tambahan": [
+      "STN"
+     ]
     }
    },
    {
@@ -741,7 +771,9 @@
     },
     "resipi": {
      "huruf": "SP",
-     "tambahan": []
+     "tambahan": [
+      "STN"
+     ]
     }
    },
    {
@@ -763,7 +795,9 @@
     },
     "resipi": {
      "huruf": "SP",
-     "tambahan": []
+     "tambahan": [
+      "STN"
+     ]
     }
    },
    {
@@ -785,7 +819,9 @@
     },
     "resipi": {
      "huruf": "SP",
-     "tambahan": []
+     "tambahan": [
+      "STN"
+     ]
     },
     "putusan": {
      "garis_dasar": "lurus",
@@ -811,30 +847,55 @@
     },
     "resipi": {
      "huruf": "SP",
-     "tambahan": []
+     "tambahan": [
+      "STN"
+     ]
     },
     "putusan": {
      "garis_dasar": "lurus",
      "sebab": "Putusan Claude atas arahan pengguna ('jalankan sehingga siap', 30 Nov 2026): garis dasar lurus pada mata; skrip terkeliru oleh titisan cat di bawah huruf dan titik '.' (lihat semak/IMG_5891.jpg)."
     }
+   },
+   {
+    "teks": "ABOVE AVERAGE CLUB",
+    "kotak": [
+     33,
+     91,
+     67,
+     94
+    ],
+    "peranan": "sokongan",
+    "kelas": "sans kecil",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tiada",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "sn",
+     "tambahan": []
+    },
+    "nota": "Font kedua: tagline kecil sans tebal huruf besar, jarak huruf sangat lebar, rata (tiada semburan), jauh di bawah blok. Teks jenama: JANGAN salin; gaya sahaja."
    }
   ],
-  "borang_mata": "Borang mata diisi Claude 30 Nov 2026 SEBELUM decode (semakan bebas).",
+  "borang_mata": "Borang mata diisi Claude 30 Nov 2026 SEBELUM decode (semakan bebas). Dibetulkan 1 Dis 2026 selepas zoom (pengguna: 'decode anda ni betul ke?').",
   "resipi": {
    "susunan": "BT",
    "hiasan": [
     {
-     "kod": "TTK",
-     "pada": "sekeliling"
+     "kod": "TTS",
+     "pada": "bawah"
     }
    ],
    "ikon": [],
    "kesan": [
-    "TPK",
+    "SMB",
     "KSR"
    ],
    "warna": "W1",
-   "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py). Stensil + titisan cat tiada kod kamus: dicatat dalam kelas_huruf / hiasan."
+   "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026; dibetulkan 1 Dis 2026 selepas zoom setiap baris atas permintaan pengguna (kamus v1.1: STN, SMB, TTS; TPK dibuang kerana tepi lembut semburan, bukan kasar berus; TTK diganti TTS)."
   },
   "sumber": "mata Claude"
  },
@@ -843,7 +904,7 @@
   "padan": 24,
   "hampir_ambang": 0,
   "canggah": 0,
-  "mata_sahaja": 4,
+  "mata_sahaja": 9,
   "belum_isi": 0,
   "diputuskan": 2,
   "butir": [
@@ -1146,39 +1207,128 @@
     "status": "padan",
     "keyakinan": "tinggi",
     "nilai_akhir": "tidak"
+   },
+   {
+    "n": 7,
+    "kata": "ABOVE AVERAGE CLUB",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": null,
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 7,
+    "kata": "ABOVE AVERAGE CLUB",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": null,
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 7,
+    "kata": "ABOVE AVERAGE CLUB",
+    "medan": "condong",
+    "mata": "tiada",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": null,
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 7,
+    "kata": "ABOVE AVERAGE CLUB",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": null,
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 7,
+    "kata": "ABOVE AVERAGE CLUB",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": null,
+    "nilai_akhir": "tidak"
    }
   ],
   "nota": "Kad tidak boleh diluluskan selagi ada CANGGAH atau 'mata belum isi' (enjin.py lulus)."
  },
  "boleh_tiru": {
-  "versi": "kamus v1.0",
+  "versi": "kamus v1.1",
   "ringkas": {
    "moss": {
-    "boleh": 4,
+    "boleh": 3,
     "anggaran": 0,
-    "tidak": 2,
-    "jumlah": 6
+    "tidak": 5,
+    "jumlah": 8
    },
    "ernie": {
-    "boleh": 4,
+    "boleh": 3,
     "anggaran": 0,
-    "tidak": 2,
-    "jumlah": 6
+    "tidak": 5,
+    "jumlah": 8
    },
    "klein3": {
-    "boleh": 4,
+    "boleh": 3,
     "anggaran": 0,
-    "tidak": 2,
-    "jumlah": 6
+    "tidak": 5,
+    "jumlah": 8
    }
   },
   "tidak": [
    {
-    "kod": "TTK",
-    "nama": "titik / bintik",
+    "kod": "STN",
+    "nama": "huruf stensil (celah jambatan memecah huruf)",
     "pada": [
-     "sekeliling"
+     "THIS",
+     "IS",
+     "WHAT",
+     "FOCUS",
+     "LOOKS",
+     "LIKE."
     ],
+    "status": {
+     "moss": "belum",
+     "ernie": "belum",
+     "klein3": "belum"
+    }
+   },
+   {
+    "kod": "sn",
+    "nama": "sans kecil (kata sambung)",
+    "pada": [
+     "ABOVE AVERAGE CLUB"
+    ],
+    "status": {
+     "moss": "HILANG",
+     "ernie": "HILANG",
+     "klein3": "HILANG"
+    }
+   },
+   {
+    "kod": "TTS",
+    "nama": "titisan cat menitis di bawah huruf",
+    "pada": [
+     "bawah"
+    ],
+    "status": {
+     "moss": "belum",
+     "ernie": "belum",
+     "klein3": "belum"
+    }
+   },
+   {
+    "kod": "SMB",
+    "nama": "tepi semburan cat lembut kabur + kabus overspray (BUKAN tepi kasar berus)",
+    "pada": [],
     "status": {
      "moss": "belum",
      "ernie": "belum",

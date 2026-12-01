@@ -28,28 +28,28 @@
     ]
    ]
   },
-  "medium": "Hand-lettered quote poster, portrait.",
+  "medium": "Spray-painted stencil lettering poster, portrait.",
   "latar": "Solid black background.",
   "susunan": "Lines stacked in one tight block; the lines sit close together.",
   "huruf": {
    "utama": [
     "upper",
-    "very large very heavy condensed stencil sans-serif capitals with soft spray-paint edges",
-    "white"
-   ],
-   "sokongan": [
-    "upper",
-    "very large very heavy condensed stencil sans-serif capitals with soft spray-paint edges",
+    "huge heavy condensed stencil sans-serif capitals with thin stencil gaps splitting each letter, soft fuzzy spray-paint edges and fine speckled grain",
     "white"
    ],
    "penyambung": [
     "upper",
-    "very large very heavy condensed stencil sans-serif capitals with soft spray-paint edges",
+    "small bold sans-serif capitals with very wide letter spacing, clean and flat",
+    "white"
+   ],
+   "sokongan": [
+    "upper",
+    "huge heavy condensed stencil sans-serif capitals with thin stencil gaps splitting each letter, soft fuzzy spray-paint edges and fine speckled grain",
     "white"
    ]
   },
-  "hierarki": "All the lines are about the same size.",
-  "hiasan": "Fine spray-paint overspray specks around the letters and a few small paint drips running down below some letters. No icons, no illustrations.",
+  "hierarki": "The stencil lines are about the same size; the tagline is very small and sits far below the block.",
+  "hiasan": "A fine overspray mist around the stencil letters and small paint drips running down from the bottom of some letters. No icons, no illustrations.",
   "margin": "Wide empty black margins.",
   "larangan": "White on black only, no outline, no shadow.",
   "risiko": [],
@@ -80,14 +80,14 @@
     true
    ]
   ],
-  "nota_mata": "30 Nov 2026: huruf + hiasan diselaras dengan mata (stensil, semburan cat, titisan; semua huruf besar) oleh Claude atas arahan pengguna 'jalankan sehingga siap'."
+  "nota_mata": "1 Dis 2026: draf SK11 dibetulkan dengan mata selepas zoom (permintaan pengguna): stensil (STN), tepi lembut semburan (SMB, bukan 'rough textured edges' SK09), titisan (TTS), font kedua tagline sans kecil jarak lebar (peranan sokongan). Kamus v1.1."
  },
  "blok": {
   "medium": "lettering quote poster",
   "gaya": "hand-lettered",
   "latar_warna": "solid black",
   "latar_isi": null,
-  "tepi": "rough textured edges",
+  "tepi": "soft fuzzy spray-paint edges",
   "bentuk": "one tight block",
   "condong": null,
   "sentuh": "sit close together",
@@ -130,7 +130,7 @@
   "ukuran": {
    "utama": [
     376,
-    168
+    136
    ]
   }
  },
@@ -231,8 +231,8 @@
  "mata": {
   "nama_gaya": "Sans pekat stensil semburan cat (putih atas hitam) + titisan cat",
   "hiasan": [
-   "bintik semburan halus di sekeliling huruf (overspray)",
-   "titisan cat kecil di bawah beberapa huruf"
+   "kabus overspray halus di sekeliling huruf",
+   "titisan cat kecil menitis di bawah beberapa huruf"
   ],
   "jangan_salin": [
    "ayat asal",

@@ -129,6 +129,10 @@ AYAT = {
     # Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
     "v": dict(nama="pendek", laluan=1, ayat="Less Talk More Work",
               baris=[("Less", "utama"), ("Talk", "utama"), ("More", "utama"), ("Work", "utama")]),
+    # 1 Dis 2026: K58 dibetulkan (decode zoom): ayat 'v' + tagline kecil (font kedua rujukan, teks jenama tidak disalin).
+    # Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
+    "x": dict(nama="pendek", laluan=1, ayat="Less Talk More Work Do It Daily",
+              baris=[("Less", "utama"), ("Talk", "utama"), ("More", "utama"), ("Work", "utama"), ("Do It Daily", "penyambung")]),
 }
 
 # Langkah 1: Kad Gaya. huruf[peranan] = (kes, frasa bentuk huruf, nama warna untuk prompt)

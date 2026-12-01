@@ -1,5 +1,5 @@
 {
- "versi": "kamus v1.0",
+ "versi": "kamus v1.1",
  "model": [
   "moss",
   "ernie",
@@ -7,22 +7,22 @@
  ],
  "ringkas": {
   "moss": {
-   "boleh": 4,
+   "boleh": 3,
    "anggaran": 0,
-   "tidak": 2,
-   "jumlah": 6
+   "tidak": 5,
+   "jumlah": 8
   },
   "ernie": {
-   "boleh": 4,
+   "boleh": 3,
    "anggaran": 0,
-   "tidak": 2,
-   "jumlah": 6
+   "tidak": 5,
+   "jumlah": 8
   },
   "klein3": {
-   "boleh": 4,
+   "boleh": 3,
    "anggaran": 0,
-   "tidak": 2,
-   "jumlah": 6
+   "tidak": 5,
+   "jumlah": 8
   }
  },
  "item": [
@@ -39,9 +39,9 @@
     "klein3": "teruji"
    },
    "bukti": {
-    "moss": "52 / 67 imej lulus",
-    "ernie": "81 / 102 imej lulus",
-    "klein3": "61 / 67 imej lulus"
+    "moss": "55 / 70 imej lulus",
+    "ernie": "84 / 105 imej lulus",
+    "klein3": "64 / 70 imej lulus"
    }
   },
   {
@@ -64,17 +64,22 @@
     "klein3": "teruji"
    },
    "bukti": {
-    "moss": "59 / 62 imej lulus",
-    "ernie": "77 / 94 imej lulus",
-    "klein3": "63 / 75 imej lulus"
+    "moss": "62 / 65 imej lulus",
+    "ernie": "80 / 97 imej lulus",
+    "klein3": "66 / 78 imej lulus"
    }
   },
   {
-   "kumpulan": "hiasan",
-   "kod": "TTK",
-   "nama": "titik / bintik",
+   "kumpulan": "rawatan",
+   "kod": "STN",
+   "nama": "huruf stensil (celah jambatan memecah huruf)",
    "pada": [
-    "sekeliling"
+    "THIS",
+    "IS",
+    "WHAT",
+    "FOCUS",
+    "LOOKS",
+    "LIKE."
    ],
    "laluan": "belum",
    "sampai_draf": null,
@@ -84,27 +89,67 @@
     "klein3": "belum"
    },
    "bukti": {
-    "moss": "sisi",
-    "ernie": "sisi",
-    "klein3": "sisi"
+    "moss": "v1.1: IMG_5891; frasa 'stencil' tidak muncul pada K58v 0/9 (MOSS, ERNIE, Klein3)",
+    "ernie": "v1.1: IMG_5891; frasa 'stencil' tidak muncul pada K58v 0/9 (MOSS, ERNIE, Klein3)",
+    "klein3": "v1.1: IMG_5891; frasa 'stencil' tidak muncul pada K58v 0/9 (MOSS, ERNIE, Klein3)"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "sn",
+   "nama": "sans kecil (kata sambung)",
+   "pada": [
+    "ABOVE AVERAGE CLUB"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": false,
+   "status": {
+    "moss": "HILANG",
+    "ernie": "HILANG",
+    "klein3": "HILANG"
+   },
+   "bukti": {
+    "moss": "frasa tidak sampai ke draf kad",
+    "ernie": "frasa tidak sampai ke draf kad",
+    "klein3": "frasa tidak sampai ke draf kad"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "TTS",
+   "nama": "titisan cat menitis di bawah huruf",
+   "pada": [
+    "bawah"
+   ],
+   "laluan": "belum",
+   "sampai_draf": null,
+   "status": {
+    "moss": "belum",
+    "ernie": "belum",
+    "klein3": "belum"
+   },
+   "bukti": {
+    "moss": "bawah",
+    "ernie": "bawah",
+    "klein3": "bawah"
    }
   },
   {
    "kumpulan": "kesan",
-   "kod": "TPK",
-   "nama": "tepi huruf kasar (berus kering)",
+   "kod": "SMB",
+   "nama": "tepi semburan cat lembut kabur + kabus overspray (BUKAN tepi kasar berus)",
    "pada": [],
-   "laluan": "prompt",
+   "laluan": "belum",
    "sampai_draf": null,
    "status": {
-    "moss": "teruji",
-    "ernie": "teruji",
-    "klein3": "teruji"
+    "moss": "belum",
+    "ernie": "belum",
+    "klein3": "belum"
    },
    "bukti": {
-    "moss": "21 / 28 imej lulus",
-    "ernie": "35 / 38 imej lulus",
-    "klein3": "24 / 28 imej lulus"
+    "moss": "v1.1: IMG_5891; SK09 tepi_strok membaca tepi ini sebagai 'kasar' (frasa salah 'rough textured edges')",
+    "ernie": "v1.1: IMG_5891; SK09 tepi_strok membaca tepi ini sebagai 'kasar' (frasa salah 'rough textured edges')",
+    "klein3": "v1.1: IMG_5891; SK09 tepi_strok membaca tepi ini sebagai 'kasar' (frasa salah 'rough textured edges')"
    }
   },
   {
@@ -138,9 +183,9 @@
     "klein3": "teruji"
    },
    "bukti": {
-    "moss": "96 / 111 imej lulus",
-    "ernie": "127 / 152 imej lulus",
-    "klein3": "103 / 120 imej lulus"
+    "moss": "99 / 114 imej lulus",
+    "ernie": "130 / 155 imej lulus",
+    "klein3": "106 / 123 imej lulus"
    }
   }
  ],
