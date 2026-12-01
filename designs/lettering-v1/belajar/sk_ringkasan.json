@@ -1,7 +1,7 @@
 {
  "versi": "s1 (27 Nov 2026)",
  "tarikh": "2026-12-01",
- "baris": 3929,
+ "baris": 3938,
  "imej": 581,
  "kad_dipakai": [
   "K10",
@@ -456,7 +456,7 @@
    "nama": "finish",
    "fail": "SK06_finish.py",
    "langkah": "6",
-   "versi": "SK06 v1.10 (1 Dis 2026)",
+   "versi": "SK06 v1.11 (1 Dis 2026)",
    "ikut_versi": {
     "SK06 v1 (27 Nov 2026)": {
      "imej": 22,
@@ -475,6 +475,14 @@
      "tolak": 0
     },
     "SK06 v1.10 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "SK06 v1.11 (1 Dis 2026)": {
      "imej": 9,
      "lulus": 9,
      "cacat": 0,
@@ -541,7 +549,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 21,
+   "ubahan_dicuba": 22,
    "tindakan": [
     {
      "jenis": "ukur",
@@ -749,7 +757,7 @@
    "nama": "tekstur",
    "fail": "SK13_tekstur.py",
    "langkah": "1u",
-   "versi": "SK13 v1.0 (1 Dis 2026)",
+   "versi": "SK13 v1.1 (1 Dis 2026)",
    "ikut_versi": {},
    "semasa": {
     "imej": 0,

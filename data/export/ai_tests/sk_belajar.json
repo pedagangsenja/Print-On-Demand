@@ -88,7 +88,7 @@
   "sk": "SK06",
   "nama": "finish",
   "langkah": "6",
-  "versi": "SK06 v1.10 (1 Dis 2026)",
+  "versi": "SK06 v1.11 (1 Dis 2026)",
   "imej": 9,
   "lulus": 9,
   "cacat_sk": 0,
@@ -98,7 +98,7 @@
   "suka": 0,
   "cacat_berulang": "-",
   "tindakan": "Kad K51, had tekstur: calar diukur sebagai pecahan lubang sahaja; arah / panjang calar ditetapkan prosedur | Kad K54, had tekstur: JPEG 440x694: bintik bawah 1 px tidak diukur | Tekstur kad belum ada jenisnya dalam SK06: K16 'kapur kering'; K16 'percikan latar'; K18 'cop getah lusuh'; K18 'butir kertas'; K42 'grunge retak kasar'. Tambah jenis tekstur prosedur (ukur pada gambar upload kad), uji pada imej sedia ada",
-  "ubahan_dicuba": 21,
+  "ubahan_dicuba": 22,
   "tarikh": "2026-12-01"
  },
  {
@@ -207,7 +207,7 @@
   "sk": "SK13",
   "nama": "tekstur",
   "langkah": "1u",
-  "versi": "SK13 v1.0 (1 Dis 2026)",
+  "versi": "SK13 v1.1 (1 Dis 2026)",
   "imej": 0,
   "lulus": 0,
   "cacat_sk": 0,

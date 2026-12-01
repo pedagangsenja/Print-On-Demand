@@ -30,7 +30,7 @@ from PIL import Image
 
 import SK06_finish as S6
 
-ID, VERSI = "SK13", "SK13 v1.0 (1 Dis 2026)"
+ID, VERSI = "SK13", "SK13 v1.1 (1 Dis 2026)"  # v1.1: kekuatan berasingan huruf / kotak (keputusan pengguna)
 LANGKAH = "1u"
 TONG = [(4.0, "tiada"), (7.0, "halus"), (15.0, "sederhana"), (1e9, "kasar")]
 
@@ -85,6 +85,7 @@ def ukur(fail, kata=None):
         r["kata"] = per
         ada = [n for n, (b_, t_) in bah.items() if t_ and 100.0 * b_ / t_ >= TONG[0][0]]
         r["pada"] = " + ".join(ada) if ada else "tiada"
+        r["tempat_pct"] = {n: round(100.0 * b_ / t_, 2) for n, (b_, t_) in bah.items() if t_}
     return r
 
 
@@ -109,6 +110,7 @@ def resipi(ukuran, kod_mata, kamus_entri):
              bintik_pct=ukuran["bintik_pct"], sumber="%s pada %s" % (VERSI, ukuran["fail"]))
     if jenis == "grunge":                       # SK06 v1.10: sasaran bintik_pct (ukuran SK13 sendiri)
         r["sk06"] = dict(jenis="grunge", bintik_pct=ukuran["bintik_pct"], lebar_blok=ukuran["lebar_blok_lubang"],
+                         tempat_pct=ukuran.get("tempat_pct") or {},
                          sumber=r["sumber"])
     elif jenis in ("semburan", "calar"):          # SK06 v1.4: lubang dijana pada skala rujukan ke sasaran lubang_dakwat
         r["sk06"] = dict(jenis=jenis, lubang_dakwat=ukuran["lubang_dakwat"], lebar_blok=ukuran["lebar_blok_lubang"],

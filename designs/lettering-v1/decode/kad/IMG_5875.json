@@ -91,12 +91,16 @@
    "kekuatan": "sederhana",
    "pada": "huruf + kotak",
    "bintik_pct": 8.39,
-   "sumber": "SK13 v1.0 (1 Dis 2026) pada IMG_5875.jpeg",
+   "sumber": "SK13 v1.1 (1 Dis 2026) pada IMG_5875.jpeg",
    "sk06": {
     "jenis": "grunge",
     "bintik_pct": 8.39,
     "lebar_blok": 539,
-    "sumber": "SK13 v1.0 (1 Dis 2026) pada IMG_5875.jpeg"
+    "tempat_pct": {
+     "huruf": 4.91,
+     "kotak": 13.65
+    },
+    "sumber": "SK13 v1.1 (1 Dis 2026) pada IMG_5875.jpeg"
    }
   }
  },
@@ -146,7 +150,11 @@
     "jenis": "grunge",
     "bintik_pct": 8.39,
     "lebar_blok": 539,
-    "sumber": "SK13 v1.0 (1 Dis 2026) pada IMG_5875.jpeg"
+    "tempat_pct": {
+     "huruf": 4.91,
+     "kotak": 13.65
+    },
+    "sumber": "SK13 v1.1 (1 Dis 2026) pada IMG_5875.jpeg"
    }
   },
   "ukuran": {

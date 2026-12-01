@@ -475,5 +475,27 @@
   ],
   "keputusan": "menang",
   "bukti": "moss K57s s42: 'semburan' (ukur_lubang 0.093) = bintik hitam pekat rata, lebih kasar daripada IMG_5875 (mata); 'grunge' v1.10 = tompok kelabu berkelompok seperti upload. 9 / 9 imej: bintik_pct hasil 7.8-9.3% lawan rujukan 8.39% (dalam had 30%). Bukti lemah: satu kad."
+ },
+ {
+  "sk": "SK06",
+  "ubahan": "grunge_ikut_tempat",
+  "jenis": "baiki",
+  "medan": "SK06 grunge: kotak pejal (lebar >= 40% blok, isi >= 85% segi empat) dan huruf ditentukur berasingan ke SK13 tempat_pct; SK13 v1.1 menyimpan tempat_pct",
+  "kelas": "tekstur",
+  "dari": "SK06 v1.10 (1 Dis 2026)",
+  "ke": "SK06 v1.11 (1 Dis 2026)",
+  "imej": [
+   "v13-k57/ernie_K57s_s123",
+   "v13-k57/ernie_K57s_s42",
+   "v13-k57/ernie_K57s_s7",
+   "v13-k57/klein3_K57s_s123",
+   "v13-k57/klein3_K57s_s42",
+   "v13-k57/klein3_K57s_s7",
+   "v13-k57/moss_K57s_s123",
+   "v13-k57/moss_K57s_s42",
+   "v13-k57/moss_K57s_s7"
+  ],
+  "keputusan": "menang",
+  "bukti": "Keputusan pengguna 1 Dis 2026: kotak lebih kasar daripada huruf, seperti IMG_5875 (huruf 4.91%, kotak 13.65%). 9 / 9 imej: huruf 4.7-5.1%, kotak 12.9-13.5% (v1.10: satu sasaran 8.4% untuk kedua-dua). Bukti lemah: satu kad."
  }
 ]

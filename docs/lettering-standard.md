@@ -116,6 +116,7 @@ Masalah: decode v1.3 K57 (IMG_5875) menanda kod grunge (KSR) "luar skop", jadi k
 - Kad: `tekstur` (cth. "grunge sederhana"), `skrip_kemasan` SK06, `resipi_tekstur`, `rujukan.tekstur` (sasaran SK06). Dipasang selepas jana: `SK06_finish.py <imej> S3 <keluar> --kad Kxx` (SK06 v1.10 jenis "grunge": bintik separa kelabu berkelompok, ditentukur ke bintik_pct SK13).
 - Juga (SK11 v1.3, kamus SPS): huruf sans sempit = "condensed"; semua kata ber-kod font = poster tipografi "bold block-letter", bukan "hand-lettered".
 - Ujian: K57s 9 imej → bintik 7.8–9.3% lawan rujukan 8.39%; helaian `banding/v13-k57_K57s_tekstur_helaian.jpg`.
+- v1.11 / SK13 v1.1 (keputusan pengguna 1 Dis 2026): kekuatan berasingan bagi **huruf** dan **kotak** (`tempat_pct`). IMG_5875: huruf 4.9%, kotak 13.7%; 9 imej K57s: huruf 4.7–5.1%, kotak 12.9–13.5%. Kotak dikesan sebagai komponen dakwat selebar ≥ 40% blok yang mengisi ≥ 85% segi empatnya.
 
 ## Enjin v1.2 kini memakai decode dan QC baharu (`designs/lettering-v1/enjin.py`, 29 Nov 2026)
 Sebelum ini SK09–SK12 dijalankan dengan tangan, satu demi satu. Kini satu pintu masuk mengikut turutan standard:

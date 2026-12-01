@@ -1,5 +1,5 @@
 {
- "versi": "SK06 v1.10 (1 Dis 2026)",
+ "versi": "SK06 v1.11 (1 Dis 2026)",
  "raw": "K57s_s42.png",
  "style": "S3",
  "palet": null,
@@ -27,11 +27,19 @@
    "jenis": "grunge",
    "bintik_pct": 8.39,
    "lebar_blok": 539,
-   "sumber": "SK13 v1.0 (1 Dis 2026) pada IMG_5875.jpeg"
+   "tempat_pct": {
+    "huruf": 4.91,
+    "kotak": 13.65
+   },
+   "sumber": "SK13 v1.1 (1 Dis 2026) pada IMG_5875.jpeg"
   },
   "hasil_ukur": {
    "18x24": {
-    "bintik_pct": 7.82
+    "bintik_pct": 6.6,
+    "tempat": {
+     "huruf": 4.81,
+     "kotak": 12.94
+    }
    }
   }
  },
