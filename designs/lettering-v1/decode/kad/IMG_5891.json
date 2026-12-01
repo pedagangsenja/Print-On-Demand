@@ -28,28 +28,28 @@
     ]
    ]
   },
-  "medium": "Spray-painted stencil lettering poster, portrait.",
+  "medium": "Bold white lettering poster, portrait.",
   "latar": "Solid black background.",
-  "susunan": "Lines stacked in one tight block; the lines sit close together.",
+  "susunan": "Lines stacked in one tight block; the lines almost touch, with only a thin gap between them.",
   "huruf": {
    "utama": [
     "upper",
-    "huge heavy condensed stencil sans-serif capitals with thin stencil gaps splitting each letter, soft fuzzy spray-paint edges and fine speckled grain",
+    "huge heavy bold sans-serif capitals of normal width with slightly rounded corners, clean flat solid white",
     "white"
    ],
    "penyambung": [
     "upper",
-    "small bold sans-serif capitals with very wide letter spacing, clean and flat",
+    "tiny thin sans-serif capitals with very wide letter spacing, clean and flat",
     "white"
    ],
    "sokongan": [
     "upper",
-    "huge heavy condensed stencil sans-serif capitals with thin stencil gaps splitting each letter, soft fuzzy spray-paint edges and fine speckled grain",
+    "huge heavy bold sans-serif capitals of normal width with slightly rounded corners, clean flat solid white",
     "white"
    ]
   },
-  "hierarki": "The stencil lines are about the same size and each line is centered, so the line widths differ; the tagline is very small and sits far below the block.",
-  "hiasan": "A fine overspray mist around the stencil letters and small paint drips running down from the bottom of some letters. No icons, no illustrations.",
+  "hierarki": "The large lines are about the same size and each line is centered, so the line widths differ; the block fills most of the poster width. The tagline is tiny, about one tenth of the large letter height, and sits far below the block near the bottom edge.",
+  "hiasan": "No icons, no illustrations, no texture.",
   "margin": "Wide empty black margins.",
   "larangan": "White on black only, no outline, no shadow.",
   "risiko": [],
@@ -80,7 +80,7 @@
     true
    ]
   ],
-  "nota_mata": "1 Dis 2026: draf SK11 dibetulkan dengan mata selepas zoom (permintaan pengguna): stensil (STN), tepi lembut semburan (SMB, bukan 'rough textured edges' SK09), titisan (TTS), font kedua tagline sans kecil jarak lebar (peranan sokongan). Kamus v1.1. | 1 Dis 2026: belajar.py CALON penjajaran -> centered (v13-k58b, 4/9 imej sama lebar) diletak dalam hierarki; satu ubahan untuk jana seterusnya."
+  "nota_mata": "1 Dis 2026: draf SK11 dibetulkan dengan mata selepas zoom (permintaan pengguna): stensil (STN), tepi lembut semburan (SMB, bukan 'rough textured edges' SK09), titisan (TTS), font kedua tagline sans kecil jarak lebar (peranan sokongan). Kamus v1.1. | 1 Dis 2026: belajar.py CALON penjajaran -> centered (v13-k58b, 4/9 imej sama lebar) diletak dalam hierarki; satu ubahan untuk jana seterusnya. | 1 Dis 2026 (zoom kedua, permintaan pengguna): huruf rujukan lebar biasa (bukan condensed), baris hampir bersentuh, tagline sangat kecil (~1/10 tinggi huruf) di ~92% tinggi; tiada tompok karat, hanya bijian halus. Stensil / semburan / titisan kini dibuat SK15 (kamus v1.2 laluan skrip), jadi prompt minta huruf bersih rata."
  },
  "blok": {
   "medium": "lettering quote poster",

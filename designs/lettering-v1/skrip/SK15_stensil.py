@@ -11,10 +11,10 @@ Langkah (imej hitam putih selepas 5b, huruf cerah atas latar gelap):
      dan celah tegak sejurus selepas tiang kiri jika ada lengan (L, E, K, R, B, D, P, H).
   3. Titisan pendek di dasar beberapa huruf (TTS).
   4. Semburan: tepi kabur berbijian + kabus bintik overspray di sekeliling huruf (SMB).
-  5. Karat / kotor (hitam putih): tompok dan bintik gelap di dalam huruf. Warna karat = Warna v1, bukan di sini.
+  5. Bijian halus dalam huruf. v1.0 ada tompok karat; v1.1 dibuang kerana upload tiada tompok (zoom kedua pengguna).
 Semakan: ejaan dibaca semula dengan SK12 (OCR); stensil boleh menyukarkan OCR, jadi hasil bukan "lulus auto"
 dicatat sebagai amaran (semak mata), bukan gagal. Gagal hanya jika tiada huruf besar dikesan.
-Had (bukti lemah): bentuk celah ikut peraturan mudah, bukan font stensil sebenar; S, T, W tanpa celah.
+Had (bukti lemah): bentuk celah ikut peraturan mudah, bukan font stensil sebenar; T, W, V, K (pepenjuru) tanpa celah.
 
 Guna: python3 SK15_stensil.py --kad K58x --keluar final/<larian> <imej> [...] [--seed 7]
 Hasil: <keluar>/<model>_<nama>/<model>_<nama>.png + <keluar>/peranan/log_6.jsonl (skrip SK15, versi, gagal, amaran).
@@ -28,14 +28,14 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as nd
 
-ID, VERSI = "SK15", "SK15 v1.0 (1 Dis 2026)"
+ID, VERSI = "SK15", "SK15 v1.1 (1 Dis 2026)"  # v1.1: ikut zoom kedua IMG_5891 (pengguna): tiada tompok karat, titisan nipis banyak, celah O/C/S/U/A dan tiang kanan, kabus lebih luas
 LANGKAH = "6"
+SASAR = 2048       # tinggi kerja (px); imej lebih kecil dibesarkan dahulu
 KECIL = 0.8        # baris lebih rendah daripada ini x baris terbesar = tagline, kekal bersih
-GAP = 0.035        # lebar celah stensil = GAP x tinggi huruf terbesar
-TITIS = (5, 9)     # bilangan titisan (min, maks)
-KARAT = 0.27       # ambang tompok karat (lebih tinggi = lebih banyak tompok)
-BINTIK = 0.02      # pecahan piksel huruf jadi bintik gelap
-KABUS = 0.12       # ketumpatan kabus overspray
+GAP = 0.025        # lebar celah stensil = GAP x tinggi huruf terbesar
+TITIS = (14, 22)     # bilangan titisan (min, maks)
+BINTIK = 0.012     # pecahan piksel huruf jadi bintik gelap
+KABUS = 0.22       # ketumpatan kabus overspray
 
 
 def baris_komponen(lab, n):
@@ -52,7 +52,28 @@ def baris_komponen(lab, n):
     return garis, objs
 
 
+def _potong_pusat(c, cut, gap, h):
+    """v1.1: celah tegak pada strok mendatar nipis di tengah huruf, bahagian atas / bawah (O, C, S, U, A, G, Q)."""
+    w = c.shape[1]
+    cx = w // 2
+    col = c[:, cx]
+    y, n = 0, 0
+    while y < h:
+        if col[y]:
+            s0 = y
+            while y < h and col[y]:
+                y += 1
+            if y - s0 < h * 0.3 and (s0 < h * 0.3 or y > h * 0.7):
+                cut[s0:y, cx - gap // 2:cx + gap // 2 + 1] = True
+                n += 1
+        y += 1
+    return n
+
+
 def stensil(g, rng):
+    if g.shape[0] < SASAR:                                         # v1.1: besarkan dahulu supaya bijian halus seperti upload
+        k = SASAR / g.shape[0]
+        g = np.asarray(Image.fromarray(g).resize((round(g.shape[1] * k), SASAR), Image.LANCZOS))
     H, W = g.shape
     m = g > 128
     lab, n = nd.label(m)
@@ -62,7 +83,7 @@ def stensil(g, rng):
     tinggi = [max(objs[i - 1][0].stop - objs[i - 1][0].start for i in ids) for _, _, ids in garis]
     hmax = max(tinggi)
     besar, kecil, cut = np.zeros_like(m), np.zeros_like(m), np.zeros_like(m)
-    gap = max(3, int(round(hmax * GAP)))
+    gap = max(2, int(round(hmax * GAP)))
     celah = 0
     for (_, _, ids), t in zip(garis, tinggi):
         for i in ids:
@@ -73,50 +94,47 @@ def stensil(g, rng):
                 continue
             besar[sl] |= c
             h, w = c.shape
-            holes = nd.binary_fill_holes(c) & ~c
-            hl, hn = nd.label(holes)
-            for j, hs in enumerate(nd.find_objects(hl), 1):
-                if hs is None or (hl[hs] == j).sum() < h * w * 0.01:
-                    continue
-                cx = (hs[1].start + hs[1].stop) // 2
-                cut[sl][:hs[0].start, cx - gap // 2:cx + gap // 2 + 1] |= True
-                cut[sl][hs[0].stop:, cx - gap // 2:cx + gap // 2 + 1] |= True
-                celah += 2
             fill = c.mean(0)
             stem = np.where(fill > 0.85)[0]
-            if len(stem) and stem[0] < w * 0.35 and (stem < w * 0.45).any():
-                x = stem[stem < w * 0.45].max() + 1
+            kiri = stem[stem < w * 0.45] if len(stem) else stem
+            kanan = stem[stem > w * 0.55] if len(stem) else stem
+            if len(kiri) and kiri[0] < w * 0.35:                    # tiang kiri + lengan (L, E, K, R, B, D, P, H, F)
+                x = kiri.max() + 1
                 if x < w - 3 and c[:, x + gap:].any():
                     cut[sl][:, x:x + gap] |= True
                     celah += 1
+            if len(kanan) and kanan[-1] > w * 0.65 and len(kiri):    # tiang kanan (H, N, M)
+                x = kanan.min() - gap
+                if x > kiri.max() + gap:
+                    cut[sl][:, x:x + gap] |= True
+                    celah += 1
+            if not len(kiri):                                       # huruf bulat / tanpa tiang kiri: O, C, S, U, A, G
+                celah += _potong_pusat(c, cut[sl], gap, h)
     m2 = besar & ~cut
-    # titisan di dasar huruf besar
     mask = Image.fromarray((m2 * 255).astype("uint8"))
     d = ImageDraw.Draw(mask)
-    ys, xs = np.nonzero(m2)
     titis = 0
+    # titisan nipis seperti rambut dari dasar huruf (rujukan: lebar 1-3 px pada 1024 px, panjang pendek)
+    ys, xs = np.nonzero(m2)
     if len(xs):
         for _ in range(int(rng.integers(*TITIS))):
-            x = int(rng.integers(xs.min() + 5, xs.max() - 5))
+            x = int(rng.integers(xs.min() + 3, xs.max() - 3))
             col = np.where(m2[:, x])[0]
             if len(col) == 0:
                 continue
             dasar = col[np.r_[np.diff(col) > 1, True]]
             y0 = int(rng.choice(dasar))
-            L = int(rng.integers(int(hmax * 0.05), int(hmax * 0.18) + 2))
-            wd = max(2, int(hmax * rng.uniform(0.012, 0.025)))
-            d.polygon([(x - wd, y0), (x + wd, y0), (x + 1, y0 + L), (x - 1, y0 + L)], fill=255)
-            d.ellipse([x - wd // 2 - 1, y0 + L - wd // 2, x + wd // 2 + 1, y0 + L + wd // 2], fill=255)
+            L = int(hmax * rng.uniform(0.04, 0.16))
+            wd = max(1, int(round(hmax * rng.uniform(0.006, 0.014))))
+            d.line([(x, y0), (x, y0 + L)], fill=255, width=wd)
             titis += 1
     m3 = np.asarray(mask) > 127
-    s = np.asarray(mask.filter(ImageFilter.GaussianBlur(max(1.5, hmax / 70)))).astype(float) / 255
+    s = np.asarray(mask.filter(ImageFilter.GaussianBlur(max(1.5, hmax / 110)))).astype(float) / 255
     ink = s > rng.random((H, W)) * 0.9 + 0.05
-    far = np.asarray(mask.filter(ImageFilter.GaussianBlur(max(6, hmax / 12)))).astype(float) / 255
-    ink |= rng.random((H, W)) < far * KABUS
-    k = Image.fromarray((rng.random((max(2, H // 10), max(2, W // 10))) * 255).astype("uint8"))
-    k = np.asarray(k.resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(5))).astype(float) / 255
-    ink[(k < KARAT) & (rng.random((H, W)) < 0.5) & m3] = False
-    ink[(rng.random((H, W)) < BINTIK) & m3] = False
+    dekat = np.asarray(mask.filter(ImageFilter.GaussianBlur(max(3, hmax / 30)))).astype(float) / 255
+    far = np.asarray(mask.filter(ImageFilter.GaussianBlur(max(6, hmax / 8)))).astype(float) / 255
+    ink |= rng.random((H, W)) < dekat * KABUS + far * KABUS * 0.8
+    ink[(rng.random((H, W)) < BINTIK) & m3] = False                # bijian halus dalam huruf (tiada tompok karat)
     ink |= kecil
     out = (ink * 238).astype("uint8")
     return out, dict(tinggi_huruf=hmax, baris=len(garis), baris_kecil=sum(t < hmax * KECIL for t in tinggi),
