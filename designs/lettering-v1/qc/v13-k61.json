@@ -1,0 +1,47 @@
+{
+ "nota": "Enjin v1.3, K61I (IMG_5743, ayat 'Joy Is Now!' dipilih Claude), MOSS + ERNIE + FLUX 3 Image Klein, seed 42, 7, 123, CPU, 1 Dis 2026. QC A = semakan mata Claude (bukti lemah). Ejaan betul 9 / 9 (SK12 lulus auto 2 / 9, selebihnya mata). QC B: ciri teras 3 / 4 pada 8 imej; jenis_condong gagal 9 / 9 (rujukan: bingkai condong 'putar', blok huruf tegak). ERNIE tiada kurungan; klein3 tiada anak panah. Tekstur cop kering (KSR) dan warna hijau tua / biru air luar skop v1.3.",
+ "v13-k61": {
+  "ernie": {
+   "K61I_s123": [
+    true,
+    "Ejaan betul; 3 baris, IS kecil di sisi anak panah. Anak panah menunjuk ke kiri (menjauhi IS); tiada bingkai kurungan (prompt ERNIE tidak membawa kurungan). Tekstur lusuh dalam huruf hampir rujukan."
+   ],
+   "K61I_s42": [
+    true,
+    "Ejaan betul; anak panah di kanan IS menunjuk ke kanan (menjauhi IS); tiada bingkai kurungan. Tekstur lusuh baik."
+   ],
+   "K61I_s7": [
+    true,
+    "Ejaan betul; anak panah berganda di kanan IS; tiada bingkai kurungan. Tekstur lusuh baik."
+   ]
+  },
+  "klein3": {
+   "K61I_s123": [
+    true,
+    "Ejaan betul; kurungan jadi garis sapuan atas / bawah; tiada anak panah (frasa anak panah tidak masuk prompt klein3). Huruf sedikit condong."
+   ],
+   "K61I_s42": [
+    true,
+    "Ejaan betul; garis sapuan atas / bawah, IS diapit sengkang pendek; tiada anak panah."
+   ],
+   "K61I_s7": [
+    true,
+    "Ejaan betul; huruf berus condong (rujukan tegak), garis sapuan atas / bawah; tiada anak panah. Gaya paling jauh daripada rujukan."
+   ]
+  },
+  "moss": {
+   "K61I_s123": [
+    true,
+    "Ejaan betul; garis kurungan atas / bawah, anak panah menunjuk ke IS + sengkang. Paling hampir susunan rujukan."
+   ],
+   "K61I_s42": [
+    true,
+    "Ejaan betul; kurungan bertakuk hujung (bentuk kurungan rujukan), anak panah ke IS. Paling hampir rujukan."
+   ],
+   "K61I_s7": [
+    true,
+    "Ejaan betul; kurungan bertakuk hujung, dua anak panah mengapit IS (rujukan satu)."
+   ]
+  }
+ }
+}

@@ -1,9 +1,9 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
  "tarikh": "2026-12-01",
- "imej": 949,
+ "imej": 1008,
  "suka": 0,
- "tolak": 0,
+ "tolak": 14,
  "model": {
   "klein4b": {
    "model": "klein4b",
@@ -38,10 +38,10 @@
     },
     "r1": {
      "imej": 93,
-     "lulus": 56,
-     "pct": 60,
+     "lulus": 53,
+     "pct": 57,
      "suka": 0,
-     "tolak": 0,
+     "tolak": 3,
      "design": 33
     },
     "r2": {
@@ -71,10 +71,10 @@
    },
    "semua": {
     "imej": 168,
-    "lulus": 87,
-    "pct": 52,
+    "lulus": 84,
+    "pct": 50,
     "suka": 0,
-    "tolak": 0,
+    "tolak": 3,
     "design": 56
    },
    "berulang": [],
@@ -82,8 +82,8 @@
    "suka_imej": [],
    "tindakan": [
     {
-     "jenis": "tiada",
-     "teks": "Tiada tindakan: tiada cacat berulang pada aturan semasa"
+     "jenis": "tolak",
+     "teks": "3 imej ditolak pengguna; sebab yang sama pada 2 design model ini masuk ke aturan (kitaran QC butir 9)"
     }
    ]
   },
@@ -120,10 +120,10 @@
     },
     "r1": {
      "imej": 93,
-     "lulus": 63,
-     "pct": 68,
+     "lulus": 60,
+     "pct": 65,
      "suka": 0,
-     "tolak": 0,
+     "tolak": 3,
      "design": 33
     },
     "r2": {
@@ -145,10 +145,10 @@
    },
    "semua": {
     "imej": 173,
-    "lulus": 85,
-    "pct": 49,
+    "lulus": 82,
+    "pct": 47,
     "suka": 0,
-    "tolak": 0,
+    "tolak": 3,
     "design": 57
    },
    "berulang": [
@@ -170,6 +170,10 @@
     {
      "jenis": "habis",
      "teks": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
+    },
+    {
+     "jenis": "tolak",
+     "teks": "3 imej ditolak pengguna; sebab yang sama pada 2 design model ini masuk ke aturan (kitaran QC butir 9)"
     }
    ]
   },
@@ -181,12 +185,12 @@
    "status": "diuji: K3H, CPU, 3 seed; r2 ketebalan huruf (sleepy-edison, K7M + K8G) + hiasan_tepat (lucid-galileo, K14X) = r3; gabungan belum diuji bersama",
    "ikut_rev": {
     "?": {
-     "imej": 39,
-     "lulus": 6,
-     "pct": 15,
+     "imej": 45,
+     "lulus": 12,
+     "pct": 27,
      "suka": 0,
      "tolak": 0,
-     "design": 19
+     "design": 21
     },
     "am": {
      "imej": 11,
@@ -206,42 +210,42 @@
     },
     "r1": {
      "imej": 98,
-     "lulus": 86,
-     "pct": 88,
+     "lulus": 84,
+     "pct": 86,
      "suka": 0,
-     "tolak": 0,
+     "tolak": 2,
      "design": 34
     },
     "r3": {
-     "imej": 38,
-     "lulus": 30,
-     "pct": 79,
+     "imej": 55,
+     "lulus": 47,
+     "pct": 85,
      "suka": 0,
      "tolak": 0,
-     "design": 12
+     "design": 17
     }
    },
    "semasa": {
-    "imej": 38,
-    "lulus": 30,
-    "pct": 79,
+    "imej": 55,
+    "lulus": 47,
+    "pct": 85,
     "suka": 0,
     "tolak": 0,
-    "design": 12
+    "design": 17
    },
    "semua": {
-    "imej": 228,
-    "lulus": 163,
-    "pct": 71,
+    "imej": 251,
+    "lulus": 184,
+    "pct": 73,
     "suka": 0,
-    "tolak": 0,
-    "design": 67
+    "tolak": 2,
+    "design": 72
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 31,
+     "imej": 48,
      "gagal": 5,
      "design": [
       "K26u",
@@ -250,7 +254,12 @@
       "K56w",
       "K58v",
       "K58x",
+      "K61I",
+      "charming-pascal:K58x",
       "cuba-buat-guna-v1-3:K57s",
+      "dazzling-ritchie:K58o",
+      "ecstatic-mayer:K56w",
+      "ecstatic-mayer:K57s",
       "focused-hamilton:K57s",
       "nifty-hamilton:K57r",
       "nifty-lovelace:K50k",
@@ -262,12 +271,13 @@
     {
      "kelas": "rawak",
      "nama": "Teks rawak, label atau tanda baca tambahan",
-     "imej": 8,
+     "imej": 10,
      "gagal": 2,
      "design": [
       "K26u",
       "K56w",
       "K58x",
+      "ecstatic-mayer:K56w",
       "focused-hamilton:K57s",
       "serene-carson:K55r"
      ],
@@ -290,14 +300,39 @@
     {
      "kelas": "bentuk",
      "nama": "Bentuk huruf atau saiz label lain daripada kad",
-     "imej": 2,
+     "imej": 5,
      "gagal": 0,
      "design": [
       "K26u",
+      "dazzling-ritchie:K58o",
       "nifty-lovelace:K22c"
      ],
      "cadangan": null,
      "cadangan_teks": "Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna"
+    },
+    {
+     "kelas": "baris",
+     "nama": "Bilangan baris salah (baris dipisah)",
+     "imej": 3,
+     "gagal": 0,
+     "design": [
+      "K61I",
+      "cuba-buat-guna-v1-3:K57s",
+      "ecstatic-mayer:K57s"
+     ],
+     "cadangan": "dua_kata_sebaris",
+     "cadangan_teks": "Nyatakan dua perkataan sebaris (\"as two words side by side on one line\")"
+    },
+    {
+     "kelas": "hiasan_tempat",
+     "nama": "Hiasan di tempat salah",
+     "imej": 3,
+     "gagal": 0,
+     "design": [
+      "K61I"
+     ],
+     "cadangan": "hiasan_kedudukan",
+     "cadangan_teks": "Nyatakan kedudukan hiasan (kiri dan kanan, di luar label)"
     }
    ],
    "ubahan_dicuba": 23,
@@ -306,6 +341,10 @@
     {
      "jenis": "habis",
      "teks": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
+    },
+    {
+     "jenis": "tolak",
+     "teks": "2 imej ditolak pengguna; sebab yang sama pada 2 design model ini masuk ke aturan (kitaran QC butir 9)"
     }
    ]
   },
@@ -317,12 +356,12 @@
    "status": "diuji: K3H, CPU, 3 seed",
    "ikut_rev": {
     "?": {
-     "imej": 33,
-     "lulus": 3,
-     "pct": 9,
+     "imej": 42,
+     "lulus": 12,
+     "pct": 29,
      "suka": 0,
      "tolak": 0,
-     "design": 16
+     "design": 18
     },
     "am": {
      "imej": 15,
@@ -341,35 +380,35 @@
      "design": 1
     },
     "r1": {
-     "imej": 136,
-     "lulus": 121,
-     "pct": 89,
+     "imej": 145,
+     "lulus": 124,
+     "pct": 86,
      "suka": 0,
-     "tolak": 0,
-     "design": 46
+     "tolak": 6,
+     "design": 49
     }
    },
    "semasa": {
-    "imej": 136,
-    "lulus": 121,
-    "pct": 89,
+    "imej": 145,
+    "lulus": 124,
+    "pct": 86,
     "suka": 0,
-    "tolak": 0,
-    "design": 46
+    "tolak": 6,
+    "design": 49
    },
    "semua": {
-    "imej": 187,
-    "lulus": 138,
-    "pct": 74,
+    "imej": 205,
+    "lulus": 150,
+    "pct": 73,
     "suka": 0,
-    "tolak": 0,
-    "design": 66
+    "tolak": 6,
+    "design": 70
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 43,
+     "imej": 52,
      "gagal": 6,
      "design": [
       "K23f",
@@ -382,11 +421,26 @@
       "K55r",
       "K58v",
       "K58x",
+      "K61I",
+      "charming-pascal:K58x",
       "cuba-buat-guna-v1-3:K57s",
+      "ecstatic-mayer:K57s",
       "focused-hamilton:K57s",
       "nifty-hamilton:K57r",
       "nifty-lovelace:K50k",
       "serene-carson:K55r"
+     ],
+     "cadangan": null,
+     "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
+    },
+    {
+     "kelas": "ditolak",
+     "nama": "Ditolak pengguna tanpa sebab",
+     "imej": 6,
+     "gagal": 6,
+     "design": [
+      "K3K",
+      "K7M"
      ],
      "cadangan": null,
      "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
@@ -433,6 +487,18 @@
      "cadangan_teks": "Frasa bentuk huruf dalam aturan model"
     },
     {
+     "kelas": "hiasan_tempat",
+     "nama": "Hiasan di tempat salah",
+     "imej": 5,
+     "gagal": 0,
+     "design": [
+      "K18U",
+      "K61I"
+     ],
+     "cadangan": "hiasan_kedudukan",
+     "cadangan_teks": "Nyatakan kedudukan hiasan (kiri dan kanan, di luar label)"
+    },
+    {
      "kelas": "hiasan_lebih",
      "nama": "Hiasan yang tidak diminta",
      "imej": 3,
@@ -442,17 +508,6 @@
      ],
      "cadangan": "hiasan_tepat",
      "cadangan_teks": "Nyatakan hiasan yang dibenarkan dengan tepat, tambah \"clean empty background\""
-    },
-    {
-     "kelas": "hiasan_tempat",
-     "nama": "Hiasan di tempat salah",
-     "imej": 2,
-     "gagal": 0,
-     "design": [
-      "K18U"
-     ],
-     "cadangan": "hiasan_kedudukan",
-     "cadangan_teks": "Nyatakan kedudukan hiasan (kiri dan kanan, di luar label)"
     }
    ],
    "ubahan_dicuba": 7,
@@ -461,6 +516,10 @@
     {
      "jenis": "habis",
      "teks": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
+    },
+    {
+     "jenis": "tolak",
+     "teks": "6 imej ditolak pengguna; sebab yang sama pada 2 design model ini masuk ke aturan (kitaran QC butir 9)"
     }
    ]
   },
@@ -472,12 +531,12 @@
    "status": "lulus kelayakan: 9/9 lawan rangka am 6/9, CPU; lesen diterima 27 Nov 2026; r2 hiasan_kedudukan menang K14X",
    "ikut_rev": {
     "?": {
-     "imej": 6,
-     "lulus": 6,
+     "imej": 12,
+     "lulus": 12,
      "pct": 100,
      "suka": 0,
      "tolak": 0,
-     "design": 2
+     "design": 4
     },
     "am": {
      "imej": 9,
@@ -496,29 +555,29 @@
      "design": 34
     },
     "r2": {
-     "imej": 34,
-     "lulus": 33,
-     "pct": 97,
+     "imej": 46,
+     "lulus": 45,
+     "pct": 98,
      "suka": 0,
      "tolak": 0,
-     "design": 11
+     "design": 15
     }
    },
    "semasa": {
-    "imej": 34,
-    "lulus": 33,
-    "pct": 97,
+    "imej": 46,
+    "lulus": 45,
+    "pct": 98,
     "suka": 0,
     "tolak": 0,
-    "design": 11
+    "design": 15
    },
    "semua": {
-    "imej": 151,
-    "lulus": 134,
-    "pct": 89,
+    "imej": 169,
+    "lulus": 152,
+    "pct": 90,
     "suka": 0,
     "tolak": 0,
-    "design": 46
+    "design": 50
    },
    "berulang": [
     {
@@ -535,7 +594,7 @@
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 33,
+     "imej": 45,
      "gagal": 0,
      "design": [
       "K55d",
@@ -543,7 +602,11 @@
       "K56w",
       "K58v",
       "K58x",
+      "K61I",
+      "charming-pascal:K58x",
       "cuba-buat-guna-v1-3:K57s",
+      "dazzling-ritchie:K58o",
+      "ecstatic-mayer:K57s",
       "focused-hamilton:K57s",
       "nifty-hamilton:K57r",
       "nifty-lovelace:K22c",
@@ -565,6 +628,17 @@
      ],
      "cadangan": "hiasan_tepat",
      "cadangan_teks": "Nyatakan hiasan yang dibenarkan dengan tepat, tambah \"clean empty background\""
+    },
+    {
+     "kelas": "hiasan_tempat",
+     "nama": "Hiasan di tempat salah",
+     "imej": 3,
+     "gagal": 0,
+     "design": [
+      "K61I"
+     ],
+     "cadangan": null,
+     "cadangan_teks": "Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna"
     }
    ],
    "ubahan_dicuba": 8,

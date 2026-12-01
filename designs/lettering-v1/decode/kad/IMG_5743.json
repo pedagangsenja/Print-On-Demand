@@ -133,7 +133,11 @@
    "condong_darjah": 4.8,
    "jenis_condong": "putar (tilt)",
    "tepi_upload_pct": 14.8,
-   "sumber": "SK09 v1.6 pada IMG_5743.jpeg"
+   "sumber": "SK09 v1.6 pada IMG_5743.jpeg",
+   "tepi_pct": 15.3,
+   "tepi_sisi_pct": 23.1,
+   "tepi_atas_bawah_pct": 14.8,
+   "sumber_tepi": "SK05 v1.2 pada IMG_5743 (1 Dis 2026; Belajar SK TINDAKAN ukur)"
   },
   "ukuran": {
    "utama": [

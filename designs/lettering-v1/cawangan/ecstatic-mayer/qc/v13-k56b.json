@@ -1,0 +1,17 @@
+{
+ "nota": "Enjin v1.3, K56w pusingan 2 (1 Dis 2026, pilihan pengguna: ulang jana ERNIE dengan bintik). SATU ubahan kad = blok.latar_isi 'a few small white splatter dots scattered around the lettering'. ERNIE, seed 42 dan 7, CPU. QC A = semakan mata Claude (bukti lemah). Keputusan ubahan: MENANG (bintik percikan 0/2 pusingan 1 -> 2/2). Ejaan betul 2/2. Kekal kurang: condong huruf lebih kecil daripada rujukan; flourish halus (FLR) belum diminta. Nilai ketiga = id aset dashboard (pengguna pilih A, 1 Dis 2026; disimpan di U37 pusingan 2).",
+ "v13-k56b": {
+  "ernie": {
+   "K56w_s42": [
+    true,
+    "Ejaan betul; skrip berus tebal licin; bintik percikan ada di sekeliling blok; swash bawah ada. Condong huruf kurang daripada rujukan.",
+    "b21bde8d50931020765c6532bcd96a56"
+   ],
+   "K56w_s7": [
+    true,
+    "Ejaan betul; bintik percikan halus banyak di sekeliling blok; swash bawah ada tetapi berhias gelung kecil (flourish) di hujung, lebih hiasan daripada rujukan. Condong huruf kurang daripada rujukan.",
+    "02b740a2896383c001d643ffadb86580"
+   ]
+  }
+ }
+}

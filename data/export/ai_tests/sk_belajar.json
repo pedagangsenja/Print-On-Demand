@@ -4,8 +4,8 @@
   "nama": "condong",
   "langkah": "5b",
   "versi": "5b v1.6 (29 Nov 2026)",
-  "imej": 65,
-  "lulus": 56,
+  "imej": 72,
+  "lulus": 63,
   "cacat_sk": 9,
   "input_rosak": 0,
   "belum_semak": 4,
@@ -13,7 +13,7 @@
   "suka": 0,
   "cacat_berulang": "Sudut condong lain daripada kad (9 imej)",
   "tindakan": "Semak 4 imej (GAGAL / amaran belum disemak): v13-k56/ernie/K56w_s42, v13-k56/ernie/K56w_s7, v13-k56/klein3/K56w_s42, v13-k56/klein3/K56w_s7. Lihat imej; tulis sk_semakan.jsonl (silap = kelemahan SK, betul = imej input rosak / amaran tidak merosakkan) | BAIKI SK01 bagi cacat 'Sudut condong lain daripada kad' (9 imej: nifty-lovelace:v12-cpu-italik/ernie/K50k_s7, nifty-lovelace:v12-cpu-italik/klein3/K22c_s123, nifty-lovelace:v12-cpu-italik/zturbo/K22c_s42, nifty-lovelace:v12-cpu-italik/zturbo/K22c_s7). Satu ubahan kod, versi naik, catat sk_ubahan.json (cuba), jalan semula pada imej yang sama",
-  "ubahan_dicuba": 6,
+  "ubahan_dicuba": 10,
   "tarikh": "2026-12-01"
  },
  {
@@ -21,8 +21,8 @@
   "nama": "ruang tepi",
   "langkah": "5b",
   "versi": "5b v1.6 (29 Nov 2026)",
-  "imej": 84,
-  "lulus": 84,
+  "imej": 112,
+  "lulus": 112,
   "cacat_sk": 0,
   "input_rosak": 0,
   "belum_semak": 0,
@@ -30,7 +30,7 @@
   "suka": 0,
   "cacat_berulang": "-",
   "tindakan": "Kad K26 tiada rujukan ruang tepi: ukur SK05 pada IMG_5845 | Kad K42 tiada rujukan ruang tepi: ukur SK05 pada IMG_5761 | Kad K5 tiada rujukan ruang tepi: ukur SK05 pada IMG_5730 | Kad K55 tiada rujukan ruang tepi: ukur SK05 pada IMG_5775 | Kad K56 tiada rujukan ruang tepi: ukur SK05 pada IMG_5899",
-  "ubahan_dicuba": 13,
+  "ubahan_dicuba": 20,
   "tarikh": "2026-12-01"
  },
  {
@@ -38,8 +38,8 @@
   "nama": "kedudukan",
   "langkah": "5b",
   "versi": "5b v1.6 (29 Nov 2026)",
-  "imej": 6,
-  "lulus": 6,
+  "imej": 9,
+  "lulus": 9,
   "cacat_sk": 0,
   "input_rosak": 0,
   "belum_semak": 0,
@@ -55,8 +55,8 @@
   "nama": "hitam putih",
   "langkah": "5b",
   "versi": "5b v1.6 (29 Nov 2026)",
-  "imej": 100,
-  "lulus": 100,
+  "imej": 131,
+  "lulus": 131,
   "cacat_sk": 0,
   "input_rosak": 0,
   "belum_semak": 0,
@@ -97,8 +97,8 @@
   "tolak": 0,
   "suka": 0,
   "cacat_berulang": "Tekstur lain daripada kad (19 imej)",
-  "tindakan": "Cacat 'Tekstur lain daripada kad' (19 imej): 4 ubahan kalah (tala_calar, tala_calar, tala_calar, tala_calar). Lapor pengguna; imej itu jana semula | Kad K51, had tekstur: calar diukur sebagai pecahan lubang sahaja; arah / panjang calar ditetapkan prosedur | Kad K54, had tekstur: JPEG 440x694: bintik bawah 1 px tidak diukur | Tekstur kad belum ada jenisnya dalam SK06: K16 'kapur kering'; K16 'percikan latar'; K18 'cop getah lusuh'; K18 'butir kertas'; K42 'grunge retak kasar'. Tambah jenis tekstur prosedur (ukur pada gambar upload kad), uji pada imej sedia ada",
-  "ubahan_dicuba": 42,
+  "tindakan": "Cacat 'Tekstur lain daripada kad' (19 imej): 6 ubahan kalah (tala_calar, tala_calar, tala_calar, tala_calar, tala_calar, tala_calar). Lapor pengguna; imej itu jana semula | Kad K51, had tekstur: calar diukur sebagai pecahan lubang sahaja; arah / panjang calar ditetapkan prosedur | Kad K54, had tekstur: JPEG 440x694: bintik bawah 1 px tidak diukur | Tekstur kad belum ada jenisnya dalam SK06: K16 'kapur kering'; K16 'percikan latar'; K18 'cop getah lusuh'; K18 'butir kertas'; K42 'grunge retak kasar'. Tambah jenis tekstur prosedur (ukur pada gambar upload kad), uji pada imej sedia ada",
+  "ubahan_dicuba": 66,
   "tarikh": "2026-12-01"
  },
  {
@@ -115,7 +115,7 @@
   "suka": 0,
   "cacat_berulang": "-",
   "tindakan": "Kad K14 ada 3 dakwat tetapi tiada peta_warna: tulis peta peranan -> dakwat ikut IMG_5838",
-  "ubahan_dicuba": 12,
+  "ubahan_dicuba": 18,
   "tarikh": "2026-12-01"
  },
  {
@@ -149,7 +149,7 @@
   "suka": 0,
   "cacat_berulang": "-",
   "tindakan": "Tiada tindakan: tiada cacat berulang",
-  "ubahan_dicuba": 1,
+  "ubahan_dicuba": 2,
   "tarikh": "2026-12-01"
  },
  {
@@ -207,7 +207,7 @@
   "sk": "SK15",
   "nama": "stensil",
   "langkah": "6",
-  "versi": "SK15 v1.0 (1 Dis 2026)",
+  "versi": "SK15 v1.1 (1 Dis 2026)",
   "imej": 9,
   "lulus": 9,
   "cacat_sk": 0,
@@ -216,7 +216,7 @@
   "tolak": 0,
   "suka": 0,
   "cacat_berulang": "-",
-  "tindakan": "Tiada tindakan: tiada cacat berulang",
+  "tindakan": "Kod SK15 kini SK15 v1.1 (1 Dis 2026) tetapi log hanya SK15 v1.0 (1 Dis 2026), SK15 v1.2 (1 Dis 2026), SK15 v1.3 (1 Dis 2026): catat ubahan dalam sk_ubahan.json (cuba) dan jalan semula pada imej yang sama",
   "ubahan_dicuba": 0,
   "tarikh": "2026-12-01"
  }

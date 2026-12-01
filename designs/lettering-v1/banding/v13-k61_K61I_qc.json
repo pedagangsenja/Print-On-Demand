@@ -41,7 +41,7 @@
     "ke": "ada",
     "frasa_sasaran": "a long swash or short dash strokes"
    },
-   "skor_maklumat": 74.1
+   "skor_maklumat": 77.4
   },
   {
    "model": "ernie",
@@ -59,27 +59,16 @@
     "SK04"
    ],
    "ciri_teras": "3 / 4",
-   "ciri_semua": "5 / 7",
+   "ciri_semua": "6 / 7",
    "ciri_gagal": [
     [
      "jenis_condong",
      "ricih (skew)",
      "putar (tilt)"
-    ],
-    [
-     "garis_sapuan",
-     "tiada",
-     "ada"
     ]
    ],
-   "ubahan_seterusnya": {
-    "ciri": "garis_sapuan",
-    "teras": false,
-    "dari": "tiada",
-    "ke": "ada",
-    "frasa_sasaran": "a long swash or short dash strokes"
-   },
-   "skor_maklumat": 78.4
+   "ubahan_seterusnya": null,
+   "skor_maklumat": 81.5
   },
   {
    "model": "ernie",
@@ -117,19 +106,17 @@
     "ke": "ada",
     "frasa_sasaran": "a long swash or short dash strokes"
    },
-   "skor_maklumat": 71.6
+   "skor_maklumat": 72.4
   },
   {
-   "model": "moss",
+   "model": "klein3",
    "imej": "K61I_s123.png",
-   "ejaan_auto": "semak mata",
-   "ejaan_hilang": [
-    "is"
-   ],
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
    "ejaan_tambahan": [],
    "pembetulan_5b": "lulus",
    "tindakan_5b": [
-    "SK02",
+    "SK01",
     "SK04"
    ],
    "ciri_teras": "3 / 4",
@@ -142,7 +129,100 @@
     ]
    ],
    "ubahan_seterusnya": null,
-   "skor_maklumat": 86.1
+   "skor_maklumat": 81.1
+  },
+  {
+   "model": "klein3",
+   "imej": "K61I_s42.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "5 / 7",
+   "ciri_gagal": [
+    [
+     "jenis_condong",
+     "tidak pasti (semua huruf condong)",
+     "putar (tilt)"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "segi empat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "bentuk_blok",
+    "teras": false,
+    "dari": "bujur / membulat",
+    "ke": "segi empat",
+    "frasa_sasaran": "one tight block"
+   },
+   "skor_maklumat": 76.4
+  },
+  {
+   "model": "klein3",
+   "imej": "K61I_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "is"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "5 / 7",
+   "ciri_gagal": [
+    [
+     "jenis_condong",
+     "tidak pasti (semua huruf condong)",
+     "putar (tilt)"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "segi empat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "bentuk_blok",
+    "teras": false,
+    "dari": "bujur / membulat",
+    "ke": "segi empat",
+    "frasa_sasaran": "one tight block"
+   },
+   "skor_maklumat": 79.3
+  },
+  {
+   "model": "moss",
+   "imej": "K61I_s123.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "is"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "6 / 7",
+   "ciri_gagal": [
+    [
+     "jenis_condong",
+     "ricih (skew)",
+     "putar (tilt)"
+    ]
+   ],
+   "ubahan_seterusnya": null,
+   "skor_maklumat": 85.6
   },
   {
    "model": "moss",
@@ -167,7 +247,7 @@
     ]
    ],
    "ubahan_seterusnya": null,
-   "skor_maklumat": 90.0
+   "skor_maklumat": 90.1
   },
   {
    "model": "moss",
@@ -194,7 +274,7 @@
     ]
    ],
    "ubahan_seterusnya": null,
-   "skor_maklumat": 89.7
+   "skor_maklumat": 90.4
   }
  ]
 }

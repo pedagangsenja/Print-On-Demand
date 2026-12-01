@@ -1,8 +1,8 @@
 {
  "versi": "s1 (27 Nov 2026)",
  "tarikh": "2026-12-01",
- "baris": 5750,
- "imej": 954,
+ "baris": 5973,
+ "imej": 1030,
  "kad_dipakai": [
   "K10",
   "K11",
@@ -40,6 +40,7 @@
   "K56",
   "K58",
   "K6",
+  "K61",
   "K7",
   "K8",
   "K9"
@@ -102,8 +103,8 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 65,
-     "lulus": 56,
+     "imej": 72,
+     "lulus": 63,
      "cacat": 9,
      "input_rosak": 0,
      "belum": 4,
@@ -134,8 +135,8 @@
      "tolak": 0
     },
     "5b v1.9 (1 Dis 2026)": {
-     "imej": 9,
-     "lulus": 9,
+     "imej": 12,
+     "lulus": 12,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -143,8 +144,8 @@
     }
    },
    "semasa": {
-    "imej": 65,
-    "lulus": 56,
+    "imej": 72,
+    "lulus": 63,
     "cacat": 9,
     "input_rosak": 0,
     "belum": 4,
@@ -170,7 +171,7 @@
     }
    ],
    "calon": [],
-   "ubahan_dicuba": 6,
+   "ubahan_dicuba": 10,
    "tindakan": [
     {
      "jenis": "semak",
@@ -239,8 +240,8 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 84,
-     "lulus": 84,
+     "imej": 112,
+     "lulus": 112,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -255,8 +256,8 @@
      "tolak": 0
     },
     "5b v1.7 (30 Nov 2026)": {
-     "imej": 4,
-     "lulus": 4,
+     "imej": 14,
+     "lulus": 14,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -271,8 +272,8 @@
      "tolak": 0
     },
     "5b v1.9 (1 Dis 2026)": {
-     "imej": 8,
-     "lulus": 8,
+     "imej": 10,
+     "lulus": 10,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -280,8 +281,8 @@
     }
    },
    "semasa": {
-    "imej": 84,
-    "lulus": 84,
+    "imej": 112,
+    "lulus": 112,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -289,7 +290,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 13,
+   "ubahan_dicuba": 20,
    "tindakan": [
     {
      "jenis": "ukur",
@@ -369,8 +370,8 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 6,
-     "lulus": 6,
+     "imej": 9,
+     "lulus": 9,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -385,8 +386,8 @@
      "tolak": 0
     },
     "5b v1.7 (30 Nov 2026)": {
-     "imej": 3,
-     "lulus": 3,
+     "imej": 11,
+     "lulus": 11,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -401,8 +402,8 @@
      "tolak": 0
     },
     "5b v1.9 (1 Dis 2026)": {
-     "imej": 2,
-     "lulus": 2,
+     "imej": 3,
+     "lulus": 3,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -410,8 +411,8 @@
     }
    },
    "semasa": {
-    "imej": 6,
-    "lulus": 6,
+    "imej": 9,
+    "lulus": 9,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -483,8 +484,8 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 100,
-     "lulus": 100,
+     "imej": 131,
+     "lulus": 131,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -499,8 +500,8 @@
      "tolak": 0
     },
     "5b v1.7 (30 Nov 2026)": {
-     "imej": 4,
-     "lulus": 4,
+     "imej": 14,
+     "lulus": 14,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -515,8 +516,8 @@
      "tolak": 0
     },
     "5b v1.9 (1 Dis 2026)": {
-     "imej": 9,
-     "lulus": 9,
+     "imej": 12,
+     "lulus": 12,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -524,8 +525,8 @@
     }
    },
    "semasa": {
-    "imej": 100,
-    "lulus": 100,
+    "imej": 131,
+    "lulus": 131,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -590,8 +591,8 @@
      "tolak": 0
     },
     "SK06 v1.11 (1 Dis 2026)": {
-     "imej": 9,
-     "lulus": 9,
+     "imej": 18,
+     "lulus": 18,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -692,16 +693,18 @@
       "tala_calar",
       "tala_calar",
       "tala_calar",
+      "tala_calar",
+      "tala_calar",
       "tala_calar"
      ]
     }
    ],
    "calon": [],
-   "ubahan_dicuba": 42,
+   "ubahan_dicuba": 66,
    "tindakan": [
     {
      "jenis": "habis",
-     "teks": "Cacat 'Tekstur lain daripada kad' (19 imej): 4 ubahan kalah (tala_calar, tala_calar, tala_calar, tala_calar). Lapor pengguna; imej itu jana semula"
+     "teks": "Cacat 'Tekstur lain daripada kad' (19 imej): 6 ubahan kalah (tala_calar, tala_calar, tala_calar, tala_calar, tala_calar, tala_calar). Lapor pengguna; imej itu jana semula"
     },
     {
      "jenis": "ukur",
@@ -762,7 +765,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 12,
+   "ubahan_dicuba": 18,
    "tindakan": [
     {
      "jenis": "parameter",
@@ -821,7 +824,7 @@
    },
    "berulang": [],
    "calon": [],
-   "ubahan_dicuba": 1,
+   "ubahan_dicuba": 2,
    "tindakan": [
     {
      "jenis": "tiada",
@@ -909,9 +912,25 @@
    "nama": "stensil",
    "fail": "SK15_stensil.py",
    "langkah": "6",
-   "versi": "SK15 v1.0 (1 Dis 2026)",
+   "versi": "SK15 v1.1 (1 Dis 2026)",
    "ikut_versi": {
     "SK15 v1.0 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "SK15 v1.2 (1 Dis 2026)": {
+     "imej": 9,
+     "lulus": 9,
+     "cacat": 0,
+     "input_rosak": 0,
+     "belum": 0,
+     "tolak": 0
+    },
+    "SK15 v1.3 (1 Dis 2026)": {
      "imej": 9,
      "lulus": 9,
      "cacat": 0,
@@ -933,8 +952,8 @@
    "ubahan_dicuba": 0,
    "tindakan": [
     {
-     "jenis": "tiada",
-     "teks": "Tiada tindakan: tiada cacat berulang"
+     "jenis": "uji_semula",
+     "teks": "Kod SK15 kini SK15 v1.1 (1 Dis 2026) tetapi log hanya SK15 v1.0 (1 Dis 2026), SK15 v1.2 (1 Dis 2026), SK15 v1.3 (1 Dis 2026): catat ubahan dalam sk_ubahan.json (cuba) dan jalan semula pada imej yang sama"
     }
    ]
   }

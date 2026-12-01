@@ -1034,6 +1034,15 @@
 {"sk": "SK01", "versi": "5b v1.5 (28 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.5 (29 Nov 2026)", "imej": "nifty-lovelace:v12-cpu-ref6/zturbo/K22c_s123", "larian": "nifty-lovelace:v12-cpu-ref6", "kad": "K22", "jalan": true, "gagal": ["condong 0.0 masih di luar had (rujukan 1.9)"], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.5 (29 Nov 2026)", "imej": "nifty-lovelace:v12b-cpu/klein3/K9B_s123", "larian": "nifty-lovelace:v12b-cpu", "kad": "K9", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/ernie/K58x_s123", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/ernie/K58x_s42", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/ernie/K58x_s7", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/klein3/K58x_s123", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/klein3/K58x_s42", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/klein3/K58x_s7", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/moss/K58x_s123", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/moss/K58x_s42", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/moss/K58x_s7", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/ernie/K57s_s123", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/ernie/K57s_s42", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/ernie/K57s_s7", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
@@ -1043,6 +1052,24 @@
 {"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/moss/K57s_s123", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/moss/K57s_s42", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/moss/K57s_s7", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/ernie/K58o_s123", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/ernie/K58o_s42", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/ernie/K58o_s7", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/klein3/K58o_s123", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/klein3/K58o_s42", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/klein3/K58o_s7", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/moss/K58o_s123", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/moss/K58o_s42", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/moss/K58o_s7", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/ernie/K57s_s123", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/ernie/K57s_s42", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/ernie/K57s_s7", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/klein3/K57s_s123", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/klein3/K57s_s42", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/klein3/K57s_s7", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/moss/K57s_s123", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/moss/K57s_s42", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/moss/K57s_s7", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "focused-hamilton:v13-k57/ernie/K57s_s42", "larian": "focused-hamilton:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "focused-hamilton:v13-k57/ernie/K57s_s7", "larian": "focused-hamilton:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "focused-hamilton:v13-k57/klein3/K57s_s42", "larian": "focused-hamilton:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
@@ -1144,6 +1171,15 @@
 {"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k58b/moss/K58x_s123", "larian": "v13-k58b", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k58b/moss/K58x_s42", "larian": "v13-k58b", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k58b/moss/K58x_s7", "larian": "v13-k58b", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/ernie/K61I_s123", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/ernie/K61I_s42", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/ernie/K61I_s7", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/klein3/K61I_s123", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/klein3/K61I_s42", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/klein3/K61I_s7", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/moss/K61I_s123", "larian": "v13-k61", "kad": "K61", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/moss/K61I_s42", "larian": "v13-k61", "kad": "K61", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/moss/K61I_s7", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.7 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s123", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.7 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s42", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.7 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s7", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
@@ -1157,6 +1193,16 @@
 {"sk": "SK01", "versi": "5b v1.7 (30 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k56/ernie/K56w_s7", "larian": "cuba-buat-guna-v1-3:v13-k56", "kad": "K56", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.7 (30 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k56/klein3/K56w_s42", "larian": "cuba-buat-guna-v1-3:v13-k56", "kad": "K56", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.7 (30 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k56/klein3/K56w_s7", "larian": "cuba-buat-guna-v1-3:v13-k56", "kad": "K56", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56/ernie/K56w_s42", "larian": "ecstatic-mayer:v13-k56", "kad": "K56", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56/ernie/K56w_s7", "larian": "ecstatic-mayer:v13-k56", "kad": "K56", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56/klein3/K56w_s42", "larian": "ecstatic-mayer:v13-k56", "kad": "K56", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56/klein3/K56w_s7", "larian": "ecstatic-mayer:v13-k56", "kad": "K56", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56b/ernie/K56w_s42", "larian": "ecstatic-mayer:v13-k56b", "kad": "K56", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56b/ernie/K56w_s7", "larian": "ecstatic-mayer:v13-k56b", "kad": "K56", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.7 (30 Nov 2026)", "imej": "gracious-darwin:v13-k56/ernie/K56w_s42", "larian": "gracious-darwin:v13-k56", "kad": "K56", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.7 (30 Nov 2026)", "imej": "gracious-darwin:v13-k56/ernie/K56w_s7", "larian": "gracious-darwin:v13-k56", "kad": "K56", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.7 (30 Nov 2026)", "imej": "gracious-darwin:v13-k56/klein3/K56w_s42", "larian": "gracious-darwin:v13-k56", "kad": "K56", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.7 (30 Nov 2026)", "imej": "gracious-darwin:v13-k56/klein3/K56w_s7", "larian": "gracious-darwin:v13-k56", "kad": "K56", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.8 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s123", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.8 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s42", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.8 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s7", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
@@ -1175,6 +1221,9 @@
 {"sk": "SK01", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-23/moss/K55r_s123", "larian": "serene-carson:v13-k55r-23", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-23/moss/K55r_s42", "larian": "serene-carson:v13-k55r-23", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK01", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-23/moss/K55r_s7", "larian": "serene-carson:v13-k55r-23", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-sg/ernie/K55r_s123", "larian": "serene-carson:v13-k55r-sg", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-sg/ernie/K55r_s42", "larian": "serene-carson:v13-k55r-sg", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK01", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-sg/ernie/K55r_s7", "larian": "serene-carson:v13-k55r-sg", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/ernie/K24T_s42", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/ernie/K24T_s7", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/moss/K24T_s42", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": false, "gagal": [], "amaran": []}
@@ -2211,6 +2260,15 @@
 {"sk": "SK02", "versi": "5b v1.5 (28 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.5 (29 Nov 2026)", "imej": "nifty-lovelace:v12-cpu-ref6/zturbo/K22c_s123", "larian": "nifty-lovelace:v12-cpu-ref6", "kad": "K22", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.5 (29 Nov 2026)", "imej": "nifty-lovelace:v12b-cpu/klein3/K9B_s123", "larian": "nifty-lovelace:v12b-cpu", "kad": "K9", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/ernie/K58x_s123", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/ernie/K58x_s42", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/ernie/K58x_s7", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/klein3/K58x_s123", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/klein3/K58x_s42", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/klein3/K58x_s7", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/moss/K58x_s123", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/moss/K58x_s42", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/moss/K58x_s7", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/ernie/K57s_s123", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/ernie/K57s_s42", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/ernie/K57s_s7", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
@@ -2220,6 +2278,24 @@
 {"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/moss/K57s_s123", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/moss/K57s_s42", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/moss/K57s_s7", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/ernie/K58o_s123", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/ernie/K58o_s42", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/ernie/K58o_s7", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/klein3/K58o_s123", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/klein3/K58o_s42", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/klein3/K58o_s7", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/moss/K58o_s123", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/moss/K58o_s42", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/moss/K58o_s7", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/ernie/K57s_s123", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/ernie/K57s_s42", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/ernie/K57s_s7", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/klein3/K57s_s123", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/klein3/K57s_s42", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/klein3/K57s_s7", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/moss/K57s_s123", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/moss/K57s_s42", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/moss/K57s_s7", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "focused-hamilton:v13-k57/ernie/K57s_s42", "larian": "focused-hamilton:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "focused-hamilton:v13-k57/ernie/K57s_s7", "larian": "focused-hamilton:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "focused-hamilton:v13-k57/klein3/K57s_s42", "larian": "focused-hamilton:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
@@ -2321,6 +2397,15 @@
 {"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k58b/moss/K58x_s123", "larian": "v13-k58b", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k58b/moss/K58x_s42", "larian": "v13-k58b", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k58b/moss/K58x_s7", "larian": "v13-k58b", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/ernie/K61I_s123", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/ernie/K61I_s42", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/ernie/K61I_s7", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/klein3/K61I_s123", "larian": "v13-k61", "kad": "K61", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/klein3/K61I_s42", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/klein3/K61I_s7", "larian": "v13-k61", "kad": "K61", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/moss/K61I_s123", "larian": "v13-k61", "kad": "K61", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/moss/K61I_s42", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/moss/K61I_s7", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.7 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s123", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.7 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s42", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.7 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s7", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
@@ -2334,6 +2419,16 @@
 {"sk": "SK02", "versi": "5b v1.7 (30 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k56/ernie/K56w_s7", "larian": "cuba-buat-guna-v1-3:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.7 (30 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k56/klein3/K56w_s42", "larian": "cuba-buat-guna-v1-3:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.7 (30 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k56/klein3/K56w_s7", "larian": "cuba-buat-guna-v1-3:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56/ernie/K56w_s42", "larian": "ecstatic-mayer:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56/ernie/K56w_s7", "larian": "ecstatic-mayer:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56/klein3/K56w_s42", "larian": "ecstatic-mayer:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56/klein3/K56w_s7", "larian": "ecstatic-mayer:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56b/ernie/K56w_s42", "larian": "ecstatic-mayer:v13-k56b", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56b/ernie/K56w_s7", "larian": "ecstatic-mayer:v13-k56b", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.7 (30 Nov 2026)", "imej": "gracious-darwin:v13-k56/ernie/K56w_s42", "larian": "gracious-darwin:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.7 (30 Nov 2026)", "imej": "gracious-darwin:v13-k56/ernie/K56w_s7", "larian": "gracious-darwin:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.7 (30 Nov 2026)", "imej": "gracious-darwin:v13-k56/klein3/K56w_s42", "larian": "gracious-darwin:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.7 (30 Nov 2026)", "imej": "gracious-darwin:v13-k56/klein3/K56w_s7", "larian": "gracious-darwin:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.8 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s123", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.8 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s42", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.8 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s7", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
@@ -2352,6 +2447,9 @@
 {"sk": "SK02", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-23/moss/K55r_s123", "larian": "serene-carson:v13-k55r-23", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-23/moss/K55r_s42", "larian": "serene-carson:v13-k55r-23", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK02", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-23/moss/K55r_s7", "larian": "serene-carson:v13-k55r-23", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-sg/ernie/K55r_s123", "larian": "serene-carson:v13-k55r-sg", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-sg/ernie/K55r_s42", "larian": "serene-carson:v13-k55r-sg", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK02", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-sg/ernie/K55r_s7", "larian": "serene-carson:v13-k55r-sg", "kad": "K55", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/ernie/K24T_s42", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/ernie/K24T_s7", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/moss/K24T_s42", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": false, "gagal": [], "amaran": []}
@@ -3388,6 +3486,15 @@
 {"sk": "SK03", "versi": "5b v1.5 (28 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.5 (29 Nov 2026)", "imej": "nifty-lovelace:v12-cpu-ref6/zturbo/K22c_s123", "larian": "nifty-lovelace:v12-cpu-ref6", "kad": "K22", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.5 (29 Nov 2026)", "imej": "nifty-lovelace:v12b-cpu/klein3/K9B_s123", "larian": "nifty-lovelace:v12b-cpu", "kad": "K9", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/ernie/K58x_s123", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/ernie/K58x_s42", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/ernie/K58x_s7", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/klein3/K58x_s123", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/klein3/K58x_s42", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/klein3/K58x_s7", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/moss/K58x_s123", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/moss/K58x_s42", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/moss/K58x_s7", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/ernie/K57s_s123", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/ernie/K57s_s42", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/ernie/K57s_s7", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
@@ -3397,6 +3504,24 @@
 {"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/moss/K57s_s123", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/moss/K57s_s42", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/moss/K57s_s7", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/ernie/K58o_s123", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/ernie/K58o_s42", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/ernie/K58o_s7", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/klein3/K58o_s123", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/klein3/K58o_s42", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/klein3/K58o_s7", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/moss/K58o_s123", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/moss/K58o_s42", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/moss/K58o_s7", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/ernie/K57s_s123", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/ernie/K57s_s42", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/ernie/K57s_s7", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/klein3/K57s_s123", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/klein3/K57s_s42", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/klein3/K57s_s7", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/moss/K57s_s123", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/moss/K57s_s42", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/moss/K57s_s7", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "focused-hamilton:v13-k57/ernie/K57s_s42", "larian": "focused-hamilton:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "focused-hamilton:v13-k57/ernie/K57s_s7", "larian": "focused-hamilton:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "focused-hamilton:v13-k57/klein3/K57s_s42", "larian": "focused-hamilton:v13-k57", "kad": "K57", "jalan": false, "gagal": [], "amaran": []}
@@ -3498,6 +3623,15 @@
 {"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k58b/moss/K58x_s123", "larian": "v13-k58b", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k58b/moss/K58x_s42", "larian": "v13-k58b", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k58b/moss/K58x_s7", "larian": "v13-k58b", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/ernie/K61I_s123", "larian": "v13-k61", "kad": "K61", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/ernie/K61I_s42", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/ernie/K61I_s7", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/klein3/K61I_s123", "larian": "v13-k61", "kad": "K61", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/klein3/K61I_s42", "larian": "v13-k61", "kad": "K61", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/klein3/K61I_s7", "larian": "v13-k61", "kad": "K61", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/moss/K61I_s123", "larian": "v13-k61", "kad": "K61", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/moss/K61I_s42", "larian": "v13-k61", "kad": "K61", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/moss/K61I_s7", "larian": "v13-k61", "kad": "K61", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.7 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s123", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.7 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s42", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.7 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s7", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": false, "gagal": [], "amaran": []}
@@ -3511,6 +3645,16 @@
 {"sk": "SK03", "versi": "5b v1.7 (30 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k56/ernie/K56w_s7", "larian": "cuba-buat-guna-v1-3:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.7 (30 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k56/klein3/K56w_s42", "larian": "cuba-buat-guna-v1-3:v13-k56", "kad": "K56", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.7 (30 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k56/klein3/K56w_s7", "larian": "cuba-buat-guna-v1-3:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56/ernie/K56w_s42", "larian": "ecstatic-mayer:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56/ernie/K56w_s7", "larian": "ecstatic-mayer:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56/klein3/K56w_s42", "larian": "ecstatic-mayer:v13-k56", "kad": "K56", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56/klein3/K56w_s7", "larian": "ecstatic-mayer:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56b/ernie/K56w_s42", "larian": "ecstatic-mayer:v13-k56b", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56b/ernie/K56w_s7", "larian": "ecstatic-mayer:v13-k56b", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.7 (30 Nov 2026)", "imej": "gracious-darwin:v13-k56/ernie/K56w_s42", "larian": "gracious-darwin:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.7 (30 Nov 2026)", "imej": "gracious-darwin:v13-k56/ernie/K56w_s7", "larian": "gracious-darwin:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.7 (30 Nov 2026)", "imej": "gracious-darwin:v13-k56/klein3/K56w_s42", "larian": "gracious-darwin:v13-k56", "kad": "K56", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.7 (30 Nov 2026)", "imej": "gracious-darwin:v13-k56/klein3/K56w_s7", "larian": "gracious-darwin:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.8 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s123", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.8 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s42", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.8 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s7", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": false, "gagal": [], "amaran": []}
@@ -3529,6 +3673,9 @@
 {"sk": "SK03", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-23/moss/K55r_s123", "larian": "serene-carson:v13-k55r-23", "kad": "K55", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-23/moss/K55r_s42", "larian": "serene-carson:v13-k55r-23", "kad": "K55", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK03", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-23/moss/K55r_s7", "larian": "serene-carson:v13-k55r-23", "kad": "K55", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-sg/ernie/K55r_s123", "larian": "serene-carson:v13-k55r-sg", "kad": "K55", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-sg/ernie/K55r_s42", "larian": "serene-carson:v13-k55r-sg", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK03", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-sg/ernie/K55r_s7", "larian": "serene-carson:v13-k55r-sg", "kad": "K55", "jalan": false, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/ernie/K24T_s42", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/ernie/K24T_s7", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.1", "imej": "intelligent-shannon:v12d-decode-p1/moss/K24T_s42", "larian": "intelligent-shannon:v12d-decode-p1", "kad": "K24", "jalan": false, "gagal": [], "amaran": []}
@@ -4565,6 +4712,15 @@
 {"sk": "SK04", "versi": "5b v1.5 (28 Nov 2026)", "imej": "v12f-enjin/moss/K26u_s7", "larian": "v12f-enjin", "kad": "K26", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.5 (29 Nov 2026)", "imej": "nifty-lovelace:v12-cpu-ref6/zturbo/K22c_s123", "larian": "nifty-lovelace:v12-cpu-ref6", "kad": "K22", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.5 (29 Nov 2026)", "imej": "nifty-lovelace:v12b-cpu/klein3/K9B_s123", "larian": "nifty-lovelace:v12b-cpu", "kad": "K9", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/ernie/K58x_s123", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/ernie/K58x_s42", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/ernie/K58x_s7", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/klein3/K58x_s123", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/klein3/K58x_s42", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/klein3/K58x_s7", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/moss/K58x_s123", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/moss/K58x_s42", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "charming-pascal:v13-k58c/moss/K58x_s7", "larian": "charming-pascal:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/ernie/K57s_s123", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/ernie/K57s_s42", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/ernie/K57s_s7", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
@@ -4574,6 +4730,24 @@
 {"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/moss/K57s_s123", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/moss/K57s_s42", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/moss/K57s_s7", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/ernie/K58o_s123", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/ernie/K58o_s42", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/ernie/K58o_s7", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/klein3/K58o_s123", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/klein3/K58o_s42", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/klein3/K58o_s7", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/moss/K58o_s123", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/moss/K58o_s42", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "dazzling-ritchie:v13-k58c/moss/K58o_s7", "larian": "dazzling-ritchie:v13-k58c", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/ernie/K57s_s123", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/ernie/K57s_s42", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/ernie/K57s_s7", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/klein3/K57s_s123", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/klein3/K57s_s42", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/klein3/K57s_s7", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/moss/K57s_s123", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/moss/K57s_s42", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "ecstatic-mayer:v13-k57/moss/K57s_s7", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "focused-hamilton:v13-k57/ernie/K57s_s42", "larian": "focused-hamilton:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "focused-hamilton:v13-k57/ernie/K57s_s7", "larian": "focused-hamilton:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "focused-hamilton:v13-k57/klein3/K57s_s42", "larian": "focused-hamilton:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
@@ -4675,6 +4849,15 @@
 {"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k58b/moss/K58x_s123", "larian": "v13-k58b", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k58b/moss/K58x_s42", "larian": "v13-k58b", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k58b/moss/K58x_s7", "larian": "v13-k58b", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/ernie/K61I_s123", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/ernie/K61I_s42", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/ernie/K61I_s7", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/klein3/K61I_s123", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/klein3/K61I_s42", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/klein3/K61I_s7", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/moss/K61I_s123", "larian": "v13-k61", "kad": "K61", "jalan": false, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/moss/K61I_s42", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.6 (29 Nov 2026)", "imej": "v13-k61/moss/K61I_s7", "larian": "v13-k61", "kad": "K61", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.7 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s123", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.7 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s42", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.7 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s7", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
@@ -4688,6 +4871,16 @@
 {"sk": "SK04", "versi": "5b v1.7 (30 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k56/ernie/K56w_s7", "larian": "cuba-buat-guna-v1-3:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.7 (30 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k56/klein3/K56w_s42", "larian": "cuba-buat-guna-v1-3:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.7 (30 Nov 2026)", "imej": "cuba-buat-guna-v1-3:v13-k56/klein3/K56w_s7", "larian": "cuba-buat-guna-v1-3:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56/ernie/K56w_s42", "larian": "ecstatic-mayer:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56/ernie/K56w_s7", "larian": "ecstatic-mayer:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56/klein3/K56w_s42", "larian": "ecstatic-mayer:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56/klein3/K56w_s7", "larian": "ecstatic-mayer:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56b/ernie/K56w_s42", "larian": "ecstatic-mayer:v13-k56b", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.7 (30 Nov 2026)", "imej": "ecstatic-mayer:v13-k56b/ernie/K56w_s7", "larian": "ecstatic-mayer:v13-k56b", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.7 (30 Nov 2026)", "imej": "gracious-darwin:v13-k56/ernie/K56w_s42", "larian": "gracious-darwin:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.7 (30 Nov 2026)", "imej": "gracious-darwin:v13-k56/ernie/K56w_s7", "larian": "gracious-darwin:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.7 (30 Nov 2026)", "imej": "gracious-darwin:v13-k56/klein3/K56w_s42", "larian": "gracious-darwin:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.7 (30 Nov 2026)", "imej": "gracious-darwin:v13-k56/klein3/K56w_s7", "larian": "gracious-darwin:v13-k56", "kad": "K56", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.8 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s123", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.8 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s42", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.8 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-lk/ernie/K55r_s7", "larian": "serene-carson:v13-k55r-lk", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
@@ -4706,6 +4899,9 @@
 {"sk": "SK04", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-23/moss/K55r_s123", "larian": "serene-carson:v13-k55r-23", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-23/moss/K55r_s42", "larian": "serene-carson:v13-k55r-23", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK04", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-23/moss/K55r_s7", "larian": "serene-carson:v13-k55r-23", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-sg/ernie/K55r_s123", "larian": "serene-carson:v13-k55r-sg", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-sg/ernie/K55r_s42", "larian": "serene-carson:v13-k55r-sg", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK04", "versi": "5b v1.9 (1 Dis 2026)", "imej": "serene-carson:v13-k55r-sg/ernie/K55r_s7", "larian": "serene-carson:v13-k55r-sg", "kad": "K55", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK06", "versi": "SK06 v1 (27 Nov 2026)", "imej": "v12-cpu/K3K_klein3_s42", "larian": "v12-cpu", "kad": "", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK06", "versi": "SK06 v1 (27 Nov 2026)", "imej": "v12-cpu/K3K_moss_s42", "larian": "v12-cpu", "kad": "", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK06", "versi": "SK06 v1 (27 Nov 2026)", "imej": "v12-cpu/K7M_klein3_s7", "larian": "v12-cpu", "kad": "", "jalan": true, "gagal": [], "amaran": []}
@@ -4740,6 +4936,15 @@
 {"sk": "SK06", "versi": "SK06 v1.11 (1 Dis 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/moss_K57s_s123", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK06", "versi": "SK06 v1.11 (1 Dis 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/moss_K57s_s42", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK06", "versi": "SK06 v1.11 (1 Dis 2026)", "imej": "cuba-buat-guna-v1-3:v13-k57/moss_K57s_s7", "larian": "cuba-buat-guna-v1-3:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK06", "versi": "SK06 v1.11 (1 Dis 2026)", "imej": "ecstatic-mayer:v13-k57/ernie_K57s_s123", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK06", "versi": "SK06 v1.11 (1 Dis 2026)", "imej": "ecstatic-mayer:v13-k57/ernie_K57s_s42", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK06", "versi": "SK06 v1.11 (1 Dis 2026)", "imej": "ecstatic-mayer:v13-k57/ernie_K57s_s7", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK06", "versi": "SK06 v1.11 (1 Dis 2026)", "imej": "ecstatic-mayer:v13-k57/klein3_K57s_s123", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK06", "versi": "SK06 v1.11 (1 Dis 2026)", "imej": "ecstatic-mayer:v13-k57/klein3_K57s_s42", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK06", "versi": "SK06 v1.11 (1 Dis 2026)", "imej": "ecstatic-mayer:v13-k57/klein3_K57s_s7", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK06", "versi": "SK06 v1.11 (1 Dis 2026)", "imej": "ecstatic-mayer:v13-k57/moss_K57s_s123", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK06", "versi": "SK06 v1.11 (1 Dis 2026)", "imej": "ecstatic-mayer:v13-k57/moss_K57s_s42", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK06", "versi": "SK06 v1.11 (1 Dis 2026)", "imej": "ecstatic-mayer:v13-k57/moss_K57s_s7", "larian": "ecstatic-mayer:v13-k57", "kad": "K57", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK06", "versi": "SK06 v1.2 (27 Nov 2026)", "imej": "v12-cpu/ernie/K3K_s123", "larian": "v12-cpu-sk07", "kad": "K3", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK06", "versi": "SK06 v1.2 (27 Nov 2026)", "imej": "v12-cpu/ernie/K3K_s42", "larian": "v12-cpu-sk07", "kad": "K3", "jalan": true, "gagal": [], "amaran": []}
 {"sk": "SK06", "versi": "SK06 v1.2 (27 Nov 2026)", "imej": "v12-cpu/klein3/K3K_s123", "larian": "v12-cpu-sk07", "kad": "K3", "jalan": true, "gagal": [], "amaran": []}
@@ -5748,3 +5953,21 @@
 {"sk": "SK15", "versi": "SK15 v1.0 (1 Dis 2026)", "imej": "v13-k58b-sk15/moss_K58x_s123", "larian": "v13-k58b-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['talk'], tambahan [] (semak mata)"]}
 {"sk": "SK15", "versi": "SK15 v1.0 (1 Dis 2026)", "imej": "v13-k58b-sk15/moss_K58x_s42", "larian": "v13-k58b-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['work'], tambahan [] (semak mata)"]}
 {"sk": "SK15", "versi": "SK15 v1.0 (1 Dis 2026)", "imej": "v13-k58b-sk15/moss_K58x_s7", "larian": "v13-k58b-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['work'], tambahan [] (semak mata)"]}
+{"sk": "SK15", "versi": "SK15 v1.2 (1 Dis 2026)", "imej": "charming-pascal:v13-k58c-sk15/ernie_K58x_s123", "larian": "charming-pascal:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['less', 'talk', 'do', 'it'], tambahan [] (semak mata)"]}
+{"sk": "SK15", "versi": "SK15 v1.2 (1 Dis 2026)", "imej": "charming-pascal:v13-k58c-sk15/ernie_K58x_s42", "larian": "charming-pascal:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['less', 'talk', 'more', 'work', 'do', 'it'], tambahan [] (semak mata)"]}
+{"sk": "SK15", "versi": "SK15 v1.2 (1 Dis 2026)", "imej": "charming-pascal:v13-k58c-sk15/ernie_K58x_s7", "larian": "charming-pascal:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['talk', 'more', 'work', 'do', 'it'], tambahan [] (semak mata)"]}
+{"sk": "SK15", "versi": "SK15 v1.2 (1 Dis 2026)", "imej": "charming-pascal:v13-k58c-sk15/klein3_K58x_s123", "larian": "charming-pascal:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['less', 'talk', 'more', 'do', 'it'], tambahan [] (semak mata)"]}
+{"sk": "SK15", "versi": "SK15 v1.2 (1 Dis 2026)", "imej": "charming-pascal:v13-k58c-sk15/klein3_K58x_s42", "larian": "charming-pascal:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: tanda; hilang ['less', 'talk', 'do', 'it'], tambahan [] (semak mata)"]}
+{"sk": "SK15", "versi": "SK15 v1.2 (1 Dis 2026)", "imej": "charming-pascal:v13-k58c-sk15/klein3_K58x_s7", "larian": "charming-pascal:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['less', 'talk', 'more', 'it'], tambahan [] (semak mata)"]}
+{"sk": "SK15", "versi": "SK15 v1.2 (1 Dis 2026)", "imej": "charming-pascal:v13-k58c-sk15/moss_K58x_s123", "larian": "charming-pascal:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['less', 'talk', 'more', 'work', 'do', 'it'], tambahan [] (semak mata)"]}
+{"sk": "SK15", "versi": "SK15 v1.2 (1 Dis 2026)", "imej": "charming-pascal:v13-k58c-sk15/moss_K58x_s42", "larian": "charming-pascal:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: tanda; hilang ['less', 'talk', 'more', 'do', 'it', 'daily'], tambahan [] (semak mata)"]}
+{"sk": "SK15", "versi": "SK15 v1.2 (1 Dis 2026)", "imej": "charming-pascal:v13-k58c-sk15/moss_K58x_s7", "larian": "charming-pascal:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['less', 'talk', 'more', 'work', 'do', 'it'], tambahan [] (semak mata)"]}
+{"sk": "SK15", "versi": "SK15 v1.3 (1 Dis 2026)", "imej": "dazzling-ritchie:v13-k58c-sk15/ernie_K58o_s123", "larian": "dazzling-ritchie:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['i', 'chose', 'noise'], tambahan [] (semak mata)"]}
+{"sk": "SK15", "versi": "SK15 v1.3 (1 Dis 2026)", "imej": "dazzling-ritchie:v13-k58c-sk15/ernie_K58o_s42", "larian": "dazzling-ritchie:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['i', 'chose', 'noise'], tambahan [] (semak mata)"]}
+{"sk": "SK15", "versi": "SK15 v1.3 (1 Dis 2026)", "imej": "dazzling-ritchie:v13-k58c-sk15/ernie_K58o_s7", "larian": "dazzling-ritchie:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['i', 'chose', 'noise'], tambahan [] (semak mata)"]}
+{"sk": "SK15", "versi": "SK15 v1.3 (1 Dis 2026)", "imej": "dazzling-ritchie:v13-k58c-sk15/klein3_K58o_s123", "larian": "dazzling-ritchie:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['i', 'chose', 'over', 'noise'], tambahan [] (semak mata)"]}
+{"sk": "SK15", "versi": "SK15 v1.3 (1 Dis 2026)", "imej": "dazzling-ritchie:v13-k58c-sk15/klein3_K58o_s42", "larian": "dazzling-ritchie:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK15", "versi": "SK15 v1.3 (1 Dis 2026)", "imej": "dazzling-ritchie:v13-k58c-sk15/klein3_K58o_s7", "larian": "dazzling-ritchie:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": []}
+{"sk": "SK15", "versi": "SK15 v1.3 (1 Dis 2026)", "imej": "dazzling-ritchie:v13-k58c-sk15/moss_K58o_s123", "larian": "dazzling-ritchie:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['i', 'chose', 'peace', 'noise'], tambahan [] (semak mata)"]}
+{"sk": "SK15", "versi": "SK15 v1.3 (1 Dis 2026)", "imej": "dazzling-ritchie:v13-k58c-sk15/moss_K58o_s42", "larian": "dazzling-ritchie:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['i', 'chose', 'peace', 'over', 'noise'], tambahan [] (semak mata)"]}
+{"sk": "SK15", "versi": "SK15 v1.3 (1 Dis 2026)", "imej": "dazzling-ritchie:v13-k58c-sk15/moss_K58o_s7", "larian": "dazzling-ritchie:v13-k58c-sk15", "kad": "K58", "jalan": true, "gagal": [], "amaran": ["Ejaan OCR selepas stensil: semak mata; hilang ['i', 'chose', 'peace', 'over', 'noise'], tambahan [] (semak mata)"]}

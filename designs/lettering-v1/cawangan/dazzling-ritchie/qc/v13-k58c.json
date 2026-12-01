@@ -1,0 +1,56 @@
+{
+ "nota": "Enjin v1.3 + kad K58 (IMG_5891, siri sama upload IMG_5911/5898/5895/5896), K58o 'I Chose Peace Over Noise.' (ayat Claude, tanpa tagline), MOSS + ERNIE + FLUX 3 Image Klein, seed 42, 7, 123, CPU, 1 Dis 2026. QC A = semakan mata Claude pada helaian (bukti lemah): ejaan 9/9 betul, tiada teks rawak. Kemasan langkah 6 SK15 v1.3 (final/v13-k58c-sk15): stensil + semburan + titisan muncul 9/9. SK15 dibaiki dua kali dalam batch ini: v1.2 baris kecil = tagline hanya jika ayat ada penyambung (ERNIE baris tengah dulu tiada stensil); v1.3 huruf batang padu 'I' tidak dibelah (dulu nampak 'II'). Jurang kekal: baris tidak serapat rujukan (QC B hubungan_baris), MOSS/ERNIE baris rata kiri-kanan bukan tengah. Nilai ketiga = id aset dashboard (kosong: menunggu A atau SNC).",
+ "v13-k58c": {
+  "ernie": {
+   "K58o_s42": [
+    true,
+    "ERNIE: baris tengah PEACE OVER lebih kecil/nipis; selepas SK15 v1.3 semua baris berstensil; baris rata.",
+    ""
+   ],
+   "K58o_s7": [
+    true,
+    "ERNIE: baris tengah PEACE OVER lebih kecil/nipis; selepas SK15 v1.3 semua baris berstensil; baris rata.",
+    ""
+   ],
+   "K58o_s123": [
+    true,
+    "ERNIE: baris tengah PEACE OVER lebih kecil/nipis; selepas SK15 v1.3 semua baris berstensil; baris rata.",
+    ""
+   ]
+  },
+  "klein3": {
+   "K58o_s42": [
+    true,
+    "Klein3: huruf pekat, baris tengah; selepas SK15 v1.3 stensil + titisan jelas. Blok lebih kecil, ruang tepi luas (paling hampir rujukan).",
+    ""
+   ],
+   "K58o_s7": [
+    true,
+    "Klein3: huruf pekat, baris tengah; selepas SK15 v1.3 stensil + titisan jelas. Blok lebih kecil, ruang tepi luas (paling hampir rujukan).",
+    ""
+   ],
+   "K58o_s123": [
+    true,
+    "Klein3: huruf pekat, baris tengah; selepas SK15 v1.3 stensil + titisan jelas. Blok besar penuh lebar.",
+    ""
+   ]
+  },
+  "moss": {
+   "K58o_s42": [
+    true,
+    "MOSS: blok rapat lebar penuh, huruf pekat sama besar; selepas SK15 v1.3: celah stensil, semburan, titisan jelas; 'I' padu. Baris kiri-kanan rata (rujukan tengah).",
+    ""
+   ],
+   "K58o_s7": [
+    true,
+    "MOSS: blok rapat lebar penuh, huruf pekat sama besar; selepas SK15 v1.3: celah stensil, semburan, titisan jelas; 'I' padu. Baris kiri-kanan rata (rujukan tengah).",
+    ""
+   ],
+   "K58o_s123": [
+    true,
+    "MOSS: blok rapat lebar penuh, huruf pekat sama besar; selepas SK15 v1.3: celah stensil, semburan, titisan jelas; 'I' padu. Baris kiri-kanan rata (rujukan tengah).",
+    ""
+   ]
+  }
+ }
+}

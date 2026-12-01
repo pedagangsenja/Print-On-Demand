@@ -1,0 +1,56 @@
+{
+ "nota": "Enjin v1.3 kedua, K57s (IMG_5875, ayat 'Stop Waiting. Start Building Your Future.'), MOSS + ERNIE + FLUX 3 Image Klein, seed 42, 7, 123, CPU, 30 Nov 2026. QC A = semakan mata Claude (bukti lemah). Ejaan betul pada 9 / 9 imej (SK12 lulus auto 9 / 9). QC B: ciri teras 4 / 5 pada 7 imej; gagal paling kerap tepi_strok (MOSS dan klein3 licin, ERNIE kasar). Tekstur grunge (KSR) dan warna mustard (W2) luar skop v1.3 (Cetak v1 / Warna v1). Nilai ketiga = id aset dashboard (pilihan pengguna 1 Dis 2026: A, ujian U34).",
+ "v13-k57": {
+  "ernie": {
+   "K57s_s123": [
+    true,
+    "Ejaan betul; 6 baris, dua kotak pejal (WAITING., FUTURE.). Tepi huruf kasar lukisan tangan (lebih kasar daripada rujukan). Tiada tekstur grunge (luar skop v1.3).",
+    "/_blob/cc1e6644390777dca07a2d3411d4f413"
+   ],
+   "K57s_s42": [
+    true,
+    "Ejaan betul; dua kotak pejal, blok rapat sama lebar. Tepi sedikit kasar, hampir rujukan. Baris rapat (rujukan terpisah sedikit).",
+    "/_blob/5c740b4647eae218f94770719395abef"
+   ],
+   "K57s_s7": [
+    true,
+    "Ejaan betul; kotak ada pada mata (QC B baca 'tiada' kerana tepi kotak kasar). Tepi huruf kasar.",
+    "/_blob/e0c51d555b403f74fb6357211f806ab2"
+   ]
+  },
+  "klein3": {
+   "K57s_s123": [
+    true,
+    "Ejaan betul; dua kotak pejal, tepi licin (rujukan sedikit kasar). Kata dalam kotak lebih kecil daripada baris putih.",
+    "/_blob/80d8d8a525b5b9c6d4c9036e7954e495"
+   ],
+   "K57s_s42": [
+    true,
+    "Ejaan betul; blok rapat, tepi licin; kotak pejal betul.",
+    "/_blob/de95ccfe08e32be29e0b93a0992ecf2f"
+   ],
+   "K57s_s7": [
+    true,
+    "Ejaan betul; blok rapat, tepi licin; kotak pejal betul.",
+    "/_blob/5639e705bb899ffd5905a8a64ed9d2f6"
+   ]
+  },
+  "moss": {
+   "K57s_s123": [
+    true,
+    "Ejaan betul; blok sama lebar paling hampir rujukan; tepi licin; kotak pejal betul.",
+    "/_blob/df2c4ecfb82ae19dca5b64e9b73cc316"
+   ],
+   "K57s_s42": [
+    true,
+    "Ejaan betul; blok sama lebar, kotak pejal betul; tepi licin. Terbaik pada mata Claude.",
+    "/_blob/5b14b2f8310c2197aed6a48cf69ce294"
+   ],
+   "K57s_s7": [
+    true,
+    "Ejaan betul; blok sama lebar, kotak pejal betul; tepi licin.",
+    "/_blob/ac9e16c4ffa6d7773f528f82b55c0877"
+   ]
+  }
+ }
+}

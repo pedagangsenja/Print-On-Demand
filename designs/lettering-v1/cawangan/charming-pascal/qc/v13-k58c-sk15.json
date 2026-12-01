@@ -1,0 +1,56 @@
+{
+ "nota": "SK15 v1.2 (langkah 6) pada betul/v13-k58c: susun semula (blok 71% lebar, tagline 11% tinggi huruf, jarak huruf lebar, pada 92% tinggi) + stensil + semburan + titisan + bijian. QC A mata Claude (bukti lemah) dengan upload di sebelah: pintu (ejaan, teks rawak, cacat) lulus 9/9. Amaran OCR = stensil menyukarkan OCR, ejaan disemak mata betul. Had: T, W, V, K pepenjuru tanpa celah; ERNIE sempit.",
+ "v13-k58c-sk15": {
+  "moss": {
+   "K58x_s42": [
+    true,
+    "lebar biasa, baris rapat; stensil + semburan + titisan; tagline kecil jarak lebar dekat tepi bawah - paling hampir upload",
+    ""
+   ],
+   "K58x_s7": [
+    true,
+    "lebar biasa, baris rapat; stensil + semburan + titisan; tagline kecil jarak lebar dekat tepi bawah - paling hampir upload",
+    ""
+   ],
+   "K58x_s123": [
+    true,
+    "lebar biasa, baris rapat; stensil + semburan + titisan; tagline kecil jarak lebar dekat tepi bawah - paling hampir upload",
+    ""
+   ]
+  },
+  "klein3": {
+   "K58x_s42": [
+    true,
+    "lebar biasa; baris sedikit terpisah; stensil + semburan; tagline kecil dekat tepi bawah",
+    ""
+   ],
+   "K58x_s7": [
+    true,
+    "lebar biasa; baris sedikit terpisah; stensil + semburan; tagline kecil dekat tepi bawah",
+    ""
+   ],
+   "K58x_s123": [
+    true,
+    "lebar biasa; baris sedikit terpisah; stensil + semburan; tagline kecil dekat tepi bawah",
+    ""
+   ]
+  },
+  "ernie": {
+   "K58x_s42": [
+    true,
+    "huruf masih sempit (lebar AI); stensil + semburan; tagline kecil (s7 tagline nipis, kurang jelas)",
+    ""
+   ],
+   "K58x_s7": [
+    true,
+    "huruf masih sempit (lebar AI); stensil + semburan; tagline kecil (s7 tagline nipis, kurang jelas)",
+    ""
+   ],
+   "K58x_s123": [
+    true,
+    "huruf masih sempit (lebar AI); stensil + semburan; tagline kecil (s7 tagline nipis, kurang jelas)",
+    ""
+   ]
+  }
+ }
+}

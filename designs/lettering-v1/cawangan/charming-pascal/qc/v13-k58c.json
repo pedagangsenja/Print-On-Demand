@@ -1,0 +1,56 @@
+{
+ "nota": "Enjin v1.3 + kamus v1.2, kad K58 dibetulkan selepas zoom kedua IMG_5891 (huruf lebar biasa bersih rata, baris rapat, tagline kecil jauh di bawah; stensil / semburan / titisan oleh SK15 di langkah 6), K58x, MOSS + ERNIE + FLUX 3 Image Klein, seed 42, 7, 123, CPU, 1 Dis 2026. QC A = semakan mata Claude (bukti lemah). Pintu (ejaan, teks rawak, cacat) lulus 9/9. JURANG: tagline terlalu besar dan terus di bawah blok pada 9/9 (prompt tidak diikut); ERNIE masih sempit 3/3. Nilai ketiga = id aset dashboard (kosong: menunggu A / SNC).",
+ "v13-k58c": {
+  "ernie": {
+   "K58x_s42": [
+    true,
+    "lebar huruf masih sempit (condensed), tekstur ada; tagline besar terus di bawah blok",
+    ""
+   ],
+   "K58x_s7": [
+    true,
+    "lebar huruf masih sempit (condensed), tekstur ada; tagline besar terus di bawah blok",
+    ""
+   ],
+   "K58x_s123": [
+    true,
+    "lebar huruf masih sempit (condensed), tekstur ada; tagline besar terus di bawah blok",
+    ""
+   ]
+  },
+  "klein3": {
+   "K58x_s42": [
+    true,
+    "lebar biasa; baris terpisah sedikit; tagline besar terus di bawah blok",
+    ""
+   ],
+   "K58x_s7": [
+    true,
+    "lebar biasa; baris terpisah sedikit; tagline besar terus di bawah blok",
+    ""
+   ],
+   "K58x_s123": [
+    true,
+    "lebar biasa; baris terpisah sedikit; tagline besar terus di bawah blok",
+    ""
+   ]
+  },
+  "moss": {
+   "K58x_s42": [
+    true,
+    "lebar biasa, baris rapat, paling hampir upload; tagline besar terus di bawah blok",
+    ""
+   ],
+   "K58x_s7": [
+    true,
+    "lebar biasa, baris rapat, paling hampir upload; tagline besar terus di bawah blok",
+    ""
+   ],
+   "K58x_s123": [
+    true,
+    "lebar biasa, baris rapat, paling hampir upload; tagline besar terus di bawah blok",
+    ""
+   ]
+  }
+ }
+}
