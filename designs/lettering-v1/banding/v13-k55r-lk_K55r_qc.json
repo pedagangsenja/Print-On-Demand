@@ -1,0 +1,388 @@
+{
+ "versi": "enjin v1.3-e1",
+ "batch": "v13-k55r-lk",
+ "kod": "K55r",
+ "ayat": "Strong Minds Never Give Up",
+ "rujukan": "IMG_5775",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "ernie",
+   "imej": "K55r_s123.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "up"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK14",
+    "SK13",
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "9 / 10",
+   "ciri_gagal": [
+    [
+     "kontras_strok",
+     "kontras tinggi",
+     "sekata"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "kontras_strok",
+    "teras": false,
+    "dari": "kontras tinggi",
+    "ke": "sekata",
+    "frasa_sasaran": "an even stroke width"
+   },
+   "skor_maklumat": 91.1
+  },
+  {
+   "model": "ernie",
+   "imej": "K55r_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "give"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK13",
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "7 / 10",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "sedikit kasar",
+     "licin"
+    ],
+    [
+     "kontras_strok",
+     "kontras tinggi",
+     "sekata"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "segi empat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "sedikit kasar",
+    "ke": "licin",
+    "frasa_sasaran": "smooth clean edges"
+   },
+   "skor_maklumat": 82.2
+  },
+  {
+   "model": "ernie",
+   "imej": "K55r_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "never",
+    "give"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK14",
+    "SK13",
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "8 / 9",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "kasar / bertekstur",
+     "licin"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "kasar / bertekstur",
+    "ke": "licin",
+    "frasa_sasaran": "smooth clean edges"
+   },
+   "skor_maklumat": 87.7
+  },
+  {
+   "model": "klein3",
+   "imej": "K55r_s123.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "give",
+    "up"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK14",
+    "SK13",
+    "SK01",
+    "SK04"
+   ],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "6 / 10",
+   "ciri_gagal": [
+    [
+     "kontras_strok",
+     "kontras tinggi",
+     "sekata"
+    ],
+    [
+     "hubungan_baris",
+     "rapat",
+     "bertindih sedikit"
+    ],
+    [
+     "garis_sapuan",
+     "tiada",
+     "ada"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "segi empat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "kontras_strok",
+    "teras": false,
+    "dari": "kontras tinggi",
+    "ke": "sekata",
+    "frasa_sasaran": "an even stroke width"
+   },
+   "skor_maklumat": 83.5
+  },
+  {
+   "model": "klein3",
+   "imej": "K55r_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "give",
+    "up"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK14",
+    "SK13",
+    "SK01",
+    "SK04"
+   ],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "12 / 12",
+   "ciri_gagal": [],
+   "ubahan_seterusnya": null,
+   "skor_maklumat": 89.2
+  },
+  {
+   "model": "klein3",
+   "imej": "K55r_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "up"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK14",
+    "SK13",
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "8 / 12",
+   "ciri_gagal": [
+    [
+     "jenis_condong",
+     "tidak pasti (semua huruf condong)",
+     "ricih (skew)"
+    ],
+    [
+     "condong_huruf_sokongan",
+     "sangat condong",
+     "condong"
+    ],
+    [
+     "hubungan_baris",
+     "rapat",
+     "bertindih sedikit"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "segi empat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_sokongan",
+    "teras": false,
+    "dari": "sangat condong",
+    "ke": "condong",
+    "frasa_sasaran": "leaning to the right"
+   },
+   "skor_maklumat": 87.6
+  },
+  {
+   "model": "moss",
+   "imej": "K55r_s123.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "give",
+    "up"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK14",
+    "SK13",
+    "SK01",
+    "SK04"
+   ],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "8 / 10",
+   "ciri_gagal": [
+    [
+     "kontras_strok",
+     "kontras tinggi",
+     "sekata"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "segi empat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "kontras_strok",
+    "teras": false,
+    "dari": "kontras tinggi",
+    "ke": "sekata",
+    "frasa_sasaran": "an even stroke width"
+   },
+   "skor_maklumat": 90.9
+  },
+  {
+   "model": "moss",
+   "imej": "K55r_s42.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK14",
+    "SK13",
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "9 / 12",
+   "ciri_gagal": [
+    [
+     "hubungan_baris",
+     "rapat",
+     "bertindih sedikit"
+    ],
+    [
+     "garis_sapuan",
+     "tiada",
+     "ada"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "segi empat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "hubungan_baris",
+    "teras": false,
+    "dari": "rapat",
+    "ke": "bertindih sedikit",
+    "frasa_sasaran": "sit close together and overlap slightly"
+   },
+   "skor_maklumat": 82.3
+  },
+  {
+   "model": "moss",
+   "imej": "K55r_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "give",
+    "up"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK14",
+    "SK13",
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "5 / 12",
+   "ciri_gagal": [
+    [
+     "jenis_condong",
+     "tidak pasti (semua huruf condong)",
+     "ricih (skew)"
+    ],
+    [
+     "condong_huruf_sokongan",
+     "sangat condong",
+     "condong"
+    ],
+    [
+     "kontras_strok",
+     "kontras tinggi",
+     "sekata"
+    ],
+    [
+     "hubungan_baris",
+     "rapat",
+     "bertindih sedikit"
+    ],
+    [
+     "saiz_sokongan",
+     "sama besar",
+     "lebih tinggi"
+    ],
+    [
+     "garis_sapuan",
+     "tiada",
+     "ada"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "segi empat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_sokongan",
+    "teras": false,
+    "dari": "sangat condong",
+    "ke": "condong",
+    "frasa_sasaran": "leaning to the right"
+   },
+   "skor_maklumat": 82.6
+  }
+ ]
+}

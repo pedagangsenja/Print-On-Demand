@@ -61,11 +61,13 @@ KELAS_SK = [
     ("bayang", "Bayang lain daripada kad", r"bayang", "SK08", False),
     ("tekstur", "Tekstur lain daripada kad", r"tekstur|grain|lusuh|kapur", "SK06", False),
     ("vektor", "Tepi vektor kasar atau saiz cetak salah", r"vektor|surih|bergerigi|\bDPI\b|pecah", "SK06", False),
+    ("lengkung", "Lengkung baris pertama lain daripada rujukan", r"lengkung baris|baris pertama (lurus|melengkung)|tidak melengkung", "SK16", False),  # 1 Dis 2026
+    ("tirus", "Tirus baris pertama lain daripada rujukan", r"tirus|mengecil ke kanan", "SK14", False),  # 1 Dis 2026
 ]
 KELAS = {k: dict(nama=n, pola=re.compile(p, re.I), sk=s, info=i) for k, n, p, s, i in KELAS_SK}
 POLA_SK = re.compile("|".join(p for _, _, p, _, _ in KELAS_SK), re.I)  # dipakai belajar.py: bahagian ini bukan kerja prompt
-LANGKAH = {"SK01": "5b", "SK02": "5b", "SK03": "5b", "SK04": "5b", "SK05": "1, 5b", "SK06": "6", "SK07": "6", "SK08": "6"}
-SK_5B = ["SK01", "SK02", "SK03", "SK04"]  # dijalankan betulkan.py; versi log = VERSI betulkan.py (naikkan bila mana-mana berubah)
+LANGKAH = {"SK01": "5b", "SK02": "5b", "SK03": "5b", "SK04": "5b", "SK05": "1, 5b", "SK06": "6", "SK07": "6", "SK08": "6", "SK13": "1u", "SK15": "6", "SK16": "5b", "SK14": "5b"}
+SK_5B = ["SK01", "SK02", "SK03", "SK04", "SK16", "SK14"]  # dijalankan betulkan.py; versi log = VERSI betulkan.py (naikkan bila mana-mana berubah)
 JENIS_BAYANG = {"dalam"}  # jenis bayang yang SK08 boleh buat; bayang lembut K1 belum (kemas kini bila SK menyokongnya)
 TANPA_VERSI = {"SK06": "SK06 v1 (27 Nov 2026)"}  # info.json lama tanpa versi = kod yang sama (VERSI ditambah tanpa ubah kod)
 HABIS_N = 3  # ubahan KALAH bagi kelas yang sama sebelum lapor pengguna

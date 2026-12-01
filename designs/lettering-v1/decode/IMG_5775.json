@@ -1,8 +1,8 @@
 {
- "versi": "SK09 v1.6",
+ "versi": "SK09 v1.7",
  "fail": "IMG_5775.jpeg",
  "sha1": "5d707ccb05db",
- "tarikh": "2026-11-30",
+ "tarikh": "2026-12-01",
  "sumber_medan": "diukur skrip (kecuali kumpulan 'mata' = mata Claude)",
  "kanvas": {
   "w": 236,
@@ -94,7 +94,7 @@
    "condong_huruf_darjah": 2.5,
    "condong_asal_darjah": 0.0,
    "bersambung": false,
-   "lebar_setiap_huruf": 0.38,
+   "lebar_setiap_huruf": 0.52,
    "tepi_kasar_pct": 4.4,
    "ukuran_kasar": false,
    "garis": {
@@ -119,6 +119,7 @@
     "pembesaran": 2,
     "jenis_condong": "ricih (skew)"
    },
+   "lebar_setiap_huruf_kotak": 0.38,
    "garis_akhir": {
     "arah": "naik ke kanan",
     "garis_dasar": "melengkung ke atas",
@@ -196,6 +197,10 @@
     "saiz": "sama",
     "bekas": "ya"
    },
+   "putusan": {
+    "garis_dasar": "lurus",
+    "sebab": "Keputusan pengguna 30 Nov 2026 (ikut cadangan Claude): huruf label hanya 19 px pada gambar 236 px; lengkung skrip dianggap hingar, mata = lurus."
+   },
    "tinggi_pct": 13.4,
    "tinggi_px": 32,
    "lebar_px": 95,
@@ -239,7 +244,7 @@
    },
    "garis_akhir": {
     "arah": "naik ke kanan",
-    "garis_dasar": null,
+    "garis_dasar": "lurus",
     "condong": null,
     "saiz": "sama",
     "bekas": "ya"
@@ -323,7 +328,7 @@
    "condong_huruf_darjah": 2.5,
    "condong_asal_darjah": 1.0,
    "bersambung": false,
-   "lebar_setiap_huruf": 0.7,
+   "lebar_setiap_huruf": 0.67,
    "tepi_kasar_pct": 3.4,
    "ukuran_kasar": false,
    "garis": {
@@ -348,6 +353,7 @@
     "pembesaran": 2,
     "jenis_condong": "ricih (skew)"
    },
+   "lebar_setiap_huruf_kotak": 0.7,
    "garis_akhir": {
     "arah": "naik ke kanan",
     "garis_dasar": "lurus",
@@ -796,6 +802,10 @@
     "resipi": {
      "huruf": "sn",
      "bekas": "LBL"
+    },
+    "putusan": {
+     "garis_dasar": "lurus",
+     "sebab": "Keputusan pengguna 30 Nov 2026 (ikut cadangan Claude): huruf label hanya 19 px pada gambar 236 px; lengkung skrip dianggap hingar, mata = lurus."
     }
    },
    {
@@ -874,13 +884,13 @@
   "sumber": "mata Claude"
  },
  "semakan": {
-  "versi": "SK09 v1.6",
+  "versi": "SK09 v1.7",
   "padan": 15,
   "hampir_ambang": 0,
-  "canggah": 1,
+  "canggah": 0,
   "mata_sahaja": 9,
   "belum_isi": 0,
-  "diputuskan": 0,
+  "diputuskan": 1,
   "butir": [
    {
     "n": 1,
@@ -998,9 +1008,9 @@
     "medan": "garis_dasar",
     "mata": "lurus",
     "skrip": "melengkung ke atas",
-    "status": "CANGGAH",
+    "status": "diputuskan",
     "keyakinan": "sederhana",
-    "nilai_akhir": null
+    "nilai_akhir": "lurus"
    },
    {
     "n": 3,
@@ -1165,9 +1175,9 @@
      "SUCCESS"
     ],
     "status": {
-     "moss": "belum",
-     "ernie": "belum",
-     "klein3": "belum"
+     "moss": "belum diuji",
+     "ernie": "belum diuji",
+     "klein3": "belum diuji"
     }
    },
    {

@@ -30,11 +30,11 @@
   },
   "medium": "Hand-lettered quote poster, portrait.",
   "latar": "Solid black background.",
-  "susunan": "Lines stacked in one tight block; the lines sit close together and overlap slightly.",
+  "susunan": "Lines stacked in one tight block; the lines sit close together and overlap slightly. The first line is arched gently upward, its letters getting smaller toward the right.",
   "huruf": {
    "utama": [
     "upper",
-    "very large very heavy sans-serif capitals with smooth clean edges",
+    "very large very heavy sharp-cornered sans-serif capitals with smooth clean edges",
     "white"
    ],
    "sokongan": [
@@ -87,14 +87,14 @@
   "latar_warna": "solid black",
   "latar_isi": null,
   "tepi": "smooth clean edges",
-  "bentuk": "one tight block",
+  "bentuk": "one tight, wide rectangular block",
   "condong": null,
   "sentuh": "sit close together and overlap slightly",
   "margin": "wide empty black margins",
   "huruf": {
    "utama": {
-    "penuh": "very large very heavy sans-serif capitals with smooth clean edges",
-    "ringkas": "very heavy sans-serif capitals"
+    "penuh": "very large very heavy sharp-cornered sans-serif capitals with smooth clean edges",
+    "ringkas": "very heavy sharp-cornered sans-serif capitals"
    },
    "sokongan": {
     "penuh": "very large very heavy script lettering with smooth clean edges, taller than the main lines, leaning to the right, with a big capital",
@@ -107,7 +107,7 @@
    }
   },
   "tertinggi": null,
-  "hierarki": "The main words are larger than the small connecting words.",
+  "hierarki": "The main words are larger than the small connecting words. The first line is arched gently upward, its letters getting smaller toward the right.",
   "hiasan": null,
   "sisi": {
    "nama": "sparkle",
@@ -125,7 +125,19 @@
    "condong_darjah": 7.4,
    "jenis_condong": "ricih (skew)",
    "tepi_upload_pct": 12.7,
-   "sumber": "SK09 v1.6 pada IMG_5775.jpeg"
+   "sumber": "SK09 v1.7 pada IMG_5775.jpeg",
+   "tepi_pct": 13.1,
+   "sumber_tepi": "SK05 v1.2 pada IMG_5775.jpeg (30 Nov 2026; kiri 12.7, kanan 13.6, atas 14.7, bawah 16.4)",
+   "lengkung_baris1_pct": 6.74,
+   "sumber_lengkung": "SK16 v1.0 ukur() pada IMG_5775.jpeg (1 Dis 2026): tepi atas SUCCESS, % lebar baris",
+   "tirus_baris1_pct": -27.7,
+   "sumber_tirus": "SK14 v1.0 ukur() (garis_kata, cara SK09) pada IMG_5775.jpeg (1 Dis 2026); SK09 kata SUCCESS -29.3",
+   "tepi_sisi_pct": 13.1,
+   "tepi_atas_bawah_pct": 15.5,
+   "tepi_utama": "sisi",
+   "tepi_atas_bawah_min_pct": 7.0,
+   "tepi_had": 1.0,
+   "sumber_tepi_sisi": "SK05 v1.2 pada IMG_5775.jpeg: kiri 12.7, kanan 13.6 (sisi 13.1); atas 14.7, bawah 16.4 (15.5). tepi_utama sisi + lantai atas/bawah 7.0 + had 1.0: keputusan pengguna 1 Dis 2026 (blok sama lebar dengan rujukan), SK02 v1.2"
   },
   "ukuran": {
    "utama": [
@@ -287,6 +299,15 @@
   "29 Nov 2026 pusingan 1 MOSS: SATU ubahan, frasa blok \"with a rounded outline\" -> \"with a rounded overall shape\" (MOSS melukis garis luar pada 2/2 seed). Ditukar 3 tempat.",
   "30 Nov 2026: decode semula dengan SK09 v1.5 (jenis condong putar -> ricih); ubahan pusingan 1 MOSS dikekalkan (3 tempat).",
   "30 Nov 2026: decode semula dengan SK11 v1.1 (condong huruf utama ricih 0.5, dahulu -4.9; tong sama). Ubahan MOSS dikekalkan (3 tempat).",
-  "30 Nov 2026: decode semula dengan SK09 v1.5 (bentuk blok selepas ricih dibuang: segi empat) dan SK11 v1.2 (label WHEN dan garis percikan daripada mata; hiasan kad kini ayat Inggeris, bukan senarai mata). Frasa \"rounded\" tiada lagi."
+  "30 Nov 2026: decode semula dengan SK09 v1.5 (bentuk blok selepas ricih dibuang: segi empat) dan SK11 v1.2 (label WHEN dan garis percikan daripada mata; hiasan kad kini ayat Inggeris, bukan senarai mata). Frasa \"rounded\" tiada lagi.",
+  "30 Nov 2026 ujian v13-k55r-lk: SATU ubahan atas keputusan pengguna, frasa kamus LK ('arched gently upward') + TR ('letters getting smaller toward the right') bagi baris pertama ditambah ke susunan; banding dengan v13-k55r (seed sama). Kekal jika lengkung muncul dan ejaan tidak rosak; jika kalah, buang. Frasa dimasukkan ke blok.hierarki (dibaca pembina untuk moss, ernie, klein3) dan kad.susunan.",
+  "30 Nov 2026 keputusan ujian v13-k55r-lk: LK MENANG (lengkung tepi atas baris 1: lurus -1.0..-1.5 pada 9/9 -> +1.0..+4.8 pada 9/9; rujukan +6.9), ejaan tidak rosak, QC A 8/9 (dahulu 7/9). TR tidak berkesan (tiada tirus) tetapi tidak merosakkan; frasa dikekalkan.",
+  "1 Dis 2026: decode semula SK09 v1.7 (lebar setiap huruf guna tinggi huruf: SUCCESS 0.38 -> 0.52, END 0.70 -> 0.67). Frasa lengkung (susunan, hierarki) dan rujukan ruang tepi SK05 dipulihkan selepas decode (decode menulis semula medan itu).",
+  "1 Dis 2026: rujukan lengkung baris pertama 6.74 (SK16) ditambah; 5b v1.7 melenturkan baris pertama imej jana ke sasaran ini.",
+  "1 Dis 2026 ujian v13-k55r-23 (keputusan pengguna): huruf utama + 'sharp-cornered' (SUCCESS bersudut tajam; MOSS / Klein3 membuat STRONG bersudut bulat) dan kanvas 768x1152 (2:3 ikut upload); 5b v1.7 dengan SK16. Dua ubahan serentak atas arahan pengguna (bukan satu ubahan 3.15).",
+  "1 Dis 2026: rujukan tirus baris pertama -27.7 (SK14) ditambah; 5b v1.8 menskala baris pertama ke sasaran ini sebelum SK16. Frasa TR ternyata berkesan pada ERNIE (v13-k55r-lk tirus -10 hingga -26, tanpa frasa kira-kira 0) tetapi tidak pada MOSS / Klein3 (-4 hingga +3).",
+  "1 Dis 2026 v13-k55r-23 (kanvas 2:3 + 'sharp-cornered' + 5b v1.8): ejaan 9/9; lengkung 5.9-6.4, tirus -27 hingga -28 pada 8/9 (Klein3 s123 -11); sudut tajam jelas pada ERNIE 3/3 sahaja; blok teks lebih sempit daripada rujukan.",
+  "1 Dis 2026: SK02 v1.2 'sisi diutamakan' (keputusan pengguna: blok sama lebar dengan rujukan): tepi sisi 13.1, atas/bawah 15.5 dengan lantai 7.0, had 1.0.",
+  "1 Dis 2026 ujian v13-k55r-sg (keputusan pengguna, SATU ubahan): blok.bentuk 'one tight block' -> 'one tight, wide rectangular block' supaya blok ERNIE kurang bujur / sempit (QC B bentuk_blok bujur 3/3 ERNIE pada v13-k55r-23). Diisi tangan; decode semula akan menulis semula medan ini."
  ]
 }
