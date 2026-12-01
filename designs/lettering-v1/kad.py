@@ -146,6 +146,13 @@ AYAT = {
     # Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
     "I": dict(nama="pendek", laluan=1, ayat="Joy Is Now!",
               baris=[("Joy", "utama"), ("Is", "penyambung"), ("Now!", "utama")]),
+    # 1 Dis 2026: Design v1.3 pada K26 (skrip tebal + huruf besar gemuk + hati bertabur; upload IMG_5845), ayat dipilih
+    # Claude atas arahan pengguna ("kamu sendiri tentukan"). Bentuk sama dengan rujukan: skrip / BESAR / BESAR / skrip /
+    # skrip, tema ibu yang lucu; 7 perkataan (tiada perkataan 7+ huruf), tiada ulangan, tiada tanda baca.
+    # Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
+    "l": dict(nama="sederhana", laluan=2, ayat="Life With a Silly Mom Is Never Boring",
+              baris=[("Life With a", "sokongan"), ("Silly", "utama"), ("Mom", "utama"), ("Is Never", "sokongan"),
+                     ("Boring", "sokongan")]),
 }
 
 # Langkah 1: Kad Gaya. huruf[peranan] = (kes, frasa bentuk huruf, nama warna untuk prompt)

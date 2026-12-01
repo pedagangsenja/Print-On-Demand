@@ -31,8 +31,8 @@ DAFTAR = {
                   status="diuji: K3H, CPU, 3 seed; r2 ketebalan huruf (sleepy-edison, K7M + K8G) + hiasan_tepat (lucid-galileo, K14X) = r3; gabungan belum diuji bersama", sumber="dokumen diffusers + kad model (rasmi)"),
     "moss": dict(nama="MOSS-Image SFT + LoRA 8 langkah", bahagian="3.7", rev="r1", tarikh="2026-11-26",
                  status="diuji: K3H, CPU, 3 seed", sumber="kad model + panduan MOSS (rasmi); kad LoRA (pihak ketiga)"),
-    "klein3": dict(nama="FLUX 3 Image Klein", bahagian="3.8", rev="r2", tarikh="2026-11-28",
-                   status="lulus kelayakan: 9/9 lawan rangka am 6/9, CPU; lesen diterima 27 Nov 2026; r2 hiasan_kedudukan menang K14X", sumber="kad model + system_prompts.json (rasmi)"),
+    "klein3": dict(nama="FLUX 3 Image Klein", bahagian="3.8", rev="r3", tarikh="2026-12-01",
+                   status="lulus kelayakan: 9/9 lawan rangka am 6/9, CPU; lesen diterima 27 Nov 2026; r2 hiasan_kedudukan menang K14X; r3 (1 Dis 2026, K26l): huraian huruf berulang dalam jadual dipendekkan HANYA bila prompt > 350 perkataan (prompt lain sama seperti r2)", sumber="kad model + system_prompts.json (rasmi)"),
     "qwen": dict(nama="Qwen-Image-2512", bahagian="3.9", rev="r0", tarikh="2026-11-26",
                  status="belum diuji", sumber="kad model + prompt_utils.py (rasmi)"),
     "glm": dict(nama="GLM-Image", bahagian="3.10", rev="r0", tarikh="2026-11-26",
@@ -339,8 +339,9 @@ def grid(bb):
             round((y1 + H / 2) / H * 1000), round((x1 + W / 2) / W * 1000)]
 
 
-def klein3_bahagian(m):
+def klein3_bahagian(m, pendek=False):
     b, L = m["b"], m["baris"]
+    dah = set()  # r3: frasa huruf penuh yang sudah ditulis dalam jadual
     jadual = [{"id": "background_1", "bbox": [0, 0, 1000, 1000], "desc": f"A flat {latar(b, 'field')}."}]
     s = [f"{cap(b['gaya'])} {b['medium']} in black and white, portrait format.",
          f"A {b['latar_warna']} background <background_1>" + (f" with {b['latar_isi']}" if b.get("latar_isi") else "") +
@@ -383,8 +384,10 @@ def klein3_bahagian(m):
                 t = f"{a}, the tallest line, in {l['ringkas']} <{i}>"
             else:
                 t = f"{a}, {'another' if l['dulu'] is not None else 'a'} line of {l['ringkas']} <{i}>"
+            huruf = f'The same {l["ringkas"]}' if pendek and l["penuh"] in dah else cap(l["penuh"])
+            dah.add(l["penuh"])
             jadual.append({"id": i, "bbox": grid(x["bbox"]),
-                           "desc": f'{cap(l["penuh"])} in pure white, reading "{l["q"]}"' +
+                           "desc": f'{huruf} in pure white, reading "{l["q"]}"' +
                                    (", the tallest line." if l["tertinggi"] else ".")})
         baris_ayat.append(t + ".")
     s += baris_ayat + hias_ayat
@@ -398,7 +401,11 @@ def klein3_bahagian(m):
 
 def klein3(m):
     kapsyen, jadual = klein3_bahagian(m)
-    return kapsyen + " " + json.dumps(jadual, ensure_ascii=False)
+    p = kapsyen + " " + json.dumps(jadual, ensure_ascii=False)
+    if len(p.split()) > 350:  # r3 (1 Dis 2026): pendekkan huraian huruf berulang, bukan potong prompt
+        kapsyen, jadual = klein3_bahagian(m, pendek=True)
+        p = kapsyen + " " + json.dumps(jadual, ensure_ascii=False)
+    return p
 
 
 # ---------- 3.9 Qwen-Image-2512: kurang 200 perkataan; kedudukan, petikan, gaya ----------
