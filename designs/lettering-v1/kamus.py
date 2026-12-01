@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSI = "kamus v1.2"  # v1.2 (1 Dis 2026, keputusan pengguna AI + skrip): STN, SMB, TTS laluan skrip SK13 (langkah 6). v1.1 (1 Dis 2026, keputusan pengguna): + STN stensil, SMB tepi semburan, TTS titisan cat (IMG_5891)
+VERSI = "kamus v1.2"  # v1.2 (1 Dis 2026, keputusan pengguna AI + skrip): STN, SMB, TTS laluan skrip SK15 (langkah 6). v1.1 (1 Dis 2026, keputusan pengguna): + STN stensil, SMB tepi semburan, TTS titisan cat (IMG_5891)
 MODEL = ("moss", "ernie", "klein3", "zturbo", "klein4b")
 
 # (kumpulan, kod, nama, frasa, laluan, cari, kelas SK11 / catatan)
@@ -69,7 +69,7 @@ _E = [
     ("rawatan", "TR", "huruf mengecil / membesar ke kanan (tirus)", "letters getting smaller toward the right", "belum", r"getting (smaller|larger)", "diukur SK09 v1.6; belum ada frasa teruji atau skrip"),
     ("rawatan", "TS", "garis dasar tidak sekata (melantun)", "bouncy uneven baseline", "prompt", r"bouncy|uneven baseline", None),
     ("rawatan", "IT", "huruf italik (condong ke kanan)", "leaning to the right", "prompt", r"leaning|slanted|italic", None),
-    ("rawatan", "STN", "huruf stensil (celah jambatan memecah huruf)", "stencil-cut capitals with thin gaps (bridges) splitting each letter", "skrip", r"stencil", "v1.1: IMG_5891; frasa 'stencil' tidak muncul pada K58v 0/9 (MOSS, ERNIE, Klein3); dibuat SK13 v1.0 (langkah 6)"),
+    ("rawatan", "STN", "huruf stensil (celah jambatan memecah huruf)", "stencil-cut capitals with thin gaps (bridges) splitting each letter", "skrip", r"stencil", "v1.1: IMG_5891; frasa 'stencil' tidak muncul pada K58v 0/9 (MOSS, ERNIE, Klein3); dibuat SK15 v1.0 (langkah 6)"),
     # ---- bekas (kata di dalam bentuk)
     ("bekas", "LBL", "label pejal segi empat kecil", "small solid white rectangular label", "prompt", r"rectangular label", "label"),
     ("bekas", "KTK", "kotak pejal", "solid white rectangular box", "prompt", r"solid white (rectangular )?box|full-width solid white box", "box"),
@@ -90,7 +90,7 @@ _E = [
     ("hiasan", "TTK", "titik / bintik", "small white dots", "belum", r"\bdots\b", "sisi"),
     ("hiasan", "CVR", "chevron / anak panah", "small white chevrons", "belum", r"chevron", "sisi"),
     ("hiasan", "FLR", "flourish berhias", "a symmetrical Victorian flourish ornament", "prompt", r"flourish", "atas"),
-    ("hiasan", "TTS", "titisan cat menitis di bawah huruf", "small paint drips running down from the bottom of some letters", "skrip", r"drips?", "bawah; dibuat SK13 v1.0 (langkah 6) kerana prompt gagal 18/18"),
+    ("hiasan", "TTS", "titisan cat menitis di bawah huruf", "small paint drips running down from the bottom of some letters", "skrip", r"drips?", "bawah; dibuat SK15 v1.0 (langkah 6) kerana prompt gagal 18/18"),
     # ---- ikon
     ("ikon", "IKN", "ikon / ilustrasi", None, "luar", None, "Design v1.3 lettering sahaja"),
     ("ikon", "IGH", "ikon mengganti huruf atau titik huruf", None, "luar", None, "Design v1.3 lettering sahaja"),
@@ -98,7 +98,7 @@ _E = [
     ("kesan", "RATA", "rata (tiada kesan)", "flat fills", "prompt", r"flat|clean", None),
     ("kesan", "TPK", "tepi huruf kasar (berus kering)", "rough dry-brush edges", "prompt", r"rough|dry[- ]brush", "ikut ukuran tepi strok SK09"),
     ("kesan", "KSR", "tekstur kasar / grunge dalam huruf", None, "luar", None, "tekstur: workflow Cetak v1 (SK06)"),
-    ("kesan", "SMB", "tepi semburan cat lembut kabur + kabus overspray (BUKAN tepi kasar berus)", "soft fuzzy spray-paint edges with a fine overspray mist around the letters", "skrip", r"spray", "v1.1: IMG_5891; SK09 tepi_strok membaca tepi ini sebagai 'kasar' (frasa salah 'rough textured edges'); dibuat SK13 v1.0 (langkah 6)"),
+    ("kesan", "SMB", "tepi semburan cat lembut kabur + kabus overspray (BUKAN tepi kasar berus)", "soft fuzzy spray-paint edges with a fine overspray mist around the letters", "skrip", r"spray", "v1.1: IMG_5891; SK09 tepi_strok membaca tepi ini sebagai 'kasar' (frasa salah 'rough textured edges'); dibuat SK15 v1.0 (langkah 6)"),
     ("kesan", "BYG", "bayang (dalam huruf atau di bawah)", None, "luar", None, "bayang: workflow Warna v1 (SK08)"),
     ("kesan", "GRD", "gradien warna dalam huruf", None, "luar", None, "warna: workflow Warna v1"),
     ("kesan", "LTR", "latar bertekstur / bergambar", None, "luar", None, "v1.3 latar hitam rata"),

@@ -1,4 +1,4 @@
-"""SK13 Stensil semburan (Standard Lettering v1.3, langkah 6 kemasan). Versi 1.0, 1 Dis 2026.
+"""SK15 Stensil semburan (Standard Lettering v1.3, langkah 6 kemasan). Versi 1.0, 1 Dis 2026.
 
 Sebab: kod kamus STN (stensil), SMB (semburan) dan TTS (titisan) ada dalam prompt K58, tetapi MOSS, ERNIE dan
 FLUX 3 Image Klein tidak melukisnya pada 18/18 imej (v13-k58, v13-k58b). Keputusan pengguna 1 Dis 2026: AI lukis
@@ -16,8 +16,8 @@ Semakan: ejaan dibaca semula dengan SK12 (OCR); stensil boleh menyukarkan OCR, j
 dicatat sebagai amaran (semak mata), bukan gagal. Gagal hanya jika tiada huruf besar dikesan.
 Had (bukti lemah): bentuk celah ikut peraturan mudah, bukan font stensil sebenar; S, T, W tanpa celah.
 
-Guna: python3 SK13_stensil.py --kad K58x --keluar final/<larian> <imej> [...] [--seed 7]
-Hasil: <keluar>/<model>_<nama>/<model>_<nama>.png + <keluar>/peranan/log_6.jsonl (skrip SK13, versi, gagal, amaran).
+Guna: python3 SK15_stensil.py --kad K58x --keluar final/<larian> <imej> [...] [--seed 7]
+Hasil: <keluar>/<model>_<nama>/<model>_<nama>.png + <keluar>/peranan/log_6.jsonl (skrip SK15, versi, gagal, amaran).
 """
 import argparse
 import json
@@ -28,7 +28,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as nd
 
-ID, VERSI = "SK13", "SK13 v1.0 (1 Dis 2026)"
+ID, VERSI = "SK15", "SK15 v1.0 (1 Dis 2026)"
 LANGKAH = "6"
 KECIL = 0.8        # baris lebih rendah daripada ini x baris terbesar = tagline, kekal bersih
 GAP = 0.035        # lebar celah stensil = GAP x tinggi huruf terbesar

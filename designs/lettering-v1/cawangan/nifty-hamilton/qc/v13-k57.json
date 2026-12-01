@@ -1,0 +1,41 @@
+{
+ "nota": "Enjin v1.3, K57r (IMG_5757, ayat 'Train Hard, Rest Well. Stay Strong, Never Quit.' dipilih Claude), MOSS + ERNIE + FLUX 3 Image Klein, seed 42 dan 7, CPU, 30 Nov 2026. QC A = semakan mata Claude (bukti lemah). Ejaan betul pada keenam-enam imej (OCR lulus auto). Hitam putih sahaja (v1.2): kotak kuning rujukan jadi kotak putih, huruf hitam. Nilai ketiga = id aset dashboard (disimpan A, U33, 1 Dis 2026).",
+ "v13-k57": {
+  "ernie": {
+   "K57r_s42": [
+    true,
+    "Ejaan betul; sans pekat sempit paling hampir rujukan; kotak putih huruf hitam betul. Blok rata kiri-kanan (rujukan tengah), baris rapat, huruf kotak lebih kecil.",
+    "81fc5e248be117d345d78d791703a3c1"
+   ],
+   "K57r_s7": [
+    true,
+    "Ejaan betul; sama seperti s42: sans sempit tebal, kotak betul; blok rata kiri-kanan dan baris rapat.",
+    "0ba411177da40f889df59f20383fd7b0"
+   ]
+  },
+  "klein3": {
+   "K57r_s42": [
+    true,
+    "Ejaan betul; sans sempit dengan sedikit tekstur lusuh pada putih (hampir dengan grunge rujukan); kotak penuh lebar; blok rata kiri-kanan.",
+    "874a5383870200f733a40f49f5d5ac6f"
+   ],
+   "K57r_s7": [
+    true,
+    "Ejaan betul; tekstur lusuh halus, kotak putih huruf hitam; blok rata kiri-kanan; paling dekat rasa rujukan.",
+    "9421cde4d75251f7c5f1875b482d1942"
+   ]
+  },
+  "moss": {
+   "K57r_s42": [
+    true,
+    "Ejaan betul; sans bulat tebal (kurang sempit daripada rujukan), kotak berbucu bulat; susunan tengah betul.",
+    "ebfd8c9cf4e8f45fbf4d2ecc24c34ce1"
+   ],
+   "K57r_s7": [
+    true,
+    "Ejaan betul; sans bulat tebal, kotak putih; susunan tengah dan jarak baris betul.",
+    "98cfd2f566591bdd6863c92315ee9e7b"
+   ]
+  }
+ }
+}
