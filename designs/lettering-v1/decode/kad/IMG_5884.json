@@ -39,7 +39,7 @@
    ],
    "sokongan": [
     "upper",
-    "large very heavy condensed sans-serif capitals with clean sharp edges",
+    "medium-size very heavy condensed sans-serif capitals with clean sharp edges, clearly less tall than the main words",
     "white"
    ],
    "penyambung": [
@@ -48,7 +48,7 @@
     "white"
    ]
   },
-  "hierarki": "The main words are larger than the small connecting words.",
+  "hierarki": "The supporting words sit in clearly less tall lines than the main words, about two thirds of their height; the main words are the tallest lines.",
   "hiasan": "No icons, no illustrations.",
   "margin": "Wide empty black margins.",
   "larangan": "White on black only, no outline, no shadow.",
@@ -96,7 +96,7 @@
     "ringkas": "very heavy condensed sans-serif capitals"
    },
    "sokongan": {
-    "penuh": "large very heavy condensed sans-serif capitals with clean sharp edges",
+    "penuh": "medium-size very heavy condensed sans-serif capitals with clean sharp edges, clearly less tall than the main words",
     "ringkas": "very heavy condensed sans-serif capitals"
    },
    "penyambung": {
@@ -105,7 +105,7 @@
    }
   },
   "tertinggi": null,
-  "hierarki": "The main words are larger than the small connecting words.",
+  "hierarki": "The supporting words sit in clearly less tall lines than the main words, about two thirds of their height; the main words are the tallest lines.",
   "hiasan": null,
   "sisi": null,
   "hiasan_kotak": [],
@@ -263,6 +263,7 @@
  },
  "nota": [
   "Draf: frasa daripada angka decode (jadual F1). Semak hiasan dan jenis huruf dengan mata sebelum jadi kad.",
-  "30 Nov 2026: tepi 'slightly rough hand-drawn edges' -> 'clean sharp edges' (huruf rujukan bertepi tajam; kasar yang diukur = tekstur grunge, luar skop v1.3); 'condensed' ditambah; susunan justified ditambah. Hirisan serong potong kertas TIDAK dimasukkan ke prompt (tiada frasa teruji). Claude memutuskan atas arahan pengguna 'jalankan sehingga siap'."
+  "30 Nov 2026: tepi 'slightly rough hand-drawn edges' -> 'clean sharp edges' (huruf rujukan bertepi tajam; kasar yang diukur = tekstur grunge, luar skop v1.3); 'condensed' ditambah; susunan justified ditambah. Hirisan serong potong kertas TIDAK dimasukkan ke prompt (tiada frasa teruji). Claude memutuskan atas arahan pengguna 'jalankan sehingga siap'.",
+  "1 Dis 2026: sokongan (WORK, STAY dalam K57s) dikecilkan: 'large' -> 'medium-size ..., clearly less tall than the main words'; hierarki ditulis semula (keputusan pengguna selepas batch v13-k57: semua 6 imej sokongan sama besar). Belum diuji jana. Blok kekal sama lebar (justified), jadi 'kecil' = kurang tinggi (rujukan: baris oren kira-kira 2/3 tinggi KEEP)."
  ]
 }
