@@ -1,0 +1,193 @@
+{
+ "versi": "kamus v1.1",
+ "model": [
+  "moss",
+  "ernie",
+  "klein3"
+ ],
+ "ringkas": {
+  "moss": {
+   "boleh": 3,
+   "anggaran": 0,
+   "tidak": 5,
+   "jumlah": 8
+  },
+  "ernie": {
+   "boleh": 3,
+   "anggaran": 0,
+   "tidak": 5,
+   "jumlah": 8
+  },
+  "klein3": {
+   "boleh": 3,
+   "anggaran": 0,
+   "tidak": 5,
+   "jumlah": 8
+  }
+ },
+ "item": [
+  {
+   "kumpulan": "susunan",
+   "kod": "BT",
+   "nama": "baris bertindan dalam satu blok",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "55 / 70 imej lulus",
+    "ernie": "84 / 105 imej lulus",
+    "klein3": "64 / 70 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "SP",
+   "nama": "sans pekat / padat",
+   "pada": [
+    "THIS",
+    "IS",
+    "WHAT",
+    "FOCUS",
+    "LOOKS",
+    "LIKE."
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "62 / 65 imej lulus",
+    "ernie": "80 / 97 imej lulus",
+    "klein3": "66 / 78 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "STN",
+   "nama": "huruf stensil (celah jambatan memecah huruf)",
+   "pada": [
+    "THIS",
+    "IS",
+    "WHAT",
+    "FOCUS",
+    "LOOKS",
+    "LIKE."
+   ],
+   "laluan": "belum",
+   "sampai_draf": null,
+   "status": {
+    "moss": "belum",
+    "ernie": "belum",
+    "klein3": "belum"
+   },
+   "bukti": {
+    "moss": "v1.1: IMG_5891; frasa 'stencil' tidak muncul pada K58v 0/9 (MOSS, ERNIE, Klein3)",
+    "ernie": "v1.1: IMG_5891; frasa 'stencil' tidak muncul pada K58v 0/9 (MOSS, ERNIE, Klein3)",
+    "klein3": "v1.1: IMG_5891; frasa 'stencil' tidak muncul pada K58v 0/9 (MOSS, ERNIE, Klein3)"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "sn",
+   "nama": "sans kecil (kata sambung)",
+   "pada": [
+    "ABOVE AVERAGE CLUB"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": false,
+   "status": {
+    "moss": "HILANG",
+    "ernie": "HILANG",
+    "klein3": "HILANG"
+   },
+   "bukti": {
+    "moss": "frasa tidak sampai ke draf kad",
+    "ernie": "frasa tidak sampai ke draf kad",
+    "klein3": "frasa tidak sampai ke draf kad"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "TTS",
+   "nama": "titisan cat menitis di bawah huruf",
+   "pada": [
+    "bawah"
+   ],
+   "laluan": "belum",
+   "sampai_draf": null,
+   "status": {
+    "moss": "belum",
+    "ernie": "belum",
+    "klein3": "belum"
+   },
+   "bukti": {
+    "moss": "bawah",
+    "ernie": "bawah",
+    "klein3": "bawah"
+   }
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "TSB",
+   "nama": "tepi semburan cat lembut kabur + kabus overspray (BUKAN tepi kasar berus)",
+   "pada": [],
+   "laluan": "belum",
+   "sampai_draf": null,
+   "status": {
+    "moss": "belum",
+    "ernie": "belum",
+    "klein3": "belum"
+   },
+   "bukti": {
+    "moss": "v1.1: IMG_5891; SK09 tepi_strok membaca tepi ini sebagai 'kasar' (frasa salah 'rough textured edges')",
+    "ernie": "v1.1: IMG_5891; SK09 tepi_strok membaca tepi ini sebagai 'kasar' (frasa salah 'rough textured edges')",
+    "klein3": "v1.1: IMG_5891; SK09 tepi_strok membaca tepi ini sebagai 'kasar' (frasa salah 'rough textured edges')"
+   }
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "KSR",
+   "nama": "tekstur kasar / grunge dalam huruf",
+   "pada": [],
+   "laluan": "luar",
+   "sampai_draf": null,
+   "status": {
+    "moss": "luar skop",
+    "ernie": "luar skop",
+    "klein3": "luar skop"
+   },
+   "bukti": {
+    "moss": "tekstur: workflow Cetak v1 (SK06)",
+    "ernie": "tekstur: workflow Cetak v1 (SK06)",
+    "klein3": "tekstur: workflow Cetak v1 (SK06)"
+   }
+  },
+  {
+   "kumpulan": "warna",
+   "kod": "W1",
+   "nama": "satu warna dakwat",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "99 / 114 imej lulus",
+    "ernie": "130 / 155 imej lulus",
+    "klein3": "106 / 123 imej lulus"
+   }
+  }
+ ],
+ "nota": "boleh = teruji atau dibuat skrip 5b; anggaran = masuk prompt sebagai frasa lebih umum; tidak = belum diuji, lemah, belum ada laluan, hilang, atau di luar skop v1.3. Bukti = imej kad yang mengandungi frasa itu lulus QC A, bukan ujian khusus ciri itu: bukti lemah."
+}

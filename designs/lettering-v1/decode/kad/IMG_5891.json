@@ -1,0 +1,244 @@
+{
+ "versi": "SK11 v1.2 (jadual F1)",
+ "rekod": "IMG_5891.jpeg",
+ "id": "K58",
+ "lulus": true,
+ "jenis_susunan": "baris lurus",
+ "amaran": [],
+ "kad": {
+  "nama": "Sans pekat stensil semburan cat (putih atas hitam) + titisan cat",
+  "ref": "IMG_5891",
+  "versi": "draf SK11 v1.2 (jadual F1) daripada rekod decode IMG_5891.jpeg",
+  "kelas": "F1",
+  "dakwat": 1,
+  "ruang_tepi": 11,
+  "tekstur": "tiada",
+  "julat": "ikut bilangan baris rujukan",
+  "warna": {
+   "latar": [
+    "hitam",
+    "#000000",
+    "black"
+   ],
+   "dakwat": [
+    [
+     "putih",
+     "#ffffff",
+     "white"
+    ]
+   ]
+  },
+  "medium": "Spray-painted stencil lettering poster, portrait.",
+  "latar": "Solid black background.",
+  "susunan": "Lines stacked in one tight block; the lines sit close together.",
+  "huruf": {
+   "utama": [
+    "upper",
+    "huge heavy condensed stencil sans-serif capitals with thin stencil gaps splitting each letter, soft fuzzy spray-paint edges and fine speckled grain",
+    "white"
+   ],
+   "penyambung": [
+    "upper",
+    "small bold sans-serif capitals with very wide letter spacing, clean and flat",
+    "white"
+   ],
+   "sokongan": [
+    "upper",
+    "huge heavy condensed stencil sans-serif capitals with thin stencil gaps splitting each letter, soft fuzzy spray-paint edges and fine speckled grain",
+    "white"
+   ]
+  },
+  "hierarki": "The stencil lines are about the same size and each line is centered, so the line widths differ; the tagline is very small and sits far below the block.",
+  "hiasan": "A fine overspray mist around the stencil letters and small paint drips running down from the bottom of some letters. No icons, no illustrations.",
+  "margin": "Wide empty black margins.",
+  "larangan": "White on black only, no outline, no shadow.",
+  "risiko": [],
+  "jangan_salin": [
+   "ayat asal",
+   "susun atur tepat",
+   "tandatangan / logo jika ada (ABOVE AVERAGE CLUB)"
+  ],
+  "qc": [
+   [
+    "tepi strok: kasar / bertekstur",
+    true
+   ],
+   [
+    "condong huruf utama: tegak",
+    true
+   ],
+   [
+    "condong blok: mendatar",
+    true
+   ],
+   [
+    "bekas: tiada",
+    true
+   ],
+   [
+    "penjajaran: tengah",
+    true
+   ]
+  ],
+  "nota_mata": "1 Dis 2026: draf SK11 dibetulkan dengan mata selepas zoom (permintaan pengguna): stensil (STN), tepi lembut semburan (TSB, bukan 'rough textured edges' SK09), titisan (TTS), font kedua tagline sans kecil jarak lebar (peranan sokongan). Kamus v1.1. | 1 Dis 2026: belajar.py CALON penjajaran -> centered (v13-k58b, 4/9 imej sama lebar) diletak dalam hierarki; satu ubahan untuk jana seterusnya."
+ },
+ "blok": {
+  "medium": "lettering quote poster",
+  "gaya": "hand-lettered",
+  "latar_warna": "solid black",
+  "latar_isi": null,
+  "tepi": "soft fuzzy spray-paint edges",
+  "bentuk": "one tight block",
+  "condong": null,
+  "sentuh": "sit close together",
+  "margin": "wide empty black margins",
+  "huruf": {
+   "utama": {
+    "penuh": "very large very heavy sans-serif capitals with rough textured edges",
+    "ringkas": "very heavy sans-serif capitals"
+   },
+   "sokongan": {
+    "penuh": "very large very heavy sans-serif capitals with rough textured edges",
+    "ringkas": "very heavy sans-serif capitals"
+   },
+   "penyambung": {
+    "penuh": "very large very heavy sans-serif capitals with rough textured edges",
+    "ringkas": "very heavy sans-serif capitals"
+   }
+  },
+  "tertinggi": null,
+  "hierarki": "All the lines are about the same size.",
+  "hiasan": null,
+  "sisi": null,
+  "hiasan_kotak": [],
+  "tiada": [
+   "other colors",
+   "outline",
+   "shadow"
+  ],
+  "ada": "solid white strokes on a clean black background",
+  "sama_lebar": false,
+  "rujukan": {
+   "condong_darjah": 0.0,
+   "jenis_condong": "tiada",
+   "tepi_upload_pct": 5.2,
+   "sumber": "SK05 v1.2 pada IMG_5891 (1024x1536), 30 Nov 2026; baris jenama kecil di bawah tidak termasuk kotak",
+   "tepi_pct": 13.4,
+   "tepi_sisi_pct": 13.5,
+   "tepi_atas_bawah_pct": 14.2
+  },
+  "ukuran": {
+   "utama": [
+    376,
+    136
+   ]
+  }
+ },
+ "sumber": {
+  "huruf.utama": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
+  "tepi": "angka: tepi_strok = 157.236 -> kasar / bertekstur",
+  "bentuk": "angka: bentuk_blok = segi empat -> segi empat",
+  "condong": "angka: condong_blok = 0.0 -> mendatar",
+  "sentuh": "angka: hubungan_baris = 0.7 -> rapat",
+  "hierarki": "angka: nisbah tinggi kata ikut peranan",
+  "medium, latar, margin, tiada, ada": "tetap v1.2 (hitam putih; ruang tepi ialah keputusan cetak dalam kad)",
+  "hiasan": "mata (senarai hiasan); skrip hanya mengesan ada / tiada",
+  "ukuran": "angka: kotak kata (mata menanda kotak, skrip mengukur) dan tinggi blok / bilangan baris",
+  "huruf.sokongan": "salinan utama (tiada kata peranan ini pada rujukan)",
+  "huruf.penyambung": "salinan utama (tiada kata peranan ini pada rujukan)"
+ },
+ "ciri": {
+  "tepi_strok": {
+   "nilai": 157.236,
+   "tong": "kasar / bertekstur",
+   "frasa": "rough textured edges",
+   "teras": true,
+   "asas": "kata utama",
+   "jadual": "tepi_strok"
+  },
+  "condong_huruf_utama": {
+   "nilai": 0.358,
+   "tong": "tegak",
+   "frasa": "upright",
+   "teras": true,
+   "asas": "kata utama",
+   "jadual": "condong_huruf_utama"
+  },
+  "condong_blok": {
+   "nilai": 0.0,
+   "tong": "mendatar",
+   "frasa": null,
+   "teras": true,
+   "asas": "blok",
+   "jadual": "condong_blok"
+  },
+  "tebal_utama": {
+   "nilai": 0.411,
+   "tong": "sangat tebal",
+   "frasa": "very heavy",
+   "teras": false,
+   "asas": "kata utama",
+   "jadual": "tebal_utama_kata"
+  },
+  "hubungan_baris": {
+   "nilai": 0.7,
+   "tong": "rapat",
+   "frasa": "sit close together",
+   "teras": false,
+   "asas": "blok",
+   "jadual": "hubungan_baris"
+  },
+  "bekas": {
+   "nilai": "tiada",
+   "tong": "tiada",
+   "frasa": null,
+   "teras": true,
+   "asas": "blok",
+   "jadual": "bekas"
+  },
+  "garis_sapuan": {
+   "nilai": "tiada",
+   "tong": "tiada",
+   "frasa": null,
+   "teras": false,
+   "asas": "blok",
+   "jadual": "garis_sapuan"
+  },
+  "bentuk_blok": {
+   "nilai": "segi empat",
+   "tong": "segi empat",
+   "frasa": "one tight block",
+   "teras": false,
+   "asas": "blok",
+   "jadual": "bentuk_blok"
+  },
+  "penjajaran": {
+   "nilai": "tengah",
+   "tong": "tengah",
+   "frasa": "centered",
+   "teras": true,
+   "asas": "blok",
+   "jadual": "penjajaran"
+  }
+ },
+ "ciri_teras": [
+  "tepi_strok",
+  "condong_huruf_utama",
+  "condong_blok",
+  "bekas",
+  "penjajaran"
+ ],
+ "mata": {
+  "nama_gaya": "Sans pekat stensil semburan cat (putih atas hitam) + titisan cat",
+  "hiasan": [
+   "kabus overspray halus di sekeliling huruf",
+   "titisan cat kecil menitis di bawah beberapa huruf"
+  ],
+  "jangan_salin": [
+   "ayat asal",
+   "susun atur tepat",
+   "tandatangan / logo jika ada (ABOVE AVERAGE CLUB)"
+  ]
+ },
+ "nota": "Draf: frasa daripada angka decode (jadual F1). Semak hiasan dan jenis huruf dengan mata sebelum jadi kad."
+}

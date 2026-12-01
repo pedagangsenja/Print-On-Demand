@@ -30,7 +30,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSI = "kamus v1.1"  # v1.1 (1 Dis 2026): laluan "tekstur" (KSR + 5 kod tekstur baharu) -> SK13 + SK06, bukan luar skop
+VERSI = "kamus v1.3"  # v1.3 (1 Dis 2026, gabungan cawangan): laluan "tekstur" (KSR + 5 kod tekstur -> SK13 + SK06; dahulu "v1.1" sesi cuba-buat-guna) + STN, TSB, TTS laluan skrip SK15 (dahulu "v1.1 / v1.2" sesi charming-pascal). TSB = tepi semburan (dahulu SMB dalam sesi charming-pascal; SMB kekal = bintik semburan halus, tekstur). LK prompt + SK16, TR skrip SK14
 MODEL = ("moss", "ernie", "klein3", "zturbo", "klein4b")
 
 # (kumpulan, kod, nama, frasa, laluan, cari, kelas SK11 / catatan)
@@ -68,11 +68,12 @@ _E = [
     ("rawatan", "PT", "naik ke kanan, putar (huruf ikut condong)", "tilts slightly so each line rises toward the right", "prompt", r"tilt", None),
     ("rawatan", "NKT", "naik ke kanan (ricih atau putar tidak pasti: skrip)", None, "skrip", None, "ikut jenis condong blok"),
     ("rawatan", "TRN", "turun ke kanan", None, "belum", None, None),
-    ("rawatan", "LK", "melengkung ke atas", "arched gently upward", "prompt", r"arch", "teruji 30 Nov 2026 v13-k55r-lk: lengkung muncul 9/9 (MOSS, ERNIE, Klein3), lebih landai daripada rujukan; baki ditambah skrip 5b SK13 (1 Dis 2026) bila kad ada rujukan.lengkung_baris1_pct"),
+    ("rawatan", "LK", "melengkung ke atas", "arched gently upward", "prompt", r"arch", "teruji 30 Nov 2026 v13-k55r-lk: lengkung muncul 9/9 (MOSS, ERNIE, Klein3), lebih landai daripada rujukan; baki ditambah skrip 5b SK16 (1 Dis 2026; dahulu SK13) bila kad ada rujukan.lengkung_baris1_pct"),
     ("rawatan", "LKB", "melengkung ke bawah", "curved gently downward", "belum", r"curved downward", "diukur SK09 v1.6; belum ada frasa teruji atau skrip lengkung"),
     ("rawatan", "TR", "huruf mengecil / membesar ke kanan (tirus)", "letters getting smaller toward the right", "skrip", r"getting (smaller|larger)", "diukur SK09; frasa diuji 30 Nov 2026 v13-k55r-lk: ERNIE tirus -10 hingga -26 (tanpa frasa kira-kira 0), MOSS / Klein3 tiada kesan; skrip 5b SK14 (1 Dis 2026) bila kad ada rujukan.tirus_baris1_pct"),
     ("rawatan", "TS", "garis dasar tidak sekata (melantun)", "bouncy uneven baseline", "prompt", r"bouncy|uneven baseline", None),
     ("rawatan", "IT", "huruf italik (condong ke kanan)", "leaning to the right", "prompt", r"leaning|slanted|italic", None),
+    ("rawatan", "STN", "huruf stensil (celah jambatan memecah huruf)", "stencil-cut capitals with thin gaps (bridges) splitting each letter", "skrip", r"stencil", "v1.1: IMG_5891; frasa 'stencil' tidak muncul pada K58v 0/9 (MOSS, ERNIE, Klein3); dibuat SK15 v1.0 (langkah 6)"),
     # ---- bekas (kata di dalam bentuk)
     ("bekas", "LBL", "label pejal segi empat kecil", "small solid white rectangular label", "prompt", r"rectangular label", "label"),
     ("bekas", "KTK", "kotak pejal", "solid white rectangular box", "prompt", r"solid white (rectangular )?box|full-width solid white box", "box"),
@@ -93,6 +94,7 @@ _E = [
     ("hiasan", "TTK", "titik / bintik", "small white dots", "belum", r"\bdots\b", "sisi"),
     ("hiasan", "CVR", "chevron / anak panah", "small white chevrons", "belum", r"chevron", "sisi"),
     ("hiasan", "FLR", "flourish berhias", "a symmetrical Victorian flourish ornament", "prompt", r"flourish", "atas"),
+    ("hiasan", "TTS", "titisan cat menitis di bawah huruf", "small paint drips running down from the bottom of some letters", "skrip", r"drips?", "bawah; dibuat SK15 v1.0 (langkah 6) kerana prompt gagal 18/18"),
     # ---- ikon
     ("ikon", "IKN", "ikon / ilustrasi", None, "luar", None, "Design v1.3 lettering sahaja"),
     ("ikon", "IGH", "ikon mengganti huruf atau titik huruf", None, "luar", None, "Design v1.3 lettering sahaja"),
@@ -105,6 +107,7 @@ _E = [
     ("kesan", "LSH", "cetakan lusuh (worn print, tompok besar pudar)", None, "tekstur", None, "SK13 ukur, SK06 pasang"),
     ("kesan", "KPR", "kapur (chalk)", None, "tekstur", None, "SK13 ukur, SK06 pasang"),
     ("kesan", "BTR", "butir halus (grain)", None, "tekstur", None, "SK13 ukur, SK06 pasang"),
+    ("kesan", "TSB", "tepi semburan cat lembut kabur + kabus overspray (BUKAN tepi kasar berus)", "soft fuzzy spray-paint edges with a fine overspray mist around the letters", "skrip", r"spray", "v1.1: IMG_5891; SK09 tepi_strok membaca tepi ini sebagai 'kasar' (frasa salah 'rough textured edges'); dibuat SK15 v1.0 (langkah 6)"),
     ("kesan", "BYG", "bayang (dalam huruf atau di bawah)", None, "luar", None, "bayang: workflow Warna v1 (SK08)"),
     ("kesan", "GRD", "gradien warna dalam huruf", None, "luar", None, "warna: workflow Warna v1"),
     ("kesan", "LTR", "latar bertekstur / bergambar", None, "luar", None, "v1.3 latar hitam rata"),

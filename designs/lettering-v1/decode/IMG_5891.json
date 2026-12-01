@@ -1,0 +1,1351 @@
+{
+ "versi": "SK09 v1.6",
+ "fail": "IMG_5891.jpeg",
+ "sha1": "bcb6759981a7",
+ "tarikh": "2026-12-01",
+ "sumber_medan": "diukur skrip (kecuali kumpulan 'mata' = mata Claude)",
+ "kanvas": {
+  "w": 1024,
+  "h": 1536,
+  "nisbah": 0.667
+ },
+ "amaran": [],
+ "susunan": {
+  "condong_darjah": 0.0,
+  "jenis_condong": "tiada",
+  "strok_tegak_asal_darjah": null,
+  "kotak_blok": [
+   144,
+   221,
+   893,
+   1456
+  ],
+  "tepi_pct": {
+   "kiri": 14.1,
+   "kanan": 12.8,
+   "atas": 14.4,
+   "bawah": 5.2
+  },
+  "tepi_min_pct": 5.2,
+  "pusat_dx_pct": 0.6,
+  "pusat_dy_pct": 4.6,
+  "nisbah_blok": 0.606,
+  "liputan_dakwat_pct": 24.2,
+  "isian_blok_pct": 41.2,
+  "jenis_susunan": "baris lurus",
+  "bil_baris": 6,
+  "penjajaran": "tengah",
+  "serakan_penjajaran_pct": 0.5,
+  "sela_baris_pct": [
+   0.7,
+   0.6,
+   1.1,
+   0.6,
+   11.0
+  ],
+  "hierarki_nisbah": 13.0,
+  "baris_tertinggi": 1,
+  "ambang_dakwat": 27.0
+ },
+ "seluruh": {
+  "tebal_strok_px": 50.0,
+  "kontras_strok": 11.83,
+  "strok_nipis_pct": 25.8,
+  "condong_huruf_darjah": -0.5,
+  "komponen": 47,
+  "komponen_kecil": 16,
+  "kongsi_komponen_terbesar": 0.11,
+  "gelung": 2,
+  "bentuk_blok": "segi empat",
+  "hull_per_kotak": 0.88,
+  "kepadatan_blok_pct": 46.8,
+  "tepi_kasar_pct": 221.9,
+  "bil_huruf": 40,
+  "indeks_tebal": 0.512,
+  "gelung_setiap_huruf": 0.05
+ },
+ "kata": [
+  {
+   "teks": "THIS",
+   "peranan": "utama",
+   "kelas_mata": "sans pekat stensil",
+   "kotak": [
+    18,
+    16,
+    59,
+    29
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "tinggi_pct": 16.2,
+   "tinggi_px": 200,
+   "lebar_px": 420,
+   "indeks_tebal": 0.429,
+   "tebal_strok_pct": 25.0,
+   "kontras_strok": 14.39,
+   "condong_huruf_darjah": 2.5,
+   "condong_asal_darjah": 0.0,
+   "bersambung": false,
+   "lebar_setiap_huruf": 0.53,
+   "tepi_kasar_pct": 161.1,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "huruf",
+    "n_titik": 3,
+    "tinggi_huruf_px": 206.0,
+    "sudut_dasar_darjah": -0.0,
+    "lengkung_dasar_pct": 0.0,
+    "sisa_lurus_pct": 0.0,
+    "sisa_lengkung_pct": 0.0,
+    "garis_dasar": "lurus",
+    "sudut_atas_darjah": 0.0,
+    "lengkung_atas_pct": -0.0,
+    "garis_atas": "lurus",
+    "sudut_tengah_darjah": 0.0,
+    "tirus_pct": 0.0,
+    "saiz_huruf": "sama",
+    "keyakinan": "sederhana",
+    "sebab": "3 titik sahaja: lengkung tidak boleh dibezakan daripada hingar",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "IS",
+   "peranan": "utama",
+   "kelas_mata": "sans pekat stensil",
+   "kotak": [
+    63,
+    16,
+    86,
+    29
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "tinggi_pct": 16.2,
+   "tinggi_px": 200,
+   "lebar_px": 194,
+   "indeks_tebal": 0.448,
+   "tebal_strok_pct": 26.0,
+   "kontras_strok": 2.2,
+   "condong_huruf_darjah": -1.5,
+   "condong_asal_darjah": -1.0,
+   "bersambung": false,
+   "lebar_setiap_huruf": 0.48,
+   "tepi_kasar_pct": 201.7,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "terlalu pendek",
+    "garis_dasar": "tidak diukur",
+    "keyakinan": "tiada",
+    "sebab": "kata 1-2 huruf: garis dasar tidak boleh diukur",
+    "bekas_skrip": false,
+    "sudut_kasar_darjah": -0.0
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "WHAT",
+   "peranan": "utama",
+   "kelas_mata": "sans pekat stensil",
+   "kotak": [
+    24,
+    31,
+    79,
+    43
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "tinggi_pct": 14.9,
+   "tinggi_px": 184,
+   "lebar_px": 563,
+   "indeks_tebal": 0.389,
+   "tebal_strok_pct": 26.1,
+   "kontras_strok": 16.59,
+   "condong_huruf_darjah": -1.5,
+   "condong_asal_darjah": -1.5,
+   "bersambung": false,
+   "lebar_setiap_huruf": 0.76,
+   "tepi_kasar_pct": 123.0,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "huruf",
+    "n_titik": 5,
+    "tinggi_huruf_px": 190.0,
+    "sudut_dasar_darjah": -0.0,
+    "lengkung_dasar_pct": 0.0,
+    "sisa_lurus_pct": 0.0,
+    "sisa_lengkung_pct": 0.0,
+    "garis_dasar": "lurus",
+    "sudut_atas_darjah": -0.0,
+    "lengkung_atas_pct": 0.0,
+    "garis_atas": "lurus",
+    "sudut_tengah_darjah": -0.0,
+    "tirus_pct": 0.0,
+    "saiz_huruf": "sama",
+    "keyakinan": "tinggi",
+    "sebab": "",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "FOCUS",
+   "peranan": "utama",
+   "kelas_mata": "sans pekat stensil",
+   "kotak": [
+    18,
+    44,
+    84,
+    57
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "tinggi_pct": 16.2,
+   "tinggi_px": 200,
+   "lebar_px": 676,
+   "indeks_tebal": 0.413,
+   "tebal_strok_pct": 26.0,
+   "kontras_strok": 3.6,
+   "condong_huruf_darjah": 0.5,
+   "condong_asal_darjah": 0.0,
+   "bersambung": false,
+   "lebar_setiap_huruf": 0.68,
+   "tepi_kasar_pct": 140.5,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "huruf",
+    "n_titik": 6,
+    "tinggi_huruf_px": 200.0,
+    "sudut_dasar_darjah": -0.0,
+    "lengkung_dasar_pct": 0.0,
+    "sisa_lurus_pct": 0.0,
+    "sisa_lengkung_pct": 0.0,
+    "garis_dasar": "lurus",
+    "sudut_atas_darjah": -0.3,
+    "lengkung_atas_pct": -2.4,
+    "garis_atas": "lurus",
+    "sudut_tengah_darjah": -0.1,
+    "tirus_pct": -1.8,
+    "saiz_huruf": "sama",
+    "keyakinan": "tinggi",
+    "sebab": "",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "LOOKS",
+   "peranan": "utama",
+   "kelas_mata": "sans pekat stensil",
+   "kotak": [
+    20,
+    58,
+    82,
+    72
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "putusan": {
+    "garis_dasar": "lurus",
+    "sebab": "Putusan Claude atas arahan pengguna ('jalankan sehingga siap', 30 Nov 2026): garis dasar lurus pada mata; skrip terkeliru oleh titisan cat di bawah huruf dan titik '.' (lihat semak/IMG_5891.jpg)."
+   },
+   "tinggi_pct": 15.9,
+   "tinggi_px": 196,
+   "lebar_px": 635,
+   "indeks_tebal": 0.373,
+   "tebal_strok_pct": 22.6,
+   "kontras_strok": 5.14,
+   "condong_huruf_darjah": 0.5,
+   "condong_asal_darjah": 0.0,
+   "bersambung": false,
+   "lebar_setiap_huruf": 0.65,
+   "tepi_kasar_pct": 148.5,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "huruf",
+    "n_titik": 6,
+    "tinggi_huruf_px": 189.0,
+    "sudut_dasar_darjah": 0.4,
+    "lengkung_dasar_pct": 2.0,
+    "sisa_lurus_pct": 2.4,
+    "sisa_lengkung_pct": 2.4,
+    "garis_dasar": "tidak sekata",
+    "sudut_atas_darjah": -0.2,
+    "lengkung_atas_pct": 1.0,
+    "garis_atas": "lurus",
+    "sudut_tengah_darjah": 0.1,
+    "tirus_pct": -3.3,
+    "saiz_huruf": "sama",
+    "keyakinan": "sederhana",
+    "sebab": "titik huruf berselerak (43% tidak mengikut garis)",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "LIKE.",
+   "peranan": "utama",
+   "kelas_mata": "sans pekat stensil",
+   "kotak": [
+    28,
+    72,
+    77,
+    85
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "putusan": {
+    "garis_dasar": "lurus",
+    "sebab": "Putusan Claude atas arahan pengguna ('jalankan sehingga siap', 30 Nov 2026): garis dasar lurus pada mata; skrip terkeliru oleh titisan cat di bawah huruf dan titik '.' (lihat semak/IMG_5891.jpg)."
+   },
+   "tinggi_pct": 16.2,
+   "tinggi_px": 200,
+   "lebar_px": 502,
+   "indeks_tebal": 0.411,
+   "tebal_strok_pct": 23.0,
+   "kontras_strok": 2.9,
+   "condong_huruf_darjah": 1.5,
+   "condong_asal_darjah": 0.0,
+   "bersambung": false,
+   "lebar_setiap_huruf": 0.63,
+   "tepi_kasar_pct": 165.7,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "huruf",
+    "n_titik": 5,
+    "tinggi_huruf_px": 197.0,
+    "sudut_dasar_darjah": 0.1,
+    "lengkung_dasar_pct": 9.8,
+    "sisa_lurus_pct": 1.9,
+    "sisa_lengkung_pct": 0.2,
+    "garis_dasar": "melengkung ke atas",
+    "sudut_atas_darjah": -0.4,
+    "lengkung_atas_pct": 4.0,
+    "garis_atas": "lurus",
+    "sudut_tengah_darjah": -0.2,
+    "tirus_pct": 5.6,
+    "saiz_huruf": "sama",
+    "keyakinan": "tinggi",
+    "sebab": "",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "ABOVE AVERAGE CLUB",
+   "peranan": "sokongan",
+   "kelas_mata": "sans kecil",
+   "kotak": [
+    33,
+    91,
+    67,
+    94
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  }
+ ],
+ "kata_sumber": "kotak mata Claude",
+ "baris": [
+  {
+   "n": 1,
+   "atas_pct": 0.6,
+   "tinggi_pct": 18.2,
+   "jalur_tinggi_pct": 18.2,
+   "warna_teks": "#e9e8e8",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    0.0,
+    99.2
+   ],
+   "tinggi_px": 225,
+   "lebar_px": 743,
+   "ukuran_kasar": false,
+   "lebar_pct": 99.2,
+   "tebal_strok_pct": 0.9,
+   "kontras_strok": 2.2,
+   "isian_pct": 53.8,
+   "condong_huruf_darjah": 0.0,
+   "komponen": 6,
+   "komponen_besar": 5,
+   "bersambung": false,
+   "nisbah_lebar_huruf": 0.59,
+   "beza_tinggi_huruf": 0.012,
+   "huruf": "HURUF BESAR (tinggi seragam)",
+   "tepi_kasar_pct": 236.5,
+   "pecah_pct": 8.9,
+   "kelas_anggaran": "nipis",
+   "peranan_saiz": "utama"
+  },
+  {
+   "n": 2,
+   "atas_pct": 19.5,
+   "tinggi_pct": 16.8,
+   "jalur_tinggi_pct": 16.8,
+   "warna_teks": "#e9e8e8",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    8.1,
+    91.9
+   ],
+   "tinggi_px": 208,
+   "lebar_px": 627,
+   "ukuran_kasar": false,
+   "lebar_pct": 83.7,
+   "tebal_strok_pct": 1.0,
+   "kontras_strok": 3.18,
+   "isian_pct": 56.0,
+   "condong_huruf_darjah": 0.0,
+   "komponen": 8,
+   "komponen_besar": 6,
+   "bersambung": false,
+   "nisbah_lebar_huruf": 0.54,
+   "beza_tinggi_huruf": 0.045,
+   "huruf": "HURUF BESAR (tinggi seragam)",
+   "tepi_kasar_pct": 187.4,
+   "pecah_pct": 9.0,
+   "kelas_anggaran": "nipis",
+   "peranan_saiz": "utama"
+  },
+  {
+   "n": 3,
+   "atas_pct": 36.9,
+   "tinggi_pct": 17.8,
+   "jalur_tinggi_pct": 17.8,
+   "warna_teks": "#e9e8e8",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    0.0,
+    100.0
+   ],
+   "tinggi_px": 220,
+   "lebar_px": 749,
+   "ukuran_kasar": false,
+   "lebar_pct": 100.0,
+   "tebal_strok_pct": 0.9,
+   "kontras_strok": 2.2,
+   "isian_pct": 56.8,
+   "condong_huruf_darjah": 0.0,
+   "komponen": 8,
+   "komponen_besar": 6,
+   "bersambung": false,
+   "nisbah_lebar_huruf": 0.65,
+   "beza_tinggi_huruf": 0.011,
+   "huruf": "HURUF BESAR (tinggi seragam)",
+   "tepi_kasar_pct": 187.6,
+   "pecah_pct": 8.4,
+   "kelas_anggaran": "nipis",
+   "peranan_saiz": "utama"
+  },
+  {
+   "n": 4,
+   "atas_pct": 55.9,
+   "tinggi_pct": 15.5,
+   "jalur_tinggi_pct": 15.5,
+   "warna_teks": "#e9e8e8",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    6.5,
+    93.7
+   ],
+   "tinggi_px": 191,
+   "lebar_px": 653,
+   "ukuran_kasar": false,
+   "lebar_pct": 87.2,
+   "tebal_strok_pct": 1.0,
+   "kontras_strok": 3.2,
+   "isian_pct": 57.4,
+   "condong_huruf_darjah": 0.0,
+   "komponen": 8,
+   "komponen_besar": 6,
+   "bersambung": false,
+   "nisbah_lebar_huruf": 0.51,
+   "beza_tinggi_huruf": 0.011,
+   "huruf": "HURUF BESAR (tinggi seragam)",
+   "tepi_kasar_pct": 161.2,
+   "pecah_pct": 6.9,
+   "kelas_anggaran": "nipis",
+   "peranan_saiz": "utama"
+  },
+  {
+   "n": 5,
+   "atas_pct": 72.0,
+   "tinggi_pct": 15.6,
+   "jalur_tinggi_pct": 15.6,
+   "warna_teks": "#e9e8e8",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    9.9,
+    87.3
+   ],
+   "tinggi_px": 193,
+   "lebar_px": 580,
+   "ukuran_kasar": false,
+   "lebar_pct": 77.4,
+   "tebal_strok_pct": 1.0,
+   "kontras_strok": 2.8,
+   "isian_pct": 44.9,
+   "condong_huruf_darjah": 0.0,
+   "komponen": 8,
+   "komponen_besar": 5,
+   "bersambung": false,
+   "nisbah_lebar_huruf": 0.32,
+   "beza_tinggi_huruf": 0.003,
+   "huruf": "HURUF BESAR (tinggi seragam)",
+   "tepi_kasar_pct": 150.7,
+   "pecah_pct": 7.5,
+   "kelas_anggaran": "nipis",
+   "peranan_saiz": "utama"
+  },
+  {
+   "n": 6,
+   "atas_pct": 98.6,
+   "tinggi_pct": 1.4,
+   "jalur_tinggi_pct": 1.4,
+   "warna_teks": "#e9e8e8",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    26.3,
+    72.0
+   ],
+   "tinggi_px": 17,
+   "lebar_px": 342,
+   "ukuran_kasar": true,
+   "lebar_pct": 45.7,
+   "tebal_strok_pct": 23.5,
+   "kontras_strok": 1.5,
+   "isian_pct": 36.7,
+   "condong_huruf_darjah": 0.0,
+   "komponen": 16,
+   "komponen_besar": 16,
+   "bersambung": true,
+   "nisbah_lebar_huruf": null,
+   "beza_tinggi_huruf": 0.024,
+   "huruf": "HURUF BESAR (tinggi seragam)",
+   "tepi_kasar_pct": 5.8,
+   "pecah_pct": 9.6,
+   "kelas_anggaran": "skrip / tulisan sambung",
+   "peranan_saiz": "kecil"
+  }
+ ],
+ "elemen": [],
+ "warna": {
+  "latar": "#010101",
+  "bil_dakwat": 1,
+  "dakwat": [
+   {
+    "hex": "#e9e8e8",
+    "kongsi_pct": 22.4,
+    "peranan": "teks",
+    "ton": 2
+   }
+  ],
+  "palet": [
+   {
+    "hex": "#060606",
+    "kongsi_pct": 72.2,
+    "peranan": "latar",
+    "beza_dari_latar": 1.5
+   },
+   {
+    "hex": "#e9e8e8",
+    "kongsi_pct": 20.0,
+    "peranan": "teks",
+    "beza_dari_latar": 91.8
+   },
+   {
+    "hex": "#3a3a3a",
+    "kongsi_pct": 3.3,
+    "peranan": "ton latar (bayang atau tekstur latar)",
+    "beza_dari_latar": 24.3
+   },
+   {
+    "hex": "#adadad",
+    "kongsi_pct": 2.4,
+    "peranan": "dakwat lain (hiasan, bayang atau tekstur huruf)",
+    "beza_dari_latar": 70.3
+   },
+   {
+    "hex": "#6d6d6d",
+    "kongsi_pct": 2.1,
+    "peranan": "dakwat lain (hiasan, bayang atau tekstur huruf)",
+    "beza_dari_latar": 45.7
+   }
+  ]
+ },
+ "tekstur": {
+  "latar_sd": 4.79,
+  "latar": "berbutir halus",
+  "dakwat_sd": 4.89,
+  "dakwat": "berbutir halus",
+  "huruf_pecah_pct": 8.1,
+  "bayang_lembut_pct": 0.96
+ },
+ "mata": {
+  "nama_gaya": "Sans pekat stensil semburan cat (putih atas hitam) + titisan cat",
+  "teks_rujukan": [
+   "THIS IS",
+   "WHAT",
+   "FOCUS",
+   "LOOKS",
+   "LIKE.",
+   "ABOVE AVERAGE CLUB"
+  ],
+  "kelas_huruf": "DUA font. (1) Blok utama: sans grotesk pekat sempit huruf besar, STENSIL (celah jambatan: O, C, U terbelah dua; S, A, W ada celah; batang E, F, K, L terpisah daripada lengan), tepi LEMBUT kabur semburan cat (bukan tepi kasar berus), butir bintik hitam halus dalam huruf, kabus overspray di sekeliling, titisan cat kecil di bawah beberapa huruf. (2) Tagline: sans tebal kecil huruf besar, jarak huruf sangat lebar, rata.",
+  "susunan": "lima baris bertindan rapat di tengah, lebar baris berbeza (THIS IS paling lebar, LIKE. paling sempit), dijajar tengah; tagline kecil satu baris jauh di bawah blok",
+  "hiasan": [
+   "kabus overspray halus di sekeliling huruf",
+   "titisan cat kecil menitis di bawah beberapa huruf"
+  ],
+  "jangan_salin": [
+   "ayat asal",
+   "susun atur tepat",
+   "tandatangan / logo jika ada (ABOVE AVERAGE CLUB)"
+  ],
+  "nota": "Gambar 1024 x 1536 piksel, putih atas hitam. Rujukan gaya sahaja; design orang lain. Baris jenama kecil di bawah tidak disalin.",
+  "kata": [
+   {
+    "teks": "THIS",
+    "kotak": [
+     18,
+     16,
+     59,
+     29
+    ],
+    "peranan": "utama",
+    "kelas": "sans pekat stensil",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tiada",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SP",
+     "tambahan": [
+      "STN"
+     ]
+    }
+   },
+   {
+    "teks": "IS",
+    "kotak": [
+     63,
+     16,
+     86,
+     29
+    ],
+    "peranan": "utama",
+    "kelas": "sans pekat stensil",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tiada",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SP",
+     "tambahan": [
+      "STN"
+     ]
+    }
+   },
+   {
+    "teks": "WHAT",
+    "kotak": [
+     24,
+     31,
+     79,
+     43
+    ],
+    "peranan": "utama",
+    "kelas": "sans pekat stensil",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tiada",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SP",
+     "tambahan": [
+      "STN"
+     ]
+    }
+   },
+   {
+    "teks": "FOCUS",
+    "kotak": [
+     18,
+     44,
+     84,
+     57
+    ],
+    "peranan": "utama",
+    "kelas": "sans pekat stensil",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tiada",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SP",
+     "tambahan": [
+      "STN"
+     ]
+    }
+   },
+   {
+    "teks": "LOOKS",
+    "kotak": [
+     20,
+     58,
+     82,
+     72
+    ],
+    "peranan": "utama",
+    "kelas": "sans pekat stensil",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tiada",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SP",
+     "tambahan": [
+      "STN"
+     ]
+    },
+    "putusan": {
+     "garis_dasar": "lurus",
+     "sebab": "Putusan Claude atas arahan pengguna ('jalankan sehingga siap', 30 Nov 2026): garis dasar lurus pada mata; skrip terkeliru oleh titisan cat di bawah huruf dan titik '.' (lihat semak/IMG_5891.jpg)."
+    }
+   },
+   {
+    "teks": "LIKE.",
+    "kotak": [
+     28,
+     72,
+     77,
+     85
+    ],
+    "peranan": "utama",
+    "kelas": "sans pekat stensil",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tiada",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SP",
+     "tambahan": [
+      "STN"
+     ]
+    },
+    "putusan": {
+     "garis_dasar": "lurus",
+     "sebab": "Putusan Claude atas arahan pengguna ('jalankan sehingga siap', 30 Nov 2026): garis dasar lurus pada mata; skrip terkeliru oleh titisan cat di bawah huruf dan titik '.' (lihat semak/IMG_5891.jpg)."
+    }
+   },
+   {
+    "teks": "ABOVE AVERAGE CLUB",
+    "kotak": [
+     33,
+     91,
+     67,
+     94
+    ],
+    "peranan": "sokongan",
+    "kelas": "sans kecil",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tiada",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "sn",
+     "tambahan": []
+    },
+    "nota": "Font kedua: tagline kecil sans tebal huruf besar, jarak huruf sangat lebar, rata (tiada semburan), jauh di bawah blok. Teks jenama: JANGAN salin; gaya sahaja."
+   }
+  ],
+  "borang_mata": "Borang mata diisi Claude 30 Nov 2026 SEBELUM decode (semakan bebas). Dibetulkan 1 Dis 2026 selepas zoom (pengguna: 'decode anda ni betul ke?').",
+  "resipi": {
+   "susunan": "BT",
+   "hiasan": [
+    {
+     "kod": "TTS",
+     "pada": "bawah"
+    }
+   ],
+   "ikon": [],
+   "kesan": [
+    "TSB",
+    "KSR"
+   ],
+   "warna": "W1",
+   "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026; dibetulkan 1 Dis 2026 selepas zoom setiap baris atas permintaan pengguna (kamus v1.1: STN, TSB, TTS; TPK dibuang kerana tepi lembut semburan, bukan kasar berus; TTK diganti TTS)."
+  },
+  "sumber": "mata Claude"
+ },
+ "semakan": {
+  "versi": "SK09 v1.6",
+  "padan": 24,
+  "hampir_ambang": 0,
+  "canggah": 0,
+  "mata_sahaja": 9,
+  "belum_isi": 0,
+  "diputuskan": 2,
+  "butir": [
+   {
+    "n": 1,
+    "kata": "THIS",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "padan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 1,
+    "kata": "THIS",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "lurus",
+    "status": "padan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 1,
+    "kata": "THIS",
+    "medan": "condong",
+    "mata": "tiada",
+    "skrip": "tiada",
+    "status": "padan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 1,
+    "kata": "THIS",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": "sama",
+    "status": "padan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 1,
+    "kata": "THIS",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 2,
+    "kata": "IS",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "tiada",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 2,
+    "kata": "IS",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "tiada",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 2,
+    "kata": "IS",
+    "medan": "condong",
+    "mata": "tiada",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "tiada",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 2,
+    "kata": "IS",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": "tiada",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 2,
+    "kata": "IS",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "tiada",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 3,
+    "kata": "WHAT",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 3,
+    "kata": "WHAT",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "lurus",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 3,
+    "kata": "WHAT",
+    "medan": "condong",
+    "mata": "tiada",
+    "skrip": "tiada",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 3,
+    "kata": "WHAT",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": "sama",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 3,
+    "kata": "WHAT",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 4,
+    "kata": "FOCUS",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 4,
+    "kata": "FOCUS",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "lurus",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 4,
+    "kata": "FOCUS",
+    "medan": "condong",
+    "mata": "tiada",
+    "skrip": "tiada",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 4,
+    "kata": "FOCUS",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": "sama",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 4,
+    "kata": "FOCUS",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 5,
+    "kata": "LOOKS",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "padan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 5,
+    "kata": "LOOKS",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "tidak sekata",
+    "status": "diputuskan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 5,
+    "kata": "LOOKS",
+    "medan": "condong",
+    "mata": "tiada",
+    "skrip": "tiada",
+    "status": "padan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 5,
+    "kata": "LOOKS",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": "sama",
+    "status": "padan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 5,
+    "kata": "LOOKS",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "sederhana",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 6,
+    "kata": "LIKE.",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 6,
+    "kata": "LIKE.",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "melengkung ke atas",
+    "status": "diputuskan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 6,
+    "kata": "LIKE.",
+    "medan": "condong",
+    "mata": "tiada",
+    "skrip": "tiada",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 6,
+    "kata": "LIKE.",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": "sama",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 6,
+    "kata": "LIKE.",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 7,
+    "kata": "ABOVE AVERAGE CLUB",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": null,
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 7,
+    "kata": "ABOVE AVERAGE CLUB",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": null,
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 7,
+    "kata": "ABOVE AVERAGE CLUB",
+    "medan": "condong",
+    "mata": "tiada",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": null,
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 7,
+    "kata": "ABOVE AVERAGE CLUB",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": null,
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 7,
+    "kata": "ABOVE AVERAGE CLUB",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": null,
+    "status": "mata sahaja",
+    "keyakinan": null,
+    "nilai_akhir": "tidak"
+   }
+  ],
+  "nota": "Kad tidak boleh diluluskan selagi ada CANGGAH atau 'mata belum isi' (enjin.py lulus)."
+ },
+ "boleh_tiru": {
+  "versi": "kamus v1.1",
+  "ringkas": {
+   "moss": {
+    "boleh": 3,
+    "anggaran": 0,
+    "tidak": 5,
+    "jumlah": 8
+   },
+   "ernie": {
+    "boleh": 3,
+    "anggaran": 0,
+    "tidak": 5,
+    "jumlah": 8
+   },
+   "klein3": {
+    "boleh": 3,
+    "anggaran": 0,
+    "tidak": 5,
+    "jumlah": 8
+   }
+  },
+  "tidak": [
+   {
+    "kod": "STN",
+    "nama": "huruf stensil (celah jambatan memecah huruf)",
+    "pada": [
+     "THIS",
+     "IS",
+     "WHAT",
+     "FOCUS",
+     "LOOKS",
+     "LIKE."
+    ],
+    "status": {
+     "moss": "belum",
+     "ernie": "belum",
+     "klein3": "belum"
+    }
+   },
+   {
+    "kod": "sn",
+    "nama": "sans kecil (kata sambung)",
+    "pada": [
+     "ABOVE AVERAGE CLUB"
+    ],
+    "status": {
+     "moss": "HILANG",
+     "ernie": "HILANG",
+     "klein3": "HILANG"
+    }
+   },
+   {
+    "kod": "TTS",
+    "nama": "titisan cat menitis di bawah huruf",
+    "pada": [
+     "bawah"
+    ],
+    "status": {
+     "moss": "belum",
+     "ernie": "belum",
+     "klein3": "belum"
+    }
+   },
+   {
+    "kod": "TSB",
+    "nama": "tepi semburan cat lembut kabur + kabus overspray (BUKAN tepi kasar berus)",
+    "pada": [],
+    "status": {
+     "moss": "belum",
+     "ernie": "belum",
+     "klein3": "belum"
+    }
+   },
+   {
+    "kod": "KSR",
+    "nama": "tekstur kasar / grunge dalam huruf",
+    "pada": [],
+    "status": {
+     "moss": "luar skop",
+     "ernie": "luar skop",
+     "klein3": "luar skop"
+    }
+   }
+  ]
+ },
+ "resipi_ralat": []
+}

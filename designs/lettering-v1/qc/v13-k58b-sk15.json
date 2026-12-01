@@ -1,0 +1,56 @@
+{
+ "nota": "SK15 v1.0 (stensil + semburan + titisan + karat hitam putih) pada 9 imej v13-k58b selepas 5b (keputusan pengguna 1 Dis 2026: AI + skrip). QC A = semakan mata Claude pada helaian banding/v13-k58b-sk15_helaian.jpg (bukti lemah). Ejaan dibaca betul oleh mata 9/9; OCR SK12 terlepas 1 perkataan pada 5 imej (celah stensil menyukarkan OCR, amaran sahaja). Celah stensil 22-28 setiap imej, titisan 7-8. Baki jurang: tagline ERNIE terlalu besar (AI), tagline tidak jarang; S, T, W tanpa celah. Nilai ketiga = id aset dashboard (kosong: menunggu A atau SNC).",
+ "v13-k58b-sk15": {
+  "moss": {
+   "K58x_s42": [
+    true,
+    "stensil + semburan + karat muncul; ejaan betul",
+    ""
+   ],
+   "K58x_s7": [
+    true,
+    "stensil + semburan + karat muncul; ejaan betul",
+    ""
+   ],
+   "K58x_s123": [
+    true,
+    "stensil + semburan + karat muncul; ejaan betul",
+    ""
+   ]
+  },
+  "ernie": {
+   "K58x_s42": [
+    true,
+    "stensil + semburan + karat muncul; ejaan betul; tagline terlalu besar (AI)",
+    ""
+   ],
+   "K58x_s7": [
+    true,
+    "stensil + semburan + karat muncul; ejaan betul; tagline terlalu besar (AI)",
+    ""
+   ],
+   "K58x_s123": [
+    true,
+    "stensil + semburan + karat muncul; ejaan betul; tagline terlalu besar (AI)",
+    ""
+   ]
+  },
+  "klein3": {
+   "K58x_s42": [
+    true,
+    "stensil + semburan + karat muncul; ejaan betul",
+    ""
+   ],
+   "K58x_s7": [
+    true,
+    "stensil + semburan + karat muncul; ejaan betul",
+    ""
+   ],
+   "K58x_s123": [
+    true,
+    "stensil + semburan + karat muncul; ejaan betul",
+    ""
+   ]
+  }
+ }
+}

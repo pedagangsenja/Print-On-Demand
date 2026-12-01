@@ -1,0 +1,217 @@
+{
+ "nama_gaya": "Sans pekat stensil semburan cat (putih atas hitam) + titisan cat",
+ "teks_rujukan": [
+  "THIS IS",
+  "WHAT",
+  "FOCUS",
+  "LOOKS",
+  "LIKE.",
+  "ABOVE AVERAGE CLUB"
+ ],
+ "kelas_huruf": "DUA font. (1) Blok utama: sans grotesk pekat sempit huruf besar, STENSIL (celah jambatan: O, C, U terbelah dua; S, A, W ada celah; batang E, F, K, L terpisah daripada lengan), tepi LEMBUT kabur semburan cat (bukan tepi kasar berus), butir bintik hitam halus dalam huruf, kabus overspray di sekeliling, titisan cat kecil di bawah beberapa huruf. (2) Tagline: sans tebal kecil huruf besar, jarak huruf sangat lebar, rata.",
+ "susunan": "lima baris bertindan rapat di tengah, lebar baris berbeza (THIS IS paling lebar, LIKE. paling sempit), dijajar tengah; tagline kecil satu baris jauh di bawah blok",
+ "hiasan": [
+  "kabus overspray halus di sekeliling huruf",
+  "titisan cat kecil menitis di bawah beberapa huruf"
+ ],
+ "jangan_salin": [
+  "ayat asal",
+  "susun atur tepat",
+  "tandatangan / logo jika ada (ABOVE AVERAGE CLUB)"
+ ],
+ "nota": "Gambar 1024 x 1536 piksel, putih atas hitam. Rujukan gaya sahaja; design orang lain. Baris jenama kecil di bawah tidak disalin.",
+ "kata": [
+  {
+   "teks": "THIS",
+   "kotak": [
+    18,
+    16,
+    59,
+    29
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat stensil",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": [
+     "STN"
+    ]
+   }
+  },
+  {
+   "teks": "IS",
+   "kotak": [
+    63,
+    16,
+    86,
+    29
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat stensil",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": [
+     "STN"
+    ]
+   }
+  },
+  {
+   "teks": "WHAT",
+   "kotak": [
+    24,
+    31,
+    79,
+    43
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat stensil",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": [
+     "STN"
+    ]
+   }
+  },
+  {
+   "teks": "FOCUS",
+   "kotak": [
+    18,
+    44,
+    84,
+    57
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat stensil",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": [
+     "STN"
+    ]
+   }
+  },
+  {
+   "teks": "LOOKS",
+   "kotak": [
+    20,
+    58,
+    82,
+    72
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat stensil",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": [
+     "STN"
+    ]
+   },
+   "putusan": {
+    "garis_dasar": "lurus",
+    "sebab": "Putusan Claude atas arahan pengguna ('jalankan sehingga siap', 30 Nov 2026): garis dasar lurus pada mata; skrip terkeliru oleh titisan cat di bawah huruf dan titik '.' (lihat semak/IMG_5891.jpg)."
+   }
+  },
+  {
+   "teks": "LIKE.",
+   "kotak": [
+    28,
+    72,
+    77,
+    85
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat stensil",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "tambahan": [
+     "STN"
+    ]
+   },
+   "putusan": {
+    "garis_dasar": "lurus",
+    "sebab": "Putusan Claude atas arahan pengguna ('jalankan sehingga siap', 30 Nov 2026): garis dasar lurus pada mata; skrip terkeliru oleh titisan cat di bawah huruf dan titik '.' (lihat semak/IMG_5891.jpg)."
+   }
+  },
+  {
+   "teks": "ABOVE AVERAGE CLUB",
+   "kotak": [
+    33,
+    91,
+    67,
+    94
+   ],
+   "peranan": "penyambung",
+   "kelas": "sans kecil",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "sn",
+    "tambahan": []
+   },
+   "nota": "Font kedua: tagline kecil sans tebal huruf besar, jarak huruf sangat lebar, rata (tiada semburan), jauh di bawah blok. Teks jenama: JANGAN salin; gaya sahaja."
+  }
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 SEBELUM decode (semakan bebas). Dibetulkan 1 Dis 2026 selepas zoom (pengguna: 'decode anda ni betul ke?').",
+ "resipi": {
+  "susunan": "BT",
+  "hiasan": [
+   {
+    "kod": "TTS",
+    "pada": "bawah"
+   }
+  ],
+  "ikon": [],
+  "kesan": [
+   "TSB",
+   "KSR"
+  ],
+  "warna": "W1",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026; dibetulkan 1 Dis 2026 selepas zoom setiap baris atas permintaan pengguna (kamus v1.1: STN, TSB, TTS; TPK dibuang kerana tepi lembut semburan, bukan kasar berus; TTK diganti TTS)."
+ }
+}

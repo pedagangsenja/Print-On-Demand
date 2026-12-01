@@ -131,6 +131,15 @@ AYAT = {
     "r": dict(nama="sederhana", laluan=2, ayat="Strong Minds Never Give Up",
               baris=[("Strong", "utama"), ("Minds", "sokongan"), ("Never", "penyambung"), ("Give", "sokongan"),
                      ("Up", "utama")]),
+    # 30 Nov 2026: ujian Enjin v1.3 pada IMG_5891 (kad K58, stensil semburan), ayat dipilih Claude atas arahan pengguna
+    # ("kamu sendiri tentukan"). 4 perkataan x 4 huruf (laluan 1, baris sama lebar seperti rujukan), tiada ulangan.
+    # Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
+    "v": dict(nama="pendek", laluan=1, ayat="Less Talk More Work",
+              baris=[("Less", "utama"), ("Talk", "utama"), ("More", "utama"), ("Work", "utama")]),
+    # 1 Dis 2026: K58 dibetulkan (decode zoom): ayat 'v' + tagline kecil (font kedua rujukan, teks jenama tidak disalin).
+    # Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
+    "x": dict(nama="pendek", laluan=1, ayat="Less Talk More Work Do It Daily",
+              baris=[("Less", "utama"), ("Talk", "utama"), ("More", "utama"), ("Work", "utama"), ("Do It Daily", "penyambung")]),
 }
 
 # Langkah 1: Kad Gaya. huruf[peranan] = (kes, frasa bentuk huruf, nama warna untuk prompt)
