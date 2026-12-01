@@ -1,0 +1,200 @@
+{
+ "versi": "enjin v1.3-e1",
+ "batch": "v13-k61",
+ "kod": "K61I",
+ "ayat": "Joy Is Now!",
+ "rujukan": "IMG_5743",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "ernie",
+   "imej": "K61I_s123.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "joy"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "5 / 7",
+   "ciri_gagal": [
+    [
+     "jenis_condong",
+     "tidak pasti",
+     "putar (tilt)"
+    ],
+    [
+     "garis_sapuan",
+     "tiada",
+     "ada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "garis_sapuan",
+    "teras": false,
+    "dari": "tiada",
+    "ke": "ada",
+    "frasa_sasaran": "a long swash or short dash strokes"
+   },
+   "skor_maklumat": 74.1
+  },
+  {
+   "model": "ernie",
+   "imej": "K61I_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "is"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK03",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "5 / 7",
+   "ciri_gagal": [
+    [
+     "jenis_condong",
+     "ricih (skew)",
+     "putar (tilt)"
+    ],
+    [
+     "garis_sapuan",
+     "tiada",
+     "ada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "garis_sapuan",
+    "teras": false,
+    "dari": "tiada",
+    "ke": "ada",
+    "frasa_sasaran": "a long swash or short dash strokes"
+   },
+   "skor_maklumat": 78.4
+  },
+  {
+   "model": "ernie",
+   "imej": "K61I_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "is"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK03",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "5 / 7",
+   "ciri_gagal": [
+    [
+     "jenis_condong",
+     "ricih (skew)",
+     "putar (tilt)"
+    ],
+    [
+     "garis_sapuan",
+     "tiada",
+     "ada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "garis_sapuan",
+    "teras": false,
+    "dari": "tiada",
+    "ke": "ada",
+    "frasa_sasaran": "a long swash or short dash strokes"
+   },
+   "skor_maklumat": 71.6
+  },
+  {
+   "model": "moss",
+   "imej": "K61I_s123.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "is"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "6 / 7",
+   "ciri_gagal": [
+    [
+     "jenis_condong",
+     "ricih (skew)",
+     "putar (tilt)"
+    ]
+   ],
+   "ubahan_seterusnya": null,
+   "skor_maklumat": 86.1
+  },
+  {
+   "model": "moss",
+   "imej": "K61I_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "is"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "6 / 7",
+   "ciri_gagal": [
+    [
+     "jenis_condong",
+     "ricih (skew)",
+     "putar (tilt)"
+    ]
+   ],
+   "ubahan_seterusnya": null,
+   "skor_maklumat": 90.0
+  },
+  {
+   "model": "moss",
+   "imej": "K61I_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "is",
+    "now"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "6 / 7",
+   "ciri_gagal": [
+    [
+     "jenis_condong",
+     "ricih (skew)",
+     "putar (tilt)"
+    ]
+   ],
+   "ubahan_seterusnya": null,
+   "skor_maklumat": 89.7
+  }
+ ]
+}
