@@ -1,0 +1,162 @@
+{
+ "versi": "kamus v1.0",
+ "model": [
+  "moss",
+  "ernie",
+  "klein3"
+ ],
+ "ringkas": {
+  "moss": {
+   "boleh": 2,
+   "anggaran": 0,
+   "tidak": 5,
+   "jumlah": 7
+  },
+  "ernie": {
+   "boleh": 2,
+   "anggaran": 0,
+   "tidak": 5,
+   "jumlah": 7
+  },
+  "klein3": {
+   "boleh": 2,
+   "anggaran": 0,
+   "tidak": 5,
+   "jumlah": 7
+  }
+ },
+ "item": [
+  {
+   "kumpulan": "susunan",
+   "kod": "BT",
+   "nama": "baris bertindan dalam satu blok",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "49 / 64 imej lulus",
+    "ernie": "80 / 99 imej lulus",
+    "klein3": "58 / 64 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "SP",
+   "nama": "sans pekat / padat",
+   "pada": [
+    "ALWAYS",
+    "KEEP",
+    "A POSITIVE",
+    "MINDSET"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "56 / 59 imej lulus",
+    "ernie": "76 / 91 imej lulus",
+    "klein3": "60 / 72 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "KSR",
+   "nama": "tekstur kasar / grunge dalam huruf",
+   "pada": [],
+   "laluan": "luar",
+   "sampai_draf": null,
+   "status": {
+    "moss": "luar skop",
+    "ernie": "luar skop",
+    "klein3": "luar skop"
+   },
+   "bukti": {
+    "moss": "tekstur: workflow Cetak v1 (SK06)",
+    "ernie": "tekstur: workflow Cetak v1 (SK06)",
+    "klein3": "tekstur: workflow Cetak v1 (SK06)"
+   }
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "BYG",
+   "nama": "bayang (dalam huruf atau di bawah)",
+   "pada": [],
+   "laluan": "luar",
+   "sampai_draf": null,
+   "status": {
+    "moss": "luar skop",
+    "ernie": "luar skop",
+    "klein3": "luar skop"
+   },
+   "bukti": {
+    "moss": "bayang: workflow Warna v1 (SK08)",
+    "ernie": "bayang: workflow Warna v1 (SK08)",
+    "klein3": "bayang: workflow Warna v1 (SK08)"
+   }
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "GRD",
+   "nama": "gradien warna dalam huruf",
+   "pada": [],
+   "laluan": "luar",
+   "sampai_draf": null,
+   "status": {
+    "moss": "luar skop",
+    "ernie": "luar skop",
+    "klein3": "luar skop"
+   },
+   "bukti": {
+    "moss": "warna: workflow Warna v1",
+    "ernie": "warna: workflow Warna v1",
+    "klein3": "warna: workflow Warna v1"
+   }
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "LTR",
+   "nama": "latar bertekstur / bergambar",
+   "pada": [],
+   "laluan": "luar",
+   "sampai_draf": null,
+   "status": {
+    "moss": "luar skop",
+    "ernie": "luar skop",
+    "klein3": "luar skop"
+   },
+   "bukti": {
+    "moss": "v1.3 latar hitam rata",
+    "ernie": "v1.3 latar hitam rata",
+    "klein3": "v1.3 latar hitam rata"
+   }
+  },
+  {
+   "kumpulan": "warna",
+   "kod": "W2",
+   "nama": "dua warna dakwat atau lebih (peranan warna)",
+   "pada": [],
+   "laluan": "luar",
+   "sampai_draf": null,
+   "status": {
+    "moss": "luar skop",
+    "ernie": "luar skop",
+    "klein3": "luar skop"
+   },
+   "bukti": {
+    "moss": "warna: workflow Warna v1 (SK07)",
+    "ernie": "warna: workflow Warna v1 (SK07)",
+    "klein3": "warna: workflow Warna v1 (SK07)"
+   }
+  }
+ ],
+ "nota": "boleh = teruji atau dibuat skrip 5b; anggaran = masuk prompt sebagai frasa lebih umum; tidak = belum diuji, lemah, belum ada laluan, hilang, atau di luar skop v1.3. Bukti = imej kad yang mengandungi frasa itu lulus QC A, bukan ujian khusus ciri itu: bukti lemah."
+}

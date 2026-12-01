@@ -1,0 +1,123 @@
+{
+ "nama_gaya": "Sans pekat bertindan, huruf dihiris serong (potong kertas) + tekstur lusuh",
+ "teks_rujukan": [
+  "ALWAYS",
+  "KEEP",
+  "A POSITIVE",
+  "MINDSET"
+ ],
+ "kelas_huruf": "satu keluarga: sans pekat padat (condensed) huruf besar, sangat tebal; setiap baris dihiris serong dan bahagian dianjak sedikit (kesan potong kertas)",
+ "susunan": "empat baris bertindan rapat, rata kiri-kanan (justified) dalam satu blok segi empat; KEEP paling tinggi; baris lurus mendatar",
+ "hiasan": [
+  "hirisan serong nipis melintasi huruf dengan bayang kecil (kesan kertas dipotong)"
+ ],
+ "jangan_salin": [
+  "ayat Always keep a positive mindset",
+  "susun atur tepat rujukan"
+ ],
+ "nota": "Gambar 736 x 1030 piksel, dakwat putih dan oren (gradien) atas latar kelabu gelap bertekstur. Rujukan gaya sahaja; design orang lain. v1.3 hitam putih: warna, gradien, bayang dan tekstur cetak di luar skop.",
+ "kata": [
+  {
+   "teks": "ALWAYS",
+   "kotak": [
+    16,
+    16,
+    83,
+    30
+   ],
+   "peranan": "sokongan",
+   "kelas": "sans pekat padat (condensed), huruf besar",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "KEEP",
+   "kotak": [
+    16,
+    32,
+    84,
+    53
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat padat (condensed), huruf besar",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "A POSITIVE",
+   "kotak": [
+    15,
+    56,
+    85,
+    68
+   ],
+   "peranan": "sokongan",
+   "kelas": "sans pekat padat (condensed), huruf besar",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   },
+   "putusan": {
+    "garis_dasar": "lurus",
+    "sebab": "Titik berselerak kerana hirisan serong (kesan potong kertas) memotong huruf; baris sebenar lurus mendatar. Diputuskan Claude atas arahan pengguna 'jalankan sehingga siap', 30 Nov 2026."
+   }
+  },
+  {
+   "teks": "MINDSET",
+   "kotak": [
+    15,
+    69,
+    84,
+    83
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat padat (condensed), huruf besar",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  }
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 daripada gambar bernombor (enjin.py borang), SEBELUM decode.",
+ "resipi": {
+  "susunan": "BT",
+  "hiasan": [],
+  "ikon": [],
+  "kesan": [
+   "KSR",
+   "BYG",
+   "GRD",
+   "LTR"
+  ],
+  "warna": "W2",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py)."
+ }
+}

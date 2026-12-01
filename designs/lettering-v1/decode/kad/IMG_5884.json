@@ -1,0 +1,269 @@
+{
+ "versi": "SK11 v1.2 (jadual F1)",
+ "rekod": "IMG_5884.jpeg",
+ "id": "K59",
+ "lulus": true,
+ "jenis_susunan": "baris lurus",
+ "amaran": [],
+ "kad": {
+  "nama": "Sans pekat bertindan, huruf dihiris serong (potong kertas) + tekstur lusuh",
+  "ref": "IMG_5884",
+  "versi": "draf SK11 v1.2 (jadual F1) daripada rekod decode IMG_5884.jpeg",
+  "kelas": "F1",
+  "dakwat": 1,
+  "ruang_tepi": 11,
+  "tekstur": "tiada",
+  "julat": "ikut bilangan baris rujukan",
+  "warna": {
+   "latar": [
+    "hitam",
+    "#000000",
+    "black"
+   ],
+   "dakwat": [
+    [
+     "putih",
+     "#ffffff",
+     "white"
+    ]
+   ]
+  },
+  "medium": "Bold typographic quote poster, portrait.",
+  "latar": "Solid black background.",
+  "susunan": "Lines stacked in one tight justified block; every line is stretched to the same width and the lines sit close together.",
+  "huruf": {
+   "utama": [
+    "upper",
+    "very large very heavy condensed sans-serif capitals with clean sharp edges",
+    "white"
+   ],
+   "sokongan": [
+    "upper",
+    "medium-size very heavy condensed sans-serif capitals with clean sharp edges, clearly less tall than the main words",
+    "white"
+   ],
+   "penyambung": [
+    "lower",
+    "very large very heavy condensed sans-serif capitals with clean sharp edges",
+    "white"
+   ]
+  },
+  "hierarki": "The supporting words sit in clearly less tall lines than the main words, about two thirds of their height; the main words are the tallest lines.",
+  "hiasan": "No icons, no illustrations.",
+  "margin": "Wide empty black margins.",
+  "larangan": "White on black only, no outline, no shadow.",
+  "risiko": [],
+  "jangan_salin": [
+   "ayat Always keep a positive mindset",
+   "susun atur tepat rujukan"
+  ],
+  "qc": [
+   [
+    "tepi strok: licin (putusan Claude 30 Nov 2026; ukuran SK09 'sedikit kasar' disebabkan tekstur grunge dan hirisan dalam huruf)",
+    true
+   ],
+   [
+    "condong huruf utama: tegak",
+    true
+   ],
+   [
+    "condong blok: mendatar",
+    true
+   ],
+   [
+    "bekas: tiada",
+    true
+   ],
+   [
+    "penjajaran: sama lebar (kiri dan kanan rata)",
+    true
+   ]
+  ]
+ },
+ "blok": {
+  "medium": "lettering quote poster",
+  "gaya": "hand-lettered",
+  "latar_warna": "solid black",
+  "latar_isi": null,
+  "tepi": "clean sharp edges",
+  "bentuk": "one tight justified block, every line the same width",
+  "condong": null,
+  "sentuh": "sit close together",
+  "margin": "wide empty black margins",
+  "huruf": {
+   "utama": {
+    "penuh": "very large very heavy condensed sans-serif capitals with clean sharp edges",
+    "ringkas": "very heavy condensed sans-serif capitals"
+   },
+   "sokongan": {
+    "penuh": "medium-size very heavy condensed sans-serif capitals with clean sharp edges, clearly less tall than the main words",
+    "ringkas": "very heavy condensed sans-serif capitals"
+   },
+   "penyambung": {
+    "penuh": "very large very heavy condensed sans-serif capitals with clean sharp edges",
+    "ringkas": "very heavy condensed sans-serif capitals"
+   }
+  },
+  "tertinggi": null,
+  "hierarki": "The supporting words sit in clearly less tall lines than the main words, about two thirds of their height; the main words are the tallest lines.",
+  "hiasan": null,
+  "sisi": null,
+  "hiasan_kotak": [],
+  "tiada": [
+   "other colors",
+   "outline",
+   "shadow"
+  ],
+  "ada": "solid white strokes on a clean black background",
+  "sama_lebar": true,
+  "rujukan": {
+   "condong_darjah": 0.0,
+   "jenis_condong": "tiada",
+   "tepi_upload_pct": 14.7,
+   "sumber": "SK09 v1.6 pada IMG_5884.jpeg"
+  },
+  "ukuran": {
+   "utama": [
+    528,
+    168
+   ],
+   "sokongan": [
+    528,
+    120
+   ]
+  }
+ },
+ "sumber": {
+  "huruf.utama": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
+  "huruf.sokongan": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
+  "tepi": "angka: tepi_strok = 9.85 -> sedikit kasar",
+  "bentuk": "angka: bentuk_blok = segi empat -> segi empat",
+  "condong": "angka: condong_blok = 0.0 -> mendatar",
+  "sentuh": "angka: hubungan_baris = 1.3 -> rapat",
+  "hierarki": "angka: nisbah tinggi kata ikut peranan",
+  "medium, latar, margin, tiada, ada": "tetap v1.2 (hitam putih; ruang tepi ialah keputusan cetak dalam kad)",
+  "hiasan": "mata (senarai hiasan); skrip hanya mengesan ada / tiada",
+  "ukuran": "angka: kotak kata (mata menanda kotak, skrip mengukur) dan tinggi blok / bilangan baris",
+  "huruf.penyambung": "salinan utama (tiada kata peranan ini pada rujukan)"
+ },
+ "ciri": {
+  "tepi_strok": {
+   "nilai": 9.85,
+   "tong": "sedikit kasar",
+   "frasa": "clean sharp edges",
+   "teras": true,
+   "asas": "kata utama",
+   "jadual": "tepi_strok"
+  },
+  "condong_huruf_utama": {
+   "nilai": 0.315,
+   "tong": "tegak",
+   "frasa": "upright",
+   "teras": true,
+   "asas": "kata utama",
+   "jadual": "condong_huruf_utama"
+  },
+  "condong_huruf_sokongan": {
+   "nilai": 0.5,
+   "tong": "tegak",
+   "frasa": "upright",
+   "teras": false,
+   "asas": "kata sokongan",
+   "jadual": "condong_huruf_sokongan"
+  },
+  "condong_blok": {
+   "nilai": 0.0,
+   "tong": "mendatar",
+   "frasa": null,
+   "teras": true,
+   "asas": "blok",
+   "jadual": "condong_blok"
+  },
+  "tebal_utama": {
+   "nilai": 0.362,
+   "tong": "sangat tebal",
+   "frasa": "very heavy",
+   "teras": false,
+   "asas": "kata utama",
+   "jadual": "tebal_utama_kata"
+  },
+  "kontras_strok": {
+   "nilai": 1.21,
+   "tong": "sekata",
+   "frasa": "an even stroke width",
+   "teras": false,
+   "asas": "kata utama",
+   "jadual": "kontras_strok"
+  },
+  "hubungan_baris": {
+   "nilai": 1.3,
+   "tong": "rapat",
+   "frasa": "sit close together",
+   "teras": false,
+   "asas": "blok",
+   "jadual": "hubungan_baris"
+  },
+  "saiz_sokongan": {
+   "nilai": 0.697,
+   "tong": "lebih kecil",
+   "frasa": "large",
+   "teras": false,
+   "asas": "kata",
+   "jadual": "saiz_sokongan"
+  },
+  "bekas": {
+   "nilai": "tiada",
+   "tong": "tiada",
+   "frasa": null,
+   "teras": true,
+   "asas": "blok",
+   "jadual": "bekas"
+  },
+  "garis_sapuan": {
+   "nilai": "tiada",
+   "tong": "tiada",
+   "frasa": null,
+   "teras": false,
+   "asas": "blok",
+   "jadual": "garis_sapuan"
+  },
+  "bentuk_blok": {
+   "nilai": "segi empat",
+   "tong": "segi empat",
+   "frasa": "one tight block",
+   "teras": false,
+   "asas": "blok",
+   "jadual": "bentuk_blok"
+  },
+  "penjajaran": {
+   "nilai": "sama lebar (kiri dan kanan rata)",
+   "tong": "sama lebar (kiri dan kanan rata)",
+   "frasa": "every line stretched to the same width",
+   "teras": true,
+   "asas": "blok",
+   "jadual": "penjajaran"
+  }
+ },
+ "ciri_teras": [
+  "tepi_strok",
+  "condong_huruf_utama",
+  "condong_blok",
+  "bekas",
+  "penjajaran"
+ ],
+ "mata": {
+  "nama_gaya": "Sans pekat bertindan, huruf dihiris serong (potong kertas) + tekstur lusuh",
+  "hiasan": [
+   "hirisan serong nipis melintasi huruf dengan bayang kecil (kesan kertas dipotong)"
+  ],
+  "jangan_salin": [
+   "ayat Always keep a positive mindset",
+   "susun atur tepat rujukan"
+  ]
+ },
+ "nota": [
+  "Draf: frasa daripada angka decode (jadual F1). Semak hiasan dan jenis huruf dengan mata sebelum jadi kad.",
+  "30 Nov 2026: tepi 'slightly rough hand-drawn edges' -> 'clean sharp edges' (huruf rujukan bertepi tajam; kasar yang diukur = tekstur grunge, luar skop v1.3); 'condensed' ditambah; susunan justified ditambah. Hirisan serong potong kertas TIDAK dimasukkan ke prompt (tiada frasa teruji). Claude memutuskan atas arahan pengguna 'jalankan sehingga siap'.",
+  "1 Dis 2026: sokongan (WORK, STAY dalam K59y) dikecilkan: 'large' -> 'medium-size ..., clearly less tall than the main words'; hierarki ditulis semula (keputusan pengguna selepas batch v13-k59: semua 6 imej sokongan sama besar). Belum diuji jana. Blok kekal sama lebar (justified), jadi 'kecil' = kurang tinggi (rujukan: baris oren kira-kira 2/3 tinggi KEEP)."
+ ]
+}
