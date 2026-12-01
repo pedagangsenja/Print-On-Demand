@@ -25,6 +25,11 @@ berasingan yang dijalankan dengan tangan. Fail ini menyambungkannya mengikut tur
   4. python3 enjin.py qc <batch> <K26><huruf ayat>
         bagi setiap imej: semakan ejaan automatik (menanda) -> pembetulan skrip 5b -> QC B (ciri lawan gambar upload)
         -> banding/<batch>_<kod>_qc.json + helaian gambar banding/<batch>_<kod>_helaian.jpg untuk semakan mata.
+WARNA, LATAR CERAH DAN BAYANG (keputusan pengguna 1 Dis 2026: masuk v1.3; AI tetap jana hitam putih):
+  python3 enjin.py warna <gambar>            SK17 ukur warna setiap peranan pada gambar upload (+ SK08 ukur bayang jika
+        resipi ada BYG) -> resipi warna dalam kad. Dijalankan sendiri oleh `decode`.
+  python3 enjin.py kemasan <batch> <Kxx><ayat>   selepas QC: SK07 warna -> SK08 bayang -> SK06 tekstur + saiz cetak.
+
 SEKATAN SEBELUM JANA (sekatan v1.0, keputusan pengguna 1 Dis 2026). Sebab: pada K55r (lengkung), K57s (grunge) dan K58
 (stensil) decode NAMPAK ciri itu, tetapi ia bertanda "belum" / "luar skop" dan jana tetap berjalan; pengguna yang jumpa.
 Kini `jana` BERHENTI selagi ada halangan yang belum dijawab pengguna:
@@ -52,7 +57,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "skrip"))
-VERSI = "enjin v1.3-e3"  # e3 (1 Dis 2026): sekatan sebelum jana (zum, sekatan, terima). e2 (1 Dis 2026): decode tekstur SK13 -> resipi tekstur kad -> SK06
+VERSI = "enjin v1.3-e4"  # e4 (1 Dis 2026): resipi warna (warna, kemasan). e3 (1 Dis 2026): sekatan sebelum jana (zum, sekatan, terima). e2 (1 Dis 2026): decode tekstur SK13 -> resipi tekstur kad -> SK06
 MATA_TEMPLAT = dict(nama_gaya="", teks_rujukan=[], kelas_huruf="", susunan="", hiasan=[], jangan_salin=["ayat asal", "susun atur tepat"],
                     kata=[], _cara="Isi dengan mata: teks_rujukan = teks setiap baris; kata = [{teks, kotak [x0,y0,x1,y1] dalam % gambar, "
                                    "peranan utama / sokongan / penyambung, kelas (cth. skrip berus, sans pekat), "
@@ -160,6 +165,11 @@ def cmd_decode(a):
             _cetak_tiru(tr)
         if not (mt.get("teks_rujukan") and mt.get("kelas_huruf")):
             print("  BELUM LENGKAP: medan mata kosong (jenis huruf dan teks). Frasa jenis huruf masih 'lettering'.")
+        if mt.get("kata") and (mt.get("resipi") or {}):          # e4: resipi warna (SK17, + SK08 bayang) ke draf kad
+            try:
+                cmd_warna([nama])
+            except SystemExit as e:
+                print("  resipi warna TIDAK dibuat:", e)
 
 
 def _cetak_tiru(tr):
@@ -221,7 +231,7 @@ def cmd_tiru(a):
 
 
 SEKATAN = "sekatan v1.0 (1 Dis 2026)"
-_BOLEH = ("teruji", "teruji (sedikit)", "skrip 5b", "skrip SK06")
+_BOLEH = ("teruji", "teruji (sedikit)", "skrip 5b", "skrip SK06", "skrip langkah 6")
 _RUJUKAN_SKRIP = {"LK": ("lengkung_baris1_pct", "SK16"), "TR": ("tirus_baris1_pct", "SK14")}  # skrip baris pertama sahaja
 
 
@@ -284,6 +294,19 @@ def _halangan(kid, model=("moss", "ernie", "klein3")):
             elif lain:
                 tambah(b["kod"] + "+", b["nama"] + " (bukan baris pertama)", lain,
                        "%s hanya membetulkan baris pertama ('%s')" % (sk, baris1))
+        if b.get("laluan") == "kemasan":                          # warna / latar cerah / bayang: skrip langkah 6 perlu resipi kad
+            rw = kad.KAD[kid].get("resipi_warna") or {}
+            if b["kod"] == "BYG":
+                if not (kad.BLOK[kid].get("rujukan") or {}).get("bayang"):
+                    tambah(b["kod"], b["nama"], b.get("pada"), rw.get("bayang_amaran") or
+                           "kad %s tiada rujukan.bayang: jalankan `enjin.py warna %s`" % (kid, nama))
+                elif rw.get("bayang_amaran"):
+                    tambah("BYG?", b["nama"] + " (padanan lemah)", b.get("pada"), rw["bayang_amaran"])
+            elif not kad.KAD[kid].get("peta_kemasan"):
+                tambah(b["kod"], b["nama"], b.get("pada"), "kad %s tiada resipi warna: jalankan `enjin.py warna %s`" % (kid, nama))
+            elif rw.get("peranan_berbilang_warna") and b["kod"] == "W2":
+                tambah("W2+", "satu peranan memakai dua warna", list(rw["peranan_berbilang_warna"]),
+                       "; ".join(x for x in rw.get("amaran") or [] if x.startswith("peranan")))
         if b.get("laluan") == "tekstur" and not kad.KAD[kid].get("resipi_tekstur"):
             tambah(b["kod"], b["nama"], b.get("pada"), "kad %s tiada resipi_tekstur: SK06 tidak akan memasang tekstur ini" % kid)
     return out, nama
@@ -368,6 +391,68 @@ def cmd_zum(a):
           "huruf dan kotak, titisan, bayang, garis dasar setiap baris (lengkung, tirus), hiasan kecil, font kedua. "
           "Kemudian isi resipi.zum dan resipi.tiada_kod dalam mata/%s.json." % nama)
     return keluar
+
+
+def cmd_warna(a):
+    """python3 enjin.py warna <gambar>: SK17 ukur warna setiap peranan (+ SK08 ukur bayang jika resipi ada BYG) ->
+    resipi warna dalam draf kad (warna_kemasan, peta_kemasan, rujukan.bayang). Prompt TIDAK berubah (AI jana hitam putih)."""
+    import SK17_warna_decode as S17
+    nama = Path(a[0]).stem
+    g = _gambar_rujukan(nama)
+    rf, mf, df = HERE / "decode" / (nama + ".json"), HERE / "decode" / "mata" / (nama + ".json"), HERE / "decode" / "kad" / (nama + ".json")
+    if not (g and Path(g).exists() and rf.exists() and mf.exists() and df.exists()):
+        sys.exit("warna %s: perlu gambar upload, rekod decode, fail mata dan draf kad" % nama)
+    mata = json.loads(mf.read_text())
+    r = S17.ukur(str(g), json.loads(rf.read_text()), mata)
+    if r.get("gagal"):
+        sys.exit("SK17 gagal: %s" % r["gagal"])
+    d = json.loads(df.read_text())
+    kesan = [(h if isinstance(h, dict) else dict(kod=h)) for h in (mata.get("resipi") or {}).get("kesan") or []]
+    byg = next((h for h in kesan if h["kod"] == "BYG"), None)
+    d["blok"].setdefault("rujukan", {}).pop("bayang", None)
+    if byg:
+        import SK08_bayang as S08
+        try:
+            b = S08.ukur_rujukan(str(g))
+        except Exception as e:  # noqa: BLE001
+            b, r["bayang_amaran"] = None, "SK08 --ukur gagal: %s" % str(e)[:120]
+        if b:
+            pada = byg.get("pada")
+            per = [pada] if isinstance(pada, str) else list(pada or [])
+            per = [x for x in per if x in ("utama", "sokongan", "penyambung")] or [
+                x for x, i in r["peta_kemasan"].items() if x != "hiasan" and r["warna_kemasan"]["dakwat"][i][2] in ("white", "light gray")]
+            if not per:
+                r["bayang_amaran"] = "tiada peranan berdakwat neutral untuk bayang dalam strok; nyatakan {kod: BYG, pada: peranan} dalam resipi"
+            else:
+                r["warna_kemasan"]["dakwat"].append(["%s bayang" % S17.nama(b["warna_ukur"])[0], b["warna_ukur"], S17.nama(b["warna_ukur"])[1]])
+                r["peta_kemasan"]["bayang"] = len(r["warna_kemasan"]["dakwat"]) - 1
+                d["blok"]["rujukan"]["bayang"] = dict(b, peranan=per, sumber="SK08 --ukur pada %s (enjin warna)" % Path(g).name)
+                if b["iou"] < 0.3:
+                    r["bayang_amaran"] = "padanan model bayang dengan gambar lemah (IoU %.2f < 0.30): bayang mungkin bukan jenis 'dalam strok'" % b["iou"]
+    d["kad"]["warna_kemasan"], d["kad"]["peta_kemasan"] = r["warna_kemasan"], r["peta_kemasan"]
+    d["kad"]["resipi_warna"] = dict(versi=r["versi"], polariti=r["polariti"], peranan_berbilang_warna=r["peranan_berbilang_warna"],
+                                    amaran=r["amaran"], bayang_amaran=r.get("bayang_amaran"))
+    df.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+    (HERE / "decode" / "warna").mkdir(exist_ok=True)
+    (HERE / "decode" / "warna" / (nama + ".json")).write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n")
+    print("== resipi warna %s (%s): %s; latar %s; dakwat %s; peta %s" % (nama, r["versi"], r["polariti"], r["warna_kemasan"]["latar"][1],
+          ", ".join("%s %s" % (x[1], x[0]) for x in r["warna_kemasan"]["dakwat"]), r["peta_kemasan"]))
+    for x in r["amaran"] + ([r["bayang_amaran"]] if r.get("bayang_amaran") else []):
+        print("  AMARAN:", x)
+    return r
+
+
+def cmd_kemasan(a):
+    """python3 enjin.py kemasan <batch> <Kxx><huruf ayat> [gaya S1..S6]: langkah 6 pada imej betul/<batch>/ (selepas QC):
+    SK07 warna ikut resipi SK17 -> SK08 bayang (jika kad ada rujukan) -> SK06 tekstur + saiz cetak -> final/<batch>/."""
+    batch, kod, gaya = a[0], a[1], (a[2] if len(a) > 2 else "S1")
+    imej = sorted(str(f) for f in (HERE / "betul" / batch).glob("*/%s_s*.png" % kod))
+    if not imej:
+        sys.exit("tiada imej betul/%s/*/%s_s*.png (jalankan qc dahulu)" % (batch, kod))
+    rc = subprocess.run([sys.executable, str(HERE / "skrip" / "kemasan.py"), kod[:-1], kod[-1], gaya,
+                         str(HERE / "final" / batch), *imej]).returncode
+    print("kemasan selesai rc=%d: final/%s/" % (rc, batch))
+    return rc
 
 
 def cmd_borang(a):
@@ -570,7 +655,7 @@ def _helaian(kepingan, rujukan, keluar):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    perintah = dict(borang=cmd_borang, decode=cmd_decode, tiru=cmd_tiru, lulus=cmd_lulus, jana=cmd_jana, qc=cmd_qc, zum=cmd_zum, sekatan=cmd_sekatan, terima=cmd_terima)
+    perintah = dict(borang=cmd_borang, decode=cmd_decode, tiru=cmd_tiru, lulus=cmd_lulus, jana=cmd_jana, qc=cmd_qc, zum=cmd_zum, sekatan=cmd_sekatan, terima=cmd_terima, warna=cmd_warna, kemasan=cmd_kemasan)
     if not a or a[0] not in perintah:
         sys.exit(__doc__)
     perintah[a[0]](a[1:])

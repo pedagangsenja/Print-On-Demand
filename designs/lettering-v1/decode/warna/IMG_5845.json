@@ -1,0 +1,70 @@
+{
+ "skrip": "SK17",
+ "versi": "SK17 v1.0 (1 Dis 2026)",
+ "gambar": "IMG_5845.jpg",
+ "polariti": "latar gelap",
+ "warna_kemasan": {
+  "latar": [
+   "hitam",
+   "#000000",
+   "black"
+  ],
+  "dakwat": [
+   [
+    "putih",
+    "#fdfdfd",
+    "white"
+   ]
+  ]
+ },
+ "peta_kemasan": {
+  "utama": 0,
+  "sokongan": 0,
+  "hiasan": 0,
+  "penyambung": 0
+ },
+ "peranan_berbilang_warna": {},
+ "kata": [
+  {
+   "teks": "Having a",
+   "peranan": "sokongan",
+   "dakwat": 0,
+   "hex": "#fdfdfd",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  },
+  {
+   "teks": "WEIRD",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#fdfdfd",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  },
+  {
+   "teks": "MOM",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#fdfdfd",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  },
+  {
+   "teks": "Builds",
+   "peranan": "sokongan",
+   "dakwat": 0,
+   "hex": "#fdfdfd",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  },
+  {
+   "teks": "Character",
+   "peranan": "sokongan",
+   "dakwat": 0,
+   "hex": "#fdfdfd",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  }
+ ],
+ "amaran": []
+}

@@ -1,0 +1,85 @@
+{
+ "skrip": "SK17",
+ "versi": "SK17 v1.0 (1 Dis 2026)",
+ "gambar": "IMG_5757.jpeg",
+ "polariti": "latar gelap",
+ "warna_kemasan": {
+  "latar": [
+   "hitam",
+   "#010101",
+   "black"
+  ],
+  "dakwat": [
+   [
+    "putih",
+    "#ebebec",
+    "white"
+   ],
+   [
+    "kuning",
+    "#cfa53c",
+    "yellow"
+   ]
+  ]
+ },
+ "peta_kemasan": {
+  "utama": 0,
+  "sokongan": 1,
+  "hiasan": 0,
+  "penyambung": 0
+ },
+ "peranan_berbilang_warna": {},
+ "kata": [
+  {
+   "teks": "EASY",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#ebebec",
+   "kongsi_pct": 97.1,
+   "berbekas": false
+  },
+  {
+   "teks": "CHOICES,",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#ebebec",
+   "kongsi_pct": 90.1,
+   "berbekas": false
+  },
+  {
+   "teks": "HARD LIFE.",
+   "peranan": "sokongan",
+   "dakwat": 1,
+   "hex": "#cfa53c",
+   "kongsi_pct": 100.0,
+   "berbekas": true,
+   "huruf_dalam_bekas": "lubang latar"
+  },
+  {
+   "teks": "HARD",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#ebebec",
+   "kongsi_pct": 97.0,
+   "berbekas": false
+  },
+  {
+   "teks": "CHOICES,",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#ebebec",
+   "kongsi_pct": 92.4,
+   "berbekas": false
+  },
+  {
+   "teks": "EASY LIFE.",
+   "peranan": "sokongan",
+   "dakwat": 1,
+   "hex": "#cfa53c",
+   "kongsi_pct": 100.0,
+   "berbekas": true,
+   "huruf_dalam_bekas": "lubang latar"
+  }
+ ],
+ "amaran": []
+}

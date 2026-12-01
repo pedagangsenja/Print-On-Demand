@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 import kamus
 
-BOLEH = ("prompt", "anggaran", "skrip", "tekstur")
+BOLEH = ("prompt", "anggaran", "skrip", "tekstur", "kemasan")
 
 
 def kod_gambar():

@@ -78,7 +78,45 @@
     "penjajaran: sama lebar (kiri dan kanan rata)",
     true
    ]
-  ]
+  ],
+  "warna_kemasan": {
+   "latar": [
+    "hitam",
+    "#191d20",
+    "black"
+   ],
+   "dakwat": [
+    [
+     "putih",
+     "#d3d3d3",
+     "white"
+    ],
+    [
+     "jingga",
+     "#e6930d",
+     "orange"
+    ],
+    [
+     "kelabu cerah bayang",
+     "#969695",
+     "light gray"
+    ]
+   ]
+  },
+  "peta_kemasan": {
+   "utama": 0,
+   "sokongan": 1,
+   "hiasan": 0,
+   "penyambung": 0,
+   "bayang": 2
+  },
+  "resipi_warna": {
+   "versi": "SK17 v1.0 (1 Dis 2026)",
+   "polariti": "latar gelap",
+   "peranan_berbilang_warna": {},
+   "amaran": [],
+   "bayang_amaran": "padanan model bayang dengan gambar lemah (IoU 0.11 < 0.30): bayang mungkin bukan jenis 'dalam strok'"
+  }
  },
  "blok": {
   "medium": "lettering quote poster",
@@ -120,7 +158,28 @@
    "condong_darjah": 0.0,
    "jenis_condong": "tiada",
    "tepi_upload_pct": 14.7,
-   "sumber": "SK09 v1.6 pada IMG_5884.jpeg"
+   "sumber": "SK09 v1.6 pada IMG_5884.jpeg",
+   "bayang": {
+    "jenis": "dalam",
+    "arah_relatif_darjah": 105,
+    "nisbah": 0.2,
+    "warna_ukur": "#969695",
+    "putih_ukur": "#d6d6d6",
+    "iou": 0.107,
+    "kongsi_ruj_pct": 10.8,
+    "kongsi_model_pct": 16.4,
+    "condong_gambar": 0.0,
+    "saiz": [
+     736,
+     1030
+    ],
+    "versi": "SK08 v1 (27 Nov 2026)",
+    "peranan": [
+     "utama",
+     "penyambung"
+    ],
+    "sumber": "SK08 --ukur pada IMG_5884.jpeg (enjin warna)"
+   }
   },
   "ukuran": {
    "utama": [

@@ -1,37 +1,19 @@
 {
  "versi": "liputan v1.0 (1 Dis 2026)",
- "kamus": "kamus v1.4",
+ "kamus": "kamus v1.5",
  "gambar": 33,
  "borang_penuh": 16,
  "kod_kasar": 17,
- "semua_kod_ada_laluan": 3,
+ "semua_kod_ada_laluan": 12,
  "hanya_tinggal_warna_bayang_polariti": 12,
  "item": 283,
- "item_boleh": 190,
+ "item_boleh": 221,
  "kerja": [
-  {
-   "kod": "warna:W2",
-   "nama": "dua warna dakwat atau lebih (peranan warna)",
-   "laluan": "luar",
-   "gambar": 19
-  },
   {
    "kod": "kesan:LTR",
    "nama": "latar bertekstur / bergambar",
    "laluan": "luar",
    "gambar": 11
-  },
-  {
-   "kod": "kesan:LCR",
-   "nama": "latar cerah, dakwat gelap (polariti songsang)",
-   "laluan": "luar",
-   "gambar": 6
-  },
-  {
-   "kod": "kesan:BYG",
-   "nama": "bayang (dalam huruf atau di bawah)",
-   "laluan": "luar",
-   "gambar": 6
   },
   {
    "kod": "susunan:SLK",
@@ -199,22 +181,20 @@
    "gambar": "IMG_5739",
    "sumber": "kasar",
    "jumlah": 8,
-   "boleh": 5,
+   "boleh": 6,
    "tidak": [
     "susunan:SLK",
-    "rawatan:TGK",
-    "warna:W2"
+    "rawatan:TGK"
    ]
   },
   {
    "gambar": "IMG_5743",
    "sumber": "kasar",
    "jumlah": 9,
-   "boleh": 5,
+   "boleh": 6,
    "tidak": [
     "bekas:BKS",
     "hiasan:CVR",
-    "kesan:LCR",
     "kesan:LTR"
    ]
   },
@@ -222,72 +202,61 @@
    "gambar": "IMG_5745",
    "sumber": "kasar",
    "jumlah": 9,
-   "boleh": 2,
+   "boleh": 5,
    "tidak": [
     "susunan:SLK",
     "bekas:KBL",
     "hiasan:TTK",
-    "kesan:BYG",
-    "kesan:LCR",
-    "kesan:LTR",
-    "warna:W2"
+    "kesan:LTR"
    ]
   },
   {
    "gambar": "IMG_5751",
    "sumber": "kasar",
    "jumlah": 15,
-   "boleh": 9,
+   "boleh": 10,
    "tidak": [
     "bekas:PIL",
     "hiasan:BTG",
     "hiasan:CVR",
     "hiasan:TKC",
-    "ikon:IKN",
-    "warna:W2"
+    "ikon:IKN"
    ]
   },
   {
    "gambar": "IMG_5755",
    "sumber": "kasar",
    "jumlah": 9,
-   "boleh": 4,
+   "boleh": 6,
    "tidak": [
     "bekas:RBA",
     "hiasan:PTK",
-    "kesan:LCR",
-    "kesan:LTR",
-    "warna:W2"
+    "kesan:LTR"
    ]
   },
   {
    "gambar": "IMG_5757",
    "sumber": "borang",
    "jumlah": 5,
-   "boleh": 4,
-   "tidak": [
-    "warna:W2"
-   ]
+   "boleh": 5,
+   "tidak": []
   },
   {
    "gambar": "IMG_5761",
    "sumber": "borang",
    "jumlah": 11,
-   "boleh": 8,
+   "boleh": 10,
    "tidak": [
-    "kesan:BYG",
-    "kesan:LTR",
-    "warna:W2"
+    "kesan:LTR"
    ]
   },
   {
    "gambar": "IMG_5762",
    "sumber": "kasar",
    "jumlah": 8,
-   "boleh": 6,
+   "boleh": 7,
    "tidak": [
-    "susunan:SLK",
-    "kesan:LCR"
+    "susunan:SLK"
    ]
   },
   {
@@ -310,11 +279,9 @@
    "gambar": "IMG_5775",
    "sumber": "borang",
    "jumlah": 14,
-   "boleh": 10,
+   "boleh": 12,
    "tidak": [
     "bekas:RBL",
-    "kesan:BYG",
-    "warna:W2",
     "tiada_kod:hujung label dipotong serong (bukan segi empat tepat)"
    ]
   },
@@ -322,67 +289,57 @@
    "gambar": "IMG_5776",
    "sumber": "borang",
    "jumlah": 15,
-   "boleh": 11,
+   "boleh": 12,
    "tidak": [
     "hiasan:BTG",
     "hiasan:TTK",
-    "hiasan:CVR",
-    "warna:W2"
+    "hiasan:CVR"
    ]
   },
   {
    "gambar": "IMG_5777",
    "sumber": "kasar",
    "jumlah": 5,
-   "boleh": 4,
-   "tidak": [
-    "warna:W2"
-   ]
+   "boleh": 5,
+   "tidak": []
   },
   {
    "gambar": "IMG_5786",
    "sumber": "kasar",
    "jumlah": 15,
-   "boleh": 7,
+   "boleh": 9,
    "tidak": [
     "bekas:RBA",
     "hiasan:BTG",
     "hiasan:CVR",
     "hiasan:GTK",
     "hiasan:TKC",
-    "kesan:LCR",
-    "kesan:LTR",
-    "warna:W2"
+    "kesan:LTR"
    ]
   },
   {
    "gambar": "IMG_5789",
    "sumber": "kasar",
    "jumlah": 9,
-   "boleh": 6,
+   "boleh": 7,
    "tidak": [
     "hiasan:JLR",
-    "hiasan:EKB",
-    "warna:W2"
+    "hiasan:EKB"
    ]
   },
   {
    "gambar": "IMG_5791",
    "sumber": "kasar",
    "jumlah": 5,
-   "boleh": 4,
-   "tidak": [
-    "kesan:LCR"
-   ]
+   "boleh": 5,
+   "tidak": []
   },
   {
    "gambar": "IMG_5792",
    "sumber": "kasar",
    "jumlah": 5,
-   "boleh": 4,
-   "tidak": [
-    "warna:W2"
-   ]
+   "boleh": 5,
+   "tidak": []
   },
   {
    "gambar": "IMG_5793",
@@ -398,19 +355,15 @@
    "gambar": "IMG_5796",
    "sumber": "borang",
    "jumlah": 7,
-   "boleh": 6,
-   "tidak": [
-    "warna:W2"
-   ]
+   "boleh": 7,
+   "tidak": []
   },
   {
    "gambar": "IMG_5797",
    "sumber": "borang",
    "jumlah": 5,
-   "boleh": 4,
-   "tidak": [
-    "warna:W2"
-   ]
+   "boleh": 5,
+   "tidak": []
   },
   {
    "gambar": "IMG_5804",
@@ -425,42 +378,35 @@
    "gambar": "IMG_5810",
    "sumber": "borang",
    "jumlah": 7,
-   "boleh": 6,
-   "tidak": [
-    "kesan:BYG"
-   ]
+   "boleh": 7,
+   "tidak": []
   },
   {
    "gambar": "IMG_5817",
    "sumber": "kasar",
    "jumlah": 4,
-   "boleh": 3,
-   "tidak": [
-    "warna:W2"
-   ]
+   "boleh": 4,
+   "tidak": []
   },
   {
    "gambar": "IMG_5819",
    "sumber": "borang",
    "jumlah": 8,
-   "boleh": 4,
+   "boleh": 6,
    "tidak": [
-    "kesan:BYG",
     "kesan:GRD",
-    "kesan:LTR",
-    "warna:W2"
+    "kesan:LTR"
    ]
   },
   {
    "gambar": "IMG_5838",
    "sumber": "borang",
    "jumlah": 14,
-   "boleh": 10,
+   "boleh": 11,
    "tidak": [
     "huruf:GRL",
     "bekas:RBL",
-    "rawatan:LKB",
-    "warna:W2"
+    "rawatan:LKB"
    ]
   },
   {
@@ -500,21 +446,17 @@
    "gambar": "IMG_5875",
    "sumber": "borang",
    "jumlah": 5,
-   "boleh": 4,
-   "tidak": [
-    "warna:W2"
-   ]
+   "boleh": 5,
+   "tidak": []
   },
   {
    "gambar": "IMG_5884",
    "sumber": "borang",
    "jumlah": 7,
-   "boleh": 3,
+   "boleh": 5,
    "tidak": [
-    "kesan:BYG",
     "kesan:GRD",
-    "kesan:LTR",
-    "warna:W2"
+    "kesan:LTR"
    ]
   },
   {

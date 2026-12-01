@@ -13,6 +13,7 @@ Kini mata MEMILIH kod daripada kamus ini. Setiap kod ada:
               "belum"    belum ada laluan (tiada frasa teruji dan tiada skrip);
               "tekstur"  v1.1 (1 Dis 2026): TIDAK masuk prompt; direkod sebagai resipi tekstur dalam kad (jenis = kod ini,
                          kekuatan dan tempat = SK13) dan dipasang selepas jana oleh SK06 (langkah 6 / Cetak v1)
+              "kemasan"  dibuat skrip langkah 6 daripada resipi kad: warna (SK17 + SK07), bayang dalam strok (SK08)
               "luar"     di luar skop Design v1.3 (hitam putih, lettering sahaja): ikon, warna, bayang
   cari    = corak (regex) frasa itu dalam kad; dipakai untuk (a) menyemak ciri itu SAMPAI ke draf kad, dan
             (b) mengumpul bukti: imej QC bagi kad yang mengandungi frasa itu, lulus / jumlah bagi setiap model.
@@ -30,7 +31,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSI = "kamus v1.4"  # v1.4 (1 Dis 2026): + 15 kod daripada ujian liputan (LGK, SLK, TGK, RBA, PNL, BKS, KBL, PTK, JLR, GTK, EKB, TKC, LCR, FTO; lihat decode/liputan/). v1.3: v1.3 (1 Dis 2026, gabungan cawangan): laluan "tekstur" (KSR + 5 kod tekstur -> SK13 + SK06; dahulu "v1.1" sesi cuba-buat-guna) + STN, TSB, TTS laluan skrip SK15 (dahulu "v1.1 / v1.2" sesi charming-pascal). TSB = tepi semburan (dahulu SMB dalam sesi charming-pascal; SMB kekal = bintik semburan halus, tekstur). LK prompt + SK16, TR skrip SK14
+VERSI = "kamus v1.5"  # v1.5 (1 Dis 2026, keputusan pengguna): W2, LCR, BYG laluan "kemasan" (SK17 + SK07 + SK08, langkah 6), bukan luar skop. v1.4 (1 Dis 2026): + 15 kod daripada ujian liputan (LGK, SLK, TGK, RBA, PNL, BKS, KBL, PTK, JLR, GTK, EKB, TKC, LCR, FTO; lihat decode/liputan/). v1.3: v1.3 (1 Dis 2026, gabungan cawangan): laluan "tekstur" (KSR + 5 kod tekstur -> SK13 + SK06; dahulu "v1.1" sesi cuba-buat-guna) + STN, TSB, TTS laluan skrip SK15 (dahulu "v1.1 / v1.2" sesi charming-pascal). TSB = tepi semburan (dahulu SMB dalam sesi charming-pascal; SMB kekal = bintik semburan halus, tekstur). LK prompt + SK16, TR skrip SK14
 MODEL = ("moss", "ernie", "klein3", "zturbo", "klein4b")
 
 # (kumpulan, kod, nama, frasa, laluan, cari, kelas SK11 / catatan)
@@ -121,13 +122,13 @@ _E = [
     ("kesan", "KPR", "kapur (chalk)", None, "tekstur", None, "SK13 ukur, SK06 pasang"),
     ("kesan", "BTR", "butir halus (grain)", None, "tekstur", None, "SK13 ukur, SK06 pasang"),
     ("kesan", "TSB", "tepi semburan cat lembut kabur + kabus overspray (BUKAN tepi kasar berus)", "soft fuzzy spray-paint edges with a fine overspray mist around the letters", "skrip", r"spray", "v1.1: IMG_5891; SK09 tepi_strok membaca tepi ini sebagai 'kasar' (frasa salah 'rough textured edges'); dibuat SK15 v1.0 (langkah 6)"),
-    ("kesan", "BYG", "bayang (dalam huruf atau di bawah)", None, "luar", None, "bayang: workflow Warna v1 (SK08)"),
+    ("kesan", "BYG", "bayang (dalam huruf atau di bawah)", None, "kemasan", None, "SK08 --ukur pada gambar upload; hanya bayang DALAM strok (dua tona); bayang jatuh / lembut belum"),
     ("kesan", "GRD", "gradien warna dalam huruf", None, "luar", None, "warna: workflow Warna v1"),
     ("kesan", "LTR", "latar bertekstur / bergambar", None, "luar", None, "v1.3 latar hitam rata"),
-    ("kesan", "LCR", "latar cerah, dakwat gelap (polariti songsang)", None, "luar", None, "v1.4: v1.3 menjana putih atas hitam; songsang = workflow Warna v1. IMG_5743, 5745, 5755, 5762, 5786, 5791"),
+    ("kesan", "LCR", "latar cerah, dakwat gelap (polariti songsang)", None, "kemasan", None, "AI jana putih atas hitam; SK07 menukar latar dan dakwat ikut resipi warna SK17 (langkah 6)"),
     ("kesan", "FTO", "gambar ialah FOTO poster (bingkai, meja, perspektif), bukan fail rata", None, "luar", None, "v1.4: potong dahulu sebelum decode; ukuran tekstur dan tepi tidak boleh dipercayai. IMG_5727, IMG_5764"),
     ("warna", "W1", "satu warna dakwat", None, "prompt", r".", "v1.3 hitam putih"),
-    ("warna", "W2", "dua warna dakwat atau lebih (peranan warna)", None, "luar", None, "warna: workflow Warna v1 (SK07)"),
+    ("warna", "W2", "dua warna dakwat atau lebih (peranan warna)", None, "kemasan", None, "SK17 ukur warna setiap peranan, SK07 warnakan selepas jana (langkah 6)"),
 ]
 KAMUS = {(g, k): dict(kumpulan=g, kod=k, nama=n, frasa=f, laluan=l, cari=c, catatan=x) for g, k, n, f, l, c, x in _E}
 # v1.1: kod tekstur -> (jenis tekstur SK06, kata untuk medan 'tekstur' kad yang dibaca SK06.tekstur_kad)
@@ -282,6 +283,8 @@ def _tahap(e, model, sampai):
         return "luar skop", e["catatan"] or ""
     if e["laluan"] == "skrip":
         return "skrip 5b", e["catatan"] or ""
+    if e["laluan"] == "kemasan":
+        return "skrip langkah 6", e["catatan"] or ""
     if e["laluan"] == "tekstur":
         return "skrip SK06", "resipi tekstur dalam kad (SK13), dipasang selepas jana (SK06)"
     if e["laluan"] == "belum":
@@ -343,7 +346,7 @@ def tiru(rekod, draf, model=("moss", "ernie", "klein3")):
         st = {m: _tahap(e, m, sampai) for m in model}
         baris.append(dict(kumpulan=kump, kod=kod, nama=e["nama"], pada=di, laluan=e["laluan"], sampai_draf=sampai,
                           status={m: s[0] for m, s in st.items()}, bukti={m: s[1] for m, s in st.items()}))
-    BOLEH = ("teruji", "teruji (sedikit)", "skrip 5b", "skrip SK06")
+    BOLEH = ("teruji", "teruji (sedikit)", "skrip 5b", "skrip SK06", "skrip langkah 6")
     ringkas = {m: dict(boleh=sum(b["status"][m] in BOLEH for b in baris),
                        anggaran=sum(b["status"][m].startswith("anggaran") for b in baris),
                        tidak=sum(b["status"][m] not in BOLEH and not b["status"][m].startswith("anggaran") for b in baris),

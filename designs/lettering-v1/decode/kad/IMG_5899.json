@@ -79,7 +79,34 @@
     "jenis condong: tidak pasti (semua huruf condong)",
     true
    ]
-  ]
+  ],
+  "warna_kemasan": {
+   "latar": [
+    "hitam",
+    "#101010",
+    "black"
+   ],
+   "dakwat": [
+    [
+     "putih",
+     "#fcfcfc",
+     "white"
+    ]
+   ]
+  },
+  "peta_kemasan": {
+   "utama": 0,
+   "hiasan": 0,
+   "sokongan": 0,
+   "penyambung": 0
+  },
+  "resipi_warna": {
+   "versi": "SK17 v1.0 (1 Dis 2026)",
+   "polariti": "latar gelap",
+   "peranan_berbilang_warna": {},
+   "amaran": [],
+   "bayang_amaran": null
+  }
  },
  "blok": {
   "medium": "lettering quote poster",

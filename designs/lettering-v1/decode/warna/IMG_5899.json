@@ -1,0 +1,62 @@
+{
+ "skrip": "SK17",
+ "versi": "SK17 v1.0 (1 Dis 2026)",
+ "gambar": "IMG_5899.jpeg",
+ "polariti": "latar gelap",
+ "warna_kemasan": {
+  "latar": [
+   "hitam",
+   "#101010",
+   "black"
+  ],
+  "dakwat": [
+   [
+    "putih",
+    "#fcfcfc",
+    "white"
+   ]
+  ]
+ },
+ "peta_kemasan": {
+  "utama": 0,
+  "hiasan": 0,
+  "sokongan": 0,
+  "penyambung": 0
+ },
+ "peranan_berbilang_warna": {},
+ "kata": [
+  {
+   "teks": "Stop",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#fcfcfc",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  },
+  {
+   "teks": "thinking",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#fcfcfc",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  },
+  {
+   "teks": "Start",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#fcfcfc",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  },
+  {
+   "teks": "Doing",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#fcfcfc",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  }
+ ],
+ "amaran": []
+}

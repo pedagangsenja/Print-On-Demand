@@ -79,7 +79,47 @@
     "jenis condong: ricih (skew)",
     true
    ]
-  ]
+  ],
+  "warna_kemasan": {
+   "latar": [
+    "hitam",
+    "#010006",
+    "black"
+   ],
+   "dakwat": [
+    [
+     "kuning",
+     "#f5c233",
+     "yellow"
+    ],
+    [
+     "putih",
+     "#e5e5e7",
+     "white"
+    ],
+    [
+     "kelabu cerah bayang",
+     "#b3b3b5",
+     "light gray"
+    ]
+   ]
+  },
+  "peta_kemasan": {
+   "utama": 0,
+   "sokongan": 1,
+   "penyambung": 0,
+   "hiasan": 0,
+   "bayang": 2
+  },
+  "resipi_warna": {
+   "versi": "SK17 v1.0 (1 Dis 2026)",
+   "polariti": "latar gelap",
+   "peranan_berbilang_warna": {},
+   "amaran": [
+    "kotak kata 'WHERE' dan 'Grows' bertindih > 50%: warna mungkin tertukar"
+   ],
+   "bayang_amaran": null
+  }
  },
  "blok": {
   "medium": "lettering quote poster",
@@ -137,7 +177,27 @@
    "tepi_utama": "sisi",
    "tepi_atas_bawah_min_pct": 7.0,
    "tepi_had": 1.0,
-   "sumber_tepi_sisi": "SK05 v1.2 pada IMG_5775.jpeg: kiri 12.7, kanan 13.6 (sisi 13.1); atas 14.7, bawah 16.4 (15.5). tepi_utama sisi + lantai atas/bawah 7.0 + had 1.0: keputusan pengguna 1 Dis 2026 (blok sama lebar dengan rujukan), SK02 v1.2"
+   "sumber_tepi_sisi": "SK05 v1.2 pada IMG_5775.jpeg: kiri 12.7, kanan 13.6 (sisi 13.1); atas 14.7, bawah 16.4 (15.5). tepi_utama sisi + lantai atas/bawah 7.0 + had 1.0: keputusan pengguna 1 Dis 2026 (blok sama lebar dengan rujukan), SK02 v1.2",
+   "bayang": {
+    "jenis": "dalam",
+    "arah_relatif_darjah": 250,
+    "nisbah": 0.4,
+    "warna_ukur": "#b3b3b5",
+    "putih_ukur": "#f1f2f4",
+    "iou": 0.393,
+    "kongsi_ruj_pct": 28.8,
+    "kongsi_model_pct": 35.3,
+    "condong_gambar": 7.5,
+    "saiz": [
+     236,
+     354
+    ],
+    "versi": "SK08 v1 (27 Nov 2026)",
+    "peranan": [
+     "sokongan"
+    ],
+    "sumber": "SK08 --ukur pada IMG_5775.jpeg (enjin warna)"
+   }
   },
   "ukuran": {
    "utama": [

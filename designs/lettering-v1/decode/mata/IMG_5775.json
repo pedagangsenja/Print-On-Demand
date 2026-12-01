@@ -157,7 +157,10 @@
   ],
   "ikon": [],
   "kesan": [
-   "BYG"
+   {
+    "kod": "BYG",
+    "pada": "sokongan"
+   }
   ],
   "warna": "W2",
   "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py kamus v1.0).",

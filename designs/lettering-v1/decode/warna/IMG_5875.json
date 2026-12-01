@@ -1,0 +1,85 @@
+{
+ "skrip": "SK17",
+ "versi": "SK17 v1.0 (1 Dis 2026)",
+ "gambar": "IMG_5875.jpeg",
+ "polariti": "latar gelap",
+ "warna_kemasan": {
+  "latar": [
+   "hitam",
+   "#000000",
+   "black"
+  ],
+  "dakwat": [
+   [
+    "putih",
+    "#e2e2e2",
+    "white"
+   ],
+   [
+    "kuning",
+    "#c08d17",
+    "yellow"
+   ]
+  ]
+ },
+ "peta_kemasan": {
+  "utama": 0,
+  "sokongan": 1,
+  "hiasan": 0,
+  "penyambung": 0
+ },
+ "peranan_berbilang_warna": {},
+ "kata": [
+  {
+   "teks": "DO IT",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#e2e2e2",
+   "kongsi_pct": 95.3,
+   "berbekas": false
+  },
+  {
+   "teks": "NOW.",
+   "peranan": "sokongan",
+   "dakwat": 1,
+   "hex": "#c08d17",
+   "kongsi_pct": 99.6,
+   "berbekas": true,
+   "huruf_dalam_bekas": "lubang latar"
+  },
+  {
+   "teks": "SOMETIMES",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#e2e2e2",
+   "kongsi_pct": 92.7,
+   "berbekas": false
+  },
+  {
+   "teks": "LATER",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#e2e2e2",
+   "kongsi_pct": 96.0,
+   "berbekas": false
+  },
+  {
+   "teks": "BECOMES",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#e2e2e2",
+   "kongsi_pct": 92.4,
+   "berbekas": false
+  },
+  {
+   "teks": "NEVER.",
+   "peranan": "sokongan",
+   "dakwat": 1,
+   "hex": "#c08d17",
+   "kongsi_pct": 99.6,
+   "berbekas": true,
+   "huruf_dalam_bekas": "lubang latar"
+  }
+ ],
+ "amaran": []
+}

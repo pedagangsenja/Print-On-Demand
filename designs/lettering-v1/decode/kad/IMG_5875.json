@@ -102,6 +102,38 @@
     },
     "sumber": "SK13 v1.1 (1 Dis 2026) pada IMG_5875.jpeg"
    }
+  },
+  "warna_kemasan": {
+   "latar": [
+    "hitam",
+    "#000000",
+    "black"
+   ],
+   "dakwat": [
+    [
+     "putih",
+     "#e2e2e2",
+     "white"
+    ],
+    [
+     "kuning",
+     "#c08d17",
+     "yellow"
+    ]
+   ]
+  },
+  "peta_kemasan": {
+   "utama": 0,
+   "sokongan": 1,
+   "hiasan": 0,
+   "penyambung": 0
+  },
+  "resipi_warna": {
+   "versi": "SK17 v1.0 (1 Dis 2026)",
+   "polariti": "latar gelap",
+   "peranan_berbilang_warna": {},
+   "amaran": [],
+   "bayang_amaran": null
   }
  },
  "blok": {
