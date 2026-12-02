@@ -1,0 +1,351 @@
+{
+ "versi": "enjin v1.3-e1",
+ "batch": "v13-k57",
+ "kod": "K57s",
+ "ayat": "Stop Waiting. Start Building Your Future.",
+ "rujukan": "IMG_5875",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "ernie",
+   "imej": "K57s_s123.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "6 / 8",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "kasar / bertekstur",
+     "sedikit kasar"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "kasar / bertekstur",
+    "ke": "sedikit kasar",
+    "frasa_sasaran": "slightly rough hand-drawn edges"
+   },
+   "skor_maklumat": 90.0
+  },
+  {
+   "model": "ernie",
+   "imej": "K57s_s42.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "5 / 5",
+   "ciri_semua": "6 / 9",
+   "ciri_gagal": [
+    [
+     "kontras_strok",
+     "kontras sederhana",
+     "sekata"
+    ],
+    [
+     "hubungan_baris",
+     "rapat",
+     "terpisah"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "kontras_strok",
+    "teras": false,
+    "dari": "kontras sederhana",
+    "ke": "sekata",
+    "frasa_sasaran": "an even stroke width"
+   },
+   "skor_maklumat": 89.4
+  },
+  {
+   "model": "ernie",
+   "imej": "K57s_s7.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 5",
+   "ciri_semua": "5 / 8",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "kasar / bertekstur",
+     "sedikit kasar"
+    ],
+    [
+     "bekas",
+     "tiada",
+     "pejal"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "kasar / bertekstur",
+    "ke": "sedikit kasar",
+    "frasa_sasaran": "slightly rough hand-drawn edges"
+   },
+   "skor_maklumat": 76.8
+  },
+  {
+   "model": "klein3",
+   "imej": "K57s_s123.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "10 / 12",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "licin",
+     "sedikit kasar"
+    ],
+    [
+     "saiz_sokongan",
+     "sama besar",
+     "lebih tinggi"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "licin",
+    "ke": "sedikit kasar",
+    "frasa_sasaran": "slightly rough hand-drawn edges"
+   },
+   "skor_maklumat": 84.0
+  },
+  {
+   "model": "klein3",
+   "imej": "K57s_s42.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "6 / 9",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "licin",
+     "sedikit kasar"
+    ],
+    [
+     "hubungan_baris",
+     "rapat",
+     "terpisah"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "licin",
+    "ke": "sedikit kasar",
+    "frasa_sasaran": "slightly rough hand-drawn edges"
+   },
+   "skor_maklumat": 72.3
+  },
+  {
+   "model": "klein3",
+   "imej": "K57s_s7.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "9 / 12",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "licin",
+     "sedikit kasar"
+    ],
+    [
+     "hubungan_baris",
+     "rapat",
+     "terpisah"
+    ],
+    [
+     "saiz_sokongan",
+     "sama besar",
+     "lebih tinggi"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "licin",
+    "ke": "sedikit kasar",
+    "frasa_sasaran": "slightly rough hand-drawn edges"
+   },
+   "skor_maklumat": 87.4
+  },
+  {
+   "model": "moss",
+   "imej": "K57s_s123.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "9 / 12",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "licin",
+     "sedikit kasar"
+    ],
+    [
+     "hubungan_baris",
+     "rapat",
+     "terpisah"
+    ],
+    [
+     "saiz_sokongan",
+     "sama besar",
+     "lebih tinggi"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "licin",
+    "ke": "sedikit kasar",
+    "frasa_sasaran": "slightly rough hand-drawn edges"
+   },
+   "skor_maklumat": 80.1
+  },
+  {
+   "model": "moss",
+   "imej": "K57s_s42.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "9 / 12",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "licin",
+     "sedikit kasar"
+    ],
+    [
+     "hubungan_baris",
+     "rapat",
+     "terpisah"
+    ],
+    [
+     "saiz_sokongan",
+     "sama besar",
+     "lebih tinggi"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "licin",
+    "ke": "sedikit kasar",
+    "frasa_sasaran": "slightly rough hand-drawn edges"
+   },
+   "skor_maklumat": 79.4
+  },
+  {
+   "model": "moss",
+   "imej": "K57s_s7.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "9 / 12",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "licin",
+     "sedikit kasar"
+    ],
+    [
+     "hubungan_baris",
+     "rapat",
+     "terpisah"
+    ],
+    [
+     "saiz_sokongan",
+     "sama besar",
+     "lebih tinggi"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "licin",
+    "ke": "sedikit kasar",
+    "frasa_sasaran": "slightly rough hand-drawn edges"
+   },
+   "skor_maklumat": 81.7
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "nama_gaya": "Blok sans pekat sempit grunge bertindan + jalur kotak berselang",
+ "teks_rujukan": [
+  "EASY",
+  "CHOICES,",
+  "HARD LIFE.",
+  "HARD",
+  "CHOICES,",
+  "EASY LIFE."
+ ],
+ "kelas_huruf": "huruf besar sans pekat sempit (condensed heavy grotesque), semua huruf besar, tekstur grunge lusuh",
+ "susunan": "enam baris bertindan rapat di tengah; baris 3 dan 6 huruf hitam dalam kotak pejal penuh lebar blok; baris lain huruf putih besar",
+ "hiasan": [],
+ "jangan_salin": [
+  "ayat asal",
+  "susun atur tepat",
+  "tandatangan @focushaven"
+ ],
+ "nota": "Gambar 1024 x 1536 piksel, putih + kuning mustard atas hitam. Rujukan gaya sahaja; design orang lain.",
+ "kata": [
+  {
+   "teks": "EASY",
+   "kotak": [
+    22,
+    8,
+    78,
+    20
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat sempit",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "CHOICES,",
+   "kotak": [
+    18,
+    21,
+    83,
+    33
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat sempit",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "HARD LIFE.",
+   "kotak": [
+    15,
+    33,
+    85,
+    44
+   ],
+   "peranan": "sokongan",
+   "kelas": "sans pekat sempit",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "ya"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "bekas": "KTK"
+   }
+  },
+  {
+   "teks": "HARD",
+   "kotak": [
+    22,
+    45,
+    77,
+    58
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat sempit",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "CHOICES,",
+   "kotak": [
+    18,
+    59,
+    83,
+    70
+   ],
+   "peranan": "utama",
+   "kelas": "sans pekat sempit",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "resipi": {
+    "huruf": "SP"
+   }
+  },
+  {
+   "teks": "EASY LIFE.",
+   "kotak": [
+    15,
+    70,
+    85,
+    81
+   ],
+   "peranan": "sokongan",
+   "kelas": "sans pekat sempit",
+   "mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "ya"
+   },
+   "resipi": {
+    "huruf": "SP",
+    "bekas": "KTK"
+   }
+  }
+ ],
+ "borang_mata": "Borang mata diisi Claude 30 Nov 2026 SEBELUM decode (semakan bebas).",
+ "resipi": {
+  "susunan": "RB",
+  "hiasan": [],
+  "ikon": [],
+  "kesan": [
+   "KSR"
+  ],
+  "warna": "W2",
+  "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py)."
+ }
+}

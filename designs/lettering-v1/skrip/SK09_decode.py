@@ -1,6 +1,12 @@
-"""SK09 Decode (Standard Lettering v1.2, langkah 1: decode gambar upload). Versi 1.7, 1 Dis 2026.
-v1.7 (1 Dis 2026, ditemui pengguna pada IMG_5846: teks lencana bulat dibaca salah): garis_kata cara "bulatan" (pusat huruf
+"""SK09 Decode (Standard Lettering v1.2, langkah 1: decode gambar upload). Versi 1.8, 2 Dis 2026.
+v1.8 (2 Dis 2026, gabung cawangan, keputusan pengguna): dua v1.7 selari digabung (v1.7a laughing-einstein + v1.7b gracious-darwin).
+v1.7a (1 Dis 2026, ditemui pengguna pada IMG_5846: teks lencana bulat dibaca salah): garis_kata cara "bulatan" (pusat huruf
       dipadankan pada bulatan, RANSAC); huruf yang diputar ikut bulatan = putar (tilt), bukan condong.
+v1.7b (1 Dis 2026, semakan pengguna IMG_5775): 'lebar_setiap_huruf' kini lebar kata / bilangan huruf / tinggi huruf garis
+      (cara huruf, bukan kata dalam label: lebar label lebih besar daripada hurufnya); dahulu dibahagi tinggi kotak kata, yang membesar bila kata naik atau melengkung (SUCCESS 0.38 -> 0.52).
+      Nilai lama disimpan sebagai 'lebar_setiap_huruf_kotak'. Kata skrip (cara unjuran) tidak berubah. Tirus TIDAK diubah:
+      cara baharu (tinggi kotak setiap huruf) dicuba dan gagal ujian jawapan diketahui (lengkung + ricih memberi tirus
+      palsu -11 hingga -17%); cara lama lulus 288 / 288.
 v1.6 (30 Nov 2026, ditemui pengguna pada IMG_5775: 'SUCCESS' melengkung, decode tidak mengukurnya): GARIS SETIAP KATA.
       Dahulu hanya ada satu sudut untuk seluruh blok. Kini setiap kata ada kumpulan 'garis' (garis_kata.py): sudut garis
       dasar, lengkung (% tinggi huruf), tirus (huruf mengecil / membesar ke kanan), ricih lawan putar bagi kata itu,
@@ -66,7 +72,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from SK05_ukur import _skor  # noqa: E402
 import garis_kata as G  # noqa: E402
 
-VERSI = "SK09 v1.7"
+VERSI = "SK09 v1.8"
 HERE = Path(__file__).resolve().parent
 KELUAR = HERE.parent / "decode"
 
@@ -505,6 +511,12 @@ def ukur_kata(m, kata, sudut, blok_h, lembut=None, peta=None, ibg=None, pusat=No
                      tepi_kasar_pct=u["tepi_kasar_pct"], ukuran_kasar=u["ukuran_kasar"])
             if garis:
                 r["garis"] = garis
+                # v1.7 (1 Dis 2026): lebar setiap huruf dibahagi TINGGI HURUF garis (cara huruf), bukan tinggi kotak kata.
+                # Kotak kata yang naik / melengkung lebih tinggi daripada hurufnya (IMG_5775 SUCCESS: kotak 62 px, huruf
+                # 45.5 px), jadi nilai lama terlalu kecil bagi kata condong dan tidak boleh dibanding dengan imej jana.
+                if garis.get("cara") == "huruf" and garis.get("tinggi_huruf_px") and not garis.get("bekas_skrip"):
+                    r["lebar_setiap_huruf_kotak"] = r["lebar_setiap_huruf"]
+                    r["lebar_setiap_huruf"] = round(u["lebar_px"] / nh / garis["tinggi_huruf_px"], 2)
             if lukis:
                 r["_lukis"] = lukis
         keluar.append(r)

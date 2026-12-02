@@ -11,7 +11,8 @@ Baca:
   final/<larian>/<imej>/info.json        SK06: vektor + saiz cetak siap
   belajar/pengguna.jsonl                 tolak pengguna langkah 7; bahagian sebab yang milik SK (condong, warna, bayang, ...)
   belajar/sk_pengguna.jsonl              keputusan pengguna pada imej siap: {"imej": "<batch>/<model>/<ID>_s<seed>[+Cxxx]",
-                                         "keputusan": "lulus"|"tolak", "sebab": "...", "sk": "SK08" (pilihan)}
+                                         "keputusan": "lulus"|"tolak", "sebab": "...", "sk": "SK08" (pilihan),
+                                         "versi": "5b v1.6 ..." (pilihan, 1 Dis 2026: tolak dikira bagi versi itu sahaja)}
   belajar/sk_semakan.jsonl               semakan Claude bagi GAGAL / amaran SK: {"imej": ..., "sk": "SK07", "semakan": "silap"|"betul",
                                          "kelas": "..." (pilihan), "versi": "..." (pilihan), "nota": "..."}
                                          silap = kelemahan SK (dibaiki); betul = SK betul (imej input rosak, atau amaran tidak merosakkan)
@@ -60,11 +61,13 @@ KELAS_SK = [
     ("bayang", "Bayang lain daripada kad", r"bayang", "SK08", False),
     ("tekstur", "Tekstur lain daripada kad", r"tekstur|grain|lusuh|kapur", "SK06", False),
     ("vektor", "Tepi vektor kasar atau saiz cetak salah", r"vektor|surih|bergerigi|\bDPI\b|pecah", "SK06", False),
+    ("lengkung", "Lengkung baris pertama lain daripada rujukan", r"lengkung baris|baris pertama (lurus|melengkung)|tidak melengkung", "SK16", False),  # 1 Dis 2026
+    ("tirus", "Tirus baris pertama lain daripada rujukan", r"tirus|mengecil ke kanan", "SK14", False),  # 1 Dis 2026
 ]
 KELAS = {k: dict(nama=n, pola=re.compile(p, re.I), sk=s, info=i) for k, n, p, s, i in KELAS_SK}
 POLA_SK = re.compile("|".join(p for _, _, p, _, _ in KELAS_SK), re.I)  # dipakai belajar.py: bahagian ini bukan kerja prompt
-LANGKAH = {"SK01": "5b", "SK02": "5b", "SK03": "5b", "SK04": "5b", "SK05": "1, 5b", "SK06": "6", "SK07": "6", "SK08": "6"}
-SK_5B = ["SK01", "SK02", "SK03", "SK04"]  # dijalankan betulkan.py; versi log = VERSI betulkan.py (naikkan bila mana-mana berubah)
+LANGKAH = {"SK01": "5b", "SK02": "5b", "SK03": "5b", "SK04": "5b", "SK05": "1, 5b", "SK06": "6", "SK07": "6", "SK08": "6", "SK13": "1u", "SK15": "6", "SK16": "5b", "SK14": "5b"}
+SK_5B = ["SK01", "SK02", "SK03", "SK04", "SK16", "SK14"]  # dijalankan betulkan.py; versi log = VERSI betulkan.py (naikkan bila mana-mana berubah)
 JENIS_BAYANG = {"dalam"}  # jenis bayang yang SK08 boleh buat; bayang lembut K1 belum (kemas kini bila SK menyokongnya)
 TANPA_VERSI = {"SK06": "SK06 v1 (27 Nov 2026)"}  # info.json lama tanpa versi = kod yang sama (VERSI ditambah tanpa ubah kod)
 HABIS_N = 3  # ubahan KALAH bagi kelas yang sama sebelum lapor pengguna
@@ -184,7 +187,7 @@ def isyarat_pengguna():
                 out[akar.tanda(t, r["imej"])].append(("tolak", r.get("sebab", ""), None, "pengguna.jsonl"))
         for r in baca_jsonl(os.path.join(d, "belajar", "sk_pengguna.jsonl")):
             out[akar.tanda(t, r["imej"])].append((r.get("keputusan", "tolak"), r.get("sebab", ""), r.get("sk"),
-                                                  "sk_pengguna.jsonl"))
+                                                  "sk_pengguna.jsonl", r.get("versi")))
     warna = os.path.join(STOR, "warna", "items")
     ada = {os.path.basename(f)[:-5] for f in glob.glob(os.path.join(warna, "*.json"))} if os.path.isdir(warna) else None
     suka_blob = {os.path.basename(f)[:-5] for f in glob.glob(os.path.join(STOR, "likes", "items", "*.json"))}
@@ -235,8 +238,8 @@ def nilai(rows, sem, user):
                 belum.append(t)
         cacat += [x["kelas"] for x in silap if x.get("kelas")]
         tolak = []
-        for kep, sebab, sk, asal in user.get(r["imej"], []):
-            if kep != "tolak":
+        for kep, sebab, sk, asal, *vs in user.get(r["imej"], []):
+            if kep != "tolak" or (vs and vs[0] and vs[0] != r["versi"]):   # 1 Dis 2026: tolak ber-versi = versi itu sahaja
                 continue
             ks = kelas_sk(sebab, semua=True) if sebab else ["ditolak"]
             for k in ks:
@@ -409,7 +412,7 @@ def main():
     calon = list(calon_kad)
     lain = defaultdict(set)
     for key, isy in user.items():
-        for kep, sebab, sk, asal in isy:
+        for kep, sebab, sk, asal, *_ in isy:
             if kep == "tolak" and sebab and not sk:
                 for bah in re.split(";", sebab):
                     if bah.strip() and not kelas_sk(bah) and asal == "sk_pengguna.jsonl":

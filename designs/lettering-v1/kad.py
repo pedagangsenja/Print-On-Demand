@@ -118,6 +118,13 @@ AYAT = {
     # 0 perkataan 7+ huruf, tiada ulangan. Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (bukti lemah).
     "w": dict(nama="pendek", laluan=1, ayat="Dream Big Work Hard",
               baris=[("Dream", "utama"), ("Big", "utama"), ("Work", "utama"), ("Hard", "utama")]),
+    # 30 Nov 2026: ujian Enjin v1.3 pada IMG_5875 (kad K57), ayat dipilih Claude (pengguna serah pilihan). 6 perkataan
+    # (laluan 2), 2 perkataan 7+ huruf (Waiting 7, Building 8), tiada ulangan; 'Stop' / 'Start' bermula 'St' (risiko kecil).
+    # Kata dalam kotak = sokongan (peranan bekas kad K57). Saringan trademark: frasa umum, tiada tanda dagangan dikenal
+    # pasti (semakan Claude, bukti lemah).
+    "s": dict(nama="sederhana", laluan=2, ayat="Stop Waiting. Start Building Your Future.",
+              baris=[("Stop", "utama"), ("Waiting.", "sokongan"), ("Start", "utama"), ("Building", "utama"),
+                     ("Your", "utama"), ("Future.", "sokongan")]),
     # 30 Nov 2026: ujian Enjin v1.3 pada IMG_5775 (kad K55), ayat dipilih Claude atas arahan pengguna ("kamu sendiri
     # tentukan"). 5 perkataan (laluan 2), 0 perkataan 7+ huruf, tiada ulangan; susunan ikut rujukan: sans / skrip /
     # label / skrip / sans. Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
@@ -157,7 +164,7 @@ AYAT = {
     # pengguna ("kamu sendiri tentukan"). Bentuk ikut rujukan: kata besar atas / kata dalam jalur / kata kecil / kata
     # besar bawah; 6 perkataan (laluan 2), tiada perkataan 7+ huruf, tiada ulangan. Ayat rujukan dan baris kaki tidak disalin.
     # Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
-    # 2 Dis 2026 (gabung cawangan, keputusan pengguna): kunci asal "l" bertembung dengan K62l; dipindah ke "2" (K632 -> K632).
+    # 2 Dis 2026 (gabung cawangan, keputusan pengguna): kunci asal "l" bertembung dengan K62l; dipindah ke "2" (K63l -> K632).
     "2": dict(nama="sederhana", laluan=2, ayat="Rise Up and Own Your Day",
               baris=[("Rise", "utama"), ("Up And", "sokongan"), ("Own Your", "penyambung"), ("Day", "utama")]),
     # 1 Dis 2026: Design v1.3 pada K64 (skrip tebal bertaut + swash; upload IMG_5818), ayat dipilih Claude atas arahan
@@ -167,6 +174,17 @@ AYAT = {
     # dagangan dikenal pasti (semakan Claude, bukti lemah).
     "1": dict(nama="sederhana", laluan=2, ayat="The Less You Fear the More You Live",
               baris=[("The Less", "utama"), ("You Fear", "sokongan"), ("The More", "utama"), ("You Live", "sokongan")]),
+    # 30 Nov 2026: ujian Enjin v1.3 pada IMG_5884 (kad K59; dalam sesi focused-hamilton = kad K57, ayat 's'; dinomborkan
+    # semula 1 Dis 2026 bila cawangan digabung, kerana K57 = IMG_5875). Ayat dipilih Claude atas arahan pengguna. 4 perkataan,
+    # 0 perkataan 7+ huruf, tiada ulangan. Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (bukti lemah).
+    "y": dict(nama="pendek", laluan=1, ayat="Work Hard Stay Humble",
+              baris=[("Work", "sokongan"), ("Hard", "utama"), ("Stay", "sokongan"), ("Humble", "utama")]),
+    # 30 Nov 2026: Enjin v1.3 pada IMG_5757 (kad K60; dalam sesi nifty-hamilton = kad K57, ayat 'r'; dinomborkan semula
+    # 1 Dis 2026). Ayat dipilih Claude atas arahan pengguna ("kamu sendiri tentukan"). 8 perkataan, 0 perkataan 7+ huruf,
+    # tiada ulangan. Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (bukti lemah).
+    "z": dict(nama="sederhana", laluan=2, ayat="Train Hard, Rest Well. Stay Strong, Never Quit.",
+              baris=[("Train", "utama"), ("Hard,", "utama"), ("Rest Well.", "sokongan"), ("Stay", "utama"),
+                     ("Strong,", "utama"), ("Never Quit.", "sokongan")]),
 }
 
 # Langkah 1: Kad Gaya. huruf[peranan] = (kes, frasa bentuk huruf, nama warna untuk prompt)

@@ -25,7 +25,8 @@ if os.environ.get("GEN_DTYPE") == "fp16":
     DT = torch.float16
 OUT = Path(os.environ.get("GEN_OUT", str(OUT)))
 SEEDS = [int(s) for s in os.environ.get("GEN_SEEDS", "42,7").split(",")]  # laluan 2: GEN_SEEDS=42,7,123
-W, H = 768, 1024
+# 1 Dis 2026 (keputusan pengguna): saiz ikut nisbah kanvas gambar upload; enjin.py jana menetapkan GEN_W / GEN_H.
+W, H = int(os.environ.get("GEN_W", 768)), int(os.environ.get("GEN_H", 1024))
 # GEN_VARIAN=pembina: pembina ikut model v1.2 (pembina.py); khas: contoh tulisan tangan (khas.py);
 # lalai "kad" = rangka am, pembina v1.1.
 VARIAN = os.environ.get("GEN_VARIAN", "kad")

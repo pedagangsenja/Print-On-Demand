@@ -1,4 +1,4 @@
-"""Langkah 5b penuh: ukur -> SK01 condong -> SK02 ruang tepi -> SK03 kedudukan -> SK04 hitam putih bersih -> ukur semula.
+"""Langkah 5b penuh (v1.9: SK02 v1.2 sisi diutamakan bila kad set tepi_utama): [SK14 tirus, SK16 lengkung baris pertama, jika kad ada rujukan] -> ukur -> SK01 condong -> SK02 ruang tepi -> SK03 kedudukan -> SK04 hitam putih bersih -> ukur semula.
 Standard Lettering v1.2. Versi 1, 26 Nov 2026. v1.2 (27 Nov 2026, Belajar SK, ubahan had_ikut_skala): had bintik ukur ikut
 skala matriks (luas x had asal), supaya hiasan kecil (sinar K9) tidak masuk / keluar kotak selepas SK02 dan SK03 tidak tersasar.
 
@@ -22,13 +22,26 @@ import SK01_condong
 import SK02_ruang_tepi
 import SK03_kedudukan
 import SK04_hitam_putih
+import SK16_lengkung
+import SK14_tirus
 
-VERSI = "5b v1.6 (29 Nov 2026)"  # v1.4 hab (ukur_semula + had_ikut_skala) + SK01 v1.1: kad tiada condong dengan sudut rujukan terukur diluruskan
+VERSI = "5b v1.10 (1 Dis 2026)"  # v1.10: gabungan cawangan: SK01 v1.3 (sudut rujukan "tidak pasti" tidak diputar; dahulu "v1.7" sesi ecstatic-mayer) + SK16 lengkung baris pertama (dahulu SK16, "v1.7" sesi serene-carson) + SK14 tirus baris pertama (v1.8) + SK02 v1.2 tepi_utama (v1.9). v1.4 hab (ukur_semula + had_ikut_skala) + SK01 v1.1: kad tiada condong dengan sudut rujukan terukur diluruskan
 MIN = 0.0005  # had bintik SK05 (bahagian kanvas) pada imej asal
 
 
 def betulkan(rgb, ruj, had=asas.HAD):
+    # v1.7 (1 Dis 2026, keputusan pengguna): SK16 melenturkan baris pertama dahulu, bila kad ada rujukan lengkung.
+    # v1.8 (1 Dis 2026): SK14 tirus baris pertama dahulu (sebelum lenturan), bila kad ada rujukan tirus.
+    t13 = t14 = None
+    if ruj.get("tirus_baris1_pct") is not None:
+        rgb, t14 = SK14_tirus.tirus(rgb, ruj["tirus_baris1_pct"])
+    if ruj.get("lengkung_baris1_pct") is not None:
+        rgb, t13 = SK16_lengkung.lentur(rgb, ruj["lengkung_baris1_pct"])
     sebelum, M, tindakan, semasa = asas.ukur(rgb), np.eye(3), {}, rgb
+    if t14:
+        tindakan["SK14"] = t14
+    if t13:
+        tindakan["SK16"] = t13
     luas = 1.0  # v1.2 (ubahan had_ikut_skala): had bintik ikut skala, supaya hiasan kecil tidak masuk / keluar kotak
     for sk in (SK01_condong, SK02_ruang_tepi, SK03_kedudukan):
         m, cat = sk.matriks(asas.ukur(semasa, MIN * luas), ruj, had)
@@ -62,7 +75,7 @@ def betulkan(rgb, ruj, had=asas.HAD):
         gagal.append("dakwat menyentuh tepi kanvas (huruf mungkin terpotong)")
     if abs(SK02_ruang_tepi.beza_tepi(selepas, ruj)[0]) > had["tepi"]:
         gagal.append(f"ruang tepi masih di luar had: beza {SK02_ruang_tepi.beza_tepi(selepas, ruj)[0]} mata")
-    if ruj["condong_darjah"] is not None:
+    if ruj["condong_darjah"] is not None and not SK01_condong.tidak_pasti(ruj):
         sasaran, h = ((ruj["condong_darjah"], had["condong"]) if (ruj["kad_condong"] or ruj.get("jenis_condong") == "ricih (skew)")
                       else (0.0, SK01_condong.HAD_LURUS))
         if abs(selepas["condong_darjah"] - sasaran) > h:

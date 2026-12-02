@@ -1,0 +1,31 @@
+{
+ "versi": "sekatan v1.0 (1 Dis 2026)",
+ "gambar": "IMG_5775",
+ "kad": "K55",
+ "terima": {
+  "BYG": {
+   "tarikh": "2026-12-01 14:25",
+   "sebab": "Pengguna 1 Dis 2026: ya, terima jana hitam putih tanpa bayang dan dua warna; ditambah skrip kemudian (SK08, SK07)",
+   "nama": "bayang (dalam huruf atau di bawah)",
+   "status": "moss: luar skop; ernie: luar skop; klein3: luar skop"
+  },
+  "W2": {
+   "tarikh": "2026-12-01 14:25",
+   "sebab": "Pengguna 1 Dis 2026: ya, terima jana hitam putih tanpa bayang dan dua warna; ditambah skrip kemudian (SK08, SK07)",
+   "nama": "dua warna dakwat atau lebih (peranan warna)",
+   "status": "moss: luar skop; ernie: luar skop; klein3: luar skop"
+  },
+  "X1": {
+   "tarikh": "2026-12-01 14:25",
+   "sebab": "Pengguna 1 Dis 2026: ya, terima tanpa hujung label serong",
+   "nama": "hujung label dipotong serong (bukan segi empat tepat)",
+   "status": "tiada kod kamus: tiada frasa prompt dan tiada skrip"
+  },
+  "RBL": {
+   "tarikh": "2026-12-01 14:30",
+   "sebab": "Pengguna 1 Dis 2026: ya, tukar frasa label kepada reben melengkung DAN UJI (frasa belum teruji; batch seterusnya = ujian frasa ini, bukan terima tanpa ciri)",
+   "nama": "reben / label melengkung",
+   "status": "moss: belum; ernie: belum; klein3: belum"
+  }
+ }
+}

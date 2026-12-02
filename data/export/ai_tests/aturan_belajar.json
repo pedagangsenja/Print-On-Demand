@@ -10,11 +10,11 @@
   "lulus_semasa": 5,
   "pct_semasa": 83,
   "suka": 0,
-  "tolak": 3,
+  "tolak": 0,
   "cacat_berulang": "-",
-  "tindakan": "3 imej ditolak pengguna; sebab yang sama pada 2 design model ini masuk ke aturan (kitaran QC butir 9)",
+  "tindakan": "Tiada tindakan: tiada cacat berulang pada aturan semasa",
   "ubahan_dicuba": 17,
-  "tarikh": "2026-12-01"
+  "tarikh": "2026-12-02"
  },
  {
   "model": "zturbo",
@@ -27,11 +27,11 @@
   "lulus_semasa": 5,
   "pct_semasa": 83,
   "suka": 0,
-  "tolak": 3,
+  "tolak": 0,
   "cacat_berulang": "Cacat lain (tiada kelas) (2 imej, 1 design)",
-  "tindakan": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC | 3 imej ditolak pengguna; sebab yang sama pada 2 design model ini masuk ke aturan (kitaran QC butir 9)",
+  "tindakan": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC",
   "ubahan_dicuba": 25,
-  "tarikh": "2026-12-01"
+  "tarikh": "2026-12-02"
  },
  {
   "model": "ernie",
@@ -39,16 +39,16 @@
   "bahagian": "3.6",
   "rev": "r3",
   "status": "diuji: K3H, CPU, 3 seed; r2 ketebalan huruf (sleepy-edison, K7M + K8G) + hiasan_tepat (lucid-galileo, K14X) = r3; gabungan belum diuji bersama",
-  "imej": 264,
-  "imej_semasa": 68,
-  "lulus_semasa": 56,
-  "pct_semasa": 82,
+  "imej": 270,
+  "imej_semasa": 74,
+  "lulus_semasa": 62,
+  "pct_semasa": 84,
   "suka": 0,
-  "tolak": 2,
-  "cacat_berulang": "Cacat lain (tiada kelas) (59 imej, 20 design); Hiasan yang tidak diminta (10 imej, 5 design); Bilangan baris salah (baris dipisah) (8 imej, 6 design); Teks rawak, label atau tanda baca tambahan (10 imej, 6 design); Bentuk huruf atau saiz label lain daripada kad (5 imej, 3 design); Hiasan di tempat salah (3 imej, 1 design)",
-  "tindakan": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC | 2 imej ditolak pengguna; sebab yang sama pada 2 design model ini masuk ke aturan (kitaran QC butir 9)",
+  "tolak": 0,
+  "cacat_berulang": "Cacat lain (tiada kelas) (65 imej, 21 design); Hiasan yang tidak diminta (10 imej, 5 design); Bilangan baris salah (baris dipisah) (9 imej, 7 design); Teks rawak, label atau tanda baca tambahan (10 imej, 6 design); Bentuk huruf atau saiz label lain daripada kad (5 imej, 3 design); Hiasan di tempat salah (3 imej, 1 design)",
+  "tindakan": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC",
   "ubahan_dicuba": 23,
-  "tarikh": "2026-12-01"
+  "tarikh": "2026-12-02"
  },
  {
   "model": "moss",
@@ -56,16 +56,16 @@
   "bahagian": "3.7",
   "rev": "r1",
   "status": "diuji: K3H, CPU, 3 seed",
-  "imej": 218,
-  "imej_semasa": 158,
-  "lulus_semasa": 137,
-  "pct_semasa": 87,
+  "imej": 224,
+  "imej_semasa": 164,
+  "lulus_semasa": 147,
+  "pct_semasa": 90,
   "suka": 0,
-  "tolak": 6,
-  "cacat_berulang": "Cacat lain (tiada kelas) (65 imej, 22 design); Ditolak pengguna tanpa sebab (6 imej, 2 design); Perkataan salah eja, rosak, atau huruf besar / kecil salah (6 imej, 2 design); Teks rawak, label atau tanda baca tambahan (3 imej, 1 design); Bentuk huruf atau saiz label lain daripada kad (16 imej, 8 design); Hiasan yang tidak diminta (10 imej, 3 design); Bilangan baris salah (baris dipisah) (5 imej, 2 design); Hiasan di tempat salah (5 imej, 2 design)",
-  "tindakan": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC | 6 imej ditolak pengguna; sebab yang sama pada 2 design model ini masuk ke aturan (kitaran QC butir 9)",
+  "tolak": 0,
+  "cacat_berulang": "Cacat lain (tiada kelas) (71 imej, 23 design); Perkataan salah eja, rosak, atau huruf besar / kecil salah (6 imej, 2 design); Teks rawak, label atau tanda baca tambahan (3 imej, 1 design); Bentuk huruf atau saiz label lain daripada kad (17 imej, 9 design); Hiasan yang tidak diminta (10 imej, 3 design); Bilangan baris salah (baris dipisah) (5 imej, 2 design); Hiasan di tempat salah (5 imej, 2 design)",
+  "tindakan": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC",
   "ubahan_dicuba": 7,
-  "tarikh": "2026-12-01"
+  "tarikh": "2026-12-02"
  },
  {
   "model": "klein3",
@@ -73,16 +73,16 @@
   "bahagian": "3.8",
   "rev": "r2",
   "status": "lulus kelayakan: 9/9 lawan rangka am 6/9, CPU; lesen diterima 27 Nov 2026; r2 hiasan_kedudukan menang K14X",
-  "imej": 182,
-  "imej_semasa": 56,
-  "lulus_semasa": 51,
-  "pct_semasa": 91,
+  "imej": 188,
+  "imej_semasa": 62,
+  "lulus_semasa": 57,
+  "pct_semasa": 92,
   "suka": 0,
   "tolak": 0,
-  "cacat_berulang": "Cacat lain (tiada kelas) (53 imej, 18 design); Bilangan baris salah (baris dipisah) (2 imej, 1 design); Teks rawak, label atau tanda baca tambahan (2 imej, 1 design); Hiasan yang tidak diminta (5 imej, 5 design); Hiasan di tempat salah (3 imej, 1 design)",
+  "cacat_berulang": "Cacat lain (tiada kelas) (59 imej, 19 design); Bilangan baris salah (baris dipisah) (2 imej, 1 design); Teks rawak, label atau tanda baca tambahan (2 imej, 1 design); Hiasan yang tidak diminta (6 imej, 5 design); Hiasan di tempat salah (3 imej, 1 design)",
   "tindakan": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC",
   "ubahan_dicuba": 8,
-  "tarikh": "2026-12-01"
+  "tarikh": "2026-12-02"
  },
  {
   "model": "qwen",
@@ -99,7 +99,7 @@
   "cacat_berulang": "-",
   "tindakan": "Belum diuji: ujian kelayakan (rangka am lawan aturan r0; kad sama; seed 42, 7, 123; perlu izin jana)",
   "ubahan_dicuba": 0,
-  "tarikh": "2026-12-01"
+  "tarikh": "2026-12-02"
  },
  {
   "model": "glm",
@@ -116,6 +116,6 @@
   "cacat_berulang": "-",
   "tindakan": "Belum diuji: ujian kelayakan (rangka am lawan aturan r0; kad sama; seed 42, 7, 123; perlu izin jana)",
   "ubahan_dicuba": 0,
-  "tarikh": "2026-12-01"
+  "tarikh": "2026-12-02"
  }
 ]

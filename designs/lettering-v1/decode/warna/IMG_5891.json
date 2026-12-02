@@ -1,0 +1,86 @@
+{
+ "skrip": "SK17",
+ "versi": "SK17 v1.0 (1 Dis 2026)",
+ "gambar": "IMG_5891.jpeg",
+ "polariti": "latar gelap",
+ "warna_kemasan": {
+  "latar": [
+   "hitam",
+   "#010101",
+   "black"
+  ],
+  "dakwat": [
+   [
+    "putih",
+    "#e9e8e8",
+    "white"
+   ]
+  ]
+ },
+ "peta_kemasan": {
+  "utama": 0,
+  "penyambung": 0,
+  "hiasan": 0,
+  "sokongan": 0
+ },
+ "peranan_berbilang_warna": {},
+ "kata": [
+  {
+   "teks": "THIS",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#e9e8e8",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  },
+  {
+   "teks": "IS",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#e9e8e8",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  },
+  {
+   "teks": "WHAT",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#e9e8e8",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  },
+  {
+   "teks": "FOCUS",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#e9e8e8",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  },
+  {
+   "teks": "LOOKS",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#e9e8e8",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  },
+  {
+   "teks": "LIKE.",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#e9e8e8",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  },
+  {
+   "teks": "ABOVE AVERAGE CLUB",
+   "peranan": "penyambung",
+   "dakwat": 0,
+   "hex": "#e9e8e8",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  }
+ ],
+ "amaran": []
+}

@@ -1,0 +1,214 @@
+{
+ "versi": "enjin v1.3-e1",
+ "batch": "v13-k59",
+ "kod": "K59y",
+ "ayat": "Work Hard Stay Humble",
+ "rujukan": "IMG_5884",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "ernie",
+   "imej": "K59y_s42.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "10 / 12",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "licin",
+     "sedikit kasar"
+    ],
+    [
+     "saiz_sokongan",
+     "lebih tinggi",
+     "lebih kecil"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "licin",
+    "ke": "sedikit kasar",
+    "frasa_sasaran": "slightly rough hand-drawn edges"
+   },
+   "skor_maklumat": 82.0
+  },
+  {
+   "model": "ernie",
+   "imej": "K59y_s7.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "10 / 12",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "licin",
+     "sedikit kasar"
+    ],
+    [
+     "saiz_sokongan",
+     "sama besar",
+     "lebih kecil"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "licin",
+    "ke": "sedikit kasar",
+    "frasa_sasaran": "slightly rough hand-drawn edges"
+   },
+   "skor_maklumat": 82.9
+  },
+  {
+   "model": "klein3",
+   "imej": "K59y_s42.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "9 / 12",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "licin",
+     "sedikit kasar"
+    ],
+    [
+     "hubungan_baris",
+     "terpisah",
+     "rapat"
+    ],
+    [
+     "saiz_sokongan",
+     "sama besar",
+     "lebih kecil"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "licin",
+    "ke": "sedikit kasar",
+    "frasa_sasaran": "slightly rough hand-drawn edges"
+   },
+   "skor_maklumat": 77.8
+  },
+  {
+   "model": "klein3",
+   "imej": "K59y_s7.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "9 / 12",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "licin",
+     "sedikit kasar"
+    ],
+    [
+     "hubungan_baris",
+     "terpisah",
+     "rapat"
+    ],
+    [
+     "saiz_sokongan",
+     "sama besar",
+     "lebih kecil"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "licin",
+    "ke": "sedikit kasar",
+    "frasa_sasaran": "slightly rough hand-drawn edges"
+   },
+   "skor_maklumat": 80.2
+  },
+  {
+   "model": "moss",
+   "imej": "K59y_s42.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "11 / 12",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "licin",
+     "sedikit kasar"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "licin",
+    "ke": "sedikit kasar",
+    "frasa_sasaran": "slightly rough hand-drawn edges"
+   },
+   "skor_maklumat": 72.0
+  },
+  {
+   "model": "moss",
+   "imej": "K59y_s7.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 5",
+   "ciri_semua": "11 / 12",
+   "ciri_gagal": [
+    [
+     "tepi_strok",
+     "licin",
+     "sedikit kasar"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tepi_strok",
+    "teras": true,
+    "dari": "licin",
+    "ke": "sedikit kasar",
+    "frasa_sasaran": "slightly rough hand-drawn edges"
+   },
+   "skor_maklumat": 72.4
+  }
+ ]
+}

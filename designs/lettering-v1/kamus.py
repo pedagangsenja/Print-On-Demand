@@ -11,7 +11,10 @@ Kini mata MEMILIH kod daripada kamus ini. Setiap kod ada:
               "anggaran" masuk prompt sebagai frasa yang LEBIH UMUM (ciri khususnya tidak disebut);
               "skrip"    dibuat skrip pembetulan 5b selepas jana (bukan diminta dalam prompt);
               "belum"    belum ada laluan (tiada frasa teruji dan tiada skrip);
-              "luar"     di luar skop Design v1.3 (hitam putih, lettering sahaja): ikon, warna, bayang, tekstur cetak
+              "tekstur"  v1.1 (1 Dis 2026): TIDAK masuk prompt; direkod sebagai resipi tekstur dalam kad (jenis = kod ini,
+                         kekuatan dan tempat = SK13) dan dipasang selepas jana oleh SK06 (langkah 6 / Cetak v1)
+              "kemasan"  dibuat skrip langkah 6 daripada resipi kad: warna (SK17 + SK07), bayang dalam strok (SK08)
+              "luar"     di luar skop Design v1.3 (hitam putih, lettering sahaja): ikon, warna, bayang
   cari    = corak (regex) frasa itu dalam kad; dipakai untuk (a) menyemak ciri itu SAMPAI ke draf kad, dan
             (b) mengumpul bukti: imej QC bagi kad yang mengandungi frasa itu, lulus / jumlah bagi setiap model.
 Bukti = "imej yang kadnya mengandungi frasa itu lulus QC A": ia BUKAN ujian khusus ciri itu. Bukti lemah.
@@ -28,7 +31,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSI = "kamus v1.3"  # v1.3 (1 Dis 2026, IMG_5846, keputusan pengguna): LN, LK, LKB, BTG ada frasa (laluan prompt, belum diuji); hiasan pada "sekeliling" / "bawah utama" diterbitkan; ayat hiasan jamak dibaiki. v1.2 (1 Dis 2026, keputusan pengguna AI + skrip): STN, SMB, TTS laluan skrip SK15 (langkah 6). v1.1 (1 Dis 2026, keputusan pengguna): + STN stensil, SMB tepi semburan, TTS titisan cat (IMG_5891)
+VERSI = "kamus v1.6"  # v1.6 (2 Dis 2026, gabung cawangan laughing-einstein ke induk, keputusan pengguna): LN, LK, LKB, BTG laluan prompt (IMG_5846 / K62, QC mata v13-k62b); TSB kekal nama G (dahulu SMB di laughing-einstein). v1.5 (1 Dis 2026, keputusan pengguna): W2, LCR, BYG laluan "kemasan" (SK17 + SK07 + SK08, langkah 6), bukan luar skop. v1.4 (1 Dis 2026): + 15 kod daripada ujian liputan (LGK, SLK, TGK, RBA, PNL, BKS, KBL, PTK, JLR, GTK, EKB, TKC, LCR, FTO; lihat decode/liputan/). v1.3: v1.3 (1 Dis 2026, gabungan cawangan): laluan "tekstur" (KSR + 5 kod tekstur -> SK13 + SK06; dahulu "v1.1" sesi cuba-buat-guna) + STN, TSB, TTS laluan skrip SK15 (dahulu "v1.1 / v1.2" sesi charming-pascal). TSB = tepi semburan (dahulu SMB dalam sesi charming-pascal; SMB kekal = bintik semburan halus, tekstur). LK prompt + SK16, TR skrip SK14
 MODEL = ("moss", "ernie", "klein3", "zturbo", "klein4b")
 
 # (kumpulan, kod, nama, frasa, laluan, cari, kelas SK11 / catatan)
@@ -41,8 +44,13 @@ _E = [
     ("susunan", "IA", "ikon di atas, teks di bawah", None, "luar", None, "ikon di luar skop"),
     ("susunan", "LN", "lencana / perisai / bulatan", "a round badge", "prompt", r"round badge",
      "v1.3 (1 Dis 2026, IMG_5846): baris pertama / akhir ikut bulatan = frasa LK / LKB setiap baris (SK11 lengkung_baris); perisai belum; QC mata v13-k62b: bentuk bulat MOSS 2 / 2, klein3 2 / 2, ERNIE lukis bulatan bergaris (rujukan tiada garis)"),
+    # v1.4 (1 Dis 2026, ujian liputan 39 gambar upload): kod baharu supaya decode boleh MENCATAT ciri ini; laluan belum dibina.
+    ("susunan", "LGK", "teks mengikut bulatan (melingkar di atas dan di bawah)", "text set on a circular path around the center", "belum", r"circular path", "v1.4: IMG_5846"),
+    ("susunan", "SLK", "baris saling mengisi: huruf diherot / dibesarkan mengisi satu bentuk padat (interlock, warp)", "words interlock tightly, letters stretched and squeezed to fill one compact shape", "belum", r"interlock", "v1.4: IMG_5739, IMG_5745, IMG_5762, IMG_5727"),
     # ---- jenis huruf (kelas = teks yang difahami SK11._nama)
     ("huruf", "SP", "sans pekat / padat", "heavy sans-serif capitals", "prompt", r"sans-serif", "sans pekat"),
+    ("huruf", "SPS", "sans pekat sempit (condensed, cth. poster blok sama lebar)", "heavy condensed sans-serif capitals", "anggaran",
+     r"condensed[^\"]{0,20}sans-serif", "sans pekat sempit"),   # v1.1 (1 Dis 2026, K57: 'condensed' hilang dengan SP)
     ("huruf", "SL", "sans lebar", "wide sans-serif capitals", "anggaran", r"sans-serif", "sans lebar"),
     ("huruf", "SB", "sans bulat", "rounded bold sans-serif capitals", "anggaran", r"sans-serif", "sans bulat"),
     ("huruf", "sn", "sans kecil (kata sambung)", "small sans-serif capitals", "prompt", r"small[^\"]{0,40}sans-serif|smaller[^\"]{0,40}sans-serif", "sans kecil"),
@@ -66,13 +74,14 @@ _E = [
     ("rawatan", "NKT", "naik ke kanan (ricih atau putar tidak pasti: skrip)", None, "skrip", None, "ikut jenis condong blok"),
     ("rawatan", "TRN", "turun ke kanan", None, "belum", None, None),
     ("rawatan", "LK", "melengkung ke atas", "bent into an arch along the top of an invisible circle", "prompt", r"arch",
-     "v1.3 (1 Dis 2026): diukur SK09 v1.7 (cara bulatan); lengkung lembut = 'arched gently upward' (SK11); QC mata v13-k62b: lengkung muncul MOSS 2 / 2, klein3 2 / 2, ERNIE 0 / 2 (bukti lemah)"),
+     "v1.3 (1 Dis 2026): diukur SK09 v1.7 (cara bulatan); lengkung lembut = 'arched gently upward' (SK11); QC mata v13-k62b: lengkung muncul MOSS 2 / 2, klein3 2 / 2, ERNIE 0 / 2 (bukti lemah); dahulu (G) teruji 30 Nov 2026 v13-k55r-lk: 'arched gently upward' muncul 9/9, baki skrip 5b SK16 bila kad ada rujukan.lengkung_baris1_pct"),
     ("rawatan", "LKB", "melengkung ke bawah", "bent into a smile-shaped curve along the bottom of an invisible circle", "prompt",
      r"curved (gently )?downward|smile-shaped", "v1.3 (1 Dis 2026): diukur SK09 v1.7 (cara bulatan); lengkung lembut = 'curved gently downward' (SK11); QC mata v13-k62b: lengkung muncul MOSS 2 / 2, klein3 2 / 2, ERNIE 0 / 2 (bukti lemah)"),
-    ("rawatan", "TR", "huruf mengecil / membesar ke kanan (tirus)", "letters getting smaller toward the right", "belum", r"getting (smaller|larger)", "diukur SK09 v1.6; belum ada frasa teruji atau skrip"),
+    ("rawatan", "TR", "huruf mengecil / membesar ke kanan (tirus)", "letters getting smaller toward the right", "skrip", r"getting (smaller|larger)", "diukur SK09; frasa diuji 30 Nov 2026 v13-k55r-lk: ERNIE tirus -10 hingga -26 (tanpa frasa kira-kira 0), MOSS / Klein3 tiada kesan; skrip 5b SK14 (1 Dis 2026) bila kad ada rujukan.tirus_baris1_pct"),
     ("rawatan", "TS", "garis dasar tidak sekata (melantun)", "bouncy uneven baseline", "prompt", r"bouncy|uneven baseline", None),
     ("rawatan", "IT", "huruf italik (condong ke kanan)", "leaning to the right", "prompt", r"leaning|slanted|italic", None),
     ("rawatan", "STN", "huruf stensil (celah jambatan memecah huruf)", "stencil-cut capitals with thin gaps (bridges) splitting each letter", "skrip", r"stencil", "v1.1: IMG_5891; frasa 'stencil' tidak muncul pada K58v 0/9 (MOSS, ERNIE, Klein3); dibuat SK15 v1.0 (langkah 6)"),
+    ("rawatan", "TGK", "kata diputar menegak (dibaca ke atas)", "rotated vertically, reading upward", "belum", r"rotated vertically", "v1.4: IMG_5739"),
     # ---- bekas (kata di dalam bentuk)
     ("bekas", "LBL", "label pejal segi empat kecil", "small solid white rectangular label", "prompt", r"rectangular label", "label"),
     ("bekas", "KTK", "kotak pejal", "solid white rectangular box", "prompt", r"solid white (rectangular )?box|full-width solid white box", "box"),
@@ -81,6 +90,10 @@ _E = [
     ("bekas", "RBL", "reben / label melengkung", "curved white banner", "belum", r"curved (white )?banner", "banner"),
     ("bekas", "KTG", "kotak garis luar", "thin outlined box", "belum", r"outlined box", "box"),
     ("bekas", "PIL", "pil (hujung bulat)", "solid white pill-shaped label", "belum", r"pill", "label"),
+    ("bekas", "RBA", "reben / kotak berbentuk anak panah atau bucu serong", "arrow-shaped solid banner", "belum", r"arrow-shaped", "v1.4: IMG_5755, IMG_5786"),
+    ("bekas", "PNL", "panel pejal di belakang SELURUH blok", "the whole block sits on one solid rectangular panel", "belum", r"rectangular panel", "v1.4: IMG_5793"),
+    ("bekas", "BKS", "bingkai garis tebal mengelilingi blok (penuh atau separa)", "a thick line frame around the block", "belum", r"line frame", "v1.4: IMG_5743"),
+    ("bekas", "KBL", "kontur tebal mengelilingi seluruh blok (gaya pelekat)", "one thick outline wrapping the whole lettering block like a sticker", "belum", r"like a sticker", "v1.4: IMG_5745"),
     # ---- hiasan
     ("hiasan", "PRC", "garis percikan / kilau pendek di sisi", "three short white sparkle strokes", "prompt", r"sparkle strokes|burst strokes", "sisi"),
     ("hiasan", "SNR", "sinar / sunburst", "a fan of short white sunburst rays", "prompt", r"sunburst", "atas"),
@@ -94,21 +107,38 @@ _E = [
     ("hiasan", "CVR", "chevron / anak panah", "small white chevrons", "belum", r"chevron", "sisi"),
     ("hiasan", "FLR", "flourish berhias", "a symmetrical Victorian flourish ornament", "prompt", r"flourish", "atas"),
     ("hiasan", "TTS", "titisan cat menitis di bawah huruf", "small paint drips running down from the bottom of some letters", "skrip", r"drips?", "bawah; dibuat SK15 v1.0 (langkah 6) kerana prompt gagal 18/18"),
+    ("hiasan", "PTK", "tanda petik besar", "two oversized quotation marks", "belum", r"quotation marks", "v1.4: IMG_5755"),
+    ("hiasan", "JLR", "jalur serong (hazard)", "short diagonal hazard stripes", "belum", r"hazard stripes", "v1.4: IMG_5789"),
+    ("hiasan", "GTK", "grid titik (halftone)", "a small grid of dots", "belum", r"grid of dots", "v1.4: IMG_5786"),
+    ("hiasan", "EKB", "garis / ekor belon ucapan", "a speech-bubble tail line", "belum", r"speech-bubble", "v1.4: IMG_5789"),
+    ("hiasan", "TKC", "teks kecil tambahan berbilang baris (tagline / perenggan)", "a small tagline in plain capitals", "belum", r"tagline", "v1.4: IMG_5786, IMG_5727, IMG_5751"),
     # ---- ikon
     ("ikon", "IKN", "ikon / ilustrasi", None, "luar", None, "Design v1.3 lettering sahaja"),
     ("ikon", "IGH", "ikon mengganti huruf atau titik huruf", None, "luar", None, "Design v1.3 lettering sahaja"),
     # ---- kesan dan warna
     ("kesan", "RATA", "rata (tiada kesan)", "flat fills", "prompt", r"flat|clean", None),
     ("kesan", "TPK", "tepi huruf kasar (berus kering)", "rough dry-brush edges", "prompt", r"rough|dry[- ]brush", "ikut ukuran tepi strok SK09"),
-    ("kesan", "KSR", "tekstur kasar / grunge dalam huruf", None, "luar", None, "tekstur: workflow Cetak v1 (SK06)"),
-    ("kesan", "SMB", "tepi semburan cat lembut kabur + kabus overspray (BUKAN tepi kasar berus)", "soft fuzzy spray-paint edges with a fine overspray mist around the letters", "skrip", r"spray", "v1.1: IMG_5891; SK09 tepi_strok membaca tepi ini sebagai 'kasar' (frasa salah 'rough textured edges'); dibuat SK15 v1.0 (langkah 6)"),
-    ("kesan", "BYG", "bayang (dalam huruf atau di bawah)", None, "luar", None, "bayang: workflow Warna v1 (SK08)"),
+    ("kesan", "KSR", "tekstur grunge (bintik kasar berkelompok dalam huruf / kotak)", None, "tekstur", None, "SK13 ukur, SK06 pasang"),
+    ("kesan", "SMB", "semburan / bintik halus (spray)", None, "tekstur", None, "SK13 ukur, SK06 pasang"),
+    ("kesan", "CLR", "calar (garis halus) + bintik lusuh", None, "tekstur", None, "SK13 ukur, SK06 pasang"),
+    ("kesan", "LSH", "cetakan lusuh (worn print, tompok besar pudar)", None, "tekstur", None, "SK13 ukur, SK06 pasang"),
+    ("kesan", "KPR", "kapur (chalk)", None, "tekstur", None, "SK13 ukur, SK06 pasang"),
+    ("kesan", "BTR", "butir halus (grain)", None, "tekstur", None, "SK13 ukur, SK06 pasang"),
+    ("kesan", "TSB", "tepi semburan cat lembut kabur + kabus overspray (BUKAN tepi kasar berus)", "soft fuzzy spray-paint edges with a fine overspray mist around the letters", "skrip", r"spray", "v1.1: IMG_5891; SK09 tepi_strok membaca tepi ini sebagai 'kasar' (frasa salah 'rough textured edges'); dibuat SK15 v1.0 (langkah 6)"),
+    ("kesan", "BYG", "bayang (dalam huruf atau di bawah)", None, "kemasan", None, "SK08 --ukur pada gambar upload; hanya bayang DALAM strok (dua tona); bayang jatuh / lembut belum"),
     ("kesan", "GRD", "gradien warna dalam huruf", None, "luar", None, "warna: workflow Warna v1"),
     ("kesan", "LTR", "latar bertekstur / bergambar", None, "luar", None, "v1.3 latar hitam rata"),
+    ("kesan", "LCR", "latar cerah, dakwat gelap (polariti songsang)", None, "kemasan", None, "AI jana putih atas hitam; SK07 menukar latar dan dakwat ikut resipi warna SK17 (langkah 6)"),
+    ("kesan", "FTO", "gambar ialah FOTO poster (bingkai, meja, perspektif), bukan fail rata", None, "luar", None, "v1.4: potong dahulu sebelum decode; ukuran tekstur dan tepi tidak boleh dipercayai. IMG_5727, IMG_5764"),
     ("warna", "W1", "satu warna dakwat", None, "prompt", r".", "v1.3 hitam putih"),
-    ("warna", "W2", "dua warna dakwat atau lebih (peranan warna)", None, "luar", None, "warna: workflow Warna v1 (SK07)"),
+    ("warna", "W2", "dua warna dakwat atau lebih (peranan warna)", None, "kemasan", None, "SK17 ukur warna setiap peranan, SK07 warnakan selepas jana (langkah 6)"),
 ]
 KAMUS = {(g, k): dict(kumpulan=g, kod=k, nama=n, frasa=f, laluan=l, cari=c, catatan=x) for g, k, n, f, l, c, x in _E}
+# v1.1: kod tekstur -> (jenis tekstur SK06, kata untuk medan 'tekstur' kad yang dibaca SK06.tekstur_kad)
+TEKSTUR = {"KSR": ("grunge", "grunge"), "SMB": ("semburan", "bintik semburan"), "CLR": ("calar", "calar"),
+           "LSH": ("worn", "lusuh"), "KPR": ("chalk", "kapur"), "BTR": ("grain", "butir")}
+for _k, (_j, _t) in TEKSTUR.items():
+    KAMUS[("kesan", _k)].update(sk06=_j, kad=_t)
 KUMPULAN = ("susunan", "huruf", "rawatan", "bekas", "hiasan", "ikon", "kesan", "warna")
 
 
@@ -267,6 +297,10 @@ def _tahap(e, model, sampai):
         return "luar skop", e["catatan"] or ""
     if e["laluan"] == "skrip":
         return "skrip 5b", e["catatan"] or ""
+    if e["laluan"] == "kemasan":
+        return "skrip langkah 6", e["catatan"] or ""
+    if e["laluan"] == "tekstur":
+        return "skrip SK06", "resipi tekstur dalam kad (SK13), dipasang selepas jana (SK06)"
     if e["laluan"] == "belum":
         return "belum", e["catatan"] or "tiada frasa teruji"
     if sampai is False:
@@ -326,7 +360,7 @@ def tiru(rekod, draf, model=("moss", "ernie", "klein3")):
         st = {m: _tahap(e, m, sampai) for m in model}
         baris.append(dict(kumpulan=kump, kod=kod, nama=e["nama"], pada=di, laluan=e["laluan"], sampai_draf=sampai,
                           status={m: s[0] for m, s in st.items()}, bukti={m: s[1] for m, s in st.items()}))
-    BOLEH = ("teruji", "teruji (sedikit)", "skrip 5b")
+    BOLEH = ("teruji", "teruji (sedikit)", "skrip 5b", "skrip SK06", "skrip langkah 6")
     ringkas = {m: dict(boleh=sum(b["status"][m] in BOLEH for b in baris),
                        anggaran=sum(b["status"][m].startswith("anggaran") for b in baris),
                        tidak=sum(b["status"][m] not in BOLEH and not b["status"][m].startswith("anggaran") for b in baris),

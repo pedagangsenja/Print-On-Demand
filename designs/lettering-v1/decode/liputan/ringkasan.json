@@ -1,0 +1,479 @@
+{
+ "versi": "liputan v1.0 (1 Dis 2026)",
+ "kamus": "kamus v1.5",
+ "gambar": 33,
+ "borang_penuh": 16,
+ "kod_kasar": 17,
+ "semua_kod_ada_laluan": 12,
+ "hanya_tinggal_warna_bayang_polariti": 12,
+ "item": 283,
+ "item_boleh": 221,
+ "kerja": [
+  {
+   "kod": "kesan:LTR",
+   "nama": "latar bertekstur / bergambar",
+   "laluan": "luar",
+   "gambar": 11
+  },
+  {
+   "kod": "susunan:SLK",
+   "nama": "baris saling mengisi: huruf diherot / dibesarkan mengisi satu bentuk padat (interlock, warp)",
+   "laluan": "belum",
+   "gambar": 5
+  },
+  {
+   "kod": "hiasan:TTK",
+   "nama": "titik / bintik",
+   "laluan": "belum",
+   "gambar": 5
+  },
+  {
+   "kod": "bekas:RBL",
+   "nama": "reben / label melengkung",
+   "laluan": "belum",
+   "gambar": 4
+  },
+  {
+   "kod": "hiasan:TKC",
+   "nama": "teks kecil tambahan berbilang baris (tagline / perenggan)",
+   "laluan": "belum",
+   "gambar": 4
+  },
+  {
+   "kod": "hiasan:CVR",
+   "nama": "chevron / anak panah",
+   "laluan": "belum",
+   "gambar": 4
+  },
+  {
+   "kod": "hiasan:BTG",
+   "nama": "bintang kecil",
+   "laluan": "belum",
+   "gambar": 4
+  },
+  {
+   "kod": "rawatan:LKB",
+   "nama": "melengkung ke bawah",
+   "laluan": "belum",
+   "gambar": 3
+  },
+  {
+   "kod": "ikon:IKN",
+   "nama": "ikon / ilustrasi",
+   "laluan": "luar",
+   "gambar": 3
+  },
+  {
+   "kod": "kesan:FTO",
+   "nama": "gambar ialah FOTO poster (bingkai, meja, perspektif), bukan fail rata",
+   "laluan": "luar",
+   "gambar": 2
+  },
+  {
+   "kod": "bekas:RBA",
+   "nama": "reben / kotak berbentuk anak panah atau bucu serong",
+   "laluan": "belum",
+   "gambar": 2
+  },
+  {
+   "kod": "kesan:GRD",
+   "nama": "gradien warna dalam huruf",
+   "laluan": "luar",
+   "gambar": 2
+  },
+  {
+   "kod": "rawatan:TGK",
+   "nama": "kata diputar menegak (dibaca ke atas)",
+   "laluan": "belum",
+   "gambar": 1
+  },
+  {
+   "kod": "bekas:BKS",
+   "nama": "bingkai garis tebal mengelilingi blok (penuh atau separa)",
+   "laluan": "belum",
+   "gambar": 1
+  },
+  {
+   "kod": "bekas:KBL",
+   "nama": "kontur tebal mengelilingi seluruh blok (gaya pelekat)",
+   "laluan": "belum",
+   "gambar": 1
+  },
+  {
+   "kod": "bekas:PIL",
+   "nama": "pil (hujung bulat)",
+   "laluan": "belum",
+   "gambar": 1
+  },
+  {
+   "kod": "hiasan:PTK",
+   "nama": "tanda petik besar",
+   "laluan": "belum",
+   "gambar": 1
+  },
+  {
+   "kod": "tiada_kod:hujung label dipotong serong (bukan segi empat tepat)",
+   "nama": "hujung label dipotong serong (bukan segi empat tepat)",
+   "laluan": "tiada kod",
+   "gambar": 1
+  },
+  {
+   "kod": "hiasan:GTK",
+   "nama": "grid titik (halftone)",
+   "laluan": "belum",
+   "gambar": 1
+  },
+  {
+   "kod": "hiasan:JLR",
+   "nama": "jalur serong (hazard)",
+   "laluan": "belum",
+   "gambar": 1
+  },
+  {
+   "kod": "hiasan:EKB",
+   "nama": "garis / ekor belon ucapan",
+   "laluan": "belum",
+   "gambar": 1
+  },
+  {
+   "kod": "bekas:PNL",
+   "nama": "panel pejal di belakang SELURUH blok",
+   "laluan": "belum",
+   "gambar": 1
+  },
+  {
+   "kod": "huruf:GRL",
+   "nama": "huruf garis luar / garis berkembar / berhias garis dalam",
+   "laluan": "belum",
+   "gambar": 1
+  },
+  {
+   "kod": "ikon:IGH",
+   "nama": "ikon mengganti huruf atau titik huruf",
+   "laluan": "luar",
+   "gambar": 1
+  },
+  {
+   "kod": "susunan:LGK",
+   "nama": "teks mengikut bulatan (melingkar di atas dan di bawah)",
+   "laluan": "belum",
+   "gambar": 1
+  }
+ ],
+ "baris": [
+  {
+   "gambar": "IMG_5727",
+   "sumber": "kasar",
+   "jumlah": 13,
+   "boleh": 5,
+   "tidak": [
+    "susunan:SLK",
+    "rawatan:LKB",
+    "bekas:RBL",
+    "hiasan:TTK",
+    "hiasan:TKC",
+    "ikon:IKN",
+    "kesan:LTR",
+    "kesan:FTO"
+   ]
+  },
+  {
+   "gambar": "IMG_5739",
+   "sumber": "kasar",
+   "jumlah": 8,
+   "boleh": 6,
+   "tidak": [
+    "susunan:SLK",
+    "rawatan:TGK"
+   ]
+  },
+  {
+   "gambar": "IMG_5743",
+   "sumber": "kasar",
+   "jumlah": 9,
+   "boleh": 6,
+   "tidak": [
+    "bekas:BKS",
+    "hiasan:CVR",
+    "kesan:LTR"
+   ]
+  },
+  {
+   "gambar": "IMG_5745",
+   "sumber": "kasar",
+   "jumlah": 9,
+   "boleh": 5,
+   "tidak": [
+    "susunan:SLK",
+    "bekas:KBL",
+    "hiasan:TTK",
+    "kesan:LTR"
+   ]
+  },
+  {
+   "gambar": "IMG_5751",
+   "sumber": "kasar",
+   "jumlah": 15,
+   "boleh": 10,
+   "tidak": [
+    "bekas:PIL",
+    "hiasan:BTG",
+    "hiasan:CVR",
+    "hiasan:TKC",
+    "ikon:IKN"
+   ]
+  },
+  {
+   "gambar": "IMG_5755",
+   "sumber": "kasar",
+   "jumlah": 9,
+   "boleh": 6,
+   "tidak": [
+    "bekas:RBA",
+    "hiasan:PTK",
+    "kesan:LTR"
+   ]
+  },
+  {
+   "gambar": "IMG_5757",
+   "sumber": "borang",
+   "jumlah": 5,
+   "boleh": 5,
+   "tidak": []
+  },
+  {
+   "gambar": "IMG_5761",
+   "sumber": "borang",
+   "jumlah": 11,
+   "boleh": 10,
+   "tidak": [
+    "kesan:LTR"
+   ]
+  },
+  {
+   "gambar": "IMG_5762",
+   "sumber": "kasar",
+   "jumlah": 8,
+   "boleh": 7,
+   "tidak": [
+    "susunan:SLK"
+   ]
+  },
+  {
+   "gambar": "IMG_5764",
+   "sumber": "kasar",
+   "jumlah": 13,
+   "boleh": 5,
+   "tidak": [
+    "susunan:SLK",
+    "rawatan:LKB",
+    "bekas:RBL",
+    "hiasan:TTK",
+    "hiasan:TKC",
+    "ikon:IKN",
+    "kesan:LTR",
+    "kesan:FTO"
+   ]
+  },
+  {
+   "gambar": "IMG_5775",
+   "sumber": "borang",
+   "jumlah": 14,
+   "boleh": 12,
+   "tidak": [
+    "bekas:RBL",
+    "tiada_kod:hujung label dipotong serong (bukan segi empat tepat)"
+   ]
+  },
+  {
+   "gambar": "IMG_5776",
+   "sumber": "borang",
+   "jumlah": 15,
+   "boleh": 12,
+   "tidak": [
+    "hiasan:BTG",
+    "hiasan:TTK",
+    "hiasan:CVR"
+   ]
+  },
+  {
+   "gambar": "IMG_5777",
+   "sumber": "kasar",
+   "jumlah": 5,
+   "boleh": 5,
+   "tidak": []
+  },
+  {
+   "gambar": "IMG_5786",
+   "sumber": "kasar",
+   "jumlah": 15,
+   "boleh": 9,
+   "tidak": [
+    "bekas:RBA",
+    "hiasan:BTG",
+    "hiasan:CVR",
+    "hiasan:GTK",
+    "hiasan:TKC",
+    "kesan:LTR"
+   ]
+  },
+  {
+   "gambar": "IMG_5789",
+   "sumber": "kasar",
+   "jumlah": 9,
+   "boleh": 7,
+   "tidak": [
+    "hiasan:JLR",
+    "hiasan:EKB"
+   ]
+  },
+  {
+   "gambar": "IMG_5791",
+   "sumber": "kasar",
+   "jumlah": 5,
+   "boleh": 5,
+   "tidak": []
+  },
+  {
+   "gambar": "IMG_5792",
+   "sumber": "kasar",
+   "jumlah": 5,
+   "boleh": 5,
+   "tidak": []
+  },
+  {
+   "gambar": "IMG_5793",
+   "sumber": "kasar",
+   "jumlah": 6,
+   "boleh": 4,
+   "tidak": [
+    "bekas:PNL",
+    "kesan:LTR"
+   ]
+  },
+  {
+   "gambar": "IMG_5796",
+   "sumber": "borang",
+   "jumlah": 7,
+   "boleh": 7,
+   "tidak": []
+  },
+  {
+   "gambar": "IMG_5797",
+   "sumber": "borang",
+   "jumlah": 5,
+   "boleh": 5,
+   "tidak": []
+  },
+  {
+   "gambar": "IMG_5804",
+   "sumber": "borang",
+   "jumlah": 5,
+   "boleh": 4,
+   "tidak": [
+    "kesan:LTR"
+   ]
+  },
+  {
+   "gambar": "IMG_5810",
+   "sumber": "borang",
+   "jumlah": 7,
+   "boleh": 7,
+   "tidak": []
+  },
+  {
+   "gambar": "IMG_5817",
+   "sumber": "kasar",
+   "jumlah": 4,
+   "boleh": 4,
+   "tidak": []
+  },
+  {
+   "gambar": "IMG_5819",
+   "sumber": "borang",
+   "jumlah": 8,
+   "boleh": 6,
+   "tidak": [
+    "kesan:GRD",
+    "kesan:LTR"
+   ]
+  },
+  {
+   "gambar": "IMG_5838",
+   "sumber": "borang",
+   "jumlah": 14,
+   "boleh": 11,
+   "tidak": [
+    "huruf:GRL",
+    "bekas:RBL",
+    "rawatan:LKB"
+   ]
+  },
+  {
+   "gambar": "IMG_5840",
+   "sumber": "borang",
+   "jumlah": 6,
+   "boleh": 6,
+   "tidak": []
+  },
+  {
+   "gambar": "IMG_5845",
+   "sumber": "borang",
+   "jumlah": 10,
+   "boleh": 9,
+   "tidak": [
+    "ikon:IGH"
+   ]
+  },
+  {
+   "gambar": "IMG_5846",
+   "sumber": "kasar",
+   "jumlah": 7,
+   "boleh": 5,
+   "tidak": [
+    "susunan:LGK",
+    "hiasan:BTG"
+   ]
+  },
+  {
+   "gambar": "IMG_5852",
+   "sumber": "kasar",
+   "jumlah": 6,
+   "boleh": 6,
+   "tidak": []
+  },
+  {
+   "gambar": "IMG_5875",
+   "sumber": "borang",
+   "jumlah": 5,
+   "boleh": 5,
+   "tidak": []
+  },
+  {
+   "gambar": "IMG_5884",
+   "sumber": "borang",
+   "jumlah": 7,
+   "boleh": 5,
+   "tidak": [
+    "kesan:GRD",
+    "kesan:LTR"
+   ]
+  },
+  {
+   "gambar": "IMG_5891",
+   "sumber": "borang",
+   "jumlah": 8,
+   "boleh": 8,
+   "tidak": []
+  },
+  {
+   "gambar": "IMG_5899",
+   "sumber": "borang",
+   "jumlah": 10,
+   "boleh": 9,
+   "tidak": [
+    "hiasan:TTK"
+   ]
+  }
+ ]
+}

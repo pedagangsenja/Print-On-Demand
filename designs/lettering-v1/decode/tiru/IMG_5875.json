@@ -1,0 +1,131 @@
+{
+ "versi": "kamus v1.1",
+ "model": [
+  "moss",
+  "ernie",
+  "klein3"
+ ],
+ "ringkas": {
+  "moss": {
+   "boleh": 3,
+   "anggaran": 1,
+   "tidak": 1,
+   "jumlah": 5
+  },
+  "ernie": {
+   "boleh": 3,
+   "anggaran": 1,
+   "tidak": 1,
+   "jumlah": 5
+  },
+  "klein3": {
+   "boleh": 3,
+   "anggaran": 1,
+   "tidak": 1,
+   "jumlah": 5
+  }
+ },
+ "item": [
+  {
+   "kumpulan": "susunan",
+   "kod": "BT",
+   "nama": "baris bertindan dalam satu blok",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "52 / 67 imej lulus",
+    "ernie": "83 / 102 imej lulus",
+    "klein3": "61 / 67 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "SPS",
+   "nama": "sans pekat sempit (condensed, cth. poster blok sama lebar)",
+   "pada": [
+    "DO IT",
+    "NOW.",
+    "SOMETIMES",
+    "LATER",
+    "BECOMES",
+    "NEVER."
+   ],
+   "laluan": "anggaran",
+   "sampai_draf": true,
+   "status": {
+    "moss": "anggaran",
+    "ernie": "anggaran",
+    "klein3": "anggaran"
+   },
+   "bukti": {
+    "moss": "40 / 41 imej lulus",
+    "ernie": "48 / 54 imej lulus",
+    "klein3": "38 / 50 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "bekas",
+   "kod": "KTK",
+   "nama": "kotak pejal",
+   "pada": [
+    "NOW.",
+    "NEVER."
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "12 / 12 imej lulus",
+    "ernie": "25 / 28 imej lulus",
+    "klein3": "12 / 12 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "KSR",
+   "nama": "tekstur grunge (bintik kasar berkelompok dalam huruf / kotak)",
+   "pada": [],
+   "laluan": "tekstur",
+   "sampai_draf": null,
+   "status": {
+    "moss": "skrip SK06",
+    "ernie": "skrip SK06",
+    "klein3": "skrip SK06"
+   },
+   "bukti": {
+    "moss": "resipi tekstur dalam kad (SK13), dipasang selepas jana (SK06)",
+    "ernie": "resipi tekstur dalam kad (SK13), dipasang selepas jana (SK06)",
+    "klein3": "resipi tekstur dalam kad (SK13), dipasang selepas jana (SK06)"
+   }
+  },
+  {
+   "kumpulan": "warna",
+   "kod": "W2",
+   "nama": "dua warna dakwat atau lebih (peranan warna)",
+   "pada": [],
+   "laluan": "luar",
+   "sampai_draf": null,
+   "status": {
+    "moss": "luar skop",
+    "ernie": "luar skop",
+    "klein3": "luar skop"
+   },
+   "bukti": {
+    "moss": "warna: workflow Warna v1 (SK07)",
+    "ernie": "warna: workflow Warna v1 (SK07)",
+    "klein3": "warna: workflow Warna v1 (SK07)"
+   }
+  }
+ ],
+ "nota": "boleh = teruji atau dibuat skrip 5b; anggaran = masuk prompt sebagai frasa lebih umum; tidak = belum diuji, lemah, belum ada laluan, hilang, atau di luar skop v1.3. Bukti = imej kad yang mengandungi frasa itu lulus QC A, bukan ujian khusus ciri itu: bukti lemah."
+}

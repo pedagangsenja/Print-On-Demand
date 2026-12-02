@@ -1,0 +1,94 @@
+{
+ "skrip": "SK17",
+ "versi": "SK17 v1.0 (1 Dis 2026)",
+ "gambar": "IMG_5775.jpeg",
+ "polariti": "latar gelap",
+ "warna_kemasan": {
+  "latar": [
+   "hitam",
+   "#010006",
+   "black"
+  ],
+  "dakwat": [
+   [
+    "kuning",
+    "#f5c233",
+    "yellow"
+   ],
+   [
+    "putih",
+    "#e5e5e7",
+    "white"
+   ],
+   [
+    "kelabu cerah bayang",
+    "#b3b3b5",
+    "light gray"
+   ]
+  ]
+ },
+ "peta_kemasan": {
+  "utama": 0,
+  "sokongan": 1,
+  "penyambung": 0,
+  "hiasan": 0,
+  "bayang": 2
+ },
+ "peranan_berbilang_warna": {},
+ "kata": [
+  {
+   "teks": "SUCCESS",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#f5c233",
+   "kongsi_pct": 88.9,
+   "berbekas": false
+  },
+  {
+   "teks": "Grows",
+   "peranan": "sokongan",
+   "dakwat": 1,
+   "hex": "#e5e5e7",
+   "kongsi_pct": 60.5,
+   "berbekas": false,
+   "dakwat_kedua": {
+    "dakwat": 0,
+    "hex": "#f5c233",
+    "kongsi_pct": 39.5
+   }
+  },
+  {
+   "teks": "WHERE",
+   "peranan": "penyambung",
+   "dakwat": 0,
+   "hex": "#f5c233",
+   "kongsi_pct": 94.4,
+   "berbekas": true,
+   "huruf_dalam_bekas": "lubang latar"
+  },
+  {
+   "teks": "Excuses",
+   "peranan": "sokongan",
+   "dakwat": 1,
+   "hex": "#e5e5e7",
+   "kongsi_pct": 53.9,
+   "berbekas": false,
+   "dakwat_kedua": {
+    "dakwat": 0,
+    "hex": "#f5c233",
+    "kongsi_pct": 46.1
+   }
+  },
+  {
+   "teks": "END",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#f5c233",
+   "kongsi_pct": 99.9,
+   "berbekas": false
+  }
+ ],
+ "amaran": [
+  "kotak kata 'WHERE' dan 'Grows' bertindih > 50%: warna mungkin tertukar"
+ ]
+}

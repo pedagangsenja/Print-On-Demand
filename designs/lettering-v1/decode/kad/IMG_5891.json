@@ -80,7 +80,34 @@
     true
    ]
   ],
-  "nota_mata": "1 Dis 2026: draf SK11 dibetulkan dengan mata selepas zoom (permintaan pengguna): stensil (STN), tepi lembut semburan (SMB, bukan 'rough textured edges' SK09), titisan (TTS), font kedua tagline sans kecil jarak lebar (peranan sokongan). Kamus v1.1. | 1 Dis 2026: belajar.py CALON penjajaran -> centered (v13-k58b, 4/9 imej sama lebar) diletak dalam hierarki; satu ubahan untuk jana seterusnya. | 1 Dis 2026 (zoom kedua, permintaan pengguna): huruf rujukan lebar biasa (bukan condensed), baris hampir bersentuh, tagline sangat kecil (~1/10 tinggi huruf) di ~92% tinggi; tiada tompok karat, hanya bijian halus. Stensil / semburan / titisan kini dibuat SK15 (kamus v1.2 laluan skrip), jadi prompt minta huruf bersih rata."
+  "nota_mata": "1 Dis 2026: draf SK11 dibetulkan dengan mata selepas zoom (permintaan pengguna): stensil (STN), tepi lembut semburan (TSB, bukan 'rough textured edges' SK09), titisan (TTS), font kedua tagline sans kecil jarak lebar (peranan sokongan). Kamus v1.1. | 1 Dis 2026: belajar.py CALON penjajaran -> centered (v13-k58b, 4/9 imej sama lebar) diletak dalam hierarki; satu ubahan untuk jana seterusnya. | 1 Dis 2026 (zoom kedua, permintaan pengguna): huruf rujukan lebar biasa (bukan condensed), baris hampir bersentuh, tagline sangat kecil (~1/10 tinggi huruf) di ~92% tinggi; tiada tompok karat, hanya bijian halus. Stensil / semburan / titisan kini dibuat SK15 (kamus v1.2 laluan skrip), jadi prompt minta huruf bersih rata.",
+  "warna_kemasan": {
+   "latar": [
+    "hitam",
+    "#010101",
+    "black"
+   ],
+   "dakwat": [
+    [
+     "putih",
+     "#e9e8e8",
+     "white"
+    ]
+   ]
+  },
+  "peta_kemasan": {
+   "utama": 0,
+   "penyambung": 0,
+   "hiasan": 0,
+   "sokongan": 0
+  },
+  "resipi_warna": {
+   "versi": "SK17 v1.0 (1 Dis 2026)",
+   "polariti": "latar gelap",
+   "peranan_berbilang_warna": {},
+   "amaran": [],
+   "bayang_amaran": null
+  }
  },
  "blok": {
   "medium": "lettering quote poster",

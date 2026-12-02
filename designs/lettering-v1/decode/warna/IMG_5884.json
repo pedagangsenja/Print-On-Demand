@@ -1,0 +1,74 @@
+{
+ "skrip": "SK17",
+ "versi": "SK17 v1.0 (1 Dis 2026)",
+ "gambar": "IMG_5884.jpeg",
+ "polariti": "latar gelap",
+ "warna_kemasan": {
+  "latar": [
+   "hitam",
+   "#191d20",
+   "black"
+  ],
+  "dakwat": [
+   [
+    "putih",
+    "#d3d3d3",
+    "white"
+   ],
+   [
+    "jingga",
+    "#e6930d",
+    "orange"
+   ],
+   [
+    "kelabu cerah bayang",
+    "#969695",
+    "light gray"
+   ]
+  ]
+ },
+ "peta_kemasan": {
+  "utama": 0,
+  "sokongan": 1,
+  "hiasan": 0,
+  "penyambung": 0,
+  "bayang": 2
+ },
+ "peranan_berbilang_warna": {},
+ "kata": [
+  {
+   "teks": "ALWAYS",
+   "peranan": "sokongan",
+   "dakwat": 1,
+   "hex": "#e6930d",
+   "kongsi_pct": 99.9,
+   "berbekas": false
+  },
+  {
+   "teks": "KEEP",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#d3d3d3",
+   "kongsi_pct": 95.1,
+   "berbekas": false
+  },
+  {
+   "teks": "A POSITIVE",
+   "peranan": "sokongan",
+   "dakwat": 1,
+   "hex": "#e6930d",
+   "kongsi_pct": 99.9,
+   "berbekas": false
+  },
+  {
+   "teks": "MINDSET",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#d3d3d3",
+   "kongsi_pct": 96.4,
+   "berbekas": false
+  }
+ ],
+ "amaran": [],
+ "bayang_amaran": "padanan model bayang dengan gambar lemah (IoU 0.11 < 0.30): bayang mungkin bukan jenis 'dalam strok'"
+}

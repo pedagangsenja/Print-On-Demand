@@ -78,7 +78,34 @@
     "jenis condong: ricih (skew)",
     true
    ]
-  ]
+  ],
+  "warna_kemasan": {
+   "latar": [
+    "hitam",
+    "#000000",
+    "black"
+   ],
+   "dakwat": [
+    [
+     "putih",
+     "#fdfdfd",
+     "white"
+    ]
+   ]
+  },
+  "peta_kemasan": {
+   "utama": 0,
+   "sokongan": 0,
+   "hiasan": 0,
+   "penyambung": 0
+  },
+  "resipi_warna": {
+   "versi": "SK17 v1.0 (1 Dis 2026)",
+   "polariti": "latar gelap",
+   "peranan_berbilang_warna": {},
+   "amaran": [],
+   "bayang_amaran": null
+  }
  },
  "blok": {
   "medium": "lettering quote poster",

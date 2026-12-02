@@ -1,6 +1,6 @@
 """SK15 Stensil semburan (Standard Lettering v1.3, langkah 6 kemasan). Versi 1.0, 1 Dis 2026.
 
-Sebab: kod kamus STN (stensil), SMB (semburan) dan TTS (titisan) ada dalam prompt K58, tetapi MOSS, ERNIE dan
+Sebab: kod kamus STN (stensil), TSB (semburan) dan TTS (titisan) ada dalam prompt K58, tetapi MOSS, ERNIE dan
 FLUX 3 Image Klein tidak melukisnya pada 18/18 imej (v13-k58, v13-k58b). Keputusan pengguna 1 Dis 2026: AI lukis
 huruf, skrip ini tambah kesan stensil + semburan + karat.
 
@@ -10,7 +10,7 @@ Langkah (imej hitam putih selepas 5b, huruf cerah atas latar gelap):
   2. Celah stensil pada huruf besar: celah tegak di atas dan di bawah setiap kaunter (O, A, R, D),
      dan celah tegak sejurus selepas tiang kiri jika ada lengan (L, E, K, R, B, D, P, H).
   3. Titisan pendek di dasar beberapa huruf (TTS).
-  4. Semburan: tepi kabur berbijian + kabus bintik overspray di sekeliling huruf (SMB).
+  4. Semburan: tepi kabur berbijian + kabus bintik overspray di sekeliling huruf (TSB).
   5. Bijian halus dalam huruf. v1.0 ada tompok karat; v1.1 dibuang kerana upload tiada tompok (zoom kedua pengguna).
 Semakan: ejaan dibaca semula dengan SK12 (OCR); stensil boleh menyukarkan OCR, jadi hasil bukan "lulus auto"
 dicatat sebagai amaran (semak mata), bukan gagal. Gagal hanya jika tiada huruf besar dikesan.

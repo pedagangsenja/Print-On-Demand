@@ -1,4 +1,5 @@
-"""SK07 Warna C ikut peranan (Standard Lettering v1.2, langkah 6). Versi 1.3, 27 Nov 2026.
+"""SK07 Warna C ikut peranan (Standard Lettering v1.2, langkah 6). Versi 1.4, 1 Dis 2026.
+v1.4 (Design v1.3): palet lalai = KAD[kad]["warna_kemasan"] + ["peta_kemasan"] jika ada (resipi warna SK17 daripada gambar upload).
 v1.3 (Belajar SK, ubahan hp_neutral, parameter): --warna HP pada kad berbilang dakwat / tanpa peta_warna / berwarna
 (K9-K11): satu dakwat = dakwat kad yang neutral (tanpa warna) dan paling kontras dengan latar; jika tiada, putih atau
 hitam tulen. Semua peranan satu dakwat, jadi peta_warna tidak diperlukan. K12, K13: sama seperti v1.2.
@@ -84,7 +85,9 @@ def palet(kid, warna=None):
         dakwat = max(calon, key=lambda h: abs(terang(h) - terang(latar))) if calon else (
             "#ffffff" if terang(latar) < 128 else "#000000")
         return dict(sumber=f"kad {kid} HP", latar=latar, peranan={r: dakwat for r in KOD if r != "latar"})
-    peta = k.get("peta_warna")
+    # v1.4 (1 Dis 2026, Design v1.3): kad decode membawa resipi warna SK17 (warna_kemasan + peta_kemasan); kad lama: warna + peta_warna.
+    wk = k.get("warna_kemasan") or k["warna"]
+    peta = k.get("peta_kemasan") or k.get("peta_warna")
     if peta is None:
         if k["dakwat"] != 1:
             raise SystemExit(f"{kid}: kad {k['dakwat']} dakwat tetapi tiada peta_warna pada kad")
@@ -97,7 +100,7 @@ def palet(kid, warna=None):
         c = json.loads(f.read_text())
         latar, dakwat = c["latar"], c["huruf"]
     else:
-        latar, dakwat = k["warna"]["latar"][1], [d[1] for d in k["warna"]["dakwat"]]
+        latar, dakwat = wk["latar"][1], [d[1] for d in wk["dakwat"]]
     perlu = max(peta.values()) + 1
     if len(dakwat) < perlu:
         raise SystemExit(f"warna {warna or kid} ada {len(dakwat)} dakwat; kad {kid} perlukan {perlu}")

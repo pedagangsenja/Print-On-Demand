@@ -891,11 +891,11 @@
    ],
    "ikon": [],
    "kesan": [
-    "SMB",
+    "TSB",
     "KSR"
    ],
    "warna": "W1",
-   "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026; dibetulkan 1 Dis 2026 selepas zoom setiap baris atas permintaan pengguna (kamus v1.1: STN, SMB, TTS; TPK dibuang kerana tepi lembut semburan, bukan kasar berus; TTK diganti TTS)."
+   "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026; dibetulkan 1 Dis 2026 selepas zoom setiap baris atas permintaan pengguna (kamus v1.1: STN, TSB, TTS; TPK dibuang kerana tepi lembut semburan, bukan kasar berus; TTK diganti TTS)."
   },
   "sumber": "mata Claude"
  },
@@ -1326,7 +1326,7 @@
     }
    },
    {
-    "kod": "SMB",
+    "kod": "TSB",
     "nama": "tepi semburan cat lembut kabur + kabus overspray (BUKAN tepi kasar berus)",
     "pada": [],
     "status": {

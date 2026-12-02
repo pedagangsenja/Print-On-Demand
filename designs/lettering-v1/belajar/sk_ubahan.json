@@ -418,5 +418,171 @@
   "tarikh": "2026-11-27",
   "nota": "Jenis tekstur 'calar' (K10, IMG_5793) dan 'semburan' (K13, IMG_5791): pecahan lubang dalam dakwat diukur pada gambar upload (--ukur-tekstur --songsang), dijana pada skala rujukan, ditentukur dan diukur semula",
   "bukti": "19 imej (K51m 8, K54p 11): 19/19 -> 19/19 tanpa cacat SK; jurang 'tekstur K10 / K13 tiada jenis' tertutup; lubang dakwat diukur semula pada skala rujukan: K10 0.0252-0.0276 (rujukan 0.0271), K13 0.1039-0.1146 (rujukan 0.106), semua dalam 30%. Cubaan pertama: bintik petak piksel dan calar bertangga (dibesarkan dari skala rujukan), jadi bintik dilicinkan dan calar dilukis pada saiz akhir. Had: arah / panjang calar prosedur; bintik < 1 px tidak diukur (JPEG kecil). Semakan mata, bukti lemah."
+ },
+ {
+  "sk": "SK01",
+  "ubahan": "rujukan_tidak_pasti_tidak_diputar",
+  "jenis": "baiki",
+  "medan": "SK01.tidak_pasti: rujukan jenis_condong 'tidak pasti ...' (SK09: semua huruf condong) tidak diputar; betulkan.py tidak menguji condong bagi rujukan itu",
+  "kelas": "condong",
+  "dari": "5b v1.6 (29 Nov 2026)",
+  "ke": "5b v1.7 (30 Nov 2026)",
+  "imej": [
+   "v13-k56/ernie/K56w_s42",
+   "v13-k56/ernie/K56w_s7",
+   "v13-k56/klein3/K56w_s42",
+   "v13-k56/klein3/K56w_s7"
+  ],
+  "keputusan": "menang",
+  "bukti": "4 / 4 imej v13-k56: putaran 24 darjah (tangga menurun) hilang; blok kekal tegak seperti imej mentah, 5b lulus 4 / 4 (semakan mata Claude pada helaian baharu). Bukti lemah: satu batch, satu kad (K56)."
+ },
+ {
+  "sk": "SK13",
+  "ubahan": "sk_baharu_decode_tekstur",
+  "jenis": "baharu",
+  "medan": "SK13.ukur: bintik_pct (bintik dalam teras huruf / kotak, saiz asal) -> kekuatan tiada / halus / sederhana / kasar; tempat huruf / kotak; resipi tekstur ke kad (bukan prompt)",
+  "kelas": "tekstur",
+  "dari": "tiada (KSR = luar skop, kad 'tekstur: tiada')",
+  "ke": "SK13 v1.0 (1 Dis 2026)",
+  "imej": [
+   "upload/IMG_5875",
+   "rujukan/IMG_5792",
+   "upload/IMG_5804",
+   "rujukan/IMG_5791",
+   "rujukan/IMG_5845"
+  ],
+  "keputusan": "menang",
+  "bukti": "Keputusan pengguna 1 Dis 2026 (decode dipecah dua: bentuk -> prompt, tekstur -> kad -> SK06). Tentukur 18 gambar upload: bersih 0.0-0.2%, hingar skrip nipis 2.0-3.6%, grunge 8.4-12.3% (K2, K10 = 'sederhana' seperti kad lama), semburan kasar 23% (K54 'kasar'). Bacaan palsu pada gambar berbilang warna (IMG_5838 10.8%): jenis datang daripada mata. Bukti lemah."
+ },
+ {
+  "sk": "SK06",
+  "ubahan": "tekstur_grunge_sk13",
+  "jenis": "baiki",
+  "medan": "SK06.texture jenis 'grunge': bintik separa kelabu berkelompok + kelabu halus, sasaran bintik_pct SK13, ukur semula SK13",
+  "kelas": "tekstur",
+  "dari": "SK06 v1.9 (28 Nov 2026)",
+  "ke": "SK06 v1.10 (1 Dis 2026)",
+  "imej": [
+   "v13-k57/ernie_K57s_s123",
+   "v13-k57/ernie_K57s_s42",
+   "v13-k57/ernie_K57s_s7",
+   "v13-k57/klein3_K57s_s123",
+   "v13-k57/klein3_K57s_s42",
+   "v13-k57/klein3_K57s_s7",
+   "v13-k57/moss_K57s_s123",
+   "v13-k57/moss_K57s_s42",
+   "v13-k57/moss_K57s_s7"
+  ],
+  "keputusan": "menang",
+  "bukti": "moss K57s s42: 'semburan' (ukur_lubang 0.093) = bintik hitam pekat rata, lebih kasar daripada IMG_5875 (mata); 'grunge' v1.10 = tompok kelabu berkelompok seperti upload. 9 / 9 imej: bintik_pct hasil 7.8-9.3% lawan rujukan 8.39% (dalam had 30%). Bukti lemah: satu kad."
+ },
+ {
+  "sk": "SK06",
+  "ubahan": "grunge_ikut_tempat",
+  "jenis": "baiki",
+  "medan": "SK06 grunge: kotak pejal (lebar >= 40% blok, isi >= 85% segi empat) dan huruf ditentukur berasingan ke SK13 tempat_pct; SK13 v1.1 menyimpan tempat_pct",
+  "kelas": "tekstur",
+  "dari": "SK06 v1.10 (1 Dis 2026)",
+  "ke": "SK06 v1.11 (1 Dis 2026)",
+  "imej": [
+   "v13-k57/ernie_K57s_s123",
+   "v13-k57/ernie_K57s_s42",
+   "v13-k57/ernie_K57s_s7",
+   "v13-k57/klein3_K57s_s123",
+   "v13-k57/klein3_K57s_s42",
+   "v13-k57/klein3_K57s_s7",
+   "v13-k57/moss_K57s_s123",
+   "v13-k57/moss_K57s_s42",
+   "v13-k57/moss_K57s_s7"
+  ],
+  "keputusan": "menang",
+  "bukti": "Keputusan pengguna 1 Dis 2026: kotak lebih kasar daripada huruf, seperti IMG_5875 (huruf 4.91%, kotak 13.65%). 9 / 9 imej: huruf 4.7-5.1%, kotak 12.9-13.5% (v1.10: satu sasaran 8.4% untuk kedua-dua). Bukti lemah: satu kad."
+ },
+ {
+  "sk": "SK16",
+  "ubahan": "sk13_lengkung_baris1",
+  "jenis": "sk_baharu",
+  "medan": "lengkung_baris1_pct",
+  "kelas": "lengkung",
+  "dari": "tiada",
+  "ke": "SK16 v1.0 (1 Dis 2026) dalam 5b v1.7",
+  "imej": [
+   "v13-k55r-lk/moss/K55r_s42",
+   "v13-k55r-lk/moss/K55r_s7",
+   "v13-k55r-lk/moss/K55r_s123",
+   "v13-k55r-lk/ernie/K55r_s42",
+   "v13-k55r-lk/ernie/K55r_s7",
+   "v13-k55r-lk/ernie/K55r_s123",
+   "v13-k55r-lk/klein3/K55r_s42",
+   "v13-k55r-lk/klein3/K55r_s7",
+   "v13-k55r-lk/klein3/K55r_s123"
+  ],
+  "keputusan": "menang",
+  "tarikh": "2026-12-01",
+  "nota": "SK baharu atas keputusan pengguna 1 Dis 2026: baris pertama dilenturkan ke lengkung rujukan (IMG_5775 SUCCESS 6.74% lebar baris). Hanya piksel baris pertama dianjak; baris lain tidak disentuh.",
+  "bukti": "9 imej v13-k55r-lk (seed sama): lengkung baris 1 sebelum 1.17-4.82, selepas 5.81-6.35 (sasaran 6.74, had 1.0; ukuran sebelum ricih SK01). 5b lulus 9/9; ejaan tidak berubah; tepi strok ERNIE 9.4-19.7 -> 10.1-17.1 (tong sama). Semakan mata pada helaian, bukti lemah. Tirus tidak dibuat."
+ },
+ {
+  "sk": "SK09",
+  "ubahan": "lebar_huruf_tinggi_garis",
+  "jenis": "baiki",
+  "medan": "lebar_setiap_huruf",
+  "kelas": "ukur",
+  "dari": "SK09 v1.6",
+  "ke": "SK09 v1.7",
+  "imej": [
+   "upload/IMG_5775"
+  ],
+  "keputusan": "menang",
+  "tarikh": "2026-12-01",
+  "nota": "Lebar setiap huruf dibahagi tinggi huruf garis (cara huruf, bukan label), bukan tinggi kotak kata yang membesar bila kata naik / melengkung.",
+  "bukti": "IMG_5775: SUCCESS 0.38 -> 0.52, END 0.70 -> 0.67, WHERE (label) kekal 0.59. Imej jana STRONG (cara sama) 0.46-0.66: tiada beza lebar yang jelas dengan SUCCESS. Ubahan tirus dicuba dan KALAH (ujian jawapan diketahui 288 -> 280 / 288; lengkung + ricih memberi tirus palsu), dipulangkan."
+ },
+ {
+  "sk": "SK14",
+  "ubahan": "sk14_tirus_baris1",
+  "jenis": "sk_baharu",
+  "medan": "tirus_baris1_pct",
+  "kelas": "tirus",
+  "dari": "tiada",
+  "ke": "SK14 v1.0 (1 Dis 2026) dalam 5b v1.8",
+  "imej": [
+   "v13-k55r-lk/moss/K55r_s42",
+   "v13-k55r-lk/moss/K55r_s7",
+   "v13-k55r-lk/moss/K55r_s123",
+   "v13-k55r-lk/ernie/K55r_s42",
+   "v13-k55r-lk/ernie/K55r_s7",
+   "v13-k55r-lk/ernie/K55r_s123",
+   "v13-k55r-lk/klein3/K55r_s42",
+   "v13-k55r-lk/klein3/K55r_s7",
+   "v13-k55r-lk/klein3/K55r_s123"
+  ],
+  "keputusan": "menang",
+  "tarikh": "2026-12-01",
+  "nota": "SK baharu atas keputusan pengguna 1 Dis 2026: baris pertama diskala menegak supaya huruf mengecil ke kanan seperti rujukan (IMG_5775 SUCCESS -27.7%).",
+  "bukti": "9 imej v13-k55r-lk: 8 dijalankan (-4.3..+2.5 -> -27.2..-29.0; Klein3 s42 ukuran selepas -9.5 tidak stabil, mata: tirus nampak), ERNIE s42 dalam had (-25.8). 5b lulus 9/9, ejaan auto tidak berubah. Ulang dicuba pada Klein3 s42: berayun (-9.5, -37.5, -17.9), jadi satu laluan sahaja. Semakan mata, bukti lemah."
+ },
+ {
+  "sk": "SK02",
+  "ubahan": "sk02_sisi_diutamakan",
+  "jenis": "baiki",
+  "medan": "tepi_utama",
+  "kelas": "ruang tepi",
+  "dari": "SK02 v1.1 (skala ikut sisi yang mengehad)",
+  "ke": "SK02 v1.2 (1 Dis 2026): tepi_utama sisi, lantai atas/bawah 7.0, had 1.0; 5b v1.9",
+  "imej": [
+   "v13-k55r-23/moss/K55r_s42",
+   "v13-k55r-23/moss/K55r_s7",
+   "v13-k55r-23/moss/K55r_s123",
+   "v13-k55r-23/ernie/K55r_s42",
+   "v13-k55r-23/ernie/K55r_s7",
+   "v13-k55r-23/ernie/K55r_s123",
+   "v13-k55r-23/klein3/K55r_s42",
+   "v13-k55r-23/klein3/K55r_s7",
+   "v13-k55r-23/klein3/K55r_s123"
+  ],
+  "keputusan": "menang",
+  "tarikh": "2026-12-01",
+  "nota": "Keputusan pengguna 1 Dis 2026: blok sama lebar dengan rujukan. Ruang tepi sisi selepas 5b: ERNIE 15.2-18.2 -> 11.6-14.6 (atas/bawah 12-14 -> 7.6-10.9); MOSS s123/s7 15.0-15.4 -> 12.8-13.4; Klein3 tidak berubah (13). Rujukan sisi 13.1. 5b lulus 9/9; ejaan tidak berubah. Bukti lemah (9 imej, satu kad)."
  }
 ]

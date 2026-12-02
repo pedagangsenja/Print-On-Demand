@@ -26,6 +26,12 @@
 # v1.4 (27 Nov 2026, Belajar SK, ubahan tekstur_calar): jenis tekstur 'calar' (calar + bintik lusuh dalam dakwat,
 # kad K23 (dahulu K12), IMG_5793) dengan parameter yang diukur pada gambar upload (ukur_calar: peratus lubang dalam sampul huruf,
 # kongsi lubang memanjang = calar, panjang median calar), dijana pada skala rujukan; diukur semula selepas jana.
+# v1.10 (1 Dis 2026, SK BAHARU SK13 + decode tekstur v1.3): jenis tekstur 'grunge' (kod kamus KSR): bintik halus
+# separa kelabu (bukan lubang hitam penuh) yang berkelompok (tompok padat dan kawasan bersih), sasaran = bintik_pct SK13
+# pada gambar upload, diukur semula dengan SK13 pada skala rujukan (paling banyak 4 laras). Dahulu KSR dipasang sebagai
+# 'semburan' (ukur_lubang): bintik hitam pekat rata, lebih kasar daripada IMG_5875 (semakan mata 1 Dis 2026).
+# v1.11 (1 Dis 2026, keputusan pengguna): grunge ikut TEMPAT: kotak pejal (komponen dakwat selebar >= 40% blok dan
+# hampir penuh segi empat) dan huruf masing-masing ditentukur ke bintik_pct SK13 tempat itu (IMG_5875: huruf 5%, kotak 14%).
 # Guna: python3 SK06_finish.py <imej> <S1..S6> <folder keluar> [--sizes 18x24,24x36] [--keep-color] [--palet <json>] [--kad Kx]
 #       python3 SK06_finish.py --ukur-tekstur <gambar upload>   (v1.3: ukuran tekstur untuk kad)
 """Siapkan imej lettering AI untuk cetak (CPU sahaja).
@@ -49,7 +55,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
-VERSI = "SK06 v1.9 (28 Nov 2026)"
+VERSI = "SK06 v1.11 (1 Dis 2026)"
 # v1.9 (28 Nov 2026, sesi hab): + v1.4 focused-faraday (tekstur_calar_semburan: jenis 'calar' dan 'semburan' dengan
 # parameter lubang_dakwat, ditentukur sendiri; ukur_lubang). Dua kaedah 'calar' wujud: parameter lubang_dakwat = kaedah
 # focused-faraday (kad K51, K54); parameter g_bil_calar = kaedah nifty-lovelace (kad K23). Kedua-duanya untuk IMG_5793.
@@ -455,6 +461,56 @@ def texture(png_rgb, bg_hex, kind, seed=7, kuat=1.0, p=None, k=1.0):
             if abs(m_ - sasar) <= 0.1 * sasar or m_ <= 0:
                 break
             f_ *= sasar / m_
+    elif kind == "grunge" and p and "bintik_pct" in p:   # v1.10: grunge SK13 (bintik separa kelabu berkelompok)
+        import SK13_tekstur as S13
+        H, W = shape
+        hs, ws = max(8, int(round(H / k))), max(8, int(round(W / k)))
+        ink_r = cv2.resize(ink, (ws, hs), interpolation=cv2.INTER_AREA) > 0.5
+        medan = noise((hs, ws), 0.6, rng) * 0.55 + noise((hs, ws), 1.8, rng) * 0.3 + noise((hs, ws), 22, rng) * 0.35
+        # kelabu halus seluruh dakwat (di bawah ambang bintik SK13, jadi tidak mengubah sasaran)
+        kabut = cv2.resize(np.clip(noise((hs, ws), 0.8, rng) * 0.5 + noise((hs, ws), 6, rng) * 0.5, 0, 2.5) / 2.5 * 0.13,
+                           (W, H), interpolation=cv2.INTER_LINEAR)
+        # v1.11: tempat. Kotak = komponen dakwat yang lebar (>= 40% lebar blok) dan mengisi >= 85% segi empatnya.
+        n_, lab, st, _ = cv2.connectedComponentsWithStats(ink_r.astype(np.uint8), 8)
+        xs_ = np.nonzero(ink_r.any(0))[0]
+        lb = (xs_.max() - xs_.min() + 1) if xs_.size else ws
+        def _penuh(i):                                      # komponen + lubang tertutupnya / segi empat batasnya
+            x, y, w, h = st[i, :4]
+            c = ((lab[y:y + h, x:x + w] == i) * 255).astype(np.uint8)
+            c = cv2.copyMakeBorder(c, 1, 1, 1, 1, cv2.BORDER_CONSTANT, value=0)
+            luar = c.copy()
+            cv2.floodFill(luar, None, (0, 0), 128)
+            return float((luar != 128).sum()) / ((w + 2) * (h + 2))
+        kotak_id = [i for i in range(1, n_) if st[i, 2] >= 0.4 * lb and _penuh(i) >= 0.85]
+        kotak_r = np.isin(lab, kotak_id)
+        tp = p.get("tempat_pct") or {}
+        zon = [(ink_r & ~kotak_r, float(tp.get("huruf", p["bintik_pct"])))]
+        if kotak_r.any():
+            zon.append((kotak_r, float(tp.get("kotak", p["bintik_pct"]))))
+        hasil_zon = []
+        dalam = np.zeros((hs, ws), np.float32)
+        for z, sasar in zon:                                # ambang berasingan setiap tempat
+            zb = cv2.dilate(z.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+            f_ = 1.0
+            for _ in range(5):
+                q = min(0.5, sasar / 100 * f_ * 0.9)
+                t_ = np.quantile(medan[z], 1 - q) if z.any() else 9.0
+                dz = np.clip((medan - t_) / 0.5 + 0.45, 0, 1) * (medan > t_) * zb      # 0.45..1: separa kelabu -> hitam
+                cuba = np.where(zb, dz, dalam)
+                big = cv2.GaussianBlur(cv2.resize(cuba, (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), max(0.5, 0.4 * k))
+                out = bg + (img - bg) * (ink * (1 - np.clip(np.maximum(big, kabut), 0, 1)))[..., None]
+                kecil = cv2.resize(np.clip(out, 0, 255).astype(np.uint8), (ws, hs), interpolation=cv2.INTER_AREA)
+                te, bi = S13.peta(kecil)
+                te, bi = te & z, bi & z
+                m_ = 100.0 * float(bi.sum()) / max(1, int(te.sum()))
+                if abs(m_ - sasar) <= 0.1 * sasar or m_ <= 0:
+                    break
+                f_ *= sasar / m_
+            dalam = cuba
+            hasil_zon.append(round(m_, 2))
+        big = cv2.GaussianBlur(cv2.resize(dalam, (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), max(0.5, 0.4 * k))
+        out = bg + (img - bg) * (ink * (1 - np.clip(np.maximum(big, kabut), 0, 1)))[..., None]
+        p["_hasil_tempat"] = dict(zip(["huruf", "kotak"], hasil_zon))
     elif kind == "calar":   # v1.4: calar + bintik lusuh dalam dakwat; p diukur pada gambar upload, k = px hasil / px rujukan
         H, W = shape
         hs, ws = max(8, int(round(H / k))), max(8, int(round(W / k)))
@@ -555,6 +611,15 @@ def main():
             info["tekstur"].setdefault("hasil_ukur", {})[sz] = h_
             if abs(h_["lubang_dakwat"] - tk["ukur"]["lubang_dakwat"]) > 0.3 * tk["ukur"]["lubang_dakwat"]:
                 info["amaran"].append(f"tekstur {sz}: lubang_dakwat {h_['lubang_dakwat']} lawan rujukan {tk['ukur']['lubang_dakwat']} (beza > 30%)")
+        elif tk.get("ukur") and tk["jenis"] == "grunge":   # v1.10: ukur semula dengan SK13 pada skala rujukan
+            import SK13_tekstur as S13
+            f_ = tk["ukur"]["lebar_blok"] / max(1.0, k_ * tk["ukur"]["lebar_blok"])
+            kecil = cv2.resize(arr, (max(8, int(arr.shape[1] * f_)), max(8, int(arr.shape[0] * f_))), interpolation=cv2.INTER_AREA)
+            te, bi = S13.peta(kecil)
+            h_ = dict(bintik_pct=round(100.0 * float(bi.sum()) / max(1, int(te.sum())), 2), tempat=tk["ukur"].pop("_hasil_tempat", None))
+            info["tekstur"].setdefault("hasil_ukur", {})[sz] = h_
+            if abs(h_["bintik_pct"] - tk["ukur"]["bintik_pct"]) > 0.3 * tk["ukur"]["bintik_pct"]:
+                info["amaran"].append(f"tekstur {sz}: bintik_pct {h_['bintik_pct']} lawan rujukan {tk['ukur']['bintik_pct']} (beza > 30%)")
         elif tk.get("ukur"):   # ukur semula pada skala rujukan
             calar = tk["jenis"] == "calar"
             h_ = ukur_calar(arr, tk["ukur"]["lebar_blok"], hex2rgb(bg_hex)) if calar else ukur_tekstur(arr, tk["ukur"]["lebar_blok"])

@@ -1,0 +1,1245 @@
+{
+ "versi": "SK09 v1.6",
+ "fail": "IMG_5757.jpeg",
+ "sha1": "15c662b9f5ea",
+ "tarikh": "2026-11-30",
+ "sumber_medan": "diukur skrip (kecuali kumpulan 'mata' = mata Claude)",
+ "kanvas": {
+  "w": 1024,
+  "h": 1536,
+  "nisbah": 0.667
+ },
+ "amaran": [],
+ "susunan": {
+  "condong_darjah": 0.0,
+  "jenis_condong": "tiada",
+  "strok_tegak_asal_darjah": null,
+  "kotak_blok": [
+   152,
+   115,
+   872,
+   1275
+  ],
+  "tepi_pct": {
+   "kiri": 14.8,
+   "kanan": 14.8,
+   "atas": 7.5,
+   "bawah": 17.0
+  },
+  "tepi_min_pct": 7.5,
+  "pusat_dx_pct": 0.0,
+  "pusat_dy_pct": -4.8,
+  "nisbah_blok": 0.621,
+  "liputan_dakwat_pct": 26.1,
+  "isian_blok_pct": 49.1,
+  "jenis_susunan": "baris lurus",
+  "bil_baris": 6,
+  "penjajaran": "tengah",
+  "serakan_penjajaran_pct": 0.6,
+  "sela_baris_pct": [
+   1.8,
+   1.8,
+   2.5,
+   2.1,
+   17.6
+  ],
+  "hierarki_nisbah": 9.89,
+  "baris_tertinggi": 1,
+  "ambang_dakwat": 27.6
+ },
+ "seluruh": {
+  "tebal_strok_px": 40.0,
+  "kontras_strok": 1.85,
+  "strok_nipis_pct": 11.2,
+  "condong_huruf_darjah": 0.5,
+  "komponen": 41,
+  "komponen_kecil": 14,
+  "kongsi_komponen_terbesar": 0.19,
+  "gelung": 24,
+  "bentuk_blok": "segi empat",
+  "hull_per_kotak": 0.95,
+  "kepadatan_blok_pct": 51.6,
+  "tepi_kasar_pct": 7.0,
+  "bil_huruf": 38,
+  "indeks_tebal": 0.385,
+  "gelung_setiap_huruf": 0.63
+ },
+ "kata": [
+  {
+   "teks": "EASY",
+   "peranan": "utama",
+   "kelas_mata": "sans pekat sempit",
+   "kotak": [
+    22,
+    8,
+    78,
+    20
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "tinggi_pct": 15.9,
+   "tinggi_px": 185,
+   "lebar_px": 564,
+   "indeks_tebal": 0.453,
+   "tebal_strok_pct": 31.4,
+   "kontras_strok": 1.8,
+   "condong_huruf_darjah": -1.5,
+   "condong_asal_darjah": 0.0,
+   "bersambung": false,
+   "lebar_setiap_huruf": 0.76,
+   "tepi_kasar_pct": 1.7,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "huruf",
+    "n_titik": 4,
+    "tinggi_huruf_px": 191.0,
+    "sudut_dasar_darjah": 0.0,
+    "lengkung_dasar_pct": 0.0,
+    "sisa_lurus_pct": 0.0,
+    "sisa_lengkung_pct": 0.0,
+    "garis_dasar": "lurus",
+    "sudut_atas_darjah": 0.0,
+    "lengkung_atas_pct": -0.0,
+    "garis_atas": "lurus",
+    "sudut_tengah_darjah": 0.0,
+    "tirus_pct": -0.0,
+    "saiz_huruf": "sama",
+    "keyakinan": "tinggi",
+    "sebab": "",
+    "bekas_skrip": false,
+    "tapis_warna": false,
+    "pembesaran": 1,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "CHOICES,",
+   "peranan": "utama",
+   "kelas_mata": "sans pekat sempit",
+   "kotak": [
+    18,
+    21,
+    83,
+    33
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "tinggi_pct": 13.1,
+   "tinggi_px": 152,
+   "lebar_px": 644,
+   "indeks_tebal": 0.367,
+   "tebal_strok_pct": 21.1,
+   "kontras_strok": 1.07,
+   "condong_huruf_darjah": -0.5,
+   "condong_asal_darjah": 0.0,
+   "bersambung": false,
+   "lebar_setiap_huruf": 0.61,
+   "tepi_kasar_pct": 1.5,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "huruf",
+    "n_titik": 7,
+    "tinggi_huruf_px": 135.0,
+    "sudut_dasar_darjah": 0.0,
+    "lengkung_dasar_pct": 1.4,
+    "sisa_lurus_pct": 1.1,
+    "sisa_lengkung_pct": 1.1,
+    "garis_dasar": "lurus",
+    "sudut_atas_darjah": -0.0,
+    "lengkung_atas_pct": -1.0,
+    "garis_atas": "lurus",
+    "sudut_tengah_darjah": 0.0,
+    "tirus_pct": -0.0,
+    "saiz_huruf": "sama",
+    "keyakinan": "tinggi",
+    "sebab": "",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "HARD LIFE.",
+   "peranan": "sokongan",
+   "kelas_mata": "sans pekat sempit",
+   "kotak": [
+    15,
+    33,
+    85,
+    44
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "ya"
+   },
+   "tinggi_pct": 14.4,
+   "tinggi_px": 167,
+   "lebar_px": 717,
+   "indeks_tebal": 0.542,
+   "tebal_strok_pct": 31.1,
+   "kontras_strok": 3.43,
+   "condong_huruf_darjah": 0.5,
+   "condong_asal_darjah": 0.0,
+   "bersambung": true,
+   "lebar_setiap_huruf": 0.54,
+   "tepi_kasar_pct": 1.9,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "huruf",
+    "n_titik": 8,
+    "tinggi_huruf_px": 117.0,
+    "sudut_dasar_darjah": 0.0,
+    "lengkung_dasar_pct": 0.0,
+    "sisa_lurus_pct": 0.0,
+    "sisa_lengkung_pct": 0.0,
+    "garis_dasar": "lurus",
+    "sudut_atas_darjah": 0.0,
+    "lengkung_atas_pct": 0.0,
+    "garis_atas": "lurus",
+    "sudut_tengah_darjah": 0.0,
+    "tirus_pct": 0.0,
+    "saiz_huruf": "sama",
+    "keyakinan": "tinggi",
+    "sebab": "",
+    "bekas_skrip": true,
+    "tapis_warna": false,
+    "pembesaran": 1,
+    "jenis_condong": "tiada",
+    "bekas_cara": "huruf tembus",
+    "tepi_label": {
+     "sudut_bawah": 0.0,
+     "sudut_atas": 0.0,
+     "lengkung_bawah_pct": -0.0,
+     "lengkung_atas_pct": -0.0
+    }
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "ya"
+   }
+  },
+  {
+   "teks": "HARD",
+   "peranan": "utama",
+   "kelas_mata": "sans pekat sempit",
+   "kotak": [
+    22,
+    45,
+    77,
+    58
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "tinggi_pct": 15.9,
+   "tinggi_px": 185,
+   "lebar_px": 563,
+   "indeks_tebal": 0.357,
+   "tebal_strok_pct": 25.9,
+   "kontras_strok": 1.75,
+   "condong_huruf_darjah": 0.5,
+   "condong_asal_darjah": 0.0,
+   "bersambung": false,
+   "lebar_setiap_huruf": 0.76,
+   "tepi_kasar_pct": 0.8,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "huruf",
+    "n_titik": 4,
+    "tinggi_huruf_px": 184.0,
+    "sudut_dasar_darjah": -0.0,
+    "lengkung_dasar_pct": 0.0,
+    "sisa_lurus_pct": 0.0,
+    "sisa_lengkung_pct": 0.0,
+    "garis_dasar": "lurus",
+    "sudut_atas_darjah": 0.0,
+    "lengkung_atas_pct": -0.0,
+    "garis_atas": "lurus",
+    "sudut_tengah_darjah": 0.0,
+    "tirus_pct": 0.0,
+    "saiz_huruf": "sama",
+    "keyakinan": "tinggi",
+    "sebab": "",
+    "bekas_skrip": false,
+    "tapis_warna": false,
+    "pembesaran": 1,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "CHOICES,",
+   "peranan": "utama",
+   "kelas_mata": "sans pekat sempit",
+   "kotak": [
+    18,
+    59,
+    83,
+    70
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   },
+   "tinggi_pct": 13.2,
+   "tinggi_px": 153,
+   "lebar_px": 647,
+   "indeks_tebal": 0.365,
+   "tebal_strok_pct": 20.9,
+   "kontras_strok": 1.05,
+   "condong_huruf_darjah": 0.5,
+   "condong_asal_darjah": 0.0,
+   "bersambung": false,
+   "lebar_setiap_huruf": 0.6,
+   "tepi_kasar_pct": 1.4,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "huruf",
+    "n_titik": 7,
+    "tinggi_huruf_px": 136.0,
+    "sudut_dasar_darjah": 0.0,
+    "lengkung_dasar_pct": 1.0,
+    "sisa_lurus_pct": 0.7,
+    "sisa_lengkung_pct": 0.7,
+    "garis_dasar": "lurus",
+    "sudut_atas_darjah": -0.0,
+    "lengkung_atas_pct": -1.4,
+    "garis_atas": "lurus",
+    "sudut_tengah_darjah": 0.0,
+    "tirus_pct": -0.0,
+    "saiz_huruf": "sama",
+    "keyakinan": "tinggi",
+    "sebab": "",
+    "bekas_skrip": false,
+    "tapis_warna": true,
+    "pembesaran": 1,
+    "jenis_condong": "tiada"
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "tidak"
+   }
+  },
+  {
+   "teks": "EASY LIFE.",
+   "peranan": "sokongan",
+   "kelas_mata": "sans pekat sempit",
+   "kotak": [
+    15,
+    70,
+    85,
+    81
+   ],
+   "borang_mata": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "ya"
+   },
+   "tinggi_pct": 14.6,
+   "tinggi_px": 169,
+   "lebar_px": 717,
+   "indeks_tebal": 0.508,
+   "tebal_strok_pct": 29.6,
+   "kontras_strok": 3.57,
+   "condong_huruf_darjah": 0.5,
+   "condong_asal_darjah": 0.0,
+   "bersambung": true,
+   "lebar_setiap_huruf": 0.53,
+   "tepi_kasar_pct": 1.8,
+   "ukuran_kasar": false,
+   "garis": {
+    "cara": "huruf",
+    "n_titik": 8,
+    "tinggi_huruf_px": 119.0,
+    "sudut_dasar_darjah": 0.0,
+    "lengkung_dasar_pct": -0.8,
+    "sisa_lurus_pct": 0.7,
+    "sisa_lengkung_pct": 0.7,
+    "garis_dasar": "lurus",
+    "sudut_atas_darjah": -0.1,
+    "lengkung_atas_pct": 1.1,
+    "garis_atas": "lurus",
+    "sudut_tengah_darjah": -0.1,
+    "tirus_pct": -1.2,
+    "saiz_huruf": "sama",
+    "keyakinan": "tinggi",
+    "sebab": "",
+    "bekas_skrip": true,
+    "tapis_warna": false,
+    "pembesaran": 1,
+    "jenis_condong": "tiada",
+    "bekas_cara": "huruf tembus",
+    "tepi_label": {
+     "sudut_bawah": 0.0,
+     "sudut_atas": 0.0,
+     "lengkung_bawah_pct": -0.0,
+     "lengkung_atas_pct": -0.0
+    }
+   },
+   "garis_akhir": {
+    "arah": "mendatar",
+    "garis_dasar": "lurus",
+    "condong": "tiada",
+    "saiz": "sama",
+    "bekas": "ya"
+   }
+  }
+ ],
+ "kata_sumber": "kotak mata Claude",
+ "baris": [
+  {
+   "n": 1,
+   "atas_pct": 0.0,
+   "tinggi_pct": 17.8,
+   "jalur_tinggi_pct": 17.8,
+   "warna_teks": "#ebebec",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    11.4,
+    90.3
+   ],
+   "tinggi_px": 207,
+   "lebar_px": 568,
+   "ukuran_kasar": false,
+   "lebar_pct": 78.9,
+   "tebal_strok_pct": 19.3,
+   "kontras_strok": 1.25,
+   "isian_pct": 60.4,
+   "condong_huruf_darjah": 0.0,
+   "komponen": 4,
+   "komponen_besar": 4,
+   "bersambung": false,
+   "nisbah_lebar_huruf": 0.72,
+   "beza_tinggi_huruf": 0.013,
+   "huruf": "HURUF BESAR (tinggi seragam)",
+   "tepi_kasar_pct": 2.8,
+   "pecah_pct": 1.6,
+   "kelas_anggaran": "blok pekat",
+   "peranan_saiz": "utama"
+  },
+  {
+   "n": 2,
+   "atas_pct": 19.7,
+   "tinggi_pct": 11.9,
+   "jalur_tinggi_pct": 11.9,
+   "warna_teks": "#ebebec",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    5.6,
+    95.0
+   ],
+   "tinggi_px": 138,
+   "lebar_px": 644,
+   "ukuran_kasar": false,
+   "lebar_pct": 89.4,
+   "tebal_strok_pct": 23.2,
+   "kontras_strok": 1.07,
+   "isian_pct": 59.7,
+   "condong_huruf_darjah": 0.0,
+   "komponen": 8,
+   "komponen_besar": 7,
+   "bersambung": false,
+   "nisbah_lebar_huruf": 0.64,
+   "beza_tinggi_huruf": 0.018,
+   "huruf": "HURUF BESAR (tinggi seragam)",
+   "tepi_kasar_pct": 1.5,
+   "pecah_pct": 1.1,
+   "kelas_anggaran": "blok pekat",
+   "peranan_saiz": "utama"
+  },
+  {
+   "n": 3,
+   "atas_pct": 33.4,
+   "tinggi_pct": 10.9,
+   "jalur_tinggi_pct": 14.7,
+   "warna_teks": "#020202",
+   "dalam_bekas": true,
+   "bekas": "pejal",
+   "kotak_blok_pct": [
+    4.2,
+    96.8
+   ],
+   "tinggi_px": 126,
+   "lebar_px": 667,
+   "ukuran_kasar": false,
+   "lebar_pct": 92.6,
+   "tebal_strok_pct": 22.2,
+   "kontras_strok": 1.25,
+   "isian_pct": 57.1,
+   "condong_huruf_darjah": 0.0,
+   "komponen": 11,
+   "komponen_besar": 8,
+   "bersambung": false,
+   "nisbah_lebar_huruf": 0.61,
+   "beza_tinggi_huruf": 0.004,
+   "huruf": "HURUF BESAR (tinggi seragam)",
+   "tepi_kasar_pct": 0.8,
+   "pecah_pct": 0.7,
+   "kelas_anggaran": "blok pekat",
+   "warna_bekas": "#cfa53c",
+   "bekas_lebar_pct": 100.0,
+   "peranan_saiz": "utama"
+  },
+  {
+   "n": 4,
+   "atas_pct": 50.6,
+   "tinggi_pct": 15.9,
+   "jalur_tinggi_pct": 15.9,
+   "warna_teks": "#ebebec",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    9.3,
+    90.3
+   ],
+   "tinggi_px": 185,
+   "lebar_px": 583,
+   "ukuran_kasar": false,
+   "lebar_pct": 81.0,
+   "tebal_strok_pct": 25.9,
+   "kontras_strok": 2.0,
+   "isian_pct": 69.3,
+   "condong_huruf_darjah": 0.0,
+   "komponen": 4,
+   "komponen_besar": 4,
+   "bersambung": false,
+   "nisbah_lebar_huruf": 0.74,
+   "beza_tinggi_huruf": 0.0,
+   "huruf": "HURUF BESAR (tinggi seragam)",
+   "tepi_kasar_pct": 0.8,
+   "pecah_pct": 0.2,
+   "kelas_anggaran": "blok pekat",
+   "peranan_saiz": "utama"
+  },
+  {
+   "n": 5,
+   "atas_pct": 68.6,
+   "tinggi_pct": 12.0,
+   "jalur_tinggi_pct": 12.0,
+   "warna_teks": "#ebebec",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    5.1,
+    95.0
+   ],
+   "tinggi_px": 139,
+   "lebar_px": 647,
+   "ukuran_kasar": false,
+   "lebar_pct": 89.9,
+   "tebal_strok_pct": 23.0,
+   "kontras_strok": 1.05,
+   "isian_pct": 59.5,
+   "condong_huruf_darjah": 0.0,
+   "komponen": 8,
+   "komponen_besar": 7,
+   "bersambung": false,
+   "nisbah_lebar_huruf": 0.64,
+   "beza_tinggi_huruf": 0.018,
+   "huruf": "HURUF BESAR (tinggi seragam)",
+   "tepi_kasar_pct": 1.5,
+   "pecah_pct": 0.6,
+   "kelas_anggaran": "blok pekat",
+   "peranan_saiz": "utama"
+  },
+  {
+   "n": 6,
+   "atas_pct": 98.2,
+   "tinggi_pct": 1.8,
+   "jalur_tinggi_pct": 1.8,
+   "warna_teks": "#ebebec",
+   "dalam_bekas": false,
+   "bekas": null,
+   "kotak_blok_pct": [
+    35.4,
+    62.8
+   ],
+   "tinggi_px": 21,
+   "lebar_px": 197,
+   "ukuran_kasar": true,
+   "lebar_pct": 27.4,
+   "tebal_strok_pct": 19.0,
+   "kontras_strok": 1.1,
+   "isian_pct": 39.0,
+   "condong_huruf_darjah": 0.0,
+   "komponen": 12,
+   "komponen_besar": 12,
+   "bersambung": false,
+   "nisbah_lebar_huruf": 0.84,
+   "beza_tinggi_huruf": 0.075,
+   "huruf": "HURUF BESAR (tinggi seragam)",
+   "tepi_kasar_pct": 4.7,
+   "pecah_pct": 7.8,
+   "kelas_anggaran": "blok pekat",
+   "peranan_saiz": "kecil"
+  }
+ ],
+ "elemen": [
+  {
+   "jenis": "bekas (kotak / label)",
+   "kotak_pct": [
+    0.0,
+    33.4,
+    100.0,
+    48.1
+   ],
+   "warna": "#cfa53c",
+   "baris": 3
+  },
+  {
+   "jenis": "garis / sapuan",
+   "kotak_pct": [
+    0.0,
+    82.7,
+    100.0,
+    97.4
+   ],
+   "warna": "#cfa53c"
+  }
+ ],
+ "warna": {
+  "latar": "#010101",
+  "bil_dakwat": 2,
+  "dakwat": [
+   {
+    "hex": "#ebebec",
+    "kongsi_pct": 15.6,
+    "peranan": "teks",
+    "ton": 1
+   },
+   {
+    "hex": "#cfa53c",
+    "kongsi_pct": 8.9,
+    "peranan": "bekas (kotak / label)",
+    "ton": 1
+   }
+  ],
+  "palet": [
+   {
+    "hex": "#020202",
+    "kongsi_pct": 73.6,
+    "peranan": "latar",
+    "beza_dari_latar": 0.2
+   },
+   {
+    "hex": "#ebebec",
+    "kongsi_pct": 15.6,
+    "peranan": "teks",
+    "beza_dari_latar": 92.9
+   },
+   {
+    "hex": "#cfa53c",
+    "kongsi_pct": 8.9,
+    "peranan": "bekas (kotak / label)",
+    "beza_dari_latar": 90.6
+   },
+   {
+    "hex": "#836930",
+    "kongsi_pct": 0.9,
+    "peranan": "peralihan tepi (antialias)",
+    "beza_dari_latar": 57.8
+   },
+   {
+    "hex": "#3a3329",
+    "kongsi_pct": 0.5,
+    "peranan": "ton latar (bayang atau tekstur latar)",
+    "beza_dari_latar": 22.9
+   },
+   {
+    "hex": "#7e7e7f",
+    "kongsi_pct": 0.5,
+    "peranan": "peralihan tepi (antialias)",
+    "beza_dari_latar": 52.7
+   }
+  ]
+ },
+ "tekstur": {
+  "latar_sd": 0.1,
+  "latar": "rata",
+  "dakwat_sd": 4.42,
+  "dakwat": "berbutir halus",
+  "huruf_pecah_pct": 0.8,
+  "bayang_lembut_pct": 0.0
+ },
+ "mata": {
+  "nama_gaya": "Blok sans pekat sempit grunge bertindan + jalur kotak berselang",
+  "teks_rujukan": [
+   "EASY",
+   "CHOICES,",
+   "HARD LIFE.",
+   "HARD",
+   "CHOICES,",
+   "EASY LIFE."
+  ],
+  "kelas_huruf": "huruf besar sans pekat sempit (condensed heavy grotesque), semua huruf besar, tekstur grunge lusuh",
+  "susunan": "enam baris bertindan rapat di tengah; baris 3 dan 6 huruf hitam dalam kotak pejal penuh lebar blok; baris lain huruf putih besar",
+  "hiasan": [],
+  "jangan_salin": [
+   "ayat asal",
+   "susun atur tepat",
+   "tandatangan @focushaven"
+  ],
+  "nota": "Gambar 1024 x 1536 piksel, putih + kuning mustard atas hitam. Rujukan gaya sahaja; design orang lain.",
+  "kata": [
+   {
+    "teks": "EASY",
+    "kotak": [
+     22,
+     8,
+     78,
+     20
+    ],
+    "peranan": "utama",
+    "kelas": "sans pekat sempit",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tiada",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SP"
+    }
+   },
+   {
+    "teks": "CHOICES,",
+    "kotak": [
+     18,
+     21,
+     83,
+     33
+    ],
+    "peranan": "utama",
+    "kelas": "sans pekat sempit",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tiada",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SP"
+    }
+   },
+   {
+    "teks": "HARD LIFE.",
+    "kotak": [
+     15,
+     33,
+     85,
+     44
+    ],
+    "peranan": "sokongan",
+    "kelas": "sans pekat sempit",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tiada",
+     "saiz": "sama",
+     "bekas": "ya"
+    },
+    "resipi": {
+     "huruf": "SP",
+     "bekas": "KTK"
+    }
+   },
+   {
+    "teks": "HARD",
+    "kotak": [
+     22,
+     45,
+     77,
+     58
+    ],
+    "peranan": "utama",
+    "kelas": "sans pekat sempit",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tiada",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SP"
+    }
+   },
+   {
+    "teks": "CHOICES,",
+    "kotak": [
+     18,
+     59,
+     83,
+     70
+    ],
+    "peranan": "utama",
+    "kelas": "sans pekat sempit",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tiada",
+     "saiz": "sama",
+     "bekas": "tidak"
+    },
+    "resipi": {
+     "huruf": "SP"
+    }
+   },
+   {
+    "teks": "EASY LIFE.",
+    "kotak": [
+     15,
+     70,
+     85,
+     81
+    ],
+    "peranan": "sokongan",
+    "kelas": "sans pekat sempit",
+    "mata": {
+     "arah": "mendatar",
+     "garis_dasar": "lurus",
+     "condong": "tiada",
+     "saiz": "sama",
+     "bekas": "ya"
+    },
+    "resipi": {
+     "huruf": "SP",
+     "bekas": "KTK"
+    }
+   }
+  ],
+  "borang_mata": "Borang mata diisi Claude 30 Nov 2026 SEBELUM decode (semakan bebas).",
+  "resipi": {
+   "susunan": "RB",
+   "hiasan": [],
+   "ikon": [],
+   "kesan": [
+    "KSR"
+   ],
+   "warna": "W2",
+   "_sumber": "Resipi diisi Claude dengan mata, 30 Nov 2026 (kod: kamus.py)."
+  },
+  "bekas_peranan": {
+   "sokongan": {
+    "bekas": "solid white rectangular box",
+    "nama": "box",
+    "dalam": "small heavy black sans-serif capitals"
+   }
+  },
+  "sumber": "mata Claude",
+  "diterbitkan_daripada_resipi": [
+   "bekas_peranan sokongan = solid white rectangular box"
+  ]
+ },
+ "semakan": {
+  "versi": "SK09 v1.6",
+  "padan": 30,
+  "hampir_ambang": 0,
+  "canggah": 0,
+  "mata_sahaja": 0,
+  "belum_isi": 0,
+  "diputuskan": 0,
+  "butir": [
+   {
+    "n": 1,
+    "kata": "EASY",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 1,
+    "kata": "EASY",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "lurus",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 1,
+    "kata": "EASY",
+    "medan": "condong",
+    "mata": "tiada",
+    "skrip": "tiada",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 1,
+    "kata": "EASY",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": "sama",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 1,
+    "kata": "EASY",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 2,
+    "kata": "CHOICES,",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 2,
+    "kata": "CHOICES,",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "lurus",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 2,
+    "kata": "CHOICES,",
+    "medan": "condong",
+    "mata": "tiada",
+    "skrip": "tiada",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 2,
+    "kata": "CHOICES,",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": "sama",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 2,
+    "kata": "CHOICES,",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 3,
+    "kata": "HARD LIFE.",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 3,
+    "kata": "HARD LIFE.",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "lurus",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 3,
+    "kata": "HARD LIFE.",
+    "medan": "condong",
+    "mata": "tiada",
+    "skrip": "tiada",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 3,
+    "kata": "HARD LIFE.",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": "sama",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 3,
+    "kata": "HARD LIFE.",
+    "medan": "bekas",
+    "mata": "ya",
+    "skrip": "ya",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "ya"
+   },
+   {
+    "n": 4,
+    "kata": "HARD",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 4,
+    "kata": "HARD",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "lurus",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 4,
+    "kata": "HARD",
+    "medan": "condong",
+    "mata": "tiada",
+    "skrip": "tiada",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 4,
+    "kata": "HARD",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": "sama",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 4,
+    "kata": "HARD",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 5,
+    "kata": "CHOICES,",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 5,
+    "kata": "CHOICES,",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "lurus",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 5,
+    "kata": "CHOICES,",
+    "medan": "condong",
+    "mata": "tiada",
+    "skrip": "tiada",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 5,
+    "kata": "CHOICES,",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": "sama",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 5,
+    "kata": "CHOICES,",
+    "medan": "bekas",
+    "mata": "tidak",
+    "skrip": "tidak",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "tidak"
+   },
+   {
+    "n": 6,
+    "kata": "EASY LIFE.",
+    "medan": "arah",
+    "mata": "mendatar",
+    "skrip": "mendatar",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "mendatar"
+   },
+   {
+    "n": 6,
+    "kata": "EASY LIFE.",
+    "medan": "garis_dasar",
+    "mata": "lurus",
+    "skrip": "lurus",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "lurus"
+   },
+   {
+    "n": 6,
+    "kata": "EASY LIFE.",
+    "medan": "condong",
+    "mata": "tiada",
+    "skrip": "tiada",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "tiada"
+   },
+   {
+    "n": 6,
+    "kata": "EASY LIFE.",
+    "medan": "saiz",
+    "mata": "sama",
+    "skrip": "sama",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "sama"
+   },
+   {
+    "n": 6,
+    "kata": "EASY LIFE.",
+    "medan": "bekas",
+    "mata": "ya",
+    "skrip": "ya",
+    "status": "padan",
+    "keyakinan": "tinggi",
+    "nilai_akhir": "ya"
+   }
+  ],
+  "nota": "Kad tidak boleh diluluskan selagi ada CANGGAH atau 'mata belum isi' (enjin.py lulus)."
+ },
+ "boleh_tiru": {
+  "versi": "kamus v1.0",
+  "ringkas": {
+   "moss": {
+    "boleh": 3,
+    "anggaran": 0,
+    "tidak": 2,
+    "jumlah": 5
+   },
+   "ernie": {
+    "boleh": 3,
+    "anggaran": 0,
+    "tidak": 2,
+    "jumlah": 5
+   },
+   "klein3": {
+    "boleh": 3,
+    "anggaran": 0,
+    "tidak": 2,
+    "jumlah": 5
+   }
+  },
+  "tidak": [
+   {
+    "kod": "KSR",
+    "nama": "tekstur kasar / grunge dalam huruf",
+    "pada": [],
+    "status": {
+     "moss": "luar skop",
+     "ernie": "luar skop",
+     "klein3": "luar skop"
+    }
+   },
+   {
+    "kod": "W2",
+    "nama": "dua warna dakwat atau lebih (peranan warna)",
+    "pada": [],
+    "status": {
+     "moss": "luar skop",
+     "ernie": "luar skop",
+     "klein3": "luar skop"
+    }
+   }
+  ]
+ },
+ "resipi_ralat": []
+}
