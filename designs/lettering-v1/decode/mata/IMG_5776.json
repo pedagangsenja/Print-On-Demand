@@ -44,6 +44,10 @@
    },
    "resipi": {
     "huruf": "SP"
+   },
+   "putusan": {
+    "saiz": "sama",
+    "sebab": "Putusan Claude atas arahan pengguna ('jalankan kerja ini sehingga siap', 1 Dis 2026): tinggi W lebih kurang 300 px dan K lebih kurang 285 px (beza 5%); kata naik ke kanan, jadi skrip membaca puncak menurun sebagai mengecil."
    }
   },
   {

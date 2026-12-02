@@ -1,8 +1,8 @@
 {
- "versi": "SK11 v1.0 (jadual F1)",
+ "versi": "SK11 v1.2 (jadual F1)",
  "rekod": "IMG_5776.jpg",
- "id": null,
- "lulus": false,
+ "id": "K63",
+ "lulus": true,
  "jenis_susunan": "lettering bertaut",
  "amaran": [
   "kata sokongan berlainan jenis huruf (brush script lettering, sans-serif letters): satu frasa tidak cukup; tetapkan peranan ikut jenis huruf"
@@ -10,7 +10,7 @@
  "kad": {
   "nama": "Poster grunge: sans pekat + sepanduk berus + skrip berus",
   "ref": "IMG_5776",
-  "versi": "draf SK11 v1.0 (jadual F1) daripada rekod decode IMG_5776.jpg",
+  "versi": "draf SK11 v1.2 (jadual F1) daripada rekod decode IMG_5776.jpg",
   "kelas": "F1",
   "dakwat": 1,
   "ruang_tepi": 11,
@@ -36,13 +36,13 @@
   "huruf": {
    "utama": [
     "upper",
-    "very large very heavy sans-serif capitals with rough textured edges, slightly slanted to the right",
+    "very large very heavy sans-serif capitals with rough textured edges",
     "white"
    ],
    "sokongan": [
     "upper",
-    "large bold sans-serif capitals with rough textured edges, leaning to the right",
-    "white"
+    "small heavy black sans-serif capitals inside a rough solid white brush-stroke stripe",
+    "black"
    ],
    "penyambung": [
     "upper",
@@ -51,7 +51,7 @@
    ]
   },
   "hierarki": "The main words are larger than the small connecting words.",
-  "hiasan": "dua sepanduk sapuan berus; garis percikan di tepi; titik dan bintang di sisi kata kecil; anak panah berganda di baris bawah; tekstur lusuh",
+  "hiasan": "One long dry brush stroke underline underlines the last line.",
   "margin": "Wide empty black margins.",
   "larangan": "White on black only, no outline, no shadow.",
   "risiko": [],
@@ -66,7 +66,7 @@
     true
    ],
    [
-    "condong huruf utama: condong sedikit",
+    "condong huruf utama: tegak",
     true
    ],
    [
@@ -75,6 +75,10 @@
    ],
    [
     "bekas: tiada",
+    true
+   ],
+   [
+    "jenis condong: ricih (skew)",
     true
    ]
   ]
@@ -86,17 +90,18 @@
   "latar_isi": null,
   "tepi": "rough textured edges",
   "bentuk": "one tight block",
-  "condong": "tilts slightly so each line rises toward the right",
+  "condong": null,
   "sentuh": "sit close together",
   "margin": "wide empty black margins",
   "huruf": {
    "utama": {
-    "penuh": "very large very heavy sans-serif capitals with rough textured edges, slightly slanted to the right",
+    "penuh": "very large very heavy sans-serif capitals with rough textured edges",
     "ringkas": "very heavy sans-serif capitals"
    },
    "sokongan": {
-    "penuh": "large bold sans-serif capitals with rough textured edges, leaning to the right",
-    "ringkas": "bold sans-serif capitals"
+    "bekas": "rough solid white brush-stroke stripe",
+    "nama": "stripe",
+    "dalam": "small heavy black sans-serif capitals"
    },
    "penyambung": {
     "penuh": "small very heavy sans-serif capitals with rough textured edges",
@@ -105,9 +110,20 @@
   },
   "tertinggi": null,
   "hierarki": "The main words are larger than the small connecting words.",
-  "hiasan": null,
-  "sisi": null,
-  "hiasan_kotak": [],
+  "hiasan": "One long dry brush stroke underline underlines the last line.",
+  "sisi": {
+   "nama": "sparkle",
+   "frasa": "three short white sparkle strokes"
+  },
+  "hiasan_kotak": [
+   {
+    "pada": "bawah",
+    "nama": "underline",
+    "frasa": "a long dry brush stroke underline",
+    "ayat": "One long dry brush stroke underline underlines the last line",
+    "kod": "GRB"
+   }
+  ],
   "tiada": [
    "other colors",
    "outline",
@@ -117,10 +133,13 @@
   "sama_lebar": false,
   "rujukan": {
    "condong_darjah": 8.0,
-   "tepi_pct": 1.7,
-   "tepi_sisi_pct": 2.3,
+   "jenis_condong": "ricih (skew)",
+   "tepi_upload_pct": 1.7,
+   "sumber": "SK09 v1.6 pada IMG_5776.jpg",
+   "tepi_pct": 2.0,
+   "tepi_sisi_pct": 2.5,
    "tepi_atas_bawah_pct": 1.7,
-   "sumber": "SK09 v1.3 pada IMG_5776.jpg"
+   "sumber_tepi": "SK05 v1.2 pada IMG_5776 (1 Dis 2026; Belajar SK TINDAKAN ukur)"
   },
   "ukuran": {
    "utama": [
@@ -139,15 +158,17 @@
  },
  "sumber": {
   "huruf.utama": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
-  "huruf.sokongan": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
+  "huruf.sokongan": "mata (bekas_peranan): kata dalam stripe",
   "huruf.penyambung": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
+  "sisi": "mata (blok_mata)",
+  "hiasan_kotak": "mata (blok_mata)",
+  "hiasan": "mata (senarai hiasan); skrip hanya mengesan ada / tiada",
   "tepi": "angka: tepi_strok = 50.503 -> kasar / bertekstur",
   "bentuk": "angka: bentuk_blok = segi empat -> segi empat",
   "condong": "angka: condong_blok = 8.0 -> naik sedikit ke kanan",
   "sentuh": "angka: hubungan_baris = 0.4 -> rapat",
   "hierarki": "angka: nisbah tinggi kata ikut peranan",
   "medium, latar, margin, tiada, ada": "tetap v1.2 (hitam putih; ruang tepi ialah keputusan cetak dalam kad)",
-  "hiasan": "mata (senarai hiasan); skrip hanya mengesan ada / tiada",
   "ukuran": "angka: kotak kata (mata menanda kotak, skrip mengukur) dan tinggi blok / bilangan baris"
  },
  "ciri": {
@@ -160,17 +181,17 @@
    "jadual": "tepi_strok"
   },
   "condong_huruf_utama": {
-   "nilai": 7.5,
-   "tong": "condong sedikit",
-   "frasa": "slightly slanted to the right",
+   "nilai": 0.0,
+   "tong": "tegak",
+   "frasa": "upright",
    "teras": true,
    "asas": "kata utama",
    "jadual": "condong_huruf_utama"
   },
   "condong_huruf_sokongan": {
-   "nilai": 16.457,
-   "tong": "condong",
-   "frasa": "leaning to the right",
+   "nilai": 8.457,
+   "tong": "condong sedikit",
+   "frasa": "slightly slanted to the right",
    "teras": false,
    "asas": "kata sokongan",
    "jadual": "condong_huruf_sokongan"
@@ -238,13 +259,22 @@
    "teras": false,
    "asas": "blok",
    "jadual": "bentuk_blok"
+  },
+  "jenis_condong": {
+   "nilai": "ricih (skew)",
+   "tong": "ricih (skew)",
+   "frasa": "rises toward the right along slanted baselines while every vertical stroke stays upright, like sheared lettering, not rotated",
+   "teras": true,
+   "asas": "blok",
+   "jadual": "jenis_condong"
   }
  },
  "ciri_teras": [
   "tepi_strok",
   "condong_huruf_utama",
   "condong_blok",
-  "bekas"
+  "bekas",
+  "jenis_condong"
  ],
  "mata": {
   "nama_gaya": "Poster grunge: sans pekat + sepanduk berus + skrip berus",

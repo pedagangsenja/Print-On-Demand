@@ -1,0 +1,395 @@
+{
+ "versi": "enjin v1.3-e1",
+ "batch": "v13-k63",
+ "kod": "K632",
+ "ayat": "Rise Up and Own Your Day",
+ "rujukan": "IMG_5776",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "ernie",
+   "imej": "K632_s123.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 4",
+   "ciri_semua": "7 / 7",
+   "ciri_gagal": [],
+   "ubahan_seterusnya": null,
+   "skor_maklumat": 87.2
+  },
+  {
+   "model": "ernie",
+   "imej": "K632_s42.png",
+   "ejaan_auto": "tanda",
+   "ejaan_hilang": [
+    "up",
+    "and"
+   ],
+   "ejaan_tambahan": [
+    "upand"
+   ],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 4",
+   "ciri_semua": "9 / 10",
+   "ciri_gagal": [
+    [
+     "condong_huruf_sokongan",
+     "tegak",
+     "condong sedikit"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_sokongan",
+    "teras": false,
+    "dari": "tegak",
+    "ke": "condong sedikit",
+    "frasa_sasaran": "slightly slanted to the right"
+   },
+   "skor_maklumat": 83.2
+  },
+  {
+   "model": "ernie",
+   "imej": "K632_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "and",
+    "day"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 4",
+   "ciri_semua": "9 / 10",
+   "ciri_gagal": [
+    [
+     "condong_huruf_sokongan",
+     "tegak",
+     "condong sedikit"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_sokongan",
+    "teras": false,
+    "dari": "tegak",
+    "ke": "condong sedikit",
+    "frasa_sasaran": "slightly slanted to the right"
+   },
+   "skor_maklumat": 81.5
+  },
+  {
+   "model": "klein3",
+   "imej": "K632_s123.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "day"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK03",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "5 / 10",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "condong",
+     "tegak"
+    ],
+    [
+     "condong_huruf_sokongan",
+     "tegak",
+     "condong sedikit"
+    ],
+    [
+     "hubungan_baris",
+     "terpisah",
+     "rapat"
+    ],
+    [
+     "saiz_sokongan",
+     "sama besar",
+     "lebih kecil"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "segi empat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "condong",
+    "ke": "tegak",
+    "frasa_sasaran": "upright"
+   },
+   "skor_maklumat": 73.3
+  },
+  {
+   "model": "klein3",
+   "imej": "K632_s42.png",
+   "ejaan_auto": "tanda",
+   "ejaan_hilang": [
+    "up",
+    "and",
+    "day"
+   ],
+   "ejaan_tambahan": [
+    "upand"
+   ],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK03",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "6 / 10",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "condong",
+     "tegak"
+    ],
+    [
+     "condong_huruf_sokongan",
+     "tegak",
+     "condong sedikit"
+    ],
+    [
+     "saiz_sokongan",
+     "sama besar",
+     "lebih kecil"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "segi empat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "condong",
+    "ke": "tegak",
+    "frasa_sasaran": "upright"
+   },
+   "skor_maklumat": 67.8
+  },
+  {
+   "model": "klein3",
+   "imej": "K632_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "day"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "7 / 10",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "condong sedikit",
+     "tegak"
+    ],
+    [
+     "condong_huruf_sokongan",
+     "tegak",
+     "condong sedikit"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "segi empat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "condong sedikit",
+    "ke": "tegak",
+    "frasa_sasaran": "upright"
+   },
+   "skor_maklumat": 78.6
+  },
+  {
+   "model": "moss",
+   "imej": "K632_s123.png",
+   "ejaan_auto": "tanda",
+   "ejaan_hilang": [
+    "rise",
+    "own",
+    "your"
+   ],
+   "ejaan_tambahan": [
+    "ownyour"
+   ],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "2 / 4",
+   "ciri_semua": "7 / 10",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "condong sedikit",
+     "tegak"
+    ],
+    [
+     "jenis_condong",
+     "tidak pasti (semua huruf condong)",
+     "ricih (skew)"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "segi empat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "condong sedikit",
+    "ke": "tegak",
+    "frasa_sasaran": "upright"
+   },
+   "skor_maklumat": 72.7
+  },
+  {
+   "model": "moss",
+   "imej": "K632_s42.png",
+   "ejaan_auto": "tanda",
+   "ejaan_hilang": [
+    "rise",
+    "own",
+    "your"
+   ],
+   "ejaan_tambahan": [
+    "ownyour"
+   ],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "5 / 10",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "condong",
+     "tegak"
+    ],
+    [
+     "condong_huruf_sokongan",
+     "tegak",
+     "condong sedikit"
+    ],
+    [
+     "hubungan_baris",
+     "terpisah",
+     "rapat"
+    ],
+    [
+     "saiz_sokongan",
+     "sama besar",
+     "lebih kecil"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "segi empat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "condong",
+    "ke": "tegak",
+    "frasa_sasaran": "upright"
+   },
+   "skor_maklumat": 63.4
+  },
+  {
+   "model": "moss",
+   "imej": "K632_s7.png",
+   "ejaan_auto": "tanda",
+   "ejaan_hilang": [
+    "own",
+    "your"
+   ],
+   "ejaan_tambahan": [
+    "ownyour"
+   ],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "6 / 10",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "condong sedikit",
+     "tegak"
+    ],
+    [
+     "condong_huruf_sokongan",
+     "tegak",
+     "condong sedikit"
+    ],
+    [
+     "saiz_sokongan",
+     "sama besar",
+     "lebih kecil"
+    ],
+    [
+     "bentuk_blok",
+     "bujur / membulat",
+     "segi empat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "condong sedikit",
+    "ke": "tegak",
+    "frasa_sasaran": "upright"
+   },
+   "skor_maklumat": 75.0
+  }
+ ]
+}

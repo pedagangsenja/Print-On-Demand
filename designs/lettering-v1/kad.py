@@ -153,6 +153,20 @@ AYAT = {
     "l": dict(nama="sederhana", laluan=2, ayat="Every Shift & Every Day Caring with Heart #CARE TEAM",
               baris=[("EVERY SHIFT & EVERY DAY", "sokongan"), ("Caring with", "penyambung"), ("Heart", "utama"),
                      ("#CARE TEAM", "sokongan")]),
+    # 1 Dis 2026: Design v1.3 pada K63 (sans pekat lusuh + jalur berus; upload IMG_5776), ayat dipilih Claude atas arahan
+    # pengguna ("kamu sendiri tentukan"). Bentuk ikut rujukan: kata besar atas / kata dalam jalur / kata kecil / kata
+    # besar bawah; 6 perkataan (laluan 2), tiada perkataan 7+ huruf, tiada ulangan. Ayat rujukan dan baris kaki tidak disalin.
+    # Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (semakan Claude, bukti lemah).
+    # 2 Dis 2026 (gabung cawangan, keputusan pengguna): kunci asal "l" bertembung dengan K62l; dipindah ke "2" (K632 -> K632).
+    "2": dict(nama="sederhana", laluan=2, ayat="Rise Up and Own Your Day",
+              baris=[("Rise", "utama"), ("Up And", "sokongan"), ("Own Your", "penyambung"), ("Day", "utama")]),
+    # 1 Dis 2026: Design v1.3 pada K64 (skrip tebal bertaut + swash; upload IMG_5818), ayat dipilih Claude atas arahan
+    # pengguna ("kamu sendiri tentukan"). Bentuk ikut rujukan (The / kata besar / You + kata / The / kata + You / kata
+    # besar), 4 baris (baris 'The' sahaja ditolak semakan 3.11 MOSS: sama dengan perkataan prompt), 8 perkataan, tiada perkataan lebih 4 huruf supaya ejaan skrip mudah dijaga. Ayat rujukan tidak disalin.
+    # Kunci "1": semua huruf a-z / A-Z sudah dipakai di cawangan lain. Saringan trademark: frasa umum, tiada tanda
+    # dagangan dikenal pasti (semakan Claude, bukti lemah).
+    "1": dict(nama="sederhana", laluan=2, ayat="The Less You Fear the More You Live",
+              baris=[("The Less", "utama"), ("You Fear", "sokongan"), ("The More", "utama"), ("You Live", "sokongan")]),
 }
 
 # Langkah 1: Kad Gaya. huruf[peranan] = (kes, frasa bentuk huruf, nama warna untuk prompt)

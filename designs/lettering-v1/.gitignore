@@ -9,3 +9,5 @@ raw/*/jana.log
 raw/*/run_*.log
 raw/*/larian*.log
 final/*/*/18x24.png
+raw/*.jana.log
+raw/*.jana2.log

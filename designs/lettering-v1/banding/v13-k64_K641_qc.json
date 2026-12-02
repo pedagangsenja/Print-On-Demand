@@ -1,0 +1,378 @@
+{
+ "versi": "enjin v1.3-e1",
+ "batch": "v13-k64",
+ "kod": "K641",
+ "ayat": "The Less You Fear the More You Live",
+ "rujukan": "IMG_5818",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "ernie",
+   "imej": "K641_s123.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK03",
+    "SK04"
+   ],
+   "ciri_teras": "2 / 4",
+   "ciri_semua": "3 / 9",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "tegak",
+     "sangat condong"
+    ],
+    [
+     "jenis_condong",
+     "ricih (skew)",
+     "tidak pasti (semua huruf condong)"
+    ],
+    [
+     "condong_huruf_sokongan",
+     "condong sedikit",
+     "sangat condong"
+    ],
+    [
+     "tebal_utama",
+     "sangat tebal",
+     "tebal"
+    ],
+    [
+     "saiz_sokongan",
+     "sama besar",
+     "lebih kecil"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "tegak",
+    "ke": "sangat condong",
+    "frasa_sasaran": "strongly slanted to the right"
+   },
+   "skor_maklumat": 70.9
+  },
+  {
+   "model": "ernie",
+   "imej": "K641_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "fear"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "2 / 4",
+   "ciri_semua": "4 / 9",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "tegak",
+     "sangat condong"
+    ],
+    [
+     "jenis_condong",
+     "ricih (skew)",
+     "tidak pasti (semua huruf condong)"
+    ],
+    [
+     "condong_huruf_sokongan",
+     "condong sedikit",
+     "sangat condong"
+    ],
+    [
+     "tebal_utama",
+     "sangat tebal",
+     "tebal"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "tegak",
+    "ke": "sangat condong",
+    "frasa_sasaran": "strongly slanted to the right"
+   },
+   "skor_maklumat": 76.8
+  },
+  {
+   "model": "ernie",
+   "imej": "K641_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 4",
+   "ciri_semua": "5 / 9",
+   "ciri_gagal": [
+    [
+     "condong_huruf_sokongan",
+     "condong",
+     "sangat condong"
+    ],
+    [
+     "tebal_utama",
+     "sangat tebal",
+     "tebal"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ],
+    [
+     "bentuk_blok",
+     "segi empat",
+     "bujur / membulat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_sokongan",
+    "teras": false,
+    "dari": "condong",
+    "ke": "sangat condong",
+    "frasa_sasaran": "strongly slanted to the right"
+   },
+   "skor_maklumat": 71.8
+  },
+  {
+   "model": "klein3",
+   "imej": "K641_s123.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 4",
+   "ciri_semua": "5 / 7",
+   "ciri_gagal": [
+    [
+     "tebal_utama",
+     "sangat tebal",
+     "tebal"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tebal_utama",
+    "teras": false,
+    "dari": "sangat tebal",
+    "ke": "tebal",
+    "frasa_sasaran": "bold"
+   },
+   "skor_maklumat": 69.3
+  },
+  {
+   "model": "klein3",
+   "imej": "K641_s42.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK03",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 4",
+   "ciri_semua": "7 / 9",
+   "ciri_gagal": [
+    [
+     "tebal_utama",
+     "sangat tebal",
+     "tebal"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tebal_utama",
+    "teras": false,
+    "dari": "sangat tebal",
+    "ke": "tebal",
+    "frasa_sasaran": "bold"
+   },
+   "skor_maklumat": 71.2
+  },
+  {
+   "model": "klein3",
+   "imej": "K641_s7.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 4",
+   "ciri_semua": "7 / 9",
+   "ciri_gagal": [
+    [
+     "tebal_utama",
+     "sangat tebal",
+     "tebal"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "tebal_utama",
+    "teras": false,
+    "dari": "sangat tebal",
+    "ke": "tebal",
+    "frasa_sasaran": "bold"
+   },
+   "skor_maklumat": 66.3
+  },
+  {
+   "model": "moss",
+   "imej": "K641_s123.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "fear"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "4 / 4",
+   "ciri_semua": "7 / 7",
+   "ciri_gagal": [],
+   "ubahan_seterusnya": null,
+   "skor_maklumat": 71.0
+  },
+  {
+   "model": "moss",
+   "imej": "K641_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK04"
+   ],
+   "ciri_teras": "2 / 4",
+   "ciri_semua": "2 / 7",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "tegak",
+     "sangat condong"
+    ],
+    [
+     "jenis_condong",
+     "ricih (skew)",
+     "tidak pasti (semua huruf condong)"
+    ],
+    [
+     "tebal_utama",
+     "sangat tebal",
+     "tebal"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ],
+    [
+     "bentuk_blok",
+     "tidak sekata",
+     "bujur / membulat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "tegak",
+    "ke": "sangat condong",
+    "frasa_sasaran": "strongly slanted to the right"
+   },
+   "skor_maklumat": 64.2
+  },
+  {
+   "model": "moss",
+   "imej": "K641_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "less",
+    "fear"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK01",
+    "SK02",
+    "SK03",
+    "SK04"
+   ],
+   "ciri_teras": "2 / 4",
+   "ciri_semua": "5 / 7",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "condong sedikit",
+     "sangat condong"
+    ],
+    [
+     "jenis_condong",
+     "putar (tilt)",
+     "tidak pasti (semua huruf condong)"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "condong sedikit",
+    "ke": "sangat condong",
+    "frasa_sasaran": "strongly slanted to the right"
+   },
+   "skor_maklumat": 68.8
+  }
+ ]
+}
