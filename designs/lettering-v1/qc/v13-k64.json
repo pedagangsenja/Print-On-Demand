@@ -1,0 +1,47 @@
+{
+ "nota": "Enjin v1.3, K641 (IMG_5818, ayat 'The Less You Fear the More You Live' dipilih Claude), MOSS + ERNIE + FLUX 3 Image Klein, seed 42, 7, 123, CPU, 1-2 Dis 2026. QC A = semakan mata Claude (bukti lemah). Ejaan betul 9 / 9 (SK12 lulus auto 3 / 9, selebihnya mata). Lulus 7 / 9: MOSS s123 dan s7 ada garis luar pelekat (kad: no outline). Semua model memberi skrip berus kasar 4 baris, BUKAN skrip licin berpusar bertaut dalam bentuk bujur seperti rujukan; swash bawah ada pada semua. Bayang dan tekstur kain luar skop v1.3.",
+ "v13-k64": {
+  "ernie": {
+   "K641_s123": [
+    true,
+    "Ejaan betul; tiada teks rawak; skrip berus kasar tebal, condong sederhana; swash bawah; blok tidak bujur."
+   ],
+   "K641_s42": [
+    true,
+    "Ejaan betul; tiada teks rawak; sama seperti s123; huruf hampir tegak (QC B: condong utama gagal)."
+   ],
+   "K641_s7": [
+    true,
+    "Ejaan betul; tiada teks rawak; skrip berus paling condong antara ERNIE; swash bawah."
+   ]
+  },
+  "klein3": {
+   "K641_s123": [
+    true,
+    "Ejaan betul; tiada teks rawak; skrip berus sangat tebal bertekstur kering, condong; swash bawah. Paling hampir berat huruf rujukan."
+   ],
+   "K641_s42": [
+    true,
+    "Ejaan betul; tiada teks rawak; sama seperti s123; tepi berus kasar."
+   ],
+   "K641_s7": [
+    true,
+    "Ejaan betul; tiada teks rawak; skrip berus tebal condong; swash bawah panjang."
+   ]
+  },
+  "moss": {
+   "K641_s123": [
+    false,
+    "Ejaan betul; tiada teks rawak; CACAT: garis luar putih seperti pelekat mengelilingi blok (kad melarang outline)."
+   ],
+   "K641_s42": [
+    true,
+    "Ejaan betul; tiada teks rawak; skrip berus lebih nipis, hampir tegak; swash bawah; tiada garis luar."
+   ],
+   "K641_s7": [
+    false,
+    "Ejaan betul; tiada teks rawak; CACAT: garis luar putih seperti pelekat mengelilingi blok (kad melarang outline)."
+   ]
+  }
+ }
+}

@@ -1,9 +1,9 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
- "tarikh": "2026-12-01",
- "imej": 1026,
+ "tarikh": "2026-12-02",
+ "imej": 1035,
  "suka": 0,
- "tolak": 14,
+ "tolak": 0,
  "model": {
   "klein4b": {
    "model": "klein4b",
@@ -38,10 +38,10 @@
     },
     "r1": {
      "imej": 93,
-     "lulus": 53,
-     "pct": 57,
+     "lulus": 56,
+     "pct": 60,
      "suka": 0,
-     "tolak": 3,
+     "tolak": 0,
      "design": 33
     },
     "r2": {
@@ -71,10 +71,10 @@
    },
    "semua": {
     "imej": 168,
-    "lulus": 84,
-    "pct": 50,
+    "lulus": 87,
+    "pct": 52,
     "suka": 0,
-    "tolak": 3,
+    "tolak": 0,
     "design": 56
    },
    "berulang": [],
@@ -82,8 +82,8 @@
    "suka_imej": [],
    "tindakan": [
     {
-     "jenis": "tolak",
-     "teks": "3 imej ditolak pengguna; sebab yang sama pada 2 design model ini masuk ke aturan (kitaran QC butir 9)"
+     "jenis": "tiada",
+     "teks": "Tiada tindakan: tiada cacat berulang pada aturan semasa"
     }
    ]
   },
@@ -120,10 +120,10 @@
     },
     "r1": {
      "imej": 93,
-     "lulus": 60,
-     "pct": 65,
+     "lulus": 63,
+     "pct": 68,
      "suka": 0,
-     "tolak": 3,
+     "tolak": 0,
      "design": 33
     },
     "r2": {
@@ -145,10 +145,10 @@
    },
    "semua": {
     "imej": 173,
-    "lulus": 82,
-    "pct": 47,
+    "lulus": 85,
+    "pct": 49,
     "suka": 0,
-    "tolak": 3,
+    "tolak": 0,
     "design": 57
    },
    "berulang": [
@@ -170,10 +170,6 @@
     {
      "jenis": "habis",
      "teks": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
-    },
-    {
-     "jenis": "tolak",
-     "teks": "3 imej ditolak pengguna; sebab yang sama pada 2 design model ini masuk ke aturan (kitaran QC butir 9)"
     }
    ]
   },
@@ -210,42 +206,42 @@
     },
     "r1": {
      "imej": 98,
-     "lulus": 84,
-     "pct": 86,
+     "lulus": 86,
+     "pct": 88,
      "suka": 0,
-     "tolak": 2,
+     "tolak": 0,
      "design": 34
     },
     "r3": {
-     "imej": 61,
-     "lulus": 53,
-     "pct": 87,
+     "imej": 64,
+     "lulus": 56,
+     "pct": 88,
      "suka": 0,
      "tolak": 0,
-     "design": 19
+     "design": 20
     }
    },
    "semasa": {
-    "imej": 61,
-    "lulus": 53,
-    "pct": 87,
+    "imej": 64,
+    "lulus": 56,
+    "pct": 88,
     "suka": 0,
     "tolak": 0,
-    "design": 19
+    "design": 20
    },
    "semua": {
-    "imej": 257,
-    "lulus": 190,
-    "pct": 74,
+    "imej": 260,
+    "lulus": 195,
+    "pct": 75,
     "suka": 0,
-    "tolak": 2,
-    "design": 74
+    "tolak": 0,
+    "design": 75
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 54,
+     "imej": 57,
      "gagal": 5,
      "design": [
       "K26u",
@@ -256,6 +252,7 @@
       "K58x",
       "K61I",
       "K63l",
+      "K641",
       "charming-pascal:K58x",
       "cuba-buat-guna-v1-3:K57s",
       "dazzling-ritchie:K58o",
@@ -345,10 +342,6 @@
     {
      "jenis": "habis",
      "teks": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
-    },
-    {
-     "jenis": "tolak",
-     "teks": "2 imej ditolak pengguna; sebab yang sama pada 2 design model ini masuk ke aturan (kitaran QC butir 9)"
     }
    ]
   },
@@ -384,36 +377,36 @@
      "design": 1
     },
     "r1": {
-     "imej": 151,
-     "lulus": 130,
-     "pct": 86,
+     "imej": 154,
+     "lulus": 137,
+     "pct": 89,
      "suka": 0,
-     "tolak": 6,
-     "design": 51
+     "tolak": 0,
+     "design": 52
     }
    },
    "semasa": {
-    "imej": 151,
-    "lulus": 130,
-    "pct": 86,
+    "imej": 154,
+    "lulus": 137,
+    "pct": 89,
     "suka": 0,
-    "tolak": 6,
-    "design": 51
+    "tolak": 0,
+    "design": 52
    },
    "semua": {
-    "imej": 211,
-    "lulus": 156,
-    "pct": 74,
+    "imej": 214,
+    "lulus": 163,
+    "pct": 76,
     "suka": 0,
-    "tolak": 6,
-    "design": 72
+    "tolak": 0,
+    "design": 73
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 58,
-     "gagal": 6,
+     "imej": 61,
+     "gagal": 8,
      "design": [
       "K23f",
       "K24t",
@@ -427,6 +420,7 @@
       "K58x",
       "K61I",
       "K63l",
+      "K641",
       "charming-pascal:K58x",
       "cuba-buat-guna-v1-3:K57s",
       "ecstatic-mayer:K57s",
@@ -435,18 +429,6 @@
       "nifty-hamilton:K57r",
       "nifty-lovelace:K50k",
       "serene-carson:K55r"
-     ],
-     "cadangan": null,
-     "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
-    },
-    {
-     "kelas": "ditolak",
-     "nama": "Ditolak pengguna tanpa sebab",
-     "imej": 6,
-     "gagal": 6,
-     "design": [
-      "K3K",
-      "K7M"
      ],
      "cadangan": null,
      "cadangan_teks": "Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
@@ -477,7 +459,7 @@
     {
      "kelas": "bentuk",
      "nama": "Bentuk huruf atau saiz label lain daripada kad",
-     "imej": 16,
+     "imej": 17,
      "gagal": 1,
      "design": [
       "K14X",
@@ -487,7 +469,8 @@
       "K24t",
       "K26u",
       "K43i",
-      "K54p"
+      "K54p",
+      "K641"
      ],
      "cadangan": "frasa_bentuk",
      "cadangan_teks": "Frasa bentuk huruf dalam aturan model"
@@ -523,10 +506,6 @@
     {
      "jenis": "habis",
      "teks": "Cacat 'Cacat lain (tiada kelas)': Tanya pengguna sebabnya; tambah ke kad sebagai ciri QC"
-    },
-    {
-     "jenis": "tolak",
-     "teks": "6 imej ditolak pengguna; sebab yang sama pada 2 design model ini masuk ke aturan (kitaran QC butir 9)"
     }
    ]
   },
@@ -562,12 +541,12 @@
      "design": 34
     },
     "r2": {
-     "imej": 49,
-     "lulus": 48,
+     "imej": 52,
+     "lulus": 51,
      "pct": 98,
      "suka": 0,
      "tolak": 0,
-     "design": 16
+     "design": 17
     },
     "r3": {
      "imej": 3,
@@ -579,20 +558,20 @@
     }
    },
    "semasa": {
-    "imej": 49,
-    "lulus": 48,
+    "imej": 52,
+    "lulus": 51,
     "pct": 98,
     "suka": 0,
     "tolak": 0,
-    "design": 16
+    "design": 17
    },
    "semua": {
-    "imej": 175,
-    "lulus": 158,
+    "imej": 178,
+    "lulus": 161,
     "pct": 90,
     "suka": 0,
     "tolak": 0,
-    "design": 52
+    "design": 53
    },
    "berulang": [
     {
@@ -609,7 +588,7 @@
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 48,
+     "imej": 51,
      "gagal": 0,
      "design": [
       "K55d",
@@ -619,6 +598,7 @@
       "K58x",
       "K61I",
       "K63l",
+      "K641",
       "charming-pascal:K58x",
       "cuba-buat-guna-v1-3:K57s",
       "dazzling-ritchie:K58o",

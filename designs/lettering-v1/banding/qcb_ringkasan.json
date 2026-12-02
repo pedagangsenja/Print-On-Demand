@@ -1,16 +1,16 @@
 {
  "versi": "SK10_ringkas v1.0",
  "tarikh": "2026-11-28",
- "imej": 469,
- "gabungan_kad_model": 156,
+ "imej": 478,
+ "gabungan_kad_model": 159,
  "nota": "Calon ubahan daripada QC B (ciri gagal berulang lawan gambar upload). Calon sahaja; ukuran_lemah = ciri yang ujian 384 imej tunjuk lemah sebagai ukuran. Dikira daripada imej betul/ sedia ada.",
  "ringkasan": {
-  "calon": 131,
-  "kad": 55,
-  "model": 66,
+  "calon": 136,
+  "kad": 59,
+  "model": 67,
   "skrip": 10,
-  "ukuran_lemah": 46,
-  "kad_ukuran_kuat": 12
+  "ukuran_lemah": 47,
+  "kad_ukuran_kuat": 13
  },
  "calon": [
   {
@@ -215,6 +215,22 @@
    "kekuatan": "kuat",
    "ukuran_lemah": false,
    "tindakan": "ubah frasa kad K63: saiz_sokongan -> large"
+  },
+  {
+   "kad": "K64",
+   "ciri": "condong_huruf_utama",
+   "jenis": "kad",
+   "model_gagal": [
+    "ernie",
+    "moss"
+   ],
+   "bil_model": 3,
+   "dapat": "tegak",
+   "sasaran": "sangat condong",
+   "frasa_sasaran": "strongly slanted to the right",
+   "kekuatan": "kuat",
+   "ukuran_lemah": false,
+   "tindakan": "ubah frasa kad K64: condong_huruf_utama -> strongly slanted to the right"
   },
   {
    "kad": "K2",
@@ -504,6 +520,21 @@
    "kekuatan": "kuat",
    "ukuran_lemah": false,
    "tindakan": "kad K56: condong_huruf_utama gagal pada ernie sahaja -> ubah aturan model itu atau tukar model"
+  },
+  {
+   "kad": "K64",
+   "ciri": "condong_huruf_sokongan",
+   "jenis": "model",
+   "model_gagal": [
+    "ernie"
+   ],
+   "bil_model": 3,
+   "dapat": "condong",
+   "sasaran": "sangat condong",
+   "frasa_sasaran": "strongly slanted to the right",
+   "kekuatan": "kuat",
+   "ukuran_lemah": false,
+   "tindakan": "kad K64: condong_huruf_sokongan gagal pada ernie sahaja -> ubah aturan model itu atau tukar model"
   },
   {
    "kad": "K3",
@@ -900,6 +931,38 @@
    "kekuatan": "sederhana",
    "ukuran_lemah": false,
    "tindakan": "ubah frasa kad K63: bentuk_blok -> one tight block"
+  },
+  {
+   "kad": "K64",
+   "ciri": "garis_sapuan",
+   "jenis": "kad",
+   "model_gagal": [
+    "ernie",
+    "klein3"
+   ],
+   "bil_model": 3,
+   "dapat": "ada",
+   "sasaran": "tiada",
+   "frasa_sasaran": null,
+   "kekuatan": "sederhana",
+   "ukuran_lemah": false,
+   "tindakan": "ubah frasa kad K64: garis_sapuan -> tiada"
+  },
+  {
+   "kad": "K64",
+   "ciri": "jenis_condong",
+   "jenis": "kad",
+   "model_gagal": [
+    "ernie",
+    "moss"
+   ],
+   "bil_model": 3,
+   "dapat": "ricih (skew)",
+   "sasaran": "tidak pasti (semua huruf condong)",
+   "frasa_sasaran": null,
+   "kekuatan": "sederhana",
+   "ukuran_lemah": false,
+   "tindakan": "ubah frasa kad K64: jenis_condong -> tidak pasti (semua huruf condong)"
   },
   {
    "kad": "K2",
@@ -1748,6 +1811,22 @@
    "kekuatan": "lemah",
    "ukuran_lemah": true,
    "tindakan": "ubah frasa kad K53: hubungan_baris -> sit close together"
+  },
+  {
+   "kad": "K64",
+   "ciri": "tebal_utama",
+   "jenis": "kad",
+   "model_gagal": [
+    "ernie",
+    "klein3"
+   ],
+   "bil_model": 3,
+   "dapat": "sangat tebal",
+   "sasaran": "tebal",
+   "frasa_sasaran": "bold",
+   "kekuatan": "lemah",
+   "ukuran_lemah": true,
+   "tindakan": "ubah frasa kad K64: tebal_utama -> bold"
   },
   {
    "kad": "K2",

@@ -1,8 +1,8 @@
 {
  "versi": "s1 (27 Nov 2026)",
- "tarikh": "2026-12-01",
- "baris": 6061,
- "imej": 1052,
+ "tarikh": "2026-12-02",
+ "baris": 6097,
+ "imej": 1061,
  "kad_dipakai": [
   "K10",
   "K11",
@@ -42,6 +42,7 @@
   "K6",
   "K61",
   "K63",
+  "K64",
   "K7",
   "K8",
   "K9"
@@ -104,8 +105,8 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 92,
-     "lulus": 83,
+     "imej": 101,
+     "lulus": 92,
      "cacat": 9,
      "input_rosak": 0,
      "belum": 4,
@@ -145,8 +146,8 @@
     }
    },
    "semasa": {
-    "imej": 92,
-    "lulus": 83,
+    "imej": 101,
+    "lulus": 92,
     "cacat": 9,
     "input_rosak": 0,
     "belum": 4,
@@ -241,8 +242,8 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 130,
-     "lulus": 130,
+     "imej": 139,
+     "lulus": 139,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -282,8 +283,8 @@
     }
    },
    "semasa": {
-    "imej": 130,
-    "lulus": 130,
+    "imej": 139,
+    "lulus": 139,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -312,6 +313,10 @@
     {
      "jenis": "ukur",
      "teks": "Kad K56 tiada rujukan ruang tepi: ukur SK05 pada IMG_5899"
+    },
+    {
+     "jenis": "ukur",
+     "teks": "Kad K64 tiada rujukan ruang tepi: ukur SK05 pada IMG_5818"
     }
    ]
   },
@@ -371,8 +376,8 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 13,
-     "lulus": 13,
+     "imej": 16,
+     "lulus": 16,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -412,8 +417,8 @@
     }
    },
    "semasa": {
-    "imej": 13,
-    "lulus": 13,
+    "imej": 16,
+    "lulus": 16,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
@@ -485,8 +490,8 @@
      "tolak": 0
     },
     "5b v1.6 (29 Nov 2026)": {
-     "imej": 151,
-     "lulus": 151,
+     "imej": 160,
+     "lulus": 160,
      "cacat": 0,
      "input_rosak": 0,
      "belum": 0,
@@ -526,8 +531,8 @@
     }
    },
    "semasa": {
-    "imej": 151,
-    "lulus": 151,
+    "imej": 160,
+    "lulus": 160,
     "cacat": 0,
     "input_rosak": 0,
     "belum": 0,
