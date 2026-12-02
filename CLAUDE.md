@@ -13,7 +13,7 @@ Fail ini dimuat dalam setiap chat; kekalkan ringkas. **SEMUA peraturan dalam fai
    Pengguna padam sendiri yang tidak mahu dalam Daftar S/C. Tujuan: design bagus tidak hilang.
 
 ## Peraturan projek
-- Cawangan kerja: `claude/jolly-hamilton-sdopyz`; tiada PR kecuali diminta.
+- Cawangan kerja (induk sejak gabungan 2 Dis 2026): `claude/intelligent-shannon-xkg48z`; tiada PR kecuali diminta. Cawangan ini (`jolly-hamilton`) LAPUK: setiap sesi mesti `git checkout claude/intelligent-shannon-xkg48z` dahulu dan ikut CLAUDE.md di sana (peraturan enjin, sekatan sebelum jana, kunci ayat).
 - **Dashboard:** artifact sedia ada https://claude.ai/artifact/EeAC4MqQijSGYGTWfZW3Sg (jenis Data); jangan cipta baharu. Baca semula `files/index.html` sebelum ubah; salinan di `dashboard/index.html`. Tab: Poster · Setup · Workflow · Prestasi · Semua produk. Checklist Setup = stor `data/setup/checklist/<id>`; Claude semak dan kemas kini `status`, `checked_at`, `result` dengan ArtifactData (update + if_version).
 - Data dashboard dijana skrip: `scripts/poster_p1.py`…`poster_p7.py` → `data/export/posters/`; `scripts/build_prestasi.py` → `data/export/prestasi/`; `scripts/export_dashboard.py` → `data/export/`. Jangan ubah fail dijana secara manual.
 - **Tab Etsy** (rujukan gaya penjual lain): ubah `data/etsy/designs.txt` atau `designs_extra.txt`, jalankan `scripts/build_etsy.py`, muat naik `data/export/etsy/*.json` sebagai aset dan kemas kini `url` dataset `etsy_*`. Lajur jadual: ubah `COLS` dalam `dashboard/etsy.js`, kemudian `scripts/etsy_section.py`. Jangan komit gambar potongan (`data/etsy/crops/`, repo ini awam).
