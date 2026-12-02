@@ -191,7 +191,7 @@
 .mt-zoom figcaption { color: #fff; font-size: 0.95rem; text-align: center; max-width: 720px; }
 .mt-zoom-close { position: absolute; top: 12px; right: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid #fff; background: transparent; color: #fff; cursor: pointer; }
 @media print { .mt-zoom { display: none; } }
-@media print { .pod-tabbar, .pod-nav, .pod th { position: static; } .pod-scroll { max-height: none; overflow: visible; border: 0; } .pod-nav, .pod-tabbar { display: none; } .pod details { border: 0; } #tab-font, #tab-model, #tab-lesen, #tab-sejarah, #tab-setup, #tab-workflow, #tab-aliran, #tab-daftar, #tab-fc, #tab-model2 { break-before: page; } }
+@media print { .pod-tabbar, .pod-nav, .pod th { position: static; } .pod-scroll { max-height: none; overflow: visible; border: 0; } .pod-nav, .pod-tabbar { display: none; } .pod details { border: 0; } #tab-font, #tab-model, #tab-lesen, #tab-sejarah, #tab-setup, #tab-workflow, #tab-aliran, #tab-gaya, #tab-warna, #tab-fc, #tab-model2 { break-before: page; } }
 .pod-kod-pane { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); font-size: var(--cds-font-size-caption); line-height: 1.45; min-width: 0; }
 .pod-kod-pane h2 { margin: 0; font-size: var(--cds-font-size-body); }
 .pod-kod-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
@@ -223,6 +223,7 @@
 <link rel="stylesheet" href="fc.css">
 <link rel="stylesheet" href="aliran.css">
 <link rel="stylesheet" href="t2.css">
+<link rel="stylesheet" href="fp.css">
 <link rel="stylesheet" href="cvg.css">
 <link rel="stylesheet" href="suka.css">
 <link rel="stylesheet" href="etsy.css">
@@ -239,8 +240,8 @@
   <div class="pod-kod-isi" id="kod-pendek-isi">
   <dl class="pod-kod">
     <div><dt>A</dt><dd>Ayat: nombor ayat poster (A001)</dd></div>
-    <div><dt>S</dt><dd>Style: gaya tipografi (S001), tab Daftar S/C</dd></div>
-    <div><dt>C</dt><dd>Color: gabungan warna (C001), tab Daftar S/C</dd></div>
+    <div><dt>S</dt><dd>Style: gaya tipografi (S001), tab Daftar S</dd></div>
+    <div><dt>C</dt><dd>Color: gabungan warna (C001), tab Daftar C</dd></div>
     <div><dt>K</dt><dd>Kad Gaya: ciri gaya + frasa prompt (K1–K8), tab FC</dd></div>
     <div><dt>SK</dt><dd>Skrip pembetulan Python (SK01 condong, SK02 ruang tepi, SK03 kedudukan, SK04 hitam putih, SK05 ukur)</dd></div>
     <div><dt>U</dt><dd>Ujian imej AI (U01–U10), tab AI Image Test</dd></div>
@@ -254,12 +255,14 @@
 <div class="pod-tabbar" role="tablist" aria-label="Tab dashboard">
     <button type="button" class="pod-tab-btn" role="tab" id="btn-poster" data-tab="tab-poster" aria-controls="tab-poster" aria-selected="true">Ujikaji</button>
     <button type="button" class="pod-tab-btn" role="tab" id="btn-font" data-tab="tab-font" aria-controls="tab-font" aria-selected="false" tabindex="-1">Font</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-fp" data-tab="tab-fp" aria-controls="tab-fp" aria-selected="false" tabindex="-1">Fon Poster</button>
     <button type="button" class="pod-tab-btn" role="tab" id="btn-model2" data-tab="tab-model2" aria-controls="tab-model2" aria-selected="false" tabindex="-1">AI Image Test</button>
     <button type="button" class="pod-tab-btn" role="tab" id="btn-lesen" data-tab="tab-lesen" aria-controls="tab-lesen" aria-selected="false" tabindex="-1">Lesen</button>
     <button type="button" class="pod-tab-btn" role="tab" id="btn-setup" data-tab="tab-setup" aria-controls="tab-setup" aria-selected="false" tabindex="-1">Setup</button>
     <button type="button" class="pod-tab-btn" role="tab" id="btn-workflow" data-tab="tab-workflow" aria-controls="tab-workflow" aria-selected="false" tabindex="-1">Workflow</button>
     <button type="button" class="pod-tab-btn" role="tab" id="btn-aliran" data-tab="tab-aliran" aria-controls="tab-aliran" aria-selected="false" tabindex="-1">Aliran</button>
-    <button type="button" class="pod-tab-btn" role="tab" id="btn-daftar" data-tab="tab-daftar" aria-controls="tab-daftar" aria-selected="false" tabindex="-1">Daftar S/C</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-gaya" data-tab="tab-gaya" aria-controls="tab-gaya" aria-selected="false" tabindex="-1">Daftar S</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-warna" data-tab="tab-warna" aria-controls="tab-warna" aria-selected="false" tabindex="-1">Daftar C</button>
     <button type="button" class="pod-tab-btn" role="tab" id="btn-fc" data-tab="tab-fc" aria-controls="tab-fc" aria-selected="false" tabindex="-1">FC</button>
     <button type="button" class="pod-tab-btn" role="tab" id="btn-etsy" data-tab="tab-etsy" aria-controls="tab-etsy" aria-selected="false" tabindex="-1">Etsy</button>
     <button type="button" class="pod-tab-btn" role="tab" id="btn-suka" data-tab="tab-suka" aria-controls="tab-suka" aria-selected="false" tabindex="-1">♥ Disukai</button>
@@ -819,7 +822,7 @@
 </div>
 <div id="t2-banding" class="pod-section">
 <h2>Banding gambar</h2>
-<p class="pod-muted">Satu kotak = satu ujian, terbaru di atas; tekan tajuk untuk buka. Kiri: rujukan, tarikh, ayat dan seed. Lajur = model. Bingkai hijau = lulus, merah = gagal, kelabu = design siap (tiada QC). Tekan gambar untuk besarkan. Rujukan ialah design orang lain: banding gaya sahaja.</p>
+<p class="pod-muted">Satu kotak = satu ujian, terbaru di atas; dalam kotak dan jadual butiran, imej terbaru di atas. Tekan tajuk untuk buka. Kiri: rujukan, tarikh, ayat dan seed. Lajur = model. Bingkai hijau = lulus, merah = gagal, kelabu = design siap (tiada QC). Tekan gambar untuk besarkan. Rujukan ialah design orang lain: banding gaya sahaja.</p>
 <div class="pod-select-row"><label for="t2-f-ujian" class="pod-muted">Ujian</label><select id="t2-f-ujian" class="dash-select" data-draw="t2-f-ujian" data-source="ai_all" aria-label="Tapis ujian"></select>
 <label for="t2-f-model" class="pod-muted">Model</label><select id="t2-f-model" class="dash-select" data-draw="t2-f-model" data-source="ai_all" aria-label="Tapis model"></select>
 <label for="t2-f-hasil" class="pod-muted">Hasil</label><select id="t2-f-hasil" class="dash-select" aria-label="Tapis hasil"><option value="">Semua</option><option value="1">Lulus</option><option value="0">Gagal</option><option value="na">Design siap</option></select></div>
@@ -1245,7 +1248,8 @@
 
 <section id="al-langkah" class="pod-section">
   <h2>Aliran 12 langkah</h2>
-  <p class="pod-muted">Dua titik kelulusan anda: langkah 8 (hitam putih) dan langkah 11 (berwarna). Warna dibuat dengan mewarnakan semula design yang sudah lulus, bukan menjana semula, supaya ejaan dan susunan tidak berubah.</p>
+  <p class="pod-muted"><b>Nota 30 Nov 2026:</b> aliran rasmi design hitam putih kini di tab FC › Design v1.3 (borang resipi dengan kamus gaya, decode setiap kata, semakan boleh tiru sebelum jana, QC banding dengan upload). Langkah 9 hingga 12 di bawah (warna dan fail cetak) bukan lagi sebahagian daripada v1.2; ia akan menjadi workflow Warna v1 dan Cetak v1.</p>
+<p class="pod-muted">Dua titik kelulusan anda: langkah 8 (hitam putih) dan langkah 11 (berwarna). Warna dibuat dengan mewarnakan semula design yang sudah lulus, bukan menjana semula, supaya ejaan dan susunan tidak berubah.</p>
   <div class="al-phases">
     <div class="pod-card al-phase" id="al-f1">
       <h3>A. Kaji ayat</h3>
@@ -1284,19 +1288,9 @@
 
 </section>
 
-<section id="tab-daftar" class="pod-tab" role="tabpanel" aria-labelledby="btn-daftar" hidden>
+<section id="tab-gaya" class="pod-tab" role="tabpanel" aria-labelledby="btn-gaya" hidden>
 
-<div id="dsc-intro" class="pod-section pod-first">
-  <p class="pod-lede">Daftar rujukan setiap design: gaya tipografi bertanda S (contoh S001), gabungan warna bertanda C (contoh C001), dan kod design menggabungkan kedua-duanya supaya setiap poster boleh dijejak dan diulang.</p>
-</div>
-
-<nav class="pod-nav" aria-label="Bahagian daftar S dan C">
-    <a href="#al-gaya">Daftar gaya (S)</a>
-    <a href="#al-warna">Daftar warna (C)</a>
-    <a href="#al-kod">Kod design</a>
-  </nav>
-
-<section id="al-gaya" class="pod-section">
+<section id="al-gaya" class="pod-section pod-first">
   <h2>Daftar gaya (S)</h2>
   <p class="pod-muted">Setiap gaya tipografi didaftar sekali dengan contoh gambar hitam putih. Kod S diberi secara automatik mengikut turutan. Ayat pendek: hingga 6 perkataan; ayat panjang: 7 perkataan ke atas.</p>
   <form class="al-form pod-card" id="al-gaya-form" aria-label="Daftar gaya baharu">
@@ -1331,7 +1325,11 @@
   <div class="al-list" data-draw="al-gaya-list" data-source="gaya_daftar"></div>
 </section>
 
-<section id="al-warna" class="pod-section">
+</section>
+
+<section id="tab-warna" class="pod-tab" role="tabpanel" aria-labelledby="btn-warna" hidden>
+
+<section id="al-warna" class="pod-section pod-first">
   <h2>Daftar warna (C)</h2>
   <p class="pod-muted">Muat naik gambar yang warnanya anda mahu tiru: warna latar dan warna huruf dibaca daripada gambar itu dan diisi ke dalam borang; anda boleh betulkan sebelum mendaftar. Hanya palet warna yang ditiru, bukan huruf atau lukisan asal.</p>
   <form class="al-form pod-card" id="al-warna-form" aria-label="Daftar warna baharu">
@@ -1357,10 +1355,6 @@
   </form>
   <p class="pod-msg" data-al-empty="warna_daftar" hidden>Belum ada warna didaftar. Muat naik satu gambar contoh di atas untuk mendaftar C001.</p>
   <div class="al-list" data-draw="al-warna-list" data-source="warna_daftar"></div>
-  <div class="mt-zoom" id="al-zoom" hidden role="dialog" aria-modal="true" aria-label="Gambar besar">
-    <figure data-draw="al-zoom-fig"></figure>
-    <button type="button" class="mt-zoom-close" id="al-zoom-close">Tutup ✕</button>
-  </div>
 </section>
 
 <section id="al-kod" class="pod-section">
@@ -1370,6 +1364,11 @@
 </section>
 
 </section>
+
+<div class="mt-zoom" id="al-zoom" hidden role="dialog" aria-modal="true" aria-label="Gambar besar">
+    <figure data-draw="al-zoom-fig"></figure>
+    <button type="button" class="mt-zoom-close" id="al-zoom-close">Tutup ✕</button>
+  </div>
 
 
 
@@ -1381,7 +1380,7 @@
 <!-- FC:TAB START -->
 <section id="tab-fc" class="pod-tab" role="tabpanel" aria-labelledby="btn-fc" hidden>
 <div class="fc-subbar" role="tablist" aria-label="Sub tab FC">
-  <button type="button" class="fc-sub-btn" role="tab" id="btn-fc-design" data-sub="fc-design" aria-controls="fc-design" aria-selected="true">Design v1.2</button>
+  <button type="button" class="fc-sub-btn" role="tab" id="btn-fc-design" data-sub="fc-design" aria-controls="fc-design" aria-selected="true">Design v1.3</button>
 </div>
 <section id="fc-design" class="pod-section pod-first fc-sub" role="tabpanel" aria-labelledby="btn-fc-design"><div class="fc-host" data-draw="fc-design">—</div></section>
 </section>
@@ -1576,6 +1575,24 @@
   </div>
 </section>
 
+</section>
+
+<section id="tab-fp" class="pod-tab" role="tabpanel" aria-labelledby="btn-fp" hidden>
+<div id="fp-intro" class="pod-section pod-first">
+  <p class="pod-lede">Fon untuk poster tipografi gaya simple (tajuk sans tebal, garis nipis, perenggan kecil) dan poster ujian yang dijana dengan fon sebenar, bukan AI, jadi tiada ejaan salah.</p>
+</div>
+<section id="fp-fon" class="pod-section">
+  <h2>Senarai fon</h2>
+  <p class="pod-muted">Lesen disemak 2 Dis 2026. Hijau = boleh jual poster dan fail digital; kuning = perlu beli lesen. Lajur Poster = id poster ujian yang memakai fon itu.</p>
+  <div class="pod-scroll"><table id="fp-fon-t" data-source="fp_fonts" data-row-key="fon"><thead><tr>
+    <th scope="col">Fon</th><th scope="col">Peranan</th><th scope="col">Pereka</th><th scope="col">Lesen</th><th scope="col">Boleh jual</th><th scope="col">Sumber lesen</th><th scope="col" class="pod-num">Bil. poster</th><th scope="col">Poster</th><th scope="col">Catatan</th>
+  </tr></thead><tbody data-draw="fp-fon-body"></tbody></table></div>
+</section>
+<section id="fp-poster" class="pod-section">
+  <h2>Poster ujian</h2>
+  <p class="pod-muted">Terbaru di atas. Setiap kad menulis fon tajuk dan fon perenggan. Saiz asal 1200×1800 (2:3); gambar di sini dikecilkan.</p>
+  <div class="fp-grid" data-draw="fp-galeri" data-source="fp_posters"></div>
+</section>
 </section>
 
 <section id="tab-suka" class="pod-tab" role="tabpanel" aria-labelledby="btn-suka" hidden>
@@ -3398,3 +3415,4 @@ dash.draw('f-rej-body', (tb) => {
 <script src="cvg.js"></script>
 <script src="suka.js"></script>
 <script src="etsy.js"></script>
+<script src="fp.js"></script>
