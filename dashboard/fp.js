@@ -11,6 +11,7 @@
       const tr = el('tr'); tr.dataset.key = POD.enc(r.fon);
       const td = el('td'); const a = POD.link(r.url, r.fon);
       if (a) td.appendChild(a); else td.textContent = r.fon || '—';
+      if (r.pilihan === 'Ya') { td.append(' '); td.appendChild(POD.pill('Pilihan', null, 'ok')); }
       tr.appendChild(td);
       POD.cell(tr, r.peranan); POD.cell(tr, r.pereka); POD.cell(tr, r.lesen);
       const j = el('td'); j.appendChild(POD.pill(String(r.boleh_jual || '—'), null, String(r.boleh_jual).startsWith('Ya') ? 'ok' : 'warn'));
