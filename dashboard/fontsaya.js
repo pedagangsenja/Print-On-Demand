@@ -3,6 +3,14 @@
   let grp = 'Semua'; let host = null;
   const enc = (v) => encodeURIComponent(String(v));
   const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = String(txt); return e; };
+  const big = (src, alt) => {
+    const o = mk('div', 'fs-over'); o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', alt);
+    const i = document.createElement('img'); i.src = src; i.alt = alt; o.appendChild(i);
+    const close = () => { o.remove(); document.removeEventListener('keydown', esc); };
+    const esc = (e) => { if (e.key === 'Escape') close(); };
+    o.addEventListener('click', close); document.addEventListener('keydown', esc);
+    (document.getElementById('dash-root') || document.body).appendChild(o);
+  };
   const render = () => {
     if (!host) return;
     host.replaceChildren();
@@ -26,6 +34,7 @@
       const box = mk('div', 'fs-img');
       const img = document.createElement('img'); img.loading = 'lazy'; img.alt = `Contoh font ${r.nama}: ${r.contoh}`;
       if (POD.blob ? POD.blob(r.img) : /^\/_blob\//.test(r.img)) img.src = r.img;
+      img.style.cursor = 'zoom-in'; img.addEventListener('click', () => big(img.src, img.alt));
       box.appendChild(img); fig.appendChild(box);
       if (POD.likeOn) POD.likeOn(box, r.img, { cap: `Font ${r.nama}`, teks: r.contoh });
       const cap = mk('figcaption');
