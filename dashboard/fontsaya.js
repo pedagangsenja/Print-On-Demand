@@ -36,6 +36,14 @@
         const s = mk('span', null, v); Object.assign(s.dataset, { source: 'font_saya', field: f, where: w }); meta.appendChild(s);
       });
       cap.appendChild(meta);
+      if (r.sumber) {
+        const s = mk('span', 'fs-src', 'Sumber: ');
+        const ok = /^https:\/\//.test(String(r.sumber_url || ''));
+        const a = mk(ok ? 'a' : 'span', null, r.sumber); if (ok) { a.href = r.sumber_url; a.target = '_blank'; a.rel = 'noopener'; }
+        Object.assign(a.dataset, { source: 'font_saya', field: 'sumber', where: w }); s.appendChild(a);
+        if (r.sumber_bukti && r.sumber_bukti !== 'disemak') s.appendChild(mk('span', 'pod-muted', ` (pautan ${r.sumber_bukti})`));
+        cap.appendChild(s);
+      }
       const p = mk('span', 'fs-path', r.fail); Object.assign(p.dataset, { source: 'font_saya', field: 'fail', where: w }); cap.appendChild(p);
       fig.appendChild(cap); grid.appendChild(fig);
     });

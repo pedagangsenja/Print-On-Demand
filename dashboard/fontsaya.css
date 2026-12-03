@@ -8,3 +8,4 @@
 .fs-card figcaption { display: grid; gap: 2px; font-size: var(--cds-font-size-caption); min-width: 0; }
 .fs-card figcaption b { font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); }
 .fs-path { font-family: ui-monospace, monospace; font-size: 11px; color: var(--color-fg-muted); overflow-wrap: anywhere; }
+.fs-src a { color: inherit; text-decoration: underline; }
