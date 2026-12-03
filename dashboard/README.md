@@ -17,6 +17,8 @@ Dashboard: https://claude.ai/artifact/EeAC4MqQijSGYGTWfZW3Sg (jenis "Data").
 - **FC** › sub tab **Design**: carta aliran lettering v1, 9 langkah + baris Tukar model × 6 lajur (Sedia ada · Alat · Cadangan pertama · Alat · Standard v1 · Alat), status alat 25 Nov 2026, butang Penuh / Ringkas; susunan (oren) dan warna (merah jambu) ditonjolkan, dengan butang Tonjol. Dijana oleh `scripts/build_fc_design.py dashboard/index.html dashboard`: isi dan gaya dalam `fc.js` + `fc.css` (stor dashboard menghadkan setiap dokumen kepada 256 KB).
 - **AI Image Test**: satu tempat untuk SEMUA imej AI (ujian dan generation). Dataset `ai_all` = `data/export/ai_tests/ai_all.json`, dijana oleh `scripts/build_ai_tests.py` (kod `t2.js`, `t2.css`). Atas: jadual banding model (kiraan `ai_banding`, berubah sendiri). Tengah: grid gambar satu kotak setiap ujian. Jadual belajar: `aturan_belajar` (aturan prompt, `belajar.py`, 3.15) dan `sk_belajar` (skrip SK, `belajar_sk.py`, Belajar SK; upload `data/export/ai_tests/sk_belajar.json` → kemas kini `datasets/sk_belajar`). Bawah: butiran setiap imej + "Info model" (boleh lipat).
 
+- **Font saya**: font berlesen yang dibeli (Fontspring). Fail font di folder projek `/mnt/project-files/fonts/<Serif|Sans|Display>/` + `EULA/`, TIDAK dikomit (lesen). Pratonton = PNG (`fonts/pratonton/`, aset `/_blob/…`), bukan @font-face (EULA desktop melarang). Dataset `font_saya` = `fonts/senarai.json` (kod `fontsaya.js`, `fontsaya.css`). Tambah font: salin ke kumpulan, jana PNG, upload aset, tambah baris, upload json, kemas kini `datasets/font_saya`.
+
 ## AI Image Test: cara tambah ujian atau generation baharu
 
 1. Tulis `data/ai_tests/rows/Uxx.json` (nombor ujian seterusnya, cth. `U11`): senarai baris, satu baris = satu imej. Lajur wajib:
