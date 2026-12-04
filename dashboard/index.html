@@ -191,7 +191,7 @@
 .mt-zoom figcaption { color: #fff; font-size: 0.95rem; text-align: center; max-width: 720px; }
 .mt-zoom-close { position: absolute; top: 12px; right: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid #fff; background: transparent; color: #fff; cursor: pointer; }
 @media print { .mt-zoom { display: none; } }
-@media print { .pod-tabbar, .pod-nav, .pod th { position: static; } .pod-scroll { max-height: none; overflow: visible; border: 0; } .pod-nav, .pod-tabbar { display: none; } .pod details { border: 0; } #tab-font, #tab-model, #tab-lesen, #tab-sejarah, #tab-setup, #tab-workflow, #tab-aliran, #tab-daftar, #tab-fc, #tab-model2 { break-before: page; } }
+@media print { .pod-tabbar, .pod-nav, .pod th { position: static; } .pod-scroll { max-height: none; overflow: visible; border: 0; } .pod-nav, .pod-tabbar { display: none; } .pod details { border: 0; } #tab-font, #tab-model, #tab-lesen, #tab-sejarah, #tab-setup, #tab-workflow, #tab-aliran, #tab-gaya, #tab-warna, #tab-fc, #tab-model2 { break-before: page; } }
 .pod-kod-pane { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); font-size: var(--cds-font-size-caption); line-height: 1.45; min-width: 0; }
 .pod-kod-pane h2 { margin: 0; font-size: var(--cds-font-size-body); }
 .pod-kod-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
@@ -223,11 +223,25 @@
 <link rel="stylesheet" href="fc.css">
 <link rel="stylesheet" href="aliran.css">
 <link rel="stylesheet" href="t2.css">
+<link rel="stylesheet" href="fp.css">
 <link rel="stylesheet" href="cvg.css">
 <link rel="stylesheet" href="suka.css">
+<link rel="stylesheet" href="fontsaya.css">
 <link rel="stylesheet" href="etsy.css">
+<link rel="stylesheet" href="etsyr.css">
+<link rel="stylesheet" href="emock.css">
+<link rel="stylesheet" href="side.css">
 
 <div class="pod">
+
+<nav id="pod-side" class="pod-side" aria-label="Kumpulan tab">
+  <div class="pod-side-h">Menu</div>
+  <button type="button" class="pod-side-btn" data-group="riset">Ujikaji <span class="pod-side-n">1</span></button>
+  <button type="button" class="pod-side-btn" data-group="font">Font <span class="pod-side-n">4</span></button>
+  <button type="button" class="pod-side-btn" data-group="design">Design <span class="pod-side-n">4</span></button>
+  <button type="button" class="pod-side-btn" data-group="proses">Proses <span class="pod-side-n">3</span></button>
+  <button type="button" class="pod-side-btn" data-group="etsy">Etsy <span class="pod-side-n">4</span></button>
+</nav>
 
 <header id="ringkasan" class="pod-section pod-first">
   <div class="pod-kicker">Riset untuk kedai typography di Pinterest</div>
@@ -239,8 +253,8 @@
   <div class="pod-kod-isi" id="kod-pendek-isi">
   <dl class="pod-kod">
     <div><dt>A</dt><dd>Ayat: nombor ayat poster (A001)</dd></div>
-    <div><dt>S</dt><dd>Style: gaya tipografi (S001), tab Daftar S/C</dd></div>
-    <div><dt>C</dt><dd>Color: gabungan warna (C001), tab Daftar S/C</dd></div>
+    <div><dt>S</dt><dd>Style: gaya tipografi (S001), tab Daftar S</dd></div>
+    <div><dt>C</dt><dd>Color: gabungan warna (C001), tab Daftar C</dd></div>
     <div><dt>K</dt><dd>Kad Gaya: ciri gaya + frasa prompt (K1–K8), tab FC</dd></div>
     <div><dt>SK</dt><dd>Skrip pembetulan Python (SK01 condong, SK02 ruang tepi, SK03 kedudukan, SK04 hitam putih, SK05 ukur)</dd></div>
     <div><dt>U</dt><dd>Ujian imej AI (U01–U10), tab AI Image Test</dd></div>
@@ -252,17 +266,22 @@
 </aside>
 
 <div class="pod-tabbar" role="tablist" aria-label="Tab dashboard">
-    <button type="button" class="pod-tab-btn" role="tab" id="btn-poster" data-tab="tab-poster" aria-controls="tab-poster" aria-selected="true">Ujikaji</button>
-    <button type="button" class="pod-tab-btn" role="tab" id="btn-font" data-tab="tab-font" aria-controls="tab-font" aria-selected="false" tabindex="-1">Font</button>
-    <button type="button" class="pod-tab-btn" role="tab" id="btn-model2" data-tab="tab-model2" aria-controls="tab-model2" aria-selected="false" tabindex="-1">AI Image Test</button>
-    <button type="button" class="pod-tab-btn" role="tab" id="btn-lesen" data-tab="tab-lesen" aria-controls="tab-lesen" aria-selected="false" tabindex="-1">Lesen</button>
-    <button type="button" class="pod-tab-btn" role="tab" id="btn-setup" data-tab="tab-setup" aria-controls="tab-setup" aria-selected="false" tabindex="-1">Setup</button>
-    <button type="button" class="pod-tab-btn" role="tab" id="btn-workflow" data-tab="tab-workflow" aria-controls="tab-workflow" aria-selected="false" tabindex="-1">Workflow</button>
-    <button type="button" class="pod-tab-btn" role="tab" id="btn-aliran" data-tab="tab-aliran" aria-controls="tab-aliran" aria-selected="false" tabindex="-1">Aliran</button>
-    <button type="button" class="pod-tab-btn" role="tab" id="btn-daftar" data-tab="tab-daftar" aria-controls="tab-daftar" aria-selected="false" tabindex="-1">Daftar S/C</button>
-    <button type="button" class="pod-tab-btn" role="tab" id="btn-fc" data-tab="tab-fc" aria-controls="tab-fc" aria-selected="false" tabindex="-1">FC</button>
-    <button type="button" class="pod-tab-btn" role="tab" id="btn-etsy" data-tab="tab-etsy" aria-controls="tab-etsy" aria-selected="false" tabindex="-1">Etsy</button>
-    <button type="button" class="pod-tab-btn" role="tab" id="btn-suka" data-tab="tab-suka" aria-controls="tab-suka" aria-selected="false" tabindex="-1">♥ Disukai</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-poster" data-tab="tab-poster" data-group="riset" aria-controls="tab-poster" aria-selected="true">Ujikaji</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-font" data-tab="tab-font" data-group="font" aria-controls="tab-font" aria-selected="false" tabindex="-1">Font</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-fontsaya" data-tab="tab-fontsaya" data-group="font" aria-controls="tab-fontsaya" aria-selected="false" tabindex="-1">Font saya</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-fp" data-tab="tab-fp" data-group="font" aria-controls="tab-fp" aria-selected="false" tabindex="-1">Fon Poster</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-lesen" data-tab="tab-lesen" data-group="font" aria-controls="tab-lesen" aria-selected="false" tabindex="-1">Lesen</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-model2" data-tab="tab-model2" data-group="design" aria-controls="tab-model2" aria-selected="false" tabindex="-1">AI Image Test</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-gaya" data-tab="tab-gaya" data-group="design" aria-controls="tab-gaya" aria-selected="false" tabindex="-1">Daftar S</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-warna" data-tab="tab-warna" data-group="design" aria-controls="tab-warna" aria-selected="false" tabindex="-1">Daftar C</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-fc" data-tab="tab-fc" data-group="design" aria-controls="tab-fc" aria-selected="false" tabindex="-1">FC</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-setup" data-tab="tab-setup" data-group="proses" aria-controls="tab-setup" aria-selected="false" tabindex="-1">Setup</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-workflow" data-tab="tab-workflow" data-group="proses" aria-controls="tab-workflow" aria-selected="false" tabindex="-1">Workflow</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-aliran" data-tab="tab-aliran" data-group="proses" aria-controls="tab-aliran" aria-selected="false" tabindex="-1">Aliran</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-etsy" data-tab="tab-etsy" data-group="etsy" aria-controls="tab-etsy" aria-selected="false" tabindex="-1">Etsy</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-er" data-tab="tab-er" data-group="etsy" aria-controls="tab-er" aria-selected="false" tabindex="-1">Etsy research</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-em" data-tab="tab-em" data-group="etsy" aria-controls="tab-em" aria-selected="false" tabindex="-1">Etsy Poster Mockup</button>
+    <button type="button" class="pod-tab-btn" role="tab" id="btn-suka" data-tab="tab-suka" data-group="etsy" aria-controls="tab-suka" aria-selected="false" tabindex="-1">♥ Disukai</button>
   </div>
 
 
@@ -790,6 +809,14 @@
 
 </section>
 
+<section id="tab-fontsaya" class="pod-tab" role="tabpanel" aria-labelledby="btn-fontsaya" hidden>
+<div class="pod-section pod-first">
+  <p class="pod-lede">Font berlesen yang anda beli (Fontspring, Etsy, Creative Market). Tapis ikut sumber atau kumpulan. Sumber setiap font tertera pada kad. Fail font disimpan di folder projek <code>fonts/</code>, bukan di repo GitHub. Pratonton di bawah ialah gambar, kerana lesen desktop tidak membenarkan font dimuatkan terus dalam laman web.</p>
+  <p class="pod-muted">Lesen desktop: boleh guna untuk poster, cetakan dan fail digital (JPG, PNG, PDF tidak boleh diubah) yang dijual. Tidak boleh: jual huruf satu-satu (set abjad, stensil, pelekat huruf), kongsi fail font, atau letak font dalam aplikasi atau laman pembuat produk.</p>
+  <div data-draw="fs-grid" data-source="font_saya"></div>
+</div>
+</section>
+
 <section id="tab-model2" class="pod-tab" role="tabpanel" aria-labelledby="btn-model2" hidden>
 <div id="t2-intro" class="pod-section pod-first">
 <h2>AI Image Test: semua ujian dan generation</h2>
@@ -819,7 +846,7 @@
 </div>
 <div id="t2-banding" class="pod-section">
 <h2>Banding gambar</h2>
-<p class="pod-muted">Satu kotak = satu ujian, terbaru di atas; tekan tajuk untuk buka. Kiri: rujukan, tarikh, ayat dan seed. Lajur = model. Bingkai hijau = lulus, merah = gagal, kelabu = design siap (tiada QC). Tekan gambar untuk besarkan. Rujukan ialah design orang lain: banding gaya sahaja.</p>
+<p class="pod-muted">Satu kotak = satu ujian, terbaru di atas; dalam kotak dan jadual butiran, imej terbaru di atas. Tekan tajuk untuk buka. Kiri: rujukan, tarikh, ayat dan seed. Lajur = model. Bingkai hijau = lulus, merah = gagal, kelabu = design siap (tiada QC). Tekan gambar untuk besarkan. Rujukan ialah design orang lain: banding gaya sahaja.</p>
 <div class="pod-select-row"><label for="t2-f-ujian" class="pod-muted">Ujian</label><select id="t2-f-ujian" class="dash-select" data-draw="t2-f-ujian" data-source="ai_all" aria-label="Tapis ujian"></select>
 <label for="t2-f-model" class="pod-muted">Model</label><select id="t2-f-model" class="dash-select" data-draw="t2-f-model" data-source="ai_all" aria-label="Tapis model"></select>
 <label for="t2-f-hasil" class="pod-muted">Hasil</label><select id="t2-f-hasil" class="dash-select" aria-label="Tapis hasil"><option value="">Semua</option><option value="1">Lulus</option><option value="0">Gagal</option><option value="na">Design siap</option></select></div>
@@ -1285,19 +1312,9 @@
 
 </section>
 
-<section id="tab-daftar" class="pod-tab" role="tabpanel" aria-labelledby="btn-daftar" hidden>
+<section id="tab-gaya" class="pod-tab" role="tabpanel" aria-labelledby="btn-gaya" hidden>
 
-<div id="dsc-intro" class="pod-section pod-first">
-  <p class="pod-lede">Daftar rujukan setiap design: gaya tipografi bertanda S (contoh S001), gabungan warna bertanda C (contoh C001), dan kod design menggabungkan kedua-duanya supaya setiap poster boleh dijejak dan diulang.</p>
-</div>
-
-<nav class="pod-nav" aria-label="Bahagian daftar S dan C">
-    <a href="#al-gaya">Daftar gaya (S)</a>
-    <a href="#al-warna">Daftar warna (C)</a>
-    <a href="#al-kod">Kod design</a>
-  </nav>
-
-<section id="al-gaya" class="pod-section">
+<section id="al-gaya" class="pod-section pod-first">
   <h2>Daftar gaya (S)</h2>
   <p class="pod-muted">Setiap gaya tipografi didaftar sekali dengan contoh gambar hitam putih. Kod S diberi secara automatik mengikut turutan. Ayat pendek: hingga 6 perkataan; ayat panjang: 7 perkataan ke atas.</p>
   <form class="al-form pod-card" id="al-gaya-form" aria-label="Daftar gaya baharu">
@@ -1332,7 +1349,11 @@
   <div class="al-list" data-draw="al-gaya-list" data-source="gaya_daftar"></div>
 </section>
 
-<section id="al-warna" class="pod-section">
+</section>
+
+<section id="tab-warna" class="pod-tab" role="tabpanel" aria-labelledby="btn-warna" hidden>
+
+<section id="al-warna" class="pod-section pod-first">
   <h2>Daftar warna (C)</h2>
   <p class="pod-muted">Muat naik gambar yang warnanya anda mahu tiru: warna latar dan warna huruf dibaca daripada gambar itu dan diisi ke dalam borang; anda boleh betulkan sebelum mendaftar. Hanya palet warna yang ditiru, bukan huruf atau lukisan asal.</p>
   <form class="al-form pod-card" id="al-warna-form" aria-label="Daftar warna baharu">
@@ -1358,10 +1379,6 @@
   </form>
   <p class="pod-msg" data-al-empty="warna_daftar" hidden>Belum ada warna didaftar. Muat naik satu gambar contoh di atas untuk mendaftar C001.</p>
   <div class="al-list" data-draw="al-warna-list" data-source="warna_daftar"></div>
-  <div class="mt-zoom" id="al-zoom" hidden role="dialog" aria-modal="true" aria-label="Gambar besar">
-    <figure data-draw="al-zoom-fig"></figure>
-    <button type="button" class="mt-zoom-close" id="al-zoom-close">Tutup ✕</button>
-  </div>
 </section>
 
 <section id="al-kod" class="pod-section">
@@ -1371,6 +1388,11 @@
 </section>
 
 </section>
+
+<div class="mt-zoom" id="al-zoom" hidden role="dialog" aria-modal="true" aria-label="Gambar besar">
+    <figure data-draw="al-zoom-fig"></figure>
+    <button type="button" class="mt-zoom-close" id="al-zoom-close">Tutup ✕</button>
+  </div>
 
 
 
@@ -1579,6 +1601,64 @@
 
 </section>
 
+<section id="tab-fp" class="pod-tab" role="tabpanel" aria-labelledby="btn-fp" hidden>
+<div id="fp-intro" class="pod-section pod-first">
+  <p class="pod-lede">Fon untuk poster tipografi gaya simple (tajuk sans tebal, garis nipis, perenggan kecil) dan poster ujian yang dijana dengan fon sebenar, bukan AI, jadi tiada ejaan salah.</p>
+</div>
+<section id="fp-fon" class="pod-section">
+  <h2>Senarai fon</h2>
+  <p class="pod-muted">Lesen disemak 2 Dis 2026. Hijau = boleh jual poster dan fail digital; kuning = perlu beli lesen. "Pilihan" = fon akhir (2 Dis 2026). Lajur Poster = id poster ujian yang memakai fon itu.</p>
+  <div class="pod-scroll"><table id="fp-fon-t" data-source="fp_fonts" data-row-key="fon"><thead><tr>
+    <th scope="col">Fon</th><th scope="col">Peranan</th><th scope="col">Pereka</th><th scope="col">Lesen</th><th scope="col">Boleh jual</th><th scope="col">Sumber lesen</th><th scope="col" class="pod-num">Bil. poster</th><th scope="col">Poster</th><th scope="col">Catatan</th>
+  </tr></thead><tbody data-draw="fp-fon-body"></tbody></table></div>
+</section>
+<section id="fp-poster" class="pod-section">
+  <h2>Poster ujian</h2>
+  <p class="pod-muted">Terbaru di atas. Setiap kad menulis fon tajuk dan fon perenggan. Saiz asal 1200×1800 (2:3); gambar di sini dikecilkan.</p>
+  <div class="fp-grid" data-draw="fp-galeri" data-source="fp_posters"></div>
+</section>
+</section>
+
+<section id="tab-er" class="pod-tab" role="tabpanel" aria-labelledby="btn-er" hidden>
+<div id="er-intro" class="pod-section pod-first">
+  <p class="pod-lede">Kajian poster tipografi di Etsy, ikut tiga gaya yang anda suka (motivasi huruf tebal, definition serif, skrip + huruf besar) dan 8 seller rujukan: <b data-draw="er-n">—</b> listing, disusun ikut favourite.</p>
+  <p class="pod-muted">Sumber: Etsy Open API v3 (rasmi), ditarik 3 Dis 2026. Tontonan = jumlah sejak listing dibuat. Harga ialah harga listing dalam mata wang kedai; RM ditukar pada kadar 3 Dis 2026 (Alpha Vantage, pihak ketiga): USD 4.17, GBP 5.42, EUR 4.51, CAD 2.92, AUD 2.76, TRY 0.082. Mata wang lain tanpa RM.</p>
+  <p class="pod-muted">Ditapis untuk poster tipografi kertas sahaja (untuk dijual melalui Printify): listing fon, banner, papan tanda logam / kayu, kanvas, kaligrafi Cina / Jepun, barang personalised dan design yang ada foto atau ilustrasi dibuang. Setiap gambar disemak satu per satu.</p>
+  <div class="pod-kpis">
+    <div class="pod-kpi"><div class="pod-q">Digital</div><div class="pod-big" data-draw="er-k-dig">—</div><div class="pod-muted">listing muat turun</div></div>
+    <div class="pod-kpi"><div class="pod-q">Median harga digital</div><div class="pod-big" data-draw="er-k-mdig">—</div><div class="pod-muted">RM</div></div>
+    <div class="pod-kpi"><div class="pod-q">Median harga fizikal</div><div class="pod-big" data-draw="er-k-mfiz">—</div><div class="pod-muted">RM</div></div>
+    <div class="pod-kpi"><div class="pod-q">Favourite tertinggi</div><div class="pod-big" data-draw="er-k-top">—</div><div class="pod-muted">satu listing</div></div>
+  </div>
+</div>
+<section id="er-jadual" class="pod-section">
+  <h2>Listing</h2>
+  <div class="er-filters">
+    <input type="search" class="er-q" aria-label="Cari tajuk atau seller" placeholder="Cari tajuk atau seller…">
+    <select class="dash-select er-gaya" aria-label="Gaya"><option value="">Semua gaya</option><option>Bold motivasi</option><option>Definition serif</option><option>Script font</option><option>Typewriter</option><option>Handwritten</option><option>Seller rujukan</option></select>
+    <select class="dash-select er-jenis" aria-label="Jenis"><option value="">Digital dan fizikal</option><option>Digital</option><option>Fizikal</option></select>
+    <select class="dash-select er-sort" aria-label="Susun"><option value="fav">Susun: favourite</option><option value="views">Susun: tontonan</option><option value="rm">Susun: harga RM</option></select>
+  </div>
+  <div class="er-bar">
+    <p class="pod-muted">Tunjuk <span data-draw="er-shown">—</span> listing. Tekan gambar atau tajuk untuk buka listing di Etsy.</p>
+    <div class="er-view" role="group" aria-label="Paparan"><button type="button" data-v="kad" aria-pressed="true">Kad</button><button type="button" data-v="jadual" aria-pressed="false">Jadual</button></div>
+  </div>
+  <div class="er-grid er-v-kad" data-draw="er-grid" data-source="etsy_research"></div>
+  <div class="pod-table-wrap pod-scroll er-scroll er-v-jadual" hidden>
+    <table class="er-table">
+      <thead><tr><th class="pod-num">#</th><th>Gambar</th><th class="pod-num">♥ Fav</th><th class="pod-num">Tontonan</th><th>Seller</th><th class="pod-num">Harga</th><th class="pod-num">RM</th><th>Jenis</th><th>Gaya</th><th class="pod-wide">Tajuk</th></tr></thead>
+      <tbody data-draw="er-body" data-source="etsy_research"></tbody>
+    </table>
+  </div>
+</section>
+</section>
+<section id="tab-em" class="pod-tab" role="tabpanel" aria-labelledby="btn-em" hidden>
+<div class="pod-section pod-first">
+  <p class="pod-lede">Mockup poster dan bingkai yang anda beli di Etsy. Gambar di bawah ialah pratonton kecil; fail asal (JPG penuh, PSD, PDF) disimpan di folder projek <code>etsy/</code>, bukan di repo GitHub.</p>
+  <p class="pod-muted">Fail "poster" 158 / 160 (DINA) ialah mockup bingkai hitam kosong (PSD boleh tukar gambar). Dua PDF bundle hanya mengandungi pautan Google Drive; mockup sebenar belum dimuat turun. Barang berbayar: jangan kongsi fail asal.</p>
+  <div data-draw="em-grid" data-source="etsy_mockup"></div>
+</div>
+</section>
 <section id="tab-suka" class="pod-tab" role="tabpanel" aria-labelledby="btn-suka" hidden>
 <div id="suka-intro" class="pod-section pod-first">
   <p class="pod-lede">Semua gambar yang anda tanda ♥ di tab lain: <b data-draw="suka-n" data-source="likes_n">—</b> gambar. Tekan ♥ sekali lagi untuk buang. Claude baca senarai ini sebelum jana imej AI baharu.</p>
@@ -2137,7 +2217,8 @@ dash.draw('d-gallery-w', POD.sGallery);
     b.addEventListener('click', () => POD.openTab(b.dataset.tab, true));
     b.addEventListener('keydown', (ev) => {
       if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
-      const next = list[(i + (ev.key === 'ArrowRight' ? 1 : list.length - 1)) % list.length];
+      const vis = list.filter((x) => !x.hidden); const j = vis.indexOf(b);
+      const next = vis[(j + (ev.key === 'ArrowRight' ? 1 : vis.length - 1)) % vis.length];
       if (next) { POD.openTab(next.dataset.tab, true); next.focus(); }
     });
   });
@@ -3396,6 +3477,12 @@ dash.draw('f-rej-body', (tb) => {
 <!-- FC:JS END -->
 
 <script src="t2.js"></script>
+<script src="etsyr.js"></script>
+<script src="emock.js"></script>
 <script src="cvg.js"></script>
 <script src="suka.js"></script>
+<script src="fontsaya.js"></script>
 <script src="etsy.js"></script>
+<script src="fp.js"></script>
+<script src="side.js"></script>
+
