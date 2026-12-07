@@ -1,14 +1,14 @@
 {
  "id": "CT-C",
- "nama": "Caps serif sempit bertimbun + skrip penutup",
+ "nama": "Caps serif tebal bertimbun + skrip penutup",
  "versi": 1,
- "sumber": "8 Dis 2026, ikut contoh Azim: This home is filled ... laundry. Caps serif sempit tebal (Ambrosine) bertimbun rapat, jajar kiri, memenuhi poster; perkataan terakhir = skrip monoline halus (Ocean Magic) sebagai punchline.",
+ "sumber": "8 Dis 2026, ikut contoh Azim: This home is filled ... laundry. Caps serif tebal (Magnolia Plantation; lebar/caps 5.9, contoh 6.3; Ambrosine 3.8 terlalu sempit) bertimbun sangat rapat (pitch 1.14), jajar kiri, memenuhi poster; perkataan terakhir = skrip monoline lebar (Mostly Sunshine, paling hampir dengan contoh).",
  "kanvas": {
   "latar": "#FFFFFF",
   "dakwat": "#141414",
-  "pusat_y": 0.5,
-  "had_lebar": 0.86,
-  "had_tinggi": 0.84,
+  "pusat_y": 0.515,
+  "had_lebar": 0.88,
+  "had_tinggi": 0.9,
   "skala_muat_min": 0.85
  },
  "unit": "caps",
@@ -23,27 +23,27 @@
  ],
  "peranan": {
   "caps": {
-   "font": "Display/ambrosine.otf",
+   "font": "Serif/designbundles/Magnolia Plantation/MagnoliaPlantation.otf",
    "huruf": "besar",
    "susun": "kata",
-   "tinggi_caps_pctW": 14.5,
-   "track_em": 0.01,
+   "tinggi_caps_pctW": 13.4,
+   "track_em": 0.0,
    "jarak_kata_capH": 0.28,
    "justify": false,
-   "lebar_maks_W": 0.86,
-   "tebal": 0,
+   "lebar_maks_W": 0.88,
+   "tebal": 0.012,
    "senget_darjah": 0,
    "distress": null,
    "warna": "dakwat"
   },
   "skrip": {
-   "font": "Script/creative-market/ocean-magic/Ocean Magic.otf",
+   "font": "Script/designbundles/Mostly Sunshine/MostlySunshine-Regular.otf",
    "huruf": "asal",
    "susun": "terus",
-   "saiz_unit": 1.573,
-   "had_lebar_W": 0.78,
+   "saiz_unit": 1.473,
+   "had_lebar_W": 0.8,
    "kecil_min": 0.7,
-   "tebal": 0.01,
+   "tebal": 0,
    "senget_darjah": 0,
    "distress": null,
    "warna": "dakwat"
@@ -51,10 +51,10 @@
  },
  "jarak": {
   "caps>caps": {
-   "pitch": 1.26
+   "pitch": 1.14
   },
   "caps>skrip": {
-   "gap": 0.32
+   "gap": 0.29
   }
  },
  "susunan": [
@@ -63,7 +63,7 @@
    "peranan": "caps",
    "baris_min": 3,
    "baris_maks": 7,
-   "kata_maks": 3
+   "kata_maks": 2
   },
   {
    "slot": "penutup",
@@ -74,7 +74,7 @@
   }
  ],
  "peraturan_kata": [
-  "Caps: 3-7 baris, 1-3 perkataan sebaris, pecah ikut frasa.",
-  "Penutup skrip: 1-2 perkataan = punchline (kata yang membawa makna)."
+  "Caps: 3-7 baris, 1-2 perkataan pendek sebaris (muat 0.88 lebar), pecah ikut frasa.",
+  "Penutup skrip: 1-2 perkataan = punchline."
  ]
 }

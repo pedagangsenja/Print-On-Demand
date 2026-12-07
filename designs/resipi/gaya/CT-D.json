@@ -2,11 +2,11 @@
  "id": "CT-D",
  "nama": "Papan tanda serif klasik",
  "versi": 1,
- "sumber": "8 Dis 2026, ikut contoh Azim: Open 24 hours / The laundry room. Satu serif klasik (Sihaloho Serif) dalam 3 saiz: baris atas kecil berjarak, tajuk besar bertimbun, senarai kecil dengan titik; italik nipis (Radka Italic) sebagai suara kedua; dua garis kelabu membingkai tajuk.",
+ "sumber": "8 Dis 2026, ikut contoh Azim: Open 24 hours / The laundry room. Satu serif klasik (Sihaloho Serif) dalam 3 saiz: baris atas kecil berjarak, tajuk besar bertimbun, senarai kecil dengan titik; italik nipis (Radka Italic) sebagai suara kedua; dua garis kelabu membingkai tajuk. Ikon contoh tidak ditiru.",
  "kanvas": {
   "latar": "#FFFFFF",
   "dakwat": "#141414",
-  "pusat_y": 0.48,
+  "pusat_y": 0.45,
   "had_lebar": 0.84,
   "had_tinggi": 0.74,
   "skala_muat_min": 1.0
@@ -26,7 +26,7 @@
    "font": "Script/designbundles/Sihaloho Script/Sihalohoserif-Regular.otf",
    "huruf": "besar",
    "susun": "kata",
-   "tinggi_caps_pctW": 4.62,
+   "tinggi_caps_pctW": 4.75,
    "track_em": 0.08,
    "jarak_kata_capH": 0.55,
    "justify": false,
@@ -50,7 +50,7 @@
   },
   "garis": {
    "jenis": "garis",
-   "lebar_W": 0.62,
+   "lebar_W": 0.645,
    "tebal_unit": 0.016,
    "warna": "#8C8C8C"
   },
@@ -58,11 +58,11 @@
    "font": "Script/designbundles/Sihaloho Script/Sihalohoserif-Regular.otf",
    "huruf": "besar",
    "susun": "kata",
-   "tinggi_caps_pctW": 11.26,
+   "tinggi_caps_pctW": 11.58,
    "track_em": 0.0,
    "jarak_kata_capH": 0.32,
    "justify": false,
-   "lebar_maks_W": 0.84,
+   "lebar_maks_W": 0.86,
    "tebal": 0,
    "senget_darjah": 0,
    "distress": null,
@@ -72,8 +72,8 @@
    "font": "Script/designbundles/Sihaloho Script/Sihalohoserif-Regular.otf",
    "huruf": "besar",
    "susun": "terus",
-   "saiz_unit": 0.424,
-   "had_lebar_W": 0.66,
+   "saiz_unit": 0.388,
+   "had_lebar_W": 0.7,
    "kecil_min": 0.8,
    "tebal": 0,
    "senget_darjah": 0,
@@ -85,8 +85,8 @@
    "font": "Serif/little big bundle/Radka/Radka Regular.ttf",
    "huruf": "asal",
    "susun": "terus",
-   "saiz_unit": 0.424,
-   "had_lebar_W": 0.66,
+   "saiz_unit": 0.388,
+   "had_lebar_W": 0.7,
    "kecil_min": 0.8,
    "tebal": 0,
    "senget_darjah": 0,
@@ -96,22 +96,22 @@
  },
  "jarak": {
   "atas>italik": {
-   "gap": 0.27
+   "gap": 0.17
   },
   "italik>garis": {
-   "gap": 0.62
+   "gap": 0.8
   },
   "garis>judul": {
-   "gap": 0.73
+   "gap": 0.62
   },
   "judul>judul": {
    "pitch": 1.14
   },
   "judul>garis": {
-   "gap": 0.71
+   "gap": 0.62
   },
   "garis>senarai": {
-   "gap": 0.75
+   "gap": 0.72
   }
  },
  "susunan": [

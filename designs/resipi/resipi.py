@@ -27,6 +27,7 @@ Tambahan v1.2 (semua pilihan; resipi v1.1 menghasilkan piksel yang sama):
   - slot `geser_W`: anjakan mendatar baris slot (nombor, atau senarai ikut baris) = susunan berperingkat.
   - slot `jarak_masuk`: {gap} atau {pitch} untuk baris pertama slot (ganti jarak peranan>peranan).
   - garis `putar_darjah`: garis condong.
+  - kanvas `bawah_y` (ganti pusat_y): blok dijangkar pada bawah (gaya definisi: hujung blok tetap, ayat panjang naik ke atas).
   - jarak `{"dasar": x}`: garis dasar ke garis dasar (x unit), sesuai untuk skrip yang ekornya tidak sekata.
 
 Font TIDAK disimpan dalam repo. Laluan font dalam resipi adalah relatif kepada folder font
@@ -172,7 +173,7 @@ def sahkan(r):
             e.append(f"medan '{k}' tiada")
     if e:
         raise RalatResipi("; ".join(e))
-    e += [f"kanvas.{k} tiada" for k in W_KANVAS if k not in r["kanvas"]]
+    e += [f"kanvas.{k} tiada" for k in W_KANVAS if k not in r["kanvas"] and not (k == "pusat_y" and "bawah_y" in r["kanvas"])]
     if r["jajar"] not in ("tengah", "kiri"):
         e.append("jajar mesti 'tengah' atau 'kiri'")
     for n, p in r["peranan"].items():
@@ -459,7 +460,7 @@ def render(r, design, W, H, nisbah=None):
         topeng = {c: m.resize((int(bw * s), int(bh * s)), Image.LANCZOS) for c, m in topeng.items()}
     Bw, Bh = next(iter(topeng.values())).size
     cv = Image.new("RGB", (W, H), rgb(latar))
-    ox, oy = (W - Bw) // 2, int(H * kv["pusat_y"]) - Bh // 2
+    ox, oy = (W - Bw) // 2, (int(H * kv["bawah_y"]) - Bh if "bawah_y" in kv else int(H * kv["pusat_y"]) - Bh // 2)
     for c, m in topeng.items():
         cv.paste(rgb(c), (ox, oy), m)
 

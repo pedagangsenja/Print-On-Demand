@@ -2,14 +2,14 @@
  "id": "CT-A",
  "nama": "Definisi kamus",
  "versi": 1,
- "sumber": "8 Dis 2026, ikut contoh Azim: washing machine. Kata masukan serif tebal huruf kecil (Magnolia Plantation); sebutan + jenis kata Radka Regular dengan bahasa dalam Radka Italic; garis kelabu nipis; takrif Radka kecil. Jajar kiri di bahagian bawah poster.",
+ "sumber": "8 Dis 2026, ikut contoh Azim: washing machine. Kata masukan serif tebal huruf kecil (Magnolia Plantation); sebutan + jenis kata Radka Regular dengan bahasa dalam Radka Italic; garis kelabu nipis; takrif Radka kecil. Jajar kiri; blok dijangkar di bawah (hujung takrif 88% tinggi) seperti contoh.",
  "kanvas": {
   "latar": "#FFFFFF",
   "dakwat": "#141414",
-  "pusat_y": 0.66,
-  "had_lebar": 0.84,
+  "had_lebar": 0.9,
   "had_tinggi": 0.74,
-  "skala_muat_min": 1.0
+  "skala_muat_min": 1.0,
+  "bawah_y": 0.883
  },
  "unit": "kata",
  "optik": true,
@@ -26,12 +26,12 @@
    "font": "Serif/designbundles/Magnolia Plantation/MagnoliaPlantation.otf",
    "huruf": "kecil",
    "susun": "kata",
-   "tinggi_caps_pctW": 10.21,
+   "tinggi_caps_pctW": 11.45,
    "track_em": 0.0,
    "jarak_kata_capH": 0.3,
    "justify": false,
-   "lebar_maks_W": 0.8,
-   "tebal": 0,
+   "lebar_maks_W": 0.88,
+   "tebal": 0.012,
    "senget_darjah": 0,
    "distress": null,
    "warna": "dakwat"
@@ -40,8 +40,8 @@
    "font": "Serif/little big bundle/Radka/Radka Regular.ttf",
    "huruf": "asal",
    "susun": "terus",
-   "saiz_unit": 0.388,
-   "had_lebar_W": 0.8,
+   "saiz_unit": 0.331,
+   "had_lebar_W": 0.88,
    "kecil_min": 0.85,
    "tebal": 0,
    "senget_darjah": 0,
@@ -53,8 +53,8 @@
    "font": "Serif/little big bundle/Radka/Radka Italic.ttf",
    "huruf": "asal",
    "susun": "terus",
-   "saiz_unit": 0.388,
-   "had_lebar_W": 0.8,
+   "saiz_unit": 0.331,
+   "had_lebar_W": 0.88,
    "kecil_min": 0.85,
    "tebal": 0,
    "senget_darjah": 0,
@@ -63,16 +63,16 @@
   },
   "garis": {
    "jenis": "garis",
-   "lebar_W": 0.8,
-   "tebal_unit": 0.022,
+   "lebar_W": 0.88,
+   "tebal_unit": 0.02,
    "warna": "#7A7A7A"
   },
   "takrif": {
    "font": "Serif/little big bundle/Radka/Radka Regular.ttf",
    "huruf": "kecil",
    "susun": "terus",
-   "saiz_unit": 0.294,
-   "had_lebar_W": 0.8,
+   "saiz_unit": 0.241,
+   "had_lebar_W": 0.88,
    "kecil_min": 0.85,
    "tebal": 0,
    "senget_darjah": 0,
@@ -82,19 +82,19 @@
  },
  "jarak": {
   "kata>kata": {
-   "dasar": 1.08
+   "dasar": 1.13
   },
   "kata>sebut": {
-   "dasar": 0.84
+   "dasar": 0.764
   },
   "sebut>garis": {
-   "dasar": 0.57
+   "dasar": 0.59
   },
   "garis>takrif": {
-   "dasar": 0.52
+   "dasar": 0.548
   },
   "takrif>takrif": {
-   "dasar": 0.4
+   "dasar": 0.337
   }
  },
  "susunan": [

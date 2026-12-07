@@ -2,12 +2,12 @@
  "id": "CT-F",
  "nama": "Skrip berus kering + garis tekanan",
  "versi": 1,
- "sumber": "8 Dis 2026, ikut contoh Azim: Take a seat sweet cheeks. Skrip berus kering tinggi (Harmony King) bertimbun rapat dan berperingkat; garis merah jambu nipis condong 9.7 darjah merentasi bawah kata yang ditekan; hati kecil selepas kata akhir. Latar krim, dakwat arang.",
+ "sumber": "8 Dis 2026, ikut contoh Azim: Take a seat sweet cheeks. Skrip berus kering condong (Styledeep Brush) bertimbun rapat dan berperingkat; garis merah jambu nipis condong 9.7 darjah merentasi bawah kata yang ditekan; hati kecil selepas kata akhir. Latar krim, dakwat arang.",
  "kanvas": {
   "latar": "#F2EEE7",
   "dakwat": "#3A3A3D",
   "pusat_y": 0.5,
-  "had_lebar": 0.84,
+  "had_lebar": 0.88,
   "had_tinggi": 0.74,
   "skala_muat_min": 1.0
  },
@@ -23,14 +23,14 @@
  ],
  "peranan": {
   "kata": {
-   "font": "Script/dealjumbo/Harmony king/Harmonyking-Regular.otf",
+   "font": "Script/designbundles/Styledeep Brush Typeface/Styledeep Brush Typeface.otf",
    "huruf": "asal",
    "susun": "kata",
-   "tinggi_caps_pctW": 33.44,
+   "tinggi_caps_pctW": 25.02,
    "track_em": 0.0,
    "jarak_kata_capH": 0.1,
    "justify": false,
-   "lebar_maks_W": 0.8,
+   "lebar_maks_W": 0.88,
    "tebal": 0,
    "senget_darjah": 0,
    "distress": null,
@@ -39,7 +39,7 @@
   "garis": {
    "jenis": "garis",
    "lebar_W": 0.567,
-   "tebal_unit": 0.012,
+   "tebal_unit": 0.02,
    "warna": "#D9A3AB",
    "putar_darjah": 9.7
   },
@@ -49,18 +49,18 @@
    "aksara": "h",
    "warna": "dakwat",
    "putar_darjah": 0,
-   "saiz_unit": 0.11
+   "lebar_W": 0.035
   }
  },
  "jarak": {
   "kata>kata": {
-   "dasar": 0.66
+   "dasar": 0.863
   },
   "kata>garis": {
-   "dasar": 0.173
+   "dasar": 0.135
   },
   "garis>kata": {
-   "dasar": 0.487
+   "dasar": 0.728
   }
  },
  "susunan": [
@@ -70,8 +70,8 @@
    "baris_min": 1,
    "baris_maks": 2,
    "geser_W": [
-    -0.03,
-    0.045
+    -0.023,
+    0.056
    ],
    "kata_maks": 2
   },
@@ -80,7 +80,7 @@
    "peranan": "kata",
    "baris_min": 1,
    "baris_maks": 1,
-   "geser_W": -0.035,
+   "geser_W": -0.037,
    "kata_maks": 1
   },
   {
@@ -94,11 +94,11 @@
    "peranan": "kata",
    "baris_min": 1,
    "baris_maks": 1,
-   "geser_W": 0.02,
+   "geser_W": 0.01,
    "hujung": {
     "peranan": "hati",
-    "jarak_unit": 0.04,
-    "naik_unit": 0.22
+    "jarak_unit": 0.05,
+    "naik_unit": 0.15
    },
    "kata_maks": 2
   }

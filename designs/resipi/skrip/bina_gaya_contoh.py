@@ -14,6 +14,8 @@ AMB = 'Display/ambrosine.otf'; OM = 'Script/creative-market/ocean-magic/Ocean Ma
 SIH = 'Script/designbundles/Sihaloho Script/Sihalohoserif-Regular.otf'
 MAT = 'Script/designbundles/Wild Ones/Wild Ones.otf'  # MathilaScript diuji: huruf besar berbelit, baris berlanggar
 HAR = 'Script/dealjumbo/Harmony king/Harmonyking-Regular.otf'
+MSU = 'Script/designbundles/Mostly Sunshine/MostlySunshine-Regular.otf'
+STY = 'Script/designbundles/Styledeep Brush Typeface/Styledeep Brush Typeface.otf'
 CK = 'Dingbat/country_kitchen_extras.otf'; HARO = 'Script/dealjumbo/Harmony king/Harmonykingornaments-Regular.otf'
 
 def em(font, text):  # (lebar dakwat, tinggi caps) per em
@@ -47,49 +49,62 @@ def resipi_(id, nama, contoh, sebab, unit, peranan, susunan, jarak, peraturan, k
     return dict(id=id, nama=nama, versi=1, sumber=f'8 Dis 2026, ikut contoh Azim: {contoh}. ' + sebab,
                 kanvas=kanvas, unit=unit, optik=True, jajar=jajar, nisbah_wajib=['2:3', '3:4', '4:5', '11:14', 'A'],
                 peranan=peranan, jarak=jarak, susunan=susunan, peraturan_kata=peraturan)
-def kanvas(latar='#FFFFFF', dakwat='#141414', cy=0.5, hl=0.84, ht=0.74, smin=1.0):
-    return dict(latar=latar, dakwat=dakwat, pusat_y=cy, had_lebar=hl, had_tinggi=ht, skala_muat_min=smin)
+def kanvas(latar='#FFFFFF', dakwat='#141414', cy=0.5, hl=0.84, ht=0.74, smin=1.0, bawah=None):
+    k = dict(latar=latar, dakwat=dakwat, pusat_y=cy, had_lebar=hl, had_tinggi=ht, skala_muat_min=smin)
+    if bawah: k.pop('pusat_y'); k['bawah_y'] = bawah  # blok dijangkar pada bawah
+    return k
 
 G = {}  # resipi
 D = []  # design
-s = 0.80 / 0.93  # contoh definisi guna lebar 0.93W; kita kekal jidar 10%
+# v2 (8 Dis 3 AM, selepas Azim "recheck betul betul dan compare"): ukuran diambil semula daripada gambar contoh
+# dengan profil baris dakwat (ukur.py / banding.py) dan dibanding dengan poster kita yang guna AYAT SAMA.
+# Contoh ialah poster nisbah ~1.41 (siri A). Jidar contoh definisi ~2% (bibir bingkai); kita guna 6% -> k = 0.951.
+k = 0.88 / 0.925
+def U_(h): return h / 100
 
-# A. Definisi kamus (contoh "washing machine")
-hA = caps_lebar(MAG, 'machine', 0.52 * s); UA = hA / 100
+# A. Definisi kamus (contoh "washing machine"): ukuran contoh dalam %W, didarab k
+hA = caps_lebar(MAG, 'machine', 0.53 * k * 0.995); UA = U_(hA)   # lebar kata masukan sama dengan contoh
+SA = round(su_lebar(RAD, '[wosh-ing muh-sheen] noun • English', 0.864 * k, UA), 3)
+TA = round(su_lebar(RAD, 'where socks go to disappear', 0.488 * k, UA), 3)
 G['CT-A'] = resipi_('CT-A', 'Definisi kamus', 'washing machine',
-  'Kata masukan serif tebal huruf kecil (Magnolia Plantation); sebutan + jenis kata Radka Regular dengan bahasa dalam Radka Italic; garis kelabu nipis; takrif Radka kecil. Jajar kiri di bahagian bawah poster.',
-  'kata', dict(kata=kata(MAG, hA, 0.30, 0.80, 'kecil'),
-               sebut=terus(RAD, round(1.15 * su_lebar(RAD, '[wosh-ing muh-sheen] noun • English', 0.87 * s, UA), 3), 0.80, 0.85, 'asal', campur='italik'),
-               italik=terus(RADI, round(1.15 * su_lebar(RAD, '[wosh-ing muh-sheen] noun • English', 0.87 * s, UA), 3), 0.80, 0.85),
-               garis=garis(0.80, 0.022, '#7A7A7A'),
-               takrif=terus(RAD, round(1.2 * su_lebar(RAD, 'where socks go to disappear', 0.49 * s, UA), 3), 0.80, 0.85, 'kecil')),
+  'Kata masukan serif tebal huruf kecil (Magnolia Plantation); sebutan + jenis kata Radka Regular dengan bahasa dalam Radka Italic; garis kelabu nipis; takrif Radka kecil. Jajar kiri; blok dijangkar di bawah (hujung takrif 88% tinggi) seperti contoh.',
+  'kata', dict(kata=kata(MAG, hA, 0.30, 0.88, 'kecil', tebal=0.012),
+               sebut=terus(RAD, SA, 0.88, 0.85, 'asal', campur='italik'),
+               italik=terus(RADI, SA, 0.88, 0.85),
+               garis=garis(0.88, 0.02, '#7A7A7A'),
+               takrif=terus(RAD, TA, 0.88, 0.85, 'kecil')),
   [slot('kata', 'kata', 1, 2, 1), slot('sebut', 'sebut', 1, 1), slot('garis', 'garis', 1, 1), slot('takrif', 'takrif', 1, 2)],
-  {'kata>kata': {'dasar': 1.08}, 'kata>sebut': {'dasar': 0.84}, 'sebut>garis': {'dasar': 0.57},
-   'garis>takrif': {'dasar': 0.52}, 'takrif>takrif': {'dasar': 0.40}},
-  ['Kata masukan: 1-2 baris, satu perkataan sebaris, huruf kecil. Magnolia: huruf f tiada kerning (jurang fa/fo), elak atau semak mata.', 'Sebutan: [bunyi] jenis kata • *Bahasa* (bahasa dalam *...* = italik).',
-   'Takrif: 1-2 baris pendek, lucu atau mesra; huruf kecil.'], kanvas(cy=0.66), 'kiri')
+  {'kata>kata': {'dasar': round(13.6 * k / hA, 3)}, 'kata>sebut': {'dasar': round(9.2 * k / hA, 3)},
+   'sebut>garis': {'dasar': round(7.1 * k / hA, 3)}, 'garis>takrif': {'dasar': round(6.6 * k / hA, 3)},
+   'takrif>takrif': {'dasar': round(TA * 1.4, 3)}},
+  ['Kata masukan: 1-2 baris, satu perkataan sebaris, huruf kecil. Magnolia: huruf f tiada kerning (jurang fa/fo), elak atau semak mata.',
+   'Sebutan: [bunyi] jenis kata • *Bahasa* (bahasa dalam *...* = italik).', 'Takrif: 1-2 baris pendek, lucu atau mesra; huruf kecil.'],
+  kanvas(bawah=0.883, hl=0.90), 'kiri')
 D += [dict(id='A1', resipi='CT-A', teks=dict(kata=['laundry', 'basket'], sebut='[lawn-dree bas-kit] noun • *English*', garis=[''],
                                              takrif='the only basket in the house that is never empty')),
       dict(id='A2', resipi='CT-A', teks=dict(kata=['couch'], sebut='[kowch] noun • *English*', garis=[''],
                                              takrif='where weekend plans quietly turn into naps'))]
 
-# B. Definisi senarai (contoh "laundry room")
-hB = caps_lebar(MAG, 'laundry room', 0.74); UB = hB / 100
-suB = round(su_lebar(RAD, '[wosh-ing muh-sheen] noun • English', 0.87 * s, UA) * UA / UB, 3)
-suI = su_caps(RAD, 0.62 * em(RAD, 'H')[1] * suB / em(RAD, 'H')[1]) if False else round(suB * 0.86, 3)
-indent = round(ImageFont.truetype(R + RAD, 1000).getlength('1. ') / 1000 * suI * UB, 4)
+# B. Definisi senarai (contoh "laundry room"): templat sama dengan A; nisbah diukur pada contoh B (x-height kata masukan = xh)
+hB = hA; UB = UA
+xhB = 6.5 * k  # x-height kata masukan contoh (%W), sama seperti contoh A
+SB = round(0.34 * xhB / em(RAD, 'x')[1] / hB if False else 0.34 * xhB / 68.8 * 100 / hB, 3)   # Radka x-height = 0.688 em
+IB = round(0.23 * xhB / 68.8 * 100 / hB, 3)
+indent = round(ImageFont.truetype(R + RAD, 1000).getlength('1. ') / 1000 * IB * UB, 4)
 G['CT-B'] = resipi_('CT-B', 'Definisi senarai bernombor', 'laundry room',
-  'Sama keluarga dengan CT-A, tetapi takrif = 2-4 perkara bernombor. Baris sambungan diinden selepas nombor; jarak antara perkara lebih besar daripada jarak baris dalam satu perkara.',
-  'kata', dict(kata=kata(MAG, hB, 0.30, 0.80, 'kecil'),
-               sebut=terus(RAD, suB, 0.80, 0.85, campur='italik'), italik=terus(RADI, suB, 0.80, 0.85),
-               garis=garis(0.80, 0.022, '#7A7A7A'),
-               item=terus(RAD, suI, 0.80, 1.0, 'kecil')),
+  'Sama keluarga dengan CT-A; takrif = 2-4 perkara bernombor, baris sambungan diinden. Jarak diukur pada contoh: kata>sebut 1.40 xh, sebut>garis 1.14, garis>perkara 0.93, baris dalam perkara 0.80, antara perkara 1.22 (xh = x-height kata masukan).',
+  'kata', dict(kata=kata(MAG, hB, 0.30, 0.88, 'kecil', tebal=0.012),
+               sebut=terus(RAD, SB, 0.88, 0.85, campur='italik'), italik=terus(RADI, SB, 0.88, 0.85),
+               garis=garis(0.88, 0.02, '#7A7A7A'),
+               item=terus(RAD, IB, 0.88, 1.0, 'kecil')),
   [slot('kata', 'kata', 1, 1, 2), slot('sebut', 'sebut', 1, 1), slot('garis', 'garis', 1, 1),
-   slot('t1', 'item', 1, 2, geser_W=[0, indent]), slot('t2', 'item', 1, 2, geser_W=[0, indent], jarak_masuk={'dasar': 0.72}),
-   slot('t3', 'item', 0, 2, geser_W=[0, indent], jarak_masuk={'dasar': 0.72}), slot('t4', 'item', 0, 2, geser_W=[0, indent], jarak_masuk={'dasar': 0.72})],
-  {'kata>sebut': {'dasar': 0.84}, 'sebut>garis': {'dasar': 0.57}, 'garis>item': {'dasar': 0.60}, 'item>item': {'dasar': 0.46}},
-  ['Kata masukan: 1 baris, maks 2 perkataan, huruf kecil.', 'Perkara: mula dengan "1. ", "2. "...; baris kedua tanpa nombor (diinden automatik).',
-   'Setiap baris mesti muat 0.80 lebar tanpa dikecilkan; jika tidak, pecah baris dahulu.'], kanvas(cy=0.62), 'kiri')
+   slot('t1', 'item', 1, 3, geser_W=[0, indent]), slot('t2', 'item', 1, 3, geser_W=[0, indent], jarak_masuk={'dasar': round(1.22 * xhB / hB, 3)}),
+   slot('t3', 'item', 0, 3, geser_W=[0, indent], jarak_masuk={'dasar': round(1.22 * xhB / hB, 3)}),
+   slot('t4', 'item', 0, 3, geser_W=[0, indent], jarak_masuk={'dasar': round(1.22 * xhB / hB, 3)})],
+  {'kata>sebut': {'dasar': round(1.40 * xhB / hB, 3)}, 'sebut>garis': {'dasar': round(1.14 * xhB / hB, 3)},
+   'garis>item': {'dasar': round(0.93 * xhB / hB, 3)}, 'item>item': {'dasar': round(0.80 * xhB / hB, 3)}},
+  ['Kata masukan: 1 baris, maks 2 perkataan, huruf kecil.', 'Perkara: mula dengan "1. ", "2. "...; baris sambungan tanpa nombor (diinden automatik).',
+   'Setiap baris mesti muat 0.88 lebar tanpa dikecilkan; jika tidak, pecah baris dahulu.'], kanvas(bawah=0.913, hl=0.90), 'kiri')
 D += [dict(id='B1', resipi='CT-B', teks=dict(kata='laundry room', sebut='[lawn-dree room] noun • *English*', garis=[''],
             t1=['1. a small room with a very big job'], t2=['2. where clean clothes wait patiently', 'to be folded and put away'],
             t3=['3. the only room where the work', 'starts again the moment it ends'], t4=['4. proof that this family is busy,', 'a little messy and very much loved'])),
@@ -98,67 +113,72 @@ D += [dict(id='B1', resipi='CT-B', teks=dict(kata='laundry room', sebut='[lawn-d
             t3=['3. a place for long stories, warm', 'snacks and the last slice of cake']))]
 
 # C. Caps timbun + skrip penutup (contoh "THIS HOME IS FILLED ... laundry")
-hC = 14.5; UC = hC / 100
-G['CT-C'] = resipi_('CT-C', 'Caps serif sempit bertimbun + skrip penutup', 'This home is filled ... laundry',
-  'Caps serif sempit tebal (Ambrosine) bertimbun rapat, jajar kiri, memenuhi poster; perkataan terakhir = skrip monoline halus (Ocean Magic) sebagai punchline.',
-  'caps', dict(caps=kata(AMB, hC, 0.28, 0.86, 'besar', track=0.01),
-               skrip=terus(OM, su_lebar(OM, 'laundry', 0.62, UC), 0.78, 0.7, 'asal', tebal=0.010)),
-  [slot('ayat', 'caps', 3, 7, 3), slot('penutup', 'skrip', 1, 1, 2)],
-  {'caps>caps': {'pitch': 1.26}, 'caps>skrip': {'gap': 0.32}},
-  ['Caps: 3-7 baris, 1-3 perkataan sebaris, pecah ikut frasa.', 'Penutup skrip: 1-2 perkataan = punchline (kata yang membawa makna).'],
-  kanvas(cy=0.5, hl=0.86, ht=0.84, smin=0.85), 'kiri')
-D += [dict(id='C1', resipi='CT-C', teks=dict(ayat=['THIS HOME', 'RUNS ON', 'COFFEE,', 'KINDNESS', 'AND CLEAN'], penutup='laundry')),
-      dict(id='C2', resipi='CT-C', teks=dict(ayat=['IN THIS HOUSE', 'WE DO HUGS,', 'LONG NAPS', 'AND LAZY'], penutup='Sundays'))]
+# Contoh: caps 13.4%W, pitch 1.14 caps, kiri 7.8%W, skrip 'laundry' lebar 0.755W, jurang caps>skrip 0.29 caps, blok 5%-98% tinggi.
+hC = 13.4; UC = U_(hC)
+G['CT-C'] = resipi_('CT-C', 'Caps serif tebal bertimbun + skrip penutup', 'This home is filled ... laundry',
+  'Caps serif tebal (Magnolia Plantation; lebar/caps 5.9, contoh 6.3; Ambrosine 3.8 terlalu sempit) bertimbun sangat rapat (pitch 1.14), jajar kiri, memenuhi poster; perkataan terakhir = skrip monoline lebar (Mostly Sunshine, paling hampir dengan contoh).',
+  'caps', dict(caps=kata(MAG, hC, 0.28, 0.88, 'besar', tebal=0.012),
+               skrip=terus(MSU, su_lebar(MSU, 'laundry', 0.755, UC), 0.80, 0.7, 'asal')),
+  [slot('ayat', 'caps', 3, 7, 2), slot('penutup', 'skrip', 1, 1, 2)],
+  {'caps>caps': {'pitch': 1.14}, 'caps>skrip': {'gap': 0.29}},
+  ['Caps: 3-7 baris, 1-2 perkataan pendek sebaris (muat 0.88 lebar), pecah ikut frasa.', 'Penutup skrip: 1-2 perkataan = punchline.'],
+  kanvas(cy=0.515, hl=0.88, ht=0.90, smin=0.85), 'kiri')
+D += [dict(id='C1', resipi='CT-C', teks=dict(ayat=['OUR HOME', 'RUNS ON', 'COFFEE,', 'HUGS AND', 'CLEAN'], penutup='laundry')),
+      dict(id='C2', resipi='CT-C', teks=dict(ayat=['IN THIS', 'HOUSE WE', 'DO HUGS,', 'NAPS AND', 'LAZY'], penutup='Sundays'))]
 
 # D. Papan tanda klasik (contoh "OPEN 24 HOURS / THE LAUNDRY ROOM")
-hD = caps_lebar(SIH, 'LAUNDRY', 0.80); UD = hD / 100
+# Contoh: LAUNDRY 0.823W (caps 12.3%W), atas 0.41 caps, garis 0.645W; teks tanpa ikon berpusat 45% tinggi.
+hD = caps_lebar(SIH, 'LAUNDRY', 0.823); UD = U_(hD)
 G['CT-D'] = resipi_('CT-D', 'Papan tanda serif klasik', 'Open 24 hours / The laundry room',
-  'Satu serif klasik (Sihaloho Serif) dalam 3 saiz: baris atas kecil berjarak, tajuk besar bertimbun, senarai kecil dengan titik; italik nipis (Radka Italic) sebagai suara kedua; dua garis kelabu membingkai tajuk.',
+  'Satu serif klasik (Sihaloho Serif) dalam 3 saiz: baris atas kecil berjarak, tajuk besar bertimbun, senarai kecil dengan titik; italik nipis (Radka Italic) sebagai suara kedua; dua garis kelabu membingkai tajuk. Ikon contoh tidak ditiru.',
   'judul', dict(atas=kata(SIH, round(hD * 0.41, 2), 0.55, 0.72, 'besar', track=0.08),
-                italik=terus(RADI, su_lebar(RADI, 'self service', 0.30 * 0.80 / 0.83, UD), 0.60, 0.8, 'kecil'),
-                garis=garis(0.62, 0.016, '#8C8C8C'),
-                judul=kata(SIH, hD, 0.32, 0.84, 'besar'),
-                senarai=terus(SIH, su_caps(SIH, 0.32), 0.66, 0.8, 'besar', campur='titik'),
-                titik=terus(RAD, su_caps(SIH, 0.32), 0.66, 0.8)),
+                italik=terus(RADI, su_lebar(RADI, 'self service', 0.298, UD), 0.60, 0.8, 'kecil'),
+                garis=garis(0.645, 0.016, '#8C8C8C'),
+                judul=kata(SIH, hD, 0.32, 0.86, 'besar'),
+                senarai=terus(SIH, su_lebar(SIH, 'WASH • DRY • FOLD • IRON', 0.645, UD), 0.70, 0.8, 'besar', campur='titik'),
+                titik=terus(RAD, su_lebar(SIH, 'WASH • DRY • FOLD • IRON', 0.645, UD), 0.70, 0.8)),
   [slot('atas', 'atas', 1, 1, 3), slot('italik', 'italik', 1, 1, 4), slot('garis1', 'garis', 1, 1),
    slot('judul', 'judul', 1, 3, 1), slot('garis2', 'garis', 1, 1), slot('senarai', 'senarai', 1, 1)],
-  {'atas>italik': {'gap': 0.27}, 'italik>garis': {'gap': 0.62}, 'garis>judul': {'gap': 0.73}, 'judul>judul': {'pitch': 1.14},
-   'judul>garis': {'gap': 0.71}, 'garis>senarai': {'gap': 0.75}},
+  {'atas>italik': {'gap': 0.17}, 'italik>garis': {'gap': 0.80}, 'garis>judul': {'gap': 0.62}, 'judul>judul': {'pitch': 1.14},
+   'judul>garis': {'gap': 0.62}, 'garis>senarai': {'gap': 0.72}},
   ['Atas: maks 3 perkataan caps (muat 0.72 lebar).', 'Italik: 2-4 perkataan huruf kecil.', 'Tajuk: 1-3 baris, SATU perkataan sebaris.',
-   'Senarai: 3-4 perkataan dipisah *•*.'], kanvas(cy=0.48), 'tengah')
+   'Senarai: 3-4 perkataan dipisah *•*.'], kanvas(cy=0.45), 'tengah')
 D += [dict(id='D1', resipi='CT-D', teks=dict(atas='OPEN EVERY DAY', italik='family owned and operated', garis1=[''],
                                              judul=['THE', 'LAUNDRY', 'ROOM'], garis2=[''], senarai='SORT *•* WASH *•* DRY *•* FOLD')),
       dict(id='D2', resipi='CT-D', teks=dict(atas='FRESH EVERY DAY', italik='made with love', garis1=[''],
                                              judul=['THE', 'COFFEE', 'BAR'], garis2=[''], senarai='ESPRESSO *•* LATTE *•* MOCHA'))]
 
 # E. Berus bertimbun + hati merah + sapuan (contoh "Positive Mind Good Vibes")
-hE = caps_lebar(MAT, 'Positive', 0.60); UE = hE / 100
+hE = caps_lebar(MAT, 'Positive', 0.52); UE = hE / 100
 G['CT-E'] = resipi_('CT-E', 'Skrip berus bertimbun + hati', 'Positive Mind Good Vibes',
   'Skrip berus tegak (Wild Ones) satu perkataan sebaris, susun berperingkat sedikit; hati garis merah (Country Kitchen Extras) selepas kata terakhir; sapuan (Harmony King Ornaments) di bawah. Latar gelap seperti baju contoh.',
-  'kata', dict(kata=kata(MAT, hE, 0.12, 0.82),
+  'kata', dict(kata=kata(MAT, hE, 0.12, 0.82, tebal=0.010),
                hati=hiasan(CK, 'S', '#D2452F', -10, su=0.36),
                sapuan=hiasan(HARO, 'G', 'dakwat', 0, lw=0.36)),
   [slot('ayat', 'kata', 3, 4, 1, geser_W=[-0.012, 0.018, -0.006, 0.02], hujung=dict(peranan='hati', jarak_unit=0.12, naik_unit=0.2)),
    slot('sapuan', 'sapuan', 1, 1)],
-  {'kata>kata': {'dasar': 0.71}, 'kata>sapuan': {'gap': 0.06}},
+  {'kata>kata': {'dasar': 0.90}, 'kata>sapuan': {'gap': 0.06}},
   ['3-4 baris, SATU perkataan sebaris, huruf besar di awal setiap kata.', 'Hati merah sentiasa selepas kata terakhir; sapuan sentiasa di bawah.'],
   kanvas(latar='#1D1D1D', dakwat='#F3EFE7', cy=0.49, ht=0.78, smin=0.9), 'tengah')
 D += [dict(id='E1', resipi='CT-E', teks=dict(ayat=['Clean', 'Clothes', 'Happy', 'Home'], sapuan=[''])),
       dict(id='E2', resipi='CT-E', teks=dict(ayat=['Good', 'Things', 'Take', 'Time'], sapuan=['']))]
 
 # F. Skrip berus kering + garis merah jambu condong (contoh "Take a seat sweet cheeks")
-hF = caps_lebar(HAR, 'Take a', 0.60); UF = hF / 100
-gh = 0.567 * 0.1685 / 2 / UF  # separuh tinggi garis condong 9.7 darjah, dalam unit
+# Contoh (W = lebar kertas): 'Take a' 0.60W, 'cheeks' 0.67W, garis dasar ke garis dasar 0.216W, garis 0.567W condong 9.7 darjah,
+# pusat baris berperingkat -0.023 / +0.056 / -0.037 / +0.023 W, hati 0.035W. Font: Styledeep Brush (15 skrip berus diuji; paling hampir).
+hF = round(1.06 * (caps_lebar(STY, 'Take a', 0.60) + caps_lebar(STY, 'cheeks', 0.67)) / 2, 2); UF = U_(hF)  # x1.06: huruf contoh lebih tinggi (1.10 = F2 tidak muat)
+gh = 0.567 * 0.1685 / 2 / UF  # separuh tinggi garis condong, dalam unit
 G['CT-F'] = resipi_('CT-F', 'Skrip berus kering + garis tekanan', 'Take a seat sweet cheeks',
-  'Skrip berus kering tinggi (Harmony King) bertimbun rapat dan berperingkat; garis merah jambu nipis condong 9.7 darjah merentasi bawah kata yang ditekan; hati kecil selepas kata akhir. Latar krim, dakwat arang.',
-  'kata', dict(kata=kata(HAR, hF, 0.10, 0.80),
-               garis=garis(0.567, 0.012, '#D9A3AB', 9.7),
-               hati=hiasan(CK, 'h', 'dakwat', 0, su=0.11)),
-  [slot('ayat', 'kata', 1, 2, 2, geser_W=[-0.03, 0.045]), slot('tekan', 'kata', 1, 1, 1, geser_W=-0.035),
-   slot('garis', 'garis', 1, 1), slot('akhir', 'kata', 1, 1, 2, geser_W=0.02, hujung=dict(peranan='hati', jarak_unit=0.04, naik_unit=0.22))],
-  {'kata>kata': {'dasar': 0.66}, 'kata>garis': {'dasar': round(0.03 + gh, 3)}, 'garis>kata': {'dasar': round(0.66 - 0.03 - gh, 3)}},
+  'Skrip berus kering condong (Styledeep Brush) bertimbun rapat dan berperingkat; garis merah jambu nipis condong 9.7 darjah merentasi bawah kata yang ditekan; hati kecil selepas kata akhir. Latar krim, dakwat arang.',
+  'kata', dict(kata=kata(STY, hF, 0.10, 0.88),
+               garis=garis(0.567, 0.02, '#D9A3AB', 9.7),
+               hati=hiasan(CK, 'h', 'dakwat', 0, lw=0.035)),
+  [slot('ayat', 'kata', 1, 2, 2, geser_W=[-0.023, 0.056]), slot('tekan', 'kata', 1, 1, 1, geser_W=-0.037),
+   slot('garis', 'garis', 1, 1), slot('akhir', 'kata', 1, 1, 2, geser_W=0.01, hujung=dict(peranan='hati', jarak_unit=0.05, naik_unit=0.15))],
+  {'kata>kata': {'dasar': round(0.216 / UF, 3)}, 'kata>garis': {'dasar': round(-0.014 / UF + gh, 3)},
+   'garis>kata': {'dasar': round(0.216 / UF + 0.014 / UF - gh, 3)}},
   ['Ayat: 1-2 baris pembuka.', 'Tekan: SATU perkataan yang ditekan (bergaris).', 'Akhir: 1-2 perkataan + hati.'],
-  kanvas(latar='#F2EEE7', dakwat='#3A3A3D', cy=0.5), 'tengah')
+  kanvas(latar='#F2EEE7', dakwat='#3A3A3D', cy=0.5, hl=0.88), 'tengah')
 D += [dict(id='F1', resipi='CT-F', teks=dict(ayat=['Wash'], tekan='away', garis=[''], akhir='the day')),
       dict(id='F2', resipi='CT-F', teks=dict(ayat=['Sweet'], tekan='dreams', garis=[''], akhir='my love'))]
 

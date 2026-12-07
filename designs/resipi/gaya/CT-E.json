@@ -26,12 +26,12 @@
    "font": "Script/designbundles/Wild Ones/Wild Ones.otf",
    "huruf": "asal",
    "susun": "kata",
-   "tinggi_caps_pctW": 31.48,
+   "tinggi_caps_pctW": 27.29,
    "track_em": 0.0,
    "jarak_kata_capH": 0.12,
    "justify": false,
    "lebar_maks_W": 0.82,
-   "tebal": 0,
+   "tebal": 0.01,
    "senget_darjah": 0,
    "distress": null,
    "warna": "dakwat"
@@ -55,7 +55,7 @@
  },
  "jarak": {
   "kata>kata": {
-   "dasar": 0.71
+   "dasar": 0.9
   },
   "kata>sapuan": {
    "gap": 0.06

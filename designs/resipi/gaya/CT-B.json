@@ -2,14 +2,14 @@
  "id": "CT-B",
  "nama": "Definisi senarai bernombor",
  "versi": 1,
- "sumber": "8 Dis 2026, ikut contoh Azim: laundry room. Sama keluarga dengan CT-A, tetapi takrif = 2-4 perkara bernombor. Baris sambungan diinden selepas nombor; jarak antara perkara lebih besar daripada jarak baris dalam satu perkara.",
+ "sumber": "8 Dis 2026, ikut contoh Azim: laundry room. Sama keluarga dengan CT-A; takrif = 2-4 perkara bernombor, baris sambungan diinden. Jarak diukur pada contoh: kata>sebut 1.40 xh, sebut>garis 1.14, garis>perkara 0.93, baris dalam perkara 0.80, antara perkara 1.22 (xh = x-height kata masukan).",
  "kanvas": {
   "latar": "#FFFFFF",
   "dakwat": "#141414",
-  "pusat_y": 0.62,
-  "had_lebar": 0.84,
+  "had_lebar": 0.9,
   "had_tinggi": 0.74,
-  "skala_muat_min": 1.0
+  "skala_muat_min": 1.0,
+  "bawah_y": 0.913
  },
  "unit": "kata",
  "optik": true,
@@ -26,12 +26,12 @@
    "font": "Serif/designbundles/Magnolia Plantation/MagnoliaPlantation.otf",
    "huruf": "kecil",
    "susun": "kata",
-   "tinggi_caps_pctW": 10.19,
+   "tinggi_caps_pctW": 11.45,
    "track_em": 0.0,
    "jarak_kata_capH": 0.3,
    "justify": false,
-   "lebar_maks_W": 0.8,
-   "tebal": 0,
+   "lebar_maks_W": 0.88,
+   "tebal": 0.012,
    "senget_darjah": 0,
    "distress": null,
    "warna": "dakwat"
@@ -40,8 +40,8 @@
    "font": "Serif/little big bundle/Radka/Radka Regular.ttf",
    "huruf": "asal",
    "susun": "terus",
-   "saiz_unit": 0.338,
-   "had_lebar_W": 0.8,
+   "saiz_unit": 0.267,
+   "had_lebar_W": 0.88,
    "kecil_min": 0.85,
    "tebal": 0,
    "senget_darjah": 0,
@@ -53,8 +53,8 @@
    "font": "Serif/little big bundle/Radka/Radka Italic.ttf",
    "huruf": "asal",
    "susun": "terus",
-   "saiz_unit": 0.338,
-   "had_lebar_W": 0.8,
+   "saiz_unit": 0.267,
+   "had_lebar_W": 0.88,
    "kecil_min": 0.85,
    "tebal": 0,
    "senget_darjah": 0,
@@ -63,16 +63,16 @@
   },
   "garis": {
    "jenis": "garis",
-   "lebar_W": 0.8,
-   "tebal_unit": 0.022,
+   "lebar_W": 0.88,
+   "tebal_unit": 0.02,
    "warna": "#7A7A7A"
   },
   "item": {
    "font": "Serif/little big bundle/Radka/Radka Regular.ttf",
    "huruf": "kecil",
    "susun": "terus",
-   "saiz_unit": 0.291,
-   "had_lebar_W": 0.8,
+   "saiz_unit": 0.181,
+   "had_lebar_W": 0.88,
    "kecil_min": 1.0,
    "tebal": 0,
    "senget_darjah": 0,
@@ -82,16 +82,16 @@
  },
  "jarak": {
   "kata>sebut": {
-   "dasar": 0.84
+   "dasar": 0.756
   },
   "sebut>garis": {
-   "dasar": 0.57
+   "dasar": 0.616
   },
   "garis>item": {
-   "dasar": 0.6
+   "dasar": 0.502
   },
   "item>item": {
-   "dasar": 0.46
+   "dasar": 0.432
   }
  },
  "susunan": [
@@ -118,55 +118,55 @@
    "slot": "t1",
    "peranan": "item",
    "baris_min": 1,
-   "baris_maks": 2,
+   "baris_maks": 3,
    "geser_W": [
     0,
-    0.0337
+    0.0235
    ]
   },
   {
    "slot": "t2",
    "peranan": "item",
    "baris_min": 1,
-   "baris_maks": 2,
+   "baris_maks": 3,
    "geser_W": [
     0,
-    0.0337
+    0.0235
    ],
    "jarak_masuk": {
-    "dasar": 0.72
+    "dasar": 0.659
    }
   },
   {
    "slot": "t3",
    "peranan": "item",
    "baris_min": 0,
-   "baris_maks": 2,
+   "baris_maks": 3,
    "geser_W": [
     0,
-    0.0337
+    0.0235
    ],
    "jarak_masuk": {
-    "dasar": 0.72
+    "dasar": 0.659
    }
   },
   {
    "slot": "t4",
    "peranan": "item",
    "baris_min": 0,
-   "baris_maks": 2,
+   "baris_maks": 3,
    "geser_W": [
     0,
-    0.0337
+    0.0235
    ],
    "jarak_masuk": {
-    "dasar": 0.72
+    "dasar": 0.659
    }
   }
  ],
  "peraturan_kata": [
   "Kata masukan: 1 baris, maks 2 perkataan, huruf kecil.",
-  "Perkara: mula dengan \"1. \", \"2. \"...; baris kedua tanpa nombor (diinden automatik).",
-  "Setiap baris mesti muat 0.80 lebar tanpa dikecilkan; jika tidak, pecah baris dahulu."
+  "Perkara: mula dengan \"1. \", \"2. \"...; baris sambungan tanpa nombor (diinden automatik).",
+  "Setiap baris mesti muat 0.88 lebar tanpa dikecilkan; jika tidak, pecah baris dahulu."
  ]
 }
