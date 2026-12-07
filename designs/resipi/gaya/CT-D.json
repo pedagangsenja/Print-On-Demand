@@ -1,0 +1,164 @@
+{
+ "id": "CT-D",
+ "nama": "Papan tanda serif klasik",
+ "versi": 1,
+ "sumber": "8 Dis 2026, ikut contoh Azim: Open 24 hours / The laundry room. Satu serif klasik (Sihaloho Serif) dalam 3 saiz: baris atas kecil berjarak, tajuk besar bertimbun, senarai kecil dengan titik; italik nipis (Radka Italic) sebagai suara kedua; dua garis kelabu membingkai tajuk.",
+ "kanvas": {
+  "latar": "#FFFFFF",
+  "dakwat": "#141414",
+  "pusat_y": 0.48,
+  "had_lebar": 0.84,
+  "had_tinggi": 0.74,
+  "skala_muat_min": 1.0
+ },
+ "unit": "judul",
+ "optik": true,
+ "jajar": "tengah",
+ "nisbah_wajib": [
+  "2:3",
+  "3:4",
+  "4:5",
+  "11:14",
+  "A"
+ ],
+ "peranan": {
+  "atas": {
+   "font": "Script/designbundles/Sihaloho Script/Sihalohoserif-Regular.otf",
+   "huruf": "besar",
+   "susun": "kata",
+   "tinggi_caps_pctW": 4.62,
+   "track_em": 0.08,
+   "jarak_kata_capH": 0.55,
+   "justify": false,
+   "lebar_maks_W": 0.72,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  },
+  "italik": {
+   "font": "Serif/little big bundle/Radka/Radka Italic.ttf",
+   "huruf": "kecil",
+   "susun": "terus",
+   "saiz_unit": 0.364,
+   "had_lebar_W": 0.6,
+   "kecil_min": 0.8,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  },
+  "garis": {
+   "jenis": "garis",
+   "lebar_W": 0.62,
+   "tebal_unit": 0.016,
+   "warna": "#8C8C8C"
+  },
+  "judul": {
+   "font": "Script/designbundles/Sihaloho Script/Sihalohoserif-Regular.otf",
+   "huruf": "besar",
+   "susun": "kata",
+   "tinggi_caps_pctW": 11.26,
+   "track_em": 0.0,
+   "jarak_kata_capH": 0.32,
+   "justify": false,
+   "lebar_maks_W": 0.84,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  },
+  "senarai": {
+   "font": "Script/designbundles/Sihaloho Script/Sihalohoserif-Regular.otf",
+   "huruf": "besar",
+   "susun": "terus",
+   "saiz_unit": 0.424,
+   "had_lebar_W": 0.66,
+   "kecil_min": 0.8,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat",
+   "campur": "titik"
+  },
+  "titik": {
+   "font": "Serif/little big bundle/Radka/Radka Regular.ttf",
+   "huruf": "asal",
+   "susun": "terus",
+   "saiz_unit": 0.424,
+   "had_lebar_W": 0.66,
+   "kecil_min": 0.8,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  }
+ },
+ "jarak": {
+  "atas>italik": {
+   "gap": 0.27
+  },
+  "italik>garis": {
+   "gap": 0.62
+  },
+  "garis>judul": {
+   "gap": 0.73
+  },
+  "judul>judul": {
+   "pitch": 1.14
+  },
+  "judul>garis": {
+   "gap": 0.71
+  },
+  "garis>senarai": {
+   "gap": 0.75
+  }
+ },
+ "susunan": [
+  {
+   "slot": "atas",
+   "peranan": "atas",
+   "baris_min": 1,
+   "baris_maks": 1,
+   "kata_maks": 3
+  },
+  {
+   "slot": "italik",
+   "peranan": "italik",
+   "baris_min": 1,
+   "baris_maks": 1,
+   "kata_maks": 4
+  },
+  {
+   "slot": "garis1",
+   "peranan": "garis",
+   "baris_min": 1,
+   "baris_maks": 1
+  },
+  {
+   "slot": "judul",
+   "peranan": "judul",
+   "baris_min": 1,
+   "baris_maks": 3,
+   "kata_maks": 1
+  },
+  {
+   "slot": "garis2",
+   "peranan": "garis",
+   "baris_min": 1,
+   "baris_maks": 1
+  },
+  {
+   "slot": "senarai",
+   "peranan": "senarai",
+   "baris_min": 1,
+   "baris_maks": 1
+  }
+ ],
+ "peraturan_kata": [
+  "Atas: maks 3 perkataan caps (muat 0.72 lebar).",
+  "Italik: 2-4 perkataan huruf kecil.",
+  "Tajuk: 1-3 baris, SATU perkataan sebaris.",
+  "Senarai: 3-4 perkataan dipisah *•*."
+ ]
+}

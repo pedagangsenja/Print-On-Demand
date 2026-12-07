@@ -1,0 +1,172 @@
+{
+ "id": "CT-B",
+ "nama": "Definisi senarai bernombor",
+ "versi": 1,
+ "sumber": "8 Dis 2026, ikut contoh Azim: laundry room. Sama keluarga dengan CT-A, tetapi takrif = 2-4 perkara bernombor. Baris sambungan diinden selepas nombor; jarak antara perkara lebih besar daripada jarak baris dalam satu perkara.",
+ "kanvas": {
+  "latar": "#FFFFFF",
+  "dakwat": "#141414",
+  "pusat_y": 0.62,
+  "had_lebar": 0.84,
+  "had_tinggi": 0.74,
+  "skala_muat_min": 1.0
+ },
+ "unit": "kata",
+ "optik": true,
+ "jajar": "kiri",
+ "nisbah_wajib": [
+  "2:3",
+  "3:4",
+  "4:5",
+  "11:14",
+  "A"
+ ],
+ "peranan": {
+  "kata": {
+   "font": "Serif/designbundles/Magnolia Plantation/MagnoliaPlantation.otf",
+   "huruf": "kecil",
+   "susun": "kata",
+   "tinggi_caps_pctW": 10.19,
+   "track_em": 0.0,
+   "jarak_kata_capH": 0.3,
+   "justify": false,
+   "lebar_maks_W": 0.8,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  },
+  "sebut": {
+   "font": "Serif/little big bundle/Radka/Radka Regular.ttf",
+   "huruf": "asal",
+   "susun": "terus",
+   "saiz_unit": 0.338,
+   "had_lebar_W": 0.8,
+   "kecil_min": 0.85,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat",
+   "campur": "italik"
+  },
+  "italik": {
+   "font": "Serif/little big bundle/Radka/Radka Italic.ttf",
+   "huruf": "asal",
+   "susun": "terus",
+   "saiz_unit": 0.338,
+   "had_lebar_W": 0.8,
+   "kecil_min": 0.85,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  },
+  "garis": {
+   "jenis": "garis",
+   "lebar_W": 0.8,
+   "tebal_unit": 0.022,
+   "warna": "#7A7A7A"
+  },
+  "item": {
+   "font": "Serif/little big bundle/Radka/Radka Regular.ttf",
+   "huruf": "kecil",
+   "susun": "terus",
+   "saiz_unit": 0.291,
+   "had_lebar_W": 0.8,
+   "kecil_min": 1.0,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  }
+ },
+ "jarak": {
+  "kata>sebut": {
+   "dasar": 0.84
+  },
+  "sebut>garis": {
+   "dasar": 0.57
+  },
+  "garis>item": {
+   "dasar": 0.6
+  },
+  "item>item": {
+   "dasar": 0.46
+  }
+ },
+ "susunan": [
+  {
+   "slot": "kata",
+   "peranan": "kata",
+   "baris_min": 1,
+   "baris_maks": 1,
+   "kata_maks": 2
+  },
+  {
+   "slot": "sebut",
+   "peranan": "sebut",
+   "baris_min": 1,
+   "baris_maks": 1
+  },
+  {
+   "slot": "garis",
+   "peranan": "garis",
+   "baris_min": 1,
+   "baris_maks": 1
+  },
+  {
+   "slot": "t1",
+   "peranan": "item",
+   "baris_min": 1,
+   "baris_maks": 2,
+   "geser_W": [
+    0,
+    0.0337
+   ]
+  },
+  {
+   "slot": "t2",
+   "peranan": "item",
+   "baris_min": 1,
+   "baris_maks": 2,
+   "geser_W": [
+    0,
+    0.0337
+   ],
+   "jarak_masuk": {
+    "dasar": 0.72
+   }
+  },
+  {
+   "slot": "t3",
+   "peranan": "item",
+   "baris_min": 0,
+   "baris_maks": 2,
+   "geser_W": [
+    0,
+    0.0337
+   ],
+   "jarak_masuk": {
+    "dasar": 0.72
+   }
+  },
+  {
+   "slot": "t4",
+   "peranan": "item",
+   "baris_min": 0,
+   "baris_maks": 2,
+   "geser_W": [
+    0,
+    0.0337
+   ],
+   "jarak_masuk": {
+    "dasar": 0.72
+   }
+  }
+ ],
+ "peraturan_kata": [
+  "Kata masukan: 1 baris, maks 2 perkataan, huruf kecil.",
+  "Perkara: mula dengan \"1. \", \"2. \"...; baris kedua tanpa nombor (diinden automatik).",
+  "Setiap baris mesti muat 0.80 lebar tanpa dikecilkan; jika tidak, pecah baris dahulu."
+ ]
+}

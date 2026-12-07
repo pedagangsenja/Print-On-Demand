@@ -1,0 +1,185 @@
+# 6 gaya daripada contoh Azim (8 Dis 2026, 2:29 AM): setiap gaya = RESIPI tetap ikut slot + 2 DESIGN ayat asli.
+# Ukuran diambil daripada gambar contoh (lebar/kedudukan relatif) dan ditentukur kepada font koleksi Azim.
+# Enjin: Resipi v1.2 (designs/resipi/resipi.py). Jalankan: python3 -I bina.py [CT-A,CT-B]
+import sys, json, os
+sys.path.insert(0, '/home/user/rs/designs/resipi')
+import resipi
+from PIL import Image, ImageFont
+O = '/mnt/project-files/resipi/gaya-contoh-azim/'
+for d in ('gaya', 'contoh', 'poster'): os.makedirs(O + d, exist_ok=True)
+R = resipi.FONTS
+MAG = 'Serif/designbundles/Magnolia Plantation/MagnoliaPlantation.otf'
+RAD = 'Serif/little big bundle/Radka/Radka Regular.ttf'; RADI = 'Serif/little big bundle/Radka/Radka Italic.ttf'
+AMB = 'Display/ambrosine.otf'; OM = 'Script/creative-market/ocean-magic/Ocean Magic.otf'
+SIH = 'Script/designbundles/Sihaloho Script/Sihalohoserif-Regular.otf'
+MAT = 'Script/designbundles/Wild Ones/Wild Ones.otf'  # MathilaScript diuji: huruf besar berbelit, baris berlanggar
+HAR = 'Script/dealjumbo/Harmony king/Harmonyking-Regular.otf'
+CK = 'Dingbat/country_kitchen_extras.otf'; HARO = 'Script/dealjumbo/Harmony king/Harmonykingornaments-Regular.otf'
+
+def em(font, text):  # (lebar dakwat, tinggi caps) per em
+    f = ImageFont.truetype(R + font, 1000); b = resipi.ink(text, f).getbbox()
+    return (b[2] - b[0]) / 1000, resipi.caph(f) / 1000
+def caps_lebar(font, text, lw):  # tinggi caps %W supaya `text` = lw x W
+    w, c = em(font, text); return round(lw * c / w * 100, 2)
+def su_lebar(font, text, lw, U):  # saiz em (unit) supaya `text` = lw x W
+    return round(lw / em(font, text)[0] / U, 3)
+def su_caps(font, capsU):  # saiz em (unit) supaya tinggi caps = capsU x U
+    return round(capsU / em(font, 'H')[1], 3)
+
+def kata(font, h, wsp, lebar, huruf='asal', track=0.0, tebal=0, warna='dakwat'):
+    return dict(font=font, huruf=huruf, susun='kata', tinggi_caps_pctW=h, track_em=track, jarak_kata_capH=wsp,
+                justify=False, lebar_maks_W=lebar, tebal=tebal, senget_darjah=0, distress=None, warna=warna)
+def terus(font, su, hl, kmin, huruf='asal', tebal=0, warna='dakwat', **x):
+    return dict(font=font, huruf=huruf, susun='terus', saiz_unit=su, had_lebar_W=hl, kecil_min=kmin,
+                tebal=tebal, senget_darjah=0, distress=None, warna=warna, **x)
+def garis(lw, t, warna='dakwat', putar=0):
+    g = dict(jenis='garis', lebar_W=lw, tebal_unit=t, warna=warna)
+    if putar: g['putar_darjah'] = putar
+    return g
+def hiasan(font, aksara, warna, putar=0, su=None, lw=None):
+    h = dict(jenis='hiasan', font=font, aksara=aksara, warna=warna, putar_darjah=putar)
+    h.update({'saiz_unit': su} if su else {'lebar_W': lw}); return h
+def slot(nama, peranan, a, b, kmax=None, **x):
+    s = dict(slot=nama, peranan=peranan, baris_min=a, baris_maks=b, **x)
+    if kmax: s['kata_maks'] = kmax
+    return s
+def resipi_(id, nama, contoh, sebab, unit, peranan, susunan, jarak, peraturan, kanvas, jajar):
+    return dict(id=id, nama=nama, versi=1, sumber=f'8 Dis 2026, ikut contoh Azim: {contoh}. ' + sebab,
+                kanvas=kanvas, unit=unit, optik=True, jajar=jajar, nisbah_wajib=['2:3', '3:4', '4:5', '11:14', 'A'],
+                peranan=peranan, jarak=jarak, susunan=susunan, peraturan_kata=peraturan)
+def kanvas(latar='#FFFFFF', dakwat='#141414', cy=0.5, hl=0.84, ht=0.74, smin=1.0):
+    return dict(latar=latar, dakwat=dakwat, pusat_y=cy, had_lebar=hl, had_tinggi=ht, skala_muat_min=smin)
+
+G = {}  # resipi
+D = []  # design
+s = 0.80 / 0.93  # contoh definisi guna lebar 0.93W; kita kekal jidar 10%
+
+# A. Definisi kamus (contoh "washing machine")
+hA = caps_lebar(MAG, 'machine', 0.52 * s); UA = hA / 100
+G['CT-A'] = resipi_('CT-A', 'Definisi kamus', 'washing machine',
+  'Kata masukan serif tebal huruf kecil (Magnolia Plantation); sebutan + jenis kata Radka Regular dengan bahasa dalam Radka Italic; garis kelabu nipis; takrif Radka kecil. Jajar kiri di bahagian bawah poster.',
+  'kata', dict(kata=kata(MAG, hA, 0.30, 0.80, 'kecil'),
+               sebut=terus(RAD, round(1.15 * su_lebar(RAD, '[wosh-ing muh-sheen] noun • English', 0.87 * s, UA), 3), 0.80, 0.85, 'asal', campur='italik'),
+               italik=terus(RADI, round(1.15 * su_lebar(RAD, '[wosh-ing muh-sheen] noun • English', 0.87 * s, UA), 3), 0.80, 0.85),
+               garis=garis(0.80, 0.022, '#7A7A7A'),
+               takrif=terus(RAD, round(1.2 * su_lebar(RAD, 'where socks go to disappear', 0.49 * s, UA), 3), 0.80, 0.85, 'kecil')),
+  [slot('kata', 'kata', 1, 2, 1), slot('sebut', 'sebut', 1, 1), slot('garis', 'garis', 1, 1), slot('takrif', 'takrif', 1, 2)],
+  {'kata>kata': {'dasar': 1.08}, 'kata>sebut': {'dasar': 0.84}, 'sebut>garis': {'dasar': 0.57},
+   'garis>takrif': {'dasar': 0.52}, 'takrif>takrif': {'dasar': 0.40}},
+  ['Kata masukan: 1-2 baris, satu perkataan sebaris, huruf kecil. Magnolia: huruf f tiada kerning (jurang fa/fo), elak atau semak mata.', 'Sebutan: [bunyi] jenis kata • *Bahasa* (bahasa dalam *...* = italik).',
+   'Takrif: 1-2 baris pendek, lucu atau mesra; huruf kecil.'], kanvas(cy=0.66), 'kiri')
+D += [dict(id='A1', resipi='CT-A', teks=dict(kata=['laundry', 'basket'], sebut='[lawn-dree bas-kit] noun • *English*', garis=[''],
+                                             takrif='the only basket in the house that is never empty')),
+      dict(id='A2', resipi='CT-A', teks=dict(kata=['couch'], sebut='[kowch] noun • *English*', garis=[''],
+                                             takrif='where weekend plans quietly turn into naps'))]
+
+# B. Definisi senarai (contoh "laundry room")
+hB = caps_lebar(MAG, 'laundry room', 0.74); UB = hB / 100
+suB = round(su_lebar(RAD, '[wosh-ing muh-sheen] noun • English', 0.87 * s, UA) * UA / UB, 3)
+suI = su_caps(RAD, 0.62 * em(RAD, 'H')[1] * suB / em(RAD, 'H')[1]) if False else round(suB * 0.86, 3)
+indent = round(ImageFont.truetype(R + RAD, 1000).getlength('1. ') / 1000 * suI * UB, 4)
+G['CT-B'] = resipi_('CT-B', 'Definisi senarai bernombor', 'laundry room',
+  'Sama keluarga dengan CT-A, tetapi takrif = 2-4 perkara bernombor. Baris sambungan diinden selepas nombor; jarak antara perkara lebih besar daripada jarak baris dalam satu perkara.',
+  'kata', dict(kata=kata(MAG, hB, 0.30, 0.80, 'kecil'),
+               sebut=terus(RAD, suB, 0.80, 0.85, campur='italik'), italik=terus(RADI, suB, 0.80, 0.85),
+               garis=garis(0.80, 0.022, '#7A7A7A'),
+               item=terus(RAD, suI, 0.80, 1.0, 'kecil')),
+  [slot('kata', 'kata', 1, 1, 2), slot('sebut', 'sebut', 1, 1), slot('garis', 'garis', 1, 1),
+   slot('t1', 'item', 1, 2, geser_W=[0, indent]), slot('t2', 'item', 1, 2, geser_W=[0, indent], jarak_masuk={'dasar': 0.72}),
+   slot('t3', 'item', 0, 2, geser_W=[0, indent], jarak_masuk={'dasar': 0.72}), slot('t4', 'item', 0, 2, geser_W=[0, indent], jarak_masuk={'dasar': 0.72})],
+  {'kata>sebut': {'dasar': 0.84}, 'sebut>garis': {'dasar': 0.57}, 'garis>item': {'dasar': 0.60}, 'item>item': {'dasar': 0.46}},
+  ['Kata masukan: 1 baris, maks 2 perkataan, huruf kecil.', 'Perkara: mula dengan "1. ", "2. "...; baris kedua tanpa nombor (diinden automatik).',
+   'Setiap baris mesti muat 0.80 lebar tanpa dikecilkan; jika tidak, pecah baris dahulu.'], kanvas(cy=0.62), 'kiri')
+D += [dict(id='B1', resipi='CT-B', teks=dict(kata='laundry room', sebut='[lawn-dree room] noun • *English*', garis=[''],
+            t1=['1. a small room with a very big job'], t2=['2. where clean clothes wait patiently', 'to be folded and put away'],
+            t3=['3. the only room where the work', 'starts again the moment it ends'], t4=['4. proof that this family is busy,', 'a little messy and very much loved'])),
+      dict(id='B2', resipi='CT-B', teks=dict(kata='kitchen', sebut='[kich-uhn] noun • *English*', garis=[''],
+            t1=['1. the heart of the home'], t2=['2. where everyone gathers, even when', 'there are plenty of other rooms'],
+            t3=['3. a place for long stories, warm', 'snacks and the last slice of cake']))]
+
+# C. Caps timbun + skrip penutup (contoh "THIS HOME IS FILLED ... laundry")
+hC = 14.5; UC = hC / 100
+G['CT-C'] = resipi_('CT-C', 'Caps serif sempit bertimbun + skrip penutup', 'This home is filled ... laundry',
+  'Caps serif sempit tebal (Ambrosine) bertimbun rapat, jajar kiri, memenuhi poster; perkataan terakhir = skrip monoline halus (Ocean Magic) sebagai punchline.',
+  'caps', dict(caps=kata(AMB, hC, 0.28, 0.86, 'besar', track=0.01),
+               skrip=terus(OM, su_lebar(OM, 'laundry', 0.62, UC), 0.78, 0.7, 'asal', tebal=0.010)),
+  [slot('ayat', 'caps', 3, 7, 3), slot('penutup', 'skrip', 1, 1, 2)],
+  {'caps>caps': {'pitch': 1.26}, 'caps>skrip': {'gap': 0.32}},
+  ['Caps: 3-7 baris, 1-3 perkataan sebaris, pecah ikut frasa.', 'Penutup skrip: 1-2 perkataan = punchline (kata yang membawa makna).'],
+  kanvas(cy=0.5, hl=0.86, ht=0.84, smin=0.85), 'kiri')
+D += [dict(id='C1', resipi='CT-C', teks=dict(ayat=['THIS HOME', 'RUNS ON', 'COFFEE,', 'KINDNESS', 'AND CLEAN'], penutup='laundry')),
+      dict(id='C2', resipi='CT-C', teks=dict(ayat=['IN THIS HOUSE', 'WE DO HUGS,', 'LONG NAPS', 'AND LAZY'], penutup='Sundays'))]
+
+# D. Papan tanda klasik (contoh "OPEN 24 HOURS / THE LAUNDRY ROOM")
+hD = caps_lebar(SIH, 'LAUNDRY', 0.80); UD = hD / 100
+G['CT-D'] = resipi_('CT-D', 'Papan tanda serif klasik', 'Open 24 hours / The laundry room',
+  'Satu serif klasik (Sihaloho Serif) dalam 3 saiz: baris atas kecil berjarak, tajuk besar bertimbun, senarai kecil dengan titik; italik nipis (Radka Italic) sebagai suara kedua; dua garis kelabu membingkai tajuk.',
+  'judul', dict(atas=kata(SIH, round(hD * 0.41, 2), 0.55, 0.72, 'besar', track=0.08),
+                italik=terus(RADI, su_lebar(RADI, 'self service', 0.30 * 0.80 / 0.83, UD), 0.60, 0.8, 'kecil'),
+                garis=garis(0.62, 0.016, '#8C8C8C'),
+                judul=kata(SIH, hD, 0.32, 0.84, 'besar'),
+                senarai=terus(SIH, su_caps(SIH, 0.32), 0.66, 0.8, 'besar', campur='titik'),
+                titik=terus(RAD, su_caps(SIH, 0.32), 0.66, 0.8)),
+  [slot('atas', 'atas', 1, 1, 3), slot('italik', 'italik', 1, 1, 4), slot('garis1', 'garis', 1, 1),
+   slot('judul', 'judul', 1, 3, 1), slot('garis2', 'garis', 1, 1), slot('senarai', 'senarai', 1, 1)],
+  {'atas>italik': {'gap': 0.27}, 'italik>garis': {'gap': 0.62}, 'garis>judul': {'gap': 0.73}, 'judul>judul': {'pitch': 1.14},
+   'judul>garis': {'gap': 0.71}, 'garis>senarai': {'gap': 0.75}},
+  ['Atas: maks 3 perkataan caps (muat 0.72 lebar).', 'Italik: 2-4 perkataan huruf kecil.', 'Tajuk: 1-3 baris, SATU perkataan sebaris.',
+   'Senarai: 3-4 perkataan dipisah *•*.'], kanvas(cy=0.48), 'tengah')
+D += [dict(id='D1', resipi='CT-D', teks=dict(atas='OPEN EVERY DAY', italik='family owned and operated', garis1=[''],
+                                             judul=['THE', 'LAUNDRY', 'ROOM'], garis2=[''], senarai='SORT *•* WASH *•* DRY *•* FOLD')),
+      dict(id='D2', resipi='CT-D', teks=dict(atas='FRESH EVERY DAY', italik='made with love', garis1=[''],
+                                             judul=['THE', 'COFFEE', 'BAR'], garis2=[''], senarai='ESPRESSO *•* LATTE *•* MOCHA'))]
+
+# E. Berus bertimbun + hati merah + sapuan (contoh "Positive Mind Good Vibes")
+hE = caps_lebar(MAT, 'Positive', 0.60); UE = hE / 100
+G['CT-E'] = resipi_('CT-E', 'Skrip berus bertimbun + hati', 'Positive Mind Good Vibes',
+  'Skrip berus tegak (Wild Ones) satu perkataan sebaris, susun berperingkat sedikit; hati garis merah (Country Kitchen Extras) selepas kata terakhir; sapuan (Harmony King Ornaments) di bawah. Latar gelap seperti baju contoh.',
+  'kata', dict(kata=kata(MAT, hE, 0.12, 0.82),
+               hati=hiasan(CK, 'S', '#D2452F', -10, su=0.36),
+               sapuan=hiasan(HARO, 'G', 'dakwat', 0, lw=0.36)),
+  [slot('ayat', 'kata', 3, 4, 1, geser_W=[-0.012, 0.018, -0.006, 0.02], hujung=dict(peranan='hati', jarak_unit=0.12, naik_unit=0.2)),
+   slot('sapuan', 'sapuan', 1, 1)],
+  {'kata>kata': {'dasar': 0.71}, 'kata>sapuan': {'gap': 0.06}},
+  ['3-4 baris, SATU perkataan sebaris, huruf besar di awal setiap kata.', 'Hati merah sentiasa selepas kata terakhir; sapuan sentiasa di bawah.'],
+  kanvas(latar='#1D1D1D', dakwat='#F3EFE7', cy=0.49, ht=0.78, smin=0.9), 'tengah')
+D += [dict(id='E1', resipi='CT-E', teks=dict(ayat=['Clean', 'Clothes', 'Happy', 'Home'], sapuan=[''])),
+      dict(id='E2', resipi='CT-E', teks=dict(ayat=['Good', 'Things', 'Take', 'Time'], sapuan=['']))]
+
+# F. Skrip berus kering + garis merah jambu condong (contoh "Take a seat sweet cheeks")
+hF = caps_lebar(HAR, 'Take a', 0.60); UF = hF / 100
+gh = 0.567 * 0.1685 / 2 / UF  # separuh tinggi garis condong 9.7 darjah, dalam unit
+G['CT-F'] = resipi_('CT-F', 'Skrip berus kering + garis tekanan', 'Take a seat sweet cheeks',
+  'Skrip berus kering tinggi (Harmony King) bertimbun rapat dan berperingkat; garis merah jambu nipis condong 9.7 darjah merentasi bawah kata yang ditekan; hati kecil selepas kata akhir. Latar krim, dakwat arang.',
+  'kata', dict(kata=kata(HAR, hF, 0.10, 0.80),
+               garis=garis(0.567, 0.012, '#D9A3AB', 9.7),
+               hati=hiasan(CK, 'h', 'dakwat', 0, su=0.11)),
+  [slot('ayat', 'kata', 1, 2, 2, geser_W=[-0.03, 0.045]), slot('tekan', 'kata', 1, 1, 1, geser_W=-0.035),
+   slot('garis', 'garis', 1, 1), slot('akhir', 'kata', 1, 1, 2, geser_W=0.02, hujung=dict(peranan='hati', jarak_unit=0.04, naik_unit=0.22))],
+  {'kata>kata': {'dasar': 0.66}, 'kata>garis': {'dasar': round(0.03 + gh, 3)}, 'garis>kata': {'dasar': round(0.66 - 0.03 - gh, 3)}},
+  ['Ayat: 1-2 baris pembuka.', 'Tekan: SATU perkataan yang ditekan (bergaris).', 'Akhir: 1-2 perkataan + hati.'],
+  kanvas(latar='#F2EEE7', dakwat='#3A3A3D', cy=0.5), 'tengah')
+D += [dict(id='F1', resipi='CT-F', teks=dict(ayat=['Wash'], tekan='away', garis=[''], akhir='the day')),
+      dict(id='F2', resipi='CT-F', teks=dict(ayat=['Sweet'], tekan='dreams', garis=[''], akhir='my love'))]
+
+if __name__ == '__main__':
+    only = sys.argv[1].split(',') if len(sys.argv) > 1 else None
+    hasil = {}
+    for d in D:
+        r = G[d['resipi']]
+        if only and r['id'] not in only and d['id'] not in only: continue
+        json.dump(r, open(O + f"gaya/{r['id']}.json", 'w'), indent=1, ensure_ascii=False)
+        json.dump(d, open(O + f"contoh/{d['id']}.json", 'w'), indent=1, ensure_ascii=False)
+        try:
+            resipi.sahkan(r)
+            for n in r['nisbah_wajib']:  # semua nisbah mesti lulus (skala kecil)
+                W, H, _ = resipi.NISBAH[n]; resipi.render(r, d, W // 8, H // 8, n)
+            im, rk = resipi.render(r, d, 4800, 7200, '2:3')
+            im.save(O + f"poster/{d['id']}.png", dpi=(300, 300)); im.resize((800, 1200), Image.LANCZOS).save(O + f"poster/{d['id']}_kecil.png")
+            sem = resipi.semak(r, d, {'2:3': rk})
+            hasil[d['id']] = dict(resipi=r['id'], nama=r['nama'], blok=rk['blok'], semak=sem)
+            print(d['id'], 'OK', rk['blok'], {a: b['dikecilkan'] for a, b in rk['font'].items()}, sem)
+        except Exception as e:
+            print(d['id'], 'GAGAL', type(e).__name__, e)
+    f = O + 'poster/ringkasan.json'; old = json.load(open(f)) if os.path.exists(f) else {}
+    old.update(hasil); json.dump(old, open(f, 'w'), indent=1, ensure_ascii=False)

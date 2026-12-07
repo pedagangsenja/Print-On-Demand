@@ -1,0 +1,94 @@
+{
+ "id": "CT-E",
+ "nama": "Skrip berus bertimbun + hati",
+ "versi": 1,
+ "sumber": "8 Dis 2026, ikut contoh Azim: Positive Mind Good Vibes. Skrip berus tegak (Wild Ones) satu perkataan sebaris, susun berperingkat sedikit; hati garis merah (Country Kitchen Extras) selepas kata terakhir; sapuan (Harmony King Ornaments) di bawah. Latar gelap seperti baju contoh.",
+ "kanvas": {
+  "latar": "#1D1D1D",
+  "dakwat": "#F3EFE7",
+  "pusat_y": 0.49,
+  "had_lebar": 0.84,
+  "had_tinggi": 0.78,
+  "skala_muat_min": 0.9
+ },
+ "unit": "kata",
+ "optik": true,
+ "jajar": "tengah",
+ "nisbah_wajib": [
+  "2:3",
+  "3:4",
+  "4:5",
+  "11:14",
+  "A"
+ ],
+ "peranan": {
+  "kata": {
+   "font": "Script/designbundles/Wild Ones/Wild Ones.otf",
+   "huruf": "asal",
+   "susun": "kata",
+   "tinggi_caps_pctW": 31.48,
+   "track_em": 0.0,
+   "jarak_kata_capH": 0.12,
+   "justify": false,
+   "lebar_maks_W": 0.82,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  },
+  "hati": {
+   "jenis": "hiasan",
+   "font": "Dingbat/country_kitchen_extras.otf",
+   "aksara": "S",
+   "warna": "#D2452F",
+   "putar_darjah": -10,
+   "saiz_unit": 0.36
+  },
+  "sapuan": {
+   "jenis": "hiasan",
+   "font": "Script/dealjumbo/Harmony king/Harmonykingornaments-Regular.otf",
+   "aksara": "G",
+   "warna": "dakwat",
+   "putar_darjah": 0,
+   "lebar_W": 0.36
+  }
+ },
+ "jarak": {
+  "kata>kata": {
+   "dasar": 0.71
+  },
+  "kata>sapuan": {
+   "gap": 0.06
+  }
+ },
+ "susunan": [
+  {
+   "slot": "ayat",
+   "peranan": "kata",
+   "baris_min": 3,
+   "baris_maks": 4,
+   "geser_W": [
+    -0.012,
+    0.018,
+    -0.006,
+    0.02
+   ],
+   "hujung": {
+    "peranan": "hati",
+    "jarak_unit": 0.12,
+    "naik_unit": 0.2
+   },
+   "kata_maks": 1
+  },
+  {
+   "slot": "sapuan",
+   "peranan": "sapuan",
+   "baris_min": 1,
+   "baris_maks": 1
+  }
+ ],
+ "peraturan_kata": [
+  "3-4 baris, SATU perkataan sebaris, huruf besar di awal setiap kata.",
+  "Hati merah sentiasa selepas kata terakhir; sapuan sentiasa di bawah."
+ ]
+}

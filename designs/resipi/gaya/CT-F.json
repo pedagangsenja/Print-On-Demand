@@ -1,0 +1,111 @@
+{
+ "id": "CT-F",
+ "nama": "Skrip berus kering + garis tekanan",
+ "versi": 1,
+ "sumber": "8 Dis 2026, ikut contoh Azim: Take a seat sweet cheeks. Skrip berus kering tinggi (Harmony King) bertimbun rapat dan berperingkat; garis merah jambu nipis condong 9.7 darjah merentasi bawah kata yang ditekan; hati kecil selepas kata akhir. Latar krim, dakwat arang.",
+ "kanvas": {
+  "latar": "#F2EEE7",
+  "dakwat": "#3A3A3D",
+  "pusat_y": 0.5,
+  "had_lebar": 0.84,
+  "had_tinggi": 0.74,
+  "skala_muat_min": 1.0
+ },
+ "unit": "kata",
+ "optik": true,
+ "jajar": "tengah",
+ "nisbah_wajib": [
+  "2:3",
+  "3:4",
+  "4:5",
+  "11:14",
+  "A"
+ ],
+ "peranan": {
+  "kata": {
+   "font": "Script/dealjumbo/Harmony king/Harmonyking-Regular.otf",
+   "huruf": "asal",
+   "susun": "kata",
+   "tinggi_caps_pctW": 33.44,
+   "track_em": 0.0,
+   "jarak_kata_capH": 0.1,
+   "justify": false,
+   "lebar_maks_W": 0.8,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  },
+  "garis": {
+   "jenis": "garis",
+   "lebar_W": 0.567,
+   "tebal_unit": 0.012,
+   "warna": "#D9A3AB",
+   "putar_darjah": 9.7
+  },
+  "hati": {
+   "jenis": "hiasan",
+   "font": "Dingbat/country_kitchen_extras.otf",
+   "aksara": "h",
+   "warna": "dakwat",
+   "putar_darjah": 0,
+   "saiz_unit": 0.11
+  }
+ },
+ "jarak": {
+  "kata>kata": {
+   "dasar": 0.66
+  },
+  "kata>garis": {
+   "dasar": 0.173
+  },
+  "garis>kata": {
+   "dasar": 0.487
+  }
+ },
+ "susunan": [
+  {
+   "slot": "ayat",
+   "peranan": "kata",
+   "baris_min": 1,
+   "baris_maks": 2,
+   "geser_W": [
+    -0.03,
+    0.045
+   ],
+   "kata_maks": 2
+  },
+  {
+   "slot": "tekan",
+   "peranan": "kata",
+   "baris_min": 1,
+   "baris_maks": 1,
+   "geser_W": -0.035,
+   "kata_maks": 1
+  },
+  {
+   "slot": "garis",
+   "peranan": "garis",
+   "baris_min": 1,
+   "baris_maks": 1
+  },
+  {
+   "slot": "akhir",
+   "peranan": "kata",
+   "baris_min": 1,
+   "baris_maks": 1,
+   "geser_W": 0.02,
+   "hujung": {
+    "peranan": "hati",
+    "jarak_unit": 0.04,
+    "naik_unit": 0.22
+   },
+   "kata_maks": 2
+  }
+ ],
+ "peraturan_kata": [
+  "Ayat: 1-2 baris pembuka.",
+  "Tekan: SATU perkataan yang ditekan (bergaris).",
+  "Akhir: 1-2 perkataan + hati."
+ ]
+}

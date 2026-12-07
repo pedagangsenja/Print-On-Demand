@@ -62,6 +62,17 @@ JPG kualiti 95, profil sRGB dibenam, tanda 300 DPI. Nama fail `<ID>_<nisbah>_<Lx
 - `UJI-CIRI` menguji latar gelap, garis, senget dan distress. Ia bukan gaya.
 - `UJI02-tolak`, `UJI03-tolak` = contoh ayat yang ditolak.
 
+## Versi 1.2 (8 Dis 2026)
+
+Tambahan pilihan; resipi v1.1 menghasilkan piksel yang sama (165 render diuji: OM01-OM10, UJI, 20 resipi kombinasi KF-K01..K20, 5 nisbah setiap satu, beza 0).
+
+- `campur` (peranan susun `terus`): teks `*...*` dalam satu baris memakai peranan lain, cth. `[soh-fuh] noun • *English*`. Warna boleh berbeza. (Menutup had "satu baris = satu peranan" untuk baris terus.)
+- `jenis: "hiasan"`: satu glyph font simbol sebagai baris sendiri (sapuan) atau `hujung` slot (hati selepas kata terakhir).
+- Slot: `geser_W` (susun berperingkat), `jarak_masuk` (jarak berbeza untuk baris pertama slot, cth. antara perkara bernombor), `hujung`.
+- Jarak `{"dasar": x}` = garis dasar ke garis dasar (untuk skrip yang ekornya tidak sekata). Garis boleh `putar_darjah`.
+
+Resipi `CT-A` hingga `CT-F` (gaya ikut 6 contoh pemilik, 8 Dis) + design `contoh/CT-*.json`; skrip pembina `skrip/bina_gaya_contoh.py` (ukuran ditentukur daripada gambar contoh). Belum diluluskan pemilik.
+
 ## Had versi 1.1
 
 - Satu baris = satu peranan. Dua gaya dalam baris yang sama (cth. satu perkataan senget di tengah baris tegak) belum disokong.

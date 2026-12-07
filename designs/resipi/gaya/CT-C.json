@@ -1,0 +1,80 @@
+{
+ "id": "CT-C",
+ "nama": "Caps serif sempit bertimbun + skrip penutup",
+ "versi": 1,
+ "sumber": "8 Dis 2026, ikut contoh Azim: This home is filled ... laundry. Caps serif sempit tebal (Ambrosine) bertimbun rapat, jajar kiri, memenuhi poster; perkataan terakhir = skrip monoline halus (Ocean Magic) sebagai punchline.",
+ "kanvas": {
+  "latar": "#FFFFFF",
+  "dakwat": "#141414",
+  "pusat_y": 0.5,
+  "had_lebar": 0.86,
+  "had_tinggi": 0.84,
+  "skala_muat_min": 0.85
+ },
+ "unit": "caps",
+ "optik": true,
+ "jajar": "kiri",
+ "nisbah_wajib": [
+  "2:3",
+  "3:4",
+  "4:5",
+  "11:14",
+  "A"
+ ],
+ "peranan": {
+  "caps": {
+   "font": "Display/ambrosine.otf",
+   "huruf": "besar",
+   "susun": "kata",
+   "tinggi_caps_pctW": 14.5,
+   "track_em": 0.01,
+   "jarak_kata_capH": 0.28,
+   "justify": false,
+   "lebar_maks_W": 0.86,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  },
+  "skrip": {
+   "font": "Script/creative-market/ocean-magic/Ocean Magic.otf",
+   "huruf": "asal",
+   "susun": "terus",
+   "saiz_unit": 1.573,
+   "had_lebar_W": 0.78,
+   "kecil_min": 0.7,
+   "tebal": 0.01,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  }
+ },
+ "jarak": {
+  "caps>caps": {
+   "pitch": 1.26
+  },
+  "caps>skrip": {
+   "gap": 0.32
+  }
+ },
+ "susunan": [
+  {
+   "slot": "ayat",
+   "peranan": "caps",
+   "baris_min": 3,
+   "baris_maks": 7,
+   "kata_maks": 3
+  },
+  {
+   "slot": "penutup",
+   "peranan": "skrip",
+   "baris_min": 1,
+   "baris_maks": 1,
+   "kata_maks": 2
+  }
+ ],
+ "peraturan_kata": [
+  "Caps: 3-7 baris, 1-3 perkataan sebaris, pecah ikut frasa.",
+  "Penutup skrip: 1-2 perkataan = punchline (kata yang membawa makna)."
+ ]
+}
