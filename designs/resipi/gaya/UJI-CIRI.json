@@ -1,0 +1,137 @@
+{
+ "id": "UJI-CIRI",
+ "nama": "Ujian ciri enjin (BUKAN gaya): latar gelap, garis, senget, distress",
+ "versi": 1,
+ "sumber": "Dibuat 7 Dis 2026 hanya untuk menguji ciri enjin. Bukan cadangan gaya.",
+ "kanvas": {
+  "latar": "#141414",
+  "dakwat": "#EFEDE8",
+  "pusat_y": 0.5,
+  "had_lebar": 0.84,
+  "had_tinggi": 0.74,
+  "skala_muat_min": 1.0
+ },
+ "unit": "t",
+ "optik": false,
+ "jajar": "tengah",
+ "nisbah_wajib": [
+  "2:3",
+  "3:4",
+  "4:5",
+  "11:14",
+  "A"
+ ],
+ "peranan": {
+  "k": {
+   "jenis": "caps",
+   "font": "Sans/creative-market/winner-sans/WinnerSans-CondRegular.otf",
+   "huruf": "besar",
+   "susun": "kata",
+   "tinggi_caps_pctW": 2.2,
+   "track_em": 0.3,
+   "jarak_kata_capH": 1.2,
+   "tebal": 0,
+   "senget_darjah": 12,
+   "distress": null,
+   "warna": "#B9B4AA",
+   "justify": false,
+   "lebar_maks_W": 0.84
+  },
+  "g": {
+   "jenis": "garis",
+   "lebar_W": 0.18,
+   "tebal_unit": 0.04,
+   "warna": "#B9B4AA"
+  },
+  "t": {
+   "jenis": "caps",
+   "font": "Sans/creative-market/highrise/HighriseFont-Bold.otf",
+   "huruf": "besar",
+   "susun": "kata",
+   "tinggi_caps_pctW": 13.0,
+   "track_em": 0.02,
+   "jarak_kata_capH": 0.45,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": {
+    "kekuatan": 0.16,
+    "butir_unit": 0.035
+   },
+   "warna": "dakwat",
+   "justify": false,
+   "lebar_maks_W": 0.84
+  },
+  "u": {
+   "jenis": "caps",
+   "font": "Sans/creative-market/winner-sans/WinnerSans-CondRegular.otf",
+   "huruf": "besar",
+   "susun": "kata",
+   "tinggi_caps_pctW": 2.6,
+   "track_em": 0.22,
+   "jarak_kata_capH": 1.0,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat",
+   "justify": false,
+   "lebar_maks_W": 0.84
+  }
+ },
+ "jarak": {
+  "k>g": {
+   "gap": 0.3
+  },
+  "g>t": {
+   "gap": 0.35
+  },
+  "t>t": {
+   "pitch": 1.22
+  },
+  "t>g": {
+   "gap": 0.4
+  },
+  "g>u": {
+   "gap": 0.3
+  },
+  "u>u": {
+   "pitch": 0.42
+  }
+ },
+ "susunan": [
+  {
+   "slot": "atas",
+   "peranan": "k",
+   "baris_min": 1,
+   "baris_maks": 1,
+   "kata_maks": 4
+  },
+  {
+   "slot": "garis1",
+   "peranan": "g",
+   "baris_min": 1,
+   "baris_maks": 1
+  },
+  {
+   "slot": "tajuk",
+   "peranan": "t",
+   "baris_min": 1,
+   "baris_maks": 3,
+   "kata_maks": 2
+  },
+  {
+   "slot": "garis2",
+   "peranan": "g",
+   "baris_min": 1,
+   "baris_maks": 1
+  },
+  {
+   "slot": "bawah",
+   "peranan": "u",
+   "baris_min": 1,
+   "baris_maks": 2
+  }
+ ],
+ "peraturan_kata": [
+  "Tajuk = 1 hingga 3 baris, paling banyak 2 perkataan sebaris."
+ ]
+}

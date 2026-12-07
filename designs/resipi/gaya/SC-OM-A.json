@@ -1,0 +1,98 @@
+{
+ "id": "SC-OM-A",
+ "nama": "Skrip + caps Ocean Magic / A Bisik",
+ "versi": 1,
+ "sumber": "Ukuran tetap ikut rujukan 'Just breathe' (enjin4, 7 Dis 2026). Contoh ujian; BELUM diluluskan sebagai gaya pelancaran.",
+ "kanvas": {
+  "latar": "#FFFFFF",
+  "dakwat": "#000000",
+  "pusat_y": 0.48,
+  "had_lebar": 0.84,
+  "had_tinggi": 0.74,
+  "skala_muat_min": 1.0
+ },
+ "unit": "c",
+ "optik": true,
+ "jajar": "tengah",
+ "nisbah_wajib": [
+  "2:3",
+  "3:4",
+  "4:5",
+  "11:14",
+  "A"
+ ],
+ "peranan": {
+  "c": {
+   "jenis": "caps",
+   "font": "Sans/creative-market/winner-sans/WinnerSans-CondRegular.otf",
+   "huruf": "besar",
+   "susun": "kata",
+   "tinggi_caps_pctW": 6.0,
+   "track_em": 0.22,
+   "jarak_kata_capH": 1.0,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat",
+   "justify": false,
+   "lebar_maks_W": 0.84
+  },
+  "s": {
+   "jenis": "skrip",
+   "font": "Script/creative-market/ocean-magic/Ocean Magic.otf",
+   "huruf": "asal",
+   "susun": "terus",
+   "saiz_unit": 4.3,
+   "had_lebar_W": 0.8,
+   "kecil_min": 0.75,
+   "tebal": 0.012,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  }
+ },
+ "jarak": {
+  "c>c": {
+   "pitch": 2.1
+  },
+  "s>s": {
+   "gap": 0.3
+  },
+  "c>s": {
+   "gap": 0.42
+  },
+  "s>c": {
+   "gap": 0.42
+  }
+ },
+ "susunan": [
+  {
+   "slot": "pembuka",
+   "peranan": "c",
+   "baris_min": 1,
+   "baris_maks": 1,
+   "kata_maks": 3
+  },
+  {
+   "slot": "utama",
+   "peranan": "s",
+   "baris_min": 1,
+   "baris_maks": 1,
+   "kata_maks": 2
+  },
+  {
+   "slot": "badan",
+   "peranan": "c",
+   "baris_min": 1,
+   "baris_maks": 3
+  }
+ ],
+ "peraturan_kata": [
+  "Skrip = perkataan utama yang membawa makna atau perasaan. Ujian: baca skrip sahaja, mesej masih faham.",
+  "Caps = pembuka, kata fungsi dan penerangan.",
+  "Jangan skrip kata fungsi sahaja, kata negatif, atau pecah frasa di tengah.",
+  "Pecah baris caps ikut frasa (manual), bukan ikut lebar.",
+  "Skrip yang memulakan ayat bermula dengan huruf besar; selain itu huruf kecil.",
+  "Pembuka caps pendek, kemudian satu kata skrip."
+ ]
+}
