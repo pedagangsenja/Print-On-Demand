@@ -2,7 +2,7 @@
  "id": "CT-A",
  "nama": "Definisi kamus",
  "versi": 1,
- "sumber": "8 Dis 2026, ikut contoh Azim: washing machine. Kata masukan serif tebal huruf kecil (Magnolia Plantation); sebutan + jenis kata Radka Regular dengan bahasa dalam Radka Italic; garis kelabu nipis; takrif Radka kecil. Jajar kiri; blok dijangkar di bawah (hujung takrif 88% tinggi) seperti contoh.",
+ "sumber": "8 Dis 2026, ikut contoh Azim: washing machine. Kata masukan serif tebal huruf kecil (Playfair Display Black); sebutan + jenis kata EB Garamond dengan bahasa dalam EB Garamond Italic; garis kelabu nipis; takrif EB Garamond kecil. Jajar kiri; blok dijangkar di bawah (hujung takrif 88% tinggi) seperti contoh.",
  "kanvas": {
   "latar": "#FFFFFF",
   "dakwat": "#141414",
@@ -23,24 +23,24 @@
  ],
  "peranan": {
   "kata": {
-   "font": "Serif/designbundles/Magnolia Plantation/MagnoliaPlantation.otf",
+   "font": "Serif/ofl/playfair-display/PlayfairDisplay-Black.ttf",
    "huruf": "kecil",
    "susun": "kata",
-   "tinggi_caps_pctW": 11.45,
+   "tinggi_caps_pctW": 8.89,
    "track_em": 0.0,
    "jarak_kata_capH": 0.3,
    "justify": false,
    "lebar_maks_W": 0.88,
-   "tebal": 0.012,
+   "tebal": 0,
    "senget_darjah": 0,
    "distress": null,
    "warna": "dakwat"
   },
   "sebut": {
-   "font": "Serif/little big bundle/Radka/Radka Regular.ttf",
+   "font": "Serif/ofl/eb-garamond/EBGaramond-Regular.ttf",
    "huruf": "asal",
    "susun": "terus",
-   "saiz_unit": 0.331,
+   "saiz_unit": 0.646,
    "had_lebar_W": 0.88,
    "kecil_min": 0.85,
    "tebal": 0,
@@ -50,10 +50,10 @@
    "campur": "italik"
   },
   "italik": {
-   "font": "Serif/little big bundle/Radka/Radka Italic.ttf",
+   "font": "Serif/ofl/eb-garamond/EBGaramond-Italic.ttf",
    "huruf": "asal",
    "susun": "terus",
-   "saiz_unit": 0.331,
+   "saiz_unit": 0.646,
    "had_lebar_W": 0.88,
    "kecil_min": 0.85,
    "tebal": 0,
@@ -68,10 +68,10 @@
    "warna": "#7A7A7A"
   },
   "takrif": {
-   "font": "Serif/little big bundle/Radka/Radka Regular.ttf",
+   "font": "Serif/ofl/eb-garamond/EBGaramond-Regular.ttf",
    "huruf": "kecil",
    "susun": "terus",
-   "saiz_unit": 0.241,
+   "saiz_unit": 0.498,
    "had_lebar_W": 0.88,
    "kecil_min": 0.85,
    "tebal": 0,
@@ -82,19 +82,19 @@
  },
  "jarak": {
   "kata>kata": {
-   "dasar": 1.13
+   "dasar": 1.455
   },
   "kata>sebut": {
-   "dasar": 0.764
+   "dasar": 0.985
   },
   "sebut>garis": {
-   "dasar": 0.59
+   "dasar": 0.76
   },
   "garis>takrif": {
-   "dasar": 0.548
+   "dasar": 0.706
   },
   "takrif>takrif": {
-   "dasar": 0.337
+   "dasar": 0.697
   }
  },
  "susunan": [
@@ -125,7 +125,7 @@
   }
  ],
  "peraturan_kata": [
-  "Kata masukan: 1-2 baris, satu perkataan sebaris, huruf kecil. Magnolia: huruf f tiada kerning (jurang fa/fo), elak atau semak mata.",
+  "Kata masukan: 1-2 baris, satu perkataan sebaris, huruf kecil.",
   "Sebutan: [bunyi] jenis kata • *Bahasa* (bahasa dalam *...* = italik).",
   "Takrif: 1-2 baris pendek, lucu atau mesra; huruf kecil."
  ]

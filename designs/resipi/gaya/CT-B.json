@@ -23,24 +23,24 @@
  ],
  "peranan": {
   "kata": {
-   "font": "Serif/designbundles/Magnolia Plantation/MagnoliaPlantation.otf",
+   "font": "Serif/ofl/playfair-display/PlayfairDisplay-Black.ttf",
    "huruf": "kecil",
    "susun": "kata",
-   "tinggi_caps_pctW": 11.45,
+   "tinggi_caps_pctW": 8.89,
    "track_em": 0.0,
    "jarak_kata_capH": 0.3,
    "justify": false,
    "lebar_maks_W": 0.88,
-   "tebal": 0.012,
+   "tebal": 0,
    "senget_darjah": 0,
    "distress": null,
    "warna": "dakwat"
   },
   "sebut": {
-   "font": "Serif/little big bundle/Radka/Radka Regular.ttf",
+   "font": "Serif/ofl/eb-garamond/EBGaramond-Regular.ttf",
    "huruf": "asal",
    "susun": "terus",
-   "saiz_unit": 0.267,
+   "saiz_unit": 0.578,
    "had_lebar_W": 0.88,
    "kecil_min": 0.85,
    "tebal": 0,
@@ -50,10 +50,10 @@
    "campur": "italik"
   },
   "italik": {
-   "font": "Serif/little big bundle/Radka/Radka Italic.ttf",
+   "font": "Serif/ofl/eb-garamond/EBGaramond-Italic.ttf",
    "huruf": "asal",
    "susun": "terus",
-   "saiz_unit": 0.267,
+   "saiz_unit": 0.578,
    "had_lebar_W": 0.88,
    "kecil_min": 0.85,
    "tebal": 0,
@@ -68,10 +68,10 @@
    "warna": "#7A7A7A"
   },
   "item": {
-   "font": "Serif/little big bundle/Radka/Radka Regular.ttf",
+   "font": "Serif/ofl/eb-garamond/EBGaramond-Regular.ttf",
    "huruf": "kecil",
    "susun": "terus",
-   "saiz_unit": 0.181,
+   "saiz_unit": 0.391,
    "had_lebar_W": 0.88,
    "kecil_min": 1.0,
    "tebal": 0,
@@ -82,16 +82,16 @@
  },
  "jarak": {
   "kata>sebut": {
-   "dasar": 0.756
+   "dasar": 0.974
   },
   "sebut>garis": {
-   "dasar": 0.616
+   "dasar": 0.793
   },
   "garis>item": {
-   "dasar": 0.502
+   "dasar": 0.647
   },
   "item>item": {
-   "dasar": 0.432
+   "dasar": 0.556
   }
  },
  "susunan": [
@@ -121,7 +121,7 @@
    "baris_maks": 3,
    "geser_W": [
     0,
-    0.0235
+    0.0316
    ]
   },
   {
@@ -131,10 +131,10 @@
    "baris_maks": 3,
    "geser_W": [
     0,
-    0.0235
+    0.0316
    ],
    "jarak_masuk": {
-    "dasar": 0.659
+    "dasar": 0.849
    }
   },
   {
@@ -144,10 +144,10 @@
    "baris_maks": 3,
    "geser_W": [
     0,
-    0.0235
+    0.0316
    ],
    "jarak_masuk": {
-    "dasar": 0.659
+    "dasar": 0.849
    }
   },
   {
@@ -157,10 +157,10 @@
    "baris_maks": 3,
    "geser_W": [
     0,
-    0.0235
+    0.0316
    ],
    "jarak_masuk": {
-    "dasar": 0.659
+    "dasar": 0.849
    }
   }
  ],

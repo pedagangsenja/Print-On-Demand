@@ -2,7 +2,7 @@
  "id": "CT-D",
  "nama": "Papan tanda serif klasik",
  "versi": 1,
- "sumber": "8 Dis 2026, ikut contoh Azim: Open 24 hours / The laundry room. Satu serif klasik (Sihaloho Serif) dalam 3 saiz: baris atas kecil berjarak, tajuk besar bertimbun, senarai kecil dengan titik; italik nipis (Radka Italic) sebagai suara kedua; dua garis kelabu membingkai tajuk. Ikon contoh tidak ditiru.",
+ "sumber": "8 Dis 2026, ikut contoh Azim: Open 24 hours / The laundry room. Satu serif klasik (EB Garamond Medium) dalam 3 saiz: baris atas kecil berjarak, tajuk besar bertimbun, senarai kecil dengan titik; italik nipis (EB Garamond Italic) sebagai suara kedua; dua garis kelabu membingkai tajuk. Ikon contoh tidak ditiru.",
  "kanvas": {
   "latar": "#FFFFFF",
   "dakwat": "#141414",
@@ -23,10 +23,10 @@
  ],
  "peranan": {
   "atas": {
-   "font": "Script/designbundles/Sihaloho Script/Sihalohoserif-Regular.otf",
+   "font": "Serif/ofl/eb-garamond/EBGaramond-Medium.ttf",
    "huruf": "besar",
    "susun": "kata",
-   "tinggi_caps_pctW": 4.75,
+   "tinggi_caps_pctW": 4.59,
    "track_em": 0.08,
    "jarak_kata_capH": 0.55,
    "justify": false,
@@ -37,10 +37,10 @@
    "warna": "dakwat"
   },
   "italik": {
-   "font": "Serif/little big bundle/Radka/Radka Italic.ttf",
+   "font": "Serif/ofl/eb-garamond/EBGaramond-Italic.ttf",
    "huruf": "kecil",
    "susun": "terus",
-   "saiz_unit": 0.364,
+   "saiz_unit": 0.709,
    "had_lebar_W": 0.6,
    "kecil_min": 0.8,
    "tebal": 0,
@@ -55,10 +55,10 @@
    "warna": "#8C8C8C"
   },
   "judul": {
-   "font": "Script/designbundles/Sihaloho Script/Sihalohoserif-Regular.otf",
+   "font": "Serif/ofl/eb-garamond/EBGaramond-Medium.ttf",
    "huruf": "besar",
    "susun": "kata",
-   "tinggi_caps_pctW": 11.58,
+   "tinggi_caps_pctW": 11.2,
    "track_em": 0.0,
    "jarak_kata_capH": 0.32,
    "justify": false,
@@ -69,10 +69,10 @@
    "warna": "dakwat"
   },
   "senarai": {
-   "font": "Script/designbundles/Sihaloho Script/Sihalohoserif-Regular.otf",
+   "font": "Serif/ofl/eb-garamond/EBGaramond-Medium.ttf",
    "huruf": "besar",
    "susun": "terus",
-   "saiz_unit": 0.388,
+   "saiz_unit": 0.464,
    "had_lebar_W": 0.7,
    "kecil_min": 0.8,
    "tebal": 0,
@@ -82,10 +82,10 @@
    "campur": "titik"
   },
   "titik": {
-   "font": "Serif/little big bundle/Radka/Radka Regular.ttf",
+   "font": "Serif/ofl/eb-garamond/EBGaramond-Regular.ttf",
    "huruf": "asal",
    "susun": "terus",
-   "saiz_unit": 0.388,
+   "saiz_unit": 0.464,
    "had_lebar_W": 0.7,
    "kecil_min": 0.8,
    "tebal": 0,

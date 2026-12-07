@@ -2,7 +2,7 @@
  "id": "CT-C",
  "nama": "Caps serif tebal bertimbun + skrip penutup",
  "versi": 1,
- "sumber": "8 Dis 2026, ikut contoh Azim: This home is filled ... laundry. Caps serif tebal (Magnolia Plantation; lebar/caps 5.9, contoh 6.3; Ambrosine 3.8 terlalu sempit) bertimbun sangat rapat (pitch 1.14), jajar kiri, memenuhi poster; perkataan terakhir = skrip monoline lebar (Mostly Sunshine, paling hampir dengan contoh).",
+ "sumber": "8 Dis 2026, ikut contoh Azim: This home is filled ... laundry. Caps serif tebal (Playfair Display ExtraBold, Didone seperti contoh; pitch diukur 1.135 tinggi caps; saiz ikut lebar baris terlebar contoh) bertimbun sangat rapat (pitch 1.14), jajar kiri, memenuhi poster; perkataan terakhir = skrip monoline lebar (Mostly Sunshine, paling hampir dengan contoh).",
  "kanvas": {
   "latar": "#FFFFFF",
   "dakwat": "#141414",
@@ -23,15 +23,15 @@
  ],
  "peranan": {
   "caps": {
-   "font": "Serif/designbundles/Magnolia Plantation/MagnoliaPlantation.otf",
+   "font": "Serif/ofl/playfair-display/PlayfairDisplay-ExtraBold.ttf",
    "huruf": "besar",
    "susun": "kata",
-   "tinggi_caps_pctW": 13.4,
+   "tinggi_caps_pctW": 11.33,
    "track_em": 0.0,
    "jarak_kata_capH": 0.28,
    "justify": false,
    "lebar_maks_W": 0.88,
-   "tebal": 0.012,
+   "tebal": 0,
    "senget_darjah": 0,
    "distress": null,
    "warna": "dakwat"
@@ -40,7 +40,7 @@
    "font": "Script/designbundles/Mostly Sunshine/MostlySunshine-Regular.otf",
    "huruf": "asal",
    "susun": "terus",
-   "saiz_unit": 1.473,
+   "saiz_unit": 1.742,
    "had_lebar_W": 0.8,
    "kecil_min": 0.7,
    "tebal": 0,
@@ -51,7 +51,7 @@
  },
  "jarak": {
   "caps>caps": {
-   "pitch": 1.14
+   "pitch": 1.19
   },
   "caps>skrip": {
    "gap": 0.29
