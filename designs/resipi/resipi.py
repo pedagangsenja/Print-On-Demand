@@ -25,6 +25,8 @@ Tambahan v1.2 (semua pilihan; resipi v1.1 menghasilkan piksel yang sama):
     Medan wajib: font, aksara, warna, putar_darjah, dan SATU daripada saiz_unit / lebar_W.
   - slot `hujung`: {peranan (hiasan), jarak_unit, naik_unit} = hiasan selepas kata terakhir slot.
   - v1.3: hiasan boleh ada `tebal` (pilihan; nisbah saiz font, sama seperti teks).
+  - v1.4: kanvas `kiri_x` (pilihan) = blok bermula pada jidar kiri ini (gaya editorial jajar kiri).
+  - v1.4: slot boleh ada `jajar` sendiri: kiri / tengah / kanan (dalam lebar blok), cth. perenggan atau nama penulis jajar kanan.
   - slot `geser_W`: anjakan mendatar baris slot (nombor, atau senarai ikut baris) = susunan berperingkat.
   - slot `jarak_masuk`: {gap} atau {pitch} untuk baris pertama slot (ganti jarak peranan>peranan).
   - garis `putar_darjah`: garis condong.
@@ -214,6 +216,8 @@ def sahkan(r):
             e.append(f"slot {sl.get('slot')}: hujung.peranan mesti peranan jenis hiasan")
         if "hujung" in sl:
             e += [f"slot {sl.get('slot')}: hujung.{k} tiada" for k in ["jarak_unit", "naik_unit"] if k not in sl["hujung"]]
+        if sl.get("jajar", "kiri") not in ("kiri", "tengah", "kanan"):
+            e.append(f"slot {sl.get('slot')}: jajar mesti kiri / tengah / kanan")
         if sl.get("slot") in slot:
             e.append(f"slot {sl.get('slot')} berulang")
         slot.add(sl.get("slot"))
@@ -445,7 +449,10 @@ def render(r, design, W, H, nisbah=None):
         g = S[sl].get("geser_W", 0)
         n_ = nslot[sl] = nslot.get(sl, -1) + 1
         offs[i] += int(round(W * (g[min(n_, len(g) - 1)] if isinstance(g, list) else g)))
-    x0 = [((bw - im.width) // 2 if jajar == "tengah" else 0) + dx for im, dx in zip(rows, offs)]
+    def _x(im, sl):  # v1.4: slot boleh ada `jajar` sendiri (kiri / tengah / kanan) dalam blok
+        j_ = S[sl].get("jajar", jajar)
+        return (bw - im.width) // 2 if j_ == "tengah" else (bw - im.width if j_ == "kanan" else 0)
+    x0 = [_x(im, sl) + dx for im, dx, (_, _, sl) in zip(rows, offs, baris)]
     pad = -min(min(0, x) for x in x0)
     bw = max(bw, max(x + im.width for x, im in zip(x0, rows))) + pad
 
@@ -462,7 +469,8 @@ def render(r, design, W, H, nisbah=None):
         topeng = {c: m.resize((int(bw * s), int(bh * s)), Image.LANCZOS) for c, m in topeng.items()}
     Bw, Bh = next(iter(topeng.values())).size
     cv = Image.new("RGB", (W, H), rgb(latar))
-    ox, oy = (W - Bw) // 2, (int(H * kv["bawah_y"]) - Bh if "bawah_y" in kv else int(H * kv["pusat_y"]) - Bh // 2)
+    ox = int(W * kv["kiri_x"]) if "kiri_x" in kv else (W - Bw) // 2  # v1.4: kiri_x = blok dijangkar pada jidar kiri
+    oy = (int(H * kv["bawah_y"]) - Bh if "bawah_y" in kv else int(H * kv["pusat_y"]) - Bh // 2)
     for c, m in topeng.items():
         cv.paste(rgb(c), (ox, oy), m)
 
@@ -470,7 +478,7 @@ def render(r, design, W, H, nisbah=None):
         px=[W, H], skala_muat=round(s, 3), unit_px=round(U * s, 1),
         blok=dict(lebar_W=round(Bw / W, 3), tinggi_H=round(Bh / H, 3),
                   jidar_kiri_kanan_W=round(ox / W, 3), jidar_atas_H=round(oy / H, 3),
-                  jidar_bawah_H=round((H - oy - Bh) / H, 3)),
+                  jidar_bawah_H=round((H - oy - Bh) / H, 3), **({"jidar_kanan_W": round((W - ox - Bw) / W, 3)} if "kiri_x" in kv else {})),
         font={k: dict(font=P[k]["font"], saiz_px=round(v["sz"] * s), saiz_pt=round(v["sz"] * s / 300 * 72, 1),
                       tinggi_caps_pctW=round(caph(v["f"]) * s / W * 100, 2), tebal_px=v["sw"],
                       dikecilkan=v["kecil"]) for k, v in F.items()},

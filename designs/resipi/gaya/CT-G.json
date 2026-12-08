@@ -1,0 +1,157 @@
+{
+ "id": "CT-G",
+ "nama": "Caps sempit atas hitam",
+ "versi": 1,
+ "sumber": "8 Dis 2026, ikut contoh Azim: Discipline today success tomorrow. Caps sangat sempit tebal (Winner Sans UltraComp Bold: lebar/caps 3.50 lawan contoh 3.55, strok 0.144 lawan 0.143), satu-dua perkataan sebaris, jajar kiri; label kecil jarang + garis kelabu di atas; dua baris kecil jarang + garis + kaki di bawah (Winner Sans Medium). Latar hitam.",
+ "kanvas": {
+  "latar": "#151515",
+  "dakwat": "#F2F0EB",
+  "pusat_y": 0.51,
+  "had_lebar": 0.84,
+  "had_tinggi": 0.8,
+  "skala_muat_min": 0.75
+ },
+ "unit": "judul",
+ "optik": true,
+ "jajar": "kiri",
+ "nisbah_wajib": [
+  "2:3",
+  "3:4",
+  "4:5",
+  "11:14",
+  "A"
+ ],
+ "peranan": {
+  "label": {
+   "font": "Sans/creative-market/winner-sans/WinnerSans-Bold.otf",
+   "huruf": "besar",
+   "susun": "kata",
+   "tinggi_caps_pctW": 2.0,
+   "track_em": 0.45,
+   "jarak_kata_capH": 1.4,
+   "justify": false,
+   "lebar_maks_W": 0.84,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  },
+  "garis": {
+   "jenis": "garis",
+   "lebar_W": 0.815,
+   "tebal_unit": 0.0191,
+   "warna": "#8A8A8A"
+  },
+  "judul": {
+   "font": "Sans/creative-market/winner-sans/WinnerSans-UltraCompBold.otf",
+   "huruf": "besar",
+   "susun": "kata",
+   "tinggi_caps_pctW": 18.3,
+   "track_em": 0.0,
+   "jarak_kata_capH": 0.22,
+   "justify": false,
+   "lebar_maks_W": 0.84,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  },
+  "teks": {
+   "font": "Sans/creative-market/winner-sans/WinnerSans-Medium.otf",
+   "huruf": "besar",
+   "susun": "kata",
+   "tinggi_caps_pctW": 1.75,
+   "track_em": 0.18,
+   "jarak_kata_capH": 1.0,
+   "justify": false,
+   "lebar_maks_W": 0.84,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  },
+  "kaki": {
+   "font": "Sans/creative-market/winner-sans/WinnerSans-Bold.otf",
+   "huruf": "besar",
+   "susun": "kata",
+   "tinggi_caps_pctW": 1.25,
+   "track_em": 0.18,
+   "jarak_kata_capH": 1.5,
+   "justify": false,
+   "lebar_maks_W": 0.84,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  }
+ },
+ "jarak": {
+  "label>garis": {
+   "gap": 0.109
+  },
+  "garis>judul": {
+   "gap": 0.388
+  },
+  "judul>judul": {
+   "pitch": 1.13
+  },
+  "judul>teks": {
+   "gap": 0.443
+  },
+  "teks>teks": {
+   "pitch": 0.219
+  },
+  "teks>garis": {
+   "gap": 0.262
+  },
+  "garis>kaki": {
+   "gap": 0.158
+  }
+ },
+ "susunan": [
+  {
+   "slot": "label",
+   "peranan": "label",
+   "baris_min": 1,
+   "baris_maks": 1,
+   "kata_maks": 2
+  },
+  {
+   "slot": "garis1",
+   "peranan": "garis",
+   "baris_min": 1,
+   "baris_maks": 1
+  },
+  {
+   "slot": "judul",
+   "peranan": "judul",
+   "baris_min": 2,
+   "baris_maks": 5,
+   "kata_maks": 2
+  },
+  {
+   "slot": "teks",
+   "peranan": "teks",
+   "baris_min": 1,
+   "baris_maks": 2
+  },
+  {
+   "slot": "garis2",
+   "peranan": "garis",
+   "baris_min": 1,
+   "baris_maks": 1
+  },
+  {
+   "slot": "kaki",
+   "peranan": "kaki",
+   "baris_min": 1,
+   "baris_maks": 1
+  }
+ ],
+ "peraturan_kata": [
+  "Label: 1-2 perkataan.",
+  "Judul: 2-5 baris, maks 2 perkataan pendek sebaris (muat 0.84 lebar).",
+  "Teks: 1-2 baris ayat penerang.",
+  "Kaki: 3 perkataan pendek dengan titik."
+ ]
+}

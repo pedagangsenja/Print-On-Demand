@@ -1,0 +1,83 @@
+{
+ "id": "CT-I",
+ "nama": "Caps grotesk tebal + perenggan kanan",
+ "versi": 1,
+ "sumber": "8 Dis 2026, ikut contoh Azim: The ceiling is higher than you think. Caps grotesk sangat tebal lebar biasa (Winner Sans Black: lebar/caps 5.17 lawan contoh 5.06, strok 0.26 lawan 0.25) jajar kiri, baris pendek; perenggan serif (EB Garamond) jajar KANAN di bawah. Latar hitam.",
+ "kanvas": {
+  "latar": "#141414",
+  "dakwat": "#ECECEC",
+  "pusat_y": 0.5,
+  "had_lebar": 0.86,
+  "had_tinggi": 0.84,
+  "skala_muat_min": 0.75
+ },
+ "unit": "judul",
+ "optik": true,
+ "jajar": "kiri",
+ "nisbah_wajib": [
+  "2:3",
+  "3:4",
+  "4:5",
+  "11:14",
+  "A"
+ ],
+ "peranan": {
+  "judul": {
+   "font": "Sans/creative-market/winner-sans/WinnerSans-Black.otf",
+   "huruf": "besar",
+   "susun": "kata",
+   "tinggi_caps_pctW": 10.9,
+   "track_em": 0.0,
+   "jarak_kata_capH": 0.4,
+   "justify": false,
+   "lebar_maks_W": 0.86,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  },
+  "perenggan": {
+   "font": "Serif/ofl/eb-garamond/EBGaramond-Regular.ttf",
+   "huruf": "asal",
+   "susun": "terus",
+   "saiz_unit": 0.275,
+   "had_lebar_W": 0.62,
+   "kecil_min": 1.0,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  }
+ },
+ "jarak": {
+  "judul>judul": {
+   "pitch": 1.35
+  },
+  "judul>perenggan": {
+   "gap": 0.587
+  },
+  "perenggan>perenggan": {
+   "dasar": 0.376
+  }
+ },
+ "susunan": [
+  {
+   "slot": "judul",
+   "peranan": "judul",
+   "baris_min": 3,
+   "baris_maks": 5,
+   "kata_maks": 2
+  },
+  {
+   "slot": "perenggan",
+   "peranan": "perenggan",
+   "baris_min": 5,
+   "baris_maks": 9,
+   "jajar": "kanan"
+  }
+ ],
+ "peraturan_kata": [
+  "Judul: 3-5 baris, 1-2 perkataan sebaris (muat 0.86 lebar); titik di hujung.",
+  "Perenggan: 5-9 baris (pecah sendiri, muat 0.62 lebar), jajar kanan."
+ ]
+}

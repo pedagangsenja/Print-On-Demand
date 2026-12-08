@@ -1,0 +1,83 @@
+{
+ "id": "CT-J",
+ "nama": "Petikan caps sempit + nama kanan",
+ "versi": 1,
+ "sumber": "8 Dis 2026, ikut contoh Azim: In Italy you must always wash your hands. Petikan penuh caps sempit tebal (Winner Sans Comp ExtraBold: lebar/caps 7.68 lawan contoh 7.64, strok 0.179 lawan 0.170) bertimbun rapat jajar kiri hampir penuh lebar; nama kecil jajar kanan di bawah. Latar krim.",
+ "kanvas": {
+  "latar": "#EEECE7",
+  "dakwat": "#161616",
+  "pusat_y": 0.5,
+  "had_lebar": 0.88,
+  "had_tinggi": 0.84,
+  "skala_muat_min": 0.75
+ },
+ "unit": "judul",
+ "optik": true,
+ "jajar": "kiri",
+ "nisbah_wajib": [
+  "2:3",
+  "3:4",
+  "4:5",
+  "11:14",
+  "A"
+ ],
+ "peranan": {
+  "judul": {
+   "font": "Sans/creative-market/winner-sans/WinnerSans-CompExtraBold.otf",
+   "huruf": "besar",
+   "susun": "kata",
+   "tinggi_caps_pctW": 10.8,
+   "track_em": 0.0,
+   "jarak_kata_capH": 0.22,
+   "justify": false,
+   "lebar_maks_W": 0.88,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  },
+  "nama": {
+   "font": "Sans/creative-market/winner-sans/WinnerSans-CompExtraBold.otf",
+   "huruf": "besar",
+   "susun": "kata",
+   "tinggi_caps_pctW": 3.5,
+   "track_em": 0.0,
+   "jarak_kata_capH": 0.25,
+   "justify": false,
+   "lebar_maks_W": 0.88,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  }
+ },
+ "jarak": {
+  "judul>judul": {
+   "pitch": 1.25
+  },
+  "judul>nama": {
+   "gap": 0.713
+  }
+ },
+ "susunan": [
+  {
+   "slot": "judul",
+   "peranan": "judul",
+   "baris_min": 4,
+   "baris_maks": 8,
+   "kata_maks": 4
+  },
+  {
+   "slot": "nama",
+   "peranan": "nama",
+   "baris_min": 1,
+   "baris_maks": 1,
+   "jajar": "kanan",
+   "kata_maks": 3
+  }
+ ],
+ "peraturan_kata": [
+  "Judul: 4-8 baris, maks ~17 aksara sebaris (muat 0.88 lebar), pecah ikut frasa.",
+  "Nama: 1-3 perkataan (bukan nama orang/watak terkenal)."
+ ]
+}

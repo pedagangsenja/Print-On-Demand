@@ -71,6 +71,7 @@ Tambahan pilihan; resipi v1.1 menghasilkan piksel yang sama (165 render diuji: O
 - Slot: `geser_W` (susun berperingkat), `jarak_masuk` (jarak berbeza untuk baris pertama slot, cth. antara perkara bernombor), `hujung`.
 - Jarak `{"dasar": x}` = garis dasar ke garis dasar (untuk skrip yang ekornya tidak sekata). Garis boleh `putar_darjah`.
 - v1.3 (8 Dis): hiasan boleh ada `tebal` (pilihan). CT-E kini Callison (paling hampir baju contoh selepas 444 font diukur).
+- v1.4 (8 Dis): slot boleh ada `jajar` sendiri (kiri / tengah / kanan) dalam blok; kanvas `kiri_x` (blok dijangkar kiri, rekod tambah `jidar_kanan_W`). Resipi CT-G..J tiru 4 contoh Etsy (caps sempit hitam, editorial krim, caps tebal + perenggan kanan, petikan caps sempit); font Winner Sans / Highrise (berbayar, tidak dikomit) + EB Garamond (OFL). Regresi v1.1: 165 render, beza 0.
 - Kanvas `bawah_y` (ganti `pusat_y`): blok dijangkar pada bawah (gaya definisi: hujung blok tetap, ayat panjang naik ke atas).
 
 Resipi `CT-A` hingga `CT-F` (gaya ikut 6 contoh pemilik, 8 Dis) + design `contoh/CT-*.json`; skrip pembina `skrip/bina_gaya_contoh.py` (ukuran ditentukur daripada gambar contoh). Semakan v2 (8 Dis): setiap resipi dijana dengan ayat SAMA seperti contoh dan ditindih pada gambar contoh; ukuran (saiz, jarak garis dasar, lebar) dilaras ikut ukuran itu. Font A-D ditukar 8 Dis (pemilik kata font lama buruk): Playfair Display Black/ExtraBold + EB Garamond, kedua-dua lesen OFL (percuma, boleh dijual dalam poster); fail font di folder projek `fonts/Serif/ofl/`, tidak dikomit. Belum diluluskan pemilik.

@@ -1,0 +1,160 @@
+{
+ "id": "CT-H",
+ "nama": "Editorial caps ultra sempit + perenggan",
+ "versi": 1,
+ "sumber": "8 Dis 2026, ikut contoh Azim: Discipline builds freedom. Caps ultra sempit (Highrise Condensed: lebar/caps 2.57 lawan contoh 2.80, strok 0.105 lawan 0.094; dipilih selepas banding kata sama saiz kerana bentuk bulat lebih hampir daripada Winner Sans UltraComp Regular) bertimbun jajar kiri; label kecil bernombor + garis pendek di atas; garis nipis; perenggan serif buku (EB Garamond) 9-12 baris; kaki italik. Tulisan Jepun, cop merah dan label menegak contoh TIDAK ditiru.",
+ "kanvas": {
+  "latar": "#ECE7DE",
+  "dakwat": "#1C1C1C",
+  "pusat_y": 0.5,
+  "had_lebar": 0.84,
+  "had_tinggi": 0.86,
+  "skala_muat_min": 0.75,
+  "kiri_x": 0.08
+ },
+ "unit": "judul",
+ "optik": true,
+ "jajar": "kiri",
+ "nisbah_wajib": [
+  "2:3",
+  "3:4",
+  "4:5",
+  "11:14",
+  "A"
+ ],
+ "peranan": {
+  "label": {
+   "font": "Serif/ofl/eb-garamond/EBGaramond-Regular.ttf",
+   "huruf": "besar",
+   "susun": "kata",
+   "tinggi_caps_pctW": 1.25,
+   "track_em": 0.14,
+   "jarak_kata_capH": 1.0,
+   "justify": false,
+   "lebar_maks_W": 0.6,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  },
+  "garis": {
+   "jenis": "garis",
+   "lebar_W": 0.03,
+   "tebal_unit": 0.0135,
+   "warna": "#333333"
+  },
+  "judul": {
+   "font": "Sans/creative-market/highrise/HighriseFont-Condensed.otf",
+   "huruf": "besar",
+   "susun": "kata",
+   "tinggi_caps_pctW": 18.5,
+   "track_em": 0.0,
+   "jarak_kata_capH": 0.22,
+   "justify": false,
+   "lebar_maks_W": 0.84,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  },
+  "garisp": {
+   "jenis": "garis",
+   "lebar_W": 0.57,
+   "tebal_unit": 0.0119,
+   "warna": "#333333"
+  },
+  "perenggan": {
+   "font": "Serif/ofl/eb-garamond/EBGaramond-Regular.ttf",
+   "huruf": "asal",
+   "susun": "terus",
+   "saiz_unit": 0.146,
+   "had_lebar_W": 0.52,
+   "kecil_min": 1.0,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  },
+  "kaki": {
+   "font": "Serif/ofl/eb-garamond/EBGaramond-Italic.ttf",
+   "huruf": "asal",
+   "susun": "terus",
+   "saiz_unit": 0.141,
+   "had_lebar_W": 0.52,
+   "kecil_min": 1.0,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  }
+ },
+ "jarak": {
+  "label>garis": {
+   "gap": 0.065
+  },
+  "garis>judul": {
+   "gap": 0.595
+  },
+  "judul>judul": {
+   "pitch": 1.16
+  },
+  "judul>garisp": {
+   "gap": 0.27
+  },
+  "garisp>perenggan": {
+   "gap": 0.297
+  },
+  "perenggan>perenggan": {
+   "dasar": 0.195
+  },
+  "perenggan>kaki": {
+   "gap": 0.757
+  }
+ },
+ "susunan": [
+  {
+   "slot": "label",
+   "peranan": "label",
+   "baris_min": 1,
+   "baris_maks": 1,
+   "kata_maks": 6
+  },
+  {
+   "slot": "garis1",
+   "peranan": "garis",
+   "baris_min": 1,
+   "baris_maks": 1
+  },
+  {
+   "slot": "judul",
+   "peranan": "judul",
+   "baris_min": 2,
+   "baris_maks": 4,
+   "kata_maks": 2
+  },
+  {
+   "slot": "garis2",
+   "peranan": "garisp",
+   "baris_min": 1,
+   "baris_maks": 1
+  },
+  {
+   "slot": "perenggan",
+   "peranan": "perenggan",
+   "baris_min": 6,
+   "baris_maks": 13
+  },
+  {
+   "slot": "kaki",
+   "peranan": "kaki",
+   "baris_min": 1,
+   "baris_maks": 1
+  }
+ ],
+ "peraturan_kata": [
+  "Label: siri + nombor.",
+  "Judul: 2-4 baris, maks 2 perkataan sebaris; titik di hujung.",
+  "Perenggan: 6-13 baris pendek (pecah sendiri, muat 0.52 lebar).",
+  "Kaki: satu ayat italik pendek."
+ ]
+}
