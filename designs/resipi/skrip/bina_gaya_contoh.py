@@ -12,6 +12,7 @@ MAG = 'Serif/designbundles/Magnolia Plantation/MagnoliaPlantation.otf'
 RAD = 'Serif/little big bundle/Radka/Radka Regular.ttf'; RADI = 'Serif/little big bundle/Radka/Radka Italic.ttf'
 AMB = 'Display/ambrosine.otf'; OM = 'Script/creative-market/ocean-magic/Ocean Magic.otf'
 SIH = 'Script/designbundles/Sihaloho Script/Sihalohoserif-Regular.otf'
+CAL = 'Script/dealjumbo/Callison/Callison.otf'  # CT-E sejak 8 Dis 8 AM: paling hampir baju contoh (444 font diukur)
 MAT = 'Script/designbundles/Wild Ones/Wild Ones.otf'  # MathilaScript diuji: huruf besar berbelit, baris berlanggar
 HAR = 'Script/dealjumbo/Harmony king/Harmonyking-Regular.otf'
 MSU = 'Script/designbundles/Mostly Sunshine/MostlySunshine-Regular.otf'
@@ -44,8 +45,9 @@ def garis(lw, t, warna='dakwat', putar=0):
     g = dict(jenis='garis', lebar_W=lw, tebal_unit=t, warna=warna)
     if putar: g['putar_darjah'] = putar
     return g
-def hiasan(font, aksara, warna, putar=0, su=None, lw=None):
+def hiasan(font, aksara, warna, putar=0, su=None, lw=None, tebal=0):
     h = dict(jenis='hiasan', font=font, aksara=aksara, warna=warna, putar_darjah=putar)
+    if tebal: h['tebal'] = tebal
     h.update({'saiz_unit': su} if su else {'lebar_W': lw}); return h
 def slot(nama, peranan, a, b, kmax=None, **x):
     s = dict(slot=nama, peranan=peranan, baris_min=a, baris_maks=b, **x)
@@ -155,15 +157,18 @@ D += [dict(id='D1', resipi='CT-D', teks=dict(atas='OPEN EVERY DAY', italik='prou
                                              judul=['THE', 'COFFEE', 'BAR'], garis2=[''], senarai='ESPRESSO *•* LATTE *•* MOCHA'))]
 
 # E. Berus bertimbun + hati merah + sapuan (contoh "Positive Mind Good Vibes")
-hE = caps_lebar(MAT, 'Positive', 0.52); UE = hE / 100
+# Contoh baju (piksel potongan 830 lebar): 'Positive' 505 px; garis dasar ke garis dasar 0.34 x lebar 'Positive'; pusat Mind +0.036, Vibes +0.006;
+# Jarak baris ikut x-height (contoh 3.25 xh; 2.9 supaya baris bertaut rapat seperti contoh) kerana Callison lebih sempit/tinggi daripada font contoh.
+# hati 85 px, 20 px selepas kata akhir, bawah hati 85 px atas garis dasar; sapuan 0.5 x lebar 'Positive'.
+LE = 0.50; hE = caps_lebar(CAL, 'Positive', LE); UE = hE / 100
 G['CT-E'] = resipi_('CT-E', 'Skrip berus bertimbun + hati', 'Positive Mind Good Vibes',
-  'Skrip berus tegak (Wild Ones) satu perkataan sebaris, susun berperingkat sedikit; hati garis merah (Country Kitchen Extras) selepas kata terakhir; sapuan (Harmony King Ornaments) di bawah. Latar gelap seperti baju contoh.',
-  'kata', dict(kata=kata(MAT, hE, 0.12, 0.82, tebal=0.010),
-               hati=hiasan(CK, 'S', '#D2452F', -10, su=0.36),
-               sapuan=hiasan(HARO, 'G', 'dakwat', 0, lw=0.36)),
-  [slot('ayat', 'kata', 3, 4, 1, geser_W=[-0.012, 0.018, -0.006, 0.02], hujung=dict(peranan='hati', jarak_unit=0.12, naik_unit=0.2)),
+  'Skrip berus tegak kasual (Callison) satu perkataan sebaris, susun berperingkat sedikit; hati garis merah (Country Kitchen Extras) selepas kata terakhir; sapuan (Harmony King Ornaments) di bawah. Latar gelap seperti baju contoh.',
+  'kata', dict(kata=kata(CAL, hE, 0.12, 0.82, tebal=0.016),
+               hati=hiasan(CK, 'S', '#D2452F', -10, su=0.62, tebal=0.02),
+               sapuan=hiasan(HARO, 'G', 'dakwat', 0, lw=round(0.5 * LE, 3), tebal=0.012)),
+  [slot('ayat', 'kata', 3, 4, 1, geser_W=[0, round(0.036 * LE, 3), 0, round(0.006 * LE, 3)], hujung=dict(peranan='hati', jarak_unit=0.40, naik_unit=0.05)),
    slot('sapuan', 'sapuan', 1, 1)],
-  {'kata>kata': {'dasar': 0.90}, 'kata>sapuan': {'gap': 0.06}},
+  {'kata>kata': {'dasar': round(2.9 * xh_em(CAL) / em(CAL, 'H')[1], 3)}, 'kata>sapuan': {'gap': 0.06}},
   ['3-4 baris, SATU perkataan sebaris, huruf besar di awal setiap kata.', 'Hati merah sentiasa selepas kata terakhir; sapuan sentiasa di bawah.'],
   kanvas(latar='#1D1D1D', dakwat='#F3EFE7', cy=0.49, ht=0.78, smin=0.9), 'tengah')
 D += [dict(id='E1', resipi='CT-E', teks=dict(ayat=['Clean', 'Clothes', 'Happy', 'Home'], sapuan=[''])),

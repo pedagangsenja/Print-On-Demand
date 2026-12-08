@@ -24,6 +24,7 @@ Tambahan v1.2 (semua pilihan; resipi v1.1 menghasilkan piksel yang sama):
   - peranan jenis 'hiasan': satu glyph (font simbol) sebagai baris sendiri, cth. garis sapuan / hati.
     Medan wajib: font, aksara, warna, putar_darjah, dan SATU daripada saiz_unit / lebar_W.
   - slot `hujung`: {peranan (hiasan), jarak_unit, naik_unit} = hiasan selepas kata terakhir slot.
+  - v1.3: hiasan boleh ada `tebal` (pilihan; nisbah saiz font, sama seperti teks).
   - slot `geser_W`: anjakan mendatar baris slot (nombor, atau senarai ikut baris) = susunan berperingkat.
   - slot `jarak_masuk`: {gap} atau {pitch} untuk baris pertama slot (ganti jarak peranan>peranan).
   - garis `putar_darjah`: garis condong.
@@ -135,7 +136,8 @@ def ink_hiasan(p, U, W):
     im = ink(p["aksara"], fon(p["font"], 400))
     b = im.getbbox()
     k = W * p["lebar_W"] / (b[2] - b[0]) if "lebar_W" in p else U * p["saiz_unit"] / (b[3] - b[1])
-    im = ink(p["aksara"], fon(p["font"], max(8, int(400 * k))))
+    sz = max(8, int(400 * k))
+    im = ink(p["aksara"], fon(p["font"], sz), sw=max(1, int(sz * p["tebal"])) if p.get("tebal") else 0)  # v1.3: tebal pilihan
     im = im.crop(im.getbbox())
     if p["putar_darjah"]:
         im = im.rotate(p["putar_darjah"], resample=Image.BICUBIC, expand=True)
