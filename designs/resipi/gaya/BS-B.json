@@ -1,0 +1,84 @@
+{
+ "id": "BS-B",
+ "nama": "Sans geometri huruf kecil + skrip berus (terang)",
+ "versi": 1,
+ "sumber": "9 Dis 2026, ikut rujukan Azim (logo perkataan sans geometri huruf kecil tebal + slogan skrip berus kering condong dengan tanda seru). Ukuran ditentukur dengan tindih pada gambar rujukan: Urbanist 700 (IoU 0.786, terbaik daripada 13 sans) + Better Rattler Rough (paling hampir daripada 4 skrip berus). Versi latar terang (krim), ukuran sama dengan BS-A.",
+ "kanvas": {
+  "latar": "#F4F1EC",
+  "dakwat": "#1C1C1C",
+  "pusat_y": 0.5,
+  "had_lebar": 0.86,
+  "had_tinggi": 0.62,
+  "skala_muat_min": 1.0
+ },
+ "unit": "kata",
+ "optik": true,
+ "jajar": "tengah",
+ "nisbah_wajib": [
+  "2:3",
+  "3:4",
+  "4:5",
+  "11:14",
+  "A"
+ ],
+ "peranan": {
+  "kata": {
+   "font": "Sans/ofl/urbanist/Urbanist-700.ttf",
+   "huruf": "kecil",
+   "susun": "kata",
+   "tinggi_caps_pctW": 10.6,
+   "track_em": 0.0,
+   "jarak_kata_capH": 0.342,
+   "justify": false,
+   "lebar_maks_W": 0.84,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  },
+  "skrip": {
+   "font": "Script/designbundles/BetterRattler/BetterRattlerRough-Regular.otf",
+   "huruf": "asal",
+   "susun": "terus",
+   "saiz_unit": 1.208,
+   "had_lebar_W": 0.82,
+   "kecil_min": 0.85,
+   "tebal": 0,
+   "senget_darjah": 0,
+   "distress": null,
+   "warna": "dakwat"
+  }
+ },
+ "jarak": {
+  "kata>kata": {
+   "dasar": 1.5
+  },
+  "kata>skrip": {
+   "dasar": 2.199
+  },
+  "skrip>skrip": {
+   "dasar": 1.39
+  }
+ },
+ "susunan": [
+  {
+   "slot": "kata",
+   "peranan": "kata",
+   "baris_min": 1,
+   "baris_maks": 2,
+   "kata_maks": 3
+  },
+  {
+   "slot": "slogan",
+   "peranan": "skrip",
+   "baris_min": 1,
+   "baris_maks": 2,
+   "geser_W": -0.012
+  }
+ ],
+ "peraturan_kata": [
+  "Kata: 1-3 perkataan pendek, huruf kecil (enjin tukar), seruan utama; 1 baris diutamakan, 2 baris jika perlu.",
+  "Slogan: ayat skrip pendek huruf awal besar, berakhir dengan tanda seru '!'; 1 baris diutamakan (<= ~24 aksara), maksimum 2 baris.",
+  "Tiada nama jenama, tiada petikan orang terkenal; ayat asal sahaja."
+ ]
+}

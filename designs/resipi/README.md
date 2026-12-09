@@ -86,3 +86,7 @@ Resipi `CT-A` hingga `CT-F` (gaya ikut 6 contoh pemilik, 8 Dis) + design `contoh
 Resipi `SC-OM-*` ialah contoh ujian. **Tiada gaya pelancaran diluluskan pemilik setakat 7 Dis 2026.**
 
 Font tidak disimpan dalam repo (berlesen). Laluan font relatif kepada `/mnt/project-files/fonts/` atau `POD_FONTS`. Gambar hasil tidak dikomit.
+
+## Resipi BS-A / BS-B (9 Dis 2026)
+
+Sans geometri huruf kecil tebal (Urbanist 700, OFL) di atas + slogan skrip berus kering condong (Better Rattler Rough, Design Bundles) di bawah, ikut rujukan pemilik. BS-A latar gelap, BS-B latar krim; ukuran sama. Ditentukur dengan tindih pada rujukan (`skrip/bs_iou_sans.py`: Urbanist 700 IoU 0.786, terbaik daripada 13 sans; `skrip/bs_kalib.py`: saiz skrip 1.208 unit, garis dasar kata ke skrip 2.199 unit). Design `contoh/BS01`-`BS10` (ayat asal). Font Urbanist di `fonts/Sans/ofl/urbanist/` (instance statik wght 700 daripada fail variable), tidak dikomit. Belum diluluskan pemilik.
