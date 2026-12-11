@@ -25,7 +25,7 @@ $gal    = array_map( 'intval', $product->get_gallery_image_ids() );
 $slides = array_values( array_filter( array_merge( array( $main ), $gal ) ) );
 $cats   = get_the_terms( $product->get_id(), 'product_cat' );
 $cat    = ( $cats && ! is_wp_error( $cats ) ) ? $cats[0] : null;
-$room   = isset( $gal[0] ) ? $gal[0] : 0;
+$room   = $main; // gambar bilik penuh (mockup lulus QC), tidak dipotong
 $cross  = $product->get_cross_sell_ids();
 if ( ! $cross ) {
 	$cross = wc_get_related_products( $product->get_id(), 4 );
