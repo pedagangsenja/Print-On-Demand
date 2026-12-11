@@ -1,0 +1,139 @@
+<?php
+/**
+ * Kepala dan kaki laman Fable 11.
+ */
+defined( 'ABSPATH' ) || exit;
+
+function f11_nav_items( $class ) {
+	if ( has_nav_menu( 'f11_main' ) ) {
+		return wp_nav_menu(
+			array(
+				'theme_location' => 'f11_main',
+				'container'      => false,
+				'menu_class'     => $class,
+				'depth'          => 1,
+				'echo'           => false,
+				'fallback_cb'    => false,
+			)
+		);
+	}
+	$out = '';
+	// Tiada menu WordPress ditetapkan: guna pautan kedai yang sama dengan kaki laman.
+	foreach ( f11_shop_links() as $t => $u ) {
+		$out .= '<li><a href="' . esc_url( $u ) . '">' . esc_html( $t ) . '</a></li>';
+	}
+	return '<ul class="' . esc_attr( $class ) . '">' . $out . '</ul>';
+}
+
+function f11_util_links() {
+	$out = '';
+	foreach ( array( 'Shipping' => 'shipping-and-delivery', 'Returns' => 'returns-and-replacements', 'Contact' => 'contact' ) as $t => $slug ) {
+		$p    = get_page_by_path( $slug );
+		$out .= '<a href="' . esc_url( $p ? get_permalink( $p ) : '#' ) . '">' . esc_html( $t ) . '</a>';
+	}
+	return $out;
+}
+
+/**
+ * Pautan troli. Kiraan diisi oleh skrip (selamat untuk halaman yang dicache).
+ * Blok Mini-Cart WooCommerce sengaja tidak dipakai di sini: ia menambah kira-kira 144 KB CSS dan 75 KB skrip pada setiap halaman.
+ */
+function f11_cart_link() {
+	if ( ! function_exists( 'WC' ) ) {
+		return '';
+	}
+	return '<a class="f11-cart" href="' . esc_url( wc_get_cart_url() ) . '" data-f11-cart>' . f11_icon( 'bag', 22 ) . '<span class="f11-cart__t">Cart (<span data-f11-count>0</span>)</span><span class="f11-cart__n" data-f11-count aria-hidden="true">0</span></a>';
+}
+
+function f11_header() {
+	if ( function_exists( 'f11_is_slim' ) && f11_is_slim() ) {
+		f11_header_slim();
+		return;
+	}
+	$t      = f11_ship_table();
+	$first  = f11_money( min( $t['unframed'] ) );
+	$extra  = f11_money( $t['extra'] );
+	$open   = function_exists( 'is_shop' ) && ( is_front_page() || is_shop() || is_product_taxonomy() || is_search() );
+	$simple = function_exists( 'is_checkout' ) && is_checkout();
+	?>
+	<div class="f11-util">
+		<div class="f11-con f11-util__in">
+			<span class="f11-util__d">Printed in the USA and shipped to US addresses. First print <?php echo esc_html( $first ); ?>, each extra print <?php echo esc_html( $extra ); ?>.</span>
+			<span class="f11-util__m">Printed in the USA. Extra prints ship for <?php echo esc_html( $extra ); ?> each.</span>
+			<span class="f11-util__links"><?php echo f11_util_links(); // phpcs:ignore ?></span>
+		</div>
+	</div>
+	<header class="f11-head<?php echo $open ? ' is-open' : ''; ?><?php echo $simple ? ' is-simple' : ''; ?>" id="masthead">
+		<div class="f11-con f11-head__top">
+			<div class="f11-head__left"><button type="button" class="f11-ib" aria-label="Menu" aria-controls="f11-drawer" aria-expanded="false" data-f11-open="f11-drawer"><?php echo f11_icon( 'menu', 23 ); // phpcs:ignore ?></button></div>
+			<a class="f11-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
+			<form role="search" method="get" class="f11-search" id="f11-search" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<label class="f11-sr" for="f11-s">Search posters</label>
+				<input type="search" id="f11-s" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="Search posters by word, theme or room" autocomplete="off">
+				<input type="hidden" name="post_type" value="product">
+				<button type="submit" aria-label="Search"><?php echo f11_icon( 'search', 20, '1.8' ); // phpcs:ignore ?></button>
+			</form>
+			<div class="f11-head__right">
+				<button type="button" class="f11-ib f11-head__stoggle" aria-label="Search" aria-controls="f11-search" aria-expanded="false" data-f11-search><?php echo f11_icon( 'search', 23 ); // phpcs:ignore ?></button>
+				<?php echo f11_cart_link(); // phpcs:ignore ?>
+			</div>
+		</div>
+		<nav class="f11-nav" aria-label="Shop categories"><div class="f11-con"><?php echo f11_nav_items( 'f11-nav__list' ); // phpcs:ignore ?></div></nav>
+	</header>
+	<div class="f11-drawer" id="f11-drawer" hidden>
+		<div class="f11-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+			<div class="f11-drawer__head"><span class="f11-logo"><?php bloginfo( 'name' ); ?></span><button type="button" class="f11-ib" aria-label="Close menu" data-f11-close><?php echo f11_icon( 'x', 23 ); // phpcs:ignore ?></button></div>
+			<?php echo f11_nav_items( 'f11-drawer__list' ); // phpcs:ignore ?>
+			<div class="f11-drawer__sub"><?php echo f11_util_links(); // phpcs:ignore ?></div>
+		</div>
+		<div class="f11-drawer__scrim" data-f11-close></div>
+	</div>
+	<?php
+}
+
+function f11_paybadges() {
+	$out = '';
+	foreach ( array( 'Visa', 'Mastercard', 'Amex', 'PayPal', 'Apple Pay' ) as $n ) {
+		$out .= '<span>' . esc_html( $n ) . '</span>';
+	}
+	return '<div class="f11-pay" aria-label="Accepted payment methods">' . $out . '</div>';
+}
+
+function f11_trust_strip() {
+	$out = '';
+	foreach ( f11_trust_rows() as $r ) {
+		$out .= '<div class="f11-trust__i">' . f11_icon( $r[0], 26, '1.5' ) . '<div><div class="f11-trust__t">' . esc_html( $r[1] ) . '</div><div class="f11-trust__d">' . esc_html( $r[2] ) . '</div></div></div>';
+	}
+	return '<section class="f11-con f11-trust" aria-label="Why buy from us">' . $out . '</section>';
+}
+
+function f11_footer() {
+	if ( function_exists( 'f11_is_slim' ) && f11_is_slim() ) {
+		f11_footer_slim();
+		return;
+	}
+	$name = get_bloginfo( 'name' );
+	?>
+	<footer class="f11-foot" id="colophon">
+		<div class="f11-con f11-foot__grid">
+			<div class="f11-foot__brand">
+				<div class="f11-logo"><?php echo esc_html( $name ); ?></div>
+				<p>Typography posters designed by an independent studio and printed to order in the USA.</p>
+				<p><a class="f11-link" href="mailto:<?php echo esc_attr( f11_brand_email() ); ?>"><?php echo esc_html( f11_brand_email() ); ?></a></p>
+			</div>
+			<?php foreach ( f11_footer_cols() as $h => $links ) : ?>
+			<nav class="f11-foot__col" aria-label="<?php echo esc_attr( $h ); ?>">
+				<div class="f11-foot__h"><?php echo esc_html( $h ); ?></div>
+				<?php foreach ( $links as $l => $u ) : ?>
+				<a href="<?php echo esc_url( $u ); ?>"><?php echo esc_html( $l ); ?></a>
+				<?php endforeach; ?>
+			</nav>
+			<?php endforeach; ?>
+		</div>
+		<div class="f11-con"><div class="f11-foot__bar">
+			<span>© <?php echo esc_html( gmdate( 'Y' ) . ' ' . $name ); ?>. Designed independently. Printed in the USA.</span>
+			<?php echo f11_paybadges(); // phpcs:ignore ?>
+		</div></div>
+	</footer>
+	<?php
+}

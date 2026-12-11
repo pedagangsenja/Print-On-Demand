@@ -1,0 +1,226 @@
+<?php
+/**
+ * Halaman produk: data variasi, kotak beli, kad produk.
+ * Model data: satu produk berubah-ubah bagi setiap design.
+ *   pa_format: digital-download | unframed-print | framed-black | framed-white
+ *   pa_size:   5-files | 8x10 | 11x14 | 16x20 | 18x24 | 24x36
+ */
+defined( 'ABSPATH' ) || exit;
+
+function f11_product_data( $product ) {
+	static $cache = array();
+	$pid = $product->get_id();
+	if ( isset( $cache[ $pid ] ) ) {
+		return $cache[ $pid ];
+	}
+	$ship = f11_ship_table();
+	$d    = array(
+		'id'       => $pid,
+		'name'     => $product->get_name(),
+		'digital'  => null,
+		'unframed' => array(),
+		'framed'   => array(),
+		'extra'    => (float) $ship['extra'],
+		'eta'      => get_option( 'f11_eta_days' ) ? get_option( 'f11_eta_days' ) : null,
+	);
+	foreach ( $product->get_children() as $vid ) {
+		$v = wc_get_product( $vid );
+		if ( ! $v || ! $v->is_purchasable() || ! $v->is_in_stock() ) {
+			continue;
+		}
+		$a     = $v->get_attributes();
+		$f     = isset( $a['pa_format'] ) ? $a['pa_format'] : '';
+		$s     = isset( $a['pa_size'] ) ? $a['pa_size'] : '';
+		$price = (float) wc_get_price_to_display( $v );
+		if ( 'digital-download' === $f ) {
+			$d['digital'] = array( 'id' => $vid, 'price' => $price );
+		} elseif ( 'unframed-print' === $f ) {
+			$d['unframed'][ $s ] = array( 'id' => $vid, 'price' => $price, 'ship' => isset( $ship['unframed'][ $s ] ) ? (float) $ship['unframed'][ $s ] : null );
+		} elseif ( 0 === strpos( $f, 'framed-' ) ) {
+			$d['framed'][ substr( $f, 7 ) ][ $s ] = array( 'id' => $vid, 'price' => $price, 'ship' => isset( $ship['framed'][ $s ] ) ? (float) $ship['framed'][ $s ] : null );
+		}
+	}
+	$from = array();
+	if ( $d['digital'] ) {
+		$from['digital'] = $d['digital']['price'];
+	}
+	if ( $d['unframed'] ) {
+		$from['unframed'] = min( wp_list_pluck( $d['unframed'], 'price' ) );
+	}
+	if ( $d['framed'] ) {
+		$all = array();
+		foreach ( $d['framed'] as $by_size ) {
+			$all = array_merge( $all, wp_list_pluck( $by_size, 'price' ) );
+		}
+		$from['framed'] = min( $all );
+	}
+	$d['from']     = $from;
+	$cache[ $pid ] = $d;
+	return $d;
+}
+
+/** Kad produk untuk grid. $add = true: papar butang tambah cetakan 11x14 tanpa bingkai. */
+function f11_card( $p, $add = false ) {
+	$img  = $p->get_image( 'f11_card', array( 'class' => 'f11-card__img', 'loading' => 'lazy', 'sizes' => '(min-width: 1024px) 290px, 46vw' ) );
+	$url  = get_permalink( $p->get_id() );
+	$name = esc_html( $p->get_name() );
+	$d    = $p->is_type( 'variable' ) ? f11_product_data( $p ) : null;
+	$out  = '<div class="f11-card"><a class="f11-card__a" href="' . esc_url( $url ) . '">' . $img . '<span class="f11-card__t">' . $name . '</span>';
+	if ( $add && $d && isset( $d['unframed']['11x14'] ) ) {
+		$v    = $d['unframed']['11x14'];
+		$out .= '<span class="f11-card__s">Unframed 11×14, ' . esc_html( f11_money( $v['price'] ) ) . '</span></a>';
+		$out .= '<button type="button" class="f11-btn f11-btn--ghost f11-btn--sm" data-f11-add="' . (int) $v['id'] . '" aria-label="Add to cart: ' . esc_attr( $p->get_name() ) . ', unframed 11×14">Add to cart</button>';
+	} else {
+		$min   = $d && $d['from'] ? min( $d['from'] ) : (float) $p->get_price();
+		$kinds = array();
+		if ( $d ) {
+			foreach ( array( 'digital' => 'Digital', 'unframed' => 'print', 'framed' => 'framed' ) as $k => $t ) {
+				if ( ! empty( $d[ $k ] ) ) {
+					$kinds[] = $t;
+				}
+			}
+		}
+		$line = '';
+		if ( $kinds ) {
+			$last = array_pop( $kinds );
+			$line = $kinds ? implode( ', ', $kinds ) . ' or ' . $last : $last;
+		}
+		$out .= '<span class="f11-card__p">From ' . esc_html( f11_money( $min ) ) . '</span>';
+		$out .= $line ? '<span class="f11-card__s">' . esc_html( ucfirst( $line ) ) . '</span>' : '';
+		$out .= '</a>';
+	}
+	return $out . '</div>';
+}
+
+function f11_chip( $name, $value, $a, $b = '', $attr = '' ) {
+	return sprintf(
+		'<label class="f11-chip"><input type="radio" name="%s" value="%s"%s><span class="f11-chip__a">%s</span>%s</label>',
+		esc_attr( $name ),
+		esc_attr( $value ),
+		$attr,
+		$a,
+		'' !== $b ? '<span class="f11-chip__b">' . $b . '</span>' : ''
+	);
+}
+
+function f11_tb_row( $icon, $title, $desc, $show, $attr = '' ) {
+	return '<div class="f11-tb__r" data-f11-show="' . esc_attr( $show ) . '"' . $attr . '>' . f11_icon( $icon, 20 ) . '<div><div class="f11-tb__t">' . esc_html( $title ) . '</div><div class="f11-tb__d">' . esc_html( $desc ) . '</div></div></div>';
+}
+
+function f11_studio() {
+	return '<p><strong>From the studio.</strong> Designed by [Name], an independent designer, and printed on matte poster paper by our print partner in the USA. Questions? <a class="f11-link" href="mailto:' . esc_attr( f11_brand_email() ) . '">' . esc_html( f11_brand_email() ) . '</a></p>';
+}
+
+function f11_accordion_items( $d = array() ) {
+	$t      = f11_ship_table();
+	$framed = ! empty( $d['framed'] );
+	return apply_filters(
+		'f11_accordion_items',
+		array(
+			'What you get'                    => 'One matte poster in the size you choose, printed in the USA and shipped rolled in a protective tube. ' . ( $framed ? 'The frame is included only with Framed print.' : 'The frame in the photos is not included.' ),
+			'Paper and print'                 => 'Printed on matte poster paper by our print partner in the USA. Colors can look slightly different on a screen and on paper.',
+			'Shipping and delivery'           => sprintf( 'We ship to US addresses only. The first print ships for %1$s (%2$s for 24×36) and each extra print for %3$s. ', f11_money( min( $t['unframed'] ) ), f11_money( max( $t['unframed'] ) ), f11_money( $t['extra'] ) ) . ( $framed ? sprintf( 'Framed prints ship from %s. ', f11_money( min( $t['framed'] ) ) ) : '' ) . 'You see the exact shipping cost in your cart before you pay.',
+			'Returns and replacements'        => 'Free replacement if your poster arrives damaged or misprinted: email us a photo within 30 days and we print it again. Each print is made to order, so we can’t take returns for a change of mind. Digital files can’t be refunded.',
+			'How to print a digital download' => 'You get 5 print-ready JPG files that cover every size from 8×10 to 24×36 in, plus A sizes, and a short printing guide. Print at home, at a local print shop or with an online print service. For personal use.',
+		)
+	);
+}
+
+/** Kotak beli: tajuk, harga, cip format, saiz, warna bingkai, butang, kotak jaminan. */
+function f11_buybox( $product, $d ) {
+	$sizes = f11_sizes();
+	$kind  = get_post_meta( $product->get_id(), '_f11_kind', true );
+	$kind  = $kind ? $kind : 'Typography poster';
+	$from  = $d['from'] ? min( $d['from'] ) : 0;
+	$fl    = array(
+		'digital'  => array( 'Digital download', 'Digital', isset( $d['from']['digital'] ) ? f11_money( $d['from']['digital'] ) : '' ),
+		'unframed' => array( 'Unframed print', 'Unframed', isset( $d['from']['unframed'] ) ? 'from ' . f11_money( $d['from']['unframed'] ) : '' ),
+		'framed'   => array( 'Framed print', 'Framed', isset( $d['from']['framed'] ) ? 'from ' . f11_money( $d['from']['framed'] ) : '' ),
+	);
+	$ship  = f11_ship_table();
+	?>
+	<form class="f11-buy" method="post" action="<?php echo esc_url( get_permalink( $product->get_id() ) ); ?>" data-f11-buy novalidate>
+		<h1 class="f11-buy__h"><?php echo esc_html( $product->get_name() ); ?></h1>
+		<p class="f11-buy__kind"><?php echo esc_html( $kind ); ?></p>
+		<div class="f11-price"><span class="f11-price__v" data-f11-price>From <?php echo esc_html( f11_money( $from ) ); ?></span> <span class="f11-price__s" data-f11-sub>Choose a format to see your price</span></div>
+
+		<div class="f11-fs" role="radiogroup" aria-labelledby="f11-l-format" data-f11-format>
+			<div class="f11-lab" id="f11-l-format">Format</div>
+			<div class="f11-chips f11-chips--fmt">
+			<?php
+			foreach ( $fl as $k => $t ) {
+				if ( empty( $d[ $k ] ) ) {
+					continue;
+				}
+				echo f11_chip( 'f11_format', $k, '<span class="f11-d">' . esc_html( $t[0] ) . '</span><span class="f11-m">' . esc_html( $t[1] ) . '</span>', esc_html( $t[2] ) ); // phpcs:ignore
+			}
+			?>
+			</div>
+		</div>
+		<p class="f11-note" data-f11-note hidden></p>
+
+		<?php if ( ! empty( $d['framed'] ) ) : ?>
+		<div class="f11-fs" role="radiogroup" aria-labelledby="f11-l-frame" data-f11-frame hidden>
+			<div class="f11-lab" id="f11-l-frame">Frame color</div>
+			<div class="f11-chips f11-chips--sw">
+			<?php
+			$first = true;
+			foreach ( array( 'black' => array( 'Black', '#1B1B1B' ), 'white' => array( 'White', '#FFFFFF' ) ) as $k => $t ) {
+				if ( empty( $d['framed'][ $k ] ) ) {
+					continue;
+				}
+				echo f11_chip( 'f11_frame', $k, '<span class="f11-sw" style="border-color:' . esc_attr( $t[1] ) . '"></span>' . esc_html( $t[0] ), '', $first ? ' checked' : '' ); // phpcs:ignore
+				$first = false;
+			}
+			?>
+			</div>
+		</div>
+		<?php endif; ?>
+
+		<div class="f11-fs" role="radiogroup" aria-labelledby="f11-l-size" data-f11-size hidden>
+			<div class="f11-lab f11-lab--row"><span id="f11-l-size">Size, in inches</span><a class="f11-link f11-link--sm" href="#f11-space">Size guide</a></div>
+			<div class="f11-chips f11-chips--size">
+			<?php
+			foreach ( $sizes as $k => $z ) {
+				$p = isset( $d['unframed'][ $k ] ) ? f11_money( $d['unframed'][ $k ]['price'] ) : '';
+				echo f11_chip( 'f11_size', $k, esc_html( $z['label'] ), '<span data-f11-sp="' . esc_attr( $k ) . '">' . esc_html( $p ) . '</span>', '11x14' === $k ? ' checked' : '' ); // phpcs:ignore
+			}
+			?>
+			</div>
+			<p class="f11-hint" data-f11-hint></p>
+		</div>
+
+		<input type="hidden" name="f11_add" value="<?php echo (int) $product->get_id(); ?>">
+		<div class="f11-buy__cta">
+			<button type="submit" class="f11-btn f11-btn--buy f11-btn--full is-wait" data-f11-submit aria-describedby="f11-buy-msg"><span data-f11-submit-t>Choose a format</span></button>
+			<p class="f11-buy__msg" id="f11-buy-msg" role="status" aria-live="polite" data-f11-msg></p>
+		</div>
+		<a class="f11-btn f11-btn--ghost f11-btn--full f11-buy__pin" href="<?php echo esc_url( f11_pin_url( $product ) ); ?>" target="_blank" rel="noopener"><?php echo f11_icon( 'save', 18, '1.8' ); // phpcs:ignore ?>Save to Pinterest</a>
+
+		<div class="f11-tb">
+			<?php
+			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo f11_tb_row( 'truck', 'Printed in the USA', sprintf( 'Shipping from %s. Each extra print ships for %s.', f11_money( min( $ship['unframed'] ) ), f11_money( $ship['extra'] ) ), 'landing' );
+			echo f11_tb_row( 'download', 'Download right after payment', 'The link is on the confirmation page and in your email.', 'digital' );
+			echo f11_tb_row( 'mail', 'Trouble with a file?', 'Email us and we send the link again.', 'digital' );
+			echo f11_tb_row( 'truck', 'Printed in the USA', '', 'unframed framed', ' data-f11-shiprow hidden' );
+			echo f11_tb_row( 'shield', 'Free replacement if your poster arrives damaged', 'Send us a photo within 30 days and we print it again.', 'landing unframed framed' );
+			echo f11_tb_row( 'lock', 'Secure checkout', 'Pay by card, PayPal or Apple Pay.', 'landing digital unframed framed' );
+			// phpcs:enable
+			?>
+		</div>
+	</form>
+	<?php
+}
+
+function f11_pin_url( $product ) {
+	$img = wp_get_attachment_image_url( $product->get_image_id(), 'full' );
+	return add_query_arg(
+		array(
+			'url'         => rawurlencode( get_permalink( $product->get_id() ) ),
+			'media'       => rawurlencode( (string) $img ),
+			'description' => rawurlencode( $product->get_name() ),
+		),
+		'https://www.pinterest.com/pin/create/button/'
+	);
+}

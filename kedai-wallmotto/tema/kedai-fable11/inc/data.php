@@ -1,0 +1,166 @@
+<?php
+/**
+ * Data tetap: ikon, saiz, jadual kos pos, teks.
+ */
+defined( 'ABSPATH' ) || exit;
+
+function f11_icon( $n, $s = 22, $w = '1.6' ) {
+	static $p = array(
+		'menu'     => '<path d="M3 6h18M3 12h18M3 18h18"/>',
+		'search'   => '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+		'bag'      => '<path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+		'save'     => '<path d="M6 3h12v18l-6-4-6 4V3z"/>',
+		'shield'   => '<path d="M12 3L4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="M9 12l2 2 4-4"/>',
+		'lock'     => '<rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+		'truck'    => '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>',
+		'plus'     => '<path d="M12 5v14M5 12h14"/>',
+		'minus'    => '<path d="M5 12h14"/>',
+		'mail'     => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+		'chev'     => '<path d="m9 6 6 6-6 6"/>',
+		'chevd'    => '<path d="m6 9 6 6 6-6"/>',
+		'check'    => '<path d="m5 12 5 5 9-11"/>',
+		'filter'   => '<path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/>',
+		'download' => '<path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/>',
+		'x'        => '<path d="M6 6l12 12M18 6L6 18"/>',
+		'pencil'   => '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/>',
+		'file'     => '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
+		'printer'  => '<path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="9" rx="1.5"/><path d="M7 14h10v7H7z"/>',
+		'ruler'    => '<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v0"/>',
+		'help'     => '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.5-1.2 1-1.2 1.9"/><path d="M12 17v.01"/>',
+		'clock'    => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+		'pin'      => '<path d="M12 21s7-6.1 7-11a7 7 0 0 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+	);
+	return sprintf( '<svg class="f11-ic" width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="%2$s" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%3$s</svg>', $s, $w, isset( $p[ $n ] ) ? $p[ $n ] : '' );
+}
+
+function f11_money( $n ) {
+	return '$' . number_format( (float) $n, 2 );
+}
+
+/** Lima saiz jualan (inci) dan ayat panduan ringkas. */
+function f11_sizes() {
+	return array(
+		'8x10'  => array( 'w' => 8, 'h' => 10, 'label' => '8×10', 'hint' => '8×10 fits a desk or a small shelf.' ),
+		'11x14' => array( 'w' => 11, 'h' => 14, 'label' => '11×14', 'hint' => '11×14 suits a desk, a shelf or a narrow wall.' ),
+		'16x20' => array( 'w' => 16, 'h' => 20, 'label' => '16×20', 'hint' => '16×20 works above a desk or a console table.' ),
+		'18x24' => array( 'w' => 18, 'h' => 24, 'label' => '18×24', 'hint' => '18×24 fills the wall above a desk or a small sofa.' ),
+		'24x36' => array( 'w' => 24, 'h' => 36, 'label' => '24×36', 'hint' => '24×36 is a statement piece above a sofa or a bed.' ),
+	);
+}
+
+/**
+ * Jadual kos pos ke AS (USD). Sumber: stor dashboard data/kos/harga, status "Belum semak".
+ * Satu sumber sahaja: dipakai oleh kaedah penghantaran, halaman produk dan troli.
+ */
+function f11_ship_table() {
+	return apply_filters(
+		'f11_ship_table',
+		array(
+			'unframed' => array( '8x10' => 7.39, '11x14' => 7.39, '16x20' => 7.39, '18x24' => 7.39, '24x36' => 11.29 ),
+			'framed'   => array( '8x10' => 12.49, '11x14' => 12.49, '16x20' => 17.49, '18x24' => 20.99, '24x36' => 20.99 ),
+			'extra'    => 1.99,
+		)
+	);
+}
+
+/** Pautan bahagian kedai: label => URL. Tema diambil daripada kategori produk yang ada isinya (paling banyak empat). */
+function f11_shop_links() {
+	$shop = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
+	$out  = array(
+		'New'       => add_query_arg( 'orderby', 'date', $shop ),
+		'Our picks' => add_query_arg( 'show', 'picks', $shop ),
+	);
+	if ( function_exists( 'f11_theme_terms' ) ) {
+		foreach ( array_slice( f11_theme_terms(), 0, 4 ) as $t ) {
+			$l = get_term_link( $t );
+			if ( ! is_wp_error( $l ) ) {
+				$out[ $t->name ] = $l;
+			}
+		}
+	}
+	$out['Digital downloads'] = add_query_arg( 'show', 'digital', $shop );
+	return $out;
+}
+
+/** Lajur kaki laman: label => URL. Pautan "Cookie settings" ditambah bersama alat persetujuan kuki. */
+function f11_footer_cols() {
+	return apply_filters(
+		'f11_footer_cols',
+		array(
+			'Shop'   => f11_shop_links(),
+			'Orders' => array(
+				'Shipping and delivery'     => f11_page_link( 'shipping-and-delivery' ),
+				'Returns and replacements'  => f11_page_link( 'returns-and-replacements' ),
+				'Change or cancel an order' => f11_page_link( 'faq' ) . '#change',
+				'Size guide'                => f11_page_link( 'size-guide' ),
+			),
+			'Help'   => array(
+				'FAQ'                     => f11_page_link( 'faq' ),
+				'How to print a download' => f11_page_link( 'how-to-print' ),
+				'Paper and print'         => f11_page_link( 'faq' ) . '#paper',
+				'Contact us'              => f11_page_link( 'contact' ),
+			),
+			'About'  => array(
+				'Our studio'           => f11_page_link( 'about' ),
+				'Personal use license' => f11_page_link( 'license' ),
+				'Privacy'              => f11_page_link( 'privacy' ),
+				'Terms'                => f11_page_link( 'terms' ),
+				'Accessibility'        => f11_page_link( 'accessibility' ),
+			),
+		)
+	);
+}
+
+function f11_brand_email() {
+	return apply_filters( 'f11_brand_email', 'hello@wallmotto.com' );
+}
+
+/** Empat baris jaminan (laman utama, senarai, troli). */
+function f11_trust_rows() {
+	return array(
+		array( 'truck', 'Printed in the USA', 'Made to order and shipped rolled in a protective tube.' ),
+		array( 'shield', 'Free replacement if your poster arrives damaged', 'Send us a photo within 30 days and we print it again.' ),
+		array( 'lock', 'Secure checkout', 'Pay by card, PayPal or Apple Pay.' ),
+		array( 'mail', 'Need help?', 'Email ' . f11_brand_email() . ' or use the contact form.' ),
+	);
+}
+
+/** Carta lima saiz ikut skala sebenar, dengan sofa 7 kaki sebagai rujukan. */
+function f11_sizechart( $w_px, $on = '', $sofa = true, $labels = true ) {
+	$sizes = f11_sizes();
+	$gap   = 5.0;
+	$sum   = 0;
+	foreach ( $sizes as $z ) {
+		$sum += $z['w'];
+	}
+	$s    = $w_px / ( $sum + $gap * 4 );
+	$top  = $labels ? 20 : 1;
+	$base = $top + 36 * $s;
+	$out  = '';
+	$x    = 0.0;
+	foreach ( $sizes as $k => $z ) {
+		$pw  = $z['w'] * $s;
+		$ph  = $z['h'] * $s;
+		$sel = $k === $on ? ' is-on' : '';
+		$out .= sprintf( '<rect class="f11-sc__r%s" data-size="%s" x="%.1f" y="%.1f" width="%.1f" height="%.1f"/>', $sel, esc_attr( $k ), $x + 0.6, $base - $ph, $pw - 1.2, $ph );
+		if ( $labels ) {
+			$out .= sprintf( '<text class="f11-sc__t%s" data-size="%s" x="%.1f" y="%.1f" text-anchor="middle">%s</text>', $sel, esc_attr( $k ), $x + $pw / 2, $base - $ph - 6, esc_html( $z['label'] ) );
+		}
+		$x += $pw + $gap * $s;
+	}
+	$h = $base + 1;
+	if ( $sofa ) {
+		$sw   = 84 * $s;
+		$sh   = 34 * $s;
+		$sx   = ( $w_px - $sw ) / 2;
+		$sy   = $base + 8 * $s;
+		$out .= sprintf( '<rect class="f11-sc__s" x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="7"/>', $sx + 8, $sy, $sw - 16, $sh * 0.6 );
+		$out .= sprintf( '<rect class="f11-sc__s" x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="7"/>', $sx, $sy + $sh * 0.4, $sw, $sh * 0.48 );
+		$out .= sprintf( '<rect class="f11-sc__l" x="%.1f" y="%.1f" width="6" height="%.1f"/><rect class="f11-sc__l" x="%.1f" y="%.1f" width="6" height="%.1f"/>', $sx + 10, $sy + $sh * 0.88, $sh * 0.12, $sx + $sw - 16, $sy + $sh * 0.88, $sh * 0.12 );
+		$out .= sprintf( '<text class="f11-sc__st" x="%.1f" y="%.1f" text-anchor="middle">7 ft sofa</text>', $w_px / 2, $sy + $sh * 0.7 );
+		$out .= sprintf( '<line class="f11-sc__f" x1="0" y1="%.1f" x2="%d" y2="%.1f"/>', $sy + $sh, $w_px, $sy + $sh );
+		$h    = $sy + $sh + 2;
+	}
+	$aria = $labels ? ' role="img" aria-label="All five poster sizes drawn to scale' . ( $sofa ? ' above a 7 foot sofa' : '' ) . '"' : ' aria-hidden="true"';
+	return sprintf( '<svg class="f11-sc" viewBox="0 0 %d %d" width="%d" height="%d"%s>%s</svg>', $w_px, round( $h ), $w_px, round( $h ), $aria, $out );
+}

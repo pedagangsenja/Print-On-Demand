@@ -1,0 +1,268 @@
+<?php
+/**
+ * Halaman maklumat (About hingga Accessibility): senarai halaman, shortcode nilai tunggal, borang Contact.
+ * Teks halaman disimpan sebagai kandungan halaman WordPress (boleh diubah dalam admin); nilai yang berubah
+ * (kos pos, masa sampai, emel) datang daripada shortcode supaya satu sumber sahaja.
+ */
+defined( 'ABSPATH' ) || exit;
+
+/** Halaman bantuan ikut kumpulan: slug => tajuk pendek untuk menu sisi dan kaki laman. */
+function f11_help_pages() {
+	return apply_filters(
+		'f11_help_pages',
+		array(
+			'Orders'             => array(
+				'shipping-and-delivery'    => 'Shipping and delivery',
+				'returns-and-replacements' => 'Returns and replacements',
+				'faq'                      => 'FAQ',
+				'contact'                  => 'Contact us',
+			),
+			'Sizes and printing' => array(
+				'size-guide'   => 'Size guide',
+				'how-to-print' => 'How to print a download',
+				'license'      => 'Personal use license',
+			),
+			'About'              => array(
+				'about'         => 'Our studio',
+				'privacy'       => 'Privacy',
+				'terms'         => 'Terms',
+				'accessibility' => 'Accessibility',
+			),
+		)
+	);
+}
+
+function f11_is_help_page() {
+	if ( ! is_page() ) {
+		return false;
+	}
+	$slug = get_post_field( 'post_name', get_queried_object_id() );
+	foreach ( f11_help_pages() as $list ) {
+		if ( isset( $list[ $slug ] ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/** Menu halaman bantuan (sisi pada desktop, bawah pada telefon). */
+function f11_help_nav( $class = 'f11-doc__nav' ) {
+	$cur = is_page() ? get_post_field( 'post_name', get_queried_object_id() ) : '';
+	$out = '<nav class="' . esc_attr( $class ) . '" aria-label="Help pages">';
+	foreach ( f11_help_pages() as $h => $list ) {
+		$out .= '<div class="f11-doc__navg"><div class="f11-doc__navh">' . esc_html( $h ) . '</div><ul>';
+		foreach ( $list as $slug => $t ) {
+			$on   = $slug === $cur;
+			$out .= '<li><a href="' . esc_url( f11_page_link( $slug ) ) . '"' . ( $on ? ' aria-current="page"' : '' ) . '>' . esc_html( $t ) . '</a></li>';
+		}
+		$out .= '</ul></div>';
+	}
+	return $out . '</nav>';
+}
+
+/** "4 to 8 business days" daripada tetapan f11_eta_days (nilai CONTOH sehingga masa pembekal disahkan). */
+function f11_eta_days_text( $kind = 'unframed' ) {
+	$eta = get_option( 'f11_eta_days' );
+	if ( empty( $eta[ $kind ] ) ) {
+		return 'about a week';
+	}
+	return (int) $eta[ $kind ][0] . ' to ' . (int) $eta[ $kind ][1] . ' business days';
+}
+
+function f11_sc_ship_table() {
+	$t   = f11_ship_table();
+	$out = '<table class="f11-table"><caption class="f11-sr">Shipping cost to US addresses by poster size</caption><thead><tr><th scope="col">Poster size</th><th scope="col">First print</th><th scope="col">Each extra print</th></tr></thead><tbody>';
+	foreach ( f11_sizes() as $k => $z ) {
+		if ( isset( $t['unframed'][ $k ] ) ) {
+			$out .= '<tr><th scope="row">' . esc_html( $z['label'] ) . ' in</th><td>' . esc_html( f11_money( $t['unframed'][ $k ] ) ) . '</td><td>' . esc_html( f11_money( $t['extra'] ) ) . '</td></tr>';
+		}
+	}
+	$out .= '<tr><th scope="row">Digital download</th><td>No shipping</td><td>No shipping</td></tr></tbody></table>';
+	return $out;
+}
+
+function f11_sc_size_table() {
+	$out = '<table class="f11-table"><caption class="f11-sr">Poster sizes in inches and centimeters</caption><thead><tr><th scope="col">Size</th><th scope="col">Centimeters</th><th scope="col">Where it works</th></tr></thead><tbody>';
+	foreach ( f11_sizes() as $z ) {
+		$hint = preg_replace( '/^\S+\s+/', '', $z['hint'] );
+		$out .= '<tr><th scope="row">' . esc_html( $z['label'] ) . ' in</th><td>' . esc_html( number_format( $z['w'] * 2.54, 1 ) . ' × ' . number_format( $z['h'] * 2.54, 1 ) ) . ' cm</td><td>' . esc_html( ucfirst( rtrim( $hint, '.' ) ) ) . '</td></tr>';
+	}
+	return $out . '</tbody></table>';
+}
+
+/** Lima fail dalam pek digital (sama dengan hasil enjin design: 300 DPI, sRGB). */
+function f11_digital_files() {
+	return apply_filters(
+		'f11_digital_files',
+		array(
+			array( '2:3 ratio', '7200 × 10800 px', '4×6, 8×12, 12×18, 16×24, 20×30 and 24×36 in' ),
+			array( '3:4 ratio', '5400 × 7200 px', '6×8, 9×12, 12×16 and 18×24 in' ),
+			array( '4:5 ratio', '4800 × 6000 px', '4×5, 8×10 and 16×20 in' ),
+			array( '11×14 in', '3300 × 4200 px', '11×14 in' ),
+			array( 'A sizes', '7016 × 9933 px', 'A5, A4, A3, A2 and A1' ),
+		)
+	);
+}
+
+function f11_sc_file_table() {
+	$out = '<table class="f11-table"><caption class="f11-sr">The five files in every digital download</caption><thead><tr><th scope="col">File</th><th scope="col">Prints at</th><th scope="col">Pixels</th></tr></thead><tbody>';
+	foreach ( f11_digital_files() as $f ) {
+		$out .= '<tr><th scope="row">' . esc_html( $f[0] ) . '</th><td>' . esc_html( $f[2] ) . '</td><td>' . esc_html( $f[1] ) . '</td></tr>';
+	}
+	return $out . '</tbody></table>';
+}
+
+add_action(
+	'init',
+	static function () {
+		$t = f11_ship_table();
+		add_shortcode( 'f11_brand', static function () { return esc_html( get_bloginfo( 'name' ) ); } );
+		add_shortcode( 'f11_email', static function () { return '<a class="f11-link" href="mailto:' . esc_attr( f11_brand_email() ) . '">' . esc_html( f11_brand_email() ) . '</a>'; } );
+		add_shortcode( 'f11_ship_first', static function () use ( $t ) { return esc_html( f11_money( min( $t['unframed'] ) ) ); } );
+		add_shortcode( 'f11_ship_large', static function () use ( $t ) { return esc_html( f11_money( max( $t['unframed'] ) ) ); } );
+		add_shortcode( 'f11_ship_extra', static function () use ( $t ) { return esc_html( f11_money( $t['extra'] ) ); } );
+		add_shortcode( 'f11_ship_two', static function () use ( $t ) { return esc_html( f11_money( min( $t['unframed'] ) + $t['extra'] ) ); } );
+		add_shortcode( 'f11_ship_three', static function () use ( $t ) { return esc_html( f11_money( min( $t['unframed'] ) + 2 * $t['extra'] ) ); } );
+		add_shortcode( 'f11_eta', static function () { return esc_html( f11_eta_days_text() ); } );
+		add_shortcode( 'f11_ship_table', 'f11_sc_ship_table' );
+		add_shortcode( 'f11_size_table', 'f11_sc_size_table' );
+		add_shortcode( 'f11_file_table', 'f11_sc_file_table' );
+		add_shortcode( 'f11_sizechart', static function () { return '<figure class="f11-doc__fig">' . f11_sizechart( 640, '', true, true ) . '<figcaption>All five sizes drawn to scale above a 7 ft sofa.</figcaption></figure>'; } );
+		add_shortcode( 'f11_contact_form', 'f11_contact_form' );
+		add_shortcode( 'f11_updated', static function () { return '<p class="f11-doc__date">Last updated ' . esc_html( get_the_modified_date( 'F j, Y' ) ) . '</p>'; } );
+	}
+);
+
+/* ---------- Borang Contact ---------- */
+
+function f11_contact_topics() {
+	return array(
+		'before'  => 'A question before I buy',
+		'order'   => 'My order',
+		'damaged' => 'My poster arrived damaged',
+		'digital' => 'My digital download',
+		'other'   => 'Something else',
+	);
+}
+
+function f11_contact_to() {
+	return apply_filters( 'f11_contact_to', get_option( 'admin_email' ) );
+}
+
+function f11_contact_form() {
+	$sent = isset( $_GET['sent'] ); // phpcs:ignore WordPress.Security.NonceVerification
+	$err  = isset( $_GET['err'] ); // phpcs:ignore WordPress.Security.NonceVerification
+	$pick = isset( $_GET['topic'] ) ? sanitize_key( wp_unslash( $_GET['topic'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	$out  = '<div class="f11-form__ok" id="f11-contact-ok" role="status"' . ( $sent ? '' : ' hidden' ) . '>' . f11_icon( 'check', 22, '2' ) . '<div><strong>Thanks, your message is with us.</strong><span>We aim to reply within 24 hours, to the email address you gave.</span></div></div>';
+	$out .= '<form class="f11-form" id="f11-contact" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" data-f11-contact="' . esc_url( rest_url( 'f11/v1/contact' ) ) . '"' . ( $sent ? ' hidden' : '' ) . ' novalidate>';
+	$out .= '<input type="hidden" name="action" value="f11_contact">';
+	$fail = $err && 'send' === sanitize_key( wp_unslash( $_GET['err'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+	$out .= '<p class="f11-form__err" role="alert" data-f11-err data-f11-mail="' . esc_attr( f11_brand_email() ) . '"' . ( $err ? '' : ' hidden' ) . '>' . ( $fail ? 'Your message could not be sent. Please email us at ' . esc_html( f11_brand_email() ) . '.' : 'Please check the highlighted fields and send again.' ) . '</p>';
+	$out .= '<div class="f11-form__row"><label for="f11-c-name">Your name</label><input type="text" id="f11-c-name" name="f11_name" autocomplete="name" maxlength="80" required></div>';
+	$out .= '<div class="f11-form__row"><label for="f11-c-email">Email address</label><input type="email" id="f11-c-email" name="f11_email" autocomplete="email" maxlength="120" inputmode="email" required><span class="f11-form__hint">We reply to this address.</span></div>';
+	$out .= '<div class="f11-form__row"><label for="f11-c-topic">What is it about?</label><select id="f11-c-topic" name="f11_topic" required>';
+	foreach ( f11_contact_topics() as $k => $t ) {
+		$out .= '<option value="' . esc_attr( $k ) . '"' . selected( $pick, $k, false ) . '>' . esc_html( $t ) . '</option>';
+	}
+	$out .= '</select></div>';
+	$out .= '<div class="f11-form__row"><label for="f11-c-order">Order number <span class="f11-form__opt">(optional)</span></label><input type="text" id="f11-c-order" name="f11_order" inputmode="numeric" maxlength="20" autocomplete="off"><span class="f11-form__hint">It is in your order email, for example #1042.</span></div>';
+	$out .= '<div class="f11-form__row"><label for="f11-c-msg">Message</label><textarea id="f11-c-msg" name="f11_message" rows="6" maxlength="3000" required></textarea><span class="f11-form__hint" data-f11-damaged hidden>For a damaged poster, send this form first. We reply by email, and you can attach your photo to that reply.</span></div>';
+	$out .= '<div class="f11-form__hp" aria-hidden="true"><label for="f11-c-web">Leave this field empty</label><input type="text" id="f11-c-web" name="f11_website" tabindex="-1" autocomplete="off"></div>';
+	$out .= '<button type="submit" class="f11-btn f11-btn--dark">Send message</button>';
+	$out .= '</form>';
+	return $out;
+}
+
+/** Semak dan hantar mesej. Pulangkan true atau senarai medan yang salah. */
+function f11_contact_handle( $in ) {
+	$name  = isset( $in['f11_name'] ) ? sanitize_text_field( wp_unslash( $in['f11_name'] ) ) : '';
+	$email = isset( $in['f11_email'] ) ? sanitize_email( wp_unslash( $in['f11_email'] ) ) : '';
+	$topic = isset( $in['f11_topic'] ) ? sanitize_key( wp_unslash( $in['f11_topic'] ) ) : '';
+	$ord   = isset( $in['f11_order'] ) ? preg_replace( '/[^0-9A-Za-z#-]/', '', (string) wp_unslash( $in['f11_order'] ) ) : '';
+	$msg   = isset( $in['f11_message'] ) ? sanitize_textarea_field( wp_unslash( $in['f11_message'] ) ) : '';
+	if ( ! empty( $in['f11_website'] ) ) {
+		return true; // Bot: pura-pura berjaya, tiada emel dihantar.
+	}
+	$topics = f11_contact_topics();
+	$bad    = array();
+	if ( '' === $name || mb_strlen( $name ) > 80 ) {
+		$bad[] = 'f11_name';
+	}
+	if ( ! is_email( $email ) ) {
+		$bad[] = 'f11_email';
+	}
+	if ( ! isset( $topics[ $topic ] ) ) {
+		$bad[] = 'f11_topic';
+	}
+	if ( mb_strlen( $msg ) < 5 || mb_strlen( $msg ) > 3000 ) {
+		$bad[] = 'f11_message';
+	}
+	if ( $bad ) {
+		return $bad;
+	}
+	// Had: 5 mesej sejam bagi setiap alamat IP (IP tidak disimpan, hanya cincangnya).
+	// Di belakang proksi (cth. Cloudflare) REMOTE_ADDR ialah alamat proksi, jadi guna pengesan IP WooCommerce.
+	$ip  = class_exists( 'WC_Geolocation' ) ? WC_Geolocation::get_ip_address() : ( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '' );
+	$key = 'f11_ct_' . substr( md5( wp_salt() . $ip ), 0, 20 );
+	$n   = (int) get_transient( $key );
+	if ( $n >= 5 ) {
+		return array( 'rate' );
+	}
+	set_transient( $key, $n + 1, HOUR_IN_SECONDS );
+
+	$brand = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+	$body  = "Topic: {$topics[ $topic ]}\nName: $name\nEmail: $email\nOrder: " . ( $ord ? $ord : '-' ) . "\n\n$msg\n";
+	$rname = trim( preg_replace( '/[",;:<>\\\\]+/', ' ', $name ) );
+	$sent  = wp_mail( f11_contact_to(), '[' . $brand . '] ' . $topics[ $topic ] . ( $ord ? ' (order ' . $ord . ')' : '' ), $body, array( 'Reply-To: ' . $rname . ' <' . $email . '>' ) );
+	if ( ! $sent ) {
+		return array( 'send' ); // Mesej tidak keluar: beritahu pembeli, jangan pura-pura berjaya.
+	}
+	if ( 'damaged' === $topic && function_exists( 'f11_mail_replacement' ) ) {
+		f11_mail_replacement( $email, $name, $ord );
+	}
+	return true;
+}
+
+add_action(
+	'rest_api_init',
+	static function () {
+		register_rest_route(
+			'f11/v1',
+			'/contact',
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => '__return_true',
+				'callback'            => static function ( WP_REST_Request $req ) {
+					$r = f11_contact_handle( $req->get_params() );
+					if ( true === $r ) {
+						return rest_ensure_response( array( 'ok' => true ) );
+					}
+					return new WP_REST_Response( array( 'ok' => false, 'fields' => $r ), in_array( 'rate', $r, true ) ? 429 : ( in_array( 'send', $r, true ) ? 500 : 400 ) );
+				},
+			)
+		);
+	}
+);
+
+// Sandaran tanpa skrip: borang dihantar terus dan pelayar dibawa balik ke halaman Contact.
+function f11_contact_post() {
+	$r    = f11_contact_handle( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification
+	$back = f11_page_link( 'contact' );
+	$err  = true === $r ? '' : ( in_array( 'send', $r, true ) || in_array( 'rate', $r, true ) ? 'send' : '1' );
+	wp_safe_redirect( add_query_arg( true === $r ? 'sent' : 'err', true === $r ? '1' : $err, '#' === $back ? home_url( '/' ) : $back ) . '#f11-contact-ok' );
+	exit;
+}
+add_action( 'admin_post_nopriv_f11_contact', 'f11_contact_post' );
+add_action( 'admin_post_f11_contact', 'f11_contact_post' );
+
+// Semua carian di laman ini ialah carian poster (kedai tanpa blog): "?s=kata" dilayan seperti "?s=kata&post_type=product",
+// supaya halaman senarai tema ini yang dipakai, bukan halaman carian blog.
+add_filter(
+	'request',
+	static function ( $qv ) {
+		if ( ! is_admin() && isset( $qv['s'] ) && empty( $qv['post_type'] ) ) {
+			$qv['post_type'] = 'product';
+		}
+		return $qv;
+	}
+);

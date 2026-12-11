@@ -1,0 +1,198 @@
+/* Fable 11: kotak beli (4 keadaan), galeri, bar beli melekat, tambah ke troli melalui Store API WooCommerce. Tiada pustaka. */
+(function () {
+	'use strict';
+	var d = document, el = d.getElementById('f11-product-data'), form = d.querySelector('[data-f11-buy]');
+	if (!el || !form) { return; }
+	var D = JSON.parse(el.textContent);
+	var q = function (s, r) { return (r || d).querySelector(s); };
+	var qa = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
+	var money = function (n) { return '$' + Number(n).toFixed(2); };
+	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var priceEl = q('[data-f11-price]', form), subEl = q('[data-f11-sub]', form), noteEl = q('[data-f11-note]', form);
+	var sizeFs = q('[data-f11-size]', form), frameFs = q('[data-f11-frame]', form), fmtFs = q('[data-f11-format]', form), hintEl = q('[data-f11-hint]', form);
+	var btn = q('[data-f11-submit]', form), btnT = q('[data-f11-submit-t]', form), msg = q('[data-f11-msg]', form), shipRow = q('[data-f11-shiprow]', form);
+	var sticky = q('[data-f11-sticky]'), stA = q('[data-f11-st-a]'), stB = q('[data-f11-st-b]'), stBtn = q('[data-f11-st-btn]');
+	var NOTES = {
+		digital: ['Instant download. Nothing is shipped.', 'You get 5 print-ready JPG files (8×10 to 24×36 in) and a printing guide. For personal use. Digital files can’t be refunded.'],
+		unframed: ['Poster only, frame not included.', 'Ships rolled in a tube.'],
+		framed: ['Arrives framed and ready to hang.', 'Choose a black or white frame.']
+	};
+	var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+	var busy = false, nonce = null, swapT = 0;
+
+	function val(name) { var i = form.querySelector('input[name="' + name + '"]:checked'); return i ? i.value : ''; }
+	function state() {
+		var f = val('f11_format'), s = val('f11_size'), c = val('f11_frame') || 'black', v = null;
+		if (f === 'digital') { v = D.digital; } else if (f === 'unframed') { v = (D.unframed || {})[s]; } else if (f === 'framed') { v = ((D.framed || {})[c] || {})[s]; }
+		return { f: f, s: s, c: c, v: v || null };
+	}
+	function bdays(n) { var t = new Date(); while (n > 0) { t.setDate(t.getDate() + 1); if (t.getDay() !== 0 && t.getDay() !== 6) { n--; } } return t; }
+	function eta(f) {
+		if (!D.eta || !D.eta[f]) { return ''; }
+		var a = bdays(+D.eta[f][0]), b = bdays(+D.eta[f][1]);
+		return 'Arrives ' + MON[a.getMonth()] + ' ' + a.getDate() + '–' + (a.getMonth() === b.getMonth() ? '' : MON[b.getMonth()] + ' ') + b.getDate();
+	}
+	function minFrom() { return Math.min.apply(null, Object.keys(D.from).map(function (k) { return D.from[k]; })); }
+	function setPrice(p, s, animate) {
+		var box = priceEl.parentNode;
+		if (priceEl.textContent === p && subEl.textContent === s) { return; }
+		clearTimeout(swapT);
+		if (!animate || reduce) { priceEl.textContent = p; subEl.textContent = s; box.classList.remove('is-swap'); return; }
+		box.classList.add('is-swap');
+		swapT = setTimeout(function () { priceEl.textContent = p; subEl.textContent = s; box.classList.remove('is-swap'); }, 150);
+	}
+	function say(t, err) { msg.textContent = t; msg.classList.toggle('is-err', !!err); }
+
+	function render(animate) {
+		var st = state(), f = st.f, v = st.v, sz = D.sizes[st.s] || {}, print = f === 'unframed' || f === 'framed';
+		sizeFs.hidden = !print;
+		if (frameFs) { frameFs.hidden = f !== 'framed'; }
+		if (print) {
+			var tbl = f === 'unframed' ? D.unframed : ((D.framed || {})[st.c] || {});
+			qa('[data-f11-sp]', form).forEach(function (e) {
+				var o = tbl[e.getAttribute('data-f11-sp')];
+				e.textContent = o ? money(o.price) : '';
+				e.closest('.f11-chip').hidden = !o;
+			});
+			hintEl.textContent = sz.hint || '';
+		}
+		if (f && NOTES[f]) {
+			noteEl.textContent = '';
+			var b = d.createElement('strong'); b.textContent = NOTES[f][0];
+			noteEl.appendChild(b); noteEl.appendChild(d.createTextNode(' ' + NOTES[f][1]));
+			noteEl.hidden = false;
+		} else { noteEl.hidden = true; }
+		var p, s;
+		if (!f) { p = 'From ' + money(minFrom()); s = 'Choose a format to see your price'; }
+		else if (f === 'digital' && v) { p = money(v.price); s = 'Digital download, 5 files'; }
+		else if (v) { p = money(v.price); s = (f === 'unframed' ? 'Unframed print, ' : 'Framed print, ') + sz.label + ' in' + (f === 'framed' ? ', ' + st.c + ' frame' : ''); }
+		else { p = 'From ' + money(D.from[f]); s = 'Choose a size'; }
+		setPrice(p, s, animate);
+		var ready = !!v;
+		btn.classList.toggle('is-wait', !ready);
+		if (!busy) { btnT.textContent = ready ? 'Add to cart' : (f ? 'Choose a size' : 'Choose a format'); }
+		var key = f || 'landing';
+		qa('[data-f11-show]', form).forEach(function (r) { r.hidden = r.getAttribute('data-f11-show').split(' ').indexOf(key) < 0; });
+		if (shipRow && print) {
+			q('.f11-tb__t', shipRow).textContent = eta(f) || 'Printed in the USA';
+			q('.f11-tb__d', shipRow).textContent = v && v.ship != null ? (f === 'unframed' ? 'US shipping ' + money(v.ship) + '. Each extra print ships for ' + money(D.extra) + '.' : 'US shipping ' + money(v.ship) + ' for a framed print.') : '';
+		}
+		qa('.f11-sc [data-size]').forEach(function (e) { e.classList.toggle('is-on', print && e.getAttribute('data-size') === st.s); });
+		if (sticky) {
+			if (ready) {
+				stA.textContent = f === 'digital' ? 'Digital download' : (f === 'unframed' ? 'Unframed, ' : 'Framed, ') + sz.label;
+				stB.textContent = money(v.price);
+				if (!busy) { stBtn.textContent = 'Add to cart'; }
+			} else {
+				stA.textContent = D.name; stB.textContent = p;
+				stBtn.textContent = f ? 'Choose a size' : 'Choose a format';
+			}
+			stBtn.classList.toggle('is-wait', !ready);
+		}
+	}
+
+	/* Store API: nonce diambil daripada respons troli, jadi selamat untuk halaman yang dicache. */
+	function api(path, opts) {
+		opts = opts || {};
+		opts.credentials = 'same-origin';
+		opts.headers = Object.assign({ Accept: 'application/json' }, opts.headers || {});
+		return fetch(D.api + path, opts).then(function (r) {
+			var n = r.headers.get('Nonce');
+			if (n) { nonce = n; }
+			return r.json().then(function (j) {
+				if (!r.ok) { var t = d.createElement('textarea'); t.innerHTML = (j && j.message) || 'Something went wrong. Please try again.'; throw new Error(t.value.replace(/<[^>]+>/g, '')); }
+				return j;
+			});
+		});
+	}
+	function getNonce() { return nonce ? Promise.resolve(nonce) : api('cart').then(function () { return nonce; }); }
+	function addItem(id) {
+		return getNonce().then(function (n) {
+			return api('cart/add-item', { method: 'POST', headers: { 'Content-Type': 'application/json', Nonce: n }, body: JSON.stringify({ id: id, quantity: 1 }) });
+		});
+	}
+	/* Selepas item masuk troli: muat skrip troli dan checkout semasa pelayar melahu, supaya halaman seterusnya cepat. */
+	var warmed = false;
+	function warm() {
+		if (warmed || !window.fetch) { return; }
+		warmed = true;
+		var go = function () {
+			fetch(D.api.replace('wc/store/v1/', 'f11/v1/warm'), { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
+				var can = false;
+				try { can = d.createElement('link').relList.supports('prefetch'); } catch (e) {}
+				(j.urls || []).forEach(function (u) {
+					if (can) { var l = d.createElement('link'); l.rel = 'prefetch'; l.as = 'script'; l.href = u; d.head.appendChild(l); }
+					else { fetch(u, { credentials: 'same-origin', priority: 'low' }).catch(function () {}); }
+				});
+			}).catch(function () {});
+		};
+		if (window.requestIdleCallback) { window.requestIdleCallback(go, { timeout: 2500 }); } else { setTimeout(go, 600); }
+	}
+	function doAdd(id, b, label, done) {
+		if (busy) { return; }
+		busy = true; b.classList.add('is-busy'); b.setAttribute('aria-busy', 'true'); say('', false);
+		addItem(id).then(function (cart) {
+			label.textContent = 'Added'; b.classList.add('is-done'); say('Added to your cart.', false); warm();
+			if (window.f11 && window.f11.showCart) { setTimeout(function () { window.f11.showCart(cart); }, reduce ? 0 : 350); }
+			setTimeout(function () { b.classList.remove('is-done'); busy = false; done(); }, 1800);
+		}).catch(function (err) {
+			say(err.message, true); busy = false; done();
+		}).then(function () { b.classList.remove('is-busy'); b.removeAttribute('aria-busy'); });
+	}
+	function nudge() {
+		var st = state(), target = st.f ? sizeFs : fmtFs, i = q('input', target);
+		target.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+		if (i) { i.focus({ preventScroll: true }); }
+		say(st.f ? 'Choose a size first.' : 'Choose a format first.', false);
+	}
+
+	form.addEventListener('change', function () { say('', false); render(true); });
+	form.addEventListener('submit', function (e) {
+		e.preventDefault();
+		var st = state();
+		if (!st.v) { nudge(); return; }
+		doAdd(st.v.id, btn, btnT, function () { render(false); });
+	});
+	if (stBtn) {
+		stBtn.addEventListener('click', function () {
+			var st = state();
+			if (!st.v) { nudge(); return; }
+			doAdd(st.v.id, stBtn, stBtn, function () { render(false); });
+		});
+	}
+	d.addEventListener('click', function (e) {
+		var b = e.target.closest('[data-f11-add]');
+		if (!b) { return; }
+		e.preventDefault();
+		var old = b.textContent;
+		doAdd(+b.getAttribute('data-f11-add'), b, b, function () { b.textContent = old; });
+	});
+
+	/* Bar beli melekat: naik selepas butang utama ditatal ke atas skrin. */
+	if (sticky && 'IntersectionObserver' in window) {
+		new IntersectionObserver(function (es) {
+			es.forEach(function (en) {
+				var on = !en.isIntersecting && en.boundingClientRect.top < 0;
+				sticky.classList.toggle('is-on', on);
+				sticky.setAttribute('aria-hidden', on ? 'false' : 'true');
+				stBtn.tabIndex = on ? 0 : -1;
+			});
+		}, { threshold: 0 }).observe(btn);
+	}
+
+	/* Galeri: leret (scroll-snap) atau tekan gambar kecil. */
+	var track = q('[data-f11-track]'), ths = qa('[data-f11-slide]'), raf = 0;
+	if (track) {
+		ths.forEach(function (t) {
+			t.addEventListener('click', function () { track.scrollTo({ left: +t.getAttribute('data-f11-slide') * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); });
+		});
+		track.addEventListener('scroll', function () {
+			cancelAnimationFrame(raf);
+			raf = requestAnimationFrame(function () {
+				var i = Math.round(track.scrollLeft / track.clientWidth);
+				ths.forEach(function (t) { t.classList.toggle('is-on', +t.getAttribute('data-f11-slide') === i); });
+			});
+		}, { passive: true });
+	}
+	render(false);
+})();

@@ -1,0 +1,133 @@
+/* Fable 11: laci menu telefon, butang carian, kiraan troli dan laci "Added to your cart". Tiada pustaka. */
+(function () {
+	'use strict';
+	var d = document, cfg = window.f11cfg || {}, F = window.f11 = window.f11 || {};
+	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var qa = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
+
+	/* Laci umum: buka, tutup, Esc, pulangkan fokus. */
+	function Sheet(el, opener) {
+		var last = null;
+		function close() {
+			el.classList.remove('is-on');
+			if (opener) { opener.setAttribute('aria-expanded', 'false'); }
+			d.documentElement.style.overflow = '';
+			setTimeout(function () { el.hidden = true; }, reduce ? 0 : 230);
+			if (last && last.focus) { last.focus(); }
+		}
+		function open() {
+			last = d.activeElement;
+			el.hidden = false;
+			requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-on'); }); });
+			if (opener) { opener.setAttribute('aria-expanded', 'true'); }
+			d.documentElement.style.overflow = 'hidden';
+			var c = el.querySelector('[data-f11-close]');
+			if (c) { c.focus(); }
+		}
+		el.addEventListener('click', function (e) { if (e.target.closest('[data-f11-close]')) { close(); } });
+		d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el.hidden) { close(); } });
+		return { open: open, close: close };
+	}
+
+	/* Setiap butang [data-f11-open="id"] membuka lacinya sendiri (menu telefon, penapis senarai). */
+	qa('[data-f11-open]').forEach(function (op) {
+		var target = d.getElementById(op.getAttribute('data-f11-open'));
+		if (target) { op.addEventListener('click', Sheet(target, op).open); }
+	});
+
+	/* Susun senarai: hantar borang sebaik pilihan ditukar. */
+	d.addEventListener('change', function (e) {
+		if (e.target.matches && e.target.matches('[data-f11-autosubmit]') && e.target.form) { e.target.form.submit(); }
+	});
+
+	/* Tab laman utama (Our picks / New). */
+	var tabs = qa('[data-f11-tab]');
+	function pick(t) {
+		tabs.forEach(function (x) {
+			var on = x === t, panel = d.getElementById(x.getAttribute('aria-controls'));
+			x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+			if (panel) { panel.hidden = !on; }
+		});
+	}
+	tabs.forEach(function (t, i) {
+		t.addEventListener('click', function () { pick(t); });
+		t.addEventListener('keydown', function (e) {
+			if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') { return; }
+			var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+			pick(n); n.focus();
+		});
+	});
+
+	/* "Load more designs": ambil halaman seterusnya dan sambung grid; jika gagal, pautan biasa tetap berfungsi. */
+	d.addEventListener('click', function (e) {
+		var a = e.target.closest && e.target.closest('[data-f11-more-link]'), grid = d.querySelector('[data-f11-grid]');
+		if (!a || !grid || !window.fetch || !window.DOMParser) { return; }
+		e.preventDefault();
+		if (a.classList.contains('is-busy')) { return; }
+		a.classList.add('is-busy');
+		fetch(a.href, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) { throw new Error('http'); } return r.text(); }).then(function (html) {
+			var doc = new DOMParser().parseFromString(html, 'text/html'), g = doc.querySelector('[data-f11-grid]');
+			if (!g) { throw new Error('grid'); }
+			var first = null;
+			Array.prototype.slice.call(g.children).forEach(function (c) { var n = d.importNode(c, true); grid.appendChild(n); first = first || n; });
+			var sh = doc.querySelector('[data-f11-shown]'), cur = d.querySelector('[data-f11-shown]'), nx = doc.querySelector('[data-f11-more-link]');
+			if (sh && cur) { cur.textContent = sh.textContent; }
+			if (nx) { a.href = nx.href; a.classList.remove('is-busy'); } else { a.remove(); }
+			var link = first && first.querySelector('a');
+			if (link) { link.focus({ preventScroll: true }); }
+		}).catch(function () { window.location.href = a.href; });
+	});
+
+	var st = d.querySelector('[data-f11-search]'), head = d.getElementById('masthead');
+	if (st && head) {
+		st.addEventListener('click', function () {
+			var on = head.classList.toggle('is-search');
+			st.setAttribute('aria-expanded', on ? 'true' : 'false');
+			if (on) { var i = d.getElementById('f11-s'); if (i) { i.focus(); } }
+		});
+	}
+
+	/* Kiraan troli: hanya diminta jika kuki WooCommerce menunjukkan troli berisi. */
+	F.setCount = function (n) {
+		qa('[data-f11-count]').forEach(function (e) { e.textContent = n; });
+		qa('[data-f11-cart]').forEach(function (e) { e.classList.toggle('has-items', n > 0); });
+	};
+	if (cfg.api && /(^|;\s*)woocommerce_items_in_cart=/.test(d.cookie) && !d.querySelector('.wp-block-woocommerce-cart, .wp-block-woocommerce-checkout')) {
+		fetch(cfg.api + 'cart', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+			.then(function (r) { return r.json(); }).then(function (c) { F.setCount(c.items_count || 0); }).catch(function () {});
+	}
+
+	/* Laci troli selepas "Add to cart": dibina hanya bila diperlukan, daripada respons Store API. */
+	var sheetEl = null, sheet = null;
+	function money(v, t) { var m = t.currency_minor_unit || 0; return (t.currency_prefix || '$') + (parseInt(v, 10) / Math.pow(10, m)).toFixed(m) + (t.currency_suffix || ''); }
+	function el(tag, cls, text) { var e = d.createElement(tag); if (cls) { e.className = cls; } if (text != null) { e.textContent = text; } return e; }
+	function decode(s) { var t = d.createElement('textarea'); t.innerHTML = s || ''; return t.value; }
+	F.showCart = function (cart) {
+		if (!cart || !cart.items) { return; }
+		F.setCount(cart.items_count || 0);
+		if (!sheetEl) {
+			sheetEl = el('div', 'f11-cs'); sheetEl.hidden = true;
+			sheetEl.innerHTML = '<div class="f11-cs__panel" role="dialog" aria-modal="true" aria-labelledby="f11-cs-h"><div class="f11-cs__head"><h2 id="f11-cs-h">Added to your cart</h2><button type="button" class="f11-ib" aria-label="Close" data-f11-close><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="f11-cs__body"></div><div class="f11-cs__foot"></div></div><div class="f11-cs__scrim" data-f11-close></div>';
+			d.body.appendChild(sheetEl);
+			sheet = Sheet(sheetEl, null);
+		}
+		var body = sheetEl.querySelector('.f11-cs__body'), foot = sheetEl.querySelector('.f11-cs__foot');
+		body.textContent = ''; foot.textContent = '';
+		cart.items.forEach(function (it) {
+			var row = el('div', 'f11-cs__item');
+			if (it.images && it.images[0]) { var im = el('img'); im.src = it.images[0].thumbnail || it.images[0].src; im.alt = ''; im.width = 56; im.height = 70; row.appendChild(im); }
+			var tx = el('div', 'f11-cs__tx');
+			tx.appendChild(el('div', 'f11-cs__n', decode(it.name)));
+			tx.appendChild(el('div', 'f11-cs__v', (it.variation || []).map(function (v) { return decode(v.value); }).join(', ') + (it.quantity > 1 ? ' × ' + it.quantity : '')));
+			row.appendChild(tx);
+			row.appendChild(el('div', 'f11-cs__p', money(it.totals.line_subtotal, it.totals)));
+			body.appendChild(row);
+		});
+		var sub = el('div', 'f11-cs__sub'); sub.appendChild(el('span', '', 'Subtotal')); sub.appendChild(el('span', '', money(cart.totals.total_items, cart.totals)));
+		foot.appendChild(sub);
+		if (cfg.shipNote) { foot.appendChild(el('p', 'f11-cs__note', cfg.shipNote)); }
+		var a = el('a', 'f11-btn f11-btn--buy f11-btn--full', 'Checkout'); a.href = cfg.checkout; foot.appendChild(a);
+		var b = el('a', 'f11-btn f11-btn--ghost f11-btn--full', 'View cart'); b.href = cfg.cart; foot.appendChild(b);
+		sheet.open();
+	};
+})();

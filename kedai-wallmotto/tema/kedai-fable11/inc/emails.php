@@ -1,0 +1,303 @@
+<?php
+/**
+ * Empat emel pesanan dengan gaya yang sama:
+ *   1. Pesanan disahkan           (WooCommerce "processing": pesanan dengan cetakan)
+ *   2. Fail sedia dimuat turun    (WooCommerce "completed" bagi pesanan digital sahaja)
+ *   3. Pesanan dihantar + jejak   (WooCommerce "completed" bagi pesanan dengan cetakan)
+ *   4. Permintaan ganti diterima  (dihantar bila borang Contact dipilih "My poster arrived damaged")
+ * Templat: woocommerce/emails/ dalam tema ini. Warna dan font ikut token Fable 11 (font sistem dalam emel).
+ */
+defined( 'ABSPATH' ) || exit;
+
+/** Pesanan tanpa barang yang perlu dipos (digital sahaja). */
+function f11_order_is_digital( $order ) {
+	return $order instanceof WC_Order && ! f11_order_parts( $order )['prints'];
+}
+
+/** Jenis emel "completed": 'files' (digital sahaja) atau 'shipped'. */
+function f11_completed_kind( $order ) {
+	return f11_order_is_digital( $order ) ? 'files' : 'shipped';
+}
+
+// Subjek dan tajuk ikut jenis emel.
+add_filter(
+	'woocommerce_email_subject_customer_processing_order',
+	static function ( $s, $order ) {
+		return $order instanceof WC_Order ? sprintf( 'Order #%s confirmed', $order->get_order_number() ) : $s;
+	},
+	10,
+	2
+);
+add_filter(
+	'woocommerce_email_heading_customer_processing_order',
+	static function () {
+		return 'Thank you. Your order is confirmed.';
+	}
+);
+add_filter(
+	'woocommerce_email_subject_customer_completed_order',
+	static function ( $s, $order ) {
+		if ( ! $order instanceof WC_Order ) {
+			return $s;
+		}
+		return 'files' === f11_completed_kind( $order ) ? sprintf( 'Your files are ready to download (order #%s)', $order->get_order_number() ) : sprintf( 'Your order #%s has shipped', $order->get_order_number() );
+	},
+	10,
+	2
+);
+add_filter(
+	'woocommerce_email_heading_customer_completed_order',
+	static function ( $h, $order ) {
+		if ( ! $order instanceof WC_Order ) {
+			return $h;
+		}
+		return 'files' === f11_completed_kind( $order ) ? 'Your files are ready to download' : 'Your order is on its way';
+	},
+	10,
+	2
+);
+
+// Emel "on-hold" lalai WooCommerce tidak dipakai (bayaran kad dan PayPal disahkan serta-merta).
+
+/* ---------- Kepingan HTML emel (jadual + gaya sebaris, selamat untuk klien emel) ---------- */
+
+function f11_mail_colors() {
+	return array( 'ink' => '#17201C', 'sub' => '#57605B', 'line' => '#DDE0DB', 'band' => '#F3F4F1', 'buy' => '#0A7D52' );
+}
+
+function f11_mail_font() {
+	return "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
+}
+
+function f11_mail_button( $label, $url, $ghost = false ) {
+	$c  = f11_mail_colors();
+	$bg = $ghost ? '#ffffff' : $c['ink'];
+	$fg = $ghost ? $c['ink'] : '#ffffff';
+	return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0"><tr><td bgcolor="' . $bg . '" style="padding:0;border-radius:6px;border:1px solid ' . $c['ink'] . ';"><a href="' . esc_url( $url ) . '" style="display:inline-block;padding:14px 26px;font-family:' . f11_mail_font() . ';font-size:16px;font-weight:600;line-height:1;color:' . $fg . ';text-decoration:none;border-radius:6px;">' . esc_html( $label ) . '</a></td></tr></table>';
+}
+
+function f11_mail_h2( $text ) {
+	$c = f11_mail_colors();
+	return '<h2 style="margin:32px 0 10px;font-family:' . f11_mail_font() . ';font-size:19px;line-height:1.25;font-weight:600;color:' . $c['ink'] . ';">' . esc_html( $text ) . '</h2>';
+}
+
+function f11_mail_p( $html, $sub = false ) {
+	$c = f11_mail_colors();
+	return '<p style="margin:0 0 14px;font-family:' . f11_mail_font() . ';font-size:16px;line-height:1.55;color:' . ( $sub ? $c['sub'] : $c['ink'] ) . ';">' . $html . '</p>';
+}
+
+/** Kotak maklumat berbaris (tajuk tebal + satu ayat). $rows: senarai array( tajuk, ayat HTML ). */
+function f11_mail_rows( $rows ) {
+	$c   = f11_mail_colors();
+	$out = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid ' . $c['line'] . ';border-radius:6px;border-collapse:separate;">';
+	$i   = 0;
+	foreach ( $rows as $r ) {
+		$out .= '<tr><td style="padding:13px 16px;' . ( $i ? 'border-top:1px solid ' . $c['line'] . ';' : '' ) . 'font-family:' . f11_mail_font() . ';font-size:15px;line-height:1.45;color:' . $c['sub'] . ';"><strong style="display:block;font-weight:600;color:' . $c['ink'] . ';">' . esc_html( $r[0] ) . '</strong>' . $r[1] . '</td></tr>';
+		++$i;
+	}
+	return $out . '</table>';
+}
+
+/** Senarai item + jumlah. */
+function f11_mail_summary( $order ) {
+	$c   = f11_mail_colors();
+	$ff  = f11_mail_font();
+	$out = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">';
+	foreach ( $order->get_items() as $item ) {
+		$p   = $item->get_product();
+		$img = $p ? wp_get_attachment_image_url( $p->get_image_id(), 'f11_card' ) : '';
+		$out .= '<tr><td width="56" valign="top" style="padding:12px 12px 12px 0;border-bottom:1px solid ' . $c['line'] . ';">' . ( $img ? '<img src="' . esc_url( $img ) . '" width="56" height="70" alt="" style="display:block;margin:0;width:56px;height:70px;border-radius:3px;object-fit:cover;background:' . $c['band'] . ';">' : '' ) . '</td>';
+		$out .= '<td valign="top" style="padding:12px 0;border-bottom:1px solid ' . $c['line'] . ';font-family:' . $ff . ';font-size:15px;line-height:1.4;color:' . $c['ink'] . ';"><strong style="font-weight:600;">' . esc_html( f11_item_title( $item ) ) . '</strong><br><span style="font-size:14px;color:' . $c['sub'] . ';">' . esc_html( f11_item_variant( $item ) ) . ( $item->get_quantity() > 1 ? ' × ' . (int) $item->get_quantity() : '' ) . '</span></td>';
+		$out .= '<td valign="top" align="right" style="padding:12px 0 12px 12px;border-bottom:1px solid ' . $c['line'] . ';font-family:' . $ff . ';font-size:15px;font-weight:600;white-space:nowrap;color:' . $c['ink'] . ';">' . wp_kses_post( $order->get_formatted_line_subtotal( $item ) ) . '</td></tr>';
+	}
+	$out .= '</table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;border-collapse:collapse;">';
+	$rows = array( array( 'Subtotal', wc_price( $order->get_subtotal(), array( 'currency' => $order->get_currency() ) ), false ) );
+	if ( $order->needs_shipping_address() || (float) $order->get_shipping_total() > 0 ) {
+		$rows[] = array( 'Shipping', wc_price( $order->get_shipping_total(), array( 'currency' => $order->get_currency() ) ), false );
+	}
+	if ( (float) $order->get_total_tax() > 0 ) {
+		$rows[] = array( 'Tax', wc_price( $order->get_total_tax(), array( 'currency' => $order->get_currency() ) ), false );
+	}
+	$rows[] = array( 'Total', wc_price( $order->get_total(), array( 'currency' => $order->get_currency() ) ), true );
+	foreach ( $rows as $r ) {
+		$st   = $r[2] ? 'padding:12px 0 4px;border-top:1px solid ' . $c['line'] . ';font-size:17px;font-weight:600;color:' . $c['ink'] . ';' : 'padding:4px 0;font-size:15px;color:' . $c['sub'] . ';';
+		$out .= '<tr><td style="font-family:' . $ff . ';' . $st . '">' . esc_html( $r[0] ) . '</td><td align="right" style="font-family:' . $ff . ';' . $st . ( $r[2] ? '' : 'color:' . $c['ink'] . ';' ) . '">' . wp_kses_post( $r[1] ) . '</td></tr>';
+	}
+	return $out . '</table>';
+}
+
+/** Butang muat turun: satu baris bagi setiap fail + ZIP + pautan ke halaman "Your downloads". */
+function f11_mail_downloads( $order ) {
+	$c   = f11_mail_colors();
+	$ff  = f11_mail_font();
+	$dls = f11_order_downloads( $order );
+	if ( ! $dls ) {
+		return '';
+	}
+	$out = '';
+	foreach ( $dls as $d ) {
+		$out .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;border:1px solid ' . $c['line'] . ';border-radius:6px;border-collapse:separate;">';
+		$out .= '<tr><td colspan="2" style="padding:14px 16px 10px;font-family:' . $ff . ';font-size:16px;font-weight:600;color:' . $c['ink'] . ';">' . esc_html( $d['title'] ) . '<br><span style="font-size:13.5px;font-weight:400;color:' . $c['sub'] . ';">' . count( $d['files'] ) . ' JPG files, 300 DPI</span></td></tr>';
+		foreach ( $d['files'] as $f ) {
+			$out .= '<tr><td style="padding:11px 8px 11px 16px;border-top:1px solid ' . $c['line'] . ';font-family:' . $ff . ';font-size:15px;line-height:1.35;color:' . $c['ink'] . ';">' . esc_html( $f['name'] ) . '</td><td align="right" style="padding:11px 16px 11px 8px;border-top:1px solid ' . $c['line'] . ';font-family:' . $ff . ';font-size:15px;white-space:nowrap;"><a href="' . esc_url( $f['url'] ) . '" style="font-weight:600;color:' . $c['ink'] . ';text-decoration:underline;">Download</a></td></tr>';
+		}
+		if ( $d['zip'] ) {
+			$out .= '<tr><td colspan="2" style="padding:11px 16px 13px;border-top:1px solid ' . $c['line'] . ';font-family:' . $ff . ';font-size:15px;"><a href="' . esc_url( $d['zip'] ) . '" style="font-weight:600;color:' . $c['ink'] . ';text-decoration:underline;">Download all ' . count( $d['files'] ) . ' files as a ZIP</a> <span style="color:' . $c['sub'] . ';">(easier on a computer)</span></td></tr>';
+		}
+		$out .= '</table>';
+	}
+	return $out;
+}
+
+/** Teks pratonton peti masuk. Templat menetapkannya sebelum kepala emel dicetak; kepala emel mengambilnya sekali. */
+function f11_mail_pre( $set = null ) {
+	static $t = '';
+	if ( null !== $set ) {
+		$t = (string) $set;
+		return '';
+	}
+	$o = $t;
+	$t = '';
+	return $o;
+}
+
+function f11_mail_link( $label, $url ) {
+	$c = f11_mail_colors();
+	return '<a href="' . esc_url( $url ) . '" style="font-weight:600;color:' . $c['ink'] . ';text-decoration:underline;">' . esc_html( $label ) . '</a>';
+}
+
+/** Alamat pos dalam satu blok. */
+function f11_mail_address( $order ) {
+	if ( ! $order->needs_shipping_address() || ! $order->get_formatted_shipping_address() ) {
+		return '';
+	}
+	$c = f11_mail_colors();
+	return '<p style="margin:18px 0 0;font-family:' . f11_mail_font() . ';font-size:15px;line-height:1.5;color:' . $c['ink'] . ';"><span style="display:block;font-size:13.5px;color:' . $c['sub'] . ';">Shipping to</span>' . wp_kses_post( $order->get_formatted_shipping_address() ) . '</p>';
+}
+
+/**
+ * Badan emel pesanan. $kind: 'confirmed' (emel 1), 'files' (emel 2) atau 'shipped' (emel 3).
+ * Ayat sama dengan halaman "Order received" supaya pembeli membaca janji yang sama di dua tempat.
+ */
+function f11_mail_order_body( $order, $kind, $sent_to_admin = false, $plain_text = false, $email = null ) {
+	$parts = f11_order_parts( $order );
+	$no    = $order->get_order_number();
+	$first = trim( (string) $order->get_billing_first_name() );
+	$dl    = f11_mail_downloads( $order );
+	$one   = 1 === count( $parts['prints'] ) && 1 === (int) $parts['prints'][0]->get_quantity();
+	$date  = $order->get_date_created() ? $order->get_date_created()->getTimestamp() : time();
+	$page  = f11_downloads_url( $order );
+	$repl  = array( 'Free replacement if your poster arrives damaged', 'Send us a photo within 30 days of delivery and we print it again.' );
+	// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
+
+	echo f11_mail_p( $first ? 'Hi ' . esc_html( $first ) . ',' : 'Hi,' );
+
+	if ( 'files' === $kind ) {
+		echo f11_mail_p( 'Thank you for your order #' . esc_html( $no ) . '. Your files are ready. Pick the one that matches your frame.' );
+		echo $dl;
+		echo '<div style="margin:22px 0 10px;">' . f11_mail_button( 'Open your downloads page', $page ) . '</div>';
+		echo f11_mail_p( 'That page stays open for this order. Keep this email so you can find your files again.', true );
+		echo '<div style="margin-top:22px;">' . f11_mail_rows(
+			array(
+				array( 'First time printing a download?', 'Print at home, at a print shop or online. ' . f11_mail_link( 'How to print your files', f11_page_link( 'how-to-print' ) ) ),
+				array( 'For personal use', 'Print the files for your own home or as a gift. They are not for resale. ' . f11_mail_link( 'Personal use license', f11_page_link( 'license' ) ) ),
+				array( 'Problem with a file?', 'Reply to this email and we will fix it.' ),
+			)
+		) . '</div>';
+	} elseif ( 'shipped' === $kind ) {
+		$t = f11_order_tracking( $order );
+		echo f11_mail_p( 'Your order #' . esc_html( $no ) . ' has shipped.' );
+		if ( $t ) {
+			$num = $t['url'] ? f11_mail_link( $t['number'], $t['url'] ) : esc_html( $t['number'] );
+			echo f11_mail_rows( array( array( 'Shipped' . ( $t['carrier'] ? ' with ' . $t['carrier'] : '' ), 'Tracking number ' . $num . '<br>Tracking can take a day or two to show its first update.' ) ) );
+			if ( $t['url'] ) {
+				echo '<div style="margin:18px 0 0;">' . f11_mail_button( 'Track your parcel', $t['url'] ) . '</div>';
+			}
+		} else {
+			echo f11_mail_rows( array( array( 'No tracking number for this parcel', 'If it has not arrived 30 days after today, reply to this email and we will look into it.' ) ) );
+		}
+		echo f11_mail_address( $order );
+		echo '<div style="margin-top:22px;">' . f11_mail_rows( array( $repl ) ) . '</div>';
+		if ( $parts['digital'] && $dl ) {
+			echo f11_mail_h2( 'Your downloads' );
+			echo f11_mail_p( 'The files from this order are still on your downloads page.' );
+			echo f11_mail_button( 'Open your downloads page', $page, true );
+		}
+	} else {
+		echo f11_mail_p( 'We have your order #' . esc_html( $no ) . '. Here is what happens next.' );
+		if ( $parts['digital'] ) {
+			echo f11_mail_h2( 'Your downloads' );
+			if ( $dl ) {
+				echo f11_mail_p( 'Pick the file that matches your frame. ' . f11_mail_link( 'How to print your files', f11_page_link( 'how-to-print' ) ) );
+				echo $dl;
+			} else {
+				echo f11_mail_p( 'Your files unlock as soon as your payment is confirmed. We email the download links.' );
+			}
+		}
+		if ( $parts['prints'] ) {
+			$eta = f11_eta_text( $date, 'unframed' );
+			echo f11_mail_h2( $one ? 'Your print' : 'Your prints' );
+			echo f11_mail_rows(
+				array(
+					array( $eta ? 'Estimated arrival ' . $eta : 'Printed to order in the USA', 'Each poster is printed to order in the USA. We email your tracking number as soon as it ships.' ),
+					array( 'Need to change something?', 'Reply to this email within 12 hours of ordering and we will change or cancel it. After that it may already be printing.' ),
+					$repl,
+				)
+			);
+			echo f11_mail_address( $order );
+		}
+	}
+
+	echo f11_mail_h2( 'Order summary' );
+	do_action( 'woocommerce_email_before_order_table', $order, $sent_to_admin, $plain_text, $email );
+	echo f11_mail_summary( $order );
+	if ( $order->get_payment_method_title() ) {
+		echo '<p style="margin:10px 0 0;font-family:' . f11_mail_font() . ';font-size:14px;line-height:1.5;color:' . f11_mail_colors()['sub'] . ';">' . ( $order->is_paid() ? 'Paid with ' : 'Payment method: ' ) . esc_html( wp_strip_all_tags( $order->get_payment_method_title() ) ) . '</p>';
+	}
+	do_action( 'woocommerce_email_after_order_table', $order, $sent_to_admin, $plain_text, $email );
+	do_action( 'woocommerce_email_order_meta', $order, $sent_to_admin, $plain_text, $email );
+	// phpcs:enable
+}
+
+/** Teks pratonton ikut jenis emel. */
+function f11_mail_order_pre( $order, $kind ) {
+	$parts = f11_order_parts( $order );
+	if ( 'files' === $kind ) {
+		return 'Order #' . $order->get_order_number() . ': download links inside.';
+	}
+	if ( 'shipped' === $kind ) {
+		$t = f11_order_tracking( $order );
+		return $t ? 'Tracking number ' . $t['number'] : 'Order #' . $order->get_order_number() . ' is on its way.';
+	}
+	$eta = $parts['prints'] ? f11_eta_text( $order->get_date_created() ? $order->get_date_created()->getTimestamp() : time(), 'unframed' ) : '';
+	return 'Order #' . $order->get_order_number() . ( $eta ? ': estimated arrival ' . $eta . '.' : ' is confirmed.' );
+}
+
+// Kaki emel lalai WooCommerce ialah "{site_title}<br />{store_address}". Alamat kedai TIDAK dicetak dalam emel pesanan.
+add_filter(
+	'woocommerce_email_footer_text',
+	static function () {
+		return '{site_title}';
+	}
+);
+
+/** Emel 4: permintaan ganti diterima. Dihantar dengan bingkai emel WooCommerce; balasan pergi ke emel kedai. */
+function f11_mail_replacement( $to, $name, $order_no = '' ) {
+	if ( ! function_exists( 'WC' ) || ! is_email( $to ) ) {
+		return false;
+	}
+	$mailer  = WC()->mailer();
+	$first   = trim( (string) strtok( (string) $name, ' ' ) );
+	$heading = 'We got your replacement request';
+	$subject = $heading . ( $order_no ? ' (order ' . $order_no . ')' : '' );
+	ob_start();
+	wc_get_template( 'emails/f11-replacement.php', array( 'first_name' => $first, 'order_no' => $order_no, 'email_heading' => $heading ) );
+	$body    = ob_get_clean();
+	$wrap    = new WC_Email();
+	$headers = "Content-Type: text/html\r\n";
+	$reply   = f11_brand_email();
+	if ( is_email( $reply ) ) {
+		$headers .= 'Reply-To: ' . wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) . ' <' . $reply . ">\r\n";
+	}
+	return $mailer->send( $to, $subject, $wrap->style_inline( $body ), $headers );
+}

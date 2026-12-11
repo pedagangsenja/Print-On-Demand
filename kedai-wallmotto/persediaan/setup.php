@@ -1,0 +1,196 @@
+<?php
+/**
+ * Tetapan kedai ujian + produk contoh (laman ujian tempatan). Boleh dijalankan semula.
+ * Guna: php setup.php plugin   kemudian   php setup.php shop
+ */
+require_once '/wordpress/wp-load.php';
+require_once ABSPATH . 'wp-admin/includes/plugin.php';
+require_once ABSPATH . 'wp-admin/includes/image.php';
+require_once ABSPATH . 'wp-admin/includes/file.php';
+require_once ABSPATH . 'wp-admin/includes/media.php';
+wp_set_current_user( 1 );
+$step = '';
+
+if ( 'plugin' === $step ) {
+	$r = activate_plugin( 'woocommerce/woocommerce.php' );
+	echo is_wp_error( $r ) ? $r->get_error_message() : 'WooCommerce aktif', "\n";
+	switch_theme( 'kedai-fable11' );
+	echo 'Tema: ', wp_get_theme()->get( 'Name' ), ' (induk ', wp_get_theme()->parent()->get( 'Name' ), ' ', wp_get_theme()->parent()->get( 'Version' ), ")\n";
+	exit;
+}
+if ( ! class_exists( 'WooCommerce' ) ) {
+	die( "WooCommerce belum aktif\n" );
+}
+WC_Install::create_pages();
+
+// 1. Tetapan kedai: jual ke AS sahaja, USD, tetamu boleh beli, tiada cukai, tiada ulasan.
+$opts = array(
+	'woocommerce_currency'                         => 'USD',
+	'woocommerce_default_country'                  => 'MY',
+	'woocommerce_allowed_countries'                => 'specific',
+	'woocommerce_specific_allowed_countries'       => array( 'US' ),
+	'woocommerce_ship_to_countries'                => '',
+	'woocommerce_default_customer_address'         => 'base',
+	'woocommerce_calc_taxes'                       => 'no',
+	'woocommerce_enable_guest_checkout'            => 'yes',
+	'woocommerce_enable_checkout_login_reminder'   => 'no',
+	'woocommerce_enable_signup_and_login_from_checkout' => 'no',
+	'woocommerce_enable_reviews'                   => 'no',
+	'woocommerce_coming_soon'                      => 'no',
+	'woocommerce_allow_tracking'                   => 'no',
+	'woocommerce_show_marketplace_suggestions'     => 'no',
+	'woocommerce_shipping_cost_requires_address'   => 'no',
+	'woocommerce_enable_shipping_calc'             => 'no',
+	'woocommerce_weight_unit'                      => 'oz',
+	'woocommerce_dimension_unit'                   => 'in',
+	'woocommerce_task_list_hidden'                 => 'yes',
+	'woocommerce_cheque_settings'                  => array( 'enabled' => 'yes', 'title' => 'Test payment (demo site only)', 'description' => 'No money moves. This method exists only on the demo site.', 'instructions' => '' ),
+	'blogdescription'                              => 'Typography posters printed to order in the USA',
+	'permalink_structure'                          => '/%postname%/',
+	// CONTOH sahaja: hari bekerja dari pesanan hingga sampai. Ganti dengan masa sebenar pembekal sebelum lancar.
+	'f11_eta_days'                                 => array( 'unframed' => array( 4, 8 ), 'framed' => array( 6, 11 ) ),
+);
+foreach ( $opts as $k => $v ) {
+	update_option( $k, $v );
+}
+
+// 2. Atribut global + terma.
+function f11s_attr( $label, $slug, $terms ) {
+	if ( ! wc_attribute_taxonomy_id_by_name( $slug ) ) {
+		wc_create_attribute( array( 'name' => $label, 'slug' => $slug, 'type' => 'select', 'order_by' => 'menu_order', 'has_archives' => false ) );
+	}
+	$tax = 'pa_' . $slug;
+	if ( ! taxonomy_exists( $tax ) ) {
+		register_taxonomy( $tax, array( 'product' ), array( 'hierarchical' => false, 'show_ui' => false, 'query_var' => true, 'rewrite' => false ) );
+	}
+	$i = 0;
+	foreach ( $terms as $s => $n ) {
+		$t = term_exists( $s, $tax );
+		if ( ! $t ) {
+			$t = wp_insert_term( $n, $tax, array( 'slug' => $s ) );
+		}
+		if ( ! is_wp_error( $t ) ) {
+			update_term_meta( (int) $t['term_id'], 'order', $i++ );
+		}
+	}
+	return wc_attribute_taxonomy_id_by_name( $slug );
+}
+$fid = f11s_attr( 'Format', 'format', array( 'digital-download' => 'Digital download', 'unframed-print' => 'Unframed print' ) );
+$sid = f11s_attr( 'Size', 'size', array( '5-files' => '5 files, 8×10 to 24×36 in', '8x10' => '8×10 in', '11x14' => '11×14 in', '16x20' => '16×20 in', '18x24' => '18×24 in', '24x36' => '24×36 in' ) );
+
+// 3. Kategori.
+$cat = array();
+foreach ( array( 'Motivation', 'Office', 'Gym', 'Coffee bar' ) as $n ) {
+	$t         = term_exists( $n, 'product_cat' );
+	$t         = $t ? $t : wp_insert_term( $n, 'product_cat' );
+	$cat[ $n ] = (int) $t['term_id'];
+}
+
+// 4. Gambar (mockup projek sendiri).
+function f11s_media( $src, $name, $alt, $caption = '' ) {
+	$have = get_posts( array( 'post_type' => 'attachment', 'meta_key' => '_f11_src', 'meta_value' => $src, 'fields' => 'ids', 'numberposts' => 1 ) );
+	if ( $have ) {
+		return (int) $have[0];
+	}
+	$tmp = wp_tempnam( $name );
+	copy( __DIR__ . '/img/' . $src, $tmp );
+	$id = media_handle_sideload( array( 'name' => $name, 'tmp_name' => $tmp ), 0, null, array( 'post_excerpt' => $caption, 'post_title' => $alt ) );
+	if ( is_wp_error( $id ) ) {
+		die( $id->get_error_message() . "\n" );
+	}
+	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+	update_post_meta( $id, '_f11_src', $src );
+	return (int) $id;
+}
+$room  = f11s_media( 'mockup_13.webp', 'done-beats-perfect-poster-living-room.webp', 'Done Beats Perfect poster above a sofa in a bright living room', 'The photo shows 18×24 in above a 7 ft sofa.' );
+$close = f11s_media( 'dekat_02.webp', 'done-beats-perfect-poster-close-up.webp', 'Close-up of the Done Beats Perfect poster leaning on a shelf' );
+
+// 5. Produk: satu produk berubah-ubah setiap design; variasi = digital + 5 saiz tanpa bingkai (bingkai ditangguh).
+$prices = array( '8x10' => '16.99', '11x14' => '19.99', '16x20' => '27.99', '18x24' => '29.99', '24x36' => '39.99' );
+$list   = array(
+	array( 'show-up-even-when-its-hard', 'Show Up Even When It’s Hard', 'produk2_13.webp', array( 'Motivation', 'Gym' ), 'Motivational typography poster', true ),
+	array( 'done-beats-perfect', 'Done Beats Perfect', 'produk2_14.webp', array( 'Motivation', 'Office' ), 'Motivational typography poster', true ),
+	array( 'do-it-tired', 'Do It Tired', 'produk2_15.webp', array( 'Motivation', 'Gym' ), 'Motivational typography poster', true ),
+	array( 'one-day-or-day-one', 'One Day or Day One', 'produk2_16.webp', array( 'Motivation' ), 'Motivational typography poster', false ),
+	array( 'make-it-happen', 'Make It Happen', 'produk2_17.webp', array( 'Motivation', 'Office' ), 'Motivational typography poster', true ),
+	array( 'progress-is-quiet', 'Progress Is Quiet', 'produk2_18.webp', array( 'Motivation', 'Office' ), 'Motivational typography poster', false ),
+	array( 'coffee-definition', 'Coffee Definition', 'produk2_20.webp', array( 'Coffee bar' ), 'Definition typography poster', false ),
+);
+$ids = array();
+foreach ( $list as $row ) {
+	list( $slug, $name, $img, $cats, $kind, $pick ) = $row;
+	$old = get_page_by_path( $slug, OBJECT, 'product' );
+	$p   = $old ? wc_get_product( $old->ID ) : new WC_Product_Variable();
+	$p->set_name( $name );
+	$p->set_slug( $slug );
+	$p->set_status( 'publish' );
+	$p->set_catalog_visibility( 'visible' );
+	$p->set_featured( $pick );
+	$p->set_short_description( $name . ' typography poster. Digital download or matte print, made to order in the USA.' );
+	$p->set_category_ids( array_map( function ( $c ) use ( $cat ) { return $cat[ $c ]; }, $cats ) );
+	$p->set_image_id( f11s_media( $img, $slug . '-poster-wood-frame.webp', $name . ' poster in a wood frame' ) );
+	if ( 'done-beats-perfect' === $slug ) {
+		$p->set_gallery_image_ids( array( $room, $close ) );
+	}
+	$a1 = new WC_Product_Attribute();
+	$a1->set_id( $fid ); $a1->set_name( 'pa_format' ); $a1->set_options( array( 'digital-download', 'unframed-print' ) ); $a1->set_visible( false ); $a1->set_variation( true ); $a1->set_position( 0 );
+	$a2 = new WC_Product_Attribute();
+	$a2->set_id( $sid ); $a2->set_name( 'pa_size' ); $a2->set_options( array( '5-files', '8x10', '11x14', '16x20', '18x24', '24x36' ) ); $a2->set_visible( false ); $a2->set_variation( true ); $a2->set_position( 1 );
+	// set_options menerima ID terma untuk atribut taksonomi.
+	$a1->set_options( array_map( function ( $s ) { return (int) get_term_by( 'slug', $s, 'pa_format' )->term_id; }, array( 'digital-download', 'unframed-print' ) ) );
+	$a2->set_options( array_map( function ( $s ) { return (int) get_term_by( 'slug', $s, 'pa_size' )->term_id; }, array( '5-files', '8x10', '11x14', '16x20', '18x24', '24x36' ) ) );
+	$p->set_attributes( array( $a1, $a2 ) );
+	$pid = $p->save();
+	update_post_meta( $pid, '_f11_kind', $kind );
+	$ids[ $slug ] = $pid;
+	if ( ! $old ) {
+		$want = array( array( 'digital-download', '5-files', '6.99' ) );
+		foreach ( $prices as $s => $pr ) {
+			$want[] = array( 'unframed-print', $s, $pr );
+		}
+		foreach ( $want as $w ) {
+			$v = new WC_Product_Variation();
+			$v->set_parent_id( $pid );
+			$v->set_attributes( array( 'pa_format' => $w[0], 'pa_size' => $w[1] ) );
+			$v->set_regular_price( $w[2] );
+			$v->set_status( 'publish' );
+			if ( 'digital-download' === $w[0] ) {
+				$v->set_virtual( true );
+				$v->set_downloadable( true );
+			}
+			$v->save();
+		}
+		WC_Product_Variable::sync( $pid );
+	}
+}
+$done = wc_get_product( $ids['done-beats-perfect'] );
+$done->set_cross_sell_ids( array( $ids['do-it-tired'], $ids['make-it-happen'], $ids['one-day-or-day-one'], $ids['show-up-even-when-its-hard'] ) );
+$done->save();
+
+// 6. Zon penghantaran AS dengan kaedah jadual Fable 11.
+$has = false;
+foreach ( WC_Shipping_Zones::get_zones() as $z ) {
+	if ( 'United States' === $z['zone_name'] ) {
+		$has = true;
+	}
+}
+if ( ! $has ) {
+	$zone = new WC_Shipping_Zone();
+	$zone->set_zone_name( 'United States' );
+	$zone->add_location( 'US', 'country' );
+	$zone->save();
+	$zone->add_shipping_method( 'f11_table' );
+}
+
+// 7. Laman utama statik + menu kategori.
+$home = get_page_by_path( 'home' );
+$hid  = $home ? $home->ID : wp_insert_post( array( 'post_type' => 'page', 'post_title' => 'Home', 'post_name' => 'home', 'post_status' => 'publish', 'post_content' => '' ) );
+update_option( 'show_on_front', 'page' );
+update_option( 'page_on_front', $hid );
+$shop = wc_get_page_permalink( 'shop' );
+// Tiada menu WordPress dicipta: tema membina navigasi sendiri daripada kategori produk (f11_shop_links).
+// Pemilik boleh menggantinya dengan menetapkan menu pada lokasi "f11_main".
+flush_rewrite_rules();
+wc_delete_product_transients();
+echo 'Produk: ', count( $ids ), '; halaman: kedai ', wc_get_page_id( 'shop' ), ', troli ', wc_get_page_id( 'cart' ), ', checkout ', wc_get_page_id( 'checkout' ), "\n";
+echo 'URL produk: ', get_permalink( $ids['done-beats-perfect'] ), "\n";

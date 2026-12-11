@@ -1,0 +1,88 @@
+{
+ "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+ "meta": {
+  "title": "Wallmotto demo shop",
+  "description": "WooCommerce + Kadence + Fable 11 child theme with 7 sample posters. Test payment only.",
+  "author": "wallmotto"
+ },
+ "landingPage": "/",
+ "preferredVersions": {
+  "php": "8.3",
+  "wp": "latest"
+ },
+ "features": {
+  "networking": true
+ },
+ "login": true,
+ "steps": [
+  {
+   "step": "setSiteOptions",
+   "options": {
+    "blogname": "Wallmotto",
+    "permalink_structure": "/%postname%/"
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "woocommerce.11.3.1.zip"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installTheme",
+   "themeData": {
+    "resource": "wordpress.org/themes",
+    "slug": "kadence.1.6.0.2.zip"
+   },
+   "options": {
+    "activate": false
+   }
+  },
+  {
+   "step": "installTheme",
+   "themeData": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/pedagangsenja/Print-On-Demand/claude/project-thread-q0m4xj/kedai-wallmotto/dist/kedai-fable11.zip"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "unzip",
+   "zipFile": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/pedagangsenja/Print-On-Demand/claude/project-thread-q0m4xj/kedai-wallmotto/dist/persediaan.zip"
+   },
+   "extractToPath": "/wordpress/wp-content/f11-data"
+  },
+  {
+   "step": "runPHP",
+   "code": "<?php require '/wordpress/wp-content/f11-data/setup.php';"
+  },
+  {
+   "step": "runPHP",
+   "code": "<?php require '/wordpress/wp-content/f11-data/setup_pages.php';"
+  },
+  {
+   "step": "runPHP",
+   "code": "<?php require '/wordpress/wp-content/f11-data/setup_list.php';"
+  },
+  {
+   "step": "runPHP",
+   "code": "<?php require '/wordpress/wp-content/f11-data/setup_info.php';"
+  },
+  {
+   "step": "runPHP",
+   "code": "<?php require '/wordpress/wp-content/f11-data/setup_digital.php';"
+  },
+  {
+   "step": "runPHP",
+   "code": "<?php require '/wordpress/wp-load.php'; flush_rewrite_rules(); wc_delete_product_transients();"
+  }
+ ]
+}

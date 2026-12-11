@@ -1,0 +1,148 @@
+<?php
+/**
+ * Kedai Fable 11: tema anak Kadence (gaya Fable 11 versi 2).
+ * Kepala, kaki, halaman produk, senarai, laman utama, troli, checkout, "Order received", "Your downloads",
+ * halaman maklumat (About hingga Accessibility), hasil carian dan 404 dilukis oleh tema anak ini.
+ * Halaman akaun WooCommerce (tidak dipakai: kedai tanpa akaun) dan blog masih memakai templat dan CSS Kadence.
+ */
+defined( 'ABSPATH' ) || exit;
+
+define( 'F11_VER', '0.2.0' );
+
+foreach ( array( 'data', 'chrome', 'product', 'shop', 'checkout', 'list', 'orders', 'pages', 'emails' ) as $f11_file ) {
+	require get_stylesheet_directory() . '/inc/' . $f11_file . '.php';
+}
+
+add_action(
+	'after_setup_theme',
+	function () {
+		register_nav_menus( array( 'f11_main' => 'Fable 11: kategori kedai' ) );
+		add_image_size( 'f11_card', 580, 725, true );
+		add_image_size( 'f11_main', 1234, 1542, true );
+		add_post_type_support( 'page', 'excerpt' ); // Ayat pembuka halaman maklumat.
+		// Kepala dan kaki Kadence diganti dengan kepala dan kaki Fable 11.
+		remove_action( 'kadence_header', 'Kadence\header_markup' );
+		remove_action( 'kadence_footer', 'Kadence\footer_markup' );
+		add_action( 'kadence_header', 'f11_header' );
+		add_action( 'kadence_footer', 'f11_footer' );
+	},
+	20
+);
+
+/** Paparan yang dilukis sepenuhnya oleh tema anak (tanpa CSS Kadence). */
+function f11_is_own_view() {
+	if ( ! function_exists( 'is_woocommerce' ) ) {
+		return false;
+	}
+	return is_front_page() || is_woocommerce() || is_cart() || is_checkout() || is_404() || is_search() || ( is_page() && ! is_account_page() );
+}
+
+/** Halaman "Order received" (selepas bayar): tiada blok Checkout, tiada skrip WooCommerce. */
+function f11_is_done_view() {
+	return function_exists( 'is_wc_endpoint_url' ) && is_checkout() && is_wc_endpoint_url( 'order-received' );
+}
+
+/** Troli atau checkout yang dilukis blok WooCommerce (bukan "Order received"). */
+function f11_is_block_view() {
+	return function_exists( 'is_cart' ) && ( is_cart() || is_checkout() ) && ! f11_is_done_view();
+}
+
+/**
+ * Buang CSS dan skrip yang tidak dipakai. Dipanggil dua kali: semasa enqueue dan sebelum kaki laman dicetak
+ * (untuk aset yang didaftar lewat). Halaman troli dan checkout mengekalkan skrip WooCommerce.
+ */
+function f11_trim_assets() {
+	global $wp_styles, $wp_scripts;
+	$own   = f11_is_own_view();
+	$light = $own && ! f11_is_block_view();
+	foreach ( (array) $wp_styles->queue as $h ) {
+		$kad = 0 === strpos( $h, 'kadence' ) || 0 === strpos( $h, 'kad-' );
+		if ( $kad && ( $own || in_array( $h, array( 'kadence-header', 'kadence-footer' ), true ) ) ) {
+			wp_dequeue_style( $h );
+		}
+	}
+	foreach ( (array) $wp_scripts->queue as $h ) {
+		if ( 'kadence-navigation' === $h || ( $own && ( 0 === strpos( $h, 'kadence' ) || 0 === strpos( $h, 'kad-' ) ) ) ) {
+			wp_dequeue_script( $h );
+		}
+	}
+	if ( $own && ! $light && function_exists( 'is_wc_endpoint_url' ) && ! is_wc_endpoint_url() && ( has_block( 'woocommerce/cart' ) || has_block( 'woocommerce/checkout' ) ) ) {
+		// Troli dan checkout dilukis oleh blok (React): skrip klasik jQuery WooCommerce tidak dipakai di sini.
+		foreach ( array( 'select2', 'woocommerce-inline', 'wc-blocks-style-all-products' ) as $h ) {
+			wp_dequeue_style( $h );
+		}
+		foreach ( array( 'wc-cart', 'wc-checkout', 'selectWoo', 'select2', 'wc-country-select', 'wc-address-i18n', 'wc-add-to-cart', 'woocommerce', 'wc-jquery-blockui', 'jquery-blockui', 'wc-js-cookie', 'js-cookie', 'wc-cart-fragments', 'wc-password-strength-meter' ) as $h ) {
+			wp_dequeue_script( $h );
+		}
+	}
+	if ( $light ) {
+		// Halaman produk, senarai dan laman utama: tiada blok, tiada jQuery, tiada galeri lalai WooCommerce.
+		foreach ( array( 'wp-block-library', 'global-styles', 'classic-theme-styles', 'wc-blocks-style', 'photoswipe', 'photoswipe-default-skin', 'woocommerce-inline' ) as $h ) {
+			wp_dequeue_style( $h );
+		}
+		foreach ( array( 'wc-add-to-cart', 'woocommerce', 'wc-jquery-blockui', 'jquery-blockui', 'wc-js-cookie', 'js-cookie', 'wc-cart-fragments', 'wc-single-product', 'wc-add-to-cart-variation', 'flexslider', 'wc-flexslider', 'zoom', 'wc-zoom', 'photoswipe', 'wc-photoswipe', 'photoswipe-ui-default', 'wc-photoswipe-ui-default', 'wc-cart', 'wc-checkout', 'selectWoo', 'select2', 'wc-country-select', 'wc-address-i18n', 'wc-password-strength-meter' ) as $h ) {
+			wp_dequeue_script( $h );
+		}
+	}
+}
+
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		$uri = get_stylesheet_directory_uri();
+		f11_trim_assets();
+		if ( f11_is_own_view() && ! f11_is_block_view() ) {
+			remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
+			remove_action( 'wp_footer', 'woocommerce_photoswipe' );
+		}
+		wp_enqueue_style( 'f11', $uri . '/assets/css/f11.css', array(), F11_VER );
+		wp_enqueue_script( 'f11-site', $uri . '/assets/js/site.js', array(), F11_VER, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		if ( function_exists( 'WC' ) ) {
+			$t   = f11_ship_table();
+			$cfg = array(
+				'api'      => esc_url_raw( rest_url( 'wc/store/v1/' ) ),
+				'cart'     => wc_get_cart_url(),
+				'checkout' => wc_get_checkout_url(),
+				'shipNote' => sprintf( 'Shipping is added at checkout: %s for the first print, %s for each extra print. Digital downloads have no shipping.', f11_money( min( $t['unframed'] ) ), f11_money( $t['extra'] ) ),
+			);
+			wp_add_inline_script( 'f11-site', 'window.f11cfg=' . wp_json_encode( $cfg ) . ';', 'before' );
+		}
+		if ( is_404() || f11_is_done_view() || ( is_page() && ! is_front_page() && ! f11_is_block_view() && ! ( function_exists( 'is_account_page' ) && is_account_page() ) ) ) {
+			wp_enqueue_style( 'f11-pages', $uri . '/assets/css/f11-pages.css', array( 'f11' ), F11_VER );
+		}
+		if ( is_page( 'contact' ) ) {
+			wp_enqueue_script( 'f11-pages', $uri . '/assets/js/pages.js', array(), F11_VER, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		}
+		if ( f11_is_block_view() ) {
+			wp_enqueue_style( 'f11-checkout', $uri . '/assets/css/f11-checkout.css', array( 'f11' ), F11_VER );
+			wp_enqueue_script( 'f11-cart', $uri . '/assets/js/cart.js', array( 'f11-site' ), F11_VER, array( 'strategy' => 'defer', 'in_footer' => true ) );
+			// WooCommerce 11.3.1 memaparkan rangka kelabu sekurang-kurangnya 2 saat jika data troli belum sedia
+			// pada render pertama. Data troli sudah dipramuat dalam HTML, jadi resolver dimulakan sebaik stor
+			// dimuat: baris troli sebenar terus dipapar dan susun atur tidak melompat.
+			if ( wp_script_is( 'wc-blocks-data-store', 'registered' ) ) {
+				wp_add_inline_script( 'wc-blocks-data-store', 'try{wp.data.resolveSelect("wc/store/cart").getCartData()}catch(e){}', 'after' );
+			}
+		}
+		if ( function_exists( 'is_product' ) && is_product() ) {
+			wp_enqueue_script( 'f11-product', $uri . '/assets/js/product.js', array( 'f11-site' ), F11_VER, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		}
+	},
+	100
+);
+add_action( 'wp_footer', 'f11_trim_assets', 5 );
+
+// Font dihos sendiri (OFL): dua fail woff2, dimuat awal.
+add_action(
+	'wp_head',
+	function () {
+		$u = get_stylesheet_directory_uri() . '/assets/fonts/';
+		echo '<link rel="preload" href="' . esc_url( $u . 'instrument-sans-latin.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+		echo '<link rel="preload" href="' . esc_url( $u . 'jost-latin.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+	},
+	1
+);
+
+// Emoji WordPress tidak dipakai.
+remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+remove_action( 'wp_print_styles', 'print_emoji_styles' );
+add_filter( 'body_class', function ( $c ) { if ( f11_is_own_view() ) { $c[] = 'f11-own'; } return $c; } );

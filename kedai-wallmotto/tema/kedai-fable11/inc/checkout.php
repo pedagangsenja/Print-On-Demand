@@ -1,0 +1,155 @@
+<?php
+/**
+ * Troli dan checkout Fable 11: kepala dan kaki ringkas untuk checkout, cadangan cetakan kedua, baris jaminan.
+ * Kandungan troli dan borang checkout dilukis oleh blok Cart dan Checkout WooCommerce; fail ini hanya membingkainya.
+ */
+defined( 'ABSPATH' ) || exit;
+
+/** Checkout sebenar (bukan halaman "Order received"): kepala dan kaki ringkas, tiada menu. */
+function f11_is_slim() {
+	return function_exists( 'is_checkout' ) && is_checkout() && ! is_wc_endpoint_url();
+}
+
+function f11_header_slim() {
+	?>
+	<header class="f11-head f11-head--slim" id="masthead">
+		<div class="f11-con f11-slim">
+			<a class="f11-slim__back" href="<?php echo esc_url( wc_get_cart_url() ); ?>"><?php echo f11_icon( 'chev', 18, '1.8' ); // phpcs:ignore ?><span>Cart</span></a>
+			<a class="f11-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
+			<span class="f11-slim__safe"><?php echo f11_icon( 'lock', 17, '1.7' ); // phpcs:ignore ?><span>Secure</span></span>
+		</div>
+	</header>
+	<?php
+}
+
+function f11_footer_slim() {
+	$links = array( 'Shipping' => 'shipping-and-delivery', 'Returns' => 'returns-and-replacements', 'Privacy' => 'privacy', 'Terms' => 'terms', 'Contact' => 'contact' );
+	echo '<footer class="f11-foot f11-foot--slim" id="colophon"><nav class="f11-con f11-foot__mini" aria-label="Help">';
+	foreach ( $links as $t => $slug ) {
+		$p = get_page_by_path( $slug );
+		echo '<a href="' . esc_url( $p ? get_permalink( $p ) : '#' ) . '">' . esc_html( $t ) . '</a>';
+	}
+	echo '</nav></footer>';
+}
+
+/** Produk untuk "Add another print": jualan silang item dalam troli, kemudian pilihan kedai; yang sudah dalam troli ditinggalkan. */
+function f11_cart_suggest( $n = 3 ) {
+	if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
+		return array();
+	}
+	$in = array();
+	foreach ( WC()->cart->get_cart() as $item ) {
+		$in[] = (int) $item['product_id'];
+	}
+	$ids = array_merge( array_map( 'intval', WC()->cart->get_cross_sells() ), array_map( 'intval', wc_get_featured_product_ids() ) );
+	$out = array();
+	foreach ( array_unique( $ids ) as $id ) {
+		if ( in_array( $id, $in, true ) ) {
+			continue;
+		}
+		$p = wc_get_product( $id );
+		if ( $p && $p->is_type( 'variable' ) && $p->is_visible() ) {
+			$out[] = $p;
+		}
+		if ( count( $out ) >= $n ) {
+			break;
+		}
+	}
+	return $out;
+}
+
+function f11_cart_more() {
+	if ( ! function_exists( 'WC' ) || ! WC()->cart || WC()->cart->is_empty() ) {
+		return '';
+	}
+	$list = f11_cart_suggest( 4 );
+	if ( ! $list ) {
+		return '';
+	}
+	$t     = f11_ship_table();
+	$print = WC()->cart->needs_shipping();
+	$h     = $print ? 'Add another print and it ships for ' . f11_money( $t['extra'] ) : 'Add a print to your order';
+	$s     = $print ? 'Your first print ships for ' . f11_money( min( $t['unframed'] ) ) . '.' : 'The first print ships for ' . f11_money( min( $t['unframed'] ) ) . ', each extra print for ' . f11_money( $t['extra'] ) . '.';
+	$out   = '<section class="f11-more" data-f11-more aria-labelledby="f11-more-h"><div class="f11-more__in">';
+	$out  .= '<div class="f11-more__h">' . f11_icon( 'truck', 22 ) . '<div><h2 id="f11-more-h">' . esc_html( $h ) . '</h2><p>' . esc_html( $s ) . '</p></div></div><div class="f11-more__grid">';
+	foreach ( $list as $p ) {
+		$d = f11_product_data( $p );
+		if ( empty( $d['unframed']['11x14'] ) ) {
+			continue;
+		}
+		$v    = $d['unframed']['11x14'];
+		$out .= '<div class="f11-card"><a class="f11-card__a" href="' . esc_url( get_permalink( $p->get_id() ) ) . '">' . $p->get_image( 'f11_card', array( 'class' => 'f11-card__img', 'loading' => 'lazy', 'sizes' => '(min-width: 1024px) 200px, 30vw' ) );
+		$out .= '<span class="f11-card__t">' . esc_html( $p->get_name() ) . '</span><span class="f11-card__s">11×14, ' . esc_html( f11_money( $v['price'] ) ) . '</span></a>';
+		$out .= '<button type="button" class="f11-btn f11-btn--ghost f11-btn--sm" data-f11-add="' . (int) $v['id'] . '" aria-label="Add: ' . esc_attr( $p->get_name() ) . ', unframed 11×14">Add</button></div>';
+	}
+	return $out . '</div></div></section>';
+}
+
+/**
+ * Baris jaminan + lencana cara bayar.
+ * Troli dengan cetakan: ayat ganti percuma (disahkan pemilik). Troli digital sahaja: ayat muat turun.
+ * Kedua-dua baris ditulis; cart.js menukar ikut isi troli semasa (troli boleh berubah tanpa muat semula).
+ */
+function f11_cart_assure() {
+	$r = null;
+	foreach ( f11_trust_rows() as $row ) {
+		if ( 'shield' === $row[0] ) {
+			$r = $row;
+		}
+	}
+	$digital = function_exists( 'f11_digital_only' ) && f11_digital_only();
+	$out     = '<div class="f11-assure">';
+	if ( $r ) {
+		$out .= '<div class="f11-assure__row" data-f11-as="ship"' . ( $digital ? ' hidden' : '' ) . '>' . f11_icon( 'shield', 22 ) . '<div><div class="f11-assure__t">' . esc_html( $r[1] ) . '</div><div class="f11-assure__d">' . esc_html( $r[2] ) . '</div></div></div>';
+	}
+	$out .= '<div class="f11-assure__row" data-f11-as="digital"' . ( $digital ? '' : ' hidden' ) . '>' . f11_icon( 'download', 22 ) . '<div><div class="f11-assure__t">Download right after payment</div><div class="f11-assure__d">The link is on the confirmation page and in your email.</div></div></div>';
+	return $out . f11_paybadges() . '</div>';
+}
+
+// Dipakai dalam kandungan blok halaman troli: [f11_more] di bawah senarai item, [f11_assure] di bawah butang Checkout.
+add_shortcode( 'f11_more', 'f11_cart_more' );
+add_shortcode( 'f11_assure', 'f11_cart_assure' );
+
+/*
+ * Pesanan digital sahaja: tiada penghantaran, jadi alamat jalan, bandar, negeri dan poskod tidak diminta.
+ * Tinggal emel, negara (tetap United States) dan nama. Peraturan lokaliti dipakai oleh borang (blok Checkout)
+ * dan oleh semakan pelayan (Store API), jadi kedua-duanya sentiasa sama.
+ */
+function f11_digital_only() {
+	return function_exists( 'WC' ) && WC()->cart && ! WC()->cart->is_empty() && ! WC()->cart->needs_shipping();
+}
+function f11_locale_digital( $fields ) {
+	foreach ( array( 'address_1', 'address_2', 'city', 'state', 'postcode' ) as $k ) {
+		$cur          = isset( $fields[ $k ] ) && is_array( $fields[ $k ] ) ? $fields[ $k ] : array();
+		$fields[ $k ] = array_merge( $cur, array( 'required' => false, 'hidden' => true ) );
+	}
+	return $fields;
+}
+add_filter(
+	'woocommerce_get_country_locale',
+	function ( $locale ) {
+		if ( f11_digital_only() ) {
+			foreach ( $locale as $cc => $fields ) {
+				$locale[ $cc ] = f11_locale_digital( $fields );
+			}
+		}
+		return $locale;
+	},
+	20
+);
+add_filter(
+	'woocommerce_get_country_locale_base',
+	function ( $fields ) {
+		return f11_digital_only() ? f11_locale_digital( $fields ) : $fields;
+	},
+	20
+);
+// Lokaliti disimpan dalam ingatan sebaik dikira; kira semula selepas troli dimuat supaya peraturan di atas tahu isi troli.
+add_action(
+	'woocommerce_cart_loaded_from_session',
+	function () {
+		if ( function_exists( 'WC' ) && WC()->countries ) {
+			WC()->countries->locale = array();
+		}
+	}
+);

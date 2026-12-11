@@ -1,0 +1,131 @@
+<?php
+/**
+ * Kandungan halaman produk Fable 11 versi 2 (halaman mendarat pin).
+ */
+defined( 'ABSPATH' ) || exit;
+
+global $product;
+
+do_action( 'woocommerce_before_single_product' );
+if ( post_password_required() ) {
+	echo get_the_password_form(); // phpcs:ignore
+	return;
+}
+if ( ! $product->is_type( 'variable' ) ) {
+	echo '<div class="f11 f11-con f11-plain"><h1 class="f11-buy__h">' . esc_html( get_the_title() ) . '</h1>';
+	woocommerce_template_single_price();
+	woocommerce_template_single_add_to_cart();
+	echo '</div>';
+	return;
+}
+
+$d      = f11_product_data( $product );
+$main   = (int) $product->get_image_id();
+$gal    = array_map( 'intval', $product->get_gallery_image_ids() );
+$slides = array_values( array_filter( array_merge( array( $main ), $gal ) ) );
+$cats   = get_the_terms( $product->get_id(), 'product_cat' );
+$cat    = ( $cats && ! is_wp_error( $cats ) ) ? $cats[0] : null;
+$room   = isset( $gal[0] ) ? $gal[0] : 0;
+$cross  = $product->get_cross_sell_ids();
+if ( ! $cross ) {
+	$cross = wc_get_related_products( $product->get_id(), 4 );
+}
+$cross = array_slice( $cross, 0, 4 );
+$name  = $product->get_name();
+if ( function_exists( 'WC' ) && WC()->structured_data ) {
+	WC()->structured_data->generate_product_data( $product );
+}
+// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
+?>
+<div id="product-<?php the_ID(); ?>" <?php wc_product_class( 'f11 f11-pdp', $product ); ?>>
+	<nav class="f11-con f11-crumb" aria-label="Breadcrumb">
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a> /
+		<?php if ( $cat ) : ?>
+		<a href="<?php echo esc_url( get_term_link( $cat ) ); ?>"><?php echo esc_html( $cat->name ); ?></a> /
+		<?php endif; ?>
+		<span aria-current="page"><?php echo esc_html( $name ); ?></span>
+	</nav>
+
+	<div class="f11-con f11-pdp__top">
+		<div class="f11-pdp__media">
+			<div class="f11-gal" data-f11-gal>
+				<div class="f11-gal__thumbs">
+					<?php foreach ( $slides as $i => $id ) : ?>
+					<button type="button" class="f11-gal__th<?php echo 0 === $i ? ' is-on' : ''; ?>" aria-label="Photo <?php echo (int) $i + 1; ?>" data-f11-slide="<?php echo (int) $i; ?>"><?php echo wp_get_attachment_image( $id, 'medium', false, array( 'alt' => '', 'loading' => 'lazy' ) ); ?></button>
+					<?php endforeach; ?>
+					<button type="button" class="f11-gal__th f11-gal__th--chart" aria-label="Size chart" data-f11-slide="<?php echo count( $slides ); ?>"><?php echo f11_sizechart( 62, '', false, false ); ?></button>
+				</div>
+				<div class="f11-gal__main">
+					<div class="f11-gal__track" data-f11-track tabindex="0" aria-label="Product photos">
+						<?php foreach ( $slides as $i => $id ) : ?>
+						<div class="f11-gal__slide"><?php echo wp_get_attachment_image( $id, 'full', false, array( 'class' => 'f11-gal__img', 'loading' => 0 === $i ? 'eager' : 'lazy', 'fetchpriority' => 0 === $i ? 'high' : 'auto', 'decoding' => 'async', 'sizes' => '(min-width: 1024px) 617px, 100vw' ) ); ?></div>
+						<?php endforeach; ?>
+						<div class="f11-gal__slide f11-gal__slide--chart"><?php echo f11_sizechart( 330, '', true, true ); ?></div>
+					</div>
+					<a class="f11-btn f11-btn--ghost f11-gal__pin" href="<?php echo esc_url( f11_pin_url( $product ) ); ?>" target="_blank" rel="noopener"><?php echo f11_icon( 'save', 17, '1.8' ); ?>Save to Pinterest</a>
+				</div>
+			</div>
+			<div class="f11-studio f11-studio--d"><?php echo f11_studio(); ?></div>
+		</div>
+
+		<div class="f11-pdp__box">
+			<?php f11_buybox( $product, $d ); ?>
+			<div class="f11-acc">
+				<?php $first = true; foreach ( f11_accordion_items( $d ) as $t => $body ) : ?>
+				<details class="f11-acc__i"<?php echo $first ? ' open' : ''; ?>>
+					<summary><span><?php echo esc_html( $t ); ?></span><span class="f11-acc__x" aria-hidden="true"></span></summary>
+					<div class="f11-acc__b"><p><?php echo esc_html( $body ); ?></p></div>
+				</details>
+				<?php $first = false; endforeach; ?>
+			</div>
+		</div>
+	</div>
+
+	<section class="f11-con f11-space" id="f11-space">
+		<?php if ( $room ) : ?>
+		<div class="f11-space__img"><?php echo wp_get_attachment_image( $room, 'full', false, array( 'loading' => 'lazy', 'sizes' => '(min-width: 1024px) 709px, 100vw' ) ); ?></div>
+		<?php endif; ?>
+		<div class="f11-space__txt">
+			<h2 class="f11-h2">In your space</h2>
+			<p><?php echo esc_html( trim( wp_get_attachment_caption( $room ) . ' Below, all five sizes are drawn to the same scale.' ) ); ?></p>
+			<div class="f11-space__chart"><div class="f11-m"><?php echo f11_sizechart( 358, '', true, true ); ?></div><div class="f11-d"><?php echo f11_sizechart( 460, '', true, true ); ?></div></div>
+		</div>
+	</section>
+
+	<?php if ( $cross ) : ?>
+	<section class="f11-con f11-rel">
+		<div class="f11-rel__h"><h2 class="f11-h2">Add a second print, it ships for <?php echo esc_html( f11_money( $d['extra'] ) ); ?></h2><a class="f11-link" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>">View all</a></div>
+		<div class="f11-grid f11-grid--4">
+			<?php
+			foreach ( $cross as $cid ) {
+				$cp = wc_get_product( $cid );
+				if ( $cp && $cp->is_visible() ) {
+					echo f11_card( $cp, true );
+				}
+			}
+			?>
+		</div>
+	</section>
+	<?php endif; ?>
+
+	<div class="f11-con"><div class="f11-studio f11-studio--m"><?php echo f11_studio(); ?></div></div>
+
+	<div class="f11-sticky" data-f11-sticky aria-hidden="true">
+		<?php echo wp_get_attachment_image( $main, 'medium', false, array( 'class' => 'f11-sticky__img', 'alt' => '', 'loading' => 'lazy' ) ); ?>
+		<div class="f11-sticky__t"><div class="f11-sticky__a" data-f11-st-a><?php echo esc_html( $name ); ?></div><div class="f11-sticky__b" data-f11-st-b>From <?php echo esc_html( f11_money( $d['from'] ? min( $d['from'] ) : 0 ) ); ?></div></div>
+		<button type="button" class="f11-btn f11-btn--buy" data-f11-st-btn tabindex="-1">Choose a format</button>
+	</div>
+</div>
+<?php
+$json           = $d;
+$json['sizes']  = array_map(
+	function ( $z ) {
+		return array( 'label' => $z['label'], 'hint' => $z['hint'] );
+	},
+	f11_sizes()
+);
+$json['api']    = esc_url_raw( rest_url( 'wc/store/v1/' ) );
+$json['cartUrl'] = wc_get_cart_url();
+echo '<script type="application/json" id="f11-product-data">' . wp_json_encode( $json ) . '</script>';
+// phpcs:enable
+do_action( 'woocommerce_after_single_product' );
