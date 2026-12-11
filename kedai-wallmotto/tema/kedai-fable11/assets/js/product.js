@@ -72,7 +72,7 @@
 		btn.classList.toggle('is-wait', !ready);
 		if (!busy) { btnT.textContent = ready ? 'Add to cart' : (f ? 'Choose a size' : 'Choose a format'); }
 		var key = f || 'landing';
-		qa('[data-f11-show]', form).forEach(function (r) { r.hidden = r.getAttribute('data-f11-show').split(' ').indexOf(key) < 0; });
+		qa('[data-f11-show]', form.closest('.f11-pdp__box') || form).forEach(function (r) { r.hidden = r.getAttribute('data-f11-show').split(' ').indexOf(key) < 0; });
 		if (shipRow && print) {
 			q('.f11-tb__t', shipRow).textContent = eta(f) || 'Printed in the USA';
 			q('.f11-tb__d', shipRow).textContent = v && v.ship != null ? (f === 'unframed' ? 'US shipping ' + money(v.ship) + '. Each extra print ships for ' + money(D.extra) + '.' : 'US shipping ' + money(v.ship) + ' for a framed print.') : '';
@@ -194,5 +194,32 @@
 			});
 		}, { passive: true });
 	}
+
+	/* Zum design rata: klik buka paparan penuh; klik gambar = zum masuk/keluar di titik klik; cubit skrin juga berfungsi. Esc atau Close menutup. */
+	(function () {
+		var links = qa('[data-f11-zoom]');
+		if (!links.length || !window.HTMLDialogElement) { return; }
+		var dlg = d.createElement('dialog'); dlg.className = 'f11-zb'; dlg.setAttribute('aria-label', 'Full design');
+		dlg.innerHTML = '<div class="f11-zb__s"><img class="f11-zb__img" alt=""></div><button type="button" class="f11-zb__x">Close</button><p class="f11-zb__tip">Tap or click the design to zoom in</p>';
+		d.body.appendChild(dlg);
+		var sc = q('.f11-zb__s', dlg), im = q('.f11-zb__img', dlg), tip = q('.f11-zb__tip', dlg);
+		var shut = function () { dlg.classList.remove('is-in'); dlg.close(); };
+		q('.f11-zb__x', dlg).addEventListener('click', shut);
+		im.addEventListener('click', function (e) {
+			var r = im.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+			var on = dlg.classList.toggle('is-in');
+			tip.textContent = on ? 'Tap or click again to zoom out' : 'Tap or click the design to zoom in';
+			if (on) { sc.scrollLeft = fx * im.offsetWidth - sc.clientWidth / 2; sc.scrollTop = fy * im.offsetHeight - sc.clientHeight / 2; }
+		});
+		links.forEach(function (a) {
+			a.addEventListener('click', function (e) {
+				e.preventDefault();
+				var g = q('img', a);
+				im.alt = g ? g.alt : ''; im.src = a.href;
+				dlg.classList.remove('is-in'); tip.textContent = 'Tap or click the design to zoom in';
+				dlg.showModal();
+			});
+		});
+	})();
 	render(false);
 })();

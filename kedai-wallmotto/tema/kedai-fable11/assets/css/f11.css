@@ -149,6 +149,7 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-gal__slide--chart{display:flex;align-items:center;justify-content:center;padding:24px;background:#fff;border:1px solid var(--f11-line)}
 .f11-gal__slide--chart svg{width:100%;max-width:330px;height:auto}
 .f11-gal__thumbs{display:flex;gap:8px;padding:8px var(--f11-pad) 0}
+.f11 .f11-gal__note{margin:10px var(--f11-pad) 0;font-size:13px;line-height:1.5;color:var(--f11-sub)}
 .f11-gal__th,.f11-gal__th:hover,.f11-gal__th:focus{display:flex;align-items:center;justify-content:center;width:48px;height:60px;padding:0;border:1px solid var(--f11-line);border-radius:0;background:#fff;box-shadow:none;overflow:hidden;cursor:pointer}
 .f11-gal__th.is-on,.f11-gal__th.is-on:hover,.f11-gal__th.is-on:focus{border:2px solid var(--f11-ink)}
 .f11-gal__th img{display:block;width:100%;height:100%!important;object-fit:cover}
@@ -198,6 +199,7 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-tb__d{color:var(--f11-sub)}
 .f11-acc{margin-top:24px;border-bottom:1px solid var(--f11-line)}
 .f11-acc__i{border-top:1px solid var(--f11-line)}
+.f11-acc__i[hidden]{display:none}
 .f11-acc__i summary{display:flex;justify-content:space-between;align-items:center;height:54px;font-size:15.5px;font-weight:600;cursor:pointer;list-style:none}
 .f11-acc__i summary::-webkit-details-marker{display:none}
 .f11-acc__x{position:relative;flex:0 0 18px;height:18px}
@@ -303,6 +305,7 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-pdp__top.f11-con{display:grid;grid-template-columns:minmax(0,709fr) minmax(0,483fr);gap:40px;align-items:start;margin-top:16px;padding-inline:var(--f11-pad)}
 .f11-gal{flex-direction:row;gap:16px}
 .f11-gal__thumbs{flex:0 0 76px;flex-direction:column;gap:10px;padding:0}
+.f11 .f11-gal__note{margin:12px 0 0 92px}
 .f11-gal__th,.f11-gal__th:hover,.f11-gal__th:focus{width:76px;height:95px}
 .f11-gal__th--chart svg{width:62px}
 .f11-gal__main{flex:1}
@@ -475,6 +478,16 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 
 /* Gambar design rata (tinggi) dalam galeri: tunjuk penuh, tidak dipotong */
 .f11-gal__slide--fit{background:var(--f11-band);padding:4% 0}
+.f11-zoom{position:relative;display:block;width:100%;height:100%;cursor:zoom-in}
+.f11-zoom__hint{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--f11-line);border-radius:6px;background:#fff;font-size:13.5px;font-weight:600;line-height:1;color:var(--f11-ink)}
+.f11-zb{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;overflow:hidden}
+.f11-zb::backdrop{background:#fff}
+.f11-zb__s{display:flex;width:100%;height:100%;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.f11-zb__img{display:block;max-width:100%;max-height:100%;margin:auto;object-fit:contain;cursor:zoom-in}
+.f11-zb.is-in .f11-zb__s{display:block}
+.f11-zb.is-in .f11-zb__img{flex:none;max-width:none;max-height:none;width:max(100%,min(2000px,300vw));height:auto;margin:0;cursor:zoom-out}
+.f11-zb__x{position:fixed;top:12px;right:12px;height:44px;padding:0 16px;border:1px solid var(--f11-ink);border-radius:6px;background:#fff;font:600 14.5px/1 var(--f11-fb,inherit);color:var(--f11-ink);cursor:pointer}
+.f11-zb__tip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);margin:0;padding:8px 12px;border-radius:6px;background:var(--f11-ink);font-size:13px;line-height:1;color:#fff;white-space:nowrap;pointer-events:none}
 .f11-gal__slide--fit .f11-gal__img{object-fit:contain;object-position:50% 50%;filter:drop-shadow(0 6px 14px rgba(23,32,28,.18))}
 .f11-hero__img img{object-position:50% 25%}
 /* Animasi kecil bila pembeli bertindak (hover, klik): 150-250 ms, transform + opacity sahaja */

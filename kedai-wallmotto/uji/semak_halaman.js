@@ -1,6 +1,8 @@
 // Semakan halaman sebelum pautan diberi: setiap halaman produk, telefon + desktop.
 // 1) Kesan gambar terpotong: mana-mana gambar yang kotaknya menyorok > HAD bahagian gambar = GAGAL.
 // 2) Simpan gambar skrin galeri + "In your space" untuk disemak dengan mata.
+// 3) Setiap produk WAJIB ada design rata (tanpa bingkai/mockup) yang boleh dizum: fail >= 1800 px lebar, zum berfungsi.
+// 4) Maklumat produk ikut format: bila Digital dipilih tiada item cetakan/pos kelihatan, dan sebaliknya.
 // Guna: node uji/semak_halaman.js [url asas] [folder keluaran]   (lalai http://127.0.0.1:9400 ./uji/keluaran)
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -36,6 +38,38 @@ const HAD = 0.40, AMARAN = 0.25; // bahagian gambar tersorok: > HAD gagal; antar
       if (u.startsWith('/product/')) {
         const nama = u.split('/')[2];
         await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(250); await p.screenshot({ path: `${out}/${mod}-${nama}-atas.png` });
+        // 3) design rata boleh zum
+        const z = await p.evaluate(async () => {
+          const a = document.querySelector('a[data-f11-zoom]'); if (!a) return { tiada: true };
+          a.click(); const dlg = document.querySelector('dialog.f11-zb'); if (!dlg || !dlg.open) return { takBuka: true };
+          const im = dlg.querySelector('img'); if (!im.complete) await new Promise(r => { im.onload = im.onerror = r; });
+          const muat = im.offsetWidth; im.click(); await new Promise(r => setTimeout(r, 150));
+          return { nw: im.naturalWidth, nh: im.naturalHeight, muat, zum: im.offsetWidth, in: dlg.classList.contains('is-in') };
+        });
+        if (z.tiada) gagal.push(`${mod} ${u}: TIADA design rata boleh zum`);
+        else if (z.takBuka) gagal.push(`${mod} ${u}: zum tidak terbuka`);
+        else {
+          if (z.nw < 1800) gagal.push(`${mod} ${u}: design rata hanya ${z.nw} px lebar (< 1800)`);
+          if (Math.abs(z.nw / z.nh - 2 / 3) > 0.01) gagal.push(`${mod} ${u}: design rata bukan 2:3`);
+          if (!z.in || z.zum < Math.min(1800, 2.5 * vp.width)) gagal.push(`${mod} ${u}: zum masuk gagal (${z.muat} -> ${z.zum} px)`);
+          await p.screenshot({ path: `${out}/${mod}-${nama}-zum.png` });
+          await p.evaluate(() => document.querySelector('dialog.f11-zb .f11-zb__x').click());
+        }
+        // 4) maklumat ikut format
+        for (const f of ['digital', 'unframed']) {
+          const r4 = await p.evaluate(async f => {
+            const i = document.querySelector(`input[name="f11_format"][value="${f}"]`); if (!i) return null;
+            i.click(); await new Promise(r => setTimeout(r, 200));
+            const vis = [...document.querySelectorAll('.f11-acc__i')].filter(x => !x.hidden && x.offsetParent !== null);
+            return { salah: vis.filter(x => !x.dataset.f11Show.split(' ').includes(f)).map(x => x.querySelector('summary').innerText.trim()), tajuk: vis.map(x => x.querySelector('summary').innerText.trim()), teks: vis.map(x => x.textContent).join(' ') };
+          }, f);
+          if (!r4) continue;
+          if (r4.salah.length) gagal.push(`${mod} ${u}: format ${f} masih papar ${r4.salah.join(', ')}`);
+          if (r4.tajuk.length < 4) gagal.push(`${mod} ${u}: format ${f} hanya ${r4.tajuk.length} item maklumat`);
+          if (f === 'digital' && /protective tube|ships for|We ship/i.test(r4.teks)) gagal.push(`${mod} ${u}: Digital masih sebut penghantaran poster`);
+          if (f === 'unframed' && /Instant download|JPG files/i.test(r4.teks)) gagal.push(`${mod} ${u}: Unframed masih sebut muat turun`);
+          const acc = await p.$('.f11-acc'); if (acc) { await acc.scrollIntoViewIfNeeded(); await acc.screenshot({ path: `${out}/${mod}-${nama}-maklumat-${f}.png` }); }
+        }
         const sp = await p.$('#f11-space');
         if (sp) { await sp.scrollIntoViewIfNeeded(); await p.waitForTimeout(300); await sp.screenshot({ path: `${out}/${mod}-${nama}-ruang.png` }); }
       } else await p.screenshot({ path: `${out}/${mod}-${u === '/' ? 'utama' : 'kedai'}.png`, fullPage: true });

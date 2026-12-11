@@ -8,7 +8,8 @@
 Peraturan:
 - Setiap fail dalam persediaan/img/ mesti ada dalam gambar-sumber.json dengan sha256 yang sama.
 - Mockup mesti ada rekod QC: auto, mata_1, mata_2 = LULUS (log di /mnt/project-files/qc/log-mockup/).
-- Setiap mockup mesti ada gambar rata (flat) design yang sama.
+- Setiap mockup mesti ada gambar rata (flat) design yang sama: tanpa bingkai, tanpa mockup, nisbah 2:3,
+  lebar sekurang-kurangnya 1800 px supaya tulisan kecil terbaca bila dizum (peraturan Azim 11 Dis 2026).
 - Jika folder projek ada, log QC dan fail sumber disemak semula secara langsung.
 Gambar pratonton gaya / papan reka bentuk TIDAK boleh didaftar: ia tiada dalam log QC.
 """
@@ -23,6 +24,13 @@ IMG = os.path.join(SINI, 'persediaan', 'img')
 DAFTAR = os.path.join(SINI, 'gambar-sumber.json')
 LOG = '/mnt/project-files/qc/log-mockup/'
 LAPIS = ('auto', 'mata_1', 'mata_2')
+RATA_LEBAR_MIN = 1800  # px; design rata mesti boleh dizum
+
+
+def saiz(p):
+    from PIL import Image
+    with Image.open(p) as im:
+        return im.size
 
 
 def sha(p):
@@ -100,8 +108,17 @@ def semak():
                 j = cari_qc(e['qc_id'])
                 if not j or any(keputusan(j[1].get(k)) != 'LULUS' for k in LAPIS):
                     ralat.append('%s: log QC semasa tidak lagi LULUS untuk %s' % (f, e['qc_id']))
-        elif f.replace('-flat.webp', '-mockup.webp') in d and d[f.replace('-flat.webp', '-mockup.webp')]['design'] != e['design']:
-            ralat.append('%s: design tidak sama dengan mockup pasangannya' % f)
+        else:
+            m = f.replace('-flat.webp', '-mockup.webp')
+            if m in d and d[m]['design'] != e['design']:
+                ralat.append('%s: design tidak sama dengan mockup pasangannya' % f)
+            if '/poster/' not in e['sumber']:
+                ralat.append('%s: sumber bukan fail poster rata (%s)' % (f, e['sumber']))
+            w, h = saiz(os.path.join(IMG, f))
+            if w < RATA_LEBAR_MIN:
+                ralat.append('%s: lebar %d px < %d px (tidak cukup untuk zum)' % (f, w, RATA_LEBAR_MIN))
+            if abs(w / h - 2 / 3) > 0.01:
+                ralat.append('%s: nisbah %.3f bukan 2:3' % (f, w / h))
         if langsung and (not os.path.exists(e['sumber']) or sha(e['sumber']) != e['sha256_sumber']):
             ralat.append('%s: fail sumber hilang atau berubah (%s)' % (f, e['sumber']))
     for f in d:

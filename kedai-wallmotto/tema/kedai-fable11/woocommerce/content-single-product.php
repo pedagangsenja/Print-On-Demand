@@ -59,25 +59,32 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 					<div class="f11-gal__track" data-f11-track tabindex="0" aria-label="Product photos">
 						<?php foreach ( $slides as $i => $id ) : ?>
 						<?php $f11_m = wp_get_attachment_metadata( $id ); $f11_tall = ! empty( $f11_m['height'] ) && $f11_m['height'] > 1.2 * $f11_m['width']; ?>
-						<div class="f11-gal__slide<?php echo $f11_tall ? ' f11-gal__slide--fit' : ''; ?>"><?php echo wp_get_attachment_image( $id, 'full', false, array( 'class' => 'f11-gal__img', 'loading' => 0 === $i ? 'eager' : 'lazy', 'fetchpriority' => 0 === $i ? 'high' : 'auto', 'decoding' => 'async', 'sizes' => '(min-width: 1024px) 617px, 100vw' ) ); ?></div>
+						<?php $f11_img = wp_get_attachment_image( $id, $f11_tall ? 'large' : 'full', false, array( 'class' => 'f11-gal__img', 'loading' => 0 === $i ? 'eager' : 'lazy', 'fetchpriority' => 0 === $i ? 'high' : 'auto', 'decoding' => 'async', 'sizes' => '(min-width: 1024px) 617px, 100vw' ) ); ?>
+						<?php if ( $f11_tall ) : // Design rata (tanpa bingkai, tanpa mockup): WAJIB boleh zum supaya tulisan kecil terbaca. ?>
+						<div class="f11-gal__slide f11-gal__slide--fit"><a class="f11-zoom" href="<?php echo esc_url( wp_get_original_image_url( $id ) ); // fail asal: WordPress mengecilkan gambar > 2560 px ?>" data-f11-zoom aria-label="Zoom in on the full design"><?php echo $f11_img; ?><span class="f11-zoom__hint"><?php echo f11_icon( 'search', 16, '1.8' ); ?>Zoom</span></a></div>
+						<?php else : ?>
+						<div class="f11-gal__slide"><?php echo $f11_img; ?></div>
+						<?php endif; ?>
 						<?php endforeach; ?>
 						<div class="f11-gal__slide f11-gal__slide--chart"><?php echo f11_sizechart( 330, '', true, true ); ?></div>
 					</div>
 					<a class="f11-btn f11-btn--ghost f11-gal__pin" href="<?php echo esc_url( f11_pin_url( $product ) ); ?>" target="_blank" rel="noopener"><?php echo f11_icon( 'save', 17, '1.8' ); ?>Save to Pinterest</a>
 				</div>
 			</div>
+			<p class="f11-gal__note">Photos are for illustration. The frame is not included and print colors can vary slightly. See exact sizes in the <a class="f11-link" href="#f11-space">size guide</a>.</p>
 			<div class="f11-studio f11-studio--d"><?php echo f11_studio(); ?></div>
 		</div>
 
 		<div class="f11-pdp__box">
 			<?php f11_buybox( $product, $d ); ?>
 			<div class="f11-acc">
-				<?php $first = true; foreach ( f11_accordion_items( $d ) as $t => $body ) : ?>
-				<details class="f11-acc__i"<?php echo $first ? ' open' : ''; ?>>
+				<?php foreach ( f11_accordion_items( $d ) as $f11_it ) : ?>
+				<?php list( $t, $body, $f11_show ) = $f11_it; ?>
+				<details class="f11-acc__i" data-f11-show="<?php echo esc_attr( $f11_show ); ?>"<?php echo 'What you get' === $t ? ' open' : ''; ?><?php echo false === strpos( $f11_show, 'landing' ) ? ' hidden' : ''; ?>>
 					<summary><span><?php echo esc_html( $t ); ?></span><span class="f11-acc__x" aria-hidden="true"></span></summary>
 					<div class="f11-acc__b"><p><?php echo esc_html( $body ); ?></p></div>
 				</details>
-				<?php $first = false; endforeach; ?>
+				<?php endforeach; ?>
 			</div>
 		</div>
 	</div>

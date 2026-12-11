@@ -25,3 +25,8 @@ Kali pertama mengambil masa 1 hingga 2 minit (WordPress, WooCommerce 11.3.1, Kad
 ## Dua semakan wajib (11 Dis 2026)
 1. `semak_gambar.py` (dipanggil oleh `bina.sh`): bina dibatalkan jika ada gambar dalam `persediaan/img/` yang tiada dalam `gambar-sumber.json`. Gambar hanya boleh didaftar jika mockupnya LULUS 3 lapis dalam log QC (`python3 semak_gambar.py daftar <slug> <id QC> <poster rata>`). Gambar pratonton gaya tidak boleh masuk.
 2. `uji/semak_halaman.js` (jalankan atas demo tempatan sebelum beri pautan): buka laman utama, kedai dan setiap produk pada telefon + desktop; GAGAL jika mana-mana gambar terpotong lebih 40%, AMARAN 25-40% (semak mata); simpan gambar skrin galeri dan "In your space" untuk ditengok satu per satu.
+
+## Peraturan halaman produk (v0.4.0, 11 Dis 2026)
+- **Design rata boleh zum (wajib setiap produk):** `persediaan/img/<slug>-flat.webp` = design tanpa bingkai dan tanpa mockup, 2000×3000. Di galeri ia ada lencana "Zoom"; klik / ketik buka paparan penuh, ketik lagi untuk besarkan (cubit di telefon). `semak_gambar.py` menolak design rata yang lebarnya < 1800 px, bukan nisbah 2:3, atau bukan dari folder `/poster/`. `semak_halaman.js` gagal jika produk tiada pautan zum, gambar zum < 1800 px, atau zum tidak membesar.
+- **Nota ilustrasi:** satu ayat di bawah galeri (gambar untuk ilustrasi, bingkai tidak termasuk, warna cetak boleh berbeza sedikit) dengan pautan ke size guide.
+- **Maklumat ikut format:** butiran akordion ditanda `data-f11-show`. Pilih Digital = hanya maklumat fail (tiada kertas, pos, tiub); pilih Unframed = hanya maklumat cetakan. `semak_halaman.js` gagal jika teks cetakan muncul dalam mod Digital atau sebaliknya. Laci troli: troli digital sahaja tunjuk "no shipping".

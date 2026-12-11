@@ -111,18 +111,39 @@ function f11_studio() {
 	return '<p><strong>From the studio.</strong> Designed by [Name], an independent designer, and printed on matte poster paper by our print partner in the USA. Questions? <a class="f11-link" href="mailto:' . esc_attr( f11_brand_email() ) . '">' . esc_html( f11_brand_email() ) . '</a></p>';
 }
 
+/**
+ * Maklumat produk ikut format. Setiap item: array( tajuk, isi, keadaan ), keadaan = landing | digital | unframed | framed
+ * (sama dengan data-f11-show kotak jaminan). Bila pembeli pilih Digital, item cetakan disorok, bukan ditambah.
+ */
 function f11_accordion_items( $d = array() ) {
 	$t      = f11_ship_table();
 	$framed = ! empty( $d['framed'] );
+	$print  = 'unframed framed';
+	$ship   = sprintf( 'The first print ships for %1$s (%2$s for 24×36) and each extra print for %3$s. ', f11_money( min( $t['unframed'] ) ), f11_money( max( $t['unframed'] ) ), f11_money( $t['extra'] ) ) . ( $framed ? sprintf( 'Framed prints ship from %s. ', f11_money( min( $t['framed'] ) ) ) : '' ) . 'You see the exact shipping cost in your cart before you pay.';
+	$paper  = 'Printed on matte poster paper by our print partner in the USA. Colors can look slightly different on a screen and on paper.';
+	$repl   = 'Free replacement if your poster arrives damaged or misprinted: email us a photo within 30 days and we print it again. Each print is made to order, so we can’t take returns for a change of mind.';
 	return apply_filters(
 		'f11_accordion_items',
 		array(
-			'What you get'                    => 'One matte poster in the size you choose, printed in the USA and shipped rolled in a protective tube. ' . ( $framed ? 'The frame is included only with Framed print.' : 'The frame in the photos is not included.' ),
-			'Paper and print'                 => 'Printed on matte poster paper by our print partner in the USA. Colors can look slightly different on a screen and on paper.',
-			'Shipping and delivery'           => sprintf( 'We ship to US addresses only. The first print ships for %1$s (%2$s for 24×36) and each extra print for %3$s. ', f11_money( min( $t['unframed'] ) ), f11_money( max( $t['unframed'] ) ), f11_money( $t['extra'] ) ) . ( $framed ? sprintf( 'Framed prints ship from %s. ', f11_money( min( $t['framed'] ) ) ) : '' ) . 'You see the exact shipping cost in your cart before you pay.',
-			'Returns and replacements'        => 'Free replacement if your poster arrives damaged or misprinted: email us a photo within 30 days and we print it again. Each print is made to order, so we can’t take returns for a change of mind. Digital files can’t be refunded.',
-			'How to print a digital download' => 'You get 5 print-ready JPG files that cover every size from 8×10 to 24×36 in, plus A sizes, and a short printing guide. Print at home, at a local print shop or with an online print service. For personal use.',
-		)
+			// Belum pilih format: terangkan kedua-dua pilihan.
+			array( 'What you get', 'Choose a format above. Digital download: 5 print-ready JPG files that you print yourself. Unframed print: one matte poster, printed in the USA and shipped rolled in a protective tube. The frame in the photos is not included.', 'landing' ),
+			array( 'Paper and print', $paper, 'landing' ),
+			array( 'Shipping and delivery', 'Digital downloads are ready right after payment and nothing is shipped. Prints ship to US addresses only. ' . $ship, 'landing' ),
+			array( 'Returns and replacements', $repl . ' Digital files can’t be refunded.', 'landing' ),
+			array( 'How to print a digital download', 'You get 5 print-ready JPG files that cover every size from 8×10 to 24×36 in, plus A sizes, and a short printing guide. Print at home, at a local print shop or with an online print service. For personal use.', 'landing' ),
+			// Cetakan.
+			array( 'What you get', 'One matte poster in the size you choose, printed in the USA and shipped rolled in a protective tube. ' . ( $framed ? 'The frame is included only with Framed print.' : 'The frame in the photos is not included.' ), $print ),
+			array( 'Paper and print', $paper, $print ),
+			array( 'Shipping and delivery', 'We ship to US addresses only. ' . $ship, $print ),
+			array( 'Returns and replacements', $repl, $print ),
+			// Muat turun digital: tiada apa-apa dihantar.
+			array( 'What you get', '5 print-ready JPG files at 300 DPI and a short printing guide. The files cover 2:3 ratio (up to 24×36 in), 3:4 ratio (up to 18×24 in), 4:5 ratio (8×10 and 16×20 in), 11×14 in and A sizes (up to A1). Nothing is shipped: no paper, print or frame is included.', 'digital' ),
+			array( 'How to print your files', 'Pick the file that matches your frame size. Print at home, at a local print shop or with an online print service, on matte or heavyweight paper. Colors can look slightly different on a screen and on paper.', 'digital' ),
+			array( 'Download and delivery', 'Instant download. Your link is on the confirmation page and in your email right after payment. Nothing is shipped, so there is no shipping cost.', 'digital' ),
+			array( 'Refunds and file help', 'Digital files can’t be refunded. If a file is damaged or won’t open, email us and we fix it or send it again.', 'digital' ),
+			array( 'Personal use', 'Print the design as often as you like for your own home, office or classroom, or as a gift. You can’t share or resell the files, or sell prints of the design.', 'digital' ),
+		),
+		$d
 	);
 }
 
