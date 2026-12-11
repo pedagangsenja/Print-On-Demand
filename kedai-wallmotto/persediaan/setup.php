@@ -80,7 +80,7 @@ $sid = f11s_attr( 'Size', 'size', array( '5-files' => '5 files, 8×10 to 24×36 
 
 // 3. Kategori.
 $cat = array();
-foreach ( array( 'Motivation', 'Office', 'Gym', 'Coffee bar' ) as $n ) {
+foreach ( array( 'Motivation', 'Office', 'Gym' ) as $n ) {
 	$t         = term_exists( $n, 'product_cat' );
 	$t         = $t ? $t : wp_insert_term( $n, 'product_cat' );
 	$cat[ $n ] = (int) $t['term_id'];
@@ -102,23 +102,22 @@ function f11s_media( $src, $name, $alt, $caption = '' ) {
 	update_post_meta( $id, '_f11_src', $src );
 	return (int) $id;
 }
-$room  = f11s_media( 'mockup_13.webp', 'done-beats-perfect-poster-living-room.webp', 'Done Beats Perfect poster above a sofa in a bright living room', 'The photo shows 18×24 in above a 7 ft sofa.' );
-$close = f11s_media( 'dekat_02.webp', 'done-beats-perfect-poster-close-up.webp', 'Close-up of the Done Beats Perfect poster leaning on a shelf' );
-
-// 5. Produk: satu produk berubah-ubah setiap design; variasi = digital + 5 saiz tanpa bingkai (bingkai ditangguh).
+// Gambar: mockup yang LULUS QC 3 lapis (seed Lulus Azim, templat bersih ujian hitam) + design rata penuh.
+// Sumber: /mnt/project-files/resipi/seed/sampel/ (lihat README). Jangan guna gambar pratonton gaya laman.
 $prices = array( '8x10' => '16.99', '11x14' => '19.99', '16x20' => '27.99', '18x24' => '29.99', '24x36' => '39.99' );
 $list   = array(
-	array( 'show-up-even-when-its-hard', 'Show Up Even When It’s Hard', 'produk2_13.webp', array( 'Motivation', 'Gym' ), 'Motivational typography poster', true ),
-	array( 'done-beats-perfect', 'Done Beats Perfect', 'produk2_14.webp', array( 'Motivation', 'Office' ), 'Motivational typography poster', true ),
-	array( 'do-it-tired', 'Do It Tired', 'produk2_15.webp', array( 'Motivation', 'Gym' ), 'Motivational typography poster', true ),
-	array( 'one-day-or-day-one', 'One Day or Day One', 'produk2_16.webp', array( 'Motivation' ), 'Motivational typography poster', false ),
-	array( 'make-it-happen', 'Make It Happen', 'produk2_17.webp', array( 'Motivation', 'Office' ), 'Motivational typography poster', true ),
-	array( 'progress-is-quiet', 'Progress Is Quiet', 'produk2_18.webp', array( 'Motivation', 'Office' ), 'Motivational typography poster', false ),
-	array( 'coffee-definition', 'Coffee Definition', 'produk2_20.webp', array( 'Coffee bar' ), 'Definition typography poster', false ),
+	array( 'its-not-luck', 'It’s Not Luck', array( 'Motivation', 'Gym' ), 'Motivational typography poster', true ),
+	array( 'do-it-for-future-you', 'Do It for Future You', array( 'Motivation', 'Gym' ), 'Motivational typography poster', true ),
+	array( 'courage-definition', 'Courage Definition', array( 'Motivation', 'Office' ), 'Definition typography poster', true ),
+	array( 'hope-is-a-small-light', 'Hope Is a Small Light', array( 'Motivation' ), 'Script and capitals typography poster', true ),
+	array( 'circle-back-never', 'I’ll Circle Back on That', array( 'Office' ), 'Funny office typography poster', true ),
+	array( 'start-where-you-are', 'Start Where You Are', array( 'Motivation' ), 'Motivational typography poster', false ),
+	array( 'ambition-definition', 'Ambition Definition', array( 'Motivation', 'Office' ), 'Definition typography poster', false ),
+	array( 'show-up-early-manifesto', 'Show Up Early Manifesto', array( 'Motivation', 'Gym' ), 'Motivational manifesto poster', false ),
 );
 $ids = array();
 foreach ( $list as $row ) {
-	list( $slug, $name, $img, $cats, $kind, $pick ) = $row;
+	list( $slug, $name, $cats, $kind, $pick ) = $row;
 	$old = get_page_by_path( $slug, OBJECT, 'product' );
 	$p   = $old ? wc_get_product( $old->ID ) : new WC_Product_Variable();
 	$p->set_name( $name );
@@ -128,10 +127,8 @@ foreach ( $list as $row ) {
 	$p->set_featured( $pick );
 	$p->set_short_description( $name . ' typography poster. Digital download or matte print, made to order in the USA.' );
 	$p->set_category_ids( array_map( function ( $c ) use ( $cat ) { return $cat[ $c ]; }, $cats ) );
-	$p->set_image_id( f11s_media( $img, $slug . '-poster-wood-frame.webp', $name . ' poster in a wood frame' ) );
-	if ( 'done-beats-perfect' === $slug ) {
-		$p->set_gallery_image_ids( array( $room, $close ) );
-	}
+	$p->set_image_id( f11s_media( $slug . '-mockup.webp', $slug . '-poster-framed.webp', $name . ' poster shown in a frame' ) );
+	$p->set_gallery_image_ids( array( f11s_media( $slug . '-flat.webp', $slug . '-poster-design.webp', 'Full view of the ' . $name . ' poster design' ) ) );
 	$a1 = new WC_Product_Attribute();
 	$a1->set_id( $fid ); $a1->set_name( 'pa_format' ); $a1->set_options( array( 'digital-download', 'unframed-print' ) ); $a1->set_visible( false ); $a1->set_variation( true ); $a1->set_position( 0 );
 	$a2 = new WC_Product_Attribute();
@@ -163,9 +160,9 @@ foreach ( $list as $row ) {
 		WC_Product_Variable::sync( $pid );
 	}
 }
-$done = wc_get_product( $ids['done-beats-perfect'] );
-$done->set_cross_sell_ids( array( $ids['do-it-tired'], $ids['make-it-happen'], $ids['one-day-or-day-one'], $ids['show-up-even-when-its-hard'] ) );
-$done->save();
+$first = wc_get_product( $ids['its-not-luck'] );
+$first->set_cross_sell_ids( array( $ids['do-it-for-future-you'], $ids['start-where-you-are'], $ids['show-up-early-manifesto'], $ids['courage-definition'] ) );
+$first->save();
 
 // 6. Zon penghantaran AS dengan kaedah jadual Fable 11.
 $has = false;
@@ -193,4 +190,4 @@ $shop = wc_get_page_permalink( 'shop' );
 flush_rewrite_rules();
 wc_delete_product_transients();
 echo 'Produk: ', count( $ids ), '; halaman: kedai ', wc_get_page_id( 'shop' ), ', troli ', wc_get_page_id( 'cart' ), ', checkout ', wc_get_page_id( 'checkout' ), "\n";
-echo 'URL produk: ', get_permalink( $ids['done-beats-perfect'] ), "\n";
+echo 'URL produk: ', get_permalink( $ids['its-not-luck'] ), "\n";

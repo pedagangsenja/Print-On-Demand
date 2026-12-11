@@ -2,7 +2,7 @@
  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
  "meta": {
   "title": "Wallmotto demo shop",
-  "description": "WooCommerce + Kadence + Fable 11 child theme with 7 sample posters. Test payment only.",
+  "description": "WooCommerce + Kadence + Fable 11 child theme with 8 sample posters. Test payment only.",
   "author": "wallmotto"
  },
  "landingPage": "/",

@@ -115,7 +115,9 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-foot__col a:hover{color:var(--f11-ink)}
 .f11-foot__bar{display:flex;flex-direction:column-reverse;gap:12px;margin-top:22px;padding:18px 0 28px;border-top:1px solid var(--f11-line);font-size:13px;line-height:1.6;color:var(--f11-sub)}
 .f11-pay{display:flex;flex-wrap:wrap;gap:6px}
-.f11-pay span{display:inline-flex;align-items:center;height:26px;padding:0 8px;border:1px solid var(--f11-line);border-radius:4px;background:#fff;font-size:11.5px;font-weight:600;line-height:1;color:var(--f11-ink)}
+.f11-pay__b{display:inline-flex;align-items:center;justify-content:center;width:42px;height:28px;padding:4px;border:1px solid var(--f11-line);border-radius:4px;background:#fff;box-sizing:border-box}
+.f11-pay__b img{display:block;width:100%;height:100%;object-fit:contain}
+.f11-pay__b--apple-pay{padding:0;border:0}
 .single-product .f11-foot__bar{padding-bottom:96px}
 
 /* Jalur jaminan (laman utama, senarai) */
@@ -471,6 +473,28 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-sizes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:72px}
 .f11-sizes__tx{order:0}
 .f11-sizes__chart{margin:0;padding:40px;background:var(--f11-band)}
+}
+
+/* Gambar design rata (tinggi) dalam galeri: tunjuk penuh, tidak dipotong */
+.f11-gal__slide--fit{background:var(--f11-band);padding:4% 0}
+.f11-gal__slide--fit .f11-gal__img{object-fit:contain;object-position:50% 50%;filter:drop-shadow(0 6px 14px rgba(23,32,28,.18))}
+.f11-hero__img img{object-position:50% 25%}
+/* Animasi kecil bila pembeli bertindak (hover, klik): 150-250 ms, transform + opacity sahaja */
+@media (prefers-reduced-motion:no-preference){
+.f11-card__a{display:block}
+.f11-card__a .f11-card__img{transition:transform 250ms ease-out,opacity 250ms}
+.f11-card__frame{display:block;overflow:hidden}
+@media (hover:hover){.f11-card__a:hover .f11-card__img{transform:scale(1.04)}}
+.f11-card .f11-btn:hover{transform:translateY(-1px)}
+.f11-btn--buy:hover,.f11-btn--dark:hover{transform:translateY(-1px)}
+.f11-btn:active,.f11-btn--buy:active{transform:scale(.97)}
+.f11-chip:active{transform:scale(.96)}
+.f11-chip.is-on{animation:f11-pop 200ms ease-out}
+@keyframes f11-pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:none}}
+.f11-gal__th{transition:transform 150ms,border-color 150ms}
+.f11-gal__th:hover{transform:translateY(-2px)}
+.f11-img-in{opacity:0;transition:opacity 250ms ease-out}
+.f11-img-in.is-in{opacity:1}
 }
 @media (prefers-reduced-motion:reduce){
 .f11 *,.f11-btn,.f11-drawer *,.f11-cs *,.f11-filter *,.f11-sticky{transition:none!important;animation:none!important}

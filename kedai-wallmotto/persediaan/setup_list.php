@@ -36,13 +36,14 @@ $colour = f11s_tax( 'Poster colour', 'colour', array( 'black' => 'Black', 'cream
 $letter = f11s_tax( 'Lettering', 'lettering', array( 'bold-capitals' => 'Bold capitals', 'definition' => 'Definition', 'script-and-capitals' => 'Script and capitals', 'typewriter' => 'Typewriter' ) );
 
 $map = array(
-	'show-up-even-when-its-hard' => array( 'black', 'bold-capitals' ),
-	'done-beats-perfect'         => array( 'cream', 'bold-capitals' ),
-	'do-it-tired'                => array( 'black', 'bold-capitals' ),
-	'one-day-or-day-one'         => array( 'cream', 'bold-capitals' ),
-	'make-it-happen'             => array( 'cream', 'bold-capitals' ),
-	'progress-is-quiet'          => array( 'cream', 'bold-capitals' ),
-	'coffee-definition'          => array( 'cream', 'definition' ),
+	'its-not-luck'            => array( 'black', 'bold-capitals' ),
+	'do-it-for-future-you'    => array( 'black', 'bold-capitals' ),
+	'courage-definition'      => array( 'cream', 'definition' ),
+	'hope-is-a-small-light'   => array( 'white', 'script-and-capitals' ),
+	'circle-back-never'       => array( 'cream', 'bold-capitals' ),
+	'start-where-you-are'     => array( 'black', 'bold-capitals' ),
+	'ambition-definition'     => array( 'black', 'definition' ),
+	'show-up-early-manifesto' => array( 'white', 'bold-capitals' ),
 );
 $n = 0;
 foreach ( $map as $slug => $v ) {
@@ -71,13 +72,10 @@ delete_transient( 'wc_attribute_taxonomies' );
 // Penapis memakai pertanyaan taksonomi biasa (jadual carian atribut tidak dihidupkan di laman ujian).
 update_option( 'woocommerce_attribute_lookup_enabled', 'no' );
 
-// Gambar hero laman utama: gambar bilik pertama dalam galeri "Done Beats Perfect".
-$hero = get_page_by_path( 'done-beats-perfect', OBJECT, 'product' );
+// Gambar hero laman utama: mockup bilik (jauh) "Start Where You Are", lulus QC.
+$hero = get_page_by_path( 'start-where-you-are', OBJECT, 'product' );
 if ( $hero ) {
-	$g = wc_get_product( $hero->ID )->get_gallery_image_ids();
-	if ( $g ) {
-		update_option( 'f11_hero_image', (int) $g[0] );
-	}
+	update_option( 'f11_hero_image', (int) get_post_thumbnail_id( $hero->ID ) );
 }
 // Susunan "Our picks": ikut menu_order (boleh diseret dalam Products > Sorting).
 $order = array_keys( $map );

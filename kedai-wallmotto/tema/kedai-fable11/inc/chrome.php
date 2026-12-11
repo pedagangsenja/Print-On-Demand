@@ -92,9 +92,10 @@ function f11_header() {
 }
 
 function f11_paybadges() {
+	$uri = get_stylesheet_directory_uri() . '/assets/img/pay/';
 	$out = '';
-	foreach ( array( 'Visa', 'Mastercard', 'Amex', 'PayPal', 'Apple Pay' ) as $n ) {
-		$out .= '<span>' . esc_html( $n ) . '</span>';
+	foreach ( array( 'visa' => 'Visa', 'mastercard' => 'Mastercard', 'amex' => 'American Express', 'paypal' => 'PayPal', 'apple-pay' => 'Apple Pay' ) as $f => $n ) {
+		$out .= '<span class="f11-pay__b f11-pay__b--' . esc_attr( $f ) . '"><img src="' . esc_url( $uri . $f . '.svg' ) . '" alt="' . esc_attr( $n ) . '" width="40" height="26" loading="lazy" decoding="async"></span>';
 	}
 	return '<div class="f11-pay" aria-label="Accepted payment methods">' . $out . '</div>';
 }
@@ -131,7 +132,7 @@ function f11_footer() {
 			<?php endforeach; ?>
 		</div>
 		<div class="f11-con"><div class="f11-foot__bar">
-			<span>© <?php echo esc_html( gmdate( 'Y' ) . ' ' . $name ); ?>. Designed independently. Printed in the USA.</span>
+			<span>© <?php echo esc_html( gmdate( 'Y' ) . ' ' . $name ); ?>. Designed independently. Printed in the USA. <a class="f11-link" href="https://www.svgrepo.com" rel="noopener">Icons from SVG Repo</a></span>
 			<?php echo f11_paybadges(); // phpcs:ignore ?>
 		</div></div>
 	</footer>

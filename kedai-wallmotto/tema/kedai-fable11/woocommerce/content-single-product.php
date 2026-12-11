@@ -58,7 +58,8 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 				<div class="f11-gal__main">
 					<div class="f11-gal__track" data-f11-track tabindex="0" aria-label="Product photos">
 						<?php foreach ( $slides as $i => $id ) : ?>
-						<div class="f11-gal__slide"><?php echo wp_get_attachment_image( $id, 'full', false, array( 'class' => 'f11-gal__img', 'loading' => 0 === $i ? 'eager' : 'lazy', 'fetchpriority' => 0 === $i ? 'high' : 'auto', 'decoding' => 'async', 'sizes' => '(min-width: 1024px) 617px, 100vw' ) ); ?></div>
+						<?php $f11_m = wp_get_attachment_metadata( $id ); $f11_tall = ! empty( $f11_m['height'] ) && $f11_m['height'] > 1.2 * $f11_m['width']; ?>
+						<div class="f11-gal__slide<?php echo $f11_tall ? ' f11-gal__slide--fit' : ''; ?>"><?php echo wp_get_attachment_image( $id, 'full', false, array( 'class' => 'f11-gal__img', 'loading' => 0 === $i ? 'eager' : 'lazy', 'fetchpriority' => 0 === $i ? 'high' : 'auto', 'decoding' => 'async', 'sizes' => '(min-width: 1024px) 617px, 100vw' ) ); ?></div>
 						<?php endforeach; ?>
 						<div class="f11-gal__slide f11-gal__slide--chart"><?php echo f11_sizechart( 330, '', true, true ); ?></div>
 					</div>

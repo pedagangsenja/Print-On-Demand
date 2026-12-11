@@ -65,7 +65,7 @@ function f11_card( $p, $add = false ) {
 	$url  = get_permalink( $p->get_id() );
 	$name = esc_html( $p->get_name() );
 	$d    = $p->is_type( 'variable' ) ? f11_product_data( $p ) : null;
-	$out  = '<div class="f11-card"><a class="f11-card__a" href="' . esc_url( $url ) . '">' . $img . '<span class="f11-card__t">' . $name . '</span>';
+	$out  = '<div class="f11-card"><a class="f11-card__a" href="' . esc_url( $url ) . '"><span class="f11-card__frame">' . $img . '</span><span class="f11-card__t">' . $name . '</span>';
 	if ( $add && $d && isset( $d['unframed']['11x14'] ) ) {
 		$v    = $d['unframed']['11x14'];
 		$out .= '<span class="f11-card__s">Unframed 11×14, ' . esc_html( f11_money( $v['price'] ) ) . '</span></a>';

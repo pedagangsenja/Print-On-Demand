@@ -78,8 +78,8 @@ function f11_cart_more() {
 			continue;
 		}
 		$v    = $d['unframed']['11x14'];
-		$out .= '<div class="f11-card"><a class="f11-card__a" href="' . esc_url( get_permalink( $p->get_id() ) ) . '">' . $p->get_image( 'f11_card', array( 'class' => 'f11-card__img', 'loading' => 'lazy', 'sizes' => '(min-width: 1024px) 200px, 30vw' ) );
-		$out .= '<span class="f11-card__t">' . esc_html( $p->get_name() ) . '</span><span class="f11-card__s">11×14, ' . esc_html( f11_money( $v['price'] ) ) . '</span></a>';
+		$out .= '<div class="f11-card"><a class="f11-card__a" href="' . esc_url( get_permalink( $p->get_id() ) ) . '"><span class="f11-card__frame">' . $p->get_image( 'f11_card', array( 'class' => 'f11-card__img', 'loading' => 'lazy', 'sizes' => '(min-width: 1024px) 200px, 30vw' ) );
+		$out .= '</span><span class="f11-card__t">' . esc_html( $p->get_name() ) . '</span><span class="f11-card__s">11×14, ' . esc_html( f11_money( $v['price'] ) ) . '</span></a>';
 		$out .= '<button type="button" class="f11-btn f11-btn--ghost f11-btn--sm" data-f11-add="' . (int) $v['id'] . '" aria-label="Add: ' . esc_attr( $p->get_name() ) . ', unframed 11×14">Add</button></div>';
 	}
 	return $out . '</div></div></section>';
