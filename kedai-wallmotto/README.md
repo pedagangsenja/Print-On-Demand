@@ -21,3 +21,7 @@ Kali pertama mengambil masa 1 hingga 2 minit (WordPress, WooCommerce 11.3.1, Kad
 - `tema/kedai-fable11/`: tema anak Kadence (fon Jost + Instrument Sans, OFL; lesen di `assets/fonts/OFL.txt`). Logo bayaran di `assets/img/pay/`: Visa, Mastercard, Amex, PayPal dari koleksi SVG Repo "payment-icons" (muffinresearch, PD); Apple Pay dari koleksi "company-logo" (lesen Logo). Kredit "Icons from SVG Repo" di kaki laman.
 - `persediaan/`: skrip PHP tetapan kedai + produk contoh, gambar produk (mockup seed yang lulus QC 3 lapis + design rata; JANGAN guna gambar pratonton gaya sebagai mockup), fail digital contoh, `f11-test-tools.php` (DEMO SAHAJA, jangan pasang di laman sebenar).
 - `dist/*.zip`: dibina oleh `bina.sh`. Selepas ubah `tema/` atau `persediaan/`, jalankan `./bina.sh` dan komit zip baharu.
+
+## Dua semakan wajib (11 Dis 2026)
+1. `semak_gambar.py` (dipanggil oleh `bina.sh`): bina dibatalkan jika ada gambar dalam `persediaan/img/` yang tiada dalam `gambar-sumber.json`. Gambar hanya boleh didaftar jika mockupnya LULUS 3 lapis dalam log QC (`python3 semak_gambar.py daftar <slug> <id QC> <poster rata>`). Gambar pratonton gaya tidak boleh masuk.
+2. `uji/semak_halaman.js` (jalankan atas demo tempatan sebelum beri pautan): buka laman utama, kedai dan setiap produk pada telefon + desktop; GAGAL jika mana-mana gambar terpotong lebih 40%, AMARAN 25-40% (semak mata); simpan gambar skrin galeri dan "In your space" untuk ditengok satu per satu.

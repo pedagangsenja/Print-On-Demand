@@ -1,0 +1,178 @@
+{
+ "ambition-definition-flat.webp": {
+  "design": "SD022-S03",
+  "jenis": "flat",
+  "sha256": "3975b66d38cf407ab881da5f9514bc9a4567ff144169914956c850a71619467e",
+  "sha256_sumber": "8d66e083203d9ecf38b2720d7b7da92e928532dafb76717bb46e69c46ed559e7",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD022/SD022/poster/SD022-S03_2x3_7200x10800.jpg"
+ },
+ "ambition-definition-mockup.webp": {
+  "design": "SD022-S03",
+  "jenis": "mockup",
+  "log": "log-SD022-10dis.json",
+  "qc": {
+   "auto": "LULUS",
+   "mata_1": "LULUS",
+   "mata_2": "LULUS"
+  },
+  "qc_id": "SD022-S03-T300-127",
+  "sha256": "b4e6116d2ba29d725ccb4b63aa88dd37aa6ceb5760cb8c108609feaa4e7d1526",
+  "sha256_sumber": "68ea468d1a8bb5f8cf13fc9bb72c48b8b0d8c8ad8719cc9d0ec0bf47368a0397",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD022/mockup/SD022-S03_T300-127.jpg",
+  "templat": "T300-127"
+ },
+ "circle-back-never-flat.webp": {
+  "design": "SD019-S01",
+  "jenis": "flat",
+  "sha256": "c2c9ab7268d6fe64b6fcb914234b7421612ba2b1b8cc6dcef1e5aded8b6f140d",
+  "sha256_sumber": "ec959f6e84b4732039d27dc2237ed615015f6a46177a4bad1835aace93964a69",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD019/SD019/poster/SD019-S01_2x3_7200x10800.jpg"
+ },
+ "circle-back-never-mockup.webp": {
+  "design": "SD019-S01",
+  "jenis": "mockup",
+  "log": "log-SD019-10dis.json",
+  "qc": {
+   "auto": "LULUS",
+   "mata_1": "LULUS",
+   "mata_2": "LULUS"
+  },
+  "qc_id": "SD019-S01-T240-94",
+  "sha256": "e690ae37c1b09a1bd0e420fae8c6edf54d083f2696ada532872e029f71f3a117",
+  "sha256_sumber": "0c401d905207b17eba49f80d4baf298ca0aa3f8c6bc9208b9a6f17cf00fb4d2d",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD019/mockup/SD019-S01_T240-94.jpg",
+  "templat": "T240-94"
+ },
+ "courage-definition-flat.webp": {
+  "design": "SD018-S01",
+  "jenis": "flat",
+  "sha256": "3b51111ae5b574a7637910fac6c749a518799e840ea2a648816d3da2dceefcd6",
+  "sha256_sumber": "3731bfbe6937e403f0c678c83dc620a61b37b3a2251b994181de2644419a319c",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD018/SD018/poster/SD018-S01_2x3_7200x10800.jpg"
+ },
+ "courage-definition-mockup.webp": {
+  "design": "SD018-S01",
+  "jenis": "mockup",
+  "log": "log-SD018-10dis.json",
+  "qc": {
+   "auto": "LULUS",
+   "mata_1": "LULUS",
+   "mata_2": "LULUS"
+  },
+  "qc_id": "SD018-S01-T240-94",
+  "sha256": "b2ab24b9b9a155d3986ae98d3b5582f62d77534ed525482af18e2dd2a78e38ee",
+  "sha256_sumber": "ebe40e285c31c445a5be509a8b67035a12b2f8758bcb075c64ad624fb26d2483",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD018/mockup/SD018-S01_T240-94.jpg",
+  "templat": "T240-94"
+ },
+ "do-it-for-future-you-flat.webp": {
+  "design": "SD013F02-S03",
+  "jenis": "flat",
+  "sha256": "5d1a82b67af6056eee6cba500c597a22361dde21b6e4c631ff14fa05a92f00ca",
+  "sha256_sumber": "bae1c4ba6d00f13df98fe634a012c829b60edc88d9a63aef29e899d0a4f8179a",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD013/font/SD013F02/poster/SD013F02-S03_2x3_7200x10800.jpg"
+ },
+ "do-it-for-future-you-mockup.webp": {
+  "design": "SD013F02-S03",
+  "jenis": "mockup",
+  "log": "log-SD013F02-10dis.json",
+  "qc": {
+   "auto": "LULUS",
+   "mata_1": "LULUS",
+   "mata_2": "LULUS"
+  },
+  "qc_id": "SD013F02-S03-T300-127",
+  "sha256": "3c20970972b874a5afb505daf987712d1f51b3db465c090ff6a288d417d6148f",
+  "sha256_sumber": "aa9c362abff30584d109c14c44adb065158bb5c2ab0eb6e008fa3512cdfab911",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD013/font/mockup/SD013F02-S03_T300-127.jpg",
+  "templat": "T300-127"
+ },
+ "hope-is-a-small-light-flat.webp": {
+  "design": "SD027-S02",
+  "jenis": "flat",
+  "sha256": "0a0b0ba5e0f96c134044a24860b1c243cf55ab598266e63ecef84fbb4bc72554",
+  "sha256_sumber": "6a78f949519786e258d732fe6abba027c40b1da969b1f032fe153d84f1c857ec",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD027/SD027/poster/SD027-S02_2x3_7200x10800.jpg"
+ },
+ "hope-is-a-small-light-mockup.webp": {
+  "design": "SD027-S02",
+  "jenis": "mockup",
+  "log": "log-SD027-10dis.json",
+  "qc": {
+   "auto": "LULUS",
+   "mata_1": "LULUS",
+   "mata_2": "LULUS"
+  },
+  "qc_id": "SD027-S02-T125-79",
+  "sha256": "89c8b2736738addb17dc1a8f142f1201c0ff6dc41d55e6690109d408159e889b",
+  "sha256_sumber": "42be9596e8524bfc3990978aa9c7a2880d56778fb7a2145f9fe2dba1f510edc3",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD027/mockup/SD027-S02_T125-79.jpg",
+  "templat": "T125-79"
+ },
+ "its-not-luck-flat.webp": {
+  "design": "SD026-S01",
+  "jenis": "flat",
+  "sha256": "14e66197fcd503fd2bec7b903fe891dea69c1fa1dfb0ae0200753495bfeec4aa",
+  "sha256_sumber": "c63cc8366973d3413b7480a6e8245a9cfda6a310e8c2888286dfc1bc54436158",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD026/SD026/poster/SD026-S01_2x3_7200x10800.jpg"
+ },
+ "its-not-luck-mockup.webp": {
+  "design": "SD026-S01",
+  "jenis": "mockup",
+  "log": "log-SD026-v2-10dis.json",
+  "qc": {
+   "auto": "LULUS",
+   "mata_1": "LULUS",
+   "mata_2": "LULUS"
+  },
+  "qc_id": "SD026-S01-T240-94",
+  "sha256": "c5baf2649bd8b0f51744285e15bc5d83d3d622b8ff12bf057d9b66f27dc5ac7c",
+  "sha256_sumber": "e858a0066437ed3b0ac857293720a500441fcd308ddce8f1ba769215940a89ac",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD026/mockup/SD026-S01_T240-94.jpg",
+  "templat": "T240-94"
+ },
+ "show-up-early-manifesto-flat.webp": {
+  "design": "SD024-S02",
+  "jenis": "flat",
+  "sha256": "7aa2cb47fb41887c7eab09a4d032eff1b8647989d0be9bababd83f630cc5b9c8",
+  "sha256_sumber": "171dbc8d88a441b9eaf24315029827ffae43d47ff54d5173b4e69be2e1ecbad3",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD024/SD024/poster/SD024-S02_2x3_7200x10800.jpg"
+ },
+ "show-up-early-manifesto-mockup.webp": {
+  "design": "SD024-S02",
+  "jenis": "mockup",
+  "log": "log-SD024-10dis.json",
+  "qc": {
+   "auto": "LULUS",
+   "mata_1": "LULUS",
+   "mata_2": "LULUS"
+  },
+  "qc_id": "SD024-S02-T125-79",
+  "sha256": "eb4ee92025fa3de8fa934ef6186522fc8bbc60ece4388ad568788c9173d5ab7f",
+  "sha256_sumber": "e631046301a4461fef9a9f439af7f0a01e92d40657df27055f267598b563a7f2",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD024/mockup/SD024-S02_T125-79.jpg",
+  "templat": "T125-79"
+ },
+ "start-where-you-are-flat.webp": {
+  "design": "SD013F02-S04",
+  "jenis": "flat",
+  "sha256": "56bf0adeab116acb6fc65552e73c1ef4a62ae80f86163ee978b5b926073f8318",
+  "sha256_sumber": "2111c4738429c97292f6fd7788560373395fb189b084dac0db3e203823c7d03e",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD013/font/SD013F02/poster/SD013F02-S04_2x3_7200x10800.jpg"
+ },
+ "start-where-you-are-mockup.webp": {
+  "design": "SD013F02-S04",
+  "jenis": "mockup",
+  "log": "log-SD013F02-10dis.json",
+  "qc": {
+   "auto": "LULUS",
+   "mata_1": "LULUS",
+   "mata_2": "LULUS"
+  },
+  "qc_id": "SD013F02-S04-T300-14",
+  "sha256": "aaf5ad0e3bedbb6d56b1bcf378edcb68d1c15507d3998219df929269dfdbb231",
+  "sha256_sumber": "2b9dce9db324825a784fe80cdd03f1df5ab8d0bb2024f564fa9a5aeb5d1a286e",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD013/font/mockup/SD013F02-S04_T300-14.jpg",
+  "templat": "T300-14"
+ }
+}
