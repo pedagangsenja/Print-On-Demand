@@ -128,7 +128,14 @@ foreach ( $list as $row ) {
 	$p->set_short_description( $name . ' typography poster. Digital download or matte print, made to order in the USA.' );
 	$p->set_category_ids( array_map( function ( $c ) use ( $cat ) { return $cat[ $c ]; }, $cats ) );
 	$p->set_image_id( f11s_media( $slug . '-mockup.webp', $slug . '-poster-framed.webp', $name . ' poster shown in a frame' ) );
-	$p->set_gallery_image_ids( array( f11s_media( $slug . '-flat.webp', $slug . '-poster-design.webp', 'Full view of the ' . $name . ' poster design' ) ) );
+	// Galeri: design rata (zum) dahulu, kemudian 6 mockup lain (2-4 dekat, 5-7 jauh). Gambar utama = Imej utama.
+	$f11s_gal = array( f11s_media( $slug . '-flat.webp', $slug . '-poster-design.webp', 'Full view of the ' . $name . ' poster design' ) );
+	for ( $f11s_n = 2; $f11s_n <= 7; $f11s_n++ ) {
+		if ( file_exists( __DIR__ . '/img/' . $slug . '-mockup-' . $f11s_n . '.webp' ) ) {
+			$f11s_gal[] = f11s_media( $slug . '-mockup-' . $f11s_n . '.webp', $slug . '-poster-framed-' . $f11s_n . '.webp', $name . ' poster in a frame, ' . ( $f11s_n <= 4 ? 'close view' : 'room view' ) . ' ' . ( $f11s_n <= 4 ? $f11s_n - 1 : $f11s_n - 4 ) );
+		}
+	}
+	$p->set_gallery_image_ids( $f11s_gal );
 	$a1 = new WC_Product_Attribute();
 	$a1->set_id( $fid ); $a1->set_name( 'pa_format' ); $a1->set_options( array( 'digital-download', 'unframed-print' ) ); $a1->set_visible( false ); $a1->set_variation( true ); $a1->set_position( 0 );
 	$a2 = new WC_Product_Attribute();

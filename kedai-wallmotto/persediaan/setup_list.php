@@ -75,7 +75,8 @@ update_option( 'woocommerce_attribute_lookup_enabled', 'no' );
 // Gambar hero laman utama: mockup bilik (jauh) "Start Where You Are", lulus QC.
 $hero = get_page_by_path( 'start-where-you-are', OBJECT, 'product' );
 if ( $hero ) {
-	update_option( 'f11_hero_image', (int) get_post_thumbnail_id( $hero->ID ) );
+	$f11s_hero = get_posts( array( 'post_type' => 'attachment', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_f11_src', 'meta_value' => 'start-where-you-are-mockup-6.webp' ) );
+	update_option( 'f11_hero_image', $f11s_hero ? (int) $f11s_hero[0] : (int) get_post_thumbnail_id( $hero->ID ) );
 }
 // Susunan "Our picks": ikut menu_order (boleh diseret dalam Products > Sorting).
 $order = array_keys( $map );

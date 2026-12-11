@@ -190,7 +190,7 @@
 			cancelAnimationFrame(raf);
 			raf = requestAnimationFrame(function () {
 				var i = Math.round(track.scrollLeft / track.clientWidth);
-				ths.forEach(function (t) { t.classList.toggle('is-on', +t.getAttribute('data-f11-slide') === i); });
+				ths.forEach(function (t) { var on = +t.getAttribute('data-f11-slide') === i, p = t.parentNode; t.classList.toggle('is-on', on); if (on && p.scrollWidth > p.clientWidth) { p.scrollLeft = t.offsetLeft - (p.clientWidth - t.offsetWidth) / 2; } });
 			});
 		}, { passive: true });
 	}

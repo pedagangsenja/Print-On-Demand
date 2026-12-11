@@ -3,6 +3,7 @@
 // 2) Simpan gambar skrin galeri + "In your space" untuk disemak dengan mata.
 // 3) Setiap produk WAJIB ada design rata (tanpa bingkai/mockup) yang boleh dizum: fail >= 1800 px lebar, zum berfungsi.
 // 4) Maklumat produk ikut format: bila Digital dipilih tiada item cetakan/pos kelihatan, dan sebaliknya.
+// 5) Galeri setiap produk: 7 mockup (gambar utama = Imej utama) + design rata + carta saiz; semua slaid dimuat.
 // Guna: node uji/semak_halaman.js [url asas] [folder keluaran]   (lalai http://127.0.0.1:9400 ./uji/keluaran)
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -26,6 +27,7 @@ const HAD = 0.40, AMARAN = 0.25; // bahagian gambar tersorok: > HAD gagal; antar
       const rows = await p.$$eval('main img, .f11 img', imgs => imgs.map(i => {
         const c = getComputedStyle(i), w = i.clientWidth, h = i.clientHeight;
         if (!w || !h) return null;
+        if (!i.naturalWidth && i.loading === 'lazy' && !i.complete) return null; // belum diminta (slaid galeri jauh di kanan): disemak dalam semakan 5
         if (!i.naturalWidth) return { src: i.currentSrc.split('/').pop(), rosak: true };
         if (c.objectFit !== 'cover') return null;
         const ka = w / h, ga = i.naturalWidth / i.naturalHeight;
@@ -38,6 +40,26 @@ const HAD = 0.40, AMARAN = 0.25; // bahagian gambar tersorok: > HAD gagal; antar
       if (u.startsWith('/product/')) {
         const nama = u.split('/')[2];
         await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(250); await p.screenshot({ path: `${out}/${mod}-${nama}-atas.png` });
+        // 5) Galeri: 7 mockup (gambar utama dahulu) + design rata + carta saiz; setiap slaid dimuat dan thumbnailnya boleh dicapai.
+        const g = await p.evaluate(async () => {
+          const tr = document.querySelector('[data-f11-track]'), sl = [...document.querySelectorAll('.f11-gal__slide')], th = [...document.querySelectorAll('[data-f11-slide]')];
+          const mk = sl.filter(e => !e.classList.contains('f11-gal__slide--fit') && !e.classList.contains('f11-gal__slide--chart'));
+          const r = { slaid: sl.length, mockup: mk.length, thumb: th.length, utama: (sl[0].querySelector('img') || {}).currentSrc || '', rosak: [], thTakNampak: [] };
+          tr.style.scrollBehavior = 'auto';
+          for (let i = 0; i < sl.length; i++) {
+            tr.scrollLeft = i * tr.clientWidth; await new Promise(x => setTimeout(x, 350));
+            const im = sl[i].querySelector('img'); if (im) { im.loading = 'eager'; try { await im.decode(); } catch (e) {} if (!im.naturalWidth) r.rosak.push(i); }
+            const b = th[i].getBoundingClientRect(), pb = th[i].parentNode.getBoundingClientRect();
+            if (!th[i].classList.contains('is-on') || b.left < pb.left - 1 || b.right > pb.right + 1) r.thTakNampak.push(i);
+          }
+          tr.scrollLeft = 0; return r;
+        });
+        if (g.mockup !== 7) gagal.push(`${mod} ${u}: ${g.mockup} mockup dalam galeri, mesti 7`);
+        if (!/poster-framed(-\d+x\d+)?\.webp/.test(g.utama)) gagal.push(`${mod} ${u}: slaid pertama bukan gambar utama (${g.utama})`);
+        if (g.rosak.length) gagal.push(`${mod} ${u}: slaid tidak dimuat ${g.rosak}`);
+        if (g.thTakNampak.length) gagal.push(`${mod} ${u}: thumbnail tidak ikut / terkeluar ${g.thTakNampak}`);
+        if (g.thumb !== g.slaid) gagal.push(`${mod} ${u}: ${g.thumb} thumbnail lawan ${g.slaid} slaid`);
+        await p.waitForTimeout(300);
         // 3) design rata boleh zum
         const z = await p.evaluate(async () => {
           const a = document.querySelector('a[data-f11-zoom]'); if (!a) return { tiada: true };

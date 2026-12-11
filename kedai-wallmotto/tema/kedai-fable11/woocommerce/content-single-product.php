@@ -26,6 +26,10 @@ $slides = array_values( array_filter( array_merge( array( $main ), $gal ) ) );
 $cats   = get_the_terms( $product->get_id(), 'product_cat' );
 $cat    = ( $cats && ! is_wp_error( $cats ) ) ? $cats[0] : null;
 $room   = $main; // gambar bilik penuh (mockup lulus QC), tidak dipotong
+foreach ( array_reverse( $gal ) as $f11_g ) { // mockup pandangan jauh terakhir dalam galeri, jika ada
+	$f11_gm = wp_get_attachment_metadata( $f11_g );
+	if ( ! empty( $f11_gm['width'] ) && $f11_gm['height'] <= 1.2 * $f11_gm['width'] ) { $room = (int) $f11_g; break; }
+}
 $cross  = $product->get_cross_sell_ids();
 if ( ! $cross ) {
 	$cross = wc_get_related_products( $product->get_id(), 4 );

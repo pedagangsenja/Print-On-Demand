@@ -4,12 +4,17 @@
   python3 semak_gambar.py                      semak (dipanggil oleh bina.sh; exit 1 = gagal)
   python3 semak_gambar.py daftar <slug> <id QC> <fail poster rata>
                                                daftar gambar <slug>-mockup.webp + <slug>-flat.webp
+  python3 semak_gambar.py daftar-mockup <slug> <n> <id QC>
+                                               daftar mockup ke-n (1 = gambar utama <slug>-mockup.webp,
+                                               2-7 = <slug>-mockup-<n>.webp)
 
 Peraturan:
 - Setiap fail dalam persediaan/img/ mesti ada dalam gambar-sumber.json dengan sha256 yang sama.
 - Mockup mesti ada rekod QC: auto, mata_1, mata_2 = LULUS (log di /mnt/project-files/qc/log-mockup/).
 - Setiap mockup mesti ada gambar rata (flat) design yang sama: tanpa bingkai, tanpa mockup, nisbah 2:3,
   lebar sekurang-kurangnya 1800 px supaya tulisan kecil terbaca bila dizum (peraturan Azim 11 Dis 2026).
+- Setiap produk ada 7 mockup: 1 gambar utama + 6 lagi (2-4 dekat, 5-7 jauh). Gambar utama mesti templat
+  "Imej utama" (crop, ID templat berakhir -C). Tiada mockup berulang dalam satu produk (Azim 11 Dis 2026).
 - Jika folder projek ada, log QC dan fail sumber disemak semula secara langsung.
 Gambar pratonton gaya / papan reka bentuk TIDAK boleh didaftar: ia tiada dalam log QC.
 """
@@ -17,6 +22,7 @@ import glob
 import hashlib
 import json
 import os
+import re
 import sys
 
 SINI = os.path.dirname(os.path.abspath(__file__))
@@ -25,6 +31,8 @@ DAFTAR = os.path.join(SINI, 'gambar-sumber.json')
 LOG = '/mnt/project-files/qc/log-mockup/'
 LAPIS = ('auto', 'mata_1', 'mata_2')
 RATA_LEBAR_MIN = 1800  # px; design rata mesti boleh dizum
+JUMLAH_MOCKUP = 7      # 1 Imej utama + 6
+POLA_MOCKUP = re.compile(r'^(.+)-mockup(?:-([2-7]))?\.webp$')
 
 
 def saiz(p):
@@ -88,6 +96,30 @@ def daftar(slug, qc_id, rata):
     print('didaftar:', slug, qc_id)
 
 
+def daftar_mockup(slug, n, qc_id):
+    n = int(n)
+    if not 1 <= n <= JUMLAH_MOCKUP:
+        sys.exit('GAGAL: n mesti 1-%d' % JUMLAH_MOCKUP)
+    j = cari_qc(qc_id)
+    if not j:
+        sys.exit('GAGAL: %s tiada dalam log QC mockup. Gambar ini tidak boleh masuk laman.' % qc_id)
+    log, r = j
+    qc = {k: keputusan(r.get(k)) for k in LAPIS}
+    if any(v != 'LULUS' for v in qc.values()):
+        sys.exit('GAGAL: %s belum lulus 3 lapis: %s' % (qc_id, qc))
+    if n == 1 and not str(r.get('templat', '')).endswith('-C'):
+        sys.exit('GAGAL: gambar utama mesti templat Imej utama (-C), bukan %s' % r.get('templat'))
+    fail = '%s-mockup%s.webp' % (slug, '' if n == 1 else '-%d' % n)
+    p = os.path.join(IMG, fail)
+    if not os.path.exists(p) or not os.path.exists(r['mockup']):
+        sys.exit('GAGAL: fail tiada: %s atau %s' % (p, r['mockup']))
+    d = muat()
+    d[fail] = {'jenis': 'mockup', 'design': qc_id.rsplit('-T', 1)[0], 'sumber': r['mockup'], 'sha256_sumber': sha(r['mockup']),
+               'sha256': sha(p), 'qc_id': qc_id, 'templat': r.get('templat'), 'qc': qc, 'log': log}
+    json.dump(d, open(DAFTAR, 'w'), indent=1, sort_keys=True)
+    print('didaftar:', fail, qc_id)
+
+
 def semak():
     d, ralat = muat(), []
     ada = sorted(os.path.basename(p) for p in glob.glob(os.path.join(IMG, '*')) if os.path.isfile(p))
@@ -102,8 +134,16 @@ def semak():
         if e['jenis'] == 'mockup':
             if any(e.get('qc', {}).get(k) != 'LULUS' for k in LAPIS):
                 ralat.append('%s: rekod QC tidak lulus 3 lapis' % f)
-            if f.replace('-mockup.webp', '-flat.webp') not in ada:
+            m = POLA_MOCKUP.match(f)
+            if not m:
+                ralat.append('%s: nama fail mockup tidak sah' % f)
+                continue
+            if m.group(1) + '-flat.webp' not in ada:
                 ralat.append('%s: tiada gambar rata pasangannya' % f)
+            elif d.get(m.group(1) + '-flat.webp', {}).get('design') != e['design']:
+                ralat.append('%s: design tidak sama dengan gambar rata produk ini' % f)
+            if not m.group(2) and not str(e.get('templat', '')).endswith('-C'):
+                ralat.append('%s: gambar utama bukan templat Imej utama (%s)' % (f, e.get('templat')))
             if langsung:
                 j = cari_qc(e['qc_id'])
                 if not j or any(keputusan(j[1].get(k)) != 'LULUS' for k in LAPIS):
@@ -124,6 +164,13 @@ def semak():
     for f in d:
         if f not in ada:
             ralat.append('%s: didaftar tetapi fail tiada' % f)
+    for rata in [f for f in ada if f.endswith('-flat.webp')]:
+        slug = rata[:-len('-flat.webp')]
+        mk = [d[f] for f in ada if f in d and POLA_MOCKUP.match(f) and POLA_MOCKUP.match(f).group(1) == slug]
+        if len(mk) != JUMLAH_MOCKUP:
+            ralat.append('%s: %d mockup, mesti %d (1 Imej utama + 6)' % (slug, len(mk), JUMLAH_MOCKUP))
+        if len({e.get('qc_id') for e in mk}) != len(mk):
+            ralat.append('%s: ada mockup berulang' % slug)
     if ralat:
         print('SEMAK GAMBAR: GAGAL (%d)' % len(ralat))
         for r in ralat:
@@ -135,5 +182,7 @@ def semak():
 if __name__ == '__main__':
     if len(sys.argv) == 5 and sys.argv[1] == 'daftar':
         daftar(*sys.argv[2:])
+    elif len(sys.argv) == 5 and sys.argv[1] == 'daftar-mockup':
+        daftar_mockup(*sys.argv[2:])
     else:
         semak()
