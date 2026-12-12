@@ -125,6 +125,17 @@ function f11_trust_rows() {
 	);
 }
 
+/** Bilangan reka bentuk minimum sebelum kiraan dipapar di senarai kedai. */
+function f11_count_min() {
+	return (int) apply_filters( 'f11_count_min', 48 );
+}
+
+/** ID lampiran media ikut nama fail (tanpa sambungan), cth. hope-is-a-small-light-poster-framed-5. 0 jika tiada. */
+function f11_attachment_by_file( $stem ) {
+	$q = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'posts_per_page' => 1, 'fields' => 'ids', 'meta_query' => array( array( 'key' => '_wp_attached_file', 'value' => '/' . $stem . '.', 'compare' => 'LIKE' ) ) ) );
+	return $q ? (int) $q[0] : 0;
+}
+
 /** Carta lima saiz ikut skala sebenar, dengan sofa 7 kaki sebagai rujukan. */
 function f11_sizechart( $w_px, $on = '', $sofa = true, $labels = true ) {
 	$sizes = f11_sizes();
@@ -143,8 +154,17 @@ function f11_sizechart( $w_px, $on = '', $sofa = true, $labels = true ) {
 		$ph  = $z['h'] * $s;
 		$sel = $k === $on ? ' is-on' : '';
 		$out .= sprintf( '<rect class="f11-sc__r%s" data-size="%s" x="%.1f" y="%.1f" width="%.1f" height="%.1f"/>', $sel, esc_attr( $k ), $x + 0.6, $base - $ph, $pw - 1.2, $ph );
-		if ( $labels ) {
-			$out .= sprintf( '<text class="f11-sc__t%s" data-size="%s" x="%.1f" y="%.1f" text-anchor="middle">%s</text>', $sel, esc_attr( $k ), $x + $pw / 2, $base - $ph - 6, esc_html( $z['label'] ) );
+		// 'ends' = label saiz terkecil + terbesar sahaja (carta kecil: label kotak kecil bertindih/terpotong).
+		$first = $k === array_key_first( $sizes );
+		$last  = $k === array_key_last( $sizes );
+		if ( true === $labels || ( 'ends' === $labels && ( $first || $last ) ) ) {
+			$tx = $x + $pw / 2;
+			$an = 'middle';
+			if ( $first && $tx < 18 ) {
+				$tx = 0.6;
+				$an = 'start';
+			}
+			$out .= sprintf( '<text class="f11-sc__t%s" data-size="%s" x="%.1f" y="%.1f" text-anchor="%s">%s</text>', $sel, esc_attr( $k ), $tx, $base - $ph - 6, $an, esc_html( $z['label'] ) );
 		}
 		$x += $pw + $gap * $s;
 	}

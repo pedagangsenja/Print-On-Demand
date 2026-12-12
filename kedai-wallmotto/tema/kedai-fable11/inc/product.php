@@ -59,13 +59,39 @@ function f11_product_data( $product ) {
 	return $d;
 }
 
+/** ID gambar design rata (tanpa bingkai, tanpa bilik) dalam galeri produk; 0 jika tiada. */
+function f11_flat_id( $p ) {
+	foreach ( $p->get_gallery_image_ids() as $id ) {
+		if ( false !== strpos( (string) get_post_meta( $id, '_wp_attached_file', true ), '-poster-design' ) ) {
+			return (int) $id;
+		}
+	}
+	return 0;
+}
+
+/**
+ * Gambar kad grid: design rata di atas latar seragam (semua kad sama gaya, tiada bingkai yang tidak dijual),
+ * dan gambar utama (mockup Imej utama) muncul bila tetikus di atas kad (desktop sahaja; telefon tidak memuatnya).
+ */
+function f11_card_media( $p, $sizes ) {
+	$flat = f11_flat_id( $p );
+	if ( ! $flat ) {
+		return $p->get_image( 'f11_card', array( 'class' => 'f11-card__img', 'loading' => 'lazy', 'sizes' => $sizes ) );
+	}
+	$out = wp_get_attachment_image( $flat, 'medium_large', false, array( 'class' => 'f11-card__img f11-card__img--flat', 'loading' => 'lazy', 'sizes' => $sizes, 'alt' => $p->get_name() . ' poster design' ) );
+	if ( $p->get_image_id() ) {
+		$out .= wp_get_attachment_image( $p->get_image_id(), 'f11_card', false, array( 'class' => 'f11-card__img f11-card__img--room', 'loading' => 'lazy', 'sizes' => $sizes, 'alt' => '', 'aria-hidden' => 'true' ) );
+	}
+	return $out;
+}
+
 /** Kad produk untuk grid. $add = true: papar butang tambah cetakan 11x14 tanpa bingkai. */
 function f11_card( $p, $add = false ) {
-	$img  = $p->get_image( 'f11_card', array( 'class' => 'f11-card__img', 'loading' => 'lazy', 'sizes' => '(min-width: 1024px) 290px, 46vw' ) );
+	$img  = f11_card_media( $p, '(min-width: 1024px) 290px, 46vw' );
 	$url  = get_permalink( $p->get_id() );
 	$name = esc_html( $p->get_name() );
 	$d    = $p->is_type( 'variable' ) ? f11_product_data( $p ) : null;
-	$out  = '<div class="f11-card"><a class="f11-card__a" href="' . esc_url( $url ) . '"><span class="f11-card__frame">' . $img . '</span><span class="f11-card__t">' . $name . '</span>';
+	$out  = '<div class="f11-card"><a class="f11-card__a" href="' . esc_url( $url ) . '"><span class="f11-card__frame f11-card__frame--flat">' . $img . '</span><span class="f11-card__t">' . $name . '</span>';
 	if ( $add && $d && isset( $d['unframed']['11x14'] ) ) {
 		$v    = $d['unframed']['11x14'];
 		$out .= '<span class="f11-card__s">Unframed 11×14, ' . esc_html( f11_money( $v['price'] ) ) . '</span></a>';
@@ -74,7 +100,7 @@ function f11_card( $p, $add = false ) {
 		$min   = $d && $d['from'] ? min( $d['from'] ) : (float) $p->get_price();
 		$kinds = array();
 		if ( $d ) {
-			foreach ( array( 'digital' => 'Digital', 'unframed' => 'print', 'framed' => 'framed' ) as $k => $t ) {
+			foreach ( array( 'digital' => 'Digital', 'unframed' => 'unframed print', 'framed' => 'framed' ) as $k => $t ) {
 				if ( ! empty( $d[ $k ] ) ) {
 					$kinds[] = $t;
 				}
@@ -108,7 +134,7 @@ function f11_tb_row( $icon, $title, $desc, $show, $attr = '' ) {
 }
 
 function f11_studio() {
-	return '<p><strong>From the studio.</strong> Designed by [Name], an independent designer, and printed on matte poster paper by our print partner in the USA. Questions? <a class="f11-link" href="mailto:' . esc_attr( f11_brand_email() ) . '">' . esc_html( f11_brand_email() ) . '</a></p>';
+	return '<p><strong>From the studio.</strong> Designed in our own studio and printed on matte poster paper by our print partner in the USA. Questions? <a class="f11-link" href="mailto:' . esc_attr( f11_brand_email() ) . '">' . esc_html( f11_brand_email() ) . '</a></p>';
 }
 
 /**

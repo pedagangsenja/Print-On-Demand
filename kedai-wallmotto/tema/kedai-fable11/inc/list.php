@@ -196,5 +196,5 @@ function f11_tile_three() {
 }
 
 function f11_tile_size() {
-	return '<div class="f11-tile f11-tile--line"><div class="f11-tile__h">Not sure about size?</div>' . f11_sizechart( 150, '', false, true ) . '<p>Every product page shows all five sizes drawn to the same scale, next to a 7 ft sofa.</p></div>';
+	return '<div class="f11-tile f11-tile--line"><div class="f11-tile__h">Not sure about size?</div>' . f11_sizechart( 170, '', false, 'ends' ) . '<p>Five sizes from 8×10 to 24×36 inches. Every product page shows them to scale next to a 7 ft sofa.</p><a class="f11-link f11-link--sm" href="' . esc_url( f11_page_link( 'size-guide' ) ) . '">Size guide</a></div>';
 }

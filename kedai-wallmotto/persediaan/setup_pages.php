@@ -60,7 +60,7 @@ $checkout = '<!-- wp:woocommerce/checkout {"showOrderNotes":false,"showReturnToC
 	'<div class="wp-block-woocommerce-checkout alignwide wc-block-checkout is-loading"><!-- wp:woocommerce/checkout-fields-block -->' . "\n" .
 	'<div class="wp-block-woocommerce-checkout-fields-block">' .
 	f11s_inner( 'checkout-express-payment-block' ) . "\n\n" .
-	$step( 'checkout-contact-information-block', 'Contact', 'For your receipt, tracking and download link. No newsletters.' ) . "\n\n" .
+	$step( 'checkout-contact-information-block', 'Contact', 'For your receipt, tracking and download link.' ) . "\n\n" .
 	f11s_inner( 'checkout-shipping-method-block' ) . "\n\n" .
 	f11s_inner( 'checkout-pickup-options-block' ) . "\n\n" .
 	$step( 'checkout-shipping-address-block', 'Delivery', 'We currently ship within the United States only.' ) . "\n\n" .

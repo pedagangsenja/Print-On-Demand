@@ -134,7 +134,7 @@
 
 	// Gambar muncul perlahan bila siap dimuat (tiada lompatan: ruang sudah ditempah oleh aspect-ratio).
 	if (!reduce) {
-		Array.prototype.forEach.call(document.querySelectorAll('.f11-card__img, .f11-gal__img, .f11-hero__img img'), function (im) {
+		Array.prototype.forEach.call(document.querySelectorAll('.f11-card__img:not(.f11-card__img--room), .f11-gal__img, .f11-hero__img img'), function (im) {
 			if (im.complete && im.naturalWidth) { return; }
 			im.classList.add('f11-img-in');
 			var on = function () { im.classList.add('is-in'); };

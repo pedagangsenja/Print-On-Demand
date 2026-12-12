@@ -46,7 +46,7 @@
    "step": "installTheme",
    "themeData": {
     "resource": "url",
-    "url": "https://raw.githubusercontent.com/pedagangsenja/Print-On-Demand/claude/project-thread-q0m4xj/kedai-wallmotto/dist/kedai-fable11.zip"
+    "url": "https://raw.githubusercontent.com/pedagangsenja/Print-On-Demand/claude/project-thread-2cdq6a/kedai-wallmotto/dist/kedai-fable11.zip"
    },
    "options": {
     "activate": true
@@ -56,7 +56,7 @@
    "step": "unzip",
    "zipFile": {
     "resource": "url",
-    "url": "https://raw.githubusercontent.com/pedagangsenja/Print-On-Demand/claude/project-thread-q0m4xj/kedai-wallmotto/dist/persediaan.zip"
+    "url": "https://raw.githubusercontent.com/pedagangsenja/Print-On-Demand/claude/project-thread-2cdq6a/kedai-wallmotto/dist/persediaan.zip"
    },
    "extractToPath": "/wordpress/wp-content/f11-data"
   },

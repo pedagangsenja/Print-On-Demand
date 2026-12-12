@@ -129,6 +129,14 @@ add_action(
 		add_shortcode( 'f11_file_table', 'f11_sc_file_table' );
 		add_shortcode( 'f11_sizechart', static function () { return '<figure class="f11-doc__fig">' . f11_sizechart( 640, '', true, true ) . '<figcaption>All five sizes drawn to scale above a 7 ft sofa.</figcaption></figure>'; } );
 		add_shortcode( 'f11_contact_form', 'f11_contact_form' );
+		add_shortcode(
+			'f11_photo',
+			static function ( $a ) {
+				$a  = shortcode_atts( array( 'file' => '', 'alt' => '' ), $a );
+				$id = f11_attachment_by_file( $a['file'] );
+				return $id ? '<figure class="f11-doc__photo">' . wp_get_attachment_image( $id, 'large', false, array( 'loading' => 'lazy', 'sizes' => '(min-width: 1024px) 520px, 100vw', 'alt' => $a['alt'] ) ) . '</figure>' : '';
+			}
+		);
 		add_shortcode( 'f11_updated', static function () { return '<p class="f11-doc__date">Last updated ' . esc_html( get_the_modified_date( 'F j, Y' ) ) . '</p>'; } );
 	}
 );

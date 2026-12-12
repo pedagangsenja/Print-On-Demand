@@ -75,12 +75,14 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 					<a class="f11-btn f11-btn--ghost f11-gal__pin" href="<?php echo esc_url( f11_pin_url( $product ) ); ?>" target="_blank" rel="noopener"><?php echo f11_icon( 'save', 17, '1.8' ); ?>Save to Pinterest</a>
 				</div>
 			</div>
-			<p class="f11-gal__note">Photos are for illustration. The frame is not included and print colors can vary slightly. See exact sizes in the <a class="f11-link" href="#f11-space">size guide</a>.</p>
+			<p class="f11-gal__note f11-gal__note--d">Photos are for illustration. The frame is not included and print colors can vary slightly. See exact sizes in the <a class="f11-link" href="#f11-space">size guide</a>.</p>
 			<div class="f11-studio f11-studio--d"><?php echo f11_studio(); ?></div>
 		</div>
 
 		<div class="f11-pdp__box">
 			<?php f11_buybox( $product, $d ); ?>
+			<?php /* Telefon: nota ilustrasi di bawah kotak beli supaya tajuk + harga masuk skrin pertama. */ ?>
+			<p class="f11-gal__note f11-gal__note--m">Photos are for illustration. The frame is not included and print colors can vary slightly. See exact sizes in the <a class="f11-link" href="#f11-space">size guide</a>.</p>
 			<div class="f11-acc">
 				<?php foreach ( f11_accordion_items( $d ) as $f11_it ) : ?>
 				<?php list( $t, $body, $f11_show ) = $f11_it; ?>

@@ -132,7 +132,7 @@ function f11_footer() {
 			<?php endforeach; ?>
 		</div>
 		<div class="f11-con"><div class="f11-foot__bar">
-			<span>© <?php echo esc_html( gmdate( 'Y' ) . ' ' . $name ); ?>. Designed independently. Printed in the USA. <a class="f11-link" href="https://www.svgrepo.com" rel="noopener">Icons from SVG Repo</a></span>
+			<span>© <?php echo esc_html( gmdate( 'Y' ) . ' ' . $name ); ?>. Designed independently. Printed in the USA.</span>
 			<?php echo f11_paybadges(); // phpcs:ignore ?>
 		</div></div>
 	</footer>

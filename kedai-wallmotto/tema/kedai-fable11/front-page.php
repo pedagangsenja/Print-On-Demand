@@ -8,6 +8,7 @@ get_header();
 
 $f11_shop  = wc_get_page_permalink( 'shop' );
 $f11_hero  = (int) get_option( 'f11_hero_image' );
+$f11_room  = f11_attachment_by_file( 'hope-is-a-small-light-poster-framed-6' ); // mockup jauh lulus QC 3 lapis
 $f11_picks = wc_get_products( array( 'status' => 'publish', 'limit' => 7, 'orderby' => 'menu_order', 'order' => 'ASC', 'type' => 'variable' ) );
 $f11_new   = wc_get_products( array( 'status' => 'publish', 'limit' => 7, 'orderby' => 'date', 'order' => 'DESC', 'type' => 'variable' ) );
 $f11_ship  = f11_three_ship();
@@ -99,10 +100,15 @@ $f11_see = '<a class="f11-tile f11-tile--band f11-tile--see" href="' . esc_url( 
 	</section>
 
 	<section class="f11-con f11-sizes" aria-labelledby="f11-sizes-h">
-		<div class="f11-sizes__chart"><div class="f11-m"><?php echo f11_sizechart( 358, '', true, true ); ?></div><div class="f11-d"><?php echo f11_sizechart( 460, '', true, true ); ?></div></div>
+		<div class="f11-sizes__img"><?php echo $f11_room ? wp_get_attachment_image( $f11_room, 'large', false, array( 'loading' => 'lazy', 'sizes' => '(min-width: 1024px) 560px, 100vw', 'alt' => 'A typography poster above a sofa in a bright living room' ) ) : ''; ?></div>
 		<div class="f11-sizes__tx">
-			<h2 class="f11-h2" id="f11-sizes-h">Five sizes, drawn to scale</h2>
-			<p>Every room photo names the size on the wall. Sizes run from 8×10 to 24×36 inches.</p>
+			<h2 class="f11-h2" id="f11-sizes-h">Five sizes, from desk to sofa wall</h2>
+			<ul class="f11-sizes__list">
+				<?php foreach ( f11_sizes() as $f11_z ) : ?>
+				<li><b><?php echo esc_html( $f11_z['label'] ); ?></b> <?php echo esc_html( ucfirst( trim( substr( $f11_z['hint'], strlen( $f11_z['label'] ) ) ) ) ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+			<a class="f11-link" href="<?php echo esc_url( f11_page_link( 'size-guide' ) ); ?>">See all five sizes to scale</a>
 		</div>
 	</section>
 

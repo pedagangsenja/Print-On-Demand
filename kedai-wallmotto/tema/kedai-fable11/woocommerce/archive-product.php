@@ -25,6 +25,7 @@ if ( is_search() ) {
 $f11_next = ( $f11_paged < (int) $wp_query->max_num_pages ) ? get_pagenum_link( $f11_paged + 1 ) : '';
 // Carian tanpa hasil: tiada penapis atau susunan, hanya cadangan jalan keluar.
 $f11_blank = is_search() && ! $f11_total;
+$f11_showc = $f11_total >= f11_count_min(); // kiraan hanya dipapar bila katalog besar (kedai kecil nampak lemah)
 if ( $f11_blank ) {
 	$f11_title = 'No results for “' . get_search_query() . '”';
 }
@@ -34,7 +35,7 @@ if ( $f11_blank ) {
 	<div class="f11-con">
 		<nav class="f11-crumb" aria-label="Breadcrumb"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a> / <span><?php echo esc_html( $f11_title ); ?></span></nav>
 		<div class="f11-list__head">
-			<h1 class="f11-page-h"><?php echo esc_html( $f11_title ); ?><?php if ( ! $f11_blank ) : ?> <span class="f11-page-h__n"><?php echo esc_html( $f11_total . ( 1 === $f11_total ? ' design' : ' designs' ) ); ?></span><?php endif; ?></h1>
+			<h1 class="f11-page-h"><?php echo esc_html( $f11_title ); ?><?php if ( ! $f11_blank && $f11_showc ) : ?> <span class="f11-page-h__n"><?php echo esc_html( $f11_total . ( 1 === $f11_total ? ' design' : ' designs' ) ); ?></span><?php endif; ?></h1>
 			<?php if ( ! $f11_blank ) : ?>
 			<div class="f11-list__tools">
 				<button type="button" class="f11-btn f11-btn--ghost f11-list__fbtn" aria-controls="f11-filter" aria-expanded="false" data-f11-open="f11-filter"><?php echo f11_icon( 'filter', 20 ); ?>Filter</button>
@@ -87,7 +88,7 @@ if ( $f11_blank ) {
 					?>
 				</div>
 				<div class="f11-list__more">
-					<p data-f11-shown>Showing <?php echo (int) $f11_shown; ?> of <?php echo (int) $f11_total; ?> designs</p>
+					<p data-f11-shown<?php echo ( $f11_next || $f11_showc ) ? '' : ' hidden'; ?>>Showing <?php echo (int) $f11_shown; ?> of <?php echo (int) $f11_total; ?> designs</p>
 					<?php if ( $f11_next ) : ?>
 					<a class="f11-btn f11-btn--ghost" href="<?php echo esc_url( $f11_next ); ?>" data-f11-more-link>Load more designs</a>
 					<?php endif; ?>

@@ -2,7 +2,7 @@
 
 Buka pautan ini dalam Chrome, Edge atau Safari (komputer lebih baik):
 
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/pedagangsenja/Print-On-Demand/claude/project-thread-q0m4xj/kedai-wallmotto/blueprint.json
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/pedagangsenja/Print-On-Demand/claude/project-thread-2cdq6a/kedai-wallmotto/blueprint.json
 
 Kali pertama mengambil masa 1 hingga 2 minit (WordPress, WooCommerce 11.3.1, Kadence 1.6.0.2 dan tema Fable 11 dipasang dalam pelayar).
 
