@@ -34,6 +34,21 @@ function f11_eta_text( $from_ts, $kind = 'unframed' ) {
 	return gmdate( 'M j', $a ) . '–' . ( gmdate( 'n', $a ) === gmdate( 'n', $b ) ? gmdate( 'j', $b ) : gmdate( 'M j', $b ) );
 }
 
+/** Jenis anggaran tarikh sampai bagi satu pesanan: 'intl' jika alamat pos di luar AS, jika tidak 'unframed'. */
+function f11_order_eta_kind( $order ) {
+	$cc = $order && is_callable( array( $order, 'get_shipping_country' ) ) ? (string) $order->get_shipping_country() : '';
+	return 'intl' === f11_ship_zone( $cc ) ? 'intl' : 'unframed';
+}
+
+/** "2 to 8 weeks" daripada tetapan f11_eta_days (hari bekerja dibundar kepada minggu). Nilai CONTOH sehingga disahkan. */
+function f11_eta_weeks_text( $kind = 'intl' ) {
+	$eta = get_option( 'f11_eta_days' );
+	if ( empty( $eta[ $kind ] ) ) {
+		return 'a few weeks';
+	}
+	return max( 1, (int) floor( $eta[ $kind ][0] / 5 ) ) . ' to ' . (int) ceil( $eta[ $kind ][1] / 5 ) . ' weeks';
+}
+
 /** Label variasi untuk pembeli: "Digital download, 5 files" atau "Unframed print, 11×14 in". */
 function f11_item_variant( $item ) {
 	$f = (string) $item->get_meta( 'pa_format' );

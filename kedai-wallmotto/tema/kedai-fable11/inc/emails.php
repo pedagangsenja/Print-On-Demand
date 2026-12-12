@@ -235,7 +235,7 @@ function f11_mail_order_body( $order, $kind, $sent_to_admin = false, $plain_text
 			}
 		}
 		if ( $parts['prints'] ) {
-			$eta = f11_eta_text( $date, 'unframed' );
+			$eta = f11_eta_text( $date, f11_order_eta_kind( $order ) );
 			echo f11_mail_h2( $one ? 'Your print' : 'Your prints' );
 			echo f11_mail_rows(
 				array(
@@ -269,7 +269,7 @@ function f11_mail_order_pre( $order, $kind ) {
 		$t = f11_order_tracking( $order );
 		return $t ? 'Tracking number ' . $t['number'] : 'Order #' . $order->get_order_number() . ' is on its way.';
 	}
-	$eta = $parts['prints'] ? f11_eta_text( $order->get_date_created() ? $order->get_date_created()->getTimestamp() : time(), 'unframed' ) : '';
+	$eta = $parts['prints'] ? f11_eta_text( $order->get_date_created() ? $order->get_date_created()->getTimestamp() : time(), f11_order_eta_kind( $order ) ) : '';
 	return 'Order #' . $order->get_order_number() . ( $eta ? ': estimated arrival ' . $eta . '.' : ' is confirmed.' );
 }
 

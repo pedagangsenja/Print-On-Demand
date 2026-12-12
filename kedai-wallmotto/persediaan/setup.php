@@ -23,12 +23,13 @@ if ( ! class_exists( 'WooCommerce' ) ) {
 }
 WC_Install::create_pages();
 
-// 1. Tetapan kedai: jual ke AS sahaja, USD, tetamu boleh beli, tiada cukai, tiada ulasan.
+// 1. Tetapan kedai: jual ke seluruh dunia kecuali negara yang pembekal tidak layan (keputusan pemilik 13 Dis 2026), USD, tetamu boleh beli, tiada cukai, tiada ulasan.
 $opts = array(
 	'woocommerce_currency'                         => 'USD',
 	'woocommerce_default_country'                  => 'MY',
-	'woocommerce_allowed_countries'                => 'specific',
-	'woocommerce_specific_allowed_countries'       => array( 'US' ),
+	'woocommerce_allowed_countries'                => 'all_except',
+	'woocommerce_all_except_countries'             => function_exists( 'f11_no_ship_countries' ) ? f11_no_ship_countries() : array( 'CU', 'IR', 'KP', 'RU', 'UA' ),
+	'woocommerce_specific_allowed_countries'       => array(),
 	'woocommerce_ship_to_countries'                => '',
 	'woocommerce_default_customer_address'         => 'base',
 	'woocommerce_calc_taxes'                       => 'no',
@@ -40,7 +41,7 @@ $opts = array(
 	'woocommerce_allow_tracking'                   => 'no',
 	'woocommerce_show_marketplace_suggestions'     => 'no',
 	'woocommerce_shipping_cost_requires_address'   => 'no',
-	'woocommerce_enable_shipping_calc'             => 'no',
+	'woocommerce_enable_shipping_calc'             => 'yes',
 	'woocommerce_weight_unit'                      => 'oz',
 	'woocommerce_dimension_unit'                   => 'in',
 	'woocommerce_task_list_hidden'                 => 'yes',
@@ -48,7 +49,8 @@ $opts = array(
 	'blogdescription'                              => 'Typography posters printed to order in the USA',
 	'permalink_structure'                          => '/%postname%/',
 	// CONTOH sahaja: hari bekerja dari pesanan hingga sampai. Ganti dengan masa sebenar pembekal sebelum lancar.
-	'f11_eta_days'                                 => array( 'unframed' => array( 4, 8 ), 'framed' => array( 6, 11 ) ),
+	// 'intl' = luar AS: pengeluaran 2-7 + pos antarabangsa 10-30 hari bekerja (Printify Help, 13 Dis 2026).
+	'f11_eta_days'                                 => array( 'unframed' => array( 4, 8 ), 'framed' => array( 6, 11 ), 'intl' => array( 12, 37 ) ),
 );
 foreach ( $opts as $k => $v ) {
 	update_option( $k, $v );
@@ -188,6 +190,17 @@ if ( ! $has ) {
 	$zone->add_location( 'US', 'country' );
 	$zone->save();
 	$zone->add_shipping_method( 'f11_table' );
+}
+// 6b. Semua negara lain (zon lalai "Locations not covered by your other zones"): kaedah jadual yang sama, kadar antarabangsa.
+$f11s_rest = new WC_Shipping_Zone( 0 );
+$f11s_has  = false;
+foreach ( $f11s_rest->get_shipping_methods() as $f11s_m ) {
+	if ( 'f11_table' === $f11s_m->id ) {
+		$f11s_has = true;
+	}
+}
+if ( ! $f11s_has ) {
+	$f11s_rest->add_shipping_method( 'f11_table' );
 }
 
 // 7. Laman utama statik + menu kategori.

@@ -74,8 +74,9 @@
 		var key = f || 'landing';
 		qa('[data-f11-show]', form.closest('.f11-pdp__box') || form).forEach(function (r) { r.hidden = r.getAttribute('data-f11-show').split(' ').indexOf(key) < 0; });
 		if (shipRow && print) {
-			q('.f11-tb__t', shipRow).textContent = eta(f) || 'Printed in the USA';
-			q('.f11-tb__d', shipRow).textContent = v && v.ship != null ? (f === 'unframed' ? 'US shipping ' + money(v.ship) + '. Each extra print ships for ' + money(D.extra) + '.' : 'US shipping ' + money(v.ship) + ' for a framed print.') : '';
+			q('.f11-tb__t', shipRow).textContent = eta(f) ? eta(f) + ' in the US' : 'Printed in the USA';
+			var wi = f === 'unframed' && D.intl && D.intl.ship && D.intl.ship[st.s] != null ? ' Outside the US: ' + money(D.intl.ship[st.s]) + ', usually ' + D.intl.weeks + '.' : '';
+			q('.f11-tb__d', shipRow).textContent = v && v.ship != null ? (f === 'unframed' ? 'US shipping ' + money(v.ship) + ', each extra print ' + money(D.extra) + '.' + wi : 'US shipping ' + money(v.ship) + ' for a framed print.') : '';
 		}
 		qa('.f11-sc [data-size]').forEach(function (e) { e.classList.toggle('is-on', print && e.getAttribute('data-size') === st.s); });
 		if (sticky) {

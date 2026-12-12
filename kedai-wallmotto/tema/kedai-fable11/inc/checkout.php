@@ -66,12 +66,21 @@ function f11_cart_more() {
 	if ( ! $list ) {
 		return '';
 	}
-	$t     = f11_ship_table();
 	$print = WC()->cart->needs_shipping();
-	$h     = $print ? 'Add another print and it ships for ' . f11_money( $t['extra'] ) : 'Add a print to your order';
-	$s     = $print ? 'Your first print ships for ' . f11_money( min( $t['unframed'] ) ) . '.' : 'The first print ships for ' . f11_money( min( $t['unframed'] ) ) . ', each extra print for ' . f11_money( $t['extra'] ) . '.';
+	$cc    = WC()->customer ? (string) WC()->customer->get_shipping_country() : '';
+	$zone  = f11_ship_zone( $cc ); // kadar ikut negara pos semasa pembeli
+	$txt   = array();
+	foreach ( array( 'us', 'intl' ) as $z ) {
+		$t         = f11_ship_table( $z );
+		$txt[ $z ] = array(
+			$print ? 'Add another print and it ships for ' . f11_money( $t['extra'] ) : 'Add a print to your order',
+			$print ? 'Your first print ships for ' . f11_money( min( $t['unframed'] ) ) . '.' : 'The first print ships for ' . f11_money( min( $t['unframed'] ) ) . ', each extra print for ' . f11_money( $t['extra'] ) . '.',
+		);
+	}
+	// Kedua-dua zon ditulis sebagai data-*: cart.js menukar ayat bila pembeli menukar negara pos tanpa muat semula.
 	$out   = '<section class="f11-more" data-f11-more aria-labelledby="f11-more-h"><div class="f11-more__in">';
-	$out  .= '<div class="f11-more__h">' . f11_icon( 'truck', 22 ) . '<div><h2 id="f11-more-h">' . esc_html( $h ) . '</h2><p>' . esc_html( $s ) . '</p></div></div><div class="f11-more__grid">';
+	$out  .= '<div class="f11-more__h">' . f11_icon( 'truck', 22 ) . '<div><h2 id="f11-more-h" data-f11-z data-us="' . esc_attr( $txt['us'][0] ) . '" data-intl="' . esc_attr( $txt['intl'][0] ) . '">' . esc_html( $txt[ $zone ][0] ) . '</h2>';
+	$out  .= '<p data-f11-z data-us="' . esc_attr( $txt['us'][1] ) . '" data-intl="' . esc_attr( $txt['intl'][1] ) . '">' . esc_html( $txt[ $zone ][1] ) . '</p></div></div><div class="f11-more__grid">';
 	foreach ( $list as $p ) {
 		$d = f11_product_data( $p );
 		if ( empty( $d['unframed']['11x14'] ) ) {
@@ -106,13 +115,54 @@ function f11_cart_assure() {
 	return $out . f11_paybadges() . '</div>';
 }
 
-// Dipakai dalam kandungan blok halaman troli: [f11_more] di bawah senarai item, [f11_assure] di bawah butang Checkout.
+/**
+ * Pilih negara pos di halaman troli. Blok Cart WooCommerce tiada kalkulator pos, jadi pembeli luar AS
+ * tidak dapat melihat kos pos sebenar sebelum checkout. Pilihan ini menukar negara pos dalam stor troli
+ * (cart.js), lalu baris Shipping dan jumlah dikira semula. Disorok bila troli digital sahaja.
+ */
+function f11_shipto_data() {
+	if ( ! function_exists( 'WC' ) || ! WC()->countries ) {
+		return array( 'cur' => 'US', 'list' => array() );
+	}
+	$cur  = WC()->customer ? (string) WC()->customer->get_shipping_country() : '';
+	$all  = WC()->countries->get_shipping_countries();
+	$list = array();
+	if ( isset( $all['US'] ) ) {
+		$list[] = array( 'US', 'United States' );
+	}
+	foreach ( $all as $cc => $name ) {
+		if ( 'US' !== $cc ) {
+			$list[] = array( $cc, html_entity_decode( $name, ENT_QUOTES, 'UTF-8' ) );
+		}
+	}
+	return array( 'cur' => '' === $cur ? 'US' : $cur, 'list' => $list );
+}
+function f11_cart_shipto() {
+	if ( ! function_exists( 'WC' ) || ! WC()->countries ) {
+		return '';
+	}
+	$cur = WC()->customer ? (string) WC()->customer->get_shipping_country() : '';
+	$cur = '' === $cur ? 'US' : $cur;
+	$all = WC()->countries->get_shipping_countries();
+	if ( count( $all ) < 2 ) {
+		return '';
+	}
+	$digital = function_exists( 'f11_digital_only' ) && f11_digital_only();
+	$out     = '<div class="f11-shipto" data-f11-as="ship"' . ( $digital ? ' hidden' : '' ) . '><label for="f11-shipto">Shipping to</label>';
+	// Blok Cart menapis atribut value/selected pada <option>, jadi senarai negara diisi oleh cart.js daripada window.f11ship.
+	$out    .= '<div class="f11-shipto__f"><select id="f11-shipto" data-f11-shipto autocomplete="country"><option>' . esc_html( isset( $all[ $cur ] ) ? $all[ $cur ] : $all['US'] ) . '</option></select></div>';
+	$out .= '<p class="f11-shipto__n" data-f11-shipto-note' . ( 'US' === $cur ? ' hidden' : '' ) . '>Delivery outside the US usually takes ' . esc_html( f11_eta_weeks_text( 'intl' ) ) . '. Your country may charge import duties or taxes on delivery.</p>';
+	return $out . '</div>';
+}
+
+// Dipakai dalam kandungan blok halaman troli: [f11_more] di bawah senarai item, [f11_shipto] di atas butang Checkout, [f11_assure] di bawahnya.
 add_shortcode( 'f11_more', 'f11_cart_more' );
+add_shortcode( 'f11_shipto', 'f11_cart_shipto' );
 add_shortcode( 'f11_assure', 'f11_cart_assure' );
 
 /*
  * Pesanan digital sahaja: tiada penghantaran, jadi alamat jalan, bandar, negeri dan poskod tidak diminta.
- * Tinggal emel, negara (tetap United States) dan nama. Peraturan lokaliti dipakai oleh borang (blok Checkout)
+ * Tinggal emel, negara dan nama. Peraturan lokaliti dipakai oleh borang (blok Checkout)
  * dan oleh semakan pelayan (Store API), jadi kedua-duanya sentiasa sama.
  */
 function f11_digital_only() {

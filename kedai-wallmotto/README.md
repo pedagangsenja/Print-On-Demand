@@ -2,7 +2,7 @@
 
 Buka pautan ini dalam Chrome, Edge atau Safari (komputer lebih baik):
 
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/pedagangsenja/Print-On-Demand/claude/project-thread-2cdq6a/kedai-wallmotto/blueprint.json
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/pedagangsenja/Print-On-Demand/claude/project-thread-fqy5m3/kedai-wallmotto/blueprint.json
 
 Kali pertama mengambil masa 1 hingga 2 minit (WordPress, WooCommerce 11.3.1, Kadence 1.6.0.2 dan tema Fable 11 dipasang dalam pelayar).
 
@@ -10,6 +10,13 @@ Kali pertama mengambil masa 1 hingga 2 minit (WordPress, WooCommerce 11.3.1, Kad
 - Laman penuh: utama, kedai, 8 produk contoh, troli, checkout, halaman maklumat, carian, 404.
 - Beli: pilih Digital atau Unframed print, Pay dengan "Test payment" (tiada wang bergerak), halaman terima kasih, muat turun fail contoh (JPG + ZIP, 1/10 saiz sebenar).
 - Admin: anda sudah log masuk sebagai admin (bar hitam di atas). Pesanan di WooCommerce > Orders, produk di Products.
+
+## Pos seluruh dunia (v0.7.0, keputusan pemilik 13 Dis 2026)
+- Satu sumber kadar: `f11_ship_zones()` dalam `tema/kedai-fable11/inc/data.php` (zon `us` dan `intl`). Zon `intl` = kadar rasmi API Printify 13 Dis 2026 untuk poster bp282, pembekal Printify Choice, REST_OF_THE_WORLD: $12.19 cetakan pertama (24×36 $13.19), tambahan $2.99 (24×36 $4.99). Kanada ($12.09) digabung ke kadar ini. Bingkai tiada kadar luar AS.
+- Negara yang tidak dihantar: `f11_no_ship_countries()` (CU, IR, KP, RU, UA; senarai separa, semak dengan Printify sebelum lancar).
+- Troli: blok Cart WooCommerce 11.3.1 tiada kalkulator pos, jadi `[f11_shipto]` (pilih "Shipping to") menukar negara dalam stor troli; senarai negara diisi `cart.js` daripada `window.f11ship` kerana blok Cart membuang atribut `value` pada `<option>`.
+- Tempoh luar AS: `f11_eta_days['intl']` = 12 hingga 37 hari bekerja (dipapar "2 to 8 weeks"); nilai contoh.
+- BELUM: VAT EU/UK, banner cookie, pembekal untuk pesanan luar AS (Today's Graphics hanya hantar ke AS).
 
 ## Had
 - WordPress berjalan DALAM pelayar anda (WebAssembly). Tiada pelayan, tiada orang lain boleh melihat.

@@ -39,6 +39,7 @@ $cart = '<!-- wp:woocommerce/cart -->' . "\n" .
 	f11s_inner( 'cart-order-summary-shipping-block' ) . "\n\n" .
 	f11s_inner( 'cart-order-summary-taxes-block' ) . '</div>' . "\n" .
 	'<!-- /wp:woocommerce/cart-order-summary-block -->' . "\n\n" .
+	'<!-- wp:shortcode -->' . "\n" . '[f11_shipto]' . "\n" . '<!-- /wp:shortcode -->' . "\n\n" .
 	f11s_inner( 'cart-express-payment-block' ) . "\n\n" .
 	f11s_inner( 'proceed-to-checkout-block', array( 'buttonLabel' => 'Checkout' ) ) . "\n\n" .
 	'<!-- wp:paragraph {"className":"f11-cartnote"} -->' . "\n" . '<p class="f11-cartnote">You see the final total before you pay. No account needed.</p>' . "\n" . '<!-- /wp:paragraph -->' . "\n\n" .
@@ -63,7 +64,7 @@ $checkout = '<!-- wp:woocommerce/checkout {"showOrderNotes":false,"showReturnToC
 	$step( 'checkout-contact-information-block', 'Contact', 'For your receipt, tracking and download link.' ) . "\n\n" .
 	f11s_inner( 'checkout-shipping-method-block' ) . "\n\n" .
 	f11s_inner( 'checkout-pickup-options-block' ) . "\n\n" .
-	$step( 'checkout-shipping-address-block', 'Delivery', 'We currently ship within the United States only.' ) . "\n\n" .
+	$step( 'checkout-shipping-address-block', 'Delivery', 'We ship worldwide. Outside the US, your country may charge import duties or taxes on delivery.' ) . "\n\n" .
 	$step( 'checkout-billing-address-block', 'Billing address' ) . "\n\n" .
 	$step( 'checkout-shipping-methods-block', 'Shipping' ) . "\n\n" .
 	$step( 'checkout-payment-block', 'Payment' ) . "\n\n" .

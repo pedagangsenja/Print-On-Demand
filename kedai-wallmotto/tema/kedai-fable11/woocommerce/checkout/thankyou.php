@@ -69,7 +69,7 @@ else :
 							$f11_tl = $f11_track['url'] ? '<a class="f11-link" href="' . esc_url( $f11_track['url'] ) . '">' . esc_html( $f11_track['number'] ) . '</a>' : esc_html( $f11_track['number'] );
 							echo '<div class="f11-tb__r">' . f11_icon( 'truck', 20 ) . '<div><div class="f11-tb__t">Shipped' . ( $f11_track['carrier'] ? ' with ' . esc_html( $f11_track['carrier'] ) : '' ) . '</div><div class="f11-tb__d">Tracking number ' . $f11_tl . '</div></div></div>';
 						} else {
-							$f11_eta = f11_eta_text( $f11_date, 'unframed' );
+							$f11_eta = f11_eta_text( $f11_date, f11_order_eta_kind( $order ) );
 							echo '<div class="f11-tb__r">' . f11_icon( 'truck', 20 ) . '<div><div class="f11-tb__t">' . ( $f11_eta ? 'Estimated arrival ' . esc_html( $f11_eta ) : 'Printed to order in the USA' ) . '</div><div class="f11-tb__d">Each poster is printed to order in the USA. We email your tracking number as soon as it ships.</div></div></div>';
 						}
 						?>

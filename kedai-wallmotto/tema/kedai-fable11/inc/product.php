@@ -14,6 +14,7 @@ function f11_product_data( $product ) {
 		return $cache[ $pid ];
 	}
 	$ship = f11_ship_table();
+	$intl = f11_ship_table( 'intl' );
 	$d    = array(
 		'id'       => $pid,
 		'name'     => $product->get_name(),
@@ -21,6 +22,7 @@ function f11_product_data( $product ) {
 		'unframed' => array(),
 		'framed'   => array(),
 		'extra'    => (float) $ship['extra'],
+		'intl'     => array( 'ship' => array_map( 'floatval', $intl['unframed'] ), 'extra' => (float) $intl['extra'], 'weeks' => f11_eta_weeks_text( 'intl' ) ),
 		'eta'      => get_option( 'f11_eta_days' ) ? get_option( 'f11_eta_days' ) : null,
 	);
 	foreach ( $product->get_children() as $vid ) {
@@ -145,7 +147,10 @@ function f11_accordion_items( $d = array() ) {
 	$t      = f11_ship_table();
 	$framed = ! empty( $d['framed'] );
 	$print  = 'unframed framed';
-	$ship   = sprintf( 'The first print ships for %1$s (%2$s for 24×36) and each extra print for %3$s. ', f11_money( min( $t['unframed'] ) ), f11_money( max( $t['unframed'] ) ), f11_money( $t['extra'] ) ) . ( $framed ? sprintf( 'Framed prints ship from %s. ', f11_money( min( $t['framed'] ) ) ) : '' ) . 'You see the exact shipping cost in your cart before you pay.';
+	$ti     = f11_ship_table( 'intl' );
+	$ship   = sprintf( 'In the US, the first print ships for %1$s (%2$s for 24×36) and each extra print for %3$s. ', f11_money( min( $t['unframed'] ) ), f11_money( max( $t['unframed'] ) ), f11_money( $t['extra'] ) ) . ( $framed ? sprintf( 'Framed prints ship from %s. ', f11_money( min( $t['framed'] ) ) ) : '' )
+		. sprintf( 'Outside the US, the first print ships for %1$s (%2$s for 24×36) and each extra print from %3$s; delivery usually takes %4$s, and your country may charge import duties or taxes on delivery. ', f11_money( min( $ti['unframed'] ) ), f11_money( max( $ti['unframed'] ) ), f11_money( $ti['extra'] ), f11_eta_weeks_text( 'intl' ) )
+		. 'You see the exact shipping cost in your cart before you pay.';
 	$paper  = 'Printed on matte poster paper by our print partner in the USA. Colors can look slightly different on a screen and on paper.';
 	$repl   = 'Free replacement if your poster arrives damaged or misprinted: email us a photo within 30 days and we print it again. Each print is made to order, so we can’t take returns for a change of mind.';
 	return apply_filters(
@@ -154,13 +159,13 @@ function f11_accordion_items( $d = array() ) {
 			// Belum pilih format: terangkan kedua-dua pilihan.
 			array( 'What you get', 'Choose a format above. Digital download: 5 print-ready JPG files that you print yourself. Unframed print: one matte poster, printed in the USA and shipped rolled in a protective tube. The frame in the photos is not included.', 'landing' ),
 			array( 'Paper and print', $paper, 'landing' ),
-			array( 'Shipping and delivery', 'Digital downloads are ready right after payment and nothing is shipped. Prints ship to US addresses only. ' . $ship, 'landing' ),
+			array( 'Shipping and delivery', 'Digital downloads are ready right after payment and nothing is shipped. Prints ship worldwide from the USA. ' . $ship, 'landing' ),
 			array( 'Returns and replacements', $repl . ' Digital files can’t be refunded.', 'landing' ),
 			array( 'How to print a digital download', 'You get 5 print-ready JPG files that cover every size from 8×10 to 24×36 in, plus A sizes, and a short printing guide. Print at home, at a local print shop or with an online print service. For personal use.', 'landing' ),
 			// Cetakan.
 			array( 'What you get', 'One matte poster in the size you choose, printed in the USA and shipped rolled in a protective tube. ' . ( $framed ? 'The frame is included only with Framed print.' : 'The frame in the photos is not included.' ), $print ),
 			array( 'Paper and print', $paper, $print ),
-			array( 'Shipping and delivery', 'We ship to US addresses only. ' . $ship, $print ),
+			array( 'Shipping and delivery', 'We ship worldwide from the USA. ' . $ship, $print ),
 			array( 'Returns and replacements', $repl, $print ),
 			// Muat turun digital: tiada apa-apa dihantar.
 			array( 'What you get', '5 print-ready JPG files at 300 DPI and a short printing guide. The files cover 2:3 ratio (up to 24×36 in), 3:4 ratio (up to 18×24 in), 4:5 ratio (8×10 and 16×20 in), 11×14 in and A sizes (up to A1). Nothing is shipped: no paper, print or frame is included.', 'digital' ),
@@ -247,7 +252,8 @@ function f11_buybox( $product, $d ) {
 		<div class="f11-tb">
 			<?php
 			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo f11_tb_row( 'truck', 'Printed in the USA', sprintf( 'Shipping from %s. Each extra print ships for %s.', f11_money( min( $ship['unframed'] ) ), f11_money( $ship['extra'] ) ), 'landing' );
+			$ship_i = f11_ship_table( 'intl' );
+			echo f11_tb_row( 'truck', 'Printed in the USA, shipped worldwide', sprintf( 'US shipping from %s. International from %s.', f11_money( min( $ship['unframed'] ) ), f11_money( min( $ship_i['unframed'] ) ) ), 'landing' );
 			echo f11_tb_row( 'download', 'Download right after payment', 'The link is on the confirmation page and in your email.', 'digital' );
 			echo f11_tb_row( 'mail', 'Trouble with a file?', 'Email us and we send the link again.', 'digital' );
 			echo f11_tb_row( 'truck', 'Printed in the USA', '', 'unframed framed', ' data-f11-shiprow hidden' );

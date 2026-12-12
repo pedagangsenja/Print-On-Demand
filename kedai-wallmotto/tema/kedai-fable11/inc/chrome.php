@@ -53,13 +53,15 @@ function f11_header() {
 	$t      = f11_ship_table();
 	$first  = f11_money( min( $t['unframed'] ) );
 	$extra  = f11_money( $t['extra'] );
+	$ti     = f11_ship_table( 'intl' );
+	$first_i = f11_money( min( $ti['unframed'] ) );
 	$open   = function_exists( 'is_shop' ) && ( is_front_page() || is_shop() || is_product_taxonomy() || is_search() );
 	$simple = function_exists( 'is_checkout' ) && is_checkout();
 	?>
 	<div class="f11-util">
 		<div class="f11-con f11-util__in">
-			<span class="f11-util__d">Printed in the USA and shipped to US addresses. First print <?php echo esc_html( $first ); ?>, each extra print <?php echo esc_html( $extra ); ?>.</span>
-			<span class="f11-util__m">Printed in the USA. Extra prints ship for <?php echo esc_html( $extra ); ?> each.</span>
+			<span class="f11-util__d">Printed in the USA and shipped worldwide. US shipping from <?php echo esc_html( $first ); ?>, international from <?php echo esc_html( $first_i ); ?>.</span>
+			<span class="f11-util__m">Printed in the USA. Shipped worldwide.</span>
 			<span class="f11-util__links"><?php echo f11_util_links(); // phpcs:ignore ?></span>
 		</div>
 	</div>

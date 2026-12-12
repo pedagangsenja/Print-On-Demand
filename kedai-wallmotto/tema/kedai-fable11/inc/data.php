@@ -49,18 +49,52 @@ function f11_sizes() {
 }
 
 /**
- * Jadual kos pos ke AS (USD). Sumber: stor dashboard data/kos/harga, status "Belum semak".
- * Satu sumber sahaja: dipakai oleh kaedah penghantaran, halaman produk dan troli.
+ * Jadual kos pos (USD) ikut zon. Satu sumber sahaja: dipakai oleh kaedah penghantaran, halaman produk, troli dan halaman maklumat.
+ * 'us'   = ke AS. Sumber: stor dashboard data/kos/harga, status "Belum semak".
+ * 'intl' = semua negara lain (pos seluruh dunia, keputusan pemilik 13 Dis 2026). Sumber: API Printify 13 Dis 2026,
+ *          blueprint 282, pembekal Printify Choice, profil REST_OF_THE_WORLD: item pertama 12.19 (24x36: 13.19),
+ *          item tambahan 2.99 (24x36: 4.99). Kanada (12.09) disatukan ke kadar ini. Bingkai tidak dijual ke luar AS.
+ * 'extra' = kadar setiap cetakan tambahan; 'extra_by' = kadar tambahan khas ikut saiz (jika ada).
  */
-function f11_ship_table() {
+function f11_ship_zones() {
 	return apply_filters(
-		'f11_ship_table',
+		'f11_ship_zones',
 		array(
-			'unframed' => array( '8x10' => 7.39, '11x14' => 7.39, '16x20' => 7.39, '18x24' => 7.39, '24x36' => 11.29 ),
-			'framed'   => array( '8x10' => 12.49, '11x14' => 12.49, '16x20' => 17.49, '18x24' => 20.99, '24x36' => 20.99 ),
-			'extra'    => 1.99,
+			'us'   => array(
+				'unframed' => array( '8x10' => 7.39, '11x14' => 7.39, '16x20' => 7.39, '18x24' => 7.39, '24x36' => 11.29 ),
+				'framed'   => array( '8x10' => 12.49, '11x14' => 12.49, '16x20' => 17.49, '18x24' => 20.99, '24x36' => 20.99 ),
+				'extra'    => 1.99,
+				'extra_by' => array(),
+			),
+			'intl' => array(
+				'unframed' => array( '8x10' => 12.19, '11x14' => 12.19, '16x20' => 12.19, '18x24' => 12.19, '24x36' => 13.19 ),
+				'framed'   => array(),
+				'extra'    => 2.99,
+				'extra_by' => array( '24x36' => 4.99 ),
+			),
 		)
 	);
+}
+
+/** Zon kos pos bagi satu kod negara: 'us' untuk AS (atau kosong), 'intl' untuk negara lain. */
+function f11_ship_zone( $country ) {
+	$country = strtoupper( (string) $country );
+	return ( '' === $country || 'US' === $country ) ? 'us' : 'intl';
+}
+
+function f11_ship_table( $zone = 'us' ) {
+	$z = f11_ship_zones();
+	return apply_filters( 'f11_ship_table', isset( $z[ $zone ] ) ? $z[ $zone ] : $z['us'], $zone );
+}
+
+/** Kadar cetakan tambahan bagi satu saiz dalam satu jadual zon. */
+function f11_ship_extra( $t, $size ) {
+	return isset( $t['extra_by'][ $size ] ) ? (float) $t['extra_by'][ $size ] : (float) $t['extra'];
+}
+
+/** Negara yang tidak dilayan (pembekal cetak tidak menghantar ke sana). Sumber: Printify Help, senarai separa, sahkan sebelum lancar. */
+function f11_no_ship_countries() {
+	return array( 'CU', 'IR', 'KP', 'RU', 'UA' );
 }
 
 /** Pautan bahagian kedai: label => URL. Tema diambil daripada kategori produk yang ada isinya (paling banyak empat). */

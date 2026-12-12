@@ -16,7 +16,8 @@ add_action(
 	30
 );
 
-// Jualan ke AS sahaja: lokasi pelanggan lalai = AS supaya kos pos dipapar dalam troli tanpa menaip alamat.
+// Pos seluruh dunia; kebanyakan pembeli di AS: lokasi pelanggan lalai = AS supaya kos pos dipapar dalam troli tanpa menaip alamat.
+// Pembeli luar AS menukar negara di troli ("Change address") atau di checkout, dan kos pos dikira semula.
 add_filter(
 	'woocommerce_customer_default_location_array',
 	function () {
@@ -78,15 +79,17 @@ add_action(
 				$this->method_title       = 'Poster shipping (Fable 11 table)';
 				$this->method_description = 'First unframed print at the table rate, each extra unframed print at the extra-print rate. Framed prints at their own rate.';
 				$this->supports           = array( 'shipping-zones' );
-				$this->title              = 'Shipping to the US';
+				$this->title              = 'Poster shipping';
 				$this->enabled            = 'yes';
 			}
 
 			public function calculate_shipping( $package = array() ) {
-				$t        = f11_ship_table();
-				$unframed = array();
-				$framed   = 0.0;
-				$n        = 0;
+				$cc    = isset( $package['destination']['country'] ) ? (string) $package['destination']['country'] : '';
+				$zone  = f11_ship_zone( $cc );
+				$t     = f11_ship_table( $zone );
+				$units = array(); // setiap cetakan tanpa bingkai: array( kadar pertama, kadar tambahan )
+				$framed = 0.0;
+				$n      = 0;
 				foreach ( $package['contents'] as $item ) {
 					$v = $item['data'];
 					if ( ! $v->needs_shipping() ) {
@@ -96,13 +99,16 @@ add_action(
 					$f    = isset( $a['pa_format'] ) ? $a['pa_format'] : '';
 					$s    = isset( $a['pa_size'] ) ? $a['pa_size'] : '';
 					$kind = 0 === strpos( $f, 'framed-' ) ? 'framed' : 'unframed';
-					$rate = isset( $t[ $kind ][ $s ] ) ? (float) $t[ $kind ][ $s ] : 0.0;
+					if ( ! isset( $t[ $kind ][ $s ] ) ) {
+						return; // Tiada kadar untuk item ini di zon ini (cth. bingkai ke luar AS): tiada pilihan pos ditawarkan.
+					}
+					$rate = (float) $t[ $kind ][ $s ];
 					for ( $i = 0; $i < $item['quantity']; $i++ ) {
 						++$n;
 						if ( 'framed' === $kind ) {
 							$framed += $rate; // Kadar tambahan bingkai belum disahkan: caj penuh setiap satu.
 						} else {
-							$unframed[] = $rate;
+							$units[] = array( $rate, f11_ship_extra( $t, $s ) );
 						}
 					}
 				}
@@ -110,15 +116,21 @@ add_action(
 					return;
 				}
 				$cost = $framed;
-				if ( $unframed ) {
-					rsort( $unframed );
-					$cost += $unframed[0] + ( count( $unframed ) - 1 ) * (float) $t['extra'];
+				if ( $units ) {
+					// Cetakan dengan kadar pertama tertinggi dicaj penuh; yang lain pada kadar tambahan masing-masing.
+					usort( $units, static function ( $x, $y ) { return $y[0] <=> $x[0]; } );
+					$cost += $units[0][0];
+					for ( $i = 1, $c = count( $units ); $i < $c; $i++ ) {
+						$cost += $units[ $i ][1];
+					}
 				}
+				$names = WC()->countries->get_countries();
+				$where = 'us' === $zone ? 'the US' : ( isset( $names[ $cc ] ) ? preg_replace( '/\s*\(.*\)$/', '', $names[ $cc ] ) : 'your country' );
 				$this->add_rate(
 					array(
 						'id'      => $this->get_rate_id(),
-						'label'   => sprintf( 'Shipping to the US, %d %s', $n, 1 === $n ? 'print' : 'prints' ),
-						'cost'    => $cost,
+						'label'   => sprintf( 'Shipping to %s, %d %s', $where, $n, 1 === $n ? 'print' : 'prints' ),
+						'cost'    => round( $cost, 2 ),
 						'package' => $package,
 					)
 				);

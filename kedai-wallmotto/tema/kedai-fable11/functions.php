@@ -7,7 +7,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'F11_VER', '0.6.1' );
+define( 'F11_VER', '0.7.0' );
 
 foreach ( array( 'data', 'chrome', 'product', 'shop', 'checkout', 'list', 'orders', 'pages', 'emails' ) as $f11_file ) {
 	require get_stylesheet_directory() . '/inc/' . $f11_file . '.php';
@@ -103,7 +103,7 @@ add_action(
 				'api'      => esc_url_raw( rest_url( 'wc/store/v1/' ) ),
 				'cart'     => wc_get_cart_url(),
 				'checkout' => wc_get_checkout_url(),
-				'shipNote' => sprintf( 'Shipping is added at checkout: %s for the first print, %s for each extra print. Digital downloads have no shipping.', f11_money( min( $t['unframed'] ) ), f11_money( $t['extra'] ) ),
+				'shipNote' => sprintf( 'US shipping is %1$s for the first print and %2$s for each extra print. Outside the US it starts at %3$s. Digital downloads have no shipping.', f11_money( min( $t['unframed'] ) ), f11_money( $t['extra'] ), f11_money( min( f11_ship_table( 'intl' )['unframed'] ) ) ),
 			);
 			wp_add_inline_script( 'f11-site', 'window.f11cfg=' . wp_json_encode( $cfg ) . ';', 'before' );
 		}
@@ -116,6 +116,9 @@ add_action(
 		if ( f11_is_block_view() ) {
 			wp_enqueue_style( 'f11-checkout', $uri . '/assets/css/f11-checkout.css', array( 'f11' ), F11_VER );
 			wp_enqueue_script( 'f11-cart', $uri . '/assets/js/cart.js', array( 'f11-site' ), F11_VER, array( 'strategy' => 'defer', 'in_footer' => true ) );
+			if ( function_exists( 'is_cart' ) && is_cart() ) {
+				wp_add_inline_script( 'f11-cart', 'window.f11ship=' . wp_json_encode( f11_shipto_data() ) . ';', 'before' );
+			}
 			// WooCommerce 11.3.1 memaparkan rangka kelabu sekurang-kurangnya 2 saat jika data troli belum sedia
 			// pada render pertama. Data troli sudah dipramuat dalam HTML, jadi resolver dimulakan sebaik stor
 			// dimuat: baris troli sebenar terus dipapar dan susun atur tidak melompat.
