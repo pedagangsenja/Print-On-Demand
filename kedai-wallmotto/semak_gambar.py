@@ -4,6 +4,9 @@
   python3 semak_gambar.py                      semak (dipanggil oleh bina.sh; exit 1 = gagal)
   python3 semak_gambar.py daftar <slug> <id QC> <fail poster rata>
                                                daftar gambar <slug>-mockup.webp + <slug>-flat.webp
+  python3 semak_gambar.py daftar-saiz <slug> <imej saiz .jpg> <folder cetak>
+                                               salin + daftar <slug>-saiz.webp (imej "Available sizes" dari
+                                               imej_saiz_flat.py; log .log.json mesti LULUS)
   python3 semak_gambar.py daftar-mockup <slug> <n> <id QC>
                                                daftar mockup ke-n (1 = gambar utama <slug>-mockup.webp,
                                                2-7 = <slug>-mockup-<n>.webp)
@@ -15,6 +18,10 @@ Peraturan:
   lebar sekurang-kurangnya 1800 px supaya tulisan kecil terbaca bila dizum (peraturan Azim 11 Dis 2026).
 - Setiap produk ada 7 mockup: 1 gambar utama + 6 lagi (2-4 dekat, 5-7 jauh). Gambar utama mesti templat
   "Imej utama" (crop, ID templat berakhir -C). Tiada mockup berulang dalam satu produk (Azim 11 Dis 2026).
+- Setiap produk WAJIB ada SATU imej semua saiz (<slug>-saiz.webp) yang dijana daripada 5 fail cetak Printify
+  sendiri (peraturan Azim 11 Dis 2026: saiz dalam imej WAJIB sama dengan yang dicetak). Log skrip mesti LULUS,
+  design sama dengan gambar rata, dan sha256 fail cetak semasa mesti sama dengan log (fail cetak berubah ->
+  jana semula imej saiz).
 - Jika folder projek ada, log QC dan fail sumber disemak semula secara langsung.
 Gambar pratonton gaya / papan reka bentuk TIDAK boleh didaftar: ia tiada dalam log QC.
 """
@@ -96,6 +103,30 @@ def daftar(slug, qc_id, rata):
     print('didaftar:', slug, qc_id)
 
 
+def daftar_saiz(slug, jpg, cetak):
+    from PIL import Image
+    lp = jpg + '.log.json'
+    if not os.path.exists(jpg) or not os.path.exists(lp):
+        sys.exit('GAGAL: imej saiz atau log tiada: %s' % jpg)
+    lg = json.load(open(lp))
+    if not lg.get('lulus') or len(lg.get('saiz', [])) != 5:
+        sys.exit('GAGAL: log imej saiz tidak LULUS: %s' % lg.get('sebab'))
+    d = muat()
+    rata = d.get(slug + '-flat.webp')
+    if not rata or rata['design'] != lg['id']:
+        sys.exit('GAGAL: imej saiz %s bukan design gambar rata %s' % (lg['id'], rata and rata['design']))
+    for z in lg['saiz']:
+        f = os.path.join(cetak, z['fail'])
+        if not os.path.exists(f) or sha(f) != z['sha256']:
+            sys.exit('GAGAL: fail cetak %s tiada atau berubah sejak imej saiz dijana' % f)
+    fail = slug + '-saiz.webp'
+    p = os.path.join(IMG, fail)
+    Image.open(jpg).convert('RGB').save(p, 'WEBP', quality=86, method=6)
+    d[fail] = {'jenis': 'saiz', 'design': lg['id'], 'sumber': jpg, 'sha256_sumber': sha(jpg), 'sha256': sha(p), 'cetak': cetak}
+    json.dump(d, open(DAFTAR, 'w'), indent=1, sort_keys=True)
+    print('didaftar:', fail, lg['id'])
+
+
 def daftar_mockup(slug, n, qc_id):
     n = int(n)
     if not 1 <= n <= JUMLAH_MOCKUP:
@@ -148,6 +179,18 @@ def semak():
                 j = cari_qc(e['qc_id'])
                 if not j or any(keputusan(j[1].get(k)) != 'LULUS' for k in LAPIS):
                     ralat.append('%s: log QC semasa tidak lagi LULUS untuk %s' % (f, e['qc_id']))
+        elif e['jenis'] == 'saiz':
+            if d.get(f.replace('-saiz.webp', '-flat.webp'), {}).get('design') != e['design']:
+                ralat.append('%s: design tidak sama dengan gambar rata produk ini' % f)
+            if langsung:
+                lp = e['sumber'] + '.log.json'
+                lg = json.load(open(lp)) if os.path.exists(lp) else {}
+                if not lg.get('lulus') or lg.get('id') != e['design']:
+                    ralat.append('%s: log imej saiz tiada atau tidak LULUS' % f)
+                for z in lg.get('saiz', []):
+                    c = os.path.join(e.get('cetak', ''), z['fail'])
+                    if not os.path.exists(c) or sha(c) != z['sha256']:
+                        ralat.append('%s: fail cetak %s berubah/tiada: jana semula imej saiz' % (f, z['fail']))
         else:
             m = f.replace('-flat.webp', '-mockup.webp')
             if m in d and d[m]['design'] != e['design']:
@@ -171,6 +214,8 @@ def semak():
             ralat.append('%s: %d mockup, mesti %d (1 Imej utama + 6)' % (slug, len(mk), JUMLAH_MOCKUP))
         if len({e.get('qc_id') for e in mk}) != len(mk):
             ralat.append('%s: ada mockup berulang' % slug)
+        if slug + '-saiz.webp' not in ada:
+            ralat.append('%s: tiada imej semua saiz (%s-saiz.webp), WAJIB setiap produk' % (slug, slug))
     if ralat:
         print('SEMAK GAMBAR: GAGAL (%d)' % len(ralat))
         for r in ralat:
@@ -182,6 +227,8 @@ def semak():
 if __name__ == '__main__':
     if len(sys.argv) == 5 and sys.argv[1] == 'daftar':
         daftar(*sys.argv[2:])
+    elif len(sys.argv) == 5 and sys.argv[1] == 'daftar-saiz':
+        daftar_saiz(*sys.argv[2:])
     elif len(sys.argv) == 5 and sys.argv[1] == 'daftar-mockup':
         daftar_mockup(*sys.argv[2:])
     else:

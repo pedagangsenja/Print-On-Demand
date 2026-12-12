@@ -135,6 +135,10 @@ foreach ( $list as $row ) {
 			$f11s_gal[] = f11s_media( $slug . '-mockup-' . $f11s_n . '.webp', $slug . '-poster-framed-' . $f11s_n . '.webp', $name . ' poster in a frame, ' . ( $f11s_n <= 4 ? 'close view' : 'room view' ) . ' ' . ( $f11s_n <= 4 ? $f11s_n - 1 : $f11s_n - 4 ) );
 		}
 	}
+	// Imej semua saiz (dari 5 fail cetak Printify, WAJIB setiap produk): slaid terakhir galeri.
+	if ( file_exists( __DIR__ . '/img/' . $slug . '-saiz.webp' ) ) {
+		$f11s_gal[] = f11s_media( $slug . '-saiz.webp', $slug . '-poster-sizes.webp', 'All five sizes of the ' . $name . ' poster, shown to scale' );
+	}
 	$p->set_gallery_image_ids( $f11s_gal );
 	$a1 = new WC_Product_Attribute();
 	$a1->set_id( $fid ); $a1->set_name( 'pa_format' ); $a1->set_options( array( 'digital-download', 'unframed-print' ) ); $a1->set_visible( false ); $a1->set_variation( true ); $a1->set_position( 0 );

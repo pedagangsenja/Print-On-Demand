@@ -111,6 +111,14 @@
   "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/ambition-definition/SD022-S03_T240-57-C.jpg",
   "templat": "T240-57-C"
  },
+ "ambition-definition-saiz.webp": {
+  "cetak": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD022/SD022/cetak",
+  "design": "SD022-S03",
+  "jenis": "saiz",
+  "sha256": "9af909d5dab05019a0814058ac0e627eb1eef2db894380e0884d87ba53b0af71",
+  "sha256_sumber": "93ae6abf1f882aeb98e51f6faef5f0415c5bab6c8a2068e930cfe402f8cd19b2",
+  "sumber": "/mnt/project-files/mockup-templat/imej-saiz-flat/wallmotto-12dis/SD022-S03_saiz-semua.jpg"
+ },
  "circle-back-never-flat.webp": {
   "design": "SD019-S01",
   "jenis": "flat",
@@ -222,6 +230,14 @@
   "sha256_sumber": "cbd36739fa3f88feb2adc323123703af97d4a9fe8675f68effce149235578dbf",
   "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/circle-back-never/SD019-S01_T240-112-C.jpg",
   "templat": "T240-112-C"
+ },
+ "circle-back-never-saiz.webp": {
+  "cetak": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD019/SD019/cetak",
+  "design": "SD019-S01",
+  "jenis": "saiz",
+  "sha256": "deccb99f388aa8eb63b57e6bcca9b7dbbb243ddf83156ce19397dcd99562abd3",
+  "sha256_sumber": "a3c07dde95e22ea06d06b782edc43211bcd530839ccc49e4b17af394a53b8fce",
+  "sumber": "/mnt/project-files/mockup-templat/imej-saiz-flat/wallmotto-12dis/SD019-S01_saiz-semua.jpg"
  },
  "courage-definition-flat.webp": {
   "design": "SD018-S01",
@@ -335,6 +351,14 @@
   "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/courage-definition/SD018-S01_T125-90-C.jpg",
   "templat": "T125-90-C"
  },
+ "courage-definition-saiz.webp": {
+  "cetak": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD018/SD018/cetak",
+  "design": "SD018-S01",
+  "jenis": "saiz",
+  "sha256": "4ab73f4c9f6a32da9c824fdcf0367310241a74fd30d8752461697c50e56a9f84",
+  "sha256_sumber": "5061091137362fcd4ff5659462bf3f1fc47cc51a1112faa70262b43e3e34c0c4",
+  "sumber": "/mnt/project-files/mockup-templat/imej-saiz-flat/wallmotto-12dis/SD018-S01_saiz-semua.jpg"
+ },
  "do-it-for-future-you-flat.webp": {
   "design": "SD013F02-S03",
   "jenis": "flat",
@@ -446,6 +470,14 @@
   "sha256_sumber": "1b699c21b1a4568eae37926cdced5a46019d4f7bec077b42439e7b21d7c8e8a1",
   "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/do-it-for-future-you/SD013F02-S03_T240-111-C.jpg",
   "templat": "T240-111-C"
+ },
+ "do-it-for-future-you-saiz.webp": {
+  "cetak": "/mnt/project-files/resipi/seed/sampel/SD013/font/SD013F02/cetak",
+  "design": "SD013F02-S03",
+  "jenis": "saiz",
+  "sha256": "caa480538a60c80a36745e117eb5ccecc19c8feeefef3eaa8070bae687bfdffa",
+  "sha256_sumber": "2ab9bf8c2d6c43a1b8b42333386997ee835e53ff1135a5055d4ce9179aa8ed1f",
+  "sumber": "/mnt/project-files/mockup-templat/imej-saiz-flat/wallmotto-12dis/SD013F02-S03_saiz-semua.jpg"
  },
  "hope-is-a-small-light-flat.webp": {
   "design": "SD027-S02",
@@ -559,6 +591,14 @@
   "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/hope-is-a-small-light/SD027-S02_T100-53-C.jpg",
   "templat": "T100-53-C"
  },
+ "hope-is-a-small-light-saiz.webp": {
+  "cetak": "/mnt/project-files/resipi/seed/sampel/SD027/SD027/cetak",
+  "design": "SD027-S02",
+  "jenis": "saiz",
+  "sha256": "0176ee5e0d72052f8bf6912f04f5dd02090a6f9e5be84a97fe65c36c714e20b5",
+  "sha256_sumber": "99bdfb358664a97884bd82c2505581f87cdc6318485e7b689352c1b885acb71f",
+  "sumber": "/mnt/project-files/mockup-templat/imej-saiz-flat/wallmotto-12dis/SD027-S02_saiz-semua.jpg"
+ },
  "its-not-luck-flat.webp": {
   "design": "SD026-S01",
   "jenis": "flat",
@@ -670,6 +710,14 @@
   "sha256_sumber": "022023bbd2e59cda79b4a5432ed9cf35a32366922cd9fcd07bbc90dd6cf4fb83",
   "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/its-not-luck/SD026-S01_T300-127-C.jpg",
   "templat": "T300-127-C"
+ },
+ "its-not-luck-saiz.webp": {
+  "cetak": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD026/SD026/cetak",
+  "design": "SD026-S01",
+  "jenis": "saiz",
+  "sha256": "e1958977ad9e3b4b0ebb72b4894c62e935846fd9237fb4147737b7c54c03fe62",
+  "sha256_sumber": "fefb99feabad8d5312766e6cc98d2f385978b602a7b80d9159d58f573a17a700",
+  "sumber": "/mnt/project-files/mockup-templat/imej-saiz-flat/wallmotto-12dis/SD026-S01_saiz-semua.jpg"
  },
  "show-up-early-manifesto-flat.webp": {
   "design": "SD024-S02",
@@ -783,6 +831,14 @@
   "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/show-up-early-manifesto/SD024-S02_T125-76-C.jpg",
   "templat": "T125-76-C"
  },
+ "show-up-early-manifesto-saiz.webp": {
+  "cetak": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD024/SD024/cetak",
+  "design": "SD024-S02",
+  "jenis": "saiz",
+  "sha256": "fbd714f05a66414664066fc3cd770b17211b7dd88a67668abfe8559a293b0496",
+  "sha256_sumber": "35008db28545268b2eb4cfabf0b729ce8aee550264528af365b1c22b3e8c1aaf",
+  "sumber": "/mnt/project-files/mockup-templat/imej-saiz-flat/wallmotto-12dis/SD024-S02_saiz-semua.jpg"
+ },
  "start-where-you-are-flat.webp": {
   "design": "SD013F02-S04",
   "jenis": "flat",
@@ -894,5 +950,13 @@
   "sha256_sumber": "b16663458e16d4cf7f9fba21e7cfe8b647fe882c00bd4c5e8b0c13a75b7012e8",
   "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/start-where-you-are/SD013F02-S04_T300-14-C.jpg",
   "templat": "T300-14-C"
+ },
+ "start-where-you-are-saiz.webp": {
+  "cetak": "/mnt/project-files/resipi/seed/sampel/SD013/font/SD013F02/cetak",
+  "design": "SD013F02-S04",
+  "jenis": "saiz",
+  "sha256": "9e3993009870d7842a8370b487d164bc1c74abd6e1825fafac2a34c05b0e6ce4",
+  "sha256_sumber": "47e9114ffee1fd95f41dec267ed4d744521a1e8b6e0d8d0a26218b45da0da874",
+  "sumber": "/mnt/project-files/mockup-templat/imej-saiz-flat/wallmotto-12dis/SD013F02-S04_saiz-semua.jpg"
  }
 }
