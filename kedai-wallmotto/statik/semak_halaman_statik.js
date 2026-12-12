@@ -60,6 +60,9 @@ const HAD = 0.40, AMARAN = 0.25; // bahagian gambar tersorok: > HAD gagal; antar
         if (g.thTakNampak.length) gagal.push(`${mod} ${u}: thumbnail tidak ikut / terkeluar ${g.thTakNampak}`);
         if (g.thumb !== g.slaid) gagal.push(`${mod} ${u}: ${g.thumb} thumbnail lawan ${g.slaid} slaid`);
         await p.waitForTimeout(300);
+        // 2b) nota ilustrasi WAJIB setiap produk (Azim 12 Dis): mesti NAMPAK pada skrin ini (telefon atau desktop)
+        const nota = await p.evaluate(() => [...document.querySelectorAll('.f11-gal__note')].filter(x => x.offsetParent !== null && /for illustration/i.test(x.textContent)).length);
+        if (nota !== 1) gagal.push(`${mod} ${u}: nota ilustrasi nampak ${nota} kali (mesti 1)`);
         // 3) design rata boleh zum
         const z = await p.evaluate(async () => {
           const a = document.querySelector('a[data-f11-zoom]'); if (!a) return { tiada: true };
