@@ -43,3 +43,15 @@ Kali pertama mengambil masa 1 hingga 2 minit (WordPress, WooCommerce 11.3.1, Kad
 - Daftar satu mockup: `python3 semak_gambar.py daftar-mockup <slug> <n> <id QC>` (n = 1-7). `semak_gambar.py` gagal jika produk tidak ada tepat 7 mockup lulus QC 3 lapis, gambar utama bukan Imej utama, atau ada mockup berulang.
 - `uji/semak_halaman.js` (semakan 5): galeri mesti ada 7 mockup, slaid pertama = gambar utama, setiap slaid dimuat, thumbnail ikut slaid.
 - Templat: poster gelap hanya atas templat lulus ujian hitam; poster cerah hanya atas templat yang ditengok dengan poster cerah (sesetengah templat menampakkan garisan seperti mat). Senarai: `/mnt/project-files/qc/templat-imej-utama-ujian-11dis.json`; log QC: `log-wallmotto-galeri-11dis.json`.
+
+## Pembaikan Audit Web 2 (v0.8.0, 13 Dis 2026)
+
+Lulus Azim 13 Dis 8:52 AM (A38). Telefon dahulu.
+- Halaman produk telefon: slaid galeri 80% lebar (slaid seterusnya nampak), thumbnail 44 px, butang "Save" di penjuru gambar. Pada skrin 390×664: harga di 499 px, pilihan Format habis di 632 px (dahulu 612 dan 683+).
+- Bayaran: satu sumber `f11_pay_methods()` (lalai PayPal sahaja; tapis `f11_pay_methods` bila kaedah lain disambung). Logo kad dan Apple Pay dibuang.
+- Troli + checkout: baris pertama jaminan = tarikh sampai (AS) atau "2 to 8 weeks" (luar AS). Checkout digital: "Billing details".
+- `/track-order/` (`[f11_track]`: nombor pesanan + emel) dan `/my-account/` tanpa log masuk dihala ke situ. Di hos sebenar: tambah had cubaan (rate limit).
+- Carian + Sort by 16 px (iOS tidak zum), butang "Choose a format" bergaris jade, menu telefon ada 7 pautan bantuan, pautan "Cookie settings" di kaki laman (panel pilihan; ukuran belum disambung), satu `<main>` sahaja.
+- Mockup: T300-14-C / T300-14 (Delete saiz, audit 12 Dis) diganti 5 mockup baharu, log `qc/log-mockup/log-wallmotto-ganti-13dis.json`. Hero laman utama = `start-where-you-are-mockup-7` dengan `object-position:50% 0` supaya poster nampak penuh.
+- `uji/semak_halaman.js` + `statik/semak_halaman_statik.js`: semakan thumbnail kini ikut kedudukan slaid (bukan lebar trek).
+
