@@ -47,7 +47,7 @@ const HAD = 0.40, AMARAN = 0.25; // bahagian gambar tersorok: > HAD gagal; antar
           const r = { slaid: sl.length, mockup: mk.length, thumb: th.length, utama: (sl[0].querySelector('img') || {}).currentSrc || '', rosak: [], thTakNampak: [] };
           tr.style.scrollBehavior = 'auto';
           for (let i = 0; i < sl.length; i++) {
-            tr.scrollLeft = i * tr.clientWidth; await new Promise(x => setTimeout(x, 350));
+            tr.scrollLeft = sl[i].offsetLeft - sl[0].offsetLeft; /* slaid telefon 80% lebar sejak v0.8.0: ikut kedudukan slaid, bukan lebar trek */ await new Promise(x => setTimeout(x, 350));
             const im = sl[i].querySelector('img'); if (im) { im.loading = 'eager'; try { await im.decode(); } catch (e) {} if (!im.naturalWidth) r.rosak.push(i); }
             const b = th[i].getBoundingClientRect(), pb = th[i].parentNode.getBoundingClientRect();
             if (!th[i].classList.contains('is-on') || b.left < pb.left - 1 || b.right > pb.right + 1) r.thTakNampak.push(i);

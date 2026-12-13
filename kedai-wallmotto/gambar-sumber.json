@@ -9,17 +9,17 @@
  "ambition-definition-mockup-2.webp": {
   "design": "SD022-S03",
   "jenis": "mockup",
-  "log": "log-wallmotto-galeri-11dis.json",
+  "log": "log-wallmotto-ganti-13dis.json",
   "qc": {
    "auto": "LULUS",
    "mata_1": "LULUS",
    "mata_2": "LULUS"
   },
-  "qc_id": "SD022-S03-T300-14-C",
-  "sha256": "239f5b0584545f782a77fd0c17bf5b1196f75bf4e3fc196e86ca6c043f30832f",
-  "sha256_sumber": "1bbd7bbf12ac62be0364c6841eadf5bc3bb04628922e767bd6b648097b3f0ef5",
-  "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/ambition-definition/SD022-S03_T300-14-C.jpg",
-  "templat": "T300-14-C"
+  "qc_id": "SD022-S03-T300-127-C",
+  "sha256": "74a056924dfcc89c8a2e27148ad3ec476277344bbf06d8db3d53cdb7e363bed6",
+  "sha256_sumber": "0e0d47b87b13de46e9612c359f2ca7c0496ba3da68b8af4e77cba69292be3578",
+  "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/ambition-definition/SD022-S03_T300-127-C.jpg",
+  "templat": "T300-127-C"
  },
  "ambition-definition-mockup-3.webp": {
   "design": "SD022-S03",
@@ -444,17 +444,17 @@
  "do-it-for-future-you-mockup-7.webp": {
   "design": "SD013F02-S03",
   "jenis": "mockup",
-  "log": "log-wallmotto-galeri-11dis.json",
+  "log": "log-wallmotto-ganti-13dis.json",
   "qc": {
    "auto": "LULUS",
    "mata_1": "LULUS",
    "mata_2": "LULUS"
   },
-  "qc_id": "SD013F02-S03-T300-14",
-  "sha256": "958350dfa28a0d964cb5a1d1f5563f007ca4302dce5119805f59dc19e092704f",
-  "sha256_sumber": "fca9b80928a23fe8502b3c0ccee5b53e216fbf3379d516d880fe0ebb4f9cd005",
-  "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/do-it-for-future-you/SD013F02-S03_T300-14.jpg",
-  "templat": "T300-14"
+  "qc_id": "SD013F02-S03-T240-112",
+  "sha256": "2848765d23d3460ad668aa677f3a0d5e7447267cce8aa50229471d1951623a7b",
+  "sha256_sumber": "c6bad38c7b032d70e2b85b2d87d0a06a697296422511f1a3919f6a19f863a9cb",
+  "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/do-it-for-future-you/SD013F02-S03_T240-112.jpg",
+  "templat": "T240-112"
  },
  "do-it-for-future-you-mockup.webp": {
   "design": "SD013F02-S03",
@@ -609,17 +609,17 @@
  "its-not-luck-mockup-2.webp": {
   "design": "SD026-S01",
   "jenis": "mockup",
-  "log": "log-wallmotto-galeri-11dis.json",
+  "log": "log-wallmotto-ganti-13dis.json",
   "qc": {
    "auto": "LULUS",
    "mata_1": "LULUS",
    "mata_2": "LULUS"
   },
-  "qc_id": "SD026-S01-T300-14-C",
-  "sha256": "3fbcece095a5bf990917cf035d6a14e35aa252e3786791ba9a82e171aa6142bf",
-  "sha256_sumber": "6230ffa25dfd0a41e8da1a44e5e2435a32f222128a8a8090f15bb961f006e588",
-  "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/its-not-luck/SD026-S01_T300-14-C.jpg",
-  "templat": "T300-14-C"
+  "qc_id": "SD026-S01-T240-57-C",
+  "sha256": "3bca96e1372e1f5a0b91f4ac8df556d23c74c97d566cb17ce3481b01cd2dc785",
+  "sha256_sumber": "5becf84fce3d8efd23986a86f3dbce84fcc18ed7b8e1c88c1e79b0897674ef0c",
+  "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/its-not-luck/SD026-S01_T240-57-C.jpg",
+  "templat": "T240-57-C"
  },
  "its-not-luck-mockup-3.webp": {
   "design": "SD026-S01",
@@ -909,17 +909,17 @@
  "start-where-you-are-mockup-6.webp": {
   "design": "SD013F02-S04",
   "jenis": "mockup",
-  "log": "log-SD013F02-10dis.json",
+  "log": "log-wallmotto-ganti-13dis.json",
   "qc": {
    "auto": "LULUS",
    "mata_1": "LULUS",
    "mata_2": "LULUS"
   },
-  "qc_id": "SD013F02-S04-T300-14",
-  "sha256": "85ba4904ff255b2b34c91432a80e3f38cdbb2d8f258d60de9004cc335e757eda",
-  "sha256_sumber": "2b9dce9db324825a784fe80cdd03f1df5ab8d0bb2024f564fa9a5aeb5d1a286e",
-  "sumber": "/mnt/project-files/resipi/seed/sampel/SD013/font/mockup/SD013F02-S04_T300-14.jpg",
-  "templat": "T300-14"
+  "qc_id": "SD013F02-S04-T240-94",
+  "sha256": "d6d136e082b3b1b50f6ea5bbc8f75158c94a096ba407ae1ed152952c5119d436",
+  "sha256_sumber": "debd42187436d569377d718342164b7f0d7d559df99d3605a1f9af19674c512e",
+  "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/start-where-you-are/SD013F02-S04_T240-94.jpg",
+  "templat": "T240-94"
  },
  "start-where-you-are-mockup-7.webp": {
   "design": "SD013F02-S04",
@@ -939,17 +939,17 @@
  "start-where-you-are-mockup.webp": {
   "design": "SD013F02-S04",
   "jenis": "mockup",
-  "log": "log-wallmotto-galeri-11dis.json",
+  "log": "log-wallmotto-ganti-13dis.json",
   "qc": {
    "auto": "LULUS",
    "mata_1": "LULUS",
    "mata_2": "LULUS"
   },
-  "qc_id": "SD013F02-S04-T300-14-C",
-  "sha256": "39be89e071a759c8021d72964c58022ab86b4d0bd785a9d766a4ed2d84b1aa3b",
-  "sha256_sumber": "b16663458e16d4cf7f9fba21e7cfe8b647fe882c00bd4c5e8b0c13a75b7012e8",
-  "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/start-where-you-are/SD013F02-S04_T300-14-C.jpg",
-  "templat": "T300-14-C"
+  "qc_id": "SD013F02-S04-T240-112-C",
+  "sha256": "809a19b551b80c120d1fe5cd4a5feb93259965899e18575a50feb7dc4020433c",
+  "sha256_sumber": "dfbc25e7bceff0af999ca5b1e5ba28aaa6fe29e13ca5fcf21a1b54d2c67254ae",
+  "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/start-where-you-are/SD013F02-S04_T240-112-C.jpg",
+  "templat": "T240-112-C"
  },
  "start-where-you-are-saiz.webp": {
   "cetak": "/mnt/project-files/resipi/seed/sampel/SD013/font/SD013F02/cetak",
