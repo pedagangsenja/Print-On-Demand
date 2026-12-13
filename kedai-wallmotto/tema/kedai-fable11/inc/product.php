@@ -194,7 +194,7 @@ function f11_buybox( $product, $d ) {
 	<form class="f11-buy" method="post" action="<?php echo esc_url( get_permalink( $product->get_id() ) ); ?>" data-f11-buy novalidate>
 		<h1 class="f11-buy__h"><?php echo esc_html( $product->get_name() ); ?></h1>
 		<p class="f11-buy__kind"><?php echo esc_html( $kind ); ?></p>
-		<div class="f11-price"><span class="f11-price__v" data-f11-price>From <?php echo esc_html( f11_money( $from ) ); ?></span> <span class="f11-price__s" data-f11-sub>Choose a format to see your price</span></div>
+		<div class="f11-price"><span class="f11-price__v" data-f11-price>From <?php echo esc_html( f11_money( $from ) ); ?></span> <span class="f11-price__s" data-f11-sub>Choose a format below</span></div>
 
 		<div class="f11-fs" role="radiogroup" aria-labelledby="f11-l-format" data-f11-format>
 			<div class="f11-lab" id="f11-l-format">Format</div>
@@ -258,7 +258,7 @@ function f11_buybox( $product, $d ) {
 			echo f11_tb_row( 'mail', 'Trouble with a file?', 'Email us and we send the link again.', 'digital' );
 			echo f11_tb_row( 'truck', 'Printed in the USA', '', 'unframed framed', ' data-f11-shiprow hidden' );
 			echo f11_tb_row( 'shield', 'Free replacement if your poster arrives damaged', 'Send us a photo within 30 days and we print it again.', 'landing unframed framed' );
-			echo f11_tb_row( 'lock', 'Secure checkout', 'Pay by card, PayPal or Apple Pay.', 'landing digital unframed framed' );
+			echo f11_tb_row( 'lock', 'Secure checkout', f11_pay_line(), 'landing digital unframed framed' );
 			// phpcs:enable
 			?>
 		</div>

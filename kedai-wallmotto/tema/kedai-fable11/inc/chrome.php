@@ -25,9 +25,13 @@ function f11_nav_items( $class ) {
 	return '<ul class="' . esc_attr( $class ) . '">' . $out . '</ul>';
 }
 
-function f11_util_links() {
-	$out = '';
-	foreach ( array( 'Shipping' => 'shipping-and-delivery', 'Returns' => 'returns-and-replacements', 'Contact' => 'contact' ) as $t => $slug ) {
+function f11_util_links( $more = false ) {
+	$out  = '';
+	$list = array( 'Shipping' => 'shipping-and-delivery', 'Returns' => 'returns-and-replacements', 'Contact' => 'contact' );
+	if ( $more ) { // menu telefon: pautan bantuan penuh (bar atas desktop kekal tiga)
+		$list = array( 'Track your order' => 'track-order', 'Shipping and delivery' => 'shipping-and-delivery', 'Returns and replacements' => 'returns-and-replacements', 'Size guide' => 'size-guide', 'FAQ' => 'faq', 'Our studio' => 'about', 'Contact us' => 'contact' );
+	}
+	foreach ( $list as $t => $slug ) {
 		$p    = get_page_by_path( $slug );
 		$out .= '<a href="' . esc_url( $p ? get_permalink( $p ) : '#' ) . '">' . esc_html( $t ) . '</a>';
 	}
@@ -86,7 +90,7 @@ function f11_header() {
 		<div class="f11-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
 			<div class="f11-drawer__head"><span class="f11-logo"><?php bloginfo( 'name' ); ?></span><button type="button" class="f11-ib" aria-label="Close menu" data-f11-close><?php echo f11_icon( 'x', 23 ); // phpcs:ignore ?></button></div>
 			<?php echo f11_nav_items( 'f11-drawer__list' ); // phpcs:ignore ?>
-			<div class="f11-drawer__sub"><?php echo f11_util_links(); // phpcs:ignore ?></div>
+			<div class="f11-drawer__sub"><?php echo f11_util_links( true ); // phpcs:ignore ?></div>
 		</div>
 		<div class="f11-drawer__scrim" data-f11-close></div>
 	</div>
@@ -96,7 +100,7 @@ function f11_header() {
 function f11_paybadges() {
 	$uri = get_stylesheet_directory_uri() . '/assets/img/pay/';
 	$out = '';
-	foreach ( array( 'visa' => 'Visa', 'mastercard' => 'Mastercard', 'amex' => 'American Express', 'paypal' => 'PayPal', 'apple-pay' => 'Apple Pay' ) as $f => $n ) {
+	foreach ( f11_pay_methods() as $f => $n ) {
 		$out .= '<span class="f11-pay__b f11-pay__b--' . esc_attr( $f ) . '"><img src="' . esc_url( $uri . $f . '.svg' ) . '" alt="' . esc_attr( $n ) . '" width="40" height="26" loading="lazy" decoding="async"></span>';
 	}
 	return '<div class="f11-pay" aria-label="Accepted payment methods">' . $out . '</div>';
@@ -134,9 +138,15 @@ function f11_footer() {
 			<?php endforeach; ?>
 		</div>
 		<div class="f11-con"><div class="f11-foot__bar">
-			<span>© <?php echo esc_html( gmdate( 'Y' ) . ' ' . $name ); ?>. Designed independently. Printed in the USA.</span>
+			<span>© <?php echo esc_html( gmdate( 'Y' ) . ' ' . $name ); ?>. Designed independently. Printed in the USA. <button type="button" class="f11-foot__ck" data-f11-cookie aria-haspopup="dialog">Cookie settings</button></span>
 			<?php echo f11_paybadges(); // phpcs:ignore ?>
 		</div></div>
 	</footer>
+	<div class="f11-ck" id="f11-ck" role="dialog" aria-modal="false" aria-labelledby="f11-ck-h" hidden>
+		<h2 class="f11-ck__h" id="f11-ck-h">Cookie settings</h2>
+		<p class="f11-ck__p">The cart cookie is always on, because the shop needs it. Measurement tools load only if you allow them. They help us see how visitors find and use the shop.</p>
+		<p class="f11-ck__s" data-f11-ck-state></p>
+		<div class="f11-ck__b"><button type="button" class="f11-btn f11-btn--dark f11-btn--sm" data-f11-ck="yes">Allow measurement</button><button type="button" class="f11-btn f11-btn--ghost f11-btn--sm" data-f11-ck="no">No thanks</button></div>
+	</div>
 	<?php
 }

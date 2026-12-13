@@ -32,7 +32,7 @@ if ( $order->has_status( 'failed' ) ) :
 	?>
 	<div class="f11-ty f11-ty--plain">
 		<h1 class="f11-ty__h">Your payment didn’t go through</h1>
-		<p class="f11-ty__sub">Nothing was charged for order #<?php echo esc_html( $order->get_order_number() ); ?>. You can try again with the same card or a different one.</p>
+		<p class="f11-ty__sub">Nothing was charged for order #<?php echo esc_html( $order->get_order_number() ); ?>. You can try the payment again.</p>
 		<p class="f11-ty__end"><a class="f11-btn f11-btn--buy" href="<?php echo esc_url( $order->get_checkout_payment_url() ); ?>">Try payment again</a></p>
 	</div>
 	<?php

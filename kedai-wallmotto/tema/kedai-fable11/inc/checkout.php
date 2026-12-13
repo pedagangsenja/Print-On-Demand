@@ -108,6 +108,14 @@ function f11_cart_assure() {
 	}
 	$digital = function_exists( 'f11_digital_only' ) && f11_digital_only();
 	$out     = '<div class="f11-assure">';
+	// Bila sampai: diulang di troli dan checkout (Audit Web 2). Dua versi ditulis; cart.js menukar ikut negara pos.
+	$cc  = function_exists( 'WC' ) && WC()->customer ? (string) WC()->customer->get_shipping_country() : '';
+	$us  = f11_eta_text( time(), 'unframed' );
+	$eta = array(
+		'us'   => $us ? 'Arrives ' . $us : 'Printed to order in the USA',
+		'intl' => 'Usually arrives in ' . f11_eta_weeks_text( 'intl' ),
+	);
+	$out .= '<div class="f11-assure__row" data-f11-as="ship"' . ( $digital ? ' hidden' : '' ) . '>' . f11_icon( 'truck', 22 ) . '<div><div class="f11-assure__t" data-f11-z data-us="' . esc_attr( $eta['us'] ) . '" data-intl="' . esc_attr( $eta['intl'] ) . '">' . esc_html( $eta[ f11_ship_zone( $cc ) ] ) . '</div><div class="f11-assure__d">Printed to order in the USA. We email your tracking number when it ships.</div></div></div>';
 	if ( $r ) {
 		$out .= '<div class="f11-assure__row" data-f11-as="ship"' . ( $digital ? ' hidden' : '' ) . '>' . f11_icon( 'shield', 22 ) . '<div><div class="f11-assure__t">' . esc_html( $r[1] ) . '</div><div class="f11-assure__d">' . esc_html( $r[2] ) . '</div></div></div>';
 	}

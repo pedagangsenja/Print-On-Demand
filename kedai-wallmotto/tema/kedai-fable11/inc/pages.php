@@ -135,6 +135,7 @@ add_action(
 		add_shortcode( 'f11_file_table', 'f11_sc_file_table' );
 		add_shortcode( 'f11_sizechart', static function () { return '<figure class="f11-doc__fig">' . f11_sizechart( 640, '', true, true ) . '<figcaption>All five sizes drawn to scale above a 7 ft sofa.</figcaption></figure>'; } );
 		add_shortcode( 'f11_contact_form', 'f11_contact_form' );
+		add_shortcode( 'f11_track', 'f11_track_form' );
 		add_shortcode(
 			'f11_photo',
 			static function ( $a ) {
@@ -144,6 +145,93 @@ add_action(
 			}
 		);
 		add_shortcode( 'f11_updated', static function () { return '<p class="f11-doc__date">Last updated ' . esc_html( get_the_modified_date( 'F j, Y' ) ) . '</p>'; } );
+	}
+);
+
+/* ---------- Semak pesanan (halaman Track your order) ---------- */
+
+/** Status pesanan dalam ayat pembeli. */
+function f11_track_status( $order, $parts, $track ) {
+	if ( $order->has_status( array( 'pending', 'on-hold' ) ) ) {
+		return array( 'Waiting for payment', 'We confirm your order as soon as the payment arrives.' );
+	}
+	if ( $order->has_status( 'failed' ) ) {
+		return array( 'Payment did not go through', 'Nothing was charged. You can order again, or write to us and we will help.' );
+	}
+	if ( $order->has_status( 'cancelled' ) ) {
+		return array( 'Cancelled', 'This order was cancelled.' );
+	}
+	if ( $order->has_status( 'refunded' ) ) {
+		return array( 'Refunded', 'This order was refunded.' );
+	}
+	if ( $parts['prints'] ) {
+		return $track ? array( 'Shipped', 'Your poster is on its way.' ) : ( $order->has_status( 'completed' ) ? array( 'Shipped', 'Your poster has left the printer. The tracking number is in your email.' ) : array( 'Being printed', 'Your poster is in production.' ) );
+	}
+	return array( 'Ready to download', 'Your files are unlocked.' );
+}
+
+/**
+ * Borang semak pesanan untuk pembeli tetamu: nombor pesanan + emel. Tiada akaun diperlukan.
+ * Hanya membaca; jawapan salah sama untuk "tiada pesanan" dan "emel tidak padan" supaya nombor pesanan tidak boleh diteka.
+ */
+function f11_track_form() {
+	$num  = isset( $_POST['f11_t_order'] ) ? preg_replace( '/[^0-9]/', '', (string) wp_unslash( $_POST['f11_t_order'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	$mail = isset( $_POST['f11_t_email'] ) ? sanitize_email( wp_unslash( $_POST['f11_t_email'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	$sent = isset( $_POST['f11_t_order'] ); // phpcs:ignore WordPress.Security.NonceVerification
+	$bot  = ! empty( $_POST['f11_website'] ); // phpcs:ignore WordPress.Security.NonceVerification
+	$order = null;
+	if ( $sent && ! $bot && '' !== $num && is_email( $mail ) && function_exists( 'wc_get_order' ) ) {
+		$o = wc_get_order( (int) $num );
+		if ( $o && is_a( $o, 'WC_Order' ) && 0 === strcasecmp( (string) $o->get_billing_email(), $mail ) ) {
+			$order = $o;
+		}
+	}
+	$out = '';
+	if ( $order ) {
+		$parts = f11_order_parts( $order );
+		$track = f11_order_tracking( $order );
+		$date  = $order->get_date_created() ? $order->get_date_created()->getTimestamp() : time();
+		$st    = f11_track_status( $order, $parts, $track );
+		$out  .= '<section class="f11-track" aria-labelledby="f11-track-h"><p class="f11-track__k">Order #' . esc_html( $order->get_order_number() ) . ', placed ' . esc_html( gmdate( 'M j, Y', $date ) ) . '</p>';
+		$out  .= '<h2 class="f11-track__h" id="f11-track-h">' . esc_html( $st[0] ) . '</h2><p class="f11-track__d">' . esc_html( $st[1] ) . '</p><div class="f11-tb f11-tb--open">';
+		if ( $parts['prints'] && $order->is_paid() ) {
+			if ( $track ) {
+				$tl   = $track['url'] ? '<a class="f11-link" href="' . esc_url( $track['url'] ) . '">' . esc_html( $track['number'] ) . '</a>' : esc_html( $track['number'] );
+				$out .= '<div class="f11-tb__r">' . f11_icon( 'truck', 20 ) . '<div><div class="f11-tb__t">Shipped' . ( $track['carrier'] ? ' with ' . esc_html( $track['carrier'] ) : '' ) . '</div><div class="f11-tb__d">Tracking number ' . $tl . '</div></div></div>';
+			} else {
+				$eta  = f11_eta_text( $date, f11_order_eta_kind( $order ) );
+				$out .= '<div class="f11-tb__r">' . f11_icon( 'truck', 20 ) . '<div><div class="f11-tb__t">' . ( $eta ? 'Estimated arrival ' . esc_html( $eta ) : 'Printed to order in the USA' ) . '</div><div class="f11-tb__d">We email your tracking number as soon as it ships.</div></div></div>';
+			}
+		}
+		if ( $parts['digital'] && $order->is_paid() ) {
+			$out .= '<div class="f11-tb__r">' . f11_icon( 'download', 20 ) . '<div><div class="f11-tb__t">Your downloads</div><div class="f11-tb__d"><a class="f11-link" href="' . esc_url( f11_downloads_url( $order ) ) . '">Open your download page</a></div></div></div>';
+		}
+		$out .= '</div><h3 class="f11-track__s">Order summary</h3>' . f11_order_summary_html( $order ) . '</section>';
+	}
+	$err  = $sent && ! $order;
+	$out .= '<form class="f11-form f11-form--track" method="post" action="' . esc_url( f11_page_link( 'track-order' ) ) . '">';
+	if ( $order ) {
+		$out .= '<p class="f11-track__again">Check another order</p>';
+	}
+	$out .= '<p class="f11-form__err" role="alert"' . ( $err ? '' : ' hidden' ) . '>We can’t find an order with that number and email. Check both in your receipt email, or write to ' . esc_html( f11_brand_email() ) . ' and we will help.</p>';
+	$out .= '<div class="f11-form__row"><label for="f11-t-order">Order number</label><input type="text" id="f11-t-order" name="f11_t_order" inputmode="numeric" maxlength="12" autocomplete="off" value="' . esc_attr( $err ? $num : '' ) . '" required><span class="f11-form__hint">For example 1042. It is in your receipt email.</span></div>';
+	$out .= '<div class="f11-form__row"><label for="f11-t-email">Email address</label><input type="email" id="f11-t-email" name="f11_t_email" autocomplete="email" inputmode="email" maxlength="120" value="' . esc_attr( $err ? $mail : '' ) . '" required><span class="f11-form__hint">The one you used at checkout.</span></div>';
+	$out .= '<div class="f11-form__hp" aria-hidden="true"><label for="f11-t-web">Leave this field empty</label><input type="text" id="f11-t-web" name="f11_website" tabindex="-1" autocomplete="off"></div>';
+	$out .= '<button type="submit" class="f11-btn f11-btn--dark">Check order</button></form>';
+	return $out;
+}
+
+/*
+ * Kedai tiada akaun pembeli (checkout tetamu). Halaman My account WooCommerce tidak digayakan,
+ * jadi pelawat yang tidak log masuk dihantar ke halaman semak pesanan.
+ */
+add_action(
+	'template_redirect',
+	static function () {
+		if ( function_exists( 'is_account_page' ) && is_account_page() && ! is_user_logged_in() ) {
+			wp_safe_redirect( f11_page_link( 'track-order' ) );
+			exit;
+		}
 	}
 );
 

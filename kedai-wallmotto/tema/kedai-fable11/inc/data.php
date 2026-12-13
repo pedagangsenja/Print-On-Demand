@@ -116,13 +116,14 @@ function f11_shop_links() {
 	return $out;
 }
 
-/** Lajur kaki laman: label => URL. Pautan "Cookie settings" ditambah bersama alat persetujuan kuki. */
+/** Lajur kaki laman: label => URL. Pautan "Cookie settings" ada di bar bawah kaki laman (inc/chrome.php). */
 function f11_footer_cols() {
 	return apply_filters(
 		'f11_footer_cols',
 		array(
 			'Shop'   => f11_shop_links(),
 			'Orders' => array(
+				'Track your order'          => f11_page_link( 'track-order' ),
 				'Shipping and delivery'     => f11_page_link( 'shipping-and-delivery' ),
 				'Returns and replacements'  => f11_page_link( 'returns-and-replacements' ),
 				'Change or cancel an order' => f11_page_link( 'faq' ) . '#change',
@@ -149,12 +150,23 @@ function f11_brand_email() {
 	return apply_filters( 'f11_brand_email', 'hello@wallmotto.com' );
 }
 
+/**
+ * Cara bayar yang BENAR-BENAR diterima kedai. Buat masa ini PayPal sahaja (keputusan pemilik 13 Dis 2026);
+ * logo kad dan Apple Pay hanya ditambah di sini bila cara itu sudah disambung dan diuji.
+ */
+function f11_pay_methods() {
+	return apply_filters( 'f11_pay_methods', array( 'paypal' => 'PayPal' ) );
+}
+function f11_pay_line() {
+	return 'Pay securely with ' . implode( ' or ', f11_pay_methods() ) . '.';
+}
+
 /** Empat baris jaminan (laman utama, senarai, troli). */
 function f11_trust_rows() {
 	return array(
 		array( 'truck', 'Printed in the USA', 'Made to order and shipped rolled in a protective tube.' ),
 		array( 'shield', 'Free replacement if your poster arrives damaged', 'Send us a photo within 30 days and we print it again.' ),
-		array( 'lock', 'Secure checkout', 'Pay by card, PayPal or Apple Pay.' ),
+		array( 'lock', 'Secure checkout', f11_pay_line() ),
 		array( 'mail', 'Need help?', 'Email ' . f11_brand_email() . ' or use the contact form.' ),
 	);
 }
@@ -198,7 +210,7 @@ function f11_sizechart( $w_px, $on = '', $sofa = true, $labels = true ) {
 				$tx = 0.6;
 				$an = 'start';
 			}
-			$out .= sprintf( '<text class="f11-sc__t%s" data-size="%s" x="%.1f" y="%.1f" text-anchor="%s">%s</text>', $sel, esc_attr( $k ), $tx, $base - $ph - 6, $an, esc_html( $z['label'] ) );
+			$out .= sprintf( '<text class="f11-sc__t%s" data-size="%s" x="%.1f" y="%.1f" text-anchor="%s">%s</text>', $sel, esc_attr( $k ), $tx, 'ends' === $labels ? $top - 6 : $base - $ph - 6, $an, esc_html( $z['label'] ) ); // 'ends': kedua-dua label sebaris di atas, supaya label kotak kecil tidak bertindih kotak sebelah
 		}
 		$x += $pw + $gap * $s;
 	}

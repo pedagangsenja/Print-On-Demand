@@ -33,7 +33,7 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-btn--ghost:hover{background:var(--f11-band);color:var(--f11-ink);border-color:var(--f11-ink)}
 .f11-btn--full,.f11-btn--full:hover,.f11-btn--full:focus{width:100%;padding:0}
 .f11-btn--sm,.f11-btn--sm:hover,.f11-btn--sm:focus{height:42px;font-size:15px}
-.f11-btn.is-wait,.f11-btn.is-wait:hover,.f11-btn.is-wait:focus{background:var(--f11-band);border-color:var(--f11-line);color:var(--f11-sub)}
+.f11-btn.is-wait,.f11-btn.is-wait:hover,.f11-btn.is-wait:focus{background:#fff;border:1.5px solid var(--f11-buy);color:var(--f11-buy)}
 .f11-btn.is-busy{opacity:.75;pointer-events:none}
 .f11-btn.is-done::before{content:"";width:7px;height:13px;margin:-3px 4px 0 0;border:solid currentColor;border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}
 
@@ -53,7 +53,7 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-search{display:none;order:5;flex:0 0 calc(100% - 20px);height:44px;margin:4px 10px 12px;border:1px solid var(--f11-field);border-radius:var(--f11-r);overflow:hidden;box-sizing:border-box}
 .f11-head.is-open .f11-search,.f11-head.is-search .f11-search{display:flex}
 .f11-head.is-open .f11-head__stoggle{display:none}
-.f11-search input[type=search],.f11-search input[type=search]:focus{flex:1;min-width:0;height:100%;margin:0;padding:0 14px;border:0;border-radius:0;background:#fff;box-shadow:none;font:400 15px var(--f11-fb);color:var(--f11-ink);-webkit-appearance:none;appearance:none}
+.f11-search input[type=search],.f11-search input[type=search]:focus{flex:1;min-width:0;height:100%;margin:0;padding:0 14px;border:0;border-radius:0;background:#fff;box-shadow:none;font:400 16px var(--f11-fb);color:var(--f11-ink);-webkit-appearance:none;appearance:none}
 .f11-search input[type=search]:focus-visible{outline:2px solid var(--f11-ink);outline-offset:-2px}
 .f11-search input::placeholder{color:var(--f11-sub);opacity:1}
 .f11-search button,.f11-search button:hover,.f11-search button:focus{display:flex;align-items:center;justify-content:center;width:46px;height:100%;padding:0;border:0;border-left:1px solid var(--f11-line);border-radius:0;background:#fff;box-shadow:none;color:var(--f11-ink);cursor:pointer}
@@ -113,6 +113,13 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-foot__h{margin-bottom:10px;font-size:15px;font-weight:600}
 .f11-foot__col a,.f11-foot__col a:hover{display:block;margin-bottom:10px;font-size:14.5px;color:var(--f11-sub)}
 .f11-foot__col a:hover{color:var(--f11-ink)}
+.f11-foot__ck,.f11-foot__ck:hover,.f11-foot__ck:focus{display:inline;margin:0;padding:0;border:0;background:none;box-shadow:none;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.f11-ck{position:fixed;z-index:70;left:12px;right:12px;bottom:12px;max-width:420px;padding:18px;border:1px solid var(--f11-line);border-radius:var(--f11-r);background:#fff;box-shadow:0 10px 30px rgba(23,32,28,.18);font-family:var(--f11-fb);color:var(--f11-ink)}
+.f11-ck[hidden]{display:none}
+.f11-ck__h{margin:0;font:600 18px/1.3 var(--f11-fh)}
+.f11-ck__p{margin:8px 0 0;font-size:14.5px;line-height:1.5}
+.f11-ck__s{margin:8px 0 0;font-size:14px;color:var(--f11-sub)}
+.f11-ck__b{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .f11-foot__bar{display:flex;flex-direction:column-reverse;gap:12px;margin-top:22px;padding:18px 0 28px;border-top:1px solid var(--f11-line);font-size:13px;line-height:1.6;color:var(--f11-sub)}
 .f11-pay{display:flex;flex-wrap:wrap;gap:6px}
 .f11-pay__b{display:inline-flex;align-items:center;justify-content:center;width:42px;height:28px;padding:4px;border:1px solid var(--f11-line);border-radius:4px;background:#fff;box-sizing:border-box}
@@ -256,6 +263,18 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-sticky .f11-btn,.f11-sticky .f11-btn:hover,.f11-sticky .f11-btn:focus{flex-shrink:0;height:46px;padding:0 22px;white-space:nowrap}
 .f11-plain{padding-block:32px}
 
+/* Telefon: harga dan pilihan format masuk skrin pertama (Audit Web 2). Slaid 80% lebar, slaid seterusnya mengintai = tanda boleh leret. */
+@media (max-width:599.98px){
+.f11-gal__track{gap:4px}
+.f11-gal__slide{flex:0 0 80%}
+.f11-gal__th,.f11-gal__th:hover,.f11-gal__th:focus{width:44px;height:44px}
+.f11-gal__pin,.f11-gal__pin:hover,.f11-gal__pin:focus{display:inline-flex;position:absolute;top:10px;left:10px;height:36px;padding:0 12px;gap:6px;font-size:14px;background:rgba(255,255,255,.95)}
+.f11-gal__pin-x{display:none}
+.f11-buy__pin,.f11-buy__pin:hover,.f11-buy__pin:focus{display:none}
+.f11-buy__kind{display:none}
+.f11-pdp__box .f11-price{margin-top:8px}
+}
+
 @media (min-width:600px) and (max-width:1023.98px){
 .f11-gal__slide{aspect-ratio:16/10}
 .f11-grid{grid-template-columns:repeat(3,1fr)}
@@ -363,7 +382,7 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-list__fbtn,.f11-list__fbtn:hover,.f11-list__fbtn:focus{flex:0 0 auto;height:46px;padding:0 18px}
 .f11-sort{position:relative;display:flex;align-items:center;flex:1 1 auto;min-width:0;height:46px;margin:0;border:1px solid var(--f11-ink);border-radius:var(--f11-r);background:#fff}
 .f11-sort__l{padding-left:14px;font-size:15px;color:var(--f11-sub);white-space:nowrap}
-.f11-sort select{flex:1;min-width:0;height:100%;margin:0;padding:0 34px 0 6px;border:0;border-radius:var(--f11-r);background:none;box-shadow:none;font:600 15px/1 var(--f11-fb);color:var(--f11-ink);-webkit-appearance:none;appearance:none;cursor:pointer}
+.f11-sort select{flex:1;min-width:0;height:100%;margin:0;padding:0 34px 0 6px;border:0;border-radius:var(--f11-r);background:none;box-shadow:none;font:600 16px/1 var(--f11-fb);color:var(--f11-ink);-webkit-appearance:none;appearance:none;cursor:pointer}
 .f11-sort>.f11-ic{position:absolute;right:12px;top:50%;margin-top:-8px;pointer-events:none}
 .f11 .f11-list__note{max-width:62ch;margin:0 0 14px;font-size:15px;color:var(--f11-sub)}
 .f11-pills{display:flex;gap:8px;margin:0 calc(var(--f11-pad) * -1) 20px;padding:0 var(--f11-pad);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}

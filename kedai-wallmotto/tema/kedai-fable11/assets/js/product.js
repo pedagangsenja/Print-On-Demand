@@ -63,7 +63,7 @@
 			noteEl.hidden = false;
 		} else { noteEl.hidden = true; }
 		var p, s;
-		if (!f) { p = 'From ' + money(minFrom()); s = 'Choose a format to see your price'; }
+		if (!f) { p = 'From ' + money(minFrom()); s = 'Choose a format below'; }
 		else if (f === 'digital' && v) { p = money(v.price); s = 'Digital download, 5 files'; }
 		else if (v) { p = money(v.price); s = (f === 'unframed' ? 'Unframed print, ' : 'Framed print, ') + sz.label + ' in' + (f === 'framed' ? ', ' + st.c + ' frame' : ''); }
 		else { p = 'From ' + money(D.from[f]); s = 'Choose a size'; }
@@ -183,14 +183,16 @@
 
 	/* Galeri: leret (scroll-snap) atau tekan gambar kecil. */
 	var track = q('[data-f11-track]'), ths = qa('[data-f11-slide]'), raf = 0;
+	/* Lebar satu langkah = jarak antara dua slaid (telefon: slaid 80% + sela, desktop: 100%). Slaid terakhir tidak boleh sampai ke kiri, jadi kedudukan hujung = slaid terakhir. */
+	function step() { var c = track.children; return c.length > 1 ? (c[1].offsetLeft - c[0].offsetLeft) || track.clientWidth : track.clientWidth; }
 	if (track) {
 		ths.forEach(function (t) {
-			t.addEventListener('click', function () { track.scrollTo({ left: +t.getAttribute('data-f11-slide') * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); });
+			t.addEventListener('click', function () { track.scrollTo({ left: +t.getAttribute('data-f11-slide') * step(), behavior: reduce ? 'auto' : 'smooth' }); });
 		});
 		track.addEventListener('scroll', function () {
 			cancelAnimationFrame(raf);
 			raf = requestAnimationFrame(function () {
-				var i = Math.round(track.scrollLeft / track.clientWidth);
+				var i = Math.round(track.scrollLeft / step()); if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) { i = track.children.length - 1; }
 				ths.forEach(function (t) { var on = +t.getAttribute('data-f11-slide') === i, p = t.parentNode; t.classList.toggle('is-on', on); if (on && p.scrollWidth > p.clientWidth) { p.scrollLeft = t.offsetLeft - (p.clientWidth - t.offsetWidth) / 2; } });
 			});
 		}, { passive: true });

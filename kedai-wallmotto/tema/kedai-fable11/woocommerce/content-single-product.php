@@ -84,7 +84,7 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 						<div class="f11-gal__slide f11-gal__slide--chart"><?php echo f11_sizechart( 330, '', true, true ); ?></div>
 						<?php endif; ?>
 					</div>
-					<a class="f11-btn f11-btn--ghost f11-gal__pin" href="<?php echo esc_url( f11_pin_url( $product ) ); ?>" target="_blank" rel="noopener"><?php echo f11_icon( 'save', 17, '1.8' ); ?>Save to Pinterest</a>
+					<a class="f11-btn f11-btn--ghost f11-gal__pin" aria-label="Save to Pinterest" href="<?php echo esc_url( f11_pin_url( $product ) ); ?>" target="_blank" rel="noopener"><?php echo f11_icon( 'save', 17, '1.8' ); ?><span>Save<span class="f11-gal__pin-x"> to Pinterest</span></span></a>
 				</div>
 			</div>
 			<p class="f11-gal__note f11-gal__note--d">Photos are for illustration. The frame is not included and print colors can vary slightly. See exact sizes in the <a class="f11-link" href="#f11-space">size guide</a>.</p>

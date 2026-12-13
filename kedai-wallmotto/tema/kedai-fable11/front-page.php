@@ -32,7 +32,7 @@ if ( isset( $f11_last[1] ) ) {
 $f11_see = '<a class="f11-tile f11-tile--band f11-tile--see" href="' . esc_url( $f11_shop ) . '"><span class="f11-tile__h">See all designs</span><span class="f11-tile__go">' . f11_icon( 'chev', 18, '2' ) . '</span></a>';
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 ?>
-<main id="main" class="f11 f11-home">
+<div id="main" class="f11 f11-home">
 	<section class="f11-con f11-hero">
 		<div class="f11-hero__img"><?php echo $f11_hero ? wp_get_attachment_image( $f11_hero, 'full', false, array( 'loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async', 'sizes' => '(min-width: 1024px) 700px, 100vw' ) ) : ''; ?></div>
 		<div class="f11-hero__tx">
@@ -113,6 +113,6 @@ $f11_see = '<a class="f11-tile f11-tile--band f11-tile--see" href="' . esc_url( 
 	</section>
 
 	<?php echo f11_trust_strip(); ?>
-</main>
+</div>
 <?php
 get_footer();

@@ -5,10 +5,10 @@
 defined( 'ABSPATH' ) || exit;
 
 get_header( 'shop' );
-echo '<main id="main">';
+echo '<div id="main">'; // satu <main> sahaja: Kadence sudah membuka <main id="inner-wrap">
 while ( have_posts() ) {
 	the_post();
 	wc_get_template_part( 'content', 'single-product' );
 }
-echo '</main>';
+echo '</div>';
 get_footer( 'shop' );

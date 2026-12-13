@@ -143,3 +143,31 @@
 		});
 	}
 })();
+/* Tetapan kuki: pilihan disimpan dalam pelayar; alat ukuran hanya boleh dimuat bila window.f11consent() === 'yes'.
+   Isyarat Global Privacy Control dikira sebagai "tidak". Tiada alat ukuran dipasang lagi dalam tema ini. */
+(function () {
+	'use strict';
+	var d = document, KEY = 'f11consent', box = d.getElementById('f11-ck');
+	function get() {
+		if (navigator.globalPrivacyControl) { return 'no'; }
+		try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; }
+	}
+	window.f11consent = get;
+	if (!box) { return; }
+	var state = box.querySelector('[data-f11-ck-state]'), opener = null;
+	function paint() {
+		var v = get();
+		state.textContent = navigator.globalPrivacyControl ? 'Your browser sends a Global Privacy Control signal, so measurement stays off.' : (v === 'yes' ? 'Current choice: measurement allowed.' : (v === 'no' ? 'Current choice: measurement off.' : 'Current choice: measurement off until you allow it.'));
+	}
+	function close() { box.hidden = true; if (opener) { opener.focus(); } }
+	d.addEventListener('click', function (e) {
+		var o = e.target.closest('[data-f11-cookie]'), b = e.target.closest('[data-f11-ck]');
+		if (o) { opener = o; paint(); box.hidden = false; box.querySelector('button').focus(); return; }
+		if (b) {
+			try { localStorage.setItem(KEY, b.getAttribute('data-f11-ck')); } catch (er) {}
+			d.dispatchEvent(new CustomEvent('f11:consent', { detail: get() }));
+			close();
+		}
+	});
+	d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { close(); } });
+})();

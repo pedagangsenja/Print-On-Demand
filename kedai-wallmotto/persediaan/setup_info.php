@@ -10,6 +10,7 @@ wp_set_current_user( 1 );
 $pages = array(
 	'about'                    => 'Our studio',
 	'contact'                  => 'Contact us',
+	'track-order'              => 'Track your order',
 	'shipping-and-delivery'    => 'Shipping and delivery',
 	'returns-and-replacements' => 'Returns and replacements',
 	'faq'                      => 'Frequently asked questions',

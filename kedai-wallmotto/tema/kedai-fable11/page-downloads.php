@@ -20,7 +20,7 @@ get_header();
 ?>
 <div class="f11 f11-doc f11-doc--narrow">
 	<div class="f11-con f11-doc__in">
-		<main class="f11-doc__main" id="main">
+		<div class="f11-doc__main" id="main">
 			<?php if ( $f11_dl ) : ?>
 			<h1 class="f11-doc__h">Your downloads</h1>
 			<p class="f11-doc__lead">Order #<?php echo esc_html( $f11_order->get_order_number() ); ?>. Pick the file that matches your frame. On a phone, download single files. The ZIP is easier on a computer.</p>
@@ -42,7 +42,7 @@ get_header();
 			<p class="f11-doc__lead">Use the “Open your downloads page” button in your order email again. If the email is gone, write to <?php echo esc_html( $f11_mail ); ?> with the email address you ordered with and we will send the links again.</p>
 			<p><a class="f11-btn f11-btn--dark" href="<?php echo esc_url( f11_page_link( 'contact' ) ); ?>">Contact us</a></p>
 			<?php endif; ?>
-		</main>
+		</div>
 	</div>
 </div>
 <?php

@@ -10,7 +10,7 @@ $f11_picks = function_exists( 'wc_get_products' ) ? wc_get_products( array( 'fea
 ?>
 <div class="f11 f11-doc f11-nf">
 	<div class="f11-con">
-		<main class="f11-nf__top" id="main">
+		<div class="f11-nf__top" id="main">
 			<h1 class="f11-doc__h">We can’t find that page</h1>
 			<p class="f11-doc__lead">The link may be old, or the address may have a typo. Search for a poster, or start from one of these.</p>
 			<form role="search" method="get" class="f11-nf__search" action="<?php echo esc_url( home_url( '/' ) ); ?>">
@@ -24,7 +24,7 @@ $f11_picks = function_exists( 'wc_get_products' ) ? wc_get_products( array( 'fea
 				<a class="f11-link" href="<?php echo esc_url( f11_page_link( 'faq' ) ); ?>">FAQ</a>
 				<a class="f11-link" href="<?php echo esc_url( f11_page_link( 'contact' ) ); ?>">Contact us</a>
 			</p>
-		</main>
+		</div>
 		<?php if ( $f11_picks ) : ?>
 		<section class="f11-nf__picks" aria-labelledby="f11-nf-h">
 			<h2 class="f11-h2" id="f11-nf-h">Our picks</h2>

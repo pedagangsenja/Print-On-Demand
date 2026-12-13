@@ -23,7 +23,7 @@ $f11_lead = has_excerpt() ? do_shortcode( get_post_field( 'post_excerpt', get_th
 		<nav class="f11-crumb" aria-label="Breadcrumb"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a> / <span><?php the_title(); ?></span></nav>
 		<div class="f11-doc__cols">
 			<?php echo $f11_help ? f11_help_nav( 'f11-doc__nav f11-doc__nav--side' ) : ''; ?>
-			<main class="f11-doc__main" id="main">
+			<div class="f11-doc__main" id="main">
 				<h1 class="f11-doc__h"><?php the_title(); ?></h1>
 				<?php if ( $f11_lead ) : ?>
 				<p class="f11-doc__lead"><?php echo wp_kses_post( $f11_lead ); ?></p>
@@ -41,7 +41,7 @@ $f11_lead = has_excerpt() ? do_shortcode( get_post_field( 'post_excerpt', get_th
 					</div>
 				</aside>
 				<?php endif; ?>
-			</main>
+			</div>
 		</div>
 	</div>
 </div>

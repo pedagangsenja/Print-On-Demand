@@ -31,7 +31,7 @@ if ( $f11_blank ) {
 }
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 ?>
-<main id="main" class="f11 f11-list">
+<div id="main" class="f11 f11-list">
 	<div class="f11-con">
 		<nav class="f11-crumb" aria-label="Breadcrumb"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a> / <span><?php echo esc_html( $f11_title ); ?></span></nav>
 		<div class="f11-list__head">
@@ -104,6 +104,6 @@ if ( $f11_blank ) {
 		<?php endif; ?>
 	</div>
 	<?php echo f11_trust_strip(); ?>
-</main>
+</div>
 <?php
 get_footer( 'shop' );
