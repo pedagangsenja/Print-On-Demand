@@ -56,7 +56,9 @@ for f,judul,body in [
     h=ganti_utama(tpl,inner)
     h=h.replace('<a href="index.html">Home</a> / <span>Our studio</span>','<a href="index.html">Home</a> / <span>'+judul+'</span>',1)
     h=re.sub(r'<title>.*?</title>',f'<title>{judul} (gambar) &#8211; Wallmotto</title>',h,count=1,flags=re.S)
-    assert 'statik-shot' in h and 'Our studio</h1>' not in h and f'<span>{judul}</span>' in h, f+': isi halaman bukan gambar troli/checkout'
+    assert h.count(' aria-current="page">Our studio<')==1, f+': tanda halaman semasa templat About tidak dijumpai'
+    h=h.replace(' aria-current="page">Our studio<','>Our studio<')  # troli/checkout bukan halaman About: tiada item menu sisi yang semasa
+    assert 'statik-shot' in h and 'Our studio</h1>' not in h and 'aria-current="page">Our studio' not in h and f'<span>{judul}</span>' in h, f+': isi halaman bukan gambar troli/checkout'
     src[f]=h
 for f,h in src.items(): open(f,'w').write(proses(h,f))
 # buang aset yang tidak dirujuk

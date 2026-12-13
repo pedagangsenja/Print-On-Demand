@@ -64,4 +64,4 @@ Lulus Azim 13 Dis 8:52 AM (A38). Telefon dahulu.
 - 6 Produk telefon: slaid galeri `clamp(220px,40svh,80%)` (skrin <= 620 px tinggi: 37svh), cip Format 52 px. Butang beli 390×664: 583-637 px; 375×600: 540-594 px.
 - 7 Penapis: `site.js` ambil halaman di latar dan ganti senarai + pilihan (panel kekal terbuka, URL dikemas `replaceState`), butang "Show N designs". Tanpa JS pautan biasa masih berfungsi.
 - 8 "Adding…" + gelang berpusing pada butang sibuk. 9 butang kuantiti troli 44×44 px. 10 placeholder "Search by word or theme", jalur kategori pudar di hujung kanan. 11 menu telefon bermula "All posters". 12 laci troli desktop setinggi isi. Dialog zum pudar masuk 180 ms.
-
+- v0.8.2 (uji semula Test Drive, lulus pemilik 13 Dis 12:42 PM): skrin < 360 px label "Sort by" disorok daripada mata supaya pilihan tidak terpotong (320 px: perlu 71, ruang 131); `statik.py` buang `aria-current` "Our studio" dalam cart.html/checkout.html dan `uji.js` menyemaknya. Tidak dibaiki (dibiarkan): butang − / + troli 2 px tak sejajar dengan Remove.

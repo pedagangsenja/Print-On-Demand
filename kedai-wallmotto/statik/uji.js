@@ -11,8 +11,8 @@ for (const [nm,opt] of [['telefon',{...devices['iPhone 13']}],['desktop',{viewpo
   // pautan: tiada alamat akar (/contact/), setiap sasaran .html wujud; troli/checkout mesti papar gambar sendiri (regresi v0.8.0)
   const lk=await p.evaluate(()=>[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')));
   const mati=lk.filter(h=>/^\/(?!\/)/.test(h)||(/^[^:#?]+\.html/.test(h)&&!pages.includes(h.split('#')[0].split('?')[0]))).filter(h=>true);
-  let isi='';if(f==='cart.html'||f==='checkout.html'){const k=await p.evaluate(()=>({h1:(document.querySelector('#main h1')||{}).innerText||'',img:[...document.querySelectorAll('.statik-shot img')].filter(i=>i.naturalWidth>300).length}));
-   if(k.h1!==(f==='cart.html'?'Your cart':'Checkout')||k.img<1)isi=' ISI SALAH '+JSON.stringify(k);}
+  let isi='';if(f==='cart.html'||f==='checkout.html'){const k=await p.evaluate(()=>({h1:(document.querySelector('#main h1')||{}).innerText||'',img:[...document.querySelectorAll('.statik-shot img')].filter(i=>i.naturalWidth>300).length,semasa:[...document.querySelectorAll('.f11-doc__nav [aria-current]')].map(a=>a.textContent)}));
+   if(k.h1!==(f==='cart.html'?'Your cart':'Checkout')||k.img<1||k.semasa.length)isi=' ISI SALAH '+JSON.stringify(k);}
   const line=`${nm} ${f} load ${tl}ms ov ${r.ov} bar ${r.bar} broken ${r.broken.length} errs ${errs.length} pautan mati ${mati.length}${isi}`;console.log(line);
   if(r.ov>0||r.broken.length||errs.length||!r.bar||mati.length||isi)bad.push(line+' '+JSON.stringify([r.broken.slice(0,3),errs.slice(0,3),mati.slice(0,5)]));}
  // ujian sekatan troli

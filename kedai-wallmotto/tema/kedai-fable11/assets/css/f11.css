@@ -395,6 +395,8 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-sort__l{padding-left:14px;font-size:15px;color:var(--f11-sub);white-space:nowrap}
 .f11-sort select{flex:1;min-width:0;height:100%;margin:0;padding:0 34px 0 6px;border:0;border-radius:var(--f11-r);background:none;box-shadow:none;font:600 16px/1 var(--f11-fb);color:var(--f11-ink);-webkit-appearance:none;appearance:none;cursor:pointer}
 .f11-sort>.f11-ic{position:absolute;right:12px;top:50%;margin-top:-8px;pointer-events:none}
+/* Skrin sangat sempit (320 px): label "Sort by" disorok daripada mata (kekal untuk pembaca skrin) supaya pilihan tidak terpotong (uji semula Test Drive 13 Dis) */
+@media (max-width:359.98px){.f11-sort__l{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.f11-sort select{padding-left:14px}.f11-list__fbtn,.f11-list__fbtn:hover,.f11-list__fbtn:focus{padding:0 14px}}
 .f11 .f11-list__note{max-width:62ch;margin:0 0 14px;font-size:15px;color:var(--f11-sub)}
 .f11-pills{display:flex;gap:8px;margin:0 calc(var(--f11-pad) * -1) 20px;padding:0 var(--f11-pad);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .f11-pills::-webkit-scrollbar{display:none}
