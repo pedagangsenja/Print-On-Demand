@@ -132,6 +132,7 @@
 	function doAdd(id, b, label, done) {
 		if (busy) { return; }
 		busy = true; b.classList.add('is-busy'); b.setAttribute('aria-busy', 'true'); say('', false);
+		label.textContent = 'Adding\u2026'; /* tanda sedang tambah: tulisan + gelang berpusing (Test Drive 13 Dis, dapatan 8) */
 		addItem(id).then(function (cart) {
 			label.textContent = 'Added'; b.classList.add('is-done'); say('Added to your cart.', false); warm();
 			if (window.f11 && window.f11.showCart) { setTimeout(function () { window.f11.showCart(cart); }, reduce ? 0 : 350); }

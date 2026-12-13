@@ -88,10 +88,10 @@ body.f11-own .wc-block-cart .wc-block-components-product-metadata{margin:3px 0 0
 body.f11-own .wc-block-components-product-details{margin:0;padding:0;list-style:none}
 body.f11-own .wc-block-components-product-details__name{display:none}
 body.f11-own .wc-block-cart table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__quantity{display:flex;align-items:center;gap:16px;margin:12px 0 0;padding:0}
-body.f11-own .wc-block-cart .wc-block-components-quantity-selector{width:100px;min-width:0;height:40px;margin:0;border:1px solid var(--f11-field);border-radius:var(--f11-r);background:#fff}
+body.f11-own .wc-block-cart .wc-block-components-quantity-selector{width:134px;min-width:0;height:46px;margin:0;border:1px solid var(--f11-field);border-radius:var(--f11-r);background:#fff}
 body.f11-own .wc-block-cart .wc-block-components-quantity-selector::after{display:none}
 body.f11-own .wc-block-cart .wc-block-components-quantity-selector .wc-block-components-quantity-selector__input{min-width:0;padding:0;font:600 15px/1 var(--f11-fb);color:var(--f11-ink);background:none}
-body.f11-own .wc-block-cart .wc-block-components-quantity-selector .wc-block-components-quantity-selector__button{min-width:34px;font-size:17px;color:var(--f11-ink);opacity:1;background:none}
+body.f11-own .wc-block-cart .wc-block-components-quantity-selector .wc-block-components-quantity-selector__button{min-width:44px;min-height:44px;font-size:18px;color:var(--f11-ink);opacity:1;background:none}
 body.f11-own .wc-block-cart table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__remove-link{display:inline-flex;align-items:center;min-height:40px;margin:0;padding:0;border:0;background:none;color:var(--f11-ink);font:600 14.5px/1 var(--f11-fb);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 body.f11-own .wc-block-cart .wc-block-cart-item__remove-link svg{display:none}
 body.f11-own .wc-block-cart .wc-block-cart-item__remove-link::after{content:"Remove"}
@@ -128,13 +128,18 @@ body.f11-own .wc-block-components-address-form{display:flex;flex-wrap:wrap;gap:0
 body.f11-own .wc-block-components-address-form>*{flex:1 1 100%;min-width:0}
 body.f11-own .wc-block-components-address-form .wc-block-components-address-form__first_name,body.f11-own .wc-block-components-address-form .wc-block-components-address-form__last_name{flex:1 1 calc(50% - 6px)}
 body.f11-own .wc-block-components-address-form .wc-block-components-address-form__city{flex:1 1 100%}
-body.f11-own .wc-block-components-address-form .wc-block-components-address-form__state,body.f11-own .wc-block-components-address-form .wc-block-components-address-form__postcode{flex:1 1 calc(50% - 6px)}
+/* Telefon: State dan Postcode selebar penuh supaya nama negeri panjang tidak terpotong (Test Drive 13 Dis, dapatan 4) */
+body.f11-own .wc-block-components-address-form .wc-block-components-address-form__state,body.f11-own .wc-block-components-address-form .wc-block-components-address-form__postcode{flex:1 1 100%}
+/* Medan pertama borang tidak boleh hilang jarak atas: WooCommerce buang margin :first-of-type, lalu First name naik 14 px bila negara bukan medan pertama (dapatan 3) */
+body.f11-own .wc-block-components-address-form.wc-block-components-address-form .wc-block-components-text-input.wc-block-components-text-input.wc-block-components-text-input{margin-top:14px}
 body.f11-own .wc-block-components-text-input,body.f11-own .wc-blocks-components-select .wc-blocks-components-select__container{position:relative;display:flex;flex-direction:column;height:auto;margin:14px 0 0;border:0;background:none}
 body.f11-own .wc-block-components-text-input label,body.f11-own .wc-blocks-components-select .wc-blocks-components-select__label{position:static;order:1;max-width:none;margin:0 0 6px;padding:0;transform:none;font:600 14px/1.3 var(--f11-fb);letter-spacing:0;color:var(--f11-ink);white-space:normal;overflow:visible;pointer-events:auto}
 body.f11-own .wc-block-components-form .wc-block-components-text-input.is-active label,body.f11-own .wc-block-components-form .wc-block-components-text-input input:focus+label,body.f11-own .wc-block-components-form .wc-block-components-text-input input:-webkit-autofill+label,body.f11-own .wc-block-components-form .wc-block-components-text-input label{position:static;transform:none;font:600 14px/1.3 var(--f11-fb);letter-spacing:0;color:var(--f11-ink)}
 body.f11-own .wc-block-components-text-input input,body.f11-own .wc-blocks-components-select .wc-blocks-components-select__select{order:2;width:100%;height:50px;min-height:50px;margin:0;padding:0 14px;border:1px solid var(--f11-field);border-radius:var(--f11-r);background:#fff;font:400 16px/1.2 var(--f11-fb);color:var(--f11-ink);box-shadow:none;-webkit-appearance:none;appearance:none}
 body.f11-own .wc-block-components-form .wc-block-components-text-input.is-active input,body.f11-own .wc-block-components-form .wc-block-components-text-input input:focus,body.f11-own .wc-block-components-form .wc-block-components-text-input input:-webkit-autofill,body.f11-own .wc-blocks-components-select .wc-blocks-components-select__container .wc-blocks-components-select__select{padding:0 14px}
 body.f11-own .wc-blocks-components-select .wc-blocks-components-select__container .wc-blocks-components-select__select{padding-right:38px}
+/* WooCommerce menambah padding atas 24 px bila medan berisi sedang difokus (label terapung); label kita di atas, jadi teks tidak boleh turun (dapatan 5) */
+body.f11-own .wc-block-components-form .wc-block-components-text-input.is-active input:focus-within,body.f11-own .wc-block-components-form .wc-block-components-text-input input:-webkit-autofill:focus-within,body.f11-own .wc-block-components-text-input.is-active input:focus-within{padding:0 14px}
 body.f11-own .wc-block-components-text-input input:focus,body.f11-own .wc-blocks-components-select .wc-blocks-components-select__select:focus{border-color:var(--f11-ink);outline:2px solid var(--f11-ink);outline-offset:-1px;box-shadow:none}
 body.f11-own .wc-block-components-text-input.has-error input,body.f11-own .wc-blocks-components-select.has-error .wc-blocks-components-select__select{border-color:var(--f11-err)}
 body.f11-own .wc-block-components-text-input.has-error label{color:var(--f11-ink)}
@@ -226,8 +231,9 @@ body.f11-own .wc-block-cart .wc-block-components-product-name{font-size:17px}
 body.f11-own .wc-block-checkout__sidebar .wc-block-components-checkout-order-summary__title{margin:0 0 6px;padding:0;border:0;background:none}
 body.f11-own .wc-block-checkout__sidebar .wc-block-components-checkout-order-summary__title .wc-block-components-checkout-order-summary__title-text{font:600 22px/1.15 var(--f11-fh);letter-spacing:-.012em}
 body.f11-own .wc-block-components-order-summary-item__quantity{box-shadow:0 0 0 2px var(--f11-band)}
-body.f11-own .wc-block-components-address-form .wc-block-components-address-form__city{flex:1 1 calc(40% - 8px)}
-body.f11-own .wc-block-components-address-form .wc-block-components-address-form__state,body.f11-own .wc-block-components-address-form .wc-block-components-address-form__postcode{flex:1 1 calc(30% - 8px)}
+body.f11-own .wc-block-components-address-form .wc-block-components-address-form__city{flex:1 1 100%}
+body.f11-own .wc-block-components-address-form .wc-block-components-address-form__state{flex:1 1 calc(60% - 6px)}
+body.f11-own .wc-block-components-address-form .wc-block-components-address-form__postcode{flex:1 1 calc(40% - 6px)}
 .f11-cartpage__end{padding-bottom:64px}
 .f11-checkoutpage__end{padding-bottom:64px}
 .f11-checkoutpage__end .f11-assure{max-width:688px;padding-top:20px;border-top:0}

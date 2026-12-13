@@ -30,6 +30,16 @@ def proses(h, f):
     return h
 pages=[f for f in glob.glob('*.html') if f not in ('cart.html','checkout.html')]
 src={f:open(f).read() for f in pages}
+def ganti_utama(h, inner):
+    """Ganti <div class="f11-doc__main" id="main">...</div> (div seimbang). Gagal kuat jika tiada: sejak v0.8.0 blok ini <div>, bukan <main>."""
+    a='<div class="f11-doc__main" id="main">'; i=h.find(a)
+    assert i>=0 and h.count(a)==1, 'blok utama templat about.html tidak dijumpai'
+    d=0
+    for m in re.finditer(r'<(/?)div\b',h[i:]):
+        d+=-1 if m.group(1) else 1
+        if d==0:
+            j=i+h[i:].find('>',m.start())+1; return h[:i]+inner+h[j:]
+    raise AssertionError('div utama tidak ditutup')
 # troli + checkout dari templat about.html
 tpl=src['about.html']
 def gambar(n, judul, ket):
@@ -39,13 +49,14 @@ def gambar(n, judul, ket):
 for f,judul,body in [
   ('cart.html','Your cart', gambar('laci','Drawer after Add to cart','1. Selepas tekan Add to cart: laci troli muncul.')+gambar('troli','Cart page','2. Halaman troli (contoh: 1 cetakan + 1 digital, jumlah $34.37).')),
   ('checkout.html','Checkout', gambar('checkout','Checkout page','Halaman checkout (Test payment sahaja dalam demo).'))]:
-    inner=(f'<main class="f11-doc__main" id="main"><div class="statik-page"><h1>{judul}</h1>'
+    inner=(f'<div class="f11-doc__main" id="main"><div class="statik-page"><h1>{judul}</h1>'
            '<p class="statik-note"><strong>Ini gambar sahaja.</strong> Troli dan checkout tidak berfungsi dalam versi statik. '
-           'Gambar ini diambil dari demo WordPress yang sama (v0.6.1), telefon dan desktop. Untuk cuba beli, guna demo Playground.</p>'
-           + body + '<p><a href="shop.html">Kembali ke kedai</a></p></div></main>')
-    h=re.sub(r'<main class="f11-doc__main" id="main">.*?</main>',lambda m:inner,tpl,count=1,flags=re.S)
+           'Gambar ini diambil dari demo WordPress yang sama, telefon dan desktop. Untuk cuba beli, guna demo Playground.</p>'
+           + body + '<p><a href="shop.html">Kembali ke kedai</a></p></div></div>')
+    h=ganti_utama(tpl,inner)
     h=h.replace('<a href="index.html">Home</a> / <span>Our studio</span>','<a href="index.html">Home</a> / <span>'+judul+'</span>',1)
     h=re.sub(r'<title>.*?</title>',f'<title>{judul} (gambar) &#8211; Wallmotto</title>',h,count=1,flags=re.S)
+    assert 'statik-shot' in h and 'Our studio</h1>' not in h and f'<span>{judul}</span>' in h, f+': isi halaman bukan gambar troli/checkout'
     src[f]=h
 for f,h in src.items(): open(f,'w').write(proses(h,f))
 # buang aset yang tidak dirujuk

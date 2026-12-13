@@ -146,7 +146,7 @@ function f11_filter_panel() {
 		$clear = array_intersect_key( $args, array( 'orderby' => 1, 'show' => 1 ) );
 		$out  .= '<a class="f11-link f11-link--sm f11-filter__clear" href="' . f11_list_url( $clear ) . '">Clear filters</a>';
 	}
-	return $out . '</div><div class="f11-filter__foot"><button type="button" class="f11-btn f11-btn--dark f11-btn--full" data-f11-close>Show designs</button></div></div><div class="f11-filter__scrim" data-f11-close></div></div>';
+	return $out . '</div><div class="f11-filter__foot"><button type="button" class="f11-btn f11-btn--dark f11-btn--full" data-f11-close data-f11-fshow>Show designs</button></div></div><div class="f11-filter__scrim" data-f11-close></div></div>';
 }
 
 function f11_sort_form() {

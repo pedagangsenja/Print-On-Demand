@@ -75,3 +75,44 @@
 		}, false).then(done, done);
 	});
 })();
+
+/* Ketikan "Pay" yang hilang (Test Drive 13 Dis, dapatan 13). Bila kursor masih dalam kotak alamat, ketikan pada Pay
+   mengeluarkan fokus dari kotak itu, WooCommerce mengira semula jumlah dan mematikan butang seketika, lalu klik itu
+   jatuh pada bekas di belakang butang dan tiada apa berlaku. Di sini ketikan itu diingat: jika jari turun dan naik
+   di atas butang tetapi tiada klik sampai kepadanya, butang ditekan sekali sebaik sahaja ia hidup semula. */
+(function () {
+	'use strict';
+	var d = document, SEL = '.wc-block-components-checkout-place-order-button', arm = null, timer = 0;
+	function btn() { return d.querySelector(SEL); }
+	function inside(e, b) { var r = b.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }
+	function busy() {
+		try { var c = window.wp.data.select('wc/store/checkout'); return !!(c && c.isIdle && !c.isIdle()); } catch (x) { return false; }
+	}
+	function fire(tries) {
+		var b = btn();
+		if (!arm || !b) { arm = null; return; }
+		if (b.disabled || b.getAttribute('aria-disabled') === 'true') {
+			if (tries < 60) { timer = setTimeout(function () { fire(tries + 1); }, 100); } else { arm = null; }
+			return;
+		}
+		arm = null;
+		if (!busy()) { b.click(); }
+	}
+	d.addEventListener('pointerdown', function (e) {
+		var b = btn(); clearTimeout(timer); arm = null;
+		if (b && e.isPrimary !== false && inside(e, b) && !busy()) { arm = { x: e.clientX, y: e.clientY, t: Date.now(), up: false }; }
+	}, true);
+	d.addEventListener('pointerup', function (e) {
+		var b = btn();
+		if (!arm || !b) { return; }
+		if (Date.now() - arm.t > 800 || Math.abs(e.clientX - arm.x) > 10 || Math.abs(e.clientY - arm.y) > 10) { arm = null; return; }
+		arm.up = true;
+		/* klik sebenar tiba dalam beberapa ms; jika ia sampai ke butang, pendengar klik di bawah membatalkan ini */
+		timer = setTimeout(function () { fire(0); }, 350);
+	}, true);
+	d.addEventListener('pointercancel', function () { clearTimeout(timer); arm = null; }, true);
+	d.addEventListener('click', function (e) {
+		var b = e.target.closest && e.target.closest(SEL);
+		if (b && !b.disabled) { clearTimeout(timer); arm = null; }
+	}, true);
+})();

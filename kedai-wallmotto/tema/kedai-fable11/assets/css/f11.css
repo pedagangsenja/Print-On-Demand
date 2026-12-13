@@ -34,7 +34,9 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-btn--full,.f11-btn--full:hover,.f11-btn--full:focus{width:100%;padding:0}
 .f11-btn--sm,.f11-btn--sm:hover,.f11-btn--sm:focus{height:42px;font-size:15px}
 .f11-btn.is-wait,.f11-btn.is-wait:hover,.f11-btn.is-wait:focus{background:#fff;border:1.5px solid var(--f11-buy);color:var(--f11-buy)}
-.f11-btn.is-busy{opacity:.75;pointer-events:none}
+.f11-btn.is-busy{opacity:.88;pointer-events:none}
+.f11-btn.is-busy::before{content:"";flex:0 0 auto;width:16px;height:16px;margin-right:9px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:f11-spin .7s linear infinite}
+@keyframes f11-spin{to{transform:rotate(360deg)}}
 .f11-btn.is-done::before{content:"";width:7px;height:13px;margin:-3px 4px 0 0;border:solid currentColor;border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}
 
 /* Kepala */
@@ -60,7 +62,8 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-nav{display:none}
 .f11-head.is-open .f11-nav{display:block}
 .f11-nav .f11-con{padding-inline:0}
-.f11-nav__list{display:flex;gap:22px;margin:0;padding:0 var(--f11-pad);list-style:none;font-size:14.5px;font-weight:600;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+/* Jalur kategori telefon boleh dileret: hujung kanan pudar supaya nampak ada lagi (Test Drive 13 Dis, dapatan 10) */
+.f11-nav__list{display:flex;gap:22px;margin:0;padding:0 44px 0 var(--f11-pad);list-style:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);font-size:14.5px;font-weight:600;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .f11-nav__list::-webkit-scrollbar{display:none}
 .f11-nav__list li{margin:0;padding:0}
 .f11-nav__list a,.f11-nav__list a:hover{display:flex;align-items:center;height:42px;color:var(--f11-ink);border-bottom:2px solid transparent}
@@ -272,8 +275,15 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-gal__pin-x{display:none}
 .f11-buy__pin,.f11-buy__pin:hover,.f11-buy__pin:focus{display:none}
 .f11-buy__kind{display:none}
-.f11-pdp__box .f11-price{margin-top:8px}
+.f11-pdp__box .f11-price{margin-top:6px}
+/* Butang beli mesti nampak dalam skrin pertama (Test Drive 13 Dis, dapatan 6): gambar dihadkan 40% tinggi skrin, jarak dirapatkan */
+.f11-pdp__box{padding-top:12px}
+.f11-pdp__box [data-f11-format] .f11-lab{margin-top:12px}
+.f11-pdp__box .f11-chips--fmt .f11-chip{height:52px}
+.f11-pdp__box .f11-buy__cta{margin-top:14px}
 }
+@supports (height:1svh){@media (max-width:599.98px){.f11-gal__slide{flex-basis:clamp(220px,40svh,80%)}}}
+@supports (height:1svh){@media (max-width:599.98px) and (max-height:620px){.f11-gal__slide{flex-basis:clamp(200px,37svh,80%)}}}
 
 @media (min-width:600px) and (max-width:1023.98px){
 .f11-gal__slide{aspect-ratio:16/10}
@@ -301,12 +311,13 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-search button,.f11-search button:hover,.f11-search button:focus{width:52px}
 .f11-nav{display:block;border-top:1px solid var(--f11-line);border-bottom:1px solid var(--f11-line)}
 .f11-nav .f11-con{padding-inline:var(--f11-pad)}
-.f11-nav__list{gap:36px;padding:0;font-size:15px;overflow:visible}
+.f11-nav__list{gap:36px;padding:0;font-size:15px;overflow:visible;-webkit-mask-image:none;mask-image:none}
 .f11-nav__list a,.f11-nav__list a:hover{height:46px}
 .f11-nav__list a:hover,.f11-nav__list .current-menu-item>a,.f11-nav__list .current-menu-parent>a,.f11-nav__list .current-product-ancestor>a,.f11-nav__list .current-product_cat-ancestor>a{border-bottom-color:var(--f11-ink)}
 .f11-cart__t{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
 .f11-cart.has-items .f11-cart__n{display:none}
-.f11-cs__panel{left:auto;top:0;width:420px;max-height:none;border-radius:0;transform:translateX(100%)}
+/* Desktop: laci troli setinggi isinya sahaja (dahulu setinggi skrin, lebih separuh kosong; Test Drive 13 Dis, dapatan 12) */
+.f11-cs__panel{left:auto;top:0;bottom:auto;width:420px;max-height:100vh;border-radius:0 0 0 12px;box-shadow:0 12px 40px rgba(23,32,28,.18);transform:translateX(100%)}
 .f11-cs__head{padding:18px 14px 10px 24px}
 .f11-cs__body{padding:0 24px}
 .f11-cs__foot{padding:16px 24px 24px}
@@ -400,7 +411,7 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-filter__foot{padding:12px 16px 16px;border-top:1px solid var(--f11-line)}
 .f11-fg{padding:14px 0;border-top:1px solid var(--f11-line)}
 .f11-fg__h{margin-bottom:6px;font-size:14.5px;font-weight:600}
-.f11-fopt,.f11-fopt:hover{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;color:var(--f11-ink)}
+.f11-fopt,.f11-fopt:hover{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;color:var(--f11-ink)}
 .f11-fopt__b,.f11-fopt__r{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1px solid var(--f11-field);background:#fff}
 .f11-fopt__b{border-radius:4px}
 .f11-fopt__r{border-radius:50%}
@@ -409,6 +420,8 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-fopt.is-on .f11-fopt__r{border:6px solid var(--f11-ink)}
 .f11-fopt__sw{flex:0 0 auto;width:14px;height:14px;border:1px solid var(--f11-field);border-radius:50%}
 .f11-filter__clear{display:inline-block;margin:6px 0 10px}
+.f11-filter.is-busy .f11-fopt:not(.is-on){opacity:.55}
+.f11-fopt.is-on .f11-fopt__b:empty::after{content:"";width:9px;height:5px;margin-top:-2px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
 .f11-tile{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;padding:22px}
 .f11-tile--band{grid-column:1/-1;background:var(--f11-band)}
 .f11-tile--line{grid-column:1/-1;border:1px solid var(--f11-line)}
@@ -521,6 +534,8 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-hero__img img{object-position:50% 0}
 /* Animasi kecil bila pembeli bertindak (hover, klik): 150-250 ms, transform + opacity sahaja */
 @media (prefers-reduced-motion:no-preference){
+.f11-zb{animation:f11-zb-in 180ms ease-out}
+@keyframes f11-zb-in{from{opacity:0}to{opacity:1}}
 .f11-card__a{display:block}
 .f11-card__a .f11-card__img{transition:transform 250ms ease-out,opacity 250ms}
 .f11-card__frame{display:block;overflow:hidden}

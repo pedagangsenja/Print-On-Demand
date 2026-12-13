@@ -55,3 +55,13 @@ Lulus Azim 13 Dis 8:52 AM (A38). Telefon dahulu.
 - Mockup: T300-14-C / T300-14 (Delete saiz, audit 12 Dis) diganti 5 mockup baharu, log `qc/log-mockup/log-wallmotto-ganti-13dis.json`. Hero laman utama = `start-where-you-are-mockup-7` dengan `object-position:50% 0` supaya poster nampak penuh.
 - `uji/semak_halaman.js` + `statik/semak_halaman_statik.js`: semakan thumbnail kini ikut kedudukan slaid (bukan lebar trek).
 
+## Pembaikan Test Drive Web 1 (v0.8.1, 13 Dis 2026)
+
+13 dapatan thread Test Drive Web 1 (lulus pemilik 13 Dis 11:37 AM). Skrip ukur + ulang: `/mnt/project-files/kedai-web/test-drive-1/skrip/` (`sahkan.js`, `pay.js`).
+- 13 Ketikan "Pay" hilang: bila kursor masih dalam kotak alamat, ketikan mengeluarkan fokus, WooCommerce mengira semula dan mematikan butang seketika, klik jatuh pada bekas di belakangnya. `cart.js` kini mengingat ketikan (jari turun + naik atas butang tanpa klik sampai) dan menekan butang sekali bila ia hidup semula. Ulang `RESIZE=1 MIX=1 node pay.js MY 0 3 state`: gagal 3/3 sebelum, 0/6 selepas; satu POST checkout setiap ketikan.
+- 1 + 2 Statik: `statik.py` dahulu mencari `<main class="f11-doc__main">` (sejak v0.8.0 ia `<div>`), jadi cart.html/checkout.html jadi salinan About. Kini ganti div seimbang + `assert`. `rangkak.py` menukar pautan akar dalam kandungan (`/faq/#change`). `uji.js` gagal jika ada pautan mati atau isi troli/checkout salah.
+- 3 + 4 + 5 Checkout: margin atas medan pertama dikunci (WooCommerce buang margin `:first-child`), State + Postcode selebar penuh di telefon (desktop 60/40), padding fokus 24 px WooCommerce ditindih.
+- 6 Produk telefon: slaid galeri `clamp(220px,40svh,80%)` (skrin <= 620 px tinggi: 37svh), cip Format 52 px. Butang beli 390×664: 583-637 px; 375×600: 540-594 px.
+- 7 Penapis: `site.js` ambil halaman di latar dan ganti senarai + pilihan (panel kekal terbuka, URL dikemas `replaceState`), butang "Show N designs". Tanpa JS pautan biasa masih berfungsi.
+- 8 "Adding…" + gelang berpusing pada butang sibuk. 9 butang kuantiti troli 44×44 px. 10 placeholder "Search by word or theme", jalur kategori pudar di hujung kanan. 11 menu telefon bermula "All posters". 12 laci troli desktop setinggi isi. Dialog zum pudar masuk 180 ms.
+

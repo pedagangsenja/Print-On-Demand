@@ -8,8 +8,13 @@ for (const [nm,opt] of [['telefon',{...devices['iPhone 13']}],['desktop',{viewpo
  for(const f of pages){errs.length=0;const t0=Date.now();await p.goto(B+f,{waitUntil:'load'});const tl=Date.now()-t0;
   await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,60))}});await p.waitForTimeout(400);
   const r=await p.evaluate(()=>({ov:document.documentElement.scrollWidth-innerWidth,broken:[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&i.currentSrc).map(i=>i.currentSrc.split('/').pop()),bar:!!document.querySelector('.statik-bar')}));
-  const line=`${nm} ${f} load ${tl}ms ov ${r.ov} bar ${r.bar} broken ${r.broken.length} errs ${errs.length}`;console.log(line);
-  if(r.ov>0||r.broken.length||errs.length||!r.bar)bad.push(line+' '+JSON.stringify([r.broken.slice(0,3),errs.slice(0,3)]));}
+  // pautan: tiada alamat akar (/contact/), setiap sasaran .html wujud; troli/checkout mesti papar gambar sendiri (regresi v0.8.0)
+  const lk=await p.evaluate(()=>[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')));
+  const mati=lk.filter(h=>/^\/(?!\/)/.test(h)||(/^[^:#?]+\.html/.test(h)&&!pages.includes(h.split('#')[0].split('?')[0]))).filter(h=>true);
+  let isi='';if(f==='cart.html'||f==='checkout.html'){const k=await p.evaluate(()=>({h1:(document.querySelector('#main h1')||{}).innerText||'',img:[...document.querySelectorAll('.statik-shot img')].filter(i=>i.naturalWidth>300).length}));
+   if(k.h1!==(f==='cart.html'?'Your cart':'Checkout')||k.img<1)isi=' ISI SALAH '+JSON.stringify(k);}
+  const line=`${nm} ${f} load ${tl}ms ov ${r.ov} bar ${r.bar} broken ${r.broken.length} errs ${errs.length} pautan mati ${mati.length}${isi}`;console.log(line);
+  if(r.ov>0||r.broken.length||errs.length||!r.bar||mati.length||isi)bad.push(line+' '+JSON.stringify([r.broken.slice(0,3),errs.slice(0,3),mati.slice(0,5)]));}
  // ujian sekatan troli
  await p.goto(B+'p-courage-definition.html',{waitUntil:'load'});const reqs=[];p.on('request',r=>reqs.push(r.url()));
  await p.locator('[data-f11-submit]').click();await p.waitForTimeout(400);const nudge=await p.locator('dialog.statik-dlg[open]').count();

@@ -40,6 +40,52 @@
 		if (e.target.matches && e.target.matches('[data-f11-autosubmit]') && e.target.form) { e.target.form.submit(); }
 	});
 
+	/* Penapis senarai tanpa muat semula (Test Drive 13 Dis, dapatan 7): setiap pilihan masih pautan biasa (tanpa JS ia
+	   memuat halaman), tetapi di sini halaman yang sama diambil di latar dan hanya senarai + pilihan diganti, jadi panel
+	   kekal terbuka dan butang "Show N designs" menutupnya bila pembeli selesai memilih. */
+	(function () {
+		var box = d.getElementById('f11-filter'), seq = 0;
+		if (!box || !window.fetch || !window.DOMParser || !window.history || !history.replaceState) { return; }
+		var SWAP = ['.f11-crumb', '.f11-page-h', '.f11-pills', '.f11-sort', '.f11-list__main'];
+		function label(doc) {
+			var b = box.querySelector('[data-f11-fshow]'), sh = doc.querySelector('[data-f11-shown]');
+			if (!b) { return; }
+			var m = sh && /of (\d+) design/.exec(sh.textContent), n = m ? +m[1] : doc.querySelectorAll('[data-f11-grid] .f11-card').length;
+			b.textContent = n ? 'Show ' + n + (n === 1 ? ' design' : ' designs') : 'No designs match';
+		}
+		function go(url) {
+			var my = ++seq, body = box.querySelector('.f11-filter__body');
+			box.classList.add('is-busy'); body.setAttribute('aria-busy', 'true');
+			fetch(url, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) { throw new Error('http'); } return r.text(); }).then(function (html) {
+				if (my !== seq) { return; }
+				var doc = new DOMParser().parseFromString(html, 'text/html'), nb = doc.querySelector('#f11-filter .f11-filter__body');
+				if (!nb || !doc.querySelector('.f11-list__main')) { throw new Error('shape'); }
+				var top = body.scrollTop;
+				body.innerHTML = nb.innerHTML; body.scrollTop = top;
+				SWAP.forEach(function (sel) {
+					var o = d.querySelector(sel), n = doc.querySelector(sel);
+					if (o && n) { o.replaceWith(d.importNode(n, true)); }
+				});
+				label(doc);
+				d.title = doc.title;
+				history.replaceState(null, '', url);
+				box.classList.remove('is-busy'); body.removeAttribute('aria-busy');
+			}).catch(function () { if (my === seq) { location.href = url; } });
+		}
+		box.addEventListener('click', function (e) {
+			var a = e.target.closest('a.f11-fopt, a.f11-filter__clear');
+			if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button || (a.getAttribute('href') || '#').charAt(0) === '#') { return; }
+			e.preventDefault();
+			if (a.classList.contains('f11-fopt')) { /* tanda serta-merta; jawapan pelayan mengesahkannya */
+				if (a.querySelector('.f11-fopt__r')) {
+					qa('a.f11-fopt', a.parentNode).forEach(function (x) { if (x.querySelector('.f11-fopt__r')) { x.classList.toggle('is-on', x === a); } });
+				} else { a.classList.toggle('is-on'); }
+			}
+			go(a.href);
+		});
+		label(d);
+	})();
+
 	/* Tab laman utama (Our picks / New). */
 	var tabs = qa('[data-f11-tab]');
 	function pick(t) {

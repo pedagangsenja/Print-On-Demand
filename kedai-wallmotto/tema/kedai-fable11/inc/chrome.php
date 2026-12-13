@@ -75,7 +75,7 @@ function f11_header() {
 			<a class="f11-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
 			<form role="search" method="get" class="f11-search" id="f11-search" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 				<label class="f11-sr" for="f11-s">Search posters</label>
-				<input type="search" id="f11-s" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="Search posters by word, theme or room" autocomplete="off">
+				<input type="search" id="f11-s" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="Search by word or theme" autocomplete="off">
 				<input type="hidden" name="post_type" value="product">
 				<button type="submit" aria-label="Search"><?php echo f11_icon( 'search', 20, '1.8' ); // phpcs:ignore ?></button>
 			</form>
@@ -89,7 +89,10 @@ function f11_header() {
 	<div class="f11-drawer" id="f11-drawer" hidden>
 		<div class="f11-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
 			<div class="f11-drawer__head"><span class="f11-logo"><?php bloginfo( 'name' ); ?></span><button type="button" class="f11-ib" aria-label="Close menu" data-f11-close><?php echo f11_icon( 'x', 23 ); // phpcs:ignore ?></button></div>
-			<?php echo f11_nav_items( 'f11-drawer__list' ); // phpcs:ignore ?>
+			<?php
+			// Menu telefon bermula dengan "All posters" (Test Drive 13 Dis, dapatan 11): jalur kategori tiada pautan ke semua poster.
+			echo preg_replace( '/^\s*(<ul[^>]*>)/', '$1<li><a href="' . esc_url( wc_get_page_permalink( 'shop' ) ) . '">All posters</a></li>', f11_nav_items( 'f11-drawer__list' ), 1 ); // phpcs:ignore
+			?>
 			<div class="f11-drawer__sub"><?php echo f11_util_links( true ); // phpcs:ignore ?></div>
 		</div>
 		<div class="f11-drawer__scrim" data-f11-close></div>

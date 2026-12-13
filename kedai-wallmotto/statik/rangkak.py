@@ -52,6 +52,14 @@ while queue:
                 out='#statik-off'
         return out.replace('/','\\/') if esc else out
     html=URLRE.sub(rep,html)
+    def rep_akar(m):  # pautan akar yang ditulis terus dalam kandungan halaman, cth. href="/faq/#change"
+        pu=urllib.parse.urlsplit(m.group(2).replace('&#038;','&').replace('&amp;','&'))
+        if ASSET.match(pu.path): assets.add(pu.path); return m.group(1)+pu.path.lstrip('/')+'"'
+        pf=page_file(pu.path,pu.query)
+        if not pf: return m.group(1)+'#statik-off"'
+        if pf not in seen and pf not in ('cart.html','checkout.html'): queue.append((pu.path,pu.query))
+        return m.group(1)+pf+('#'+pu.fragment if pu.fragment else '')+'"'
+    html=re.sub(r'(\shref=")(/(?!/)[^"]*)"',rep_akar,html)
     pages[f]=html
 for f,h in pages.items(): open(os.path.join(OUT,f),'w').write(h)
 # aset + rujukan dalam CSS
