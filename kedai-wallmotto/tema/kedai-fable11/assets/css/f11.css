@@ -247,6 +247,15 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-sc__l{fill:var(--f11-field)}
 .f11-sc__st{font-size:12.5px;font-weight:500;fill:var(--f11-sub)}
 .f11-sc__f{stroke:var(--f11-line);stroke-width:1.2}
+/* Pratonton saiz hidup: kotak diisi design sebenar saiz itu; kotak dipilih bergaris tebal, yang lain dipudarkan */
+.f11-sc--img .f11-sc__r{fill:none}
+.f11-sc--img .f11-sc__r.is-on{fill:none;stroke:var(--f11-ink);stroke-width:2.6}
+.f11-sc--img .f11-sc__i{transition:opacity 150ms}
+.f11-sc--img:has(.f11-sc__i.is-on) .f11-sc__i:not(.is-on){opacity:.4}
+.f11-sizeprev{margin-top:12px;padding:12px 12px 10px;border:1px solid var(--f11-line);border-radius:var(--f11-r);background:#fff}
+.f11-sizeprev .f11-sc{max-width:400px;margin:0 auto}
+.f11-sizeprev__cap{margin:8px 0 0!important;font-size:13.5px;line-height:1.45;color:var(--f11-sub)}
+.f11-sizeprev__cap strong{font-weight:600;color:var(--f11-ink)}
 .f11-rel{padding-top:40px}
 .f11-rel__h{margin-bottom:16px}
 .f11-rel__h .f11-h2{font-size:24px}

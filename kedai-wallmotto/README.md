@@ -2,7 +2,7 @@
 
 Buka pautan ini dalam Chrome, Edge atau Safari (komputer lebih baik):
 
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/pedagangsenja/Print-On-Demand/claude/project-thread-fqy5m3/kedai-wallmotto/blueprint.json
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/pedagangsenja/Print-On-Demand/claude/project-thread-a3ocff/kedai-wallmotto/blueprint.json
 
 Kali pertama mengambil masa 1 hingga 2 minit (WordPress, WooCommerce 11.3.1, Kadence 1.6.0.2 dan tema Fable 11 dipasang dalam pelayar).
 
@@ -54,6 +54,14 @@ Lulus Azim 13 Dis 8:52 AM (A38). Telefon dahulu.
 - Carian + Sort by 16 px (iOS tidak zum), butang "Choose a format" bergaris jade, menu telefon ada 7 pautan bantuan, pautan "Cookie settings" di kaki laman (panel pilihan; ukuran belum disambung), satu `<main>` sahaja.
 - Mockup: T300-14-C / T300-14 (Delete saiz, audit 12 Dis) diganti 5 mockup baharu, log `qc/log-mockup/log-wallmotto-ganti-13dis.json`. Hero laman utama = `start-where-you-are-mockup-7` dengan `object-position:50% 0` supaya poster nampak penuh.
 - `uji/semak_halaman.js` + `statik/semak_halaman_statik.js`: semakan thumbnail kini ikut kedudukan slaid (bukan lebar trek).
+
+## Pratonton saiz hidup (v0.9.0, 14 Dis 2026)
+Keputusan pemilik 14 Dis 2026 (thread Saiz 1, "ya"): di bawah pemilih saiz, carta skala sofa 7 kaki diisi design SEBENAR setiap saiz, bukan kotak kosong.
+- `persediaan/img/<slug>-saiz-<saiz>.webp` (5 setiap produk) = 5 fail cetak Printify yang sama dengan imej semua saiz, bleed dibuang, 14 px setiap inci (24×36 = 336×504). Jana + daftar: `python3 semak_gambar.py daftar-saiz-5 <slug>` (perlu `daftar-saiz` dahulu). `semak_gambar.py` gagal jika produk tiada 5 thumbnail, nisbah lari, atau fail cetaknya bukan fail dalam log imej saiz. setup.php mendaftar media `<slug>-poster-size-<saiz>.webp` (bukan slaid galeri).
+- Tema: `f11_sizechart( ..., $imgs )` melukis `<image>` setiap saiz (nisbah fail = nisbah kotak, jadi tiada regangan; `preserveAspectRatio` slice); `f11_size_images()` cari 5 media itu (WordPress boleh tambah `-1` pada nama fail). Blok `.f11-sizeprev` di bawah pemilih saiz: kotak dipilih bergaris tebal, yang lain dipudarkan 40%, kapsyen `Shown: 11×14 in (27.9 × 35.6 cm)` (product.js, `sizes[].cm`), pautan zum ke imej semua saiz. Carta "In your space" dan slaid carta galeri guna gambar yang sama.
+- `uji/semak_halaman.js` semakan 6: 5 design dimuat, klik 24×36 dan 8×10 menukar kotak diserlah + kapsyen, pautan zum ada; gambar skrin `*-saiz-hidup.png`.
+- `semak_gambar.py`: rekod QC dipadankan dengan laluan fail mockup (`cari_qc(id, sumber)`), kerana ID QC berulang antara versi design (SD019 v1/v2 "SD019-S01-T240-94"); sebelum ini gate gagal walaupun fail laman tidak berubah.
+- Uji tempatan 14 Dis: dua semakan wajib LULUS 8 produk telefon + desktop (WordPress 7.2 tempatan melalui `@wp-playground/cli` dengan zip tempatan: `--wp=http://127.0.0.1:8899/wordpress-7.2.zip`, blueprint tanpa `$schema`/`preferredVersions`, Kadence `targetFolderName: kadence`; downloads.w.org dan playground.wordpress.net disekat dalam sesi).
 
 ## Pembaikan Test Drive Web 1 (v0.8.1, 13 Dis 2026)
 

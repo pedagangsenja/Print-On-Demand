@@ -38,6 +38,7 @@ foreach ( array_reverse( $gal ) as $f11_g ) { // mockup pandangan jauh terakhir 
 	$f11_gm = wp_get_attachment_metadata( $f11_g );
 	if ( ! empty( $f11_gm['width'] ) && $f11_gm['height'] <= 1.2 * $f11_gm['width'] ) { $room = (int) $f11_g; break; }
 }
+$f11_si = f11_size_images( $product ); // design setiap saiz untuk carta (pratonton saiz hidup)
 $cross  = $product->get_cross_sell_ids();
 if ( ! $cross ) {
 	$cross = wc_get_related_products( $product->get_id(), 4 );
@@ -81,7 +82,7 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 						<?php if ( $f11_sz ) : // dari 5 fail cetak sebenar; boleh zum supaya label + design 8x10 terbaca ?>
 						<div class="f11-gal__slide f11-gal__slide--chart f11-gal__slide--sizes"><a class="f11-zoom" href="<?php echo esc_url( wp_get_original_image_url( $f11_sz ) ); ?>" data-f11-zoom aria-label="Zoom in on all five sizes"><?php echo wp_get_attachment_image( $f11_sz, 'full', false, array( 'class' => 'f11-gal__img', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(min-width: 1024px) 617px, 100vw' ) ); ?><span class="f11-zoom__hint"><?php echo f11_icon( 'search', 16, '1.8' ); ?>Zoom</span></a></div>
 						<?php else : ?>
-						<div class="f11-gal__slide f11-gal__slide--chart"><?php echo f11_sizechart( 330, '', true, true ); ?></div>
+						<div class="f11-gal__slide f11-gal__slide--chart"><?php echo f11_sizechart( 330, '', true, true, $f11_si ); ?></div>
 						<?php endif; ?>
 					</div>
 					<a class="f11-btn f11-btn--ghost f11-gal__pin" aria-label="Save to Pinterest" href="<?php echo esc_url( f11_pin_url( $product ) ); ?>" target="_blank" rel="noopener"><?php echo f11_icon( 'save', 17, '1.8' ); ?><span>Save<span class="f11-gal__pin-x"> to Pinterest</span></span></a>
@@ -114,7 +115,7 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 		<div class="f11-space__txt">
 			<h2 class="f11-h2">In your space</h2>
 			<p><?php echo esc_html( trim( wp_get_attachment_caption( $room ) . ' Below, all five sizes are drawn to the same scale.' ) ); ?></p>
-			<div class="f11-space__chart"><div class="f11-m"><?php echo f11_sizechart( 358, '', true, true ); ?></div><div class="f11-d"><?php echo f11_sizechart( 460, '', true, true ); ?></div></div>
+			<div class="f11-space__chart"><div class="f11-m"><?php echo f11_sizechart( 358, '', true, true, $f11_si ); ?></div><div class="f11-d"><?php echo f11_sizechart( 460, '', true, true, $f11_si ); ?></div></div>
 		</div>
 	</section>
 
@@ -146,7 +147,7 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 $json           = $d;
 $json['sizes']  = array_map(
 	function ( $z ) {
-		return array( 'label' => $z['label'], 'hint' => $z['hint'] );
+		return array( 'label' => $z['label'], 'hint' => $z['hint'], 'cm' => f11_size_cm( $z ) );
 	},
 	f11_sizes()
 );

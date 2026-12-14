@@ -240,6 +240,19 @@ function f11_buybox( $product, $d ) {
 			?>
 			</div>
 			<p class="f11-hint" data-f11-hint></p>
+			<?php
+			// Pratonton saiz hidup (keputusan pemilik 14 Dis 2026): carta skala sofa diisi design sebenar setiap saiz,
+			// saiz dipilih diserlahkan, kapsyen inci + cm, pautan zum ke imej semua saiz (dari 5 fail cetak Printify).
+			$f11_si = f11_size_images( $product );
+			$f11_sz = f11_attachment_by_file( $product->get_slug() . '-poster-sizes' );
+			if ( $f11_si ) :
+				$f11_on = $sizes['11x14'];
+				?>
+			<div class="f11-sizeprev" data-f11-sizeprev>
+				<?php echo f11_sizechart( 400, '11x14', true, true, $f11_si ); // phpcs:ignore ?>
+				<p class="f11-sizeprev__cap"><strong data-f11-sizecap>Shown: <?php echo esc_html( $f11_on['label'] ); ?> in (<?php echo esc_html( f11_size_cm( $f11_on ) ); ?> cm)</strong><?php if ( $f11_sz ) : ?> · <a class="f11-link f11-link--sm" href="<?php echo esc_url( wp_get_original_image_url( $f11_sz ) ); ?>" data-f11-zoom>See all five sizes with this design</a><?php endif; ?></p>
+			</div>
+			<?php endif; ?>
 		</div>
 
 		<input type="hidden" name="f11_add" value="<?php echo (int) $product->get_id(); ?>">

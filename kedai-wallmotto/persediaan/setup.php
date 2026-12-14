@@ -142,6 +142,12 @@ foreach ( $list as $row ) {
 		$f11s_gal[] = f11s_media( $slug . '-saiz.webp', $slug . '-poster-sizes.webp', 'All five sizes of the ' . $name . ' poster, shown to scale' );
 	}
 	$p->set_gallery_image_ids( $f11s_gal );
+	// 5 thumbnail saiz (dari fail cetak yang sama) untuk pratonton saiz hidup di bawah pemilih saiz; bukan slaid galeri.
+	foreach ( array( '8x10', '11x14', '16x20', '18x24', '24x36' ) as $f11s_z ) {
+		if ( file_exists( __DIR__ . '/img/' . $slug . '-saiz-' . $f11s_z . '.webp' ) ) {
+			f11s_media( $slug . '-saiz-' . $f11s_z . '.webp', $slug . '-poster-size-' . $f11s_z . '.webp', $name . ' poster at ' . str_replace( 'x', '×', $f11s_z ) . ' inches' );
+		}
+	}
 	$a1 = new WC_Product_Attribute();
 	$a1->set_id( $fid ); $a1->set_name( 'pa_format' ); $a1->set_options( array( 'digital-download', 'unframed-print' ) ); $a1->set_visible( false ); $a1->set_variation( true ); $a1->set_position( 0 );
 	$a2 = new WC_Product_Attribute();

@@ -182,8 +182,39 @@ function f11_attachment_by_file( $stem ) {
 	return $q ? (int) $q[0] : 0;
 }
 
-/** Carta lima saiz ikut skala sebenar, dengan sofa 7 kaki sebagai rujukan. */
-function f11_sizechart( $w_px, $on = '', $sofa = true, $labels = true ) {
+/** Ukuran saiz dalam sentimeter, satu titik perpuluhan (sama dengan jadual size guide). */
+function f11_size_cm( $z ) {
+	return number_format( $z['w'] * 2.54, 1 ) . ' × ' . number_format( $z['h'] * 2.54, 1 );
+}
+
+/**
+ * Thumbnail design produk bagi setiap saiz jualan: <slug>-poster-size-<saiz>.webp (dari 5 fail cetak Printify,
+ * didaftar oleh semak_gambar.py daftar-saiz-5). Pulangan: saiz => URL fail asal; kosong jika tidak lengkap 5.
+ */
+function f11_size_images( $product ) {
+	static $cache = array();
+	$pid = $product->get_id();
+	if ( isset( $cache[ $pid ] ) ) {
+		return $cache[ $pid ];
+	}
+	$slug = $product->get_slug();
+	$out  = array();
+	$ids  = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'posts_per_page' => 10, 'fields' => 'ids', 'meta_query' => array( array( 'key' => '_wp_attached_file', 'value' => '/' . $slug . '-poster-size-', 'compare' => 'LIKE' ) ) ) );
+	foreach ( $ids as $id ) {
+		if ( preg_match( '/-poster-size-(\d+x\d+)(?:-\d+)?\.webp$/', (string) get_post_meta( $id, '_wp_attached_file', true ), $m ) ) { // WordPress boleh tambah -1 pada nama fail
+			$out[ $m[1] ] = wp_get_original_image_url( $id );
+		}
+	}
+	$cache[ $pid ] = count( $out ) === count( f11_sizes() ) ? $out : array();
+	return $cache[ $pid ];
+}
+
+/**
+ * Carta lima saiz ikut skala sebenar, dengan sofa 7 kaki sebagai rujukan.
+ * $imgs (saiz => URL): setiap kotak diisi design sebenar saiz itu (pratonton saiz hidup, keputusan pemilik 14 Dis 2026);
+ * kotak saiz yang dipilih diserlahkan oleh product.js melalui kelas is-on pada [data-size].
+ */
+function f11_sizechart( $w_px, $on = '', $sofa = true, $labels = true, $imgs = array() ) {
 	$sizes = f11_sizes();
 	$gap   = 5.0;
 	$sum   = 0;
@@ -199,6 +230,9 @@ function f11_sizechart( $w_px, $on = '', $sofa = true, $labels = true ) {
 		$pw  = $z['w'] * $s;
 		$ph  = $z['h'] * $s;
 		$sel = $k === $on ? ' is-on' : '';
+		if ( ! empty( $imgs[ $k ] ) ) { // design sebenar saiz ini (nisbah fail = nisbah kotak, jadi tiada regangan)
+			$out .= sprintf( '<image class="f11-sc__i%s" data-size="%s" href="%s" x="%.1f" y="%.1f" width="%.1f" height="%.1f" preserveAspectRatio="xMidYMid slice"/>', $sel, esc_attr( $k ), esc_url( $imgs[ $k ] ), $x + 0.6, $base - $ph, $pw - 1.2, $ph );
+		}
 		$out .= sprintf( '<rect class="f11-sc__r%s" data-size="%s" x="%.1f" y="%.1f" width="%.1f" height="%.1f"/>', $sel, esc_attr( $k ), $x + 0.6, $base - $ph, $pw - 1.2, $ph );
 		// 'ends' = label saiz terkecil + terbesar sahaja (carta kecil: label kotak kecil bertindih/terpotong).
 		$first = $k === array_key_first( $sizes );
@@ -227,6 +261,6 @@ function f11_sizechart( $w_px, $on = '', $sofa = true, $labels = true ) {
 		$out .= sprintf( '<line class="f11-sc__f" x1="0" y1="%.1f" x2="%d" y2="%.1f"/>', $sy + $sh, $w_px, $sy + $sh );
 		$h    = $sy + $sh + 2;
 	}
-	$aria = $labels ? ' role="img" aria-label="All five poster sizes drawn to scale' . ( $sofa ? ' above a 7 foot sofa' : '' ) . '"' : ' aria-hidden="true"';
-	return sprintf( '<svg class="f11-sc" viewBox="0 0 %d %d" width="%d" height="%d"%s>%s</svg>', $w_px, round( $h ), $w_px, round( $h ), $aria, $out );
+	$aria = $labels ? ' role="img" aria-label="All five poster sizes drawn to scale' . ( $imgs ? ', each showing this design' : '' ) . ( $sofa ? ' above a 7 foot sofa' : '' ) . '"' : ' aria-hidden="true"';
+	return sprintf( '<svg class="f11-sc%s" viewBox="0 0 %d %d" width="%d" height="%d"%s>%s</svg>', $imgs ? ' f11-sc--img' : '', $w_px, round( $h ), $w_px, round( $h ), $aria, $out );
 }

@@ -111,6 +111,66 @@
   "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/ambition-definition/SD022-S03_T240-57-C.jpg",
   "templat": "T240-57-C"
  },
+ "ambition-definition-saiz-11x14.webp": {
+  "design": "SD022-S03",
+  "jenis": "saiz5",
+  "px": [
+   154,
+   196
+  ],
+  "saiz": "11x14",
+  "sha256": "4aa410b42f03bbe4482892106f9787c9f7644ef166b885392c7c0ac1d7a3405d",
+  "sha256_sumber": "cc650e26da546b365e50e6d882f7ce74a139eca8233279b65fcc47d74c68d423",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD022/SD022/cetak/SD022-S03_11x14_3318x4218.jpg"
+ },
+ "ambition-definition-saiz-16x20.webp": {
+  "design": "SD022-S03",
+  "jenis": "saiz5",
+  "px": [
+   224,
+   280
+  ],
+  "saiz": "16x20",
+  "sha256": "c1bca14f565fec6fd044b9c12a1ab3b7320e4f3690463b4c568b6a9f7e7ac8d2",
+  "sha256_sumber": "f97d6188ffaca2a32049a4198995136989e3df3a65280a4a296e22e2ce5f6ab6",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD022/SD022/cetak/SD022-S03_4x5_16x20_4818x6018.jpg"
+ },
+ "ambition-definition-saiz-18x24.webp": {
+  "design": "SD022-S03",
+  "jenis": "saiz5",
+  "px": [
+   252,
+   336
+  ],
+  "saiz": "18x24",
+  "sha256": "5e6f0fbf6dbf62132b4ecdaf9511ec3f5c7a6a4c4def6cf8d7f1ebb1b286ac3e",
+  "sha256_sumber": "9f15afccc1a7cba152d8f035cc5421e5f50c2bbe5ecf0e14530a18a2643766dd",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD022/SD022/cetak/SD022-S03_3x4_5418x7218.jpg"
+ },
+ "ambition-definition-saiz-24x36.webp": {
+  "design": "SD022-S03",
+  "jenis": "saiz5",
+  "px": [
+   336,
+   504
+  ],
+  "saiz": "24x36",
+  "sha256": "61af9512db2b1846caffa53b9c7c0577d68ad9ad24b7ac4c1e7df0045404313b",
+  "sha256_sumber": "5c86d3dbe4025e19a5aa3cc85284a52c7761cc3ba539c741abfcdd0b6f80166a",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD022/SD022/cetak/SD022-S03_2x3_7218x10818.jpg"
+ },
+ "ambition-definition-saiz-8x10.webp": {
+  "design": "SD022-S03",
+  "jenis": "saiz5",
+  "px": [
+   112,
+   140
+  ],
+  "saiz": "8x10",
+  "sha256": "fa8054489c4b91bd49dfe3c919e980cb348dab39bc66579f159097db083f6697",
+  "sha256_sumber": "9781f43723705e4d60f875c00056d28732b32298280777ca5786633f92cdf25f",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD022/SD022/cetak/SD022-S03_4x5_8x10_2418x3018.jpg"
+ },
  "ambition-definition-saiz.webp": {
   "cetak": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD022/SD022/cetak",
   "design": "SD022-S03",
@@ -230,6 +290,66 @@
   "sha256_sumber": "cbd36739fa3f88feb2adc323123703af97d4a9fe8675f68effce149235578dbf",
   "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/circle-back-never/SD019-S01_T240-112-C.jpg",
   "templat": "T240-112-C"
+ },
+ "circle-back-never-saiz-11x14.webp": {
+  "design": "SD019-S01",
+  "jenis": "saiz5",
+  "px": [
+   154,
+   196
+  ],
+  "saiz": "11x14",
+  "sha256": "2e310cfdd643776405ddcfe83f949d1263a6516b1fc7b1bbd45ece2b4a9187c9",
+  "sha256_sumber": "28210966f71ab4a482114e436c91580e5f881a2908b95c20e3ea688246b11fe3",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD019/SD019/cetak/SD019-S01_11x14_3318x4218.jpg"
+ },
+ "circle-back-never-saiz-16x20.webp": {
+  "design": "SD019-S01",
+  "jenis": "saiz5",
+  "px": [
+   224,
+   280
+  ],
+  "saiz": "16x20",
+  "sha256": "5df653def3288af2741183774da3fac7e3635fe86f7037e592b2a34800d97de1",
+  "sha256_sumber": "0c32c612807f974716f4364a00bf8f1c22d72b04be806a38caa7fca06ebfa698",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD019/SD019/cetak/SD019-S01_4x5_16x20_4818x6018.jpg"
+ },
+ "circle-back-never-saiz-18x24.webp": {
+  "design": "SD019-S01",
+  "jenis": "saiz5",
+  "px": [
+   252,
+   336
+  ],
+  "saiz": "18x24",
+  "sha256": "4a198e10f71f17b8fbd18e1dc1778018b11ae65793df3b1b7f9cb1afe27154f9",
+  "sha256_sumber": "3185f8c0b5088ee3d682f9eb0f6f7ef5746da18e5c2dcb19aa6a8f101478fb23",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD019/SD019/cetak/SD019-S01_3x4_5418x7218.jpg"
+ },
+ "circle-back-never-saiz-24x36.webp": {
+  "design": "SD019-S01",
+  "jenis": "saiz5",
+  "px": [
+   336,
+   504
+  ],
+  "saiz": "24x36",
+  "sha256": "aeb52a344ec9af2721f28f0e0139a5b5f80bc8e9c748d60c75895c0253855629",
+  "sha256_sumber": "950d7112cfcc1bf1fd24c2f83475dc06e766d536fcd17e9b1937c8459a1b1442",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD019/SD019/cetak/SD019-S01_2x3_7218x10818.jpg"
+ },
+ "circle-back-never-saiz-8x10.webp": {
+  "design": "SD019-S01",
+  "jenis": "saiz5",
+  "px": [
+   112,
+   140
+  ],
+  "saiz": "8x10",
+  "sha256": "bb36aa35d6037ca208cfcbecdd72a4767bec5fb6e1d2d2daba708af596e5e767",
+  "sha256_sumber": "685e7ed223fc7e7601f39b16886696fb59332b6fe01e28628240a687306675f5",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD019/SD019/cetak/SD019-S01_4x5_8x10_2418x3018.jpg"
  },
  "circle-back-never-saiz.webp": {
   "cetak": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD019/SD019/cetak",
@@ -351,6 +471,66 @@
   "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/courage-definition/SD018-S01_T125-90-C.jpg",
   "templat": "T125-90-C"
  },
+ "courage-definition-saiz-11x14.webp": {
+  "design": "SD018-S01",
+  "jenis": "saiz5",
+  "px": [
+   154,
+   196
+  ],
+  "saiz": "11x14",
+  "sha256": "8cc00a76af0b6eebbcde0d72faddc7c7590e79b0dc3231037924b85e0a28da2a",
+  "sha256_sumber": "7718650420078a67ce5c87ca7b8c30816a0a891bc1bc31eb9c46a1439bcbec98",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD018/SD018/cetak/SD018-S01_11x14_3318x4218.jpg"
+ },
+ "courage-definition-saiz-16x20.webp": {
+  "design": "SD018-S01",
+  "jenis": "saiz5",
+  "px": [
+   224,
+   280
+  ],
+  "saiz": "16x20",
+  "sha256": "85e72f60a48d57685dcdec872ca9230cedff2a62c3a11e07df764fe31530e13d",
+  "sha256_sumber": "da88b805117a7565e8e97e7d396c40497103a5cfda44f5a146c2933bb6e503ab",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD018/SD018/cetak/SD018-S01_4x5_16x20_4818x6018.jpg"
+ },
+ "courage-definition-saiz-18x24.webp": {
+  "design": "SD018-S01",
+  "jenis": "saiz5",
+  "px": [
+   252,
+   336
+  ],
+  "saiz": "18x24",
+  "sha256": "ba3a14af03cf10e6cb7bc01298a90095bbed34115000d1188deef465c8de0faf",
+  "sha256_sumber": "6687bb75d625b05ff269ddcd436ce3133a3763009ed4dcb860daac2a42ea38c3",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD018/SD018/cetak/SD018-S01_3x4_5418x7218.jpg"
+ },
+ "courage-definition-saiz-24x36.webp": {
+  "design": "SD018-S01",
+  "jenis": "saiz5",
+  "px": [
+   336,
+   504
+  ],
+  "saiz": "24x36",
+  "sha256": "8c7ded3b94ca6ec8b1e09bd5bf04ca77b1bb2de281627012ca686b7ec9bf8198",
+  "sha256_sumber": "6236d65e52549adee3c70e902d479644f1353e07629b6997a959951ec8516310",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD018/SD018/cetak/SD018-S01_2x3_7218x10818.jpg"
+ },
+ "courage-definition-saiz-8x10.webp": {
+  "design": "SD018-S01",
+  "jenis": "saiz5",
+  "px": [
+   112,
+   140
+  ],
+  "saiz": "8x10",
+  "sha256": "d2ebfdaceae40c295bae21621ea8fb21a8b555cd8e47ccedd84ce90e0b1e01d8",
+  "sha256_sumber": "a277b5c73202bce355e006a4b5b5412766b882a4a3587ea885d165d05bf5bcbc",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD018/SD018/cetak/SD018-S01_4x5_8x10_2418x3018.jpg"
+ },
  "courage-definition-saiz.webp": {
   "cetak": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD018/SD018/cetak",
   "design": "SD018-S01",
@@ -470,6 +650,66 @@
   "sha256_sumber": "1b699c21b1a4568eae37926cdced5a46019d4f7bec077b42439e7b21d7c8e8a1",
   "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/do-it-for-future-you/SD013F02-S03_T240-111-C.jpg",
   "templat": "T240-111-C"
+ },
+ "do-it-for-future-you-saiz-11x14.webp": {
+  "design": "SD013F02-S03",
+  "jenis": "saiz5",
+  "px": [
+   154,
+   196
+  ],
+  "saiz": "11x14",
+  "sha256": "c5fdd188e2440ac125bdff73a7c9e5f6191a1d76cf4428afe96337727c961b20",
+  "sha256_sumber": "fa196e64d3c5c14d278605e5b8686ff7c5326d9bea1c3b23d053905598715623",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD013/font/SD013F02/cetak/SD013F02-S03_11x14_3318x4218.jpg"
+ },
+ "do-it-for-future-you-saiz-16x20.webp": {
+  "design": "SD013F02-S03",
+  "jenis": "saiz5",
+  "px": [
+   224,
+   280
+  ],
+  "saiz": "16x20",
+  "sha256": "9a9f7918c9e7aa5943f8193f7b0126eace37619985d73b0f18a9c6d6c55669d8",
+  "sha256_sumber": "280a1c111b6008660876e878ddee5cd6382ea9fe26a8f8420ae5aeb6ecaead9a",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD013/font/SD013F02/cetak/SD013F02-S03_4x5_16x20_4818x6018.jpg"
+ },
+ "do-it-for-future-you-saiz-18x24.webp": {
+  "design": "SD013F02-S03",
+  "jenis": "saiz5",
+  "px": [
+   252,
+   336
+  ],
+  "saiz": "18x24",
+  "sha256": "729a6413174e84f8701291dc75d95a7fba483ef6dce28afff455d5dc9c8e38d2",
+  "sha256_sumber": "75f4ed35ee49235be2d403bf328b83ff2262d2d3771583b5e78fd7d893eb23bd",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD013/font/SD013F02/cetak/SD013F02-S03_3x4_5418x7218.jpg"
+ },
+ "do-it-for-future-you-saiz-24x36.webp": {
+  "design": "SD013F02-S03",
+  "jenis": "saiz5",
+  "px": [
+   336,
+   504
+  ],
+  "saiz": "24x36",
+  "sha256": "3b3f73791b3bb205127db7cf31c3447590f004e435020cdf8af972212970aec5",
+  "sha256_sumber": "a0719236d86ca11f49183df8dad75171fa09d422b5da6533dd373fe795ca6eef",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD013/font/SD013F02/cetak/SD013F02-S03_2x3_7218x10818.jpg"
+ },
+ "do-it-for-future-you-saiz-8x10.webp": {
+  "design": "SD013F02-S03",
+  "jenis": "saiz5",
+  "px": [
+   112,
+   140
+  ],
+  "saiz": "8x10",
+  "sha256": "48bff68a34485b5034910b0708019840cdfab1b8b6c63c52918794158ecf2b47",
+  "sha256_sumber": "39ef5f41f94dd734544b53565ff45bf9ee6aa1120470a1a61884041c7285e0f8",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD013/font/SD013F02/cetak/SD013F02-S03_4x5_8x10_2418x3018.jpg"
  },
  "do-it-for-future-you-saiz.webp": {
   "cetak": "/mnt/project-files/resipi/seed/sampel/SD013/font/SD013F02/cetak",
@@ -591,6 +831,66 @@
   "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/hope-is-a-small-light/SD027-S02_T100-53-C.jpg",
   "templat": "T100-53-C"
  },
+ "hope-is-a-small-light-saiz-11x14.webp": {
+  "design": "SD027-S02",
+  "jenis": "saiz5",
+  "px": [
+   154,
+   196
+  ],
+  "saiz": "11x14",
+  "sha256": "bb6840f16d42a64ead31dbec2cb8fafa0b783c2ca48a4b83951594c8fae4a3ea",
+  "sha256_sumber": "ff1a63c20b70a0992fc7cf9d389792b05b3366af890ffeb3b41afa4c6559dd89",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD027/SD027/cetak/SD027-S02_11x14_3318x4218.jpg"
+ },
+ "hope-is-a-small-light-saiz-16x20.webp": {
+  "design": "SD027-S02",
+  "jenis": "saiz5",
+  "px": [
+   224,
+   280
+  ],
+  "saiz": "16x20",
+  "sha256": "d966f59993ff5a09c91155a81976d00d5d287dbbcf1c40b1ba387d50c1126b72",
+  "sha256_sumber": "af91e60e090848900cb67c3d704f5147eddf677bf6fc35e2818edb5c82f7dbb1",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD027/SD027/cetak/SD027-S02_4x5_16x20_4818x6018.jpg"
+ },
+ "hope-is-a-small-light-saiz-18x24.webp": {
+  "design": "SD027-S02",
+  "jenis": "saiz5",
+  "px": [
+   252,
+   336
+  ],
+  "saiz": "18x24",
+  "sha256": "b2547d09fbbfa659f15adaa6d2d3cc1eb21c5f4cee607621f36641107c4043d5",
+  "sha256_sumber": "ac1bd96e6f53d3def4bfa8e11099ec274fcd7f75d7846edcb3b3f8e01eba1cca",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD027/SD027/cetak/SD027-S02_3x4_5418x7218.jpg"
+ },
+ "hope-is-a-small-light-saiz-24x36.webp": {
+  "design": "SD027-S02",
+  "jenis": "saiz5",
+  "px": [
+   336,
+   504
+  ],
+  "saiz": "24x36",
+  "sha256": "66a83cbdc6c3f5c064638d5a5c4c094b95aaac4ce34b0580680e2652e2e010d3",
+  "sha256_sumber": "568152cbfce937e40e512492d58acabfb76bac7c1b2c5d9b32445f8051b99013",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD027/SD027/cetak/SD027-S02_2x3_7218x10818.jpg"
+ },
+ "hope-is-a-small-light-saiz-8x10.webp": {
+  "design": "SD027-S02",
+  "jenis": "saiz5",
+  "px": [
+   112,
+   140
+  ],
+  "saiz": "8x10",
+  "sha256": "e1ca5b25d53e764f006d87b69101049af9fe6b5b39378e8c646166ed0e267ae6",
+  "sha256_sumber": "94e7249280c377da6f1f73744fcc87bb6171b0d345af817c16f2136007e34f3e",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD027/SD027/cetak/SD027-S02_4x5_8x10_2418x3018.jpg"
+ },
  "hope-is-a-small-light-saiz.webp": {
   "cetak": "/mnt/project-files/resipi/seed/sampel/SD027/SD027/cetak",
   "design": "SD027-S02",
@@ -710,6 +1010,66 @@
   "sha256_sumber": "022023bbd2e59cda79b4a5432ed9cf35a32366922cd9fcd07bbc90dd6cf4fb83",
   "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/its-not-luck/SD026-S01_T300-127-C.jpg",
   "templat": "T300-127-C"
+ },
+ "its-not-luck-saiz-11x14.webp": {
+  "design": "SD026-S01",
+  "jenis": "saiz5",
+  "px": [
+   154,
+   196
+  ],
+  "saiz": "11x14",
+  "sha256": "f24fc8b2208a7cd683a527468bd6bf9b76cf2a6dc47216bc17b1f21f3d875417",
+  "sha256_sumber": "0faf9c18e671fd583f4bec041e1de4bff15da57b03cc74fb8eaab83eba8b5d19",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD026/SD026/cetak/SD026-S01_11x14_3318x4218.jpg"
+ },
+ "its-not-luck-saiz-16x20.webp": {
+  "design": "SD026-S01",
+  "jenis": "saiz5",
+  "px": [
+   224,
+   280
+  ],
+  "saiz": "16x20",
+  "sha256": "1291df0295770b5acf78c0fbd9eecf21cb5fcc37ae09b817690c3b5ef5f46c84",
+  "sha256_sumber": "cdcf51e7cfc3771f9dcce62d0a7b74e4ad48786d015664411bdc540c2fa18a5b",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD026/SD026/cetak/SD026-S01_4x5_16x20_4818x6018.jpg"
+ },
+ "its-not-luck-saiz-18x24.webp": {
+  "design": "SD026-S01",
+  "jenis": "saiz5",
+  "px": [
+   252,
+   336
+  ],
+  "saiz": "18x24",
+  "sha256": "269e019029c2e69c96c91af198184491d231d4d78d6698d47f5d1a87d001f7aa",
+  "sha256_sumber": "783ea8290230b0cd6f689118a6314fe554d00c689ddc1541f965729233f65df0",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD026/SD026/cetak/SD026-S01_3x4_5418x7218.jpg"
+ },
+ "its-not-luck-saiz-24x36.webp": {
+  "design": "SD026-S01",
+  "jenis": "saiz5",
+  "px": [
+   336,
+   504
+  ],
+  "saiz": "24x36",
+  "sha256": "926d9c4cb8109bfc6ee3536cc6af552a301cbfebc404f5f3740d0fcbb7587f27",
+  "sha256_sumber": "ea7427eb5c4250837b394c06514985af074c7568969cfbf2bc90349cff45cbf1",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD026/SD026/cetak/SD026-S01_2x3_7218x10818.jpg"
+ },
+ "its-not-luck-saiz-8x10.webp": {
+  "design": "SD026-S01",
+  "jenis": "saiz5",
+  "px": [
+   112,
+   140
+  ],
+  "saiz": "8x10",
+  "sha256": "b21d592aef26b338fb96486745969adafd2ba920ae13d76aee5473205075cf30",
+  "sha256_sumber": "8c05d05b09257e8e7575b711bd8c41f16320a19c62e390881c9ccf74c09593d3",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD026/SD026/cetak/SD026-S01_4x5_8x10_2418x3018.jpg"
  },
  "its-not-luck-saiz.webp": {
   "cetak": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD026/SD026/cetak",
@@ -831,6 +1191,66 @@
   "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/show-up-early-manifesto/SD024-S02_T125-76-C.jpg",
   "templat": "T125-76-C"
  },
+ "show-up-early-manifesto-saiz-11x14.webp": {
+  "design": "SD024-S02",
+  "jenis": "saiz5",
+  "px": [
+   154,
+   196
+  ],
+  "saiz": "11x14",
+  "sha256": "dfef06d959d762ae52bc5b379be1a15d5f61eff63a8df684faa006391d537bf0",
+  "sha256_sumber": "80bcb670c6696948603be10353d2c622717c5d59a6e134c51cfb9f00a91fdc58",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD024/SD024/cetak/SD024-S02_11x14_3318x4218.jpg"
+ },
+ "show-up-early-manifesto-saiz-16x20.webp": {
+  "design": "SD024-S02",
+  "jenis": "saiz5",
+  "px": [
+   224,
+   280
+  ],
+  "saiz": "16x20",
+  "sha256": "93348435a1da5889ae6e3b6669233112af6982e7ce6bfa866fefe14e7587d8d0",
+  "sha256_sumber": "bb9590559edca41a8641aedf7136819e947d8800d4e03f5f4480e27e729bd046",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD024/SD024/cetak/SD024-S02_4x5_16x20_4818x6018.jpg"
+ },
+ "show-up-early-manifesto-saiz-18x24.webp": {
+  "design": "SD024-S02",
+  "jenis": "saiz5",
+  "px": [
+   252,
+   336
+  ],
+  "saiz": "18x24",
+  "sha256": "d7a54a47048b807080f0b711241cf7d0a2dfb45cb6137da6d6c12396af9a43b9",
+  "sha256_sumber": "4a8b4f80ba504e4fa5e829a68563102a47e7e867cf9c2df7bc0bbbc1ec74d146",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD024/SD024/cetak/SD024-S02_3x4_5418x7218.jpg"
+ },
+ "show-up-early-manifesto-saiz-24x36.webp": {
+  "design": "SD024-S02",
+  "jenis": "saiz5",
+  "px": [
+   336,
+   504
+  ],
+  "saiz": "24x36",
+  "sha256": "b2e086cf748947642f6f64f452a39e9ef100aa9e9d2f23010f719e1024adb611",
+  "sha256_sumber": "9929609416a07d209dfcc13f849ec37e9444789daf26da0af51927d45ad1bc20",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD024/SD024/cetak/SD024-S02_2x3_7218x10818.jpg"
+ },
+ "show-up-early-manifesto-saiz-8x10.webp": {
+  "design": "SD024-S02",
+  "jenis": "saiz5",
+  "px": [
+   112,
+   140
+  ],
+  "saiz": "8x10",
+  "sha256": "d1dd745c2abc041b3e44accd9ef77b91d47388347c51a799f36450669563be3e",
+  "sha256_sumber": "a7e57c295d02308d957758d66fe9d42275f78c00060f4db1749823e19bd4bf1d",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD024/SD024/cetak/SD024-S02_4x5_8x10_2418x3018.jpg"
+ },
  "show-up-early-manifesto-saiz.webp": {
   "cetak": "/mnt/project-files/resipi/seed/sampel/etsy-10dis/SD024/SD024/cetak",
   "design": "SD024-S02",
@@ -950,6 +1370,66 @@
   "sha256_sumber": "dfbc25e7bceff0af999ca5b1e5ba28aaa6fe29e13ca5fcf21a1b54d2c67254ae",
   "sumber": "/mnt/project-files/kedai-web/mockup-wallmotto/start-where-you-are/SD013F02-S04_T240-112-C.jpg",
   "templat": "T240-112-C"
+ },
+ "start-where-you-are-saiz-11x14.webp": {
+  "design": "SD013F02-S04",
+  "jenis": "saiz5",
+  "px": [
+   154,
+   196
+  ],
+  "saiz": "11x14",
+  "sha256": "0a4207b157581214c1f84472bf29f9568efc585121b290a888c55f7b9dee6334",
+  "sha256_sumber": "10c930ce63c22ccfdf40652bbe46f2cbe0f4bc29d2d5e9535f30553c395cd708",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD013/font/SD013F02/cetak/SD013F02-S04_11x14_3318x4218.jpg"
+ },
+ "start-where-you-are-saiz-16x20.webp": {
+  "design": "SD013F02-S04",
+  "jenis": "saiz5",
+  "px": [
+   224,
+   280
+  ],
+  "saiz": "16x20",
+  "sha256": "9a9b3c45b29179610bcbfbd88c14b421e134204e935711055a99152c3f02076b",
+  "sha256_sumber": "9ca468c3295d4fec806e7ac5cc5e58e5ed06f252c98fb48a79dc1d0a3d60ed04",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD013/font/SD013F02/cetak/SD013F02-S04_4x5_16x20_4818x6018.jpg"
+ },
+ "start-where-you-are-saiz-18x24.webp": {
+  "design": "SD013F02-S04",
+  "jenis": "saiz5",
+  "px": [
+   252,
+   336
+  ],
+  "saiz": "18x24",
+  "sha256": "636e3f2d1e9946b1377302c7dc574aa15d723bd8da5237e4345b7ab175ede05f",
+  "sha256_sumber": "da5c31ba262d52083ad6b1cfc1a83dad6fc092164cf65ff58a9979f83c98c080",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD013/font/SD013F02/cetak/SD013F02-S04_3x4_5418x7218.jpg"
+ },
+ "start-where-you-are-saiz-24x36.webp": {
+  "design": "SD013F02-S04",
+  "jenis": "saiz5",
+  "px": [
+   336,
+   504
+  ],
+  "saiz": "24x36",
+  "sha256": "8ec9d4843219c26fbbf7871c5adb453c574be97b76aa5338a0e27d8129919f0c",
+  "sha256_sumber": "e8490d004ff76251dc8376dfa5181eb32484a799174d40286c8134d109a16ea6",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD013/font/SD013F02/cetak/SD013F02-S04_2x3_7218x10818.jpg"
+ },
+ "start-where-you-are-saiz-8x10.webp": {
+  "design": "SD013F02-S04",
+  "jenis": "saiz5",
+  "px": [
+   112,
+   140
+  ],
+  "saiz": "8x10",
+  "sha256": "7b5218e25208cb12938d4560f26a1d77db86123f9351eb023bdb06df24134701",
+  "sha256_sumber": "20663777c044349cab9c135b5581ea65191396bdd0b46b902f08afb80120cac6",
+  "sumber": "/mnt/project-files/resipi/seed/sampel/SD013/font/SD013F02/cetak/SD013F02-S04_4x5_8x10_2418x3018.jpg"
  },
  "start-where-you-are-saiz.webp": {
   "cetak": "/mnt/project-files/resipi/seed/sampel/SD013/font/SD013F02/cetak",

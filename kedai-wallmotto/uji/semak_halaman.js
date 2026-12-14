@@ -4,6 +4,8 @@
 // 3) Setiap produk WAJIB ada design rata (tanpa bingkai/mockup) yang boleh dizum: fail >= 1800 px lebar, zum berfungsi.
 // 4) Maklumat produk ikut format: bila Digital dipilih tiada item cetakan/pos kelihatan, dan sebaliknya.
 // 5) Galeri setiap produk: 7 mockup (gambar utama = Imej utama) + design rata + carta saiz; semua slaid dimuat.
+// 6) Pratonton saiz hidup (14 Dis): di bawah pemilih saiz ada carta skala dengan 5 design (satu setiap saiz) yang dimuat,
+//    kotak saiz dipilih diserlahkan (is-on), kapsyen "Shown: <saiz> in (<cm> cm)" ikut saiz yang diklik, pautan zum imej semua saiz.
 // Guna: node uji/semak_halaman.js [url asas] [folder keluaran]   (lalai http://127.0.0.1:9400 ./uji/keluaran)
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -94,6 +96,30 @@ const HAD = 0.40, AMARAN = 0.25; // bahagian gambar tersorok: > HAD gagal; antar
           if (f === 'digital' && /protective tube|ships for|We ship/i.test(r4.teks)) gagal.push(`${mod} ${u}: Digital masih sebut penghantaran poster`);
           if (f === 'unframed' && /Instant download|JPG files/i.test(r4.teks)) gagal.push(`${mod} ${u}: Unframed masih sebut muat turun`);
           const acc = await p.$('.f11-acc'); if (acc) { await acc.scrollIntoViewIfNeeded(); await acc.screenshot({ path: `${out}/${mod}-${nama}-maklumat-${f}.png` }); }
+        }
+        // 6) pratonton saiz hidup di bawah pemilih saiz (format Unframed masih dipilih dari semakan 4)
+        const r6 = await p.evaluate(async () => {
+          const box = document.querySelector('[data-f11-sizeprev]'); if (!box || box.offsetParent === null) return { tiada: true };
+          const ims = [...box.querySelectorAll('svg image[data-size]')];
+          const muat = await Promise.all(ims.map(im => new Promise(r => { const t = new Image(); t.onload = () => r(t.naturalWidth > 0); t.onerror = () => r(false); t.src = im.getAttribute('href'); })));
+          const out = { n: ims.length, rosak: ims.filter((im, i) => !muat[i]).map(im => im.getAttribute('data-size')), langkah: [], zum: !!box.querySelector('a[data-f11-zoom]') };
+          for (const k of ['24x36', '8x10']) {
+            const i = document.querySelector(`input[name="f11_size"][value="${k}"]`); if (!i) { out.langkah.push(k + ': tiada chip'); continue; }
+            i.click(); await new Promise(r => setTimeout(r, 200));
+            const on = [...box.querySelectorAll('[data-size].is-on')].map(e => e.getAttribute('data-size'));
+            const cap = (box.querySelector('[data-f11-sizecap]') || {}).textContent || '';
+            if (!on.length || on.some(v => v !== k)) out.langkah.push(k + ': kotak diserlah ' + JSON.stringify(on));
+            if (!cap.includes(k.replace('x', '×') + ' in') || !/\d cm\)/.test(cap)) out.langkah.push(k + ': kapsyen "' + cap + '"');
+          }
+          return out;
+        });
+        if (r6.tiada) gagal.push(`${mod} ${u}: TIADA pratonton saiz hidup di bawah pemilih saiz`);
+        else {
+          if (r6.n !== 5) gagal.push(`${mod} ${u}: pratonton saiz ada ${r6.n} design, mesti 5`);
+          if (r6.rosak.length) gagal.push(`${mod} ${u}: design saiz tidak dimuat ${r6.rosak}`);
+          if (!r6.zum) gagal.push(`${mod} ${u}: pratonton saiz tiada pautan zum imej semua saiz`);
+          r6.langkah.forEach(x => gagal.push(`${mod} ${u}: pratonton saiz ${x}`));
+          const pv = await p.$('[data-f11-sizeprev]'); if (pv) { await pv.scrollIntoViewIfNeeded(); await p.waitForTimeout(250); await pv.screenshot({ path: `${out}/${mod}-${nama}-saiz-hidup.png` }); }
         }
         const sp = await p.$('#f11-space');
         if (sp) { await sp.scrollIntoViewIfNeeded(); await p.waitForTimeout(300); await sp.screenshot({ path: `${out}/${mod}-${nama}-ruang.png` }); }

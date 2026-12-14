@@ -79,6 +79,8 @@
 			q('.f11-tb__d', shipRow).textContent = v && v.ship != null ? (f === 'unframed' ? 'US shipping ' + money(v.ship) + ', each extra print ' + money(D.extra) + '.' + wi : 'US shipping ' + money(v.ship) + ' for a framed print.') : '';
 		}
 		qa('.f11-sc [data-size]').forEach(function (e) { e.classList.toggle('is-on', print && e.getAttribute('data-size') === st.s); });
+		var cap = q('[data-f11-sizecap]', form);
+		if (cap && print && sz.label) { cap.textContent = 'Shown: ' + sz.label + ' in (' + sz.cm + ' cm)'; }
 		if (sticky) {
 			if (ready) {
 				stA.textContent = f === 'digital' ? 'Digital download' : (f === 'unframed' ? 'Unframed, ' : 'Framed, ') + sz.label;
