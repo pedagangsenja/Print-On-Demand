@@ -106,7 +106,7 @@ function f11s_media( $src, $name, $alt, $caption = '' ) {
 }
 // Gambar: mockup yang LULUS QC 3 lapis (seed Lulus Azim, templat bersih ujian hitam) + design rata penuh.
 // Sumber: /mnt/project-files/resipi/seed/sampel/ (lihat README). Jangan guna gambar pratonton gaya laman.
-$prices = array( '8x10' => '16.99', '11x14' => '19.99', '16x20' => '27.99', '18x24' => '29.99', '24x36' => '39.99' );
+$prices = array( '8x10' => '27.90', '11x14' => '29.90', '16x20' => '34.90', '18x24' => '37.90', '24x36' => '49.90' );
 $list   = array(
 	array( 'its-not-luck', 'It’s Not Luck', array( 'Motivation', 'Gym' ), 'Motivational typography poster', true ),
 	array( 'do-it-for-future-you', 'Do It for Future You', array( 'Motivation', 'Gym' ), 'Motivational typography poster', true ),
@@ -160,7 +160,7 @@ foreach ( $list as $row ) {
 	update_post_meta( $pid, '_f11_kind', $kind );
 	$ids[ $slug ] = $pid;
 	if ( ! $old ) {
-		$want = array( array( 'digital-download', '5-files', '6.99' ) );
+		$want = array( array( 'digital-download', '5-files', '9.90' ) );
 		foreach ( $prices as $s => $pr ) {
 			$want[] = array( 'unframed-print', $s, $pr );
 		}

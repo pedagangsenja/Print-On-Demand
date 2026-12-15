@@ -44,7 +44,7 @@ if ( $f11_blank ) {
 			<?php endif; ?>
 		</div>
 		<?php if ( 'digital' === $f11_show ) : ?>
-		<p class="f11-list__note">Every design comes as an instant download for <?php echo esc_html( f11_money( 6.99 ) ); ?>: five print-ready files, from 8×10 to 24×36 in. Open a design and choose Digital.</p>
+		<p class="f11-list__note">Every design comes as an instant download for <?php echo esc_html( f11_money( 9.90 ) ); ?>: five print-ready files, from 8×10 to 24×36 in. Open a design and choose Digital.</p>
 		<?php endif; ?>
 		<?php echo f11_theme_pills(); ?>
 		<?php if ( $f11_blank ) : ?>

@@ -2,7 +2,7 @@
 
 Buka pautan ini dalam Chrome, Edge atau Safari (komputer lebih baik):
 
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/pedagangsenja/Print-On-Demand/claude/project-thread-a3ocff/kedai-wallmotto/blueprint.json
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/pedagangsenja/Print-On-Demand/claude/project-thread-ry9dwu/kedai-wallmotto/blueprint.json
 
 Kali pertama mengambil masa 1 hingga 2 minit (WordPress, WooCommerce 11.3.1, Kadence 1.6.0.2 dan tema Fable 11 dipasang dalam pelayar).
 
@@ -73,3 +73,7 @@ Keputusan pemilik 14 Dis 2026 (thread Saiz 1, "ya"): di bawah pemilih saiz, cart
 - 7 Penapis: `site.js` ambil halaman di latar dan ganti senarai + pilihan (panel kekal terbuka, URL dikemas `replaceState`), butang "Show N designs". Tanpa JS pautan biasa masih berfungsi.
 - 8 "Adding…" + gelang berpusing pada butang sibuk. 9 butang kuantiti troli 44×44 px. 10 placeholder "Search by word or theme", jalur kategori pudar di hujung kanan. 11 menu telefon bermula "All posters". 12 laci troli desktop setinggi isi. Dialog zum pudar masuk 180 ms.
 - v0.8.2 (uji semula Test Drive, lulus pemilik 13 Dis 12:42 PM): skrin < 360 px label "Sort by" disorok daripada mata supaya pilihan tidak terpotong (320 px: perlu 71, ruang 131); `statik.py` buang `aria-current` "Our studio" dalam cart.html/checkout.html dan `uji.js` menyemaknya. Tidak dibaiki (dibiarkan): butang − / + troli 2 px tak sejajar dengan Remove.
+
+## Harga baharu (v0.9.1, 15 Dis 2026)
+- Unframed 8x10 $27.90, 11x14 $29.90, 16x20 $34.90, 18x24 $37.90, 24x36 $49.90; digital 5 fail $9.90 (Azim lulus 15 Dis, thread Harga 1). Sumber: `persediaan/setup.php` `$prices` + varian digital, nota kedai `archive-product.php`.
+- `semak_gambar.py` kini GAGAL kerana folder fail cetak seed dipadam 14 Dis (`/mnt/project-files/resipi/seed/cetak-dipadam-14dis.txt`), bukan kerana gambar berubah. Untuk v0.9.1, `dist/persediaan.zip` hanya dikemas kini `setup.php` (gambar sama dengan v0.9.0 yang lulus). Jana semula fail cetak atau kemas kini log sebelum tambah gambar baharu.
