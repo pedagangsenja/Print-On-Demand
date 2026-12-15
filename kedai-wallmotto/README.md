@@ -2,7 +2,7 @@
 
 Buka pautan ini dalam Chrome, Edge atau Safari (komputer lebih baik):
 
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/pedagangsenja/Print-On-Demand/claude/project-thread-ry9dwu/kedai-wallmotto/blueprint.json
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/pedagangsenja/Print-On-Demand/claude/project-thread-60hb5s/kedai-wallmotto/blueprint.json
 
 Kali pertama mengambil masa 1 hingga 2 minit (WordPress, WooCommerce 11.3.1, Kadence 1.6.0.2 dan tema Fable 11 dipasang dalam pelayar).
 
@@ -77,3 +77,13 @@ Keputusan pemilik 14 Dis 2026 (thread Saiz 1, "ya"): di bawah pemilih saiz, cart
 ## Harga baharu (v0.9.1, 15 Dis 2026)
 - Unframed 8x10 $27.90, 11x14 $29.90, 16x20 $34.90, 18x24 $37.90, 24x36 $49.90; digital 5 fail $9.90 (Azim lulus 15 Dis, thread Harga 1). Sumber: `persediaan/setup.php` `$prices` + varian digital, nota kedai `archive-product.php`.
 - `semak_gambar.py` kini GAGAL kerana folder fail cetak seed dipadam 14 Dis (`/mnt/project-files/resipi/seed/cetak-dipadam-14dis.txt`), bukan kerana gambar berubah. Untuk v0.9.1, `dist/persediaan.zip` hanya dikemas kini `setup.php` (gambar sama dengan v0.9.0 yang lulus). Jana semula fail cetak atau kemas kini log sebelum tambah gambar baharu.
+
+## Pembaikan Audit Web 3 (v0.10.0, 15 Dis 2026)
+Azim lulus 15 Dis 10:59 AM ("Lulus, Nama Azim, Malaysia"): cadangan 2, 3, 4, 5, 6, 9, 11 audit 14 Dis.
+- **Ayat pos 24×36 (4):** laci troli (`functions.php` `shipNote`) dan baris troli (`inc/checkout.php`) tidak lagi janji "$7.39 / $12.19" bila ada 24×36; troli sentiasa tunjuk jumlah tepat.
+- **Tempat cetak ikut negara (5):** `f11_print_origin( $zone )` dalam `inc/data.php`. "Printed in the USA" hanya untuk pesanan AS; luar AS = "Printed to order by our print partner." (troli, checkout, terima kasih, emel, jejak pesanan, jalur atas, kaki laman, FAQ, Shipping).
+- **Terms, Privasi, About (2 + 3):** About sebut Azim, Malaysia; Terms §10 undang-undang Malaysia (bacaan Claude daripada "Malaysia", bukan nasihat guaman); Privasi ikut PayPal sahaja.
+- **Kandungan produk + kongsi (6):** `persediaan/setup.php` setiap produk ada `$words` (ayat pada poster, disalin dari design rata) + `$about` (huraian unik); blok "About this design" (`f11_product_about`); `inc/seo.php` = meta description, og:title/description/image, twitter:card, harga produk, favicon (`assets/img/favicon-*.png`, `apple-touch-icon.png`). Tambah produk baharu = WAJIB isi `$words` + `$about`.
+- **Slaid "What you get" (9):** lukisan garis SVG (`f11_whatyouget`) sebagai slaid terakhir galeri + thumbnail; bukan mockup, tiada gambar baharu. `semak_halaman.js` semakan 5 masih lulus (slaid `--chart` tidak dikira mockup).
+- **Kecil (11):** kredit ikon dipindah dari About ke Terms §7; zum poster putih ada latar kelabu + garis tepi; carian kosong (`?s=`) dihala ke kedai.
+- Zip `dist/` dibina tanpa pintu gambar atas sebab sama dengan v0.9.1 (fail cetak seed dipadam 14 Dis); `git status persediaan/img` = tiada perubahan gambar.

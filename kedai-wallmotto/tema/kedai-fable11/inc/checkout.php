@@ -74,7 +74,7 @@ function f11_cart_more() {
 		$t         = f11_ship_table( $z );
 		$txt[ $z ] = array(
 			$print ? 'Add another print and it ships for ' . f11_money( $t['extra'] ) : 'Add a print to your order',
-			$print ? 'Your first print ships for ' . f11_money( min( $t['unframed'] ) ) . '.' : 'The first print ships for ' . f11_money( min( $t['unframed'] ) ) . ', each extra print for ' . f11_money( $t['extra'] ) . '.',
+			$print ? 'Shipping is charged once per order, not once per poster.' : 'The first print ships for ' . f11_money( min( $t['unframed'] ) ) . ', each extra print for ' . f11_money( $t['extra'] ) . '.',
 		);
 	}
 	// Kedua-dua zon ditulis sebagai data-*: cart.js menukar ayat bila pembeli menukar negara pos tanpa muat semula.
@@ -115,7 +115,7 @@ function f11_cart_assure() {
 		'us'   => $us ? 'Arrives ' . $us : 'Printed to order in the USA',
 		'intl' => 'Usually arrives in ' . f11_eta_weeks_text( 'intl' ),
 	);
-	$out .= '<div class="f11-assure__row" data-f11-as="ship"' . ( $digital ? ' hidden' : '' ) . '>' . f11_icon( 'truck', 22 ) . '<div><div class="f11-assure__t" data-f11-z data-us="' . esc_attr( $eta['us'] ) . '" data-intl="' . esc_attr( $eta['intl'] ) . '">' . esc_html( $eta[ f11_ship_zone( $cc ) ] ) . '</div><div class="f11-assure__d">Printed to order in the USA. We email your tracking number when it ships.</div></div></div>';
+	$out .= '<div class="f11-assure__row" data-f11-as="ship"' . ( $digital ? ' hidden' : '' ) . '>' . f11_icon( 'truck', 22 ) . '<div><div class="f11-assure__t" data-f11-z data-us="' . esc_attr( $eta['us'] ) . '" data-intl="' . esc_attr( $eta['intl'] ) . '">' . esc_html( $eta[ f11_ship_zone( $cc ) ] ) . '</div><div class="f11-assure__d" data-f11-z data-us="' . esc_attr( f11_print_origin( 'us' ) . ' We email your tracking number when it ships.' ) . '" data-intl="' . esc_attr( f11_print_origin( 'intl' ) . ' We email your tracking number when it ships.' ) . '">' . esc_html( f11_print_origin( f11_ship_zone( $cc ) ) ) . ' We email your tracking number when it ships.</div></div></div>';
 	if ( $r ) {
 		$out .= '<div class="f11-assure__row" data-f11-as="ship"' . ( $digital ? ' hidden' : '' ) . '>' . f11_icon( 'shield', 22 ) . '<div><div class="f11-assure__t">' . esc_html( $r[1] ) . '</div><div class="f11-assure__d">' . esc_html( $r[2] ) . '</div></div></div>';
 	}

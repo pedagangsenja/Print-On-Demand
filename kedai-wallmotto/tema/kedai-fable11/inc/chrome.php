@@ -64,8 +64,8 @@ function f11_header() {
 	?>
 	<div class="f11-util">
 		<div class="f11-con f11-util__in">
-			<span class="f11-util__d">Printed in the USA and shipped worldwide. US shipping from <?php echo esc_html( $first ); ?>, international from <?php echo esc_html( $first_i ); ?>.</span>
-			<span class="f11-util__m">Printed in the USA. Shipped worldwide.</span>
+			<span class="f11-util__d">Made to order and shipped worldwide. US orders are printed in the USA. US shipping from <?php echo esc_html( $first ); ?>, international from <?php echo esc_html( $first_i ); ?>.</span>
+			<span class="f11-util__m">Made to order. Shipped worldwide.</span>
 			<span class="f11-util__links"><?php echo f11_util_links(); // phpcs:ignore ?></span>
 		</div>
 	</div>
@@ -128,7 +128,7 @@ function f11_footer() {
 		<div class="f11-con f11-foot__grid">
 			<div class="f11-foot__brand">
 				<div class="f11-logo"><?php echo esc_html( $name ); ?></div>
-				<p>Typography posters designed by an independent studio and printed to order in the USA.</p>
+				<p>Typography posters designed by an independent studio and printed to order.</p>
 				<p><a class="f11-link" href="mailto:<?php echo esc_attr( f11_brand_email() ); ?>"><?php echo esc_html( f11_brand_email() ); ?></a></p>
 			</div>
 			<?php foreach ( f11_footer_cols() as $h => $links ) : ?>
@@ -141,7 +141,7 @@ function f11_footer() {
 			<?php endforeach; ?>
 		</div>
 		<div class="f11-con"><div class="f11-foot__bar">
-			<span>© <?php echo esc_html( gmdate( 'Y' ) . ' ' . $name ); ?>. Designed independently. Printed in the USA. <button type="button" class="f11-foot__ck" data-f11-cookie aria-haspopup="dialog">Cookie settings</button></span>
+			<span>© <?php echo esc_html( gmdate( 'Y' ) . ' ' . $name ); ?>. Designed independently. Printed to order. <button type="button" class="f11-foot__ck" data-f11-cookie aria-haspopup="dialog">Cookie settings</button></span>
 			<?php echo f11_paybadges(); // phpcs:ignore ?>
 		</div></div>
 	</footer>

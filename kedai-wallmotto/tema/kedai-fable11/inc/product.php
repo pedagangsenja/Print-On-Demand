@@ -135,8 +135,55 @@ function f11_tb_row( $icon, $title, $desc, $show, $attr = '' ) {
 	return '<div class="f11-tb__r" data-f11-show="' . esc_attr( $show ) . '"' . $attr . '>' . f11_icon( $icon, 20 ) . '<div><div class="f11-tb__t">' . esc_html( $title ) . '</div><div class="f11-tb__d">' . esc_html( $desc ) . '</div></div></div>';
 }
 
+/** Huraian unik + ayat penuh pada poster (Audit Web 3 no. 6). Kosong jika produk belum diberi huraian. */
+function f11_product_about( $product ) {
+	$desc  = trim( wp_strip_all_tags( (string) strtok( (string) $product->get_description(), "\n" ) ) ); // perenggan pertama = huraian
+	$words = trim( (string) get_post_meta( $product->get_id(), '_f11_words', true ) );
+	if ( '' === $desc && '' === $words ) {
+		return '';
+	}
+	$out = '<section class="f11-about" aria-labelledby="f11-about-h"><h2 class="f11-about__h" id="f11-about-h">About this design</h2>';
+	if ( '' !== $desc ) {
+		$out .= '<p>' . esc_html( $desc ) . '</p>';
+	}
+	if ( '' !== $words ) {
+		$out .= '<p class="f11-about__w"><span class="f11-about__k">The poster reads</span> “' . esc_html( $words ) . '”</p>';
+	}
+	return $out . '</section>';
+}
+
+/**
+ * Lukisan "What you get" (Audit Web 3 no. 9): semua gambar galeri berbingkai kayu, tetapi yang dijual ialah
+ * poster tanpa bingkai atau fail. Ini LUKISAN garis (seperti carta saiz), bukan mockup, jadi tidak melalui pintu gambar.
+ * $mini = ikon kecil untuk thumbnail.
+ */
+function f11_whatyouget( $mini = false ) {
+	$ink = '#17201C';
+	if ( $mini ) {
+		return '<svg viewBox="0 0 44 44" width="30" height="30" fill="none" stroke="' . $ink . '" stroke-width="1.6" aria-hidden="true"><rect x="13" y="5" width="18" height="23" fill="#fff"/><rect x="6" y="32" width="32" height="8" rx="4" fill="#F3F4F1"/></svg>';
+	}
+	$f  = 'font-family="Instrument Sans,Helvetica Neue,Arial,sans-serif"';
+	$o  = '<svg viewBox="0 0 360 290" role="img" aria-labelledby="f11-wyg-t f11-wyg-d" ' . $f . '><title id="f11-wyg-t">What you get</title><desc id="f11-wyg-d">Unframed print: one poster, rolled in a protective tube, with no frame. Digital download: five JPG files that you print yourself.</desc>';
+	$o .= '<text x="180" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="' . $ink . '">What you get</text>';
+	// Kiri: helaian poster + tiub.
+	$o .= '<g stroke="' . $ink . '" stroke-width="1.5" stroke-linejoin="round"><rect x="50" y="44" width="80" height="106" fill="#fff"/><rect x="24" y="166" width="132" height="26" rx="13" fill="#F3F4F1"/><ellipse cx="143" cy="179" rx="6" ry="13" fill="#fff"/></g>';
+	$o .= '<g fill="' . $ink . '"><rect x="62" y="76" width="46" height="7"/><rect x="62" y="89" width="38" height="7"/><rect x="62" y="102" width="52" height="7"/></g>';
+	$o .= '<text x="90" y="222" text-anchor="middle" font-size="14" font-weight="600" fill="' . $ink . '">Unframed print</text>';
+	$o .= '<text text-anchor="middle" font-size="12.5" fill="#57605B"><tspan x="90" y="242">One poster, rolled in a</tspan><tspan x="90" y="259">protective tube. No frame.</tspan></text>';
+	$o .= '<line x1="180" y1="44" x2="180" y2="264" stroke="#DDE0DB" stroke-width="1"/>';
+	// Kanan: lima fail JPG bertindih.
+	$o .= '<g stroke="' . $ink . '" stroke-width="1.5" stroke-linejoin="round" fill="#fff">';
+	for ( $i = 0; $i < 5; $i++ ) {
+		$o .= '<rect x="' . ( 216 + 9 * $i ) . '" y="' . ( 44 + 9 * $i ) . '" width="72" height="90"/>';
+	}
+	$o .= '</g><text x="288" y="135" text-anchor="middle" font-size="15" font-weight="600" fill="' . $ink . '">JPG</text>';
+	$o .= '<text x="270" y="222" text-anchor="middle" font-size="14" font-weight="600" fill="' . $ink . '">Digital download</text>';
+	$o .= '<text text-anchor="middle" font-size="12.5" fill="#57605B"><tspan x="270" y="242">Five JPG files that</tspan><tspan x="270" y="259">you print yourself.</tspan></text>';
+	return $o . '</svg>';
+}
+
 function f11_studio() {
-	return '<p><strong>From the studio.</strong> Designed in our own studio and printed on matte poster paper by our print partner in the USA. Questions? <a class="f11-link" href="mailto:' . esc_attr( f11_brand_email() ) . '">' . esc_html( f11_brand_email() ) . '</a></p>';
+	return '<p><strong>From the studio.</strong> Designed in our own studio and printed to order on matte poster paper. Questions? <a class="f11-link" href="mailto:' . esc_attr( f11_brand_email() ) . '">' . esc_html( f11_brand_email() ) . '</a></p>';
 }
 
 /**
@@ -151,21 +198,21 @@ function f11_accordion_items( $d = array() ) {
 	$ship   = sprintf( 'In the US, the first print ships for %1$s (%2$s for 24×36) and each extra print for %3$s. ', f11_money( min( $t['unframed'] ) ), f11_money( max( $t['unframed'] ) ), f11_money( $t['extra'] ) ) . ( $framed ? sprintf( 'Framed prints ship from %s. ', f11_money( min( $t['framed'] ) ) ) : '' )
 		. sprintf( 'Outside the US, the first print ships for %1$s (%2$s for 24×36) and each extra print from %3$s; delivery usually takes %4$s, and your country may charge import duties or taxes on delivery. ', f11_money( min( $ti['unframed'] ) ), f11_money( max( $ti['unframed'] ) ), f11_money( $ti['extra'] ), f11_eta_weeks_text( 'intl' ) )
 		. 'You see the exact shipping cost in your cart before you pay.';
-	$paper  = 'Printed on matte poster paper by our print partner in the USA. Colors can look slightly different on a screen and on paper.';
+	$paper  = 'Printed to order on matte poster paper by our print partner. US orders are printed in the USA. Colors can look slightly different on a screen and on paper.';
 	$repl   = 'Free replacement if your poster arrives damaged or misprinted: email us a photo within 30 days and we print it again. Each print is made to order, so we can’t take returns for a change of mind.';
 	return apply_filters(
 		'f11_accordion_items',
 		array(
 			// Belum pilih format: terangkan kedua-dua pilihan.
-			array( 'What you get', 'Choose a format above. Digital download: 5 print-ready JPG files that you print yourself. Unframed print: one matte poster, printed in the USA and shipped rolled in a protective tube. The frame in the photos is not included.', 'landing' ),
+			array( 'What you get', 'Choose a format above. Digital download: 5 print-ready JPG files that you print yourself. Unframed print: one matte poster, printed to order and shipped rolled in a protective tube. The frame in the photos is not included.', 'landing' ),
 			array( 'Paper and print', $paper, 'landing' ),
-			array( 'Shipping and delivery', 'Digital downloads are ready right after payment and nothing is shipped. Prints ship worldwide from the USA. ' . $ship, 'landing' ),
+			array( 'Shipping and delivery', 'Digital downloads are ready right after payment and nothing is shipped. Prints ship to the US and most other countries. ' . $ship, 'landing' ),
 			array( 'Returns and replacements', $repl . ' Digital files can’t be refunded.', 'landing' ),
 			array( 'How to print a digital download', 'You get 5 print-ready JPG files that cover every size from 8×10 to 24×36 in, plus A sizes, and a short printing guide. Print at home, at a local print shop or with an online print service. For personal use.', 'landing' ),
 			// Cetakan.
-			array( 'What you get', 'One matte poster in the size you choose, printed in the USA and shipped rolled in a protective tube. ' . ( $framed ? 'The frame is included only with Framed print.' : 'The frame in the photos is not included.' ), $print ),
+			array( 'What you get', 'One matte poster in the size you choose, printed to order and shipped rolled in a protective tube. ' . ( $framed ? 'The frame is included only with Framed print.' : 'The frame in the photos is not included.' ), $print ),
 			array( 'Paper and print', $paper, $print ),
-			array( 'Shipping and delivery', 'We ship worldwide from the USA. ' . $ship, $print ),
+			array( 'Shipping and delivery', 'We ship to the US and most other countries. ' . $ship, $print ),
 			array( 'Returns and replacements', $repl, $print ),
 			// Muat turun digital: tiada apa-apa dihantar.
 			array( 'What you get', '5 print-ready JPG files at 300 DPI and a short printing guide. The files cover 2:3 ratio (up to 24×36 in), 3:4 ratio (up to 18×24 in), 4:5 ratio (8×10 and 16×20 in), 11×14 in and A sizes (up to A1). Nothing is shipped: no paper, print or frame is included.', 'digital' ),
@@ -266,10 +313,10 @@ function f11_buybox( $product, $d ) {
 			<?php
 			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 			$ship_i = f11_ship_table( 'intl' );
-			echo f11_tb_row( 'truck', 'Printed in the USA, shipped worldwide', sprintf( 'US shipping from %s. International from %s.', f11_money( min( $ship['unframed'] ) ), f11_money( min( $ship_i['unframed'] ) ) ), 'landing' );
+			echo f11_tb_row( 'truck', 'Made to order, shipped worldwide', sprintf( 'US shipping from %s. International from %s.', f11_money( min( $ship['unframed'] ) ), f11_money( min( $ship_i['unframed'] ) ) ), 'landing' );
 			echo f11_tb_row( 'download', 'Download right after payment', 'The link is on the confirmation page and in your email.', 'digital' );
 			echo f11_tb_row( 'mail', 'Trouble with a file?', 'Email us and we send the link again.', 'digital' );
-			echo f11_tb_row( 'truck', 'Printed in the USA', '', 'unframed framed', ' data-f11-shiprow hidden' );
+			echo f11_tb_row( 'truck', 'Printed to order', '', 'unframed framed', ' data-f11-shiprow hidden' );
 			echo f11_tb_row( 'shield', 'Free replacement if your poster arrives damaged', 'Send us a photo within 30 days and we print it again.', 'landing unframed framed' );
 			echo f11_tb_row( 'lock', 'Secure checkout', f11_pay_line(), 'landing digital unframed framed' );
 			// phpcs:enable

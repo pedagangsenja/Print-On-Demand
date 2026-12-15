@@ -7,9 +7,9 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'F11_VER', '0.8.2' );
+define( 'F11_VER', '0.10.0' );
 
-foreach ( array( 'data', 'chrome', 'product', 'shop', 'checkout', 'list', 'orders', 'pages', 'emails' ) as $f11_file ) {
+foreach ( array( 'data', 'chrome', 'product', 'shop', 'checkout', 'list', 'orders', 'pages', 'emails', 'seo' ) as $f11_file ) {
 	require get_stylesheet_directory() . '/inc/' . $f11_file . '.php';
 }
 
@@ -103,7 +103,7 @@ add_action(
 				'api'      => esc_url_raw( rest_url( 'wc/store/v1/' ) ),
 				'cart'     => wc_get_cart_url(),
 				'checkout' => wc_get_checkout_url(),
-				'shipNote' => sprintf( 'US shipping is %1$s for the first print and %2$s for each extra print. Outside the US it starts at %3$s. Digital downloads have no shipping.', f11_money( min( $t['unframed'] ) ), f11_money( $t['extra'] ), f11_money( min( f11_ship_table( 'intl' )['unframed'] ) ) ),
+				'shipNote' => sprintf( 'US shipping is %1$s for the first print (%4$s for a 24×36) and %2$s for each extra print. Outside the US it starts at %3$s. Your cart shows the exact amount.', f11_money( min( $t['unframed'] ) ), f11_money( $t['extra'] ), f11_money( min( f11_ship_table( 'intl' )['unframed'] ) ), f11_money( max( $t['unframed'] ) ) ),
 			);
 			wp_add_inline_script( 'f11-site', 'window.f11cfg=' . wp_json_encode( $cfg ) . ';', 'before' );
 		}

@@ -70,7 +70,7 @@ else :
 							echo '<div class="f11-tb__r">' . f11_icon( 'truck', 20 ) . '<div><div class="f11-tb__t">Shipped' . ( $f11_track['carrier'] ? ' with ' . esc_html( $f11_track['carrier'] ) : '' ) . '</div><div class="f11-tb__d">Tracking number ' . $f11_tl . '</div></div></div>';
 						} else {
 							$f11_eta = f11_eta_text( $f11_date, f11_order_eta_kind( $order ) );
-							echo '<div class="f11-tb__r">' . f11_icon( 'truck', 20 ) . '<div><div class="f11-tb__t">' . ( $f11_eta ? 'Estimated arrival ' . esc_html( $f11_eta ) : 'Printed to order in the USA' ) . '</div><div class="f11-tb__d">Each poster is printed to order in the USA. We email your tracking number as soon as it ships.</div></div></div>';
+							echo '<div class="f11-tb__r">' . f11_icon( 'truck', 20 ) . '<div><div class="f11-tb__t">' . ( $f11_eta ? 'Estimated arrival ' . esc_html( $f11_eta ) : 'Printed to order' ) . '</div><div class="f11-tb__d">' . esc_html( f11_print_origin( f11_ship_zone( $order->get_shipping_country() ) ) ) . ' We email your tracking number as soon as it ships.</div></div></div>';
 						}
 						?>
 						<div class="f11-tb__r"><?php echo f11_icon( 'pencil', 20 ); ?><div><div class="f11-tb__t">Need to change something?</div><div class="f11-tb__d">Write to <?php echo esc_html( $f11_mail ); ?> within 12 hours of ordering and we will change or cancel it. After that it may already be printing.</div></div></div>

@@ -239,7 +239,7 @@ function f11_mail_order_body( $order, $kind, $sent_to_admin = false, $plain_text
 			echo f11_mail_h2( $one ? 'Your print' : 'Your prints' );
 			echo f11_mail_rows(
 				array(
-					array( $eta ? 'Estimated arrival ' . $eta : 'Printed to order in the USA', 'Each poster is printed to order in the USA. We email your tracking number as soon as it ships.' ),
+					array( $eta ? 'Estimated arrival ' . $eta : 'Printed to order', f11_print_origin( f11_ship_zone( $order->get_shipping_country() ) ) . ' We email your tracking number as soon as it ships.' ),
 					array( 'Need to change something?', 'Reply to this email within 12 hours of ordering and we will change or cancel it. After that it may already be printing.' ),
 					$repl,
 				)

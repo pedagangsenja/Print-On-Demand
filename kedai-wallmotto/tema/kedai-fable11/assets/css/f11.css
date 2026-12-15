@@ -577,3 +577,14 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-gal__slide--sizes{padding:0;border:0;background:#F4F1EC}
 .f11-gal__slide--sizes .f11-gal__img{width:100%;height:100%;object-fit:contain}
 .f11-gal__th--chart img{object-fit:cover!important;transform:scale(1.7)}
+
+/* Audit Web 3 (v0.10.0): huraian design, slaid "What you get", zum poster putih nampak tepi */
+.f11-about{margin:22px 0 8px}
+.f11-about__h{margin:0 0 8px!important;font:600 16px/1.3 var(--f11-fb);color:var(--f11-ink)}
+.f11-about p{margin:0 0 10px!important;font-size:15px;line-height:1.55;color:var(--f11-sub)}
+.f11-about p.f11-about__w{color:var(--f11-ink)}
+.f11-about__k{display:block;margin-bottom:2px;font-size:13px;color:var(--f11-sub)}
+.f11-gal__slide--get>svg{max-width:360px}
+.f11-gal__th--get svg{width:30px!important}
+.f11-zb,.f11-zb::backdrop{background:var(--f11-band)}
+.f11-zb__img{outline:1px solid var(--f11-line);outline-offset:-1px}

@@ -200,7 +200,7 @@ function f11_track_form() {
 				$out .= '<div class="f11-tb__r">' . f11_icon( 'truck', 20 ) . '<div><div class="f11-tb__t">Shipped' . ( $track['carrier'] ? ' with ' . esc_html( $track['carrier'] ) : '' ) . '</div><div class="f11-tb__d">Tracking number ' . $tl . '</div></div></div>';
 			} else {
 				$eta  = f11_eta_text( $date, f11_order_eta_kind( $order ) );
-				$out .= '<div class="f11-tb__r">' . f11_icon( 'truck', 20 ) . '<div><div class="f11-tb__t">' . ( $eta ? 'Estimated arrival ' . esc_html( $eta ) : 'Printed to order in the USA' ) . '</div><div class="f11-tb__d">We email your tracking number as soon as it ships.</div></div></div>';
+				$out .= '<div class="f11-tb__r">' . f11_icon( 'truck', 20 ) . '<div><div class="f11-tb__t">' . ( $eta ? 'Estimated arrival ' . esc_html( $eta ) : 'Printed to order' ) . '</div><div class="f11-tb__d">We email your tracking number as soon as it ships.</div></div></div>';
 			}
 		}
 		if ( $parts['digital'] && $order->is_paid() ) {

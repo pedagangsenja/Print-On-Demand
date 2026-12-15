@@ -67,6 +67,7 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 					<button type="button" class="f11-gal__th<?php echo 0 === $i ? ' is-on' : ''; ?>" aria-label="Photo <?php echo (int) $i + 1; ?>" data-f11-slide="<?php echo (int) $i; ?>"><?php echo wp_get_attachment_image( $id, 'medium', false, array( 'alt' => '', 'loading' => 'lazy' ) ); ?></button>
 					<?php endforeach; ?>
 					<button type="button" class="f11-gal__th f11-gal__th--chart" aria-label="All sizes" data-f11-slide="<?php echo count( $slides ); ?>"><?php echo $f11_sz ? wp_get_attachment_image( $f11_sz, 'medium', false, array( 'alt' => '', 'loading' => 'lazy' ) ) : f11_sizechart( 62, '', false, false ); ?></button>
+					<button type="button" class="f11-gal__th f11-gal__th--chart f11-gal__th--get" aria-label="What you get" data-f11-slide="<?php echo count( $slides ) + 1; ?>"><?php echo f11_whatyouget( true ); ?></button>
 				</div>
 				<div class="f11-gal__main">
 					<div class="f11-gal__track" data-f11-track tabindex="0" aria-label="Product photos">
@@ -84,6 +85,7 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 						<?php else : ?>
 						<div class="f11-gal__slide f11-gal__slide--chart"><?php echo f11_sizechart( 330, '', true, true, $f11_si ); ?></div>
 						<?php endif; ?>
+						<div class="f11-gal__slide f11-gal__slide--chart f11-gal__slide--get"><?php echo f11_whatyouget(); ?></div>
 					</div>
 					<a class="f11-btn f11-btn--ghost f11-gal__pin" aria-label="Save to Pinterest" href="<?php echo esc_url( f11_pin_url( $product ) ); ?>" target="_blank" rel="noopener"><?php echo f11_icon( 'save', 17, '1.8' ); ?><span>Save<span class="f11-gal__pin-x"> to Pinterest</span></span></a>
 				</div>
@@ -96,6 +98,7 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 			<?php f11_buybox( $product, $d ); ?>
 			<?php /* Telefon: nota ilustrasi di bawah kotak beli supaya tajuk + harga masuk skrin pertama. */ ?>
 			<p class="f11-gal__note f11-gal__note--m">Photos are for illustration. The frame is not included and print colors can vary slightly. See exact sizes in the <a class="f11-link" href="#f11-space">size guide</a>.</p>
+			<?php echo f11_product_about( $product ); ?>
 			<div class="f11-acc">
 				<?php foreach ( f11_accordion_items( $d ) as $f11_it ) : ?>
 				<?php list( $t, $body, $f11_show ) = $f11_it; ?>

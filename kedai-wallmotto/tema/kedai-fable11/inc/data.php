@@ -76,6 +76,14 @@ function f11_ship_zones() {
 	);
 }
 
+/**
+ * Ayat tempat cetak ikut zon (Audit Web 3 no. 5). AS: pembekal AS, jadi "in the USA" benar.
+ * Luar AS: Printify Choice boleh mencetak di rantau pembeli, jadi tiada dakwaan negara.
+ */
+function f11_print_origin( $zone = 'us' ) {
+	return 'us' === $zone ? 'Printed to order in the USA.' : 'Printed to order by our print partner.';
+}
+
 /** Zon kos pos bagi satu kod negara: 'us' untuk AS (atau kosong), 'intl' untuk negara lain. */
 function f11_ship_zone( $country ) {
 	$country = strtoupper( (string) $country );
@@ -164,7 +172,7 @@ function f11_pay_line() {
 /** Empat baris jaminan (laman utama, senarai, troli). */
 function f11_trust_rows() {
 	return array(
-		array( 'truck', 'Printed in the USA', 'Made to order and shipped rolled in a protective tube.' ),
+		array( 'truck', 'Printed to order', 'US orders are printed in the USA. Shipped rolled in a protective tube.' ),
 		array( 'shield', 'Free replacement if your poster arrives damaged', 'Send us a photo within 30 days and we print it again.' ),
 		array( 'lock', 'Secure checkout', f11_pay_line() ),
 		array( 'mail', 'Need help?', 'Email ' . f11_brand_email() . ' or use the contact form.' ),

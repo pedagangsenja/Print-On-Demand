@@ -46,7 +46,7 @@ $opts = array(
 	'woocommerce_dimension_unit'                   => 'in',
 	'woocommerce_task_list_hidden'                 => 'yes',
 	'woocommerce_cheque_settings'                  => array( 'enabled' => 'yes', 'title' => 'Test payment (demo site only)', 'description' => 'No money moves. This method exists only on the demo site.', 'instructions' => '' ),
-	'blogdescription'                              => 'Typography posters printed to order in the USA',
+	'blogdescription'                              => 'Typography posters, printed to order',
 	'permalink_structure'                          => '/%postname%/',
 	// CONTOH sahaja: hari bekerja dari pesanan hingga sampai. Ganti dengan masa sebenar pembekal sebelum lancar.
 	// 'intl' = luar AS: pengeluaran 2-7 + pos antarabangsa 10-30 hari bekerja (Printify Help, 13 Dis 2026).
@@ -108,18 +108,34 @@ function f11s_media( $src, $name, $alt, $caption = '' ) {
 // Sumber: /mnt/project-files/resipi/seed/sampel/ (lihat README). Jangan guna gambar pratonton gaya laman.
 $prices = array( '8x10' => '27.90', '11x14' => '29.90', '16x20' => '34.90', '18x24' => '37.90', '24x36' => '49.90' );
 $list   = array(
-	array( 'its-not-luck', 'It’s Not Luck', array( 'Motivation', 'Gym' ), 'Motivational typography poster', true ),
-	array( 'do-it-for-future-you', 'Do It for Future You', array( 'Motivation', 'Gym' ), 'Motivational typography poster', true ),
-	array( 'courage-definition', 'Courage Definition', array( 'Motivation', 'Office' ), 'Definition typography poster', true ),
-	array( 'hope-is-a-small-light', 'Hope Is a Small Light', array( 'Motivation' ), 'Script and capitals typography poster', true ),
-	array( 'circle-back-never', 'I’ll Circle Back on That', array( 'Office' ), 'Funny office typography poster', true ),
-	array( 'start-where-you-are', 'Start Where You Are', array( 'Motivation' ), 'Motivational typography poster', false ),
-	array( 'ambition-definition', 'Ambition Definition', array( 'Motivation', 'Office' ), 'Definition typography poster', false ),
-	array( 'show-up-early-manifesto', 'Show Up Early Manifesto', array( 'Motivation', 'Gym' ), 'Motivational manifesto poster', false ),
+	array( 'its-not-luck', 'It’s Not Luck', array( 'Motivation', 'Gym' ), 'Motivational typography poster', true,
+		'It’s not luck. It’s the work you do when no one is watching.',
+		'White capital letters on a black background, with wide spacing between the letters. A reminder for a home gym, a desk or a locker room that results come from the quiet hours.' ),
+	array( 'do-it-for-future-you', 'Do It for Future You', array( 'Motivation', 'Gym' ), 'Motivational typography poster', true,
+		'Do it for future you. Every choice today is a gift or a bill for the person you will be next year. The early night, the saved dollar, the workout you did not feel like doing: they all add up quietly in the background. Your future self is counting on you. Make them proud, one choice at a time.',
+		'A bold white headline on black, with a short paragraph underneath in a serif font. For the wall you look at before a workout, a study session or a savings goal.' ),
+	array( 'courage-definition', 'Courage Definition', array( 'Motivation', 'Office' ), 'Definition typography poster', true,
+		'Courage. [cour-age] noun. The quiet choice to move forward while your hands are still shaking. Courage is not the absence of fear; it is deciding that something else matters more, and taking the next step anyway.',
+		'A dictionary-style poster on a warm cream background, with the word in serif capitals and a light script behind it. A calm piece for an office, a hallway or a bedroom.' ),
+	array( 'hope-is-a-small-light', 'Hope Is a Small Light', array( 'Motivation' ), 'Script and capitals typography poster', true,
+		'Hope is a small light you carry. On the darkest days it is enough to show you the next step. Hold on.',
+		'Script lettering at the top and bottom with spaced capitals in between, black on white. A gentle poster for a bedroom, a reading corner or a friend who is having a hard season.' ),
+	array( 'circle-back-never', 'I’ll Circle Back on That', array( 'Office' ), 'Funny office typography poster', true,
+		'Sure. I’ll circle back on that never.',
+		'One big word in heavy black letters on cream, with the punchline in small capitals underneath. A dry joke for the office wall, a home desk or a coworker’s leaving gift.' ),
+	array( 'start-where-you-are', 'Start Where You Are', array( 'Motivation' ), 'Motivational typography poster', false,
+		'Start where you are. You do not need better timing, more money or a clearer plan to take the first step. Use what you have. Do what you can. The path will become clearer as you walk it, and the right tools tend to show up once you are already on your way.',
+		'A bold white headline on black, with a short paragraph in a serif font. For a desk, a studio or any room where a new project is waiting to begin.' ),
+	array( 'ambition-definition', 'Ambition Definition', array( 'Motivation', 'Office' ), 'Definition typography poster', false,
+		'Ambition. noun. Wanting more, and being willing to earn it.',
+		'A minimal black poster: one word in the middle and a two-line definition near the bottom. It suits an office, a home desk or a gallery wall with other black prints.' ),
+	array( 'show-up-early-manifesto', 'Show Up Early Manifesto', array( 'Motivation', 'Gym' ), 'Motivational manifesto poster', false,
+		'Show up early. Work in silence. Learn something daily. Fall down. Get up. Own your mistakes and fix them fast. Protect your peace. Choose your circle. Respect your time. Be patient. Be bold. And whatever happens, never quit on you.',
+		'Twelve short lines in tall black capitals on white, set as one tight block. A daily list of rules for a gym wall, a dorm room or an office.' ),
 );
 $ids = array();
 foreach ( $list as $row ) {
-	list( $slug, $name, $cats, $kind, $pick ) = $row;
+	list( $slug, $name, $cats, $kind, $pick, $words, $about ) = $row;
 	$old = get_page_by_path( $slug, OBJECT, 'product' );
 	$p   = $old ? wc_get_product( $old->ID ) : new WC_Product_Variable();
 	$p->set_name( $name );
@@ -127,7 +143,9 @@ foreach ( $list as $row ) {
 	$p->set_status( 'publish' );
 	$p->set_catalog_visibility( 'visible' );
 	$p->set_featured( $pick );
-	$p->set_short_description( $name . ' typography poster. Digital download or matte print, made to order in the USA.' );
+	// Huraian unik setiap design (Audit Web 3 no. 6): dipakai halaman produk, meta description, og dan schema Product.
+	$p->set_short_description( $about . ' Digital download or matte print, made to order.' );
+	$p->set_description( $about . "\n\n" . $words ); // ayat poster turut dicari oleh carian laman
 	$p->set_category_ids( array_map( function ( $c ) use ( $cat ) { return $cat[ $c ]; }, $cats ) );
 	$p->set_image_id( f11s_media( $slug . '-mockup.webp', $slug . '-poster-framed.webp', $name . ' poster shown in a frame' ) );
 	// Galeri: design rata (zum) dahulu, kemudian 6 mockup lain (2-4 dekat, 5-7 jauh). Gambar utama = Imej utama.
@@ -158,6 +176,7 @@ foreach ( $list as $row ) {
 	$p->set_attributes( array( $a1, $a2 ) );
 	$pid = $p->save();
 	update_post_meta( $pid, '_f11_kind', $kind );
+	update_post_meta( $pid, '_f11_words', $words ); // ayat penuh pada poster, sebagai teks (carian, pembaca skrin)
 	$ids[ $slug ] = $pid;
 	if ( ! $old ) {
 		$want = array( array( 'digital-download', '5-files', '9.90' ) );
