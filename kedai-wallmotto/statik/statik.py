@@ -47,7 +47,7 @@ def gambar(n, judul, ket):
             f'<source media="(min-width:760px)" srcset="statik/desktop-{n}.webp">'
             f'<img src="statik/telefon-{n}.webp" alt="{judul}" loading="lazy" decoding="async"></picture></figure>')
 for f,judul,body in [
-  ('cart.html','Your cart', gambar('laci','Drawer after Add to cart','1. Selepas tekan Add to cart: laci troli muncul.')+gambar('troli','Cart page','2. Halaman troli (contoh: 1 cetakan + 1 digital, jumlah $34.37).')),
+  ('cart.html','Your cart', gambar('laci','Drawer after Add to cart','1. Selepas tekan Add to cart: laci troli muncul.')+gambar('troli','Cart page','2. Halaman troli (contoh: 1 cetakan + 1 digital, jumlah $47.19).')),
   ('checkout.html','Checkout', gambar('checkout','Checkout page','Halaman checkout (Test payment sahaja dalam demo).'))]:
     inner=(f'<div class="f11-doc__main" id="main"><div class="statik-page"><h1>{judul}</h1>'
            '<p class="statik-note"><strong>Ini gambar sahaja.</strong> Troli dan checkout tidak berfungsi dalam versi statik. '

@@ -26,7 +26,8 @@ assets=set(); pages={}; queue=[('/','')]; seen=set()
 DROP=[r'<script[^>]*id="sourcebuster-js-js"[^>]*></script>', r'<script[^>]*id="wc-order-attribution-js[^"]*"[^>]*>.*?</script>',
       r'<script type="speculationrules">.*?</script>', r'<script type="application/ld\+json">.*?</script>',
       r'<link rel=[\'"](?:alternate|EditURI|https://api\.w\.org/|shortlink|canonical|pingback|dns-prefetch|preconnect)[\'"][^>]*>',
-      r'<meta name=[\'"]generator[\'"][^>]*>']
+      r'<meta name=[\'"]generator[\'"][^>]*>',
+      r'<meta (?:property="(?:og|product):[^"]*"|name="twitter:[^"]*")[^>]*>']  # tag kongsi perlu URL penuh; tiada guna dalam artifact
 while queue:
     path,query=queue.pop(0)
     f=page_file(path,query)
