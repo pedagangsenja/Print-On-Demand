@@ -1,0 +1,15 @@
+{
+ "id": "PT-HABITS",
+ "kicker": "The Periodic Table of",
+ "judul": "Good Habits",
+ "slogan": "60 small things that add up",
+ "kumpulan": [
+  {"nama": "Morning", "unsur": [["We","Wake Early"],["Mb","Make Bed"],["Hy","Hydrate"],["St","Stretch"],["Su","Sunlight"],["Me","Meditate"],["Jo","Journal"],["Pd","Plan Day"],["Bf","Breakfast"],["Cs","Cold Shower"]]},
+  {"nama": "Body", "unsur": [["Wk","Walk"],["Ex","Exercise"],["Eg","Eat Greens"],["Hc","Home Cooking"],["Po","Posture"],["Br","Breathe"],["Rd","Rest Day"],["Sl","Sleep Well"]]},
+  {"nama": "Mind", "unsur": [["Re","Read"],["Le","Learn"],["Fo","Focus"],["Dw","Deep Work"],["Un","Unplug"],["Sc","Stay Curious"],["Ot","One Thing"],["Wr","Write"]]},
+  {"nama": "Heart", "unsur": [["Gr","Gratitude"],["Ki","Kindness"],["Li","Listen"],["Fg","Forgive"],["Gi","Give"],["Sm","Smile"],["Ch","Call Home"],["Th","Say Thanks"]]},
+  {"nama": "Work", "unsur": [["Pr","Prioritize"],["Ss","Start Small"],["Sh","Show Up"],["Fi","Finish"],["No","Say No"],["Td","Tidy Desk"],["Tb","Take Breaks"],["Tp","Track Progress"]]},
+  {"nama": "Character", "unsur": [["Pa","Patience"],["Di","Discipline"],["Cn","Consistency"],["Co","Courage"],["Ho","Honesty"],["Hu","Humility"],["Rs","Resilience"],["Op","Optimism"],["Pe","Persistence"],["Sb","Self-Belief"]]},
+  {"nama": "Evening", "unsur": [["So","Screens Off"],["Wd","Wind Down"],["Tu","Tidy Up"],["Rf","Reflect"],["Cw","Count Wins"],["Pl","Plan Ahead"],["Wb","Warm Bath"],["Lo","Lights Out"]]}
+ ]
+}

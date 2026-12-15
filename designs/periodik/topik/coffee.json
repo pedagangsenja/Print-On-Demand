@@ -1,0 +1,15 @@
+{
+ "id": "PT-COFFEE",
+ "kicker": "The Periodic Table of",
+ "judul": "Coffee",
+ "slogan": "60 elements of the daily brew",
+ "kumpulan": [
+  {"nama": "Espresso Bar", "unsur": [["Es","Espresso"],["Ri","Ristretto"],["Lu","Lungo"],["Dp","Doppio"],["Am","Americano"],["Mc","Macchiato"],["Co","Cortado"],["Cp","Cappuccino"],["Fw","Flat White"],["La","Latte"]]},
+  {"nama": "Brew Methods", "unsur": [["Po","Pour Over"],["Fp","French Press"],["Dr","Drip"],["Mk","Moka Pot"],["Cb","Cold Brew"],["Si","Siphon"],["Cz","Cezve"],["Pc","Percolator"]]},
+  {"nama": "Species & Varieties", "unsur": [["Ar","Arabica"],["Ro","Robusta"],["Li","Liberica"],["Ex","Excelsa"],["Ty","Typica"],["Bo","Bourbon"],["Ge","Geisha"],["Ct","Caturra"]]},
+  {"nama": "Origins", "unsur": [["Et","Ethiopia"],["Ye","Yemen"],["Br","Brazil"],["Cl","Colombia"],["Ke","Kenya"],["Gu","Guatemala"],["Su","Sumatra"],["Vi","Vietnam"]]},
+  {"nama": "Roast & Process", "unsur": [["Lr","Light Roast"],["Mr","Medium Roast"],["Dk","Dark Roast"],["Fc","First Crack"],["Wa","Washed"],["Na","Natural"],["Ho","Honey"],["De","Decaf"]]},
+  {"nama": "Tasting Notes", "unsur": [["Ao","Aroma"],["Ac","Acidity"],["Bd","Body"],["Sw","Sweetness"],["Bi","Bitterness"],["Fi","Finish"],["Ba","Balance"],["Fr","Fruity"],["Fl","Floral"],["Nu","Nutty"]]},
+  {"nama": "Barista Tools", "unsur": [["Gr","Grinder"],["Tp","Tamper"],["Pf","Portafilter"],["Kt","Kettle"],["Sc","Scale"],["Ft","Filter"],["Sm","Steam Wand"],["Mp","Milk Pitcher"]]}
+ ]
+}
