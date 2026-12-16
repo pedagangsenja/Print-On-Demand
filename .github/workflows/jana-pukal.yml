@@ -4,7 +4,8 @@
 #    dimuat turun + dinyahsulit dalam runner sahaja, dipadam di hujung job.
 #  - hasil TIDAK di-commit dan TIDAK dimuat naik sebagai artifact (artifact repo awam boleh dimuat turun orang).
 #  - log jangan cetak isi aset / rahsia.
-# Rahsia (Settings > Secrets and variables > Actions): RCLONE_CONF (konfigurasi rclone remote "drive"), ASET_KUNCI.
+# Rahsia (Settings > Secrets and variables > Actions): DRIVE_TOKEN (teks dari `rclone authorize "drive"`) atau
+# RCLONE_CONF (konfigurasi penuh, remote "drive"), dan ASET_KUNCI.
 # Cara mula: (1) butang "Run workflow" (perlu fail ini di cawangan lalai), atau
 #            (2) push fail permintaan jana/minta/<nama>.json ke mana-mana cawangan (Claude boleh buat sendiri).
 name: Jana pukal seed
@@ -74,9 +75,10 @@ jobs:
       - name: Pasang rclone + hantar laporan
         env:
           RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+          DRIVE_TOKEN: ${{ secrets.DRIVE_TOKEN }}
         run: |
-          sudo apt-get install -y -qq rclone > /dev/null
-          umask 077; printf '%s\n' "$RCLONE_CONF" > "$RUNNER_TEMP/rclone.conf"
+          sudo apt-get update -qq && sudo apt-get install -y -qq rclone > /dev/null
+          python3 jana/buat_conf.py "$RUNNER_TEMP/rclone.conf"
           rclone --config "$RUNNER_TEMP/rclone.conf" copy out/_laporan "${{ needs.rancang.outputs.tujuan }}/${{ needs.rancang.outputs.seed }}/_laporan" -q
       - if: always()
         run: rm -f "$RUNNER_TEMP/rclone.conf"
@@ -105,17 +107,18 @@ jobs:
           key: hf-florence-v1
       - name: Pasang
         run: |
-          sudo apt-get install -y -qq rclone > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq rclone > /dev/null
           pip install -q -r jana/requirements.txt
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r jana/requirements-hf.txt
       - name: Ambil aset disulit dari Drive + nyahsulit
         env:
           RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+          DRIVE_TOKEN: ${{ secrets.DRIVE_TOKEN }}
           ASET_KUNCI: ${{ secrets.ASET_KUNCI }}
         run: |
           umask 077
-          printf '%s\n' "$RCLONE_CONF" > "$RUNNER_TEMP/rclone.conf"
+          python3 jana/buat_conf.py "$RUNNER_TEMP/rclone.conf"
           # aset = folder Drive berisi aset.tar.gpg dipecah < 7 MB (.00, .01, ...); disambung + disemak sha256
           ASET=$(python3 -c "import json;print(json.load(open('$MINTA'))['aset'])")
           SHA=$(python3 -c "import json;print(json.load(open('$MINTA'))['aset_sha256'])")

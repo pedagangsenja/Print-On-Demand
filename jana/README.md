@@ -17,7 +17,7 @@ Satu seed + senarai ayat → setiap ayat jadi satu design lengkap, dijalankan da
 ## Rahsia (repo awam)
 - Font berlesen + templat mockup berbayar TIDAK dalam repo. Ia dalam `aset-<seed>.tar.gpg` (AES256), dipecah < 7 MB di Drive `Wallmotto-jana/_aset/<seed>/`; runner sambung, semak sha256, nyahsulit, padam di hujung.
 - Hasil tidak di-commit dan tidak dimuat naik sebagai artifact.
-- Secrets: `RCLONE_CONF` (remote `drive`, skop penuh) dan `ASET_KUNCI` (kata laluan aset; salinan di project files `jana-pukal/ASET_KUNCI.txt`).
+- Secrets: `DRIVE_TOKEN` (teks dari `rclone authorize "drive"`; atau `RCLONE_CONF` penuh, remote `drive`) dan `ASET_KUNCI` (kata laluan aset; salinan di project files `jana-pukal/ASET_KUNCI.txt`).
 
 ## Seed baharu
 Tambah `jana/seed/<seed>/resipi.json` (+ enjin dalam `enjin/` jika gaya baharu) dan bina aset disulit dengan font + templat seed itu.
