@@ -588,3 +588,8 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-gal__th--get svg{width:30px!important}
 .f11-zb,.f11-zb::backdrop{background:var(--f11-band)}
 .f11-zb__img{outline:1px solid var(--f11-line);outline-offset:-1px}
+/* Bar admin WordPress (pentadbir log masuk sahaja): laci troli mula di bawah bar, tajuk tidak tertutup */
+.admin-bar .f11-cs{top:32px}
+@media (max-width:782px){.admin-bar .f11-cs{top:46px}}
+@media (max-width:600px){.admin-bar .f11-cs{top:0}}
+@media (min-width:1024px){.admin-bar .f11-cs__panel{max-height:calc(100vh - 32px)}}

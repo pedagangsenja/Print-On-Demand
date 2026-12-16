@@ -87,3 +87,7 @@ Azim lulus 15 Dis 10:59 AM ("Lulus, Nama Azim, Malaysia"): cadangan 2, 3, 4, 5, 
 - **Slaid "What you get" (9):** lukisan garis SVG (`f11_whatyouget`) sebagai slaid terakhir galeri + thumbnail; bukan mockup, tiada gambar baharu. `semak_halaman.js` semakan 5 masih lulus (slaid `--chart` tidak dikira mockup).
 - **Kecil (11):** kredit ikon dipindah dari About ke Terms §7; zum poster putih ada latar kelabu + garis tepi; carian kosong (`?s=`) dihala ke kedai.
 - Zip `dist/` dibina tanpa pintu gambar atas sebab sama dengan v0.9.1 (fail cetak seed dipadam 14 Dis); `git status persediaan/img` = tiada perubahan gambar.
+
+## v0.10.1 (16 Dis 2026)
+
+- Laci troli "Added to your cart": bila pentadbir log masuk (bar admin WordPress), tajuk laci tertutup di bawah bar. Kini laci mula di bawah bar (32 px desktop, 46 px tablet). Pembeli biasa tidak terjejas. Diuji desktop 1366, tablet 700, telefon 390.
