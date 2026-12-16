@@ -12,7 +12,7 @@ Satu seed + senarai ayat → setiap ayat jadi satu design lengkap, dijalankan da
 ## Cara jalan
 1. Claude tulis ayat dalam `jana/seed/<seed>/ayat.json` (senarai `{judul, utama, senarai}`); ayat di luar had resipi DITOLAK (bukan dipaksa).
 2. Claude push fail permintaan `jana/minta/<nama>.json` (contoh: `minta-contoh/SD040-uji.json`) → workflow `Jana pukal seed` mula sendiri. Atau butang Run workflow (bila fail ini ada di cawangan lalai).
-3. Setiap job buat `sejob` design (lalai 20) serentak (maks 10 job).
+3. Serentak 2 lapis: setiap job buat `sejob` design (lalai 5) dengan 4 proses CPU; sehingga 20 job (runner berasingan) berjalan sekali gus. 100 ayat = 20 job ≈ 7-10 minit. Beberapa fail minta (seed lain) boleh dipush serentak; job lebih 20 beratur.
 
 ## Rahsia (repo awam)
 - Font berlesen + templat mockup berbayar TIDAK dalam repo. Ia dalam `aset-<seed>.tar.gpg` (AES256), dipecah < 7 MB di Drive `Wallmotto-jana/_aset/<seed>/`; runner sambung, semak sha256, nyahsulit, padam di hujung.

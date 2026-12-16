@@ -24,10 +24,8 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: jana-${{ github.ref }}
-  cancel-in-progress: false
-
+# Tiada kumpulan concurrency: beberapa seed (fail minta) boleh berjalan serentak. Had GitHub repo awam percuma =
+# 20 job serentak untuk seluruh akaun; job lebihan beratur sendiri.
 jobs:
   rancang:
     runs-on: ubuntu-latest
@@ -89,7 +87,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 20
       matrix:
         julat: ${{ fromJSON(needs.rancang.outputs.julat) }}
     env:
