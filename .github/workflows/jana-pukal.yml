@@ -1,0 +1,150 @@
+# Jana pukal satu seed (design, 5 fail cetak, pakej digital, imej saiz, 6 mockup, listing, QC) dalam runner GitHub,
+# hasil terus ke storan Azim (rclone; Google Drive). Repo ini AWAM, jadi:
+#  - font berlesen + templat mockup berbayar TIDAK ada dalam repo: aset.tar.gpg (disulit AES256) disimpan di Drive Azim,
+#    dimuat turun + dinyahsulit dalam runner sahaja, dipadam di hujung job.
+#  - hasil TIDAK di-commit dan TIDAK dimuat naik sebagai artifact (artifact repo awam boleh dimuat turun orang).
+#  - log jangan cetak isi aset / rahsia.
+# Rahsia (Settings > Secrets and variables > Actions): DRIVE_TOKEN (teks dari `rclone authorize "drive"`) atau
+# RCLONE_CONF (konfigurasi penuh, remote "drive"), dan ASET_KUNCI.
+# Cara mula: (1) butang "Run workflow" (perlu fail ini di cawangan lalai), atau
+#            (2) push fail permintaan jana/minta/<nama>.json ke mana-mana cawangan (Claude boleh buat sendiri).
+name: Jana pukal seed
+
+on:
+  workflow_dispatch:
+    inputs:
+      minta:
+        description: 'Fail permintaan dalam jana/minta/ (cth. SD040-uji.json)'
+        required: true
+        default: 'SD040-uji.json'
+  push:
+    paths:
+      - 'jana/minta/*.json'
+
+permissions:
+  contents: read
+
+# Tiada kumpulan concurrency: beberapa seed (fail minta) boleh berjalan serentak. Had GitHub repo awam percuma =
+# 20 job serentak untuk seluruh akaun; job lebihan beratur sendiri.
+jobs:
+  rancang:
+    runs-on: ubuntu-latest
+    outputs:
+      minta: ${{ steps.m.outputs.minta }}
+      julat: ${{ steps.m.outputs.julat }}
+      seed: ${{ steps.m.outputs.seed }}
+      tujuan: ${{ steps.m.outputs.tujuan }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: m
+        name: Baca permintaan + bahagi kerja
+        env:
+          INPUT_MINTA: ${{ github.event.inputs.minta }}
+        run: |
+          if [ -n "$INPUT_MINTA" ]; then F="jana/minta/$INPUT_MINTA"
+          else F=$(git diff --name-only HEAD~1 HEAD -- 'jana/minta/*.json' | tail -1); fi
+          test -f "$F" || { echo "Fail permintaan tiada: $F"; exit 1; }
+          python3 jana/rancang.py "$F" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
+  semak-ayat:
+    needs: rancang
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-ayat-v1
+      - name: Pasang (torch CPU + transformers)
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r jana/requirements-hf.txt
+      - name: Pendua ayat + petikan terkenal (MiniLM)
+        run: |
+          A=$(python3 -c "import json;print(json.load(open('jana/minta/${{ needs.rancang.outputs.minta }}'))['ayat'])")
+          mkdir -p out/_laporan
+          python jana/qc/qc_hf.py ayat --ayat "$A" --keluar out/_laporan/qc-ayat.json
+      - name: Pasang rclone + hantar laporan
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+          DRIVE_TOKEN: ${{ secrets.DRIVE_TOKEN }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq rclone > /dev/null
+          python3 jana/buat_conf.py "$RUNNER_TEMP/rclone.conf"
+          rclone --config "$RUNNER_TEMP/rclone.conf" copy out/_laporan "${{ needs.rancang.outputs.tujuan }}/${{ needs.rancang.outputs.seed }}/_laporan" -q
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/rclone.conf"
+
+  jana:
+    needs: rancang
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        julat: ${{ fromJSON(needs.rancang.outputs.julat) }}
+    env:
+      MINTA: jana/minta/${{ needs.rancang.outputs.minta }}
+      TUJUAN: ${{ needs.rancang.outputs.tujuan }}
+      SEED: ${{ needs.rancang.outputs.seed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-florence-v1
+      - name: Pasang
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq rclone > /dev/null
+          pip install -q -r jana/requirements.txt
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r jana/requirements-hf.txt
+      - name: Ambil aset disulit dari Drive + nyahsulit
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+          DRIVE_TOKEN: ${{ secrets.DRIVE_TOKEN }}
+          ASET_KUNCI: ${{ secrets.ASET_KUNCI }}
+        run: |
+          umask 077
+          python3 jana/buat_conf.py "$RUNNER_TEMP/rclone.conf"
+          # aset = folder Drive berisi aset.tar.gpg dipecah < 7 MB (.00, .01, ...); disambung + disemak sha256
+          ASET=$(python3 -c "import json;print(json.load(open('$MINTA'))['aset'])")
+          SHA=$(python3 -c "import json;print(json.load(open('$MINTA'))['aset_sha256'])")
+          rclone --config "$RUNNER_TEMP/rclone.conf" copy "$ASET" "$RUNNER_TEMP/asetp" -q
+          cat "$RUNNER_TEMP"/asetp/*.gpg.* > "$RUNNER_TEMP/aset.tar.gpg"; rm -rf "$RUNNER_TEMP/asetp"
+          echo "$SHA  $RUNNER_TEMP/aset.tar.gpg" | sha256sum -c --quiet
+          mkdir -p "$RUNNER_TEMP/aset"
+          printf '%s' "$ASET_KUNCI" | gpg --batch --quiet --pinentry-mode loopback --passphrase-fd 0 -d "$RUNNER_TEMP/aset.tar.gpg" | tar -x -C "$RUNNER_TEMP/aset"
+          rm -f "$RUNNER_TEMP/aset.tar.gpg"
+          echo "aset: $(find "$RUNNER_TEMP/aset" -type f | wc -l) fail"
+      - name: Jana design ${{ matrix.julat }}
+        run: |
+          read MULA AKHIR <<< "$(echo '${{ matrix.julat }}' | tr '-' ' ')"
+          AYAT=$(python3 -c "import json;print(json.load(open('$MINTA'))['ayat'])")
+          SIMPAN=$(python3 -c "import json;print(' '.join('--tanpa-'+k for k,v in json.load(open('$MINTA')).get('simpan',{}).items() if not v))")
+          python3 jana/jana.py --seed "jana/seed/$SEED" --ayat "$AYAT" --aset "$RUNNER_TEMP/aset" --keluar out \
+            --mula "$MULA" --akhir "$AKHIR" --proses 4 $SIMPAN || echo "ADA_GAGAL=1" >> "$GITHUB_ENV"
+      - name: QC Hugging Face (Florence-2 OCR setiap mockup)
+        run: |
+          L=$(ls out/$SEED/_laporan/laporan-*.json | head -1)
+          python jana/qc/qc_hf.py mockup --seed "jana/seed/$SEED" --keluar-jana out --laporan "$L" \
+            --log "out/$SEED/_laporan/qc-hf-${{ matrix.julat }}.json"
+      - name: Hantar ke storan
+        run: |
+          rclone --config "$RUNNER_TEMP/rclone.conf" copy out "$TUJUAN" --transfers 8 --drive-chunk-size 64M -q --stats-one-line --stats 60s
+          echo "Dihantar: $(find out -type f | wc -l) fail, $(du -sh out | cut -f1)"
+      - name: Padam semua dalam runner
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/aset" "$RUNNER_TEMP/asetp" "$RUNNER_TEMP/aset.tar.gpg" "$RUNNER_TEMP/rclone.conf" out
+      - name: Status
+        run: test -z "$ADA_GAGAL" || { echo "Ada design GAGAL QC cetak, lihat laporan di storan"; exit 1; }
