@@ -18,3 +18,6 @@ Folder cetak seed dipadam 14 Dis, jadi dijana semula dengan enjin asal setiap se
 
 ## Had diketahui
 - Woo variasi hanya satu SKU, jadi pesanan luar AS tetap bawa SKU TG (TG hantar AS sahaja). K10b: tukar ke produk Choice (`sku_choice` dalam keadaan.json) sebelum Submit (Order submission = Manual).
+
+## Sumber pek digital (18 Dis)
+`digital.py` -> `/mnt/project-files/kedai-web/laman-sebenar/cetak/<slug>/<slug>-<suffix>.jpg` (nama ikut `persediaan/setup_digital.php`): 4 fail = fail cetak Choice; A 7016x9933 dirender baharu dengan salinan enjin yang senarai saiznya ditukar ke A sahaja (r22/r24: potong (9,9) dari bleed kerana tinggi viewport tersasar 6 px). ZIP dibina thread Pindah kedai.
