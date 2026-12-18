@@ -193,7 +193,7 @@ def halaman():
                                                                         'comment_status': 'closed', 'ping_status': 'closed'})['id']
         st['halaman'][slug] = pid
     # Troli + checkout: kandungan blok dijana semula daripada setup_pages.php oleh trolicheckout.php (lihat fail .json).
-    tc = json.load(open('os.path.dirname(os.path.abspath(__file__)) + '/troli_checkout.json''))
+    tc = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/troli_checkout.json'))
     api('POST', 'wp/v2/pages/9', json={'content': tc['cart'], 'title': 'Your cart'})
     api('POST', 'wp/v2/pages/10', json={'content': tc['checkout'], 'title': 'Checkout'})
     api('POST', 'wp/v2/settings', json={'show_on_front': 'page', 'page_on_front': st['halaman']['home'], 'page_for_privacy_policy': st['halaman']['privacy']})

@@ -7,7 +7,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'F11_VER', '0.11.1' );
+define( 'F11_VER', '0.11.2' );
 
 foreach ( array( 'data', 'chrome', 'product', 'shop', 'checkout', 'list', 'orders', 'pages', 'emails', 'seo', 'live' ) as $f11_file ) {
 	require get_stylesheet_directory() . '/inc/' . $f11_file . '.php';
@@ -74,6 +74,8 @@ function f11_trim_assets() {
 		foreach ( array( 'wc-cart', 'wc-checkout', 'selectWoo', 'select2', 'wc-country-select', 'wc-address-i18n', 'wc-add-to-cart', 'woocommerce', 'wc-jquery-blockui', 'jquery-blockui', 'wc-js-cookie', 'js-cookie', 'wc-cart-fragments', 'wc-password-strength-meter' ) as $h ) {
 			wp_dequeue_script( $h );
 		}
+		// WooCommerce PayPal Payments 4.2.3: skrip blok checkout memakai jQuery tanpa mengisytiharkannya (ralat "jQuery is not defined").
+		wp_enqueue_script( 'jquery' );
 	}
 	if ( $light ) {
 		// Halaman produk, senarai dan laman utama: tiada blok, tiada jQuery, tiada galeri lalai WooCommerce.
