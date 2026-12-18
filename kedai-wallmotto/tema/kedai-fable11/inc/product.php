@@ -313,7 +313,7 @@ function f11_buybox( $product, $d ) {
 			<?php
 			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 			$ship_i = f11_ship_table( 'intl' );
-			echo f11_tb_row( 'truck', 'Made to order, shipped worldwide', sprintf( 'US shipping from %s. International from %s.', f11_money( min( $ship['unframed'] ) ), f11_money( min( $ship_i['unframed'] ) ) ), 'landing' );
+			echo f11_tb_row( 'truck', 'Made to order, ships to most countries', sprintf( 'US shipping from %s. International from %s.', f11_money( min( $ship['unframed'] ) ), f11_money( min( $ship_i['unframed'] ) ) ), 'landing' );
 			echo f11_tb_row( 'download', 'Download right after payment', 'The link is on the confirmation page and in your email.', 'digital' );
 			echo f11_tb_row( 'mail', 'Trouble with a file?', 'Email us and we send the link again.', 'digital' );
 			echo f11_tb_row( 'truck', 'Printed to order', '', 'unframed framed', ' data-f11-shiprow hidden' );

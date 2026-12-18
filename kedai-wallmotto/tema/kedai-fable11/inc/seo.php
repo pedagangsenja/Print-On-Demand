@@ -25,7 +25,7 @@ function f11_seo_data() {
 		$d['price'] = $p->is_type( 'variable' ) ? (string) $p->get_variation_price( 'min' ) : (string) $p->get_price();
 	} elseif ( is_front_page() ) {
 		$d['title'] = $brand . ': motivational typography posters';
-		$d['desc']  = 'Motivational typography posters for the room you work in. Buy an instant digital download or a matte print in five sizes, made to order and shipped worldwide.';
+		$d['desc']  = 'Motivational typography posters for the room you work in. Buy an instant digital download or a matte print in five sizes, made to order and shipped to the US and most other countries.';
 		$d['url']   = home_url( '/' );
 	} elseif ( is_search() ) {
 		return null;
@@ -36,7 +36,7 @@ function f11_seo_data() {
 		$d['url']   = get_term_link( $t );
 	} elseif ( function_exists( 'is_shop' ) && is_shop() ) {
 		$d['title'] = 'All posters';
-		$d['desc']  = 'All typography posters from ' . $brand . '. Each design comes as an instant digital download or a matte print in five sizes, made to order and shipped worldwide.';
+		$d['desc']  = 'All typography posters from ' . $brand . '. Each design comes as an instant digital download or a matte print in five sizes, made to order and shipped to the US and most other countries.';
 		$d['url']   = wc_get_page_permalink( 'shop' );
 	} elseif ( is_page() ) {
 		if ( is_page( 'track-order' ) ) {
