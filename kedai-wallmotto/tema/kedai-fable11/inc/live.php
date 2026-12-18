@@ -32,6 +32,15 @@ add_action(
 		);
 		register_setting( 'general', 'f11_hero_image', array( 'type' => 'integer', 'show_in_rest' => true, 'default' => 0 ) );
 		register_setting( 'general', 'f11_per_page', array( 'type' => 'integer', 'show_in_rest' => true, 'default' => 24 ) );
+		// Medan checkout WooCommerce (tiada dalam REST WooCommerce; asalnya Customizer).
+		foreach ( array( 'phone', 'company', 'address_2' ) as $f ) {
+			register_setting(
+				'general',
+				'woocommerce_checkout_' . $f . '_field',
+				array( 'type' => 'string', 'show_in_rest' => array( 'schema' => array( 'enum' => array( 'hidden', 'optional', 'required' ) ) ) )
+			);
+		}
+		register_setting( 'general', 'woocommerce_enable_order_comments', array( 'type' => 'string', 'show_in_rest' => array( 'schema' => array( 'enum' => array( 'yes', 'no' ) ) ) ) );
 	}
 );
 
