@@ -11,14 +11,14 @@ defined( 'ABSPATH' ) || exit;
 
 const F11_PF_HOOK = 'f11_printify_sync';
 
-/** Panggil API Printify. Pulang array JSON atau WP_Error. */
+/** Panggil API Printify (laluan tanpa versi = v1; 'v2/...' dibenarkan). Pulang array JSON atau WP_Error. */
 function f11_pf_get( $path ) {
 	$token = (string) get_option( 'f11_printify_token', '' );
 	if ( '' === $token ) {
 		return new WP_Error( 'f11_pf_token', 'Token Printify belum disimpan.' );
 	}
 	$r = wp_remote_get(
-		'https://api.printify.com/v1/' . ltrim( $path, '/' ),
+		'https://api.printify.com/' . ( preg_match( '#^v\d+/#', ltrim( $path, '/' ) ) ? '' : 'v1/' ) . ltrim( $path, '/' ),
 		array(
 			'timeout' => 30,
 			'headers' => array( 'Authorization' => 'Bearer ' . $token ),
