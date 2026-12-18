@@ -70,11 +70,13 @@ function f11_cart_more() {
 	$cc    = WC()->customer ? (string) WC()->customer->get_shipping_country() : '';
 	$zone  = f11_ship_zone( $cc ); // kadar ikut negara pos semasa pembeli
 	$txt   = array();
+	$tu    = f11_ship_table( 'us' );
+	$tx    = f11_ship_table( 'intl' );
 	foreach ( array( 'us', 'intl' ) as $z ) {
 		$t         = f11_ship_table( $z );
 		$txt[ $z ] = array(
 			$print ? 'Add another print and it ships for ' . f11_money( $t['extra'] ) : 'Add a print to your order',
-			$print ? 'Shipping is charged once per order, not once per poster.' : 'The first print ships for ' . f11_money( min( $t['unframed'] ) ) . ', each extra print for ' . f11_money( $t['extra'] ) . '.',
+			$print ? 'Shipping is charged once per order, not once per poster.' : 'The first print ships for ' . f11_money( min( $tu['unframed'] ) ) . ' in the US (' . f11_money( min( $tx['unframed'] ) ) . ' elsewhere), each extra print from ' . f11_money( $tu['extra'] ) . '.', // troli digital: tiada pilihan negara
 		);
 	}
 	// Kedua-dua zon ditulis sebagai data-*: cart.js menukar ayat bila pembeli menukar negara pos tanpa muat semula.

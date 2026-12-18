@@ -7,7 +7,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'F11_VER', '0.11.6' );
+define( 'F11_VER', '0.11.7' );
 
 foreach ( array( 'data', 'chrome', 'product', 'shop', 'checkout', 'list', 'orders', 'pages', 'emails', 'seo', 'live', 'printify', 'pf-jejak', 'privasi' ) as $f11_file ) {
 	require get_stylesheet_directory() . '/inc/' . $f11_file . '.php';
@@ -82,6 +82,8 @@ function f11_trim_assets() {
 		foreach ( array( 'wp-block-library', 'global-styles', 'classic-theme-styles', 'wc-blocks-style', 'photoswipe', 'photoswipe-default-skin', 'woocommerce-inline' ) as $h ) {
 			wp_dequeue_style( $h );
 		}
+		// PayPal Payments 4.2.3 SDK v6: skrip but di halaman produk perlu jQuery ("jQuery not present"); tema tiada butang PayPal di sini (v0.11.7).
+		wp_dequeue_script( 'wc-ppcp-sdk-v6-boot' );
 		foreach ( array( 'wc-add-to-cart', 'woocommerce', 'wc-jquery-blockui', 'jquery-blockui', 'wc-js-cookie', 'js-cookie', 'wc-cart-fragments', 'wc-single-product', 'wc-add-to-cart-variation', 'flexslider', 'wc-flexslider', 'zoom', 'wc-zoom', 'photoswipe', 'wc-photoswipe', 'photoswipe-ui-default', 'wc-photoswipe-ui-default', 'wc-cart', 'wc-checkout', 'selectWoo', 'select2', 'wc-country-select', 'wc-address-i18n', 'wc-password-strength-meter' ) as $h ) {
 			wp_dequeue_script( $h );
 		}

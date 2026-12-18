@@ -242,3 +242,5 @@ body.f11-own .wc-block-components-address-form .wc-block-components-address-form
 @media (prefers-reduced-motion:reduce){
 body.f11-own .wc-block-components-button{transition:none!important}
 }
+/* v0.11.7: rangka checkout (sebelum blok React dimuat) ikut susun atur telefon sebenar: tiada ruang Express, ruang bar ringkasan di atas. CLS 0.21 -> 0. */
+@media (max-width:699px){.wp-block-woocommerce-checkout>.wp-block-woocommerce-checkout-fields-block>.wp-block-woocommerce-checkout-express-payment-block{display:none}.wp-block-woocommerce-checkout>.wp-block-woocommerce-checkout-fields-block{padding-top:75px}}

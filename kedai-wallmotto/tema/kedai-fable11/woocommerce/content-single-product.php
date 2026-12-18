@@ -124,7 +124,7 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 
 	<?php if ( $cross ) : ?>
 	<section class="f11-con f11-rel">
-		<div class="f11-rel__h"><h2 class="f11-h2">Add a second print, it ships for <?php echo esc_html( f11_money( $d['extra'] ) ); ?></h2><a class="f11-link" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>">View all</a></div>
+		<div class="f11-rel__h"><h2 class="f11-h2">Add a second print, it ships for <?php echo esc_html( f11_money( $d['extra'] ) ); ?> in the US</h2><a class="f11-link" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>">View all</a></div>
 		<div class="f11-grid f11-grid--4">
 			<?php
 			foreach ( $cross as $cid ) {
