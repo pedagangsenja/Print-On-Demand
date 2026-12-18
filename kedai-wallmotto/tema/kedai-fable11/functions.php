@@ -7,9 +7,9 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'F11_VER', '0.11.5' );
+define( 'F11_VER', '0.11.6' );
 
-foreach ( array( 'data', 'chrome', 'product', 'shop', 'checkout', 'list', 'orders', 'pages', 'emails', 'seo', 'live', 'printify', 'pf-jejak' ) as $f11_file ) {
+foreach ( array( 'data', 'chrome', 'product', 'shop', 'checkout', 'list', 'orders', 'pages', 'emails', 'seo', 'live', 'printify', 'pf-jejak', 'privasi' ) as $f11_file ) {
 	require get_stylesheet_directory() . '/inc/' . $f11_file . '.php';
 }
 

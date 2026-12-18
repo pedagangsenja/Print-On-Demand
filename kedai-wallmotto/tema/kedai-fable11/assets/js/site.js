@@ -190,7 +190,7 @@
 	}
 })();
 /* Tetapan kuki: pilihan disimpan dalam pelayar; alat ukuran hanya boleh dimuat bila window.f11consent() === 'yes'.
-   Isyarat Global Privacy Control dikira sebagai "tidak". Tiada alat ukuran dipasang lagi dalam tema ini. */
+   Isyarat Global Privacy Control dikira sebagai "tidak". Alat ukuran ditahan oleh inc/privasi.php dan dimuat di bawah. */
 (function () {
 	'use strict';
 	var d = document, KEY = 'f11consent', box = d.getElementById('f11-ck');
@@ -199,6 +199,30 @@
 		try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; }
 	}
 	window.f11consent = get;
+	// Alat ukuran (v0.11.6): dimuat hanya selepas "Allow measurement". Tema menahan gtag.js dan Clarity (inc/privasi.php).
+	var loaded = false;
+	function measure(on) {
+		var w = window;
+		if (!on) {
+			if (w.gtag) { w.gtag('consent', 'update', { analytics_storage: 'denied' }); }
+			if (w.clarity) { w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); }
+			return;
+		}
+		if (loaded) { return; }
+		loaded = true;
+		var g = d.querySelector('script[data-f11-consent-src]'), m = d.querySelector('meta[name="f11-clarity"]');
+		if (g) {
+			if (w.gtag) { w.gtag('consent', 'update', { analytics_storage: 'granted' }); }
+			var s = d.createElement('script'); s.async = true; s.src = g.getAttribute('data-f11-consent-src'); d.head.appendChild(s);
+		}
+		if (m && m.content) {
+			w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+			var c = d.createElement('script'); c.async = true; c.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(m.content) + '?ref=wordpress'; d.head.appendChild(c);
+			w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+		}
+	}
+	if (get() === 'yes') { measure(true); }
+	d.addEventListener('f11:consent', function (e) { measure(e.detail === 'yes'); });
 	if (!box) { return; }
 	var state = box.querySelector('[data-f11-ck-state]'), opener = null;
 	function paint() {
@@ -208,7 +232,7 @@
 	function close() { box.hidden = true; if (opener) { opener.focus(); } }
 	d.addEventListener('click', function (e) {
 		var o = e.target.closest('[data-f11-cookie]'), b = e.target.closest('[data-f11-ck]');
-		if (o) { opener = o; paint(); box.hidden = false; box.querySelector('button').focus(); return; }
+		if (o) { opener = o; paint(); box.classList.remove('f11-ck--first'); box.hidden = false; box.querySelector('button').focus(); return; }
 		if (b) {
 			try { localStorage.setItem(KEY, b.getAttribute('data-f11-ck')); } catch (er) {}
 			d.dispatchEvent(new CustomEvent('f11:consent', { detail: get() }));
@@ -216,4 +240,6 @@
 		}
 	});
 	d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { close(); } });
+	// Lawatan pertama (tiada pilihan, tiada GPC): kotak dibuka tanpa curi fokus.
+	if (!get() && !navigator.globalPrivacyControl) { setTimeout(function () { if (!get()) { paint(); box.classList.add('f11-ck--first'); box.hidden = false; } }, 1200); }
 })();
