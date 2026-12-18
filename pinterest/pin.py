@@ -5,10 +5,12 @@ Skrip ini TIDAK pernah mencetak token atau rahsia."""
 import base64, json, os, re, secrets, sys, time, urllib.parse
 import requests
 
-API = os.environ.get("PIN_API", "https://api.pinterest.com/v5")
+SANDBOX = os.environ.get("PIN_SANDBOX") == "1"  # Trial: pin hanya boleh dicipta di sandbox
+API = "https://api-sandbox.pinterest.com/v5" if SANDBOX else "https://api.pinterest.com/v5"
 DIR = os.environ.get("PIN_TOKEN_DIR", "/mnt/project-files/pinterest")
 TOK = os.path.join(DIR, ".token.json")
 STATE = os.path.join(DIR, ".state")
+SBX = os.path.join(DIR, ".sandbox_token")  # token sandbox dari App console (Configure)
 REDIRECT = "https://wallmotto.com/"
 SCOPES = "boards:read,boards:write,pins:read,pins:write,user_accounts:read"
 
@@ -57,6 +59,8 @@ def tamat_info(t):
 
 
 def akses():
+    if SANDBOX:
+        return open(SBX).read().strip()
     t = baca()
     if t.get("expires_in", 0) - (int(time.time()) - t["disimpan"]) < 3 * 86400:
         segar()
@@ -66,7 +70,8 @@ def akses():
 
 def segar():
     t = baca()
-    n = token_post({"grant_type": "refresh_token", "refresh_token": t["refresh_token"]})
+    n = token_post({"grant_type": "refresh_token", "refresh_token": t["refresh_token"],
+                    "continuous_refresh": "true"})
     if "refresh_token" not in n:  # refresh token lama kekal sah
         n["refresh_token"] = t["refresh_token"]
         n["refresh_token_expires_in"] = t.get("refresh_token_expires_in")
@@ -108,6 +113,12 @@ def main(a):
         simpan(t)
         os.remove(STATE)
         print("token disimpan;", tamat_info(baca()))
+    elif c == "simpan-sandbox":  # token dibaca dari stdin, tidak dicetak
+        tok = sys.stdin.read().strip()
+        fd = os.open(SBX, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, "w") as f:
+            f.write(tok)
+        print("token sandbox disimpan, panjang", len(tok))
     elif c == "segar":
         segar()
     elif c == "status":
