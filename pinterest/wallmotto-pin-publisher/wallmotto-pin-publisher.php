@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Wallmotto Pin Publisher
  * Description: Connects wallmotto.com to Pinterest (API v5, OAuth) and publishes queued product Pins on a daily schedule.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Author: Wallmotto
  * Requires at least: 6.4
  * Requires PHP: 8.0
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WMPP_VER', '0.1.0' );
+define( 'WMPP_VER', '0.2.0' );
 define( 'WMPP_OPT', 'wmpp_settings' );
 define( 'WMPP_TOK', 'wmpp_token' );
 define( 'WMPP_Q', 'wmpp_queue' );
@@ -33,6 +33,7 @@ function wmpp_settings() {
 		'per_day'       => 1,
 		'start_hour'    => 9, // site timezone; 9 AM MYT = 8 PM US Eastern
 		'alert_email'   => '',
+		'url_week_max'  => 2, // max Pins per product URL in 7 days (spam guard)
 	);
 	return array_merge( $d, (array) get_option( WMPP_OPT, array() ) );
 }
@@ -54,6 +55,9 @@ function wmpp_save_settings( $in ) {
 	}
 	if ( isset( $in['per_day'] ) ) {
 		$s['per_day'] = max( 1, min( 25, (int) $in['per_day'] ) );
+	}
+	if ( isset( $in['url_week_max'] ) ) {
+		$s['url_week_max'] = max( 1, min( 7, (int) $in['url_week_max'] ) );
 	}
 	if ( isset( $in['start_hour'] ) ) {
 		$s['start_hour'] = max( 0, min( 23, (int) $in['start_hour'] ) );
@@ -303,6 +307,33 @@ function wmpp_publish_next( $why = 'schedule' ) {
 		wmpp_alert( 'Pin queue is empty. No Pin was published.' );
 		return new WP_Error( 'wmpp', 'Queue empty' );
 	}
+	// Spam guard: skip items whose product URL already got url_week_max Pins in the last 7 days.
+	$s     = wmpp_settings();
+	$count = array();
+	$since = time() - 7 * DAY_IN_SECONDS;
+	foreach ( wmpp_done() as $d ) {
+		if ( ! empty( $d['pin_id'] ) && ( $d['mode'] ?? '' ) === $s['mode'] && strtotime( $d['at'] ?? '' ) >= $since ) {
+			$u           = strtok( $d['link'], '?' );
+			$count[ $u ] = ( $count[ $u ] ?? 0 ) + 1;
+		}
+	}
+	$idx = null;
+	foreach ( $q as $i => $cand ) {
+		if ( ( $count[ strtok( $cand['link'], '?' ) ] ?? 0 ) < (int) $s['url_week_max'] ) {
+			$idx = $i;
+			break;
+		}
+	}
+	if ( null === $idx ) {
+		$msg = 'No Pin published: every queued product already has ' . (int) $s['url_week_max'] . ' Pins this week. Add more products to the queue.';
+		wmpp_log( $msg, false );
+		wmpp_alert( $msg );
+		return new WP_Error( 'wmpp', $msg );
+	}
+	if ( $idx > 0 ) { // move the chosen item to the front
+		$pick = array_splice( $q, $idx, 1 );
+		array_unshift( $q, $pick[0] );
+	}
 	$it = $q[0];
 	$r  = wmpp_api(
 		'POST',
@@ -442,6 +473,7 @@ add_action(
 						'mode'             => $s['mode'],
 						'enabled'          => (bool) $s['enabled'],
 						'per_day'          => $s['per_day'],
+						'url_week_max'     => $s['url_week_max'],
 						'start_hour'       => $s['start_hour'],
 						'connected'        => ! empty( $t['access_token'] ),
 						'access_days_left' => isset( $t['expires_at'] ) ? floor( ( $t['expires_at'] - time() ) / DAY_IN_SECONDS ) : null,
@@ -666,6 +698,7 @@ function wmpp_page() {
 	printf( '<tr><th>Sandbox token</th><td><input type="password" name="sandbox_token" value="" placeholder="%s" class="regular-text" autocomplete="off"></td></tr>', $s['sandbox_token'] ? 'saved (leave blank to keep)' : '' );
 	printf( '<tr><th>Auto publish</th><td><label><input type="checkbox" name="enabled" value="1" %s> On</label></td></tr>', checked( $s['enabled'], 1, false ) );
 	printf( '<tr><th>Pins per day</th><td><input type="number" min="1" max="25" name="per_day" value="%d"></td></tr>', (int) $s['per_day'] );
+	printf( '<tr><th>Max Pins per product / 7 days</th><td><input type="number" min="1" max="7" name="url_week_max" value="%d"></td></tr>', (int) $s['url_week_max'] );
 	printf( '<tr><th>First Pin hour</th><td><input type="number" min="0" max="23" name="start_hour" value="%d"> (%s)</td></tr>', (int) $s['start_hour'], esc_html( wp_timezone_string() ) );
 	printf( '<tr><th>Alert email</th><td><input type="email" name="alert_email" value="%s" placeholder="%s" class="regular-text"></td></tr>', esc_attr( $s['alert_email'] ), esc_attr( get_option( 'admin_email' ) ) );
 	echo '</table>';
