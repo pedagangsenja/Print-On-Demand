@@ -113,7 +113,30 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 
 	<section class="f11-con f11-space" id="f11-space">
 		<?php if ( $room ) : ?>
-		<div class="f11-space__img"><?php /* 85vw tanpa 'auto': telefon 3x memilih fail 1024 yang sama dengan slaid galeri (bukan 1536, sehingga 471 KB); ukuran 19 Dis. */ echo str_replace( 'sizes="auto, ', 'sizes="', wp_get_attachment_image( $room, 'full', false, array( 'loading' => 'lazy', 'sizes' => '(min-width: 1024px) 709px, 85vw' ) ) ); ?></div>
+		<?php
+		// "In your space": semua mockup produk boleh dileret (pemilik 19 Dis). Bilik pandangan jauh dahulu, kemudian mockup lain.
+		// Fail sama dengan slaid galeri (85vw tanpa 'auto': telefon 3x memilih 1024, bukan 1536), jadi tiada muat turun tambahan.
+		$f11_rooms = array( $room );
+		foreach ( $slides as $f11_g ) {
+			$f11_gm = wp_get_attachment_metadata( $f11_g );
+			if ( (int) $f11_g !== (int) $room && ! empty( $f11_gm['width'] ) && $f11_gm['height'] <= 1.2 * $f11_gm['width'] ) {
+				$f11_rooms[] = (int) $f11_g;
+			}
+		}
+		$f11_rn = count( $f11_rooms );
+		?>
+		<div class="f11-space__img"<?php echo $f11_rn > 1 ? ' data-f11-space' : ''; ?>>
+			<div class="f11-space__track"<?php echo $f11_rn > 1 ? ' data-f11-space-track tabindex="0" aria-label="Poster shown in ' . (int) $f11_rn . ' rooms"' : ''; ?>>
+				<?php foreach ( $f11_rooms as $f11_g ) : ?>
+				<div class="f11-space__slide"><?php echo str_replace( 'sizes="auto, ', 'sizes="', wp_get_attachment_image( $f11_g, 'full', false, array( 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(min-width: 1024px) 709px, 85vw' ) ) ); ?></div>
+				<?php endforeach; ?>
+			</div>
+			<?php if ( $f11_rn > 1 ) : ?>
+			<button type="button" class="f11-space__nav f11-space__nav--prev" data-f11-space-go="-1" aria-label="Previous photo" disabled><?php echo f11_icon( 'chev', 18, '2' ); ?></button>
+			<button type="button" class="f11-space__nav f11-space__nav--next" data-f11-space-go="1" aria-label="Next photo"><?php echo f11_icon( 'chev', 18, '2' ); ?></button>
+			<div class="f11-space__dots" aria-hidden="true"><?php echo '<span class="is-on"></span>' . str_repeat( '<span></span>', $f11_rn - 1 ); ?></div>
+			<?php endif; ?>
+		</div>
 		<?php endif; ?>
 		<div class="f11-space__txt">
 			<h2 class="f11-h2">In your space</h2>

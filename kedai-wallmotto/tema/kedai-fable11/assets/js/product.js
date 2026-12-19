@@ -228,4 +228,21 @@
 		});
 	})();
 	render(false);
+
+	/* "In your space": semua mockup produk; leret (scroll-snap) atau butang kiri/kanan. Titik dan butang ikut slaid semasa. */
+	var spTrack = q('[data-f11-space-track]');
+	if (spTrack) {
+		var spBox = spTrack.parentNode, spDots = qa('.f11-space__dots span', spBox), spNav = qa('[data-f11-space-go]', spBox), spRaf = 0, spI = 0;
+		var spStep = function () { var c = spTrack.children; return c.length > 1 ? (c[1].offsetLeft - c[0].offsetLeft) || spTrack.clientWidth : spTrack.clientWidth; };
+		var spSet = function () {
+			var n = spTrack.children.length;
+			spI = Math.round(spTrack.scrollLeft / spStep()); if (spTrack.scrollLeft + spTrack.clientWidth >= spTrack.scrollWidth - 2) { spI = n - 1; }
+			spDots.forEach(function (e, k) { e.classList.toggle('is-on', k === spI); });
+			spNav.forEach(function (b) { b.disabled = +b.getAttribute('data-f11-space-go') < 0 ? spI <= 0 : spI >= n - 1; });
+		};
+		spNav.forEach(function (b) {
+			b.addEventListener('click', function () { spTrack.scrollTo({ left: (spI + +b.getAttribute('data-f11-space-go')) * spStep(), behavior: reduce ? 'auto' : 'smooth' }); });
+		});
+		spTrack.addEventListener('scroll', function () { cancelAnimationFrame(spRaf); spRaf = requestAnimationFrame(spSet); }, { passive: true });
+	}
 })();

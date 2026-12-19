@@ -595,3 +595,24 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 @media (max-width:782px){.admin-bar .f11-cs{top:46px}}
 @media (max-width:600px){.admin-bar .f11-cs{top:0}}
 @media (min-width:1024px){.admin-bar .f11-cs__panel{max-height:calc(100vh - 32px)}}
+
+/* v0.11.10 "In your space": semua mockup produk dalam satu jalur boleh leret (telefon: slaid seterusnya mengintai; 600px ke atas: butang kiri/kanan). */
+.f11-space__img{position:relative}
+.f11-space__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.f11-space__track::-webkit-scrollbar{display:none}
+.f11-space__slide{flex:0 0 100%;scroll-snap-align:start;background:var(--f11-band)}
+[data-f11-space] .f11-space__track{gap:4px;background:#fff}
+[data-f11-space] .f11-space__slide{flex-basis:88%}
+.f11-space__nav,.f11-space__nav:hover,.f11-space__nav:focus{display:none;position:absolute;top:50%;z-index:1;align-items:center;justify-content:center;width:40px;height:40px;margin-top:-20px;padding:0;border:1px solid var(--f11-line);border-radius:50%;background:rgba(255,255,255,.95);color:var(--f11-ink);box-shadow:0 1px 4px rgba(23,32,28,.12);cursor:pointer}
+.f11-space__nav--prev{left:12px}
+.f11-space__nav--prev svg{transform:rotate(180deg)}
+.f11-space__nav--next{right:12px}
+.f11-space__nav[disabled],.f11-space__nav[disabled]:hover{opacity:.35;cursor:default}
+.f11-space__dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.f11-space__dots span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(23,32,28,.35)}
+.f11-space__dots span.is-on{background:var(--f11-ink)}
+@media (min-width:600px){
+[data-f11-space] .f11-space__track{gap:0}
+[data-f11-space] .f11-space__slide{flex-basis:100%}
+.f11-space__nav,.f11-space__nav:hover,.f11-space__nav:focus{display:flex}
+}
