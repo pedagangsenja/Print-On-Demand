@@ -3,7 +3,7 @@
 // 2) Simpan gambar skrin galeri + "In your space" untuk disemak dengan mata.
 // 3) Setiap produk WAJIB ada design rata (tanpa bingkai/mockup) yang boleh dizum: fail >= 1800 px lebar, zum berfungsi.
 // 4) Maklumat produk ikut format: bila Digital dipilih tiada item cetakan/pos kelihatan, dan sebaliknya.
-// 5) Galeri setiap produk: 7 mockup (gambar utama = Imej utama) + design rata + carta saiz; semua slaid dimuat.
+// 5) Galeri setiap produk: 2 hingga 7 mockup (gambar utama = Imej utama; keputusan pemilik 19 Dis: 2 dahulu, 5 lagi bila produk ada trafik) + design rata + carta saiz; semua slaid dimuat.
 // 6) Pratonton saiz hidup (14 Dis): di bawah pemilih saiz ada carta skala dengan 5 design (satu setiap saiz) yang dimuat,
 //    kotak saiz dipilih diserlahkan (is-on), kapsyen "Shown: <saiz> in (<cm> cm)" ikut saiz yang diklik, pautan zum imej semua saiz.
 // Guna: node uji/semak_halaman.js [url asas] [folder keluaran]   (lalai http://127.0.0.1:9400 ./uji/keluaran)
@@ -56,7 +56,7 @@ const HAD = 0.40, AMARAN = 0.25; // bahagian gambar tersorok: > HAD gagal; antar
           }
           tr.scrollLeft = 0; return r;
         });
-        if (g.mockup !== 7) gagal.push(`${mod} ${u}: ${g.mockup} mockup dalam galeri, mesti 7`);
+        if (g.mockup < 2 || g.mockup > 7) gagal.push(`${mod} ${u}: ${g.mockup} mockup dalam galeri, mesti 2 hingga 7`); // 19 Dis: 2 mockup (dekat + bilik) wajib; 5 lagi hanya untuk produk yang ada trafik
         if (!/poster-framed(-\d+x\d+)?\.webp/.test(g.utama)) gagal.push(`${mod} ${u}: slaid pertama bukan gambar utama (${g.utama})`);
         if (g.rosak.length) gagal.push(`${mod} ${u}: slaid tidak dimuat ${g.rosak}`);
         if (g.thTakNampak.length) gagal.push(`${mod} ${u}: thumbnail tidak ikut / terkeluar ${g.thTakNampak}`);

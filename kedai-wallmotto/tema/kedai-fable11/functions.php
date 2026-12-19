@@ -7,7 +7,9 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'F11_VER', '0.11.8' );
+define( 'F11_VER', '0.11.9' );
+// Lebar sebenar slaid galeri produk: telefon 80% skrin (bukan 100vw), supaya gambar utama memilih fail 1024, bukan 1536 (ukuran 19 Dis).
+define( 'F11_GAL_SIZES', '(min-width: 1024px) 617px, (max-width: 599.98px) 80vw, 100vw' );
 
 foreach ( array( 'data', 'chrome', 'product', 'shop', 'checkout', 'list', 'orders', 'pages', 'emails', 'seo', 'live', 'printify', 'pf-jejak', 'privasi' ) as $f11_file ) {
 	require get_stylesheet_directory() . '/inc/' . $f11_file . '.php';
@@ -153,3 +155,27 @@ add_action(
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
 add_filter( 'body_class', function ( $c ) { if ( f11_is_own_view() ) { $c[] = 'f11-own'; } return $c; } );
+
+/*
+ * Kualiti WebP saiz kecil mockup bilik (fail ...-poster-framed...) = 75: 33-38% lebih kecil daripada lalai WordPress,
+ * beza hampir tidak nampak (ujian 6 mockup, 19 Dis). Gambar lain (design rata, imej saiz) kekal lalai supaya tulisan kecil tajam.
+ * Berkuat kuasa untuk gambar yang dimuat naik SELEPAS versi ini; gambar lama perlu dimuat naik semula.
+ */
+add_filter(
+	'intermediate_image_sizes_advanced',
+	function ( $sizes, $meta = array() ) {
+		$GLOBALS['f11_q_file'] = is_array( $meta ) && isset( $meta['file'] ) ? (string) $meta['file'] : '';
+		return $sizes;
+	},
+	10,
+	2
+);
+add_filter(
+	'wp_editor_set_quality',
+	function ( $quality, $mime = '' ) {
+		$file = isset( $GLOBALS['f11_q_file'] ) ? (string) $GLOBALS['f11_q_file'] : '';
+		return ( 'image/webp' === $mime && false !== strpos( $file, '-poster-framed' ) ) ? 75 : $quality;
+	},
+	10,
+	2
+);

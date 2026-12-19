@@ -73,7 +73,7 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 					<div class="f11-gal__track" data-f11-track tabindex="0" aria-label="Product photos">
 						<?php foreach ( $slides as $i => $id ) : ?>
 						<?php $f11_m = wp_get_attachment_metadata( $id ); $f11_tall = ! empty( $f11_m['height'] ) && $f11_m['height'] > 1.2 * $f11_m['width']; ?>
-						<?php $f11_img = wp_get_attachment_image( $id, $f11_tall ? 'large' : 'full', false, array( 'class' => 'f11-gal__img', 'loading' => 0 === $i ? 'eager' : 'lazy', 'fetchpriority' => 0 === $i ? 'high' : 'auto', 'decoding' => 'async', 'sizes' => '(min-width: 1024px) 617px, 100vw' ) ); ?>
+						<?php $f11_img = wp_get_attachment_image( $id, $f11_tall ? 'large' : 'full', false, array( 'class' => 'f11-gal__img', 'loading' => 0 === $i ? 'eager' : 'lazy', 'fetchpriority' => 0 === $i ? 'high' : 'auto', 'decoding' => 'async', 'sizes' => F11_GAL_SIZES ) ); ?>
 						<?php if ( $f11_tall ) : // Design rata (tanpa bingkai, tanpa mockup): WAJIB boleh zum supaya tulisan kecil terbaca. ?>
 						<div class="f11-gal__slide f11-gal__slide--fit"><a class="f11-zoom" href="<?php echo esc_url( wp_get_original_image_url( $id ) ); // fail asal: WordPress mengecilkan gambar > 2560 px ?>" data-f11-zoom aria-label="Zoom in on the full design"><?php echo $f11_img; ?><span class="f11-zoom__hint"><?php echo f11_icon( 'search', 16, '1.8' ); ?>Zoom</span></a></div>
 						<?php else : ?>
@@ -81,7 +81,7 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 						<?php endif; ?>
 						<?php endforeach; ?>
 						<?php if ( $f11_sz ) : // dari 5 fail cetak sebenar; boleh zum supaya label + design 8x10 terbaca ?>
-						<div class="f11-gal__slide f11-gal__slide--chart f11-gal__slide--sizes"><a class="f11-zoom" href="<?php echo esc_url( wp_get_original_image_url( $f11_sz ) ); ?>" data-f11-zoom aria-label="Zoom in on all five sizes"><?php echo wp_get_attachment_image( $f11_sz, 'full', false, array( 'class' => 'f11-gal__img', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(min-width: 1024px) 617px, 100vw' ) ); ?><span class="f11-zoom__hint"><?php echo f11_icon( 'search', 16, '1.8' ); ?>Zoom</span></a></div>
+						<div class="f11-gal__slide f11-gal__slide--chart f11-gal__slide--sizes"><a class="f11-zoom" href="<?php echo esc_url( wp_get_original_image_url( $f11_sz ) ); ?>" data-f11-zoom aria-label="Zoom in on all five sizes"><?php echo wp_get_attachment_image( $f11_sz, 'full', false, array( 'class' => 'f11-gal__img', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => F11_GAL_SIZES ) ); ?><span class="f11-zoom__hint"><?php echo f11_icon( 'search', 16, '1.8' ); ?>Zoom</span></a></div>
 						<?php else : ?>
 						<div class="f11-gal__slide f11-gal__slide--chart"><?php echo f11_sizechart( 330, '', true, true, $f11_si ); ?></div>
 						<?php endif; ?>
@@ -113,7 +113,7 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 
 	<section class="f11-con f11-space" id="f11-space">
 		<?php if ( $room ) : ?>
-		<div class="f11-space__img"><?php echo wp_get_attachment_image( $room, 'full', false, array( 'loading' => 'lazy', 'sizes' => '(min-width: 1024px) 709px, 100vw' ) ); ?></div>
+		<div class="f11-space__img"><?php /* 85vw tanpa 'auto': telefon 3x memilih fail 1024 yang sama dengan slaid galeri (bukan 1536, sehingga 471 KB); ukuran 19 Dis. */ echo str_replace( 'sizes="auto, ', 'sizes="', wp_get_attachment_image( $room, 'full', false, array( 'loading' => 'lazy', 'sizes' => '(min-width: 1024px) 709px, 85vw' ) ) ); ?></div>
 		<?php endif; ?>
 		<div class="f11-space__txt">
 			<h2 class="f11-h2">In your space</h2>

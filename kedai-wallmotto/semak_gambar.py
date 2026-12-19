@@ -19,7 +19,8 @@ Peraturan:
 - Mockup mesti ada rekod QC: auto, mata_1, mata_2 = LULUS (log di /mnt/project-files/qc/log-mockup/).
 - Setiap mockup mesti ada gambar rata (flat) design yang sama: tanpa bingkai, tanpa mockup, nisbah 2:3,
   lebar sekurang-kurangnya 1800 px supaya tulisan kecil terbaca bila dizum (peraturan Azim 11 Dis 2026).
-- Setiap produk ada 7 mockup: 1 gambar utama + 6 lagi (2-4 dekat, 5-7 jauh). Gambar utama mesti templat
+- Setiap produk ada 2 hingga 7 mockup (pemilik 19 Dis 2026: 2 dahulu = gambar utama dekat + 1 bilik pandangan jauh;
+  5 lagi hanya bila produk dapat jualan pertama atau masuk 10 teratas lawatan bulanan). Gambar utama mesti templat
   "Imej utama" (crop, ID templat berakhir -C). Tiada mockup berulang dalam satu produk (Azim 11 Dis 2026).
 - Setiap produk WAJIB ada SATU imej semua saiz (<slug>-saiz.webp) yang dijana daripada 5 fail cetak Printify
   sendiri (peraturan Azim 11 Dis 2026: saiz dalam imej WAJIB sama dengan yang dicetak). Log skrip mesti LULUS,
@@ -44,7 +45,8 @@ DAFTAR = os.path.join(SINI, 'gambar-sumber.json')
 LOG = '/mnt/project-files/qc/log-mockup/'
 LAPIS = ('auto', 'mata_1', 'mata_2')
 RATA_LEBAR_MIN = 1800  # px; design rata mesti boleh dizum
-JUMLAH_MOCKUP = 7      # 1 Imej utama + 6
+JUMLAH_MOCKUP = 7      # paling banyak: 1 Imej utama + 6
+MIN_MOCKUP = 2         # keputusan pemilik 19 Dis 2026: 2 dahulu (1 Imej utama dekat + 1 bilik pandangan jauh); 5 lagi bila produk ada trafik
 POLA_MOCKUP = re.compile(r'^(.+)-mockup(?:-([2-7]))?\.webp$')
 SAIZ5 = ('8x10', '11x14', '16x20', '18x24', '24x36')  # mesti sama dengan f11_sizes() tema
 POLA_SAIZ5 = re.compile(r'^(.+)-saiz-(\d+x\d+)\.webp$')
@@ -269,8 +271,8 @@ def semak():
     for rata in [f for f in ada if f.endswith('-flat.webp')]:
         slug = rata[:-len('-flat.webp')]
         mk = [d[f] for f in ada if f in d and POLA_MOCKUP.match(f) and POLA_MOCKUP.match(f).group(1) == slug]
-        if len(mk) != JUMLAH_MOCKUP:
-            ralat.append('%s: %d mockup, mesti %d (1 Imej utama + 6)' % (slug, len(mk), JUMLAH_MOCKUP))
+        if not MIN_MOCKUP <= len(mk) <= JUMLAH_MOCKUP:
+            ralat.append('%s: %d mockup, mesti %d hingga %d (1 Imej utama + sekurang-kurangnya 1 bilik)' % (slug, len(mk), MIN_MOCKUP, JUMLAH_MOCKUP))
         if len({e.get('qc_id') for e in mk}) != len(mk):
             ralat.append('%s: ada mockup berulang' % slug)
         if slug + '-saiz.webp' not in ada:
