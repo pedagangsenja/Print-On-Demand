@@ -239,7 +239,6 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-space__img{overflow:hidden;background:var(--f11-band)}
 .f11-space__img img{display:block;width:100%;height:auto!important}
 .f11-space__txt p{margin:12px var(--f11-pad) 22px;font-size:15px;line-height:1.5;color:var(--f11-sub)}
-.f11-space__chart{padding:0 var(--f11-pad)}
 .f11-sc{display:block;width:100%;height:auto;font-family:var(--f11-fb)}
 .f11-sc__r{fill:#fff;stroke:var(--f11-field);stroke-width:1.2;transition:fill 150ms}
 .f11-sc__r.is-on{fill:var(--f11-ink);stroke:var(--f11-ink)}
@@ -381,11 +380,11 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-tb__r{font-size:14.5px}
 .f11-acc{margin-top:22px}
 .f11-acc__i summary{font-size:16px}
-.f11-space.f11-con{display:grid;grid-template-columns:minmax(0,709fr) minmax(0,483fr);gap:40px;align-items:center;margin-top:72px;padding:0 var(--f11-pad)}
-.f11-space__txt{display:block;padding-left:8px}
-.f11-space .f11-h2{margin:0}
-.f11-space__txt p{margin:12px 0 26px;font-size:16px;line-height:1.55}
-.f11-space__chart{max-width:460px;padding:0}
+/* v0.11.11: tiada carta saiz di sebelah gambar lagi; tajuk di atas, gambar selebar lajur galeri (709px). */
+.f11-space.f11-con{align-items:flex-start;margin-top:72px;padding:0 var(--f11-pad)}
+.f11-space .f11-h2{margin:0 0 18px}
+.f11-space__img{width:100%;max-width:709px}
+.f11-space__txt p{order:2;margin:12px 0 0;max-width:709px;font-size:16px;line-height:1.55}
 .f11-rel{margin-top:72px;padding-top:0}
 .f11-rel__h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px}
 .f11-rel__h .f11-h2{font-size:32px}

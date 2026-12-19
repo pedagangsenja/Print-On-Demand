@@ -140,8 +140,8 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 		<?php endif; ?>
 		<div class="f11-space__txt">
 			<h2 class="f11-h2">In your space</h2>
-			<p><?php echo esc_html( trim( wp_get_attachment_caption( $room ) . ' Below, all five sizes are drawn to the same scale.' ) ); ?></p>
-			<div class="f11-space__chart"><div class="f11-m"><?php echo f11_sizechart( 358, '', true, true, $f11_si ); ?></div><div class="f11-d"><?php echo f11_sizechart( 460, '', true, true, $f11_si ); ?></div></div>
+			<?php $f11_cap = trim( wp_get_attachment_caption( $room ) ); // v0.11.11: carta saiz kedua dibuang (pemilik 19 Dis); pratonton saiz hidup kekal di bawah butang saiz. ?>
+			<?php if ( $f11_cap ) : ?><p><?php echo esc_html( $f11_cap ); ?></p><?php endif; ?>
 		</div>
 	</section>
 

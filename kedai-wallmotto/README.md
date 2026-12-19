@@ -91,3 +91,6 @@ Azim lulus 15 Dis 10:59 AM ("Lulus, Nama Azim, Malaysia"): cadangan 2, 3, 4, 5, 
 ## v0.10.1 (16 Dis 2026)
 
 - Laci troli "Added to your cart": bila pentadbir log masuk (bar admin WordPress), tajuk laci tertutup di bawah bar. Kini laci mula di bawah bar (32 px desktop, 46 px tablet). Pembeli biasa tidak terjejas. Diuji desktop 1366, tablet 700, telefon 390.
+
+## v0.11.11 (19 Dis 2026): satu pratonton saiz sahaja
+Keputusan pemilik 19 Dis ("ya", thread Saiz Laman 1): carta saiz kedua di bawah galeri ("Below, all five sizes are drawn to the same scale", bahagian "In your space") DIBUANG; pratonton saiz hidup `.f11-sizeprev` di bawah butang saiz kekal. Desktop: tajuk "In your space" kini di atas gambar (lajur 709 px). Diuji WordPress 7.2 tempatan (wp-cli + sqlite, `/wordpress`): semak_halaman LULUS 8 produk telefon + desktop. Zip: `/mnt/project-files/kedai-web/tema/kedai-fable11-v0.11.11.zip` (ganti v0.11.10).

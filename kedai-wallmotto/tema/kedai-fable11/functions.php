@@ -7,7 +7,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'F11_VER', '0.11.10' );
+define( 'F11_VER', '0.11.11' );
 // Lebar sebenar slaid galeri produk: telefon 80% skrin (bukan 100vw), supaya gambar utama memilih fail 1024, bukan 1536 (ukuran 19 Dis).
 define( 'F11_GAL_SIZES', '(min-width: 1024px) 617px, (max-width: 599.98px) 80vw, 100vw' );
 
