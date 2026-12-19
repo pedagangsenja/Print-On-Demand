@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Wallmotto Pin Publisher
  * Description: Connects wallmotto.com to Pinterest (API v5, OAuth) and publishes queued product Pins on a daily schedule.
- * Version: 0.3.0
+ * Version: 0.4.0
  * Author: Wallmotto
  * Requires at least: 6.4
  * Requires PHP: 8.0
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WMPP_VER', '0.3.0' );
+define( 'WMPP_VER', '0.4.0' );
 define( 'WMPP_OPT', 'wmpp_settings' );
 define( 'WMPP_TOK', 'wmpp_token' );
 define( 'WMPP_Q', 'wmpp_queue' );
@@ -37,6 +37,17 @@ function wmpp_settings() {
 		'order'         => 'queue', // queue | random (which Pin goes next)
 		'alert_email'   => '',
 		'url_week_max'  => 2, // max Pins per product URL in 7 days (spam guard)
+		'auto_add'      => 0, // queue a product's images when it is first published
+		'image_match'   => '-framed', // only gallery images whose file name contains this
+		'board_map'     => array(), // product_cat term id => board id
+		'default_board' => '',
+		'title_tpl'     => "{title} | {category} Wall Art Print\n{title} Poster | Typography Wall Art\n{title} | Printable Quote Wall Art\n{title} Framed Print | {category} Wall Decor\n{title} | Minimalist Quote Poster\n{title} Quote Print | {category} Room Decor Idea\n{title} | Black and White Typography Print",
+		'desc_tpl'      => "{short} Available as a framed print, poster print or instant printable download in 5 sizes.\n{short} {category} wall art from Wallmotto: framed print, poster print or printable download.\n{short} Choose a framed print, a poster print or a printable file you can download today.\n{short} A typography poster for your wall, from {price}.",
+		'ramp_on'       => 0, // raise per_day automatically
+		'ramp_step'     => 1,
+		'ramp_days'     => 7,
+		'ramp_max'      => 10,
+		'pause_after'   => 3, // consecutive Pinterest errors before auto publish switches off
 	);
 	return array_merge( $d, (array) get_option( WMPP_OPT, array() ) );
 }
@@ -67,6 +78,40 @@ function wmpp_save_settings( $in ) {
 	}
 	if ( isset( $in['start_hour'] ) ) {
 		$s['start_hour'] = max( 0, min( 23, (int) $in['start_hour'] ) );
+	}
+	foreach ( array( 'auto_add', 'ramp_on' ) as $k ) {
+		if ( isset( $in[ $k ] ) ) {
+			$s[ $k ] = (int) ! empty( $in[ $k ] );
+		}
+	}
+	foreach ( array( 'ramp_step' => 50, 'ramp_days' => 60, 'ramp_max' => 200, 'pause_after' => 20 ) as $k => $mx ) {
+		if ( isset( $in[ $k ] ) ) {
+			$s[ $k ] = max( 1, min( $mx, (int) $in[ $k ] ) );
+		}
+	}
+	foreach ( array( 'image_match', 'default_board' ) as $k ) {
+		if ( isset( $in[ $k ] ) ) {
+			$s[ $k ] = sanitize_text_field( $in[ $k ] );
+		}
+	}
+	foreach ( array( 'title_tpl', 'desc_tpl' ) as $k ) {
+		if ( isset( $in[ $k ] ) && '' !== trim( $in[ $k ] ) ) {
+			$s[ $k ] = sanitize_textarea_field( $in[ $k ] );
+		}
+	}
+	if ( isset( $in['board_map'] ) && is_array( $in['board_map'] ) ) {
+		$s['board_map'] = array();
+		foreach ( $in['board_map'] as $tid => $bid ) {
+			if ( '' !== trim( (string) $bid ) ) {
+				$s['board_map'][ (int) $tid ] = sanitize_text_field( $bid );
+			}
+		}
+	}
+	if ( $s['ramp_on'] && ! get_option( 'wmpp_ramp_last' ) ) {
+		update_option( 'wmpp_ramp_last', time(), false );
+	}
+	if ( ! $s['ramp_on'] ) {
+		delete_option( 'wmpp_ramp_last' );
 	}
 	$s['spread'] = 'random' === $s['spread'] ? 'random' : 'even';
 	$s['order']  = 'random' === $s['order'] ? 'random' : 'queue';
@@ -297,6 +342,7 @@ function wmpp_add_items( $items ) {
 			'link'        => esc_url_raw( $it['link'] ),
 			'alt_text'    => mb_substr( sanitize_text_field( $it['alt_text'] ?? '' ), 0, 500 ),
 			'image_url'   => $img,
+			'pid'         => (int) ( $it['pid'] ?? 0 ),
 			'tries'       => 0,
 		);
 		++$added;
@@ -307,6 +353,11 @@ function wmpp_add_items( $items ) {
 		'skipped' => $skip,
 		'queued'  => count( $q ),
 	);
+}
+
+// Product URL without tracking parameters.
+function wmpp_base_url( $link ) {
+	return remove_query_arg( array( 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content' ), $link );
 }
 
 /* ---------- QC before every Pin ---------- */
@@ -350,7 +401,7 @@ function wmpp_qc( $it ) {
 		return 'QC: image URL does not load as an image';
 	}
 	// Product page: published, visible and purchasable.
-	$pid = url_to_postid( strtok( $it['link'], '?' ) );
+	$pid = ! empty( $it['pid'] ) ? (int) $it['pid'] : url_to_postid( wmpp_base_url( $it['link'] ) );
 	if ( ! $pid || 'publish' !== get_post_status( $pid ) ) {
 		return 'QC: product page not found or not published';
 	}
@@ -395,13 +446,13 @@ function wmpp_publish_next( $why = 'schedule' ) {
 		$since = time() - 7 * DAY_IN_SECONDS;
 		foreach ( wmpp_done() as $d ) {
 			if ( ! empty( $d['pin_id'] ) && ( $d['mode'] ?? '' ) === $s['mode'] && strtotime( $d['at'] ?? '' ) >= $since ) {
-				$u           = strtok( $d['link'], '?' );
+				$u           = wmpp_base_url( $d['link'] );
 				$count[ $u ] = ( $count[ $u ] ?? 0 ) + 1;
 			}
 		}
 		$cands = array();
 		foreach ( $q as $i => $cand ) {
-			if ( ( $count[ strtok( $cand['link'], '?' ) ] ?? 0 ) < (int) $s['url_week_max'] ) {
+			if ( ( $count[ wmpp_base_url( $cand['link'] ) ] ?? 0 ) < (int) $s['url_week_max'] ) {
 				$cands[] = $i;
 			}
 		}
@@ -439,7 +490,13 @@ function wmpp_publish_next( $why = 'schedule' ) {
 		true
 	);
 	if ( is_wp_error( $r ) ) {
-		++$q[ $idx ]['tries'];
+		$streak = (int) get_option( 'wmpp_fail_streak', 0 ) + 1;
+		update_option( 'wmpp_fail_streak', $streak, false );
+		// Only errors about this Pin count against it; account errors (401/403/429/5xx, network) do not.
+		$code = preg_match( '/^Pinterest (\d+)/', $r->get_error_message(), $mm ) ? (int) $mm[1] : 0;
+		if ( $code >= 400 && $code < 500 && ! in_array( $code, array( 401, 403, 429 ), true ) ) {
+			++$q[ $idx ]['tries'];
+		}
 		$msg = 'Pin failed (' . $why . ', try ' . $q[ $idx ]['tries'] . '): ' . $it['title'] . ' | ' . $r->get_error_message();
 		if ( $q[ $idx ]['tries'] >= 3 ) {
 			array_splice( $q, $idx, 1 );
@@ -449,10 +506,15 @@ function wmpp_publish_next( $why = 'schedule' ) {
 		} else {
 			update_option( WMPP_Q, $q, false );
 		}
+		if ( $streak >= (int) $s['pause_after'] && $s['enabled'] ) {
+			wmpp_save_settings( array( 'enabled' => 0 ) );
+			$msg .= ' | AUTO PUBLISH SWITCHED OFF after ' . $streak . ' errors in a row. Check the Pinterest account, then switch it on again.';
+		}
 		wmpp_log( $msg, false );
 		wmpp_alert( $msg );
 		return $r;
 	}
+	update_option( 'wmpp_fail_streak', 0, false );
 	array_splice( $q, $idx, 1 );
 	update_option( WMPP_Q, $q, false );
 	$it['pin_id'] = $r['id'] ?? '';
@@ -575,6 +637,12 @@ add_action(
 			return;
 		}
 		set_transient( 'wmpp_lock', 1, 4 * MINUTE_IN_SECONDS );
+		if ( $s['ramp_on'] && $s['per_day'] < $s['ramp_max'] && time() - (int) get_option( 'wmpp_ramp_last', time() ) >= (int) $s['ramp_days'] * DAY_IN_SECONDS ) {
+			$new = min( (int) $s['ramp_max'], (int) $s['per_day'] + (int) $s['ramp_step'] );
+			wmpp_save_settings( array( 'per_day' => $new ) );
+			update_option( 'wmpp_ramp_last', time(), false );
+			wmpp_log( 'Ramp: Pins per day raised from ' . $s['per_day'] . ' to ' . $new );
+		}
 		$plan = wmpp_plan();
 		if ( time() < $plan['end'] ) {
 			$due = count( array_filter( $plan['slots'], function ( $t ) {
@@ -592,6 +660,198 @@ add_action(
 		delete_transient( 'wmpp_lock' );
 	}
 );
+
+/* ---------- products -> queue (templates, category boards, auto add, bulk) ---------- */
+
+function wmpp_lines( $text ) {
+	return array_values( array_filter( array_map( 'trim', preg_split( '/\r?\n/', (string) $text ) ) ) );
+}
+
+function wmpp_cut( $text, $max ) {
+	$text = trim( preg_replace( '/\s+/', ' ', $text ) );
+	if ( mb_strlen( $text ) <= $max ) {
+		return $text;
+	}
+	$cut = mb_substr( $text, 0, $max );
+	$sp  = mb_strrpos( $cut, ' ' );
+	return rtrim( $sp > $max * 0.6 ? mb_substr( $cut, 0, $sp ) : $cut, " |,.-" );
+}
+
+// Builds one queue item per matching gallery image of a product. Returns array of items, or WP_Error.
+function wmpp_items_for_product( $pid ) {
+	if ( ! function_exists( 'wc_get_product' ) ) {
+		return new WP_Error( 'wmpp', 'WooCommerce is not active' );
+	}
+	$p = wc_get_product( $pid );
+	if ( ! $p || 'publish' !== $p->get_status() ) {
+		return new WP_Error( 'wmpp', 'Product ' . $pid . ' is not published' );
+	}
+	$s     = wmpp_settings();
+	$terms = get_the_terms( $pid, 'product_cat' );
+	$terms = is_array( $terms ) ? $terms : array();
+	$boards = array();
+	foreach ( $terms as $t ) {
+		if ( ! empty( $s['board_map'][ $t->term_id ] ) ) {
+			$boards[] = $s['board_map'][ $t->term_id ];
+		}
+	}
+	$boards = array_values( array_unique( $boards ) );
+	if ( ! $boards && $s['default_board'] ) {
+		$boards = array( $s['default_board'] );
+	}
+	if ( ! $boards ) {
+		return new WP_Error( 'wmpp', 'No board set for "' . $p->get_name() . '" (set a category board or a default board)' );
+	}
+	$cat    = $terms ? $terms[0]->name : 'Typography';
+	$short  = wp_strip_all_tags( $p->get_short_description() );
+	$price  = html_entity_decode( wp_strip_all_tags( wc_price( $p->is_type( 'variable' ) ? $p->get_variation_price( 'min' ) : $p->get_price() ) ) );
+	$titles = wmpp_lines( $s['title_tpl'] );
+	$descs  = wmpp_lines( $s['desc_tpl'] );
+	$ids    = array_values( array_unique( array_filter( array_merge( array( $p->get_image_id() ), $p->get_gallery_image_ids() ) ) ) );
+	$items  = array();
+	$n      = 0;
+	foreach ( $ids as $aid ) {
+		$src = wp_get_attachment_url( $aid );
+		if ( ! $src || ( '' !== $s['image_match'] && false === strpos( basename( $src ), $s['image_match'] ) ) ) {
+			continue;
+		}
+		++$n;
+		$alt = trim( (string) get_post_meta( $aid, '_wp_attachment_image_alt', true ) );
+		$rep = array(
+			'{title}'    => $p->get_name(),
+			'{category}' => $cat,
+			'{short}'    => $short,
+			'{price}'    => $price,
+			'{alt}'      => $alt,
+		);
+		$items[] = array(
+			'board_id'    => $boards[ ( $n - 1 ) % count( $boards ) ],
+			'title'       => wmpp_cut( strtr( $titles[ ( $n - 1 + $pid ) % count( $titles ) ], $rep ), 100 ),
+			'description' => wmpp_cut( strtr( $descs[ ( $n - 1 + $pid ) % count( $descs ) ], $rep ), 800 ),
+			'link'        => add_query_arg(
+				array(
+					'utm_source'   => 'pinterest',
+					'utm_medium'   => 'social',
+					'utm_campaign' => 'autopost',
+					'utm_content'  => 'p' . $pid . '-m' . $n,
+				),
+				get_permalink( $pid )
+			),
+			'alt_text'    => $alt ? $alt : $p->get_name() . ' poster',
+			'image_url'   => $src,
+			'pid'         => (int) $pid,
+		);
+	}
+	return $items;
+}
+
+// Adds several products; items are interleaved so consecutive Pins show different products.
+function wmpp_add_products( $pids ) {
+	$per  = array();
+	$errs = array();
+	foreach ( array_map( 'intval', (array) $pids ) as $pid ) {
+		$it = wmpp_items_for_product( $pid );
+		if ( is_wp_error( $it ) ) {
+			$errs[] = $it->get_error_message();
+		} elseif ( $it ) {
+			$per[] = $it;
+		}
+	}
+	$all = array();
+	while ( $per ) {
+		foreach ( $per as $k => $list ) {
+			$all[] = array_shift( $per[ $k ] );
+			if ( ! $per[ $k ] ) {
+				unset( $per[ $k ] );
+			}
+		}
+	}
+	$r           = wmpp_add_items( $all );
+	$r['errors'] = $errs;
+	if ( $r['added'] ) {
+		wmpp_log( 'Queue: added ' . $r['added'] . ' Pins from ' . count( (array) $pids ) . ' product(s)' );
+	}
+	foreach ( $errs as $e ) {
+		wmpp_log( 'Queue: ' . $e, false );
+	}
+	return $r;
+}
+
+// Auto add: when a product is published for the first time, queue its images two minutes later.
+add_action(
+	'transition_post_status',
+	function ( $new, $old, $post ) {
+		if ( 'product' === $post->post_type && 'publish' === $new && 'publish' !== $old && wmpp_settings()['auto_add'] ) {
+			wp_schedule_single_event( time() + 120, 'wmpp_autoadd', array( (int) $post->ID ) );
+		}
+	},
+	10,
+	3
+);
+add_action(
+	'wmpp_autoadd',
+	function ( $pid ) {
+		wmpp_add_products( array( $pid ) );
+	}
+);
+
+// Bulk action in Products list.
+add_filter(
+	'bulk_actions-edit-product',
+	function ( $a ) {
+		$a['wmpp_queue'] = 'Add to Pin queue';
+		return $a;
+	}
+);
+add_filter(
+	'handle_bulk_actions-edit-product',
+	function ( $url, $action, $ids ) {
+		if ( 'wmpp_queue' !== $action || ! current_user_can( 'manage_options' ) ) {
+			return $url;
+		}
+		$r = wmpp_add_products( $ids );
+		return add_query_arg( array( 'wmpp_added' => $r['added'], 'wmpp_skipped' => $r['skipped'] + count( $r['errors'] ) ), $url );
+	},
+	10,
+	3
+);
+add_action(
+	'admin_notices',
+	function () {
+		if ( isset( $_GET['wmpp_added'] ) ) {
+			printf( '<div class="notice notice-success is-dismissible"><p>Pin Publisher: %d Pins added to the queue, %d skipped (already pinned or queued, or no board).</p></div>', (int) $_GET['wmpp_added'], (int) ( $_GET['wmpp_skipped'] ?? 0 ) );
+		}
+	}
+);
+add_action(
+	'admin_post_wmpp_addall',
+	function () {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( 'Not allowed' );
+		}
+		check_admin_referer( 'wmpp_addall' );
+		$ids = get_posts( array( 'post_type' => 'product', 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids', 'orderby' => 'ID', 'order' => 'ASC' ) );
+		$r   = wmpp_add_products( $ids );
+		wp_safe_redirect( admin_url( 'admin.php?page=wmpp&wmpp_added=' . $r['added'] . '&wmpp_skipped=' . ( $r['skipped'] + count( $r['errors'] ) ) ) );
+		exit;
+	}
+);
+
+function wmpp_boards_cached( $fresh = false ) {
+	$b = $fresh ? false : get_transient( 'wmpp_boards' );
+	if ( false === $b ) {
+		$r = wmpp_api( 'GET', '/boards?page_size=100' );
+		if ( is_wp_error( $r ) ) {
+			return array();
+		}
+		$b = array();
+		foreach ( $r['items'] ?? array() as $x ) {
+			$b[ $x['id'] ] = $x['name'];
+		}
+		set_transient( 'wmpp_boards', $b, 10 * MINUTE_IN_SECONDS );
+	}
+	return $b;
+}
 
 /* ---------- REST (admins only; used by Claude with an Application Password) ---------- */
 
@@ -624,6 +884,13 @@ add_action(
 						'spread'           => $s['spread'],
 						'order'            => $s['order'],
 						'held'             => count( (array) get_option( 'wmpp_held', array() ) ),
+						'auto_add'         => (bool) $s['auto_add'],
+						'image_match'      => $s['image_match'],
+						'board_map'        => $s['board_map'],
+						'default_board'    => $s['default_board'],
+						'ramp'             => array( 'on' => (bool) $s['ramp_on'], 'step' => $s['ramp_step'], 'days' => $s['ramp_days'], 'max' => $s['ramp_max'] ),
+						'pause_after'      => $s['pause_after'],
+						'fail_streak'      => (int) get_option( 'wmpp_fail_streak', 0 ),
 						'plan'             => get_option( 'wmpp_plan', array() ),
 						'connected'        => ! empty( $t['access_token'] ),
 						'access_days_left' => isset( $t['expires_at'] ) ? floor( ( $t['expires_at'] - time() ) / DAY_IN_SECONDS ) : null,
@@ -680,6 +947,21 @@ add_action(
 						return array( 'queued' => count( $q ) );
 					},
 				),
+			)
+		);
+		register_rest_route(
+			'wmpp/v1',
+			'/queue-products',
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => $admin,
+				'callback'            => function ( $req ) {
+					$ids = $req->get_json_params()['ids'] ?? array();
+					if ( 'all' === $ids ) {
+						$ids = get_posts( array( 'post_type' => 'product', 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids', 'orderby' => 'ID', 'order' => 'ASC' ) );
+					}
+					return wmpp_add_products( $ids );
+				},
 			)
 		);
 		register_rest_route(
@@ -741,7 +1023,12 @@ add_action(
 		}
 		check_admin_referer( 'wmpp_save' );
 		$in            = wp_unslash( $_POST );
-		$in['enabled'] = empty( $in['enabled'] ) ? 0 : 1;
+		$in['enabled']  = empty( $in['enabled'] ) ? 0 : 1;
+		$in['auto_add'] = empty( $in['auto_add'] ) ? 0 : 1;
+		$in['ramp_on']  = empty( $in['ramp_on'] ) ? 0 : 1;
+		if ( ! isset( $in['board_map'] ) ) {
+			$in['board_map'] = array();
+		}
 		wmpp_save_settings( $in );
 		wp_safe_redirect( admin_url( 'admin.php?page=wmpp&saved=1' ) );
 		exit;
@@ -841,6 +1128,11 @@ function wmpp_page() {
 		wp_nonce_field( 'wmpp_publish', '_wpnonce', true, false ),
 		$q ? '' : 'disabled'
 	);
+	printf(
+		'<form method="post" action="%s" style="margin-top:8px"><input type="hidden" name="action" value="wmpp_addall">%s<button class="button">Add all published products to the queue</button> <span class="description">Images already pinned or queued are skipped. You can also tick products in Products and choose "Add to Pin queue".</span></form>',
+		esc_url( admin_url( 'admin-post.php' ) ),
+		wp_nonce_field( 'wmpp_addall', '_wpnonce', true, false )
+	);
 	$recent = array_slice( array_reverse( $d ), 0, 10 );
 	if ( $recent ) {
 		echo '<table class="widefat striped" style="max-width:1000px;margin-top:12px"><thead><tr><th>When</th><th>Pin</th><th>Title</th><th>Link</th></tr></thead><tbody>';
@@ -875,6 +1167,31 @@ function wmpp_page() {
 	printf( '<tr><th>Posting window</th><td><input type="number" min="1" max="24" name="window_hours" value="%d"> hours from the first Pin hour (24 = all day)</td></tr>', (int) $s['window_hours'] );
 	printf( '<tr><th>Max Pins per product / 7 days</th><td><input type="number" min="1" max="7" name="url_week_max" value="%d"></td></tr>', (int) $s['url_week_max'] );
 	printf( '<tr><th>First Pin hour</th><td><input type="number" min="0" max="23" name="start_hour" value="%d"> (%s)</td></tr>', (int) $s['start_hour'], esc_html( wp_timezone_string() ) );
+	printf( '<tr><th>Raise automatically</th><td><label><input type="checkbox" name="ramp_on" value="1" %s> Add</label> <input type="number" min="1" max="50" name="ramp_step" value="%d" style="width:70px"> Pin(s) per day every <input type="number" min="1" max="60" name="ramp_days" value="%d" style="width:70px"> days, up to <input type="number" min="1" max="200" name="ramp_max" value="%d" style="width:80px"> per day</td></tr>', checked( $s['ramp_on'], 1, false ), (int) $s['ramp_step'], (int) $s['ramp_days'], (int) $s['ramp_max'] );
+	printf( '<tr><th>Stop automatically</th><td>Switch auto publish off after <input type="number" min="1" max="20" name="pause_after" value="%d" style="width:70px"> Pinterest errors in a row</td></tr>', (int) $s['pause_after'] );
+	echo '<tr><th colspan="2"><h3 style="margin:0">New products</h3></th></tr>';
+	printf( '<tr><th>Auto add</th><td><label><input type="checkbox" name="auto_add" value="1" %s> Queue a product&#8217;s images when it is published</label></td></tr>', checked( $s['auto_add'], 1, false ) );
+	printf( '<tr><th>Images to pin</th><td>File name contains <input name="image_match" value="%s" class="regular-text" style="width:160px"> <span class="description">(-framed = mockups only; empty = every gallery image)</span></td></tr>', esc_attr( $s['image_match'] ) );
+	$boards = $connected ? wmpp_boards_cached() : array();
+	$opts   = function ( $sel ) use ( $boards ) {
+		$h = '<option value="">&mdash;</option>';
+		foreach ( $boards as $id => $name ) {
+			$h .= sprintf( '<option value="%s" %s>%s</option>', esc_attr( $id ), selected( $sel, (string) $id, false ), esc_html( $name ) );
+		}
+		if ( $sel && ! isset( $boards[ $sel ] ) ) {
+			$h .= sprintf( '<option value="%s" selected>%s</option>', esc_attr( $sel ), esc_html( $sel ) );
+		}
+		return $h;
+	};
+	printf( '<tr><th>Default board</th><td><select name="default_board">%s</select></td></tr>', $opts( (string) $s['default_board'] ) );
+	$cats = get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) );
+	if ( is_array( $cats ) ) {
+		foreach ( $cats as $c ) {
+			printf( '<tr><th>Board for &#8220;%s&#8221;</th><td><select name="board_map[%d]">%s</select></td></tr>', esc_html( $c->name ), (int) $c->term_id, $opts( (string) ( $s['board_map'][ $c->term_id ] ?? '' ) ) );
+		}
+	}
+	printf( '<tr><th>Title templates</th><td><textarea name="title_tpl" rows="4" class="large-text code">%s</textarea><p class="description">One per line, used in turn. Placeholders: {title} {category} {short} {price} {alt}. Max 100 characters.</p></td></tr>', esc_textarea( $s['title_tpl'] ) );
+	printf( '<tr><th>Description templates</th><td><textarea name="desc_tpl" rows="4" class="large-text code">%s</textarea><p class="description">One per line, used in turn. Max 800 characters.</p></td></tr>', esc_textarea( $s['desc_tpl'] ) );
 	printf( '<tr><th>Alert email</th><td><input type="email" name="alert_email" value="%s" placeholder="%s" class="regular-text"></td></tr>', esc_attr( $s['alert_email'] ), esc_attr( get_option( 'admin_email' ) ) );
 	echo '</table>';
 	submit_button( 'Save settings' );
