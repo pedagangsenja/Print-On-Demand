@@ -87,7 +87,7 @@ $f11_see = '<a class="f11-tile f11-tile--band f11-tile--see" href="' . esc_url( 
 	<section class="f11-con">
 		<div class="f11-band3">
 			<div>
-				<h2 class="f11-band3__h">Three prints ship for <?php echo esc_html( f11_money( $f11_ship['sum'] ) ); ?></h2>
+				<h2 class="f11-band3__h">Three prints ship for <?php echo esc_html( f11_money( $f11_ship['sum'] ) ); ?> in the US</h2>
 				<p>That is <?php echo esc_html( f11_money( $f11_ship['each'] ) ); ?> each, instead of <?php echo esc_html( f11_money( $f11_ship['first'] ) ); ?> for one. Mix any designs and sizes up to 18×24.</p>
 			</div>
 			<a class="f11-btn f11-btn--dark" href="<?php echo esc_url( $f11_shop ); ?>">Shop all posters</a>

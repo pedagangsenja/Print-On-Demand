@@ -221,7 +221,7 @@ function f11_accordion_items( $d = array() ) {
 		'f11_accordion_items',
 		array(
 			// Belum pilih format: terangkan kedua-dua pilihan.
-			array( 'What you get', 'Choose a format above. Digital download: 5 print-ready JPG files that you print yourself. Unframed print: one matte poster, printed to order and shipped rolled in a protective tube. The frame in the photos is not included.', 'landing' ),
+			array( 'What you get', 'Choose a format above. Digital download: 5 print-ready JPG files that you print yourself. Unframed print: one matte poster, printed to order and shipped rolled in a protective tube.', 'landing' ),
 			array( 'Paper and print', $paper, 'landing' ),
 			array( 'Shipping and delivery', 'Digital downloads are ready right after payment and nothing is shipped. Prints ship to the US and most other countries. ' . $ship, 'landing' ),
 			array( 'Returns and replacements', $repl . ' Digital files can’t be refunded.', 'landing' ),

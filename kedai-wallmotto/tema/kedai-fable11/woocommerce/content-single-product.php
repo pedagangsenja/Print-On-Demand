@@ -161,8 +161,6 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 	</section>
 	<?php endif; ?>
 
-	<div class="f11-con"><div class="f11-studio f11-studio--m"><?php echo f11_studio(); ?></div></div>
-
 	<div class="f11-sticky" data-f11-sticky aria-hidden="true">
 		<?php echo wp_get_attachment_image( $main, 'medium', false, array( 'class' => 'f11-sticky__img', 'alt' => '', 'loading' => 'lazy' ) ); ?>
 		<div class="f11-sticky__t"><div class="f11-sticky__a" data-f11-st-a><?php echo esc_html( $name ); ?></div><div class="f11-sticky__b" data-f11-st-b>From <?php echo esc_html( f11_money( $d['from'] ? min( $d['from'] ) : 0 ) ); ?></div></div>

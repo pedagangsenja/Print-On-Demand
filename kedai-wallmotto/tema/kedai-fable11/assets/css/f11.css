@@ -631,3 +631,5 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-pdp[data-f11-fmt=digital] .f11-note--dg,.f11-pdp[data-f11-fmt=digital] .f11-rel__dg,.f11-pdp[data-f11-fmt=digital] .f11-card__s--dg{display:inline}
 .f11-pdp[data-f11-fmt=digital] .f11-card__s--dg{display:block}
 .f11-pdp[data-f11-fmt=digital] .f11-card__add--dg{display:inline-flex}
+/* v0.11.13: telefon, butang laman utama masuk skrin pertama (ayat pengenalan diulang oleh dua kotak format di bawahnya) */
+@media (max-width:599.98px){.f11-hero__img img{aspect-ratio:390/260}.f11 .f11-hero__tx p{display:none}.f11-hero__tx{padding-top:18px}.f11-hero__cta{margin-top:16px}}
