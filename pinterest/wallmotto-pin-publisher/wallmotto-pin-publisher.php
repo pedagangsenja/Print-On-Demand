@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Wallmotto Pin Publisher
  * Description: Connects wallmotto.com to Pinterest (API v5, OAuth) and publishes queued product Pins on a daily schedule.
- * Version: 0.4.0
+ * Version: 0.5.0
  * Author: Wallmotto
  * Requires at least: 6.4
  * Requires PHP: 8.0
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WMPP_VER', '0.4.0' );
+define( 'WMPP_VER', '0.5.0' );
 define( 'WMPP_OPT', 'wmpp_settings' );
 define( 'WMPP_TOK', 'wmpp_token' );
 define( 'WMPP_Q', 'wmpp_queue' );
@@ -38,7 +38,7 @@ function wmpp_settings() {
 		'alert_email'   => '',
 		'url_week_max'  => 2, // max Pins per product URL in 7 days (spam guard)
 		'auto_add'      => 0, // queue a product's images when it is first published
-		'image_match'   => '-framed', // only gallery images whose file name contains this
+		'image_match'   => '-pin-', // only product images whose file name contains this (2:3 Pin images)
 		'board_map'     => array(), // product_cat term id => board id
 		'default_board' => '',
 		'title_tpl'     => "{title} | {category} Wall Art Print\n{title} Poster | Typography Wall Art\n{title} | Printable Quote Wall Art\n{title} Framed Print | {category} Wall Decor\n{title} | Minimalist Quote Poster\n{title} Quote Print | {category} Room Decor Idea\n{title} | Black and White Typography Print",
@@ -707,7 +707,9 @@ function wmpp_items_for_product( $pid ) {
 	$price  = html_entity_decode( wp_strip_all_tags( wc_price( $p->is_type( 'variable' ) ? $p->get_variation_price( 'min' ) : $p->get_price() ) ) );
 	$titles = wmpp_lines( $s['title_tpl'] );
 	$descs  = wmpp_lines( $s['desc_tpl'] );
-	$ids    = array_values( array_unique( array_filter( array_merge( array( $p->get_image_id() ), $p->get_gallery_image_ids() ) ) ) );
+	// Gallery images, plus images attached to the product but kept out of the gallery (2:3 Pin images).
+	$kids   = get_posts( array( 'post_type' => 'attachment', 'post_mime_type' => 'image', 'post_parent' => $pid, 'numberposts' => -1, 'fields' => 'ids', 'orderby' => 'ID', 'order' => 'ASC' ) );
+	$ids    = array_values( array_unique( array_filter( array_merge( array( $p->get_image_id() ), $p->get_gallery_image_ids(), $kids ) ) ) );
 	$items  = array();
 	$n      = 0;
 	foreach ( $ids as $aid ) {
@@ -1171,7 +1173,7 @@ function wmpp_page() {
 	printf( '<tr><th>Stop automatically</th><td>Switch auto publish off after <input type="number" min="1" max="20" name="pause_after" value="%d" style="width:70px"> Pinterest errors in a row</td></tr>', (int) $s['pause_after'] );
 	echo '<tr><th colspan="2"><h3 style="margin:0">New products</h3></th></tr>';
 	printf( '<tr><th>Auto add</th><td><label><input type="checkbox" name="auto_add" value="1" %s> Queue a product&#8217;s images when it is published</label></td></tr>', checked( $s['auto_add'], 1, false ) );
-	printf( '<tr><th>Images to pin</th><td>File name contains <input name="image_match" value="%s" class="regular-text" style="width:160px"> <span class="description">(-framed = mockups only; empty = every gallery image)</span></td></tr>', esc_attr( $s['image_match'] ) );
+	printf( '<tr><th>Images to pin</th><td>File name contains <input name="image_match" value="%s" class="regular-text" style="width:160px"> <span class="description">(-pin- = 2:3 Pin images attached to the product; -framed = gallery mockups; empty = every image)</span></td></tr>', esc_attr( $s['image_match'] ) );
 	$boards = $connected ? wmpp_boards_cached() : array();
 	$opts   = function ( $sel ) use ( $boards ) {
 		$h = '<option value="">&mdash;</option>';
