@@ -200,7 +200,7 @@ function f11_whatyouget( $mini = false ) {
 }
 
 function f11_studio() {
-	return '<p><strong>From the studio.</strong> Designed in our own studio and printed to order on matte poster paper. Questions? <a class="f11-link" href="mailto:' . esc_attr( f11_brand_email() ) . '">' . esc_html( f11_brand_email() ) . '</a></p>';
+	return '<p><strong>From the studio.</strong> Designed in our own studio<span class="f11-note--pr"> and printed to order on matte poster paper</span>. Questions? <a class="f11-link" href="mailto:' . esc_attr( f11_brand_email() ) . '">' . esc_html( f11_brand_email() ) . '</a></p>';
 }
 
 /**
