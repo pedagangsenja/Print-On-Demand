@@ -40,7 +40,7 @@ for r in rekod:
         "title": f"{judul} | {r['kata'].title()} | {VIEW.get(n, 'Framed')} Print"[:100],
         "description": f"{sd} {r['kata'].capitalize()} idea: {gaya}. Available as a framed print, poster print or instant printable download in 5 sizes."[:800],
         "link": f"{p['permalink']}?{UTM.format(c=f'p{r['pid']}-m{n}')}",
-        "alt_text": alt[:500], "image_url": m["source_url"], "pid": r["pid"], "media_id": m["id"],
+        "alt_text": alt[:500], "image_url": m["source_url"], "pid": r["pid"], "media_id": m["id"], "ai": True,
     })
     print(m["id"], m["source_url"])
 out = []
