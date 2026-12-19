@@ -41,6 +41,8 @@
 /* Carta saiz */
 .f11-doc__fig{margin:0 0 8px;padding:22px 16px 14px;border-radius:var(--f11-r);background:var(--f11-band)}
 .f11-doc__fig .f11-sc{max-width:560px;margin-inline:auto}
+/* v0.11.12: label saiz terbaca di telefon (dahulu ~7 px) */
+@media (max-width:599px){.f11-doc__fig .f11-sc__t{font-size:21px}.f11-doc__fig .f11-sc__st{font-size:21px}}
 .f11-doc__fig figcaption{margin-top:12px;font-size:13.5px;text-align:center;color:var(--f11-sub)}
 
 /* "Still have a question?" */

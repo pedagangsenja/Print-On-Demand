@@ -15,7 +15,7 @@ $f11_picks = function_exists( 'wc_get_products' ) ? wc_get_products( array( 'fea
 			<p class="f11-doc__lead">The link may be old, or the address may have a typo. Search for a poster, or start from one of these.</p>
 			<form role="search" method="get" class="f11-nf__search" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 				<label class="f11-sr" for="f11-nf-s">Search posters</label>
-				<input type="search" id="f11-nf-s" name="s" placeholder="Search posters by word, theme or room" autocomplete="off">
+				<input type="search" id="f11-nf-s" name="s" placeholder="Search posters" autocomplete="off">
 				<input type="hidden" name="post_type" value="product">
 				<button type="submit" class="f11-btn f11-btn--dark">Search</button>
 			</form>

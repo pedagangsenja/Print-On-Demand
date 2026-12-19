@@ -87,6 +87,13 @@ function f11_card_media( $p, $sizes ) {
 	return $out;
 }
 
+/** Nota ilustrasi bawah galeri (peraturan 11 Dis). v0.11.12: ayat ikut format; mod Digital tidak sebut bingkai/warna cetak. */
+function f11_photo_note() {
+	$sg = ' See exact sizes in the <a class="f11-link" href="' . esc_url( home_url( '/size-guide/' ) ) . '">size guide</a>.';
+	return '<span class="f11-note--pr">Photos are for illustration. The frame is not included and print colors can vary slightly.' . $sg . '</span>'
+		. '<span class="f11-note--dg">Photos are for illustration. You get the files only: no print, paper or frame.' . $sg . '</span>';
+}
+
 /** Kad produk untuk grid. $add = true: papar butang tambah cetakan 11x14 tanpa bingkai. */
 function f11_card( $p, $add = false ) {
 	$img  = f11_card_media( $p, '(min-width: 1024px) 290px, 46vw' );
@@ -96,8 +103,12 @@ function f11_card( $p, $add = false ) {
 	$out  = '<div class="f11-card"><a class="f11-card__a" href="' . esc_url( $url ) . '"><span class="f11-card__frame f11-card__frame--flat">' . $img . '</span><span class="f11-card__t">' . $name . '</span>';
 	if ( $add && $d && isset( $d['unframed']['11x14'] ) ) {
 		$v    = $d['unframed']['11x14'];
-		$out .= '<span class="f11-card__s">Unframed 11×14, ' . esc_html( f11_money( $v['price'] ) ) . '</span></a>';
-		$out .= '<button type="button" class="f11-btn f11-btn--ghost f11-btn--sm" data-f11-add="' . (int) $v['id'] . '" aria-label="Add to cart: ' . esc_attr( $p->get_name() ) . ', unframed 11×14">Add to cart</button>';
+		$out .= '<span class="f11-card__s f11-card__s--pr">Unframed 11×14, ' . esc_html( f11_money( $v['price'] ) ) . '</span>';
+		// v0.11.12: pembeli yang memilih Digital ditawar fail digital, bukan poster cetak (Audit Web 3).
+		$dg   = ! empty( $d['digital'] ) ? $d['digital'] : null;
+		$out .= $dg ? '<span class="f11-card__s f11-card__s--dg">Digital download, ' . esc_html( f11_money( $dg['price'] ) ) . '</span>' : '';
+		$out .= '</a><button type="button" class="f11-btn f11-btn--ghost f11-btn--sm f11-card__add--pr" data-f11-add="' . (int) $v['id'] . '" aria-label="Add to cart: ' . esc_attr( $p->get_name() ) . ', unframed 11×14">Add to cart</button>';
+		$out .= $dg ? '<button type="button" class="f11-btn f11-btn--ghost f11-btn--sm f11-card__add--dg" data-f11-add="' . (int) $dg['id'] . '" aria-label="Add to cart: ' . esc_attr( $p->get_name() ) . ', digital download">Add to cart</button>' : '';
 	} else {
 		$min   = $d && $d['from'] ? min( $d['from'] ) : (float) $p->get_price();
 		$kinds = array();
@@ -113,8 +124,14 @@ function f11_card( $p, $add = false ) {
 			$last = array_pop( $kinds );
 			$line = $kinds ? implode( ', ', $kinds ) . ' or ' . $last : $last;
 		}
-		$out .= '<span class="f11-card__p">From ' . esc_html( f11_money( $min ) ) . '</span>';
-		$out .= $line ? '<span class="f11-card__s">' . esc_html( ucfirst( $line ) ) . '</span>' : '';
+		// v0.11.12: harga cetak dahulu (pembeli Pinterest mahu poster); dahulu "From $9.90" = harga digital sahaja.
+		if ( $d && ! empty( $d['from']['unframed'] ) ) {
+			$out .= '<span class="f11-card__p">Print from ' . esc_html( f11_money( $d['from']['unframed'] ) ) . '</span>';
+			$out .= ! empty( $d['digital'] ) ? '<span class="f11-card__s">Digital download ' . esc_html( f11_money( $d['digital']['price'] ) ) . '</span>' : '';
+		} else {
+			$out .= '<span class="f11-card__p">From ' . esc_html( f11_money( $min ) ) . '</span>';
+			$out .= $line ? '<span class="f11-card__s">' . esc_html( ucfirst( $line ) ) . '</span>' : '';
+		}
 		$out .= '</a>';
 	}
 	return $out . '</div>';
@@ -198,7 +215,7 @@ function f11_accordion_items( $d = array() ) {
 	$ship   = sprintf( 'In the US, the first print ships for %1$s (%2$s for 24×36) and each extra print for %3$s. ', f11_money( min( $t['unframed'] ) ), f11_money( max( $t['unframed'] ) ), f11_money( $t['extra'] ) ) . ( $framed ? sprintf( 'Framed prints ship from %s. ', f11_money( min( $t['framed'] ) ) ) : '' )
 		. sprintf( 'Outside the US, the first print ships for %1$s (%2$s for 24×36) and each extra print from %3$s; delivery usually takes %4$s, and your country may charge import duties or taxes on delivery. ', f11_money( min( $ti['unframed'] ) ), f11_money( max( $ti['unframed'] ) ), f11_money( $ti['extra'] ), f11_eta_weeks_text( 'intl' ) )
 		. 'You see the exact shipping cost in your cart before you pay.';
-	$paper  = 'Printed to order on matte poster paper by our print partner. US orders are printed in the USA. Colors can look slightly different on a screen and on paper.';
+	$paper  = 'Printed to order on museum-grade matte poster paper with archival pigment inks by our print partner. US orders are printed in the USA. Colors can look slightly different on a screen and on paper.';
 	$repl   = 'Free replacement if your poster arrives damaged or misprinted: email us a photo within 30 days and we print it again. Each print is made to order, so we can’t take returns for a change of mind.';
 	return apply_filters(
 		'f11_accordion_items',
@@ -210,7 +227,7 @@ function f11_accordion_items( $d = array() ) {
 			array( 'Returns and replacements', $repl . ' Digital files can’t be refunded.', 'landing' ),
 			array( 'How to print a digital download', 'You get 5 print-ready JPG files that cover every size from 8×10 to 24×36 in, plus A sizes, and a short printing guide. Print at home, at a local print shop or with an online print service. For personal use.', 'landing' ),
 			// Cetakan.
-			array( 'What you get', 'One matte poster in the size you choose, printed to order and shipped rolled in a protective tube. ' . ( $framed ? 'The frame is included only with Framed print.' : 'The frame in the photos is not included.' ), $print ),
+			array( 'What you get', 'One matte poster in the size you choose, printed to order and shipped rolled in a protective tube.' . ( $framed ? ' The frame is included only with Framed print.' : '' ), $print ),
 			array( 'Paper and print', $paper, $print ),
 			array( 'Shipping and delivery', 'We ship to the US and most other countries. ' . $ship, $print ),
 			array( 'Returns and replacements', $repl, $print ),

@@ -112,6 +112,9 @@ function f11_paybadges() {
 function f11_trust_strip() {
 	$out = '';
 	foreach ( f11_trust_rows() as $r ) {
+		if ( 'mail' === $r[0] ) { // v0.11.12: emel sudah ada di kaki laman tepat di bawah jalur ini (Audit Web 3: ulangan)
+			continue;
+		}
 		$out .= '<div class="f11-trust__i">' . f11_icon( $r[0], 26, '1.5' ) . '<div><div class="f11-trust__t">' . esc_html( $r[1] ) . '</div><div class="f11-trust__d">' . esc_html( $r[2] ) . '</div></div></div>';
 	}
 	return '<section class="f11-con f11-trust" aria-label="Why buy from us">' . $out . '</section>';
@@ -149,7 +152,9 @@ function f11_footer() {
 		<h2 class="f11-ck__h" id="f11-ck-h">Cookie settings</h2>
 		<p class="f11-ck__p">The cart cookie is always on, because the shop needs it. Measurement tools load only if you allow them. They help us see how visitors find and use the shop.</p>
 		<p class="f11-ck__s" data-f11-ck-state></p>
-		<div class="f11-ck__b"><button type="button" class="f11-btn f11-btn--dark f11-btn--sm" data-f11-ck="yes">Allow measurement</button><button type="button" class="f11-btn f11-btn--ghost f11-btn--sm" data-f11-ck="no">No thanks</button></div>
+		<?php /* v0.11.12 (Audit Web 3, 19 Dis): lawatan pertama = jalur nipis di bawah skrin supaya tajuk, harga dan butang tidak tertutup. */ ?>
+		<p class="f11-ck__q">Allow optional measurement cookies? <a href="<?php echo esc_url( home_url( '/privacy/' ) ); ?>">Privacy</a></p>
+		<div class="f11-ck__b"><button type="button" class="f11-btn f11-btn--dark f11-btn--sm" data-f11-ck="yes"><span class="f11-ck__l">Allow measurement</span><span class="f11-ck__t">Allow</span></button><button type="button" class="f11-btn f11-btn--ghost f11-btn--sm" data-f11-ck="no">No thanks</button></div>
 	</div>
 	<?php
 }

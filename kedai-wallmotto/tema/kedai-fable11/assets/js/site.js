@@ -243,3 +243,14 @@
 	// Lawatan pertama (tiada pilihan, tiada GPC): kotak dibuka tanpa curi fokus.
 	if (!get() && !navigator.globalPrivacyControl) { setTimeout(function () { if (!get()) { paint(); box.classList.add('f11-ck--first'); box.hidden = false; } }, 1200); }
 })();
+
+/* v0.11.12 (Audit Web 3): pautan ke soalan FAQ (#change, #paper) membuka jawapan, bukan soalan tertutup. */
+(function () {
+	'use strict';
+	function openHash() {
+		var id = location.hash.slice(1), el = id && document.getElementById(id);
+		if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ block: 'start' }); }
+	}
+	window.addEventListener('hashchange', openHash);
+	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', openHash); } else { openHash(); }
+})();

@@ -72,6 +72,7 @@
 		btn.classList.toggle('is-wait', !ready);
 		if (!busy) { btnT.textContent = ready ? 'Add to cart' : (f ? 'Choose a size' : 'Choose a format'); }
 		var key = f || 'landing';
+		var root = form.closest('.f11-pdp'); if (root) { root.setAttribute('data-f11-fmt', key); } // v0.11.12: CSS ubah nota, In your space dan cadangan ikut format
 		qa('[data-f11-show]', form.closest('.f11-pdp__box') || form).forEach(function (r) { r.hidden = r.getAttribute('data-f11-show').split(' ').indexOf(key) < 0; });
 		if (shipRow && print) {
 			q('.f11-tb__t', shipRow).textContent = eta(f) ? eta(f) + ' in the US' : 'Printed to order';
