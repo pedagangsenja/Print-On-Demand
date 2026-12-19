@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Wallmotto Pin Publisher
  * Description: Connects wallmotto.com to Pinterest (API v5, OAuth) and publishes queued product Pins on a daily schedule.
- * Version: 0.2.0
+ * Version: 0.3.0
  * Author: Wallmotto
  * Requires at least: 6.4
  * Requires PHP: 8.0
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WMPP_VER', '0.2.0' );
+define( 'WMPP_VER', '0.3.0' );
 define( 'WMPP_OPT', 'wmpp_settings' );
 define( 'WMPP_TOK', 'wmpp_token' );
 define( 'WMPP_Q', 'wmpp_queue' );
@@ -32,6 +32,9 @@ function wmpp_settings() {
 		'enabled'       => 0,
 		'per_day'       => 1,
 		'start_hour'    => 9, // site timezone; 9 AM MYT = 8 PM US Eastern
+		'window_hours'  => 12,
+		'spread'        => 'even', // even | random (posting times)
+		'order'         => 'queue', // queue | random (which Pin goes next)
 		'alert_email'   => '',
 		'url_week_max'  => 2, // max Pins per product URL in 7 days (spam guard)
 	);
@@ -40,7 +43,10 @@ function wmpp_settings() {
 
 function wmpp_save_settings( $in ) {
 	$s = wmpp_settings();
-	foreach ( array( 'app_id', 'mode', 'alert_email' ) as $k ) {
+	if ( isset( $in['window_hours'] ) ) {
+		$s['window_hours'] = max( 1, min( 24, (int) $in['window_hours'] ) );
+	}
+	foreach ( array( 'app_id', 'mode', 'alert_email', 'spread', 'order' ) as $k ) {
 		if ( isset( $in[ $k ] ) ) {
 			$s[ $k ] = sanitize_text_field( $in[ $k ] );
 		}
@@ -54,7 +60,7 @@ function wmpp_save_settings( $in ) {
 		$s['enabled'] = (int) ! empty( $in['enabled'] );
 	}
 	if ( isset( $in['per_day'] ) ) {
-		$s['per_day'] = max( 1, min( 25, (int) $in['per_day'] ) );
+		$s['per_day'] = max( 1, min( 200, (int) $in['per_day'] ) );
 	}
 	if ( isset( $in['url_week_max'] ) ) {
 		$s['url_week_max'] = max( 1, min( 7, (int) $in['url_week_max'] ) );
@@ -62,6 +68,8 @@ function wmpp_save_settings( $in ) {
 	if ( isset( $in['start_hour'] ) ) {
 		$s['start_hour'] = max( 0, min( 23, (int) $in['start_hour'] ) );
 	}
+	$s['spread'] = 'random' === $s['spread'] ? 'random' : 'even';
+	$s['order']  = 'random' === $s['order'] ? 'random' : 'queue';
 	$s['mode'] = in_array( $s['mode'], array( 'sandbox', 'production' ), true ) ? $s['mode'] : 'sandbox';
 	update_option( WMPP_OPT, $s, false );
 	return $s;
@@ -301,41 +309,120 @@ function wmpp_add_items( $items ) {
 	);
 }
 
+/* ---------- QC before every Pin ---------- */
+
+// Returns '' when the item passes, otherwise the reason it failed.
+function wmpp_qc( $it ) {
+	$home = wp_parse_url( home_url(), PHP_URL_HOST );
+	$ok_h = array( $home, 'www.' . preg_replace( '/^www\./', '', $home ), preg_replace( '/^www\./', '', $home ) );
+	if ( '' === trim( $it['title'] ) || mb_strlen( $it['title'] ) > 100 ) {
+		return 'QC: title empty or over 100 characters';
+	}
+	if ( mb_strlen( $it['description'] ) > 800 ) {
+		return 'QC: description over 800 characters';
+	}
+	if ( '' === trim( $it['alt_text'] ?? '' ) ) {
+		return 'QC: alt text missing';
+	}
+	if ( ! in_array( wp_parse_url( $it['image_url'], PHP_URL_HOST ), $ok_h, true ) ) {
+		return 'QC: image is not hosted on this site (only approved shop images may be pinned)';
+	}
+	if ( ! in_array( wp_parse_url( $it['link'], PHP_URL_HOST ), $ok_h, true ) ) {
+		return 'QC: link does not point to this site';
+	}
+	if ( 'yes' === get_option( 'woocommerce_coming_soon' ) ) {
+		return 'QC: shop is in Coming soon mode';
+	}
+	// Image: must be a real attachment (or reachable image), at least 600 px wide, under 20 MB.
+	$aid = attachment_url_to_postid( $it['image_url'] );
+	if ( $aid ) {
+		$m = wp_get_attachment_metadata( $aid );
+		if ( ! empty( $m['width'] ) && $m['width'] < 600 ) {
+			return 'QC: image narrower than 600 px';
+		}
+		$f = get_attached_file( $aid );
+		if ( $f && file_exists( $f ) && filesize( $f ) > 20 * MB_IN_BYTES ) {
+			return 'QC: image over 20 MB';
+		}
+	}
+	$h = wp_remote_head( $it['image_url'], array( 'timeout' => 15, 'redirection' => 2 ) );
+	if ( is_wp_error( $h ) || 200 !== wp_remote_retrieve_response_code( $h ) || 0 !== strpos( (string) wp_remote_retrieve_header( $h, 'content-type' ), 'image/' ) ) {
+		return 'QC: image URL does not load as an image';
+	}
+	// Product page: published, visible and purchasable.
+	$pid = url_to_postid( strtok( $it['link'], '?' ) );
+	if ( ! $pid || 'publish' !== get_post_status( $pid ) ) {
+		return 'QC: product page not found or not published';
+	}
+	if ( function_exists( 'wc_get_product' ) ) {
+		$p = wc_get_product( $pid );
+		if ( ! $p || ! $p->is_visible() || ! $p->is_purchasable() ) {
+			return 'QC: product hidden or not purchasable';
+		}
+		if ( ! $p->is_in_stock() ) {
+			return 'QC: product out of stock';
+		}
+	}
+	$g = wp_remote_head( $it['link'], array( 'timeout' => 15, 'redirection' => 3 ) );
+	if ( is_wp_error( $g ) || 200 !== wp_remote_retrieve_response_code( $g ) ) {
+		return 'QC: product page does not answer 200';
+	}
+	return '';
+}
+
+function wmpp_hold( $it, $reason ) {
+	$h          = (array) get_option( 'wmpp_held', array() );
+	$it['why']  = $reason;
+	$it['at']   = current_time( 'mysql' );
+	$h[]        = $it;
+	update_option( 'wmpp_held', $h, false );
+	wmpp_log( 'Held (not pinned): ' . $it['title'] . ' | ' . $reason, false );
+	wmpp_alert( 'A Pin was held back by QC: ' . $it['title'] . ' | ' . $reason );
+}
+
+/* ---------- publish ---------- */
+
 function wmpp_publish_next( $why = 'schedule' ) {
-	$q = wmpp_queue();
-	if ( ! $q ) {
-		wmpp_alert( 'Pin queue is empty. No Pin was published.' );
-		return new WP_Error( 'wmpp', 'Queue empty' );
-	}
-	// Spam guard: skip items whose product URL already got url_week_max Pins in the last 7 days.
-	$s     = wmpp_settings();
-	$count = array();
-	$since = time() - 7 * DAY_IN_SECONDS;
-	foreach ( wmpp_done() as $d ) {
-		if ( ! empty( $d['pin_id'] ) && ( $d['mode'] ?? '' ) === $s['mode'] && strtotime( $d['at'] ?? '' ) >= $since ) {
-			$u           = strtok( $d['link'], '?' );
-			$count[ $u ] = ( $count[ $u ] ?? 0 ) + 1;
+	$s = wmpp_settings();
+	for ( $guard = 0; $guard < 20; $guard++ ) {
+		$q = wmpp_queue();
+		if ( ! $q ) {
+			wmpp_alert( 'Pin queue is empty. No Pin was published.' );
+			return new WP_Error( 'wmpp', 'Queue empty' );
 		}
-	}
-	$idx = null;
-	foreach ( $q as $i => $cand ) {
-		if ( ( $count[ strtok( $cand['link'], '?' ) ] ?? 0 ) < (int) $s['url_week_max'] ) {
-			$idx = $i;
-			break;
+		// Spam guard: skip items whose product URL already got url_week_max Pins in the last 7 days.
+		$count = array();
+		$since = time() - 7 * DAY_IN_SECONDS;
+		foreach ( wmpp_done() as $d ) {
+			if ( ! empty( $d['pin_id'] ) && ( $d['mode'] ?? '' ) === $s['mode'] && strtotime( $d['at'] ?? '' ) >= $since ) {
+				$u           = strtok( $d['link'], '?' );
+				$count[ $u ] = ( $count[ $u ] ?? 0 ) + 1;
+			}
 		}
+		$cands = array();
+		foreach ( $q as $i => $cand ) {
+			if ( ( $count[ strtok( $cand['link'], '?' ) ] ?? 0 ) < (int) $s['url_week_max'] ) {
+				$cands[] = $i;
+			}
+		}
+		if ( ! $cands ) {
+			$msg = 'No Pin published: every queued product already has ' . (int) $s['url_week_max'] . ' Pins this week. Add more products to the queue.';
+			wmpp_log( $msg, false );
+			wmpp_alert( $msg );
+			return new WP_Error( 'wmpp', $msg );
+		}
+		$idx = 'random' === $s['order'] ? $cands[ array_rand( $cands ) ] : $cands[0];
+		$it  = $q[ $idx ];
+		$bad = wmpp_qc( $it );
+		if ( $bad ) {
+			array_splice( $q, $idx, 1 );
+			update_option( WMPP_Q, $q, false );
+			wmpp_hold( $it, $bad );
+			continue; // try the next item
+		}
+		break;
 	}
-	if ( null === $idx ) {
-		$msg = 'No Pin published: every queued product already has ' . (int) $s['url_week_max'] . ' Pins this week. Add more products to the queue.';
-		wmpp_log( $msg, false );
-		wmpp_alert( $msg );
-		return new WP_Error( 'wmpp', $msg );
-	}
-	if ( $idx > 0 ) { // move the chosen item to the front
-		$pick = array_splice( $q, $idx, 1 );
-		array_unshift( $q, $pick[0] );
-	}
-	$it = $q[0];
-	$r  = wmpp_api(
+	$r = wmpp_api(
 		'POST',
 		'/pins',
 		array(
@@ -352,27 +439,25 @@ function wmpp_publish_next( $why = 'schedule' ) {
 		true
 	);
 	if ( is_wp_error( $r ) ) {
-		++$q[0]['tries'];
-		$msg = 'Pin failed (' . $why . ', try ' . $q[0]['tries'] . '): ' . $it['title'] . ' | ' . $r->get_error_message();
-		if ( $q[0]['tries'] >= 3 ) {
-			$it['error'] = $r->get_error_message();
-			$it['at']    = current_time( 'mysql' );
-			$d           = wmpp_done();
-			$d[]         = $it;
-			update_option( WMPP_DONE, $d, false );
-			array_shift( $q );
-			$msg .= ' | removed from queue after 3 tries';
+		++$q[ $idx ]['tries'];
+		$msg = 'Pin failed (' . $why . ', try ' . $q[ $idx ]['tries'] . '): ' . $it['title'] . ' | ' . $r->get_error_message();
+		if ( $q[ $idx ]['tries'] >= 3 ) {
+			array_splice( $q, $idx, 1 );
+			update_option( WMPP_Q, $q, false );
+			wmpp_hold( $it, 'Pinterest refused it 3 times: ' . $r->get_error_message() );
+			$msg .= ' | moved to Held after 3 tries';
+		} else {
+			update_option( WMPP_Q, $q, false );
 		}
-		update_option( WMPP_Q, $q, false );
 		wmpp_log( $msg, false );
 		wmpp_alert( $msg );
 		return $r;
 	}
-	array_shift( $q );
+	array_splice( $q, $idx, 1 );
 	update_option( WMPP_Q, $q, false );
 	$it['pin_id'] = $r['id'] ?? '';
 	$it['at']     = current_time( 'mysql' );
-	$it['mode']   = wmpp_settings()['mode'];
+	$it['mode']   = $s['mode'];
 	$d            = wmpp_done();
 	$d[]          = $it;
 	update_option( WMPP_DONE, $d, false );
@@ -393,58 +478,118 @@ function wmpp_alert( $msg ) {
 
 /* ---------- schedule ---------- */
 
-register_activation_hook(
-	__FILE__,
-	function () {
-		if ( ! wp_next_scheduled( 'wmpp_tick' ) ) {
-			wp_schedule_event( time() + 300, 'hourly', 'wmpp_tick' );
-		}
+add_filter(
+	'cron_schedules',
+	function ( $x ) {
+		$x['wmpp_5min'] = array(
+			'interval' => 5 * MINUTE_IN_SECONDS,
+			'display'  => 'Every 5 minutes (Pin Publisher)',
+		);
+		return $x;
 	}
 );
+function wmpp_ensure_cron() {
+	$e = wp_get_scheduled_event( 'wmpp_tick' );
+	if ( $e && 'wmpp_5min' === $e->schedule ) {
+		return;
+	}
+	wp_clear_scheduled_hook( 'wmpp_tick' );
+	wp_schedule_event( time() + 60, 'wmpp_5min', 'wmpp_tick' );
+}
+register_activation_hook( __FILE__, 'wmpp_ensure_cron' );
 register_deactivation_hook(
 	__FILE__,
 	function () {
 		wp_clear_scheduled_hook( 'wmpp_tick' );
 	}
 );
-add_action(
-	'init',
-	function () { // self-heal if the event was lost
-		if ( ! wp_next_scheduled( 'wmpp_tick' ) ) {
-			wp_schedule_event( time() + 300, 'hourly', 'wmpp_tick' );
-		}
-	}
-);
+add_action( 'init', 'wmpp_ensure_cron' ); // self-heal if the event was lost
 
-// Posts inside a 12-hour window from start_hour, spaced evenly: per_day posts, gap = 12h / per_day.
-function wmpp_due() {
-	$s = wmpp_settings();
-	if ( ! $s['enabled'] ) {
-		return false;
-	}
+// Daily plan: per_day slot times inside the window [start_hour, start_hour + window_hours).
+// spread=even: equal gaps; spread=random: random minutes (at least 3 min apart when possible).
+function wmpp_plan() {
+	$s     = wmpp_settings();
 	$tz    = wp_timezone();
 	$now   = new DateTimeImmutable( 'now', $tz );
 	$start = $now->setTime( (int) $s['start_hour'], 0 );
 	if ( $now < $start ) {
 		$start = $start->modify( '-1 day' );
 	}
-	$since = $now->getTimestamp() - $start->getTimestamp();
-	if ( $since >= 12 * HOUR_IN_SECONDS ) {
-		return false;
+	$key  = $start->format( 'Y-m-d' );
+	$len  = (int) $s['window_hours'] * HOUR_IN_SECONDS;
+	$n    = (int) $s['per_day'];
+	$plan = (array) get_option( 'wmpp_plan', array() );
+	if ( ( $plan['key'] ?? '' ) === $key && ( $plan['n'] ?? 0 ) === $n && ( $plan['spread'] ?? '' ) === $s['spread'] && ( $plan['len'] ?? 0 ) === $len ) {
+		return $plan;
 	}
-	$gap   = (int) floor( 12 * HOUR_IN_SECONDS / max( 1, (int) $s['per_day'] ) );
-	$slot  = $start->getTimestamp() + (int) floor( $since / $gap ) * $gap;
-	$last  = (int) get_option( 'wmpp_last_post', 0 );
-	return $last < $slot;
+	$t0    = $start->getTimestamp();
+	$slots = array();
+	if ( 'random' === $s['spread'] ) {
+		$pool = range( 0, (int) floor( $len / 60 ) - 1 );
+		shuffle( $pool );
+		$gap = ( $len / 60 ) / max( 1, $n ) >= 6 ? 3 : 0; // keep random Pins a few minutes apart
+		foreach ( $pool as $m ) {
+			$near = false;
+			foreach ( $slots as $x ) {
+				if ( abs( $x - $m ) < $gap ) {
+					$near = true;
+					break;
+				}
+			}
+			if ( ! $near ) {
+				$slots[] = $m;
+			}
+			if ( count( $slots ) >= $n ) {
+				break;
+			}
+		}
+		sort( $slots );
+		$slots = array_map( function ( $m ) use ( $t0 ) {
+			return $t0 + $m * 60 + wp_rand( 0, 59 );
+		}, $slots );
+	} else {
+		$gap = $len / max( 1, $n );
+		for ( $i = 0; $i < $n; $i++ ) {
+			$slots[] = $t0 + (int) floor( $i * $gap );
+		}
+	}
+	$plan = array(
+		'key'    => $key,
+		'n'      => $n,
+		'spread' => $s['spread'],
+		'len'    => $len,
+		'slots'  => $slots,
+		'posted' => ( $plan['key'] ?? '' ) === $key ? (int) ( $plan['posted'] ?? 0 ) : 0,
+		'end'    => $t0 + $len,
+	);
+	update_option( 'wmpp_plan', $plan, false );
+	return $plan;
 }
 
 add_action(
 	'wmpp_tick',
 	function () {
 		update_option( 'wmpp_last_tick', time(), false );
-		if ( wmpp_due() ) {
-			wmpp_publish_next( 'schedule' );
+		$s = wmpp_settings();
+		if ( ! $s['enabled'] || get_transient( 'wmpp_lock' ) ) {
+			return;
 		}
+		set_transient( 'wmpp_lock', 1, 4 * MINUTE_IN_SECONDS );
+		$plan = wmpp_plan();
+		if ( time() < $plan['end'] ) {
+			$due = count( array_filter( $plan['slots'], function ( $t ) {
+				return $t <= time();
+			} ) ) - (int) $plan['posted'];
+			for ( $i = 0; $i < min( 3, $due ); $i++ ) { // at most 3 per tick, so Pins are never bunched
+				$r = wmpp_publish_next( 'schedule' );
+				if ( is_wp_error( $r ) ) {
+					break;
+				}
+				$plan['posted'] = (int) $plan['posted'] + 1;
+				update_option( 'wmpp_plan', $plan, false );
+			}
+		}
+		delete_transient( 'wmpp_lock' );
 	}
 );
 
@@ -475,6 +620,11 @@ add_action(
 						'per_day'          => $s['per_day'],
 						'url_week_max'     => $s['url_week_max'],
 						'start_hour'       => $s['start_hour'],
+						'window_hours'     => $s['window_hours'],
+						'spread'           => $s['spread'],
+						'order'            => $s['order'],
+						'held'             => count( (array) get_option( 'wmpp_held', array() ) ),
+						'plan'             => get_option( 'wmpp_plan', array() ),
 						'connected'        => ! empty( $t['access_token'] ),
 						'access_days_left' => isset( $t['expires_at'] ) ? floor( ( $t['expires_at'] - time() ) / DAY_IN_SECONDS ) : null,
 						'refresh_days_left' => isset( $t['refresh_expires_at'] ) ? floor( ( $t['refresh_expires_at'] - time() ) / DAY_IN_SECONDS ) : null,
@@ -508,7 +658,7 @@ add_action(
 					'methods'             => 'GET',
 					'permission_callback' => $admin,
 					'callback'            => function () {
-						return array( 'queue' => wmpp_queue(), 'done' => wmpp_done() );
+						return array( 'queue' => wmpp_queue(), 'done' => wmpp_done(), 'held' => (array) get_option( 'wmpp_held', array() ) );
 					},
 				),
 				array(
@@ -664,9 +814,22 @@ function wmpp_page() {
 	);
 
 	echo '<h2>2. Publish</h2>';
-	printf( '<p>Mode: <strong>%s</strong>. Queue: <strong>%d</strong> Pins waiting, %d done. Schedule: %s, %d Pin(s) per day from %02d:00 (%s).</p>',
+	$held = (array) get_option( 'wmpp_held', array() );
+	printf( '<p>Mode: <strong>%s</strong>. Queue: <strong>%d</strong> Pins waiting, %d done, %d held by QC.</p>',
 		'sandbox' === $s['mode'] ? 'Sandbox (Trial access, Pins visible only to you)' : 'Production',
-		count( $q ), count( $d ), $s['enabled'] ? 'ON' : 'OFF', (int) $s['per_day'], (int) $s['start_hour'], esc_html( wp_timezone_string() ) );
+		count( $q ), count( $d ), count( $held ) );
+	printf( '<p>Schedule: <strong>%s</strong>, %d Pin(s) per day, %s times, between %02d:00 and %02d:00 (%s). Next Pin chosen %s. Max %d Pins per product in 7 days.</p>',
+		$s['enabled'] ? 'ON' : 'OFF', (int) $s['per_day'], 'random' === $s['spread'] ? 'random' : 'evenly spaced',
+		(int) $s['start_hour'], ( (int) $s['start_hour'] + (int) $s['window_hours'] ) % 24, esc_html( wp_timezone_string() ),
+		'random' === $s['order'] ? 'at random' : 'in queue order', (int) $s['url_week_max'] );
+	if ( $s['enabled'] ) {
+		$pl   = wmpp_plan();
+		$next = array_values( array_filter( $pl['slots'], function ( $t ) {
+			return $t > time();
+		} ) );
+		printf( '<p>Today: %d of %d planned Pins published. Next slot: %s.</p>', (int) $pl['posted'], count( $pl['slots'] ),
+			$next ? esc_html( wp_date( 'j M H:i', $next[0] ) ) : 'tomorrow' );
+	}
 	if ( $q ) {
 		$n = $q[0];
 		printf( '<p>Next Pin: <img src="%s" style="height:80px;vertical-align:middle;margin-right:8px"> <strong>%s</strong> &rarr; <code>%s</code></p>',
@@ -690,6 +853,15 @@ function wmpp_page() {
 		echo '</tbody></table>';
 	}
 
+	if ( $held ) {
+		echo '<h3>Held by QC (not pinned)</h3><table class="widefat striped" style="max-width:1000px"><thead><tr><th>When</th><th>Title</th><th>Reason</th></tr></thead><tbody>';
+		foreach ( array_slice( array_reverse( $held ), 0, 20 ) as $it ) {
+			printf( '<tr><td>%s</td><td>%s</td><td style="color:#b32d2e">%s</td></tr>', esc_html( $it['at'] ?? '' ), esc_html( $it['title'] ), esc_html( $it['why'] ?? '' ) );
+		}
+		echo '</tbody></table>';
+	}
+	echo '<p class="description">QC before every Pin: image hosted on this shop, loads, at least 600 px wide, under 20 MB; product page published, visible, in stock and answering 200; title, description and alt text within Pinterest limits; image never pinned before; product limit per week.</p>';
+
 	echo '<h2>3. Settings</h2>';
 	printf( '<form method="post" action="%s"><input type="hidden" name="action" value="wmpp_save">%s<table class="form-table">', esc_url( admin_url( 'admin-post.php' ) ), wp_nonce_field( 'wmpp_save', '_wpnonce', true, false ) );
 	printf( '<tr><th>App ID</th><td><input name="app_id" value="%s" class="regular-text"></td></tr>', esc_attr( $s['app_id'] ) );
@@ -697,7 +869,10 @@ function wmpp_page() {
 	printf( '<tr><th>Mode</th><td><select name="mode"><option value="sandbox" %s>Sandbox (Trial)</option><option value="production" %s>Production (Standard)</option></select></td></tr>', selected( $s['mode'], 'sandbox', false ), selected( $s['mode'], 'production', false ) );
 	printf( '<tr><th>Sandbox token</th><td><input type="password" name="sandbox_token" value="" placeholder="%s" class="regular-text" autocomplete="off"></td></tr>', $s['sandbox_token'] ? 'saved (leave blank to keep)' : '' );
 	printf( '<tr><th>Auto publish</th><td><label><input type="checkbox" name="enabled" value="1" %s> On</label></td></tr>', checked( $s['enabled'], 1, false ) );
-	printf( '<tr><th>Pins per day</th><td><input type="number" min="1" max="25" name="per_day" value="%d"></td></tr>', (int) $s['per_day'] );
+	printf( '<tr><th>Pins per day</th><td><input type="number" min="1" max="200" name="per_day" value="%d"> <span class="description">New accounts: start with 1-3 a day and raise slowly. Each Pin needs its own image.</span></td></tr>', (int) $s['per_day'] );
+	printf( '<tr><th>Posting times</th><td><select name="spread"><option value="even" %s>Evenly spaced</option><option value="random" %s>Random</option></select></td></tr>', selected( $s['spread'], 'even', false ), selected( $s['spread'], 'random', false ) );
+	printf( '<tr><th>Next Pin</th><td><select name="order"><option value="queue" %s>Queue order (products take turns)</option><option value="random" %s>Random from queue</option></select></td></tr>', selected( $s['order'], 'queue', false ), selected( $s['order'], 'random', false ) );
+	printf( '<tr><th>Posting window</th><td><input type="number" min="1" max="24" name="window_hours" value="%d"> hours from the first Pin hour (24 = all day)</td></tr>', (int) $s['window_hours'] );
 	printf( '<tr><th>Max Pins per product / 7 days</th><td><input type="number" min="1" max="7" name="url_week_max" value="%d"></td></tr>', (int) $s['url_week_max'] );
 	printf( '<tr><th>First Pin hour</th><td><input type="number" min="0" max="23" name="start_hour" value="%d"> (%s)</td></tr>', (int) $s['start_hour'], esc_html( wp_timezone_string() ) );
 	printf( '<tr><th>Alert email</th><td><input type="email" name="alert_email" value="%s" placeholder="%s" class="regular-text"></td></tr>', esc_attr( $s['alert_email'] ), esc_attr( get_option( 'admin_email' ) ) );
