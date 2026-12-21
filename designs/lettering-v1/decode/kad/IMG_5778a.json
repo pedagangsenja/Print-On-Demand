@@ -1,0 +1,315 @@
+{
+ "versi": "SK11 v1.4 (jadual F1)",
+ "rekod": "IMG_5778a.jpeg",
+ "id": "K65",
+ "lulus": false,
+ "jenis_susunan": "lettering bertaut",
+ "amaran": [],
+ "kad": {
+  "nama": "Skrip tebal licin retro + caps sans kecil diselit + swash, putih atas hitam",
+  "ref": "IMG_5778a",
+  "versi": "draf SK11 v1.4 (jadual F1) daripada rekod decode IMG_5778a.jpeg",
+  "kelas": "F1",
+  "dakwat": 1,
+  "ruang_tepi": 11,
+  "tekstur": "butir halus",
+  "julat": "ikut bilangan baris rujukan",
+  "warna": {
+   "latar": [
+    "hitam",
+    "#000000",
+    "black"
+   ],
+   "dakwat": [
+    [
+     "putih",
+     "#ffffff",
+     "white"
+    ]
+   ]
+  },
+  "medium": "Hand-lettered quote poster, portrait.",
+  "latar": "Solid black background.",
+  "susunan": "Lines stacked in one tight block with a rounded outline; the lines sit close together and overlap slightly.",
+  "huruf": {
+   "utama": [
+    "title",
+    "very large very heavy script lettering with clean solid edges, strongly slanted to the right, with a big capital",
+    "white"
+   ],
+   "penyambung": [
+    "upper",
+    "small very heavy sans-serif capitals with clean solid edges",
+    "white"
+   ],
+   "sokongan": [
+    "lower",
+    "very large very heavy script lettering with clean solid edges, strongly slanted to the right",
+    "white"
+   ]
+  },
+  "hierarki": "The main words are larger than the small connecting words.",
+  "hiasan": "One long curved swash underline underlines the last line.",
+  "margin": "Wide empty black margins.",
+  "larangan": "White on black only, no outline, no shadow.",
+  "risiko": [],
+  "jangan_salin": [
+   "ayat asal",
+   "susun atur tepat",
+   "bentuk swash tepat"
+  ],
+  "qc": [
+   [
+    "tepi strok: kasar / bertekstur",
+    true
+   ],
+   [
+    "condong huruf utama: sangat condong",
+    true
+   ],
+   [
+    "condong blok: naik jelas ke kanan",
+    true
+   ],
+   [
+    "bekas: tiada",
+    true
+   ],
+   [
+    "jenis condong: tidak pasti (semua huruf condong)",
+    true
+   ]
+  ],
+  "skrip_kemasan": [
+   "SK06"
+  ],
+  "resipi_tekstur": {
+   "kod": [
+    "BTR"
+   ],
+   "nama": "butir halus (grain)",
+   "kad_teks": "butir halus",
+   "kekuatan": "halus",
+   "pada": "tiada",
+   "bintik_pct": 1.03,
+   "sumber": "SK13 v1.1 (1 Dis 2026) pada IMG_5778a.jpeg",
+   "sk06": null
+  },
+  "warna_kemasan": {
+   "latar": [
+    "hitam",
+    "#0d0d0d",
+    "black"
+   ],
+   "dakwat": [
+    [
+     "putih",
+     "#e7e7e5",
+     "white"
+    ]
+   ]
+  },
+  "peta_kemasan": {
+   "utama": 0,
+   "penyambung": 0,
+   "hiasan": 0,
+   "sokongan": 0
+  },
+  "resipi_warna": {
+   "versi": "SK17 v1.0 (1 Dis 2026)",
+   "polariti": "latar gelap",
+   "peranan_berbilang_warna": {},
+   "amaran": [],
+   "bayang_amaran": null
+  }
+ },
+ "blok": {
+  "medium": "lettering quote poster",
+  "gaya": "hand-lettered",
+  "latar_warna": "solid black",
+  "latar_isi": null,
+  "tepi": "clean solid edges",
+  "bentuk": "one tight block with a rounded outline",
+  "condong": "rises clearly toward the right",
+  "sentuh": "sit close together and overlap slightly",
+  "margin": "wide empty black margins",
+  "huruf": {
+   "utama": {
+    "penuh": "very large very heavy script lettering with clean solid edges, strongly slanted to the right, with a big capital",
+    "ringkas": "very heavy script lettering"
+   },
+   "penyambung": {
+    "penuh": "small very heavy sans-serif capitals with clean solid edges",
+    "ringkas": "very heavy sans-serif capitals"
+   },
+   "sokongan": {
+    "penuh": "very large very heavy script lettering with clean solid edges, strongly slanted to the right",
+    "ringkas": "very heavy script lettering"
+   }
+  },
+  "tertinggi": null,
+  "hierarki": "The main words are larger than the small connecting words.",
+  "hiasan": "One long curved swash underline underlines the last line.",
+  "sisi": {
+   "nama": "mark",
+   "frasa": "a thin double rule"
+  },
+  "hiasan_kotak": [
+   {
+    "pada": "bawah",
+    "nama": "underline",
+    "frasa": "a long curved swash underline",
+    "ayat": "One long curved swash underline underlines the last line",
+    "kod": "SWS"
+   }
+  ],
+  "tiada": [
+   "other colors",
+   "outline",
+   "shadow"
+  ],
+  "ada": "solid white strokes on a clean black background",
+  "sama_lebar": false,
+  "rujukan": {
+   "condong_darjah": 24.2,
+   "jenis_condong": "tidak pasti (semua huruf condong)",
+   "tepi_upload_pct": 5.9,
+   "sumber": "SK09 v1.8 pada IMG_5778a.jpeg"
+  },
+  "lengkung_baris": {
+   "pertama": "arched gently upward"
+  },
+  "ukuran": {
+   "utama": [
+    584,
+    184
+   ],
+   "penyambung": [
+    240,
+    72
+   ]
+  }
+ },
+ "sumber": {
+  "huruf.utama": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
+  "huruf.penyambung": "angka: saiz, tebal, tepi, condong; jenis huruf: mata; huruf besar / kecil: teks (mata)",
+  "lengkung_baris": "angka: SK09 garis setiap kata (cara bulatan / kuadratik) + putusan mata",
+  "hiasan_kotak": "mata (blok_mata)",
+  "sisi": "mata (blok_mata)",
+  "hiasan": "mata (senarai hiasan); skrip hanya mengesan ada / tiada",
+  "tepi": "angka: tepi_strok = 16.717 -> kasar / bertekstur",
+  "bentuk": "angka: bentuk_blok = bujur / membulat -> bujur / membulat",
+  "condong": "angka: condong_blok = 24.2 -> naik jelas ke kanan",
+  "sentuh": "angka: hubungan_baris = 0.0 -> bertindih sedikit",
+  "hierarki": "angka: nisbah tinggi kata ikut peranan",
+  "medium, latar, margin, tiada, ada": "tetap v1.2 (hitam putih; ruang tepi ialah keputusan cetak dalam kad)",
+  "ukuran": "angka: kotak kata (mata menanda kotak, skrip mengukur) dan tinggi blok / bilangan baris",
+  "gaya": "lalai hand-lettered",
+  "tekstur": "resipi tekstur: jenis BTR (mata), kekuatan halus, tempat tiada (SK13); dipasang SK06 selepas jana",
+  "huruf.sokongan": "salinan utama (tiada kata peranan ini pada rujukan)"
+ },
+ "ciri": {
+  "tepi_strok": {
+   "nilai": 16.717,
+   "tong": "kasar / bertekstur",
+   "frasa": "clean solid edges",
+   "teras": true,
+   "asas": "kata utama",
+   "jadual": "tepi_strok",
+   "nota": "tekstur SK06 (SK13): tepi kasar tidak diminta"
+  },
+  "condong_huruf_utama": {
+   "nilai": 41.419,
+   "tong": "sangat condong",
+   "frasa": "strongly slanted to the right",
+   "teras": true,
+   "asas": "kata utama",
+   "jadual": "condong_huruf_utama"
+  },
+  "condong_blok": {
+   "nilai": 24.2,
+   "tong": "naik jelas ke kanan",
+   "frasa": "rises clearly toward the right",
+   "teras": true,
+   "asas": "blok",
+   "jadual": "condong_blok"
+  },
+  "tebal_utama": {
+   "nilai": 0.3,
+   "tong": "sangat tebal",
+   "frasa": "very heavy",
+   "teras": false,
+   "asas": "kata utama",
+   "jadual": "tebal_utama_kata"
+  },
+  "hubungan_baris": {
+   "nilai": 0.0,
+   "tong": "bertindih sedikit",
+   "frasa": "sit close together and overlap slightly",
+   "teras": false,
+   "asas": "blok",
+   "jadual": "hubungan_baris"
+  },
+  "saiz_penyambung": {
+   "nilai": 0.394,
+   "tong": "kecil",
+   "frasa": "small",
+   "teras": false,
+   "asas": "kata",
+   "jadual": "saiz_penyambung"
+  },
+  "bekas": {
+   "nilai": "tiada",
+   "tong": "tiada",
+   "frasa": null,
+   "teras": true,
+   "asas": "blok",
+   "jadual": "bekas"
+  },
+  "garis_sapuan": {
+   "nilai": "tiada",
+   "tong": "tiada",
+   "frasa": null,
+   "teras": false,
+   "asas": "blok",
+   "jadual": "garis_sapuan"
+  },
+  "bentuk_blok": {
+   "nilai": "bujur / membulat",
+   "tong": "bujur / membulat",
+   "frasa": "one tight block with a rounded outline",
+   "teras": false,
+   "asas": "blok",
+   "jadual": "bentuk_blok"
+  },
+  "jenis_condong": {
+   "nilai": "tidak pasti (semua huruf condong)",
+   "tong": "tidak pasti (semua huruf condong)",
+   "frasa": null,
+   "teras": true,
+   "asas": "blok",
+   "jadual": "jenis_condong"
+  }
+ },
+ "ciri_teras": [
+  "tepi_strok",
+  "condong_huruf_utama",
+  "condong_blok",
+  "bekas",
+  "jenis_condong"
+ ],
+ "mata": {
+  "nama_gaya": "Skrip tebal licin retro + caps sans kecil diselit + swash, putih atas hitam",
+  "hiasan": [
+   "swash / ekor panjang keluar dari huruf pertama dan terakhir setiap kata skrip (S, H, y, F, h)",
+   "flourish besar berbentuk S dengan gelung di bawah blok",
+   "sengkang pendek di sisi kata caps kecil"
+  ],
+  "jangan_salin": [
+   "ayat asal",
+   "susun atur tepat",
+   "bentuk swash tepat"
+  ]
+ },
+ "nota": "Draf: frasa daripada angka decode (jadual F1). Semak hiasan dan jenis huruf dengan mata sebelum jadi kad."
+}

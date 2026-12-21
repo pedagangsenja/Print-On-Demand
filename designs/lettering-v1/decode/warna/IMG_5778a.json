@@ -1,0 +1,62 @@
+{
+ "skrip": "SK17",
+ "versi": "SK17 v1.0 (1 Dis 2026)",
+ "gambar": "IMG_5778a.jpeg",
+ "polariti": "latar gelap",
+ "warna_kemasan": {
+  "latar": [
+   "hitam",
+   "#0d0d0d",
+   "black"
+  ],
+  "dakwat": [
+   [
+    "putih",
+    "#e7e7e5",
+    "white"
+   ]
+  ]
+ },
+ "peta_kemasan": {
+  "utama": 0,
+  "penyambung": 0,
+  "hiasan": 0,
+  "sokongan": 0
+ },
+ "peranan_berbilang_warna": {},
+ "kata": [
+  {
+   "teks": "STAY",
+   "peranan": "penyambung",
+   "dakwat": 0,
+   "hex": "#e7e7e5",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  },
+  {
+   "teks": "Hungry",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#e7e7e5",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  },
+  {
+   "teks": "STAY",
+   "peranan": "penyambung",
+   "dakwat": 0,
+   "hex": "#e7e7e5",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  },
+  {
+   "teks": "Foolish",
+   "peranan": "utama",
+   "dakwat": 0,
+   "hex": "#e7e7e5",
+   "kongsi_pct": 100.0,
+   "berbekas": false
+  }
+ ],
+ "amaran": []
+}

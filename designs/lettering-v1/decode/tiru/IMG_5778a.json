@@ -1,0 +1,208 @@
+{
+ "versi": "kamus v1.6",
+ "model": [
+  "moss",
+  "ernie",
+  "klein3"
+ ],
+ "ringkas": {
+  "moss": {
+   "boleh": 9,
+   "anggaran": 0,
+   "tidak": 0,
+   "jumlah": 9
+  },
+  "ernie": {
+   "boleh": 9,
+   "anggaran": 0,
+   "tidak": 0,
+   "jumlah": 9
+  },
+  "klein3": {
+   "boleh": 9,
+   "anggaran": 0,
+   "tidak": 0,
+   "jumlah": 9
+  }
+ },
+ "item": [
+  {
+   "kumpulan": "susunan",
+   "kod": "SD",
+   "nama": "skrip dominan (beberapa kata skrip besar)",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "62 / 75 imej lulus",
+    "ernie": "96 / 110 imej lulus",
+    "klein3": "71 / 77 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "sn",
+   "nama": "sans kecil (kata sambung)",
+   "pada": [
+    "STAY"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "34 / 37 imej lulus",
+    "ernie": "47 / 63 imej lulus",
+    "klein3": "43 / 44 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "huruf",
+   "kod": "SKT",
+   "nama": "skrip tebal licin",
+   "pada": [
+    "Hungry",
+    "Foolish"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "54 / 59 imej lulus",
+    "ernie": "59 / 78 imej lulus",
+    "klein3": "57 / 62 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "PT",
+   "nama": "naik ke kanan, putar (huruf ikut condong)",
+   "pada": [
+    "Hungry",
+    "Foolish"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "17 / 23 imej lulus",
+    "ernie": "19 / 27 imej lulus",
+    "klein3": "19 / 26 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "rawatan",
+   "kod": "IT",
+   "nama": "huruf italik (condong ke kanan)",
+   "pada": [
+    "Hungry",
+    "Foolish"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "27 / 32 imej lulus",
+    "ernie": "30 / 40 imej lulus",
+    "klein3": "28 / 29 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "SWS",
+   "nama": "swash / ekor huruf panjang",
+   "pada": [
+    "bawah"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "28 / 37 imej lulus",
+    "ernie": "47 / 52 imej lulus",
+    "klein3": "35 / 39 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "GRS",
+   "nama": "garis pembahagi / rule",
+   "pada": [
+    "sisi"
+   ],
+   "laluan": "prompt",
+   "sampai_draf": true,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "5 / 5 imej lulus",
+    "ernie": "5 / 5 imej lulus",
+    "klein3": "5 / 5 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "kesan",
+   "kod": "BTR",
+   "nama": "butir halus (grain)",
+   "pada": [],
+   "laluan": "tekstur",
+   "sampai_draf": null,
+   "status": {
+    "moss": "skrip SK06",
+    "ernie": "skrip SK06",
+    "klein3": "skrip SK06"
+   },
+   "bukti": {
+    "moss": "resipi tekstur dalam kad (SK13), dipasang selepas jana (SK06)",
+    "ernie": "resipi tekstur dalam kad (SK13), dipasang selepas jana (SK06)",
+    "klein3": "resipi tekstur dalam kad (SK13), dipasang selepas jana (SK06)"
+   }
+  },
+  {
+   "kumpulan": "warna",
+   "kod": "W1",
+   "nama": "satu warna dakwat",
+   "pada": [],
+   "laluan": "prompt",
+   "sampai_draf": null,
+   "status": {
+    "moss": "teruji",
+    "ernie": "teruji",
+    "klein3": "teruji"
+   },
+   "bukti": {
+    "moss": "125 / 140 imej lulus",
+    "ernie": "154 / 184 imej lulus",
+    "klein3": "128 / 149 imej lulus"
+   }
+  }
+ ],
+ "nota": "boleh = teruji atau dibuat skrip 5b; anggaran = masuk prompt sebagai frasa lebih umum; tidak = belum diuji, lemah, belum ada laluan, hilang, atau di luar skop v1.3. Bukti = imej kad yang mengandungi frasa itu lulus QC A, bukan ujian khusus ciri itu: bukti lemah."
+}
