@@ -114,7 +114,7 @@ function f11_cart_assure() {
 	$cc  = function_exists( 'WC' ) && WC()->customer ? (string) WC()->customer->get_shipping_country() : '';
 	$us  = f11_eta_text( time(), 'unframed' );
 	$eta = array(
-		'us'   => $us ? 'Arrives ' . $us : 'Printed to order in the USA',
+		'us'   => $us ? 'Estimated delivery ' . $us : 'Printed to order in the USA',
 		'intl' => 'Usually arrives in ' . f11_eta_weeks_text( 'intl' ),
 	);
 	$out .= '<div class="f11-assure__row" data-f11-as="ship"' . ( $digital ? ' hidden' : '' ) . '>' . f11_icon( 'truck', 22 ) . '<div><div class="f11-assure__t" data-f11-z data-us="' . esc_attr( $eta['us'] ) . '" data-intl="' . esc_attr( $eta['intl'] ) . '">' . esc_html( $eta[ f11_ship_zone( $cc ) ] ) . '</div><div class="f11-assure__d" data-f11-z data-us="' . esc_attr( f11_print_origin( 'us' ) . ' We email your tracking number when it ships.' ) . '" data-intl="' . esc_attr( f11_print_origin( 'intl' ) . ' We email your tracking number when it ships.' ) . '">' . esc_html( f11_print_origin( f11_ship_zone( $cc ) ) ) . ' We email your tracking number when it ships.</div></div></div>';

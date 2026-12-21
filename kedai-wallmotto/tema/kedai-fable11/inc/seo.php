@@ -39,10 +39,13 @@ function f11_seo_data() {
 		$d['desc']  = 'All typography posters from ' . $brand . '. Each design comes as an instant digital download or a matte print in five sizes, made to order and shipped to the US and most other countries.';
 		$d['url']   = wc_get_page_permalink( 'shop' );
 	} elseif ( is_page() ) {
-		if ( is_page( 'track-order' ) ) {
-			return null;
-		}
 		$d['title'] = get_the_title();
+		if ( is_page( 'track-order' ) ) {
+			// Audit Web 4 no. 9: halaman ini ada dalam sitemap, jadi diberi huraian sendiri.
+			$d['desc'] = 'Check where your ' . $brand . ' order is. Enter your order number and the email you ordered with to see its status and tracking link.';
+			$d['url']  = get_permalink();
+			return $d;
+		}
 		$d['desc']  = has_excerpt() ? wp_strip_all_tags( do_shortcode( get_post_field( 'post_excerpt', get_queried_object_id() ) ) ) : '';
 		$d['url']   = get_permalink();
 	} else {
@@ -50,6 +53,30 @@ function f11_seo_data() {
 	}
 	$d['url'] = is_string( $d['url'] ) ? $d['url'] : '';
 	return $d;
+}
+
+/**
+ * Meta description paling panjang 158 aksara (Audit Web 4 no. 10): ayat penuh dikekalkan selagi muat,
+ * jika ayat pertama pun terlalu panjang ia dipotong di hujung perkataan. og:description kekal penuh.
+ */
+function f11_seo_short( $text, $max = 158 ) {
+	$text = trim( preg_replace( '/\s+/u', ' ', (string) $text ) );
+	if ( mb_strlen( $text ) <= $max ) {
+		return $text;
+	}
+	$out = '';
+	foreach ( preg_split( '/(?<=[.!?])\s+/u', $text ) as $sentence ) {
+		if ( mb_strlen( trim( $out . ' ' . $sentence ) ) > $max ) {
+			break;
+		}
+		$out = trim( $out . ' ' . $sentence );
+	}
+	if ( mb_strlen( $out ) >= 110 ) {
+		return $out;
+	}
+	$cut = mb_substr( $text, 0, $max - 1 );
+	$sp  = mb_strrpos( $cut, ' ' );
+	return rtrim( false !== $sp ? mb_substr( $cut, 0, $sp ) : $cut, ' ,;:' ) . '…';
 }
 
 add_action(
@@ -64,7 +91,7 @@ add_action(
 			return;
 		}
 		if ( '' !== $d['desc'] ) {
-			echo '<meta name="description" content="' . esc_attr( $d['desc'] ) . '">' . "\n";
+			echo '<meta name="description" content="' . esc_attr( f11_seo_short( $d['desc'] ) ) . '">' . "\n";
 			echo '<meta property="og:description" content="' . esc_attr( $d['desc'] ) . '">' . "\n";
 		}
 		echo '<meta property="og:site_name" content="' . esc_attr( get_bloginfo( 'name' ) ) . '">' . "\n";

@@ -62,7 +62,7 @@ function f11_header() {
 	$open   = function_exists( 'is_shop' ) && ( is_front_page() || is_shop() || is_product_taxonomy() || is_search() );
 	$simple = function_exists( 'is_checkout' ) && is_checkout();
 	?>
-	<div class="f11-util">
+	<div class="f11-util" role="region" aria-label="Shipping information">
 		<div class="f11-con f11-util__in">
 			<span class="f11-util__d">Made to order and shipped to the US and most other countries. US orders are printed in the USA. US shipping from <?php echo esc_html( $first ); ?>, international from <?php echo esc_html( $first_i ); ?>.</span>
 			<span class="f11-util__m">Made to order. Ships to most countries.</span>
@@ -73,7 +73,7 @@ function f11_header() {
 		<div class="f11-con f11-head__top">
 			<div class="f11-head__left"><button type="button" class="f11-ib" aria-label="Menu" aria-controls="f11-drawer" aria-expanded="false" data-f11-open="f11-drawer"><?php echo f11_icon( 'menu', 23 ); // phpcs:ignore ?></button></div>
 			<a class="f11-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
-			<form role="search" method="get" class="f11-search" id="f11-search" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+			<form role="search" aria-label="Site search" method="get" class="f11-search" id="f11-search" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 				<label class="f11-sr" for="f11-s">Search posters</label>
 				<input type="search" id="f11-s" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="Search by word or theme" autocomplete="off">
 				<input type="hidden" name="post_type" value="product">

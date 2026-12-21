@@ -70,6 +70,7 @@ if ( $f11_blank ) {
 				<div class="f11-grid f11-grid--list" data-f11-grid>
 					<?php
 					$f11_i = 0;
+					$GLOBALS['f11_eager_cards'] = 4; // Baris pertama: 2 kad di telefon, 4 di desktop.
 					while ( have_posts() ) {
 						the_post();
 						$f11_p = wc_get_product( get_the_ID() );

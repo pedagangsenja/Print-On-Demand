@@ -30,7 +30,7 @@
 	function eta(f) {
 		if (!D.eta || !D.eta[f]) { return ''; }
 		var a = bdays(+D.eta[f][0]), b = bdays(+D.eta[f][1]);
-		return 'Arrives ' + MON[a.getMonth()] + ' ' + a.getDate() + '–' + (a.getMonth() === b.getMonth() ? '' : MON[b.getMonth()] + ' ') + b.getDate();
+		return 'Estimated delivery ' + MON[a.getMonth()] + ' ' + a.getDate() + '–' + (a.getMonth() === b.getMonth() ? '' : MON[b.getMonth()] + ' ') + b.getDate();
 	}
 	function minFrom() { return Math.min.apply(null, Object.keys(D.from).map(function (k) { return D.from[k]; })); }
 	function setPrice(p, s, animate) {

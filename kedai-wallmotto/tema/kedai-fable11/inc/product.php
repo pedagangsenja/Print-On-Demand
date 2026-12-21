@@ -82,7 +82,13 @@ function f11_card_media( $p, $sizes ) {
 	if ( ! $flat ) {
 		return $p->get_image( 'f11_card', array( 'class' => 'f11-card__img', 'loading' => 'lazy', 'sizes' => $sizes ) );
 	}
-	$out = wp_get_attachment_image( $flat, 'medium_large', false, array( 'class' => 'f11-card__img f11-card__img--flat', 'loading' => 'lazy', 'sizes' => $sizes, 'alt' => $p->get_name() . ' poster design' ) );
+	// Audit Web 4 no. 13: kad baris pertama senarai dimuat terus (gambar terbesar skrin pertama); templat senarai menetapkan bilangannya.
+	$eager = ! empty( $GLOBALS['f11_eager_cards'] ) ? (int) $GLOBALS['f11_eager_cards']-- : 0;
+	$first = $eager > 0 && empty( $GLOBALS['f11_eager_done'] );
+	if ( $first ) {
+		$GLOBALS['f11_eager_done'] = true;
+	}
+	$out = wp_get_attachment_image( $flat, 'medium_large', false, array( 'class' => 'f11-card__img f11-card__img--flat', 'loading' => $eager > 0 ? 'eager' : 'lazy', 'fetchpriority' => $first ? 'high' : 'auto', 'sizes' => $sizes, 'alt' => $p->get_name() . ' poster design' ) );
 	if ( $p->get_image_id() ) {
 		$out .= wp_get_attachment_image( $p->get_image_id(), 'f11_card', false, array( 'class' => 'f11-card__img f11-card__img--room', 'loading' => 'lazy', 'sizes' => $sizes, 'alt' => '', 'aria-hidden' => 'true' ) );
 	}

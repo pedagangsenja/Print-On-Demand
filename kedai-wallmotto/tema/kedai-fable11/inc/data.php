@@ -186,14 +186,15 @@ function f11_brand_email() {
 }
 
 /**
- * Cara bayar yang BENAR-BENAR diterima kedai. Buat masa ini PayPal sahaja (keputusan pemilik 13 Dis 2026);
- * logo kad dan Apple Pay hanya ditambah di sini bila cara itu sudah disambung dan diuji.
+ * Cara bayar yang BENAR-BENAR diterima kedai: semuanya melalui PayPal (keputusan pemilik 13 Dis 2026).
+ * Checkout menawarkan "Debit & Credit Cards" (butang kad PayPal) dan PayPal, jadi logo Visa dan Mastercard dipaparkan
+ * supaya pembeli tanpa akaun PayPal tahu mereka boleh bayar (Audit Web 4, 22 Dis 2026). Apple Pay hanya ditambah bila sudah disambung dan diuji.
  */
 function f11_pay_methods() {
-	return apply_filters( 'f11_pay_methods', array( 'paypal' => 'PayPal' ) );
+	return apply_filters( 'f11_pay_methods', array( 'visa' => 'Visa', 'mastercard' => 'Mastercard', 'paypal' => 'PayPal' ) );
 }
 function f11_pay_line() {
-	return 'Pay securely with ' . implode( ' or ', f11_pay_methods() ) . '.';
+	return 'Pay by debit or credit card, or with PayPal.';
 }
 
 /** Empat baris jaminan (laman utama, senarai, troli). */
