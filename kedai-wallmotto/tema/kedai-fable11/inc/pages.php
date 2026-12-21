@@ -171,6 +171,21 @@ function f11_track_status( $order, $parts, $track ) {
 }
 
 /**
+ * Alamat IP pelawat untuk had cubaan (v0.11.16).
+ * Laman di belakang Cloudflare: alamat yang sampai ke pelayan ialah pelayan Cloudflare (berubah setiap permintaan),
+ * jadi had tidak pernah kena. Cloudflare menulis IP sebenar dalam CF-Connecting-IP (pelawat tidak boleh menukarnya).
+ */
+function f11_client_ip() {
+	if ( ! empty( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) {
+		$ip = filter_var( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ), FILTER_VALIDATE_IP ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		if ( $ip ) {
+			return $ip;
+		}
+	}
+	return class_exists( 'WC_Geolocation' ) ? WC_Geolocation::get_ip_address() : ( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '' );
+}
+
+/**
  * Borang semak pesanan untuk pembeli tetamu: nombor pesanan + emel. Tiada akaun diperlukan.
  * Hanya membaca; jawapan salah sama untuk "tiada pesanan" dan "emel tidak padan" supaya nombor pesanan tidak boleh diteka.
  */
@@ -184,7 +199,7 @@ function f11_track_form() {
 	// IP tidak disimpan, hanya cincangnya. Semakan yang berjaya tidak dikira.
 	$slow = false;
 	if ( $sent && ! $bot ) {
-		$ip   = class_exists( 'WC_Geolocation' ) ? WC_Geolocation::get_ip_address() : ( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '' );
+		$ip   = f11_client_ip();
 		$rkey = 'f11_tk_' . substr( md5( wp_salt() . $ip ), 0, 20 );
 		$slow = (int) get_transient( $rkey ) >= (int) apply_filters( 'f11_track_limit', 10 );
 	}
@@ -348,8 +363,7 @@ function f11_contact_handle( $in ) {
 		}
 	}
 	// Had: 5 mesej sejam bagi setiap alamat IP (IP tidak disimpan, hanya cincangnya).
-	// Di belakang proksi (cth. Cloudflare) REMOTE_ADDR ialah alamat proksi, jadi guna pengesan IP WooCommerce.
-	$ip  = class_exists( 'WC_Geolocation' ) ? WC_Geolocation::get_ip_address() : ( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '' );
+	$ip  = f11_client_ip();
 	$key = 'f11_ct_' . substr( md5( wp_salt() . $ip ), 0, 20 );
 	$n   = (int) get_transient( $key );
 	if ( $n >= 5 ) {
