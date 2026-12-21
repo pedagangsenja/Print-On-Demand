@@ -3,6 +3,7 @@
  * Privasi laman (v0.11.6, Test Drive Web 2):
  * 1. Alat ukuran (Google Analytics melalui Google Analytics for WooCommerce, Microsoft Clarity) dimuat HANYA selepas
  *    pelawat tekan "Allow measurement" (assets/js/site.js). Sama dengan halaman Privacy.
+ *    Atribusi pesanan WooCommerce (kuki sbjs_*) juga ditahan sehingga setuju (v0.11.15).
  * 2. Halaman author, kategori blog, tag dan tarikh dialih ke laman utama; peta laman tanpa pengguna dan kategori blog;
  *    oEmbed tanpa nama pengguna. Kedai ini tiada blog.
  */
@@ -40,6 +41,10 @@ add_filter(
 	20,
 	2
 );
+
+// Atribusi pesanan WooCommerce (kuki sbjs_*: dari mana pelawat datang): mati sehingga setuju (v0.11.15).
+// site.js panggil wc_order_attribution.setOrderTracking(true) selepas "Allow measurement".
+add_filter( 'wc_order_attribution_allow_tracking', '__return_false' );
 
 // Tiada blog: alih arkib author / kategori / tag / tarikh ke laman utama.
 add_action(

@@ -201,8 +201,14 @@
 	window.f11consent = get;
 	// Alat ukuran (v0.11.6): dimuat hanya selepas "Allow measurement". Tema menahan gtag.js dan Clarity (inc/privasi.php).
 	var loaded = false;
+	// Atribusi pesanan WooCommerce (kuki sbjs_*): tema hidupkan hanya selepas setuju (v0.11.15, inc/privasi.php).
+	function attrib(on) {
+		var run = function () { var a = window.wc_order_attribution; if (a && a.setOrderTracking) { try { a.setOrderTracking(on); } catch (e) {} } };
+		if (d.readyState === 'loading') { d.addEventListener('DOMContentLoaded', run); } else { run(); }
+	}
 	function measure(on) {
 		var w = window;
+		attrib(on);
 		if (!on) {
 			if (w.gtag) { w.gtag('consent', 'update', { analytics_storage: 'denied' }); }
 			if (w.clarity) { w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); }

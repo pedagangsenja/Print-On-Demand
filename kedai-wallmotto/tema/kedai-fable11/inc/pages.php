@@ -180,7 +180,15 @@ function f11_track_form() {
 	$sent = isset( $_POST['f11_t_order'] ); // phpcs:ignore WordPress.Security.NonceVerification
 	$bot  = ! empty( $_POST['f11_website'] ); // phpcs:ignore WordPress.Security.NonceVerification
 	$order = null;
-	if ( $sent && ! $bot && '' !== $num && is_email( $mail ) && function_exists( 'wc_get_order' ) ) {
+	// Had cubaan (v0.11.15): 10 semakan sejam bagi setiap alamat IP, supaya nombor pesanan + emel tidak boleh diteka beramai-ramai.
+	// IP tidak disimpan, hanya cincangnya. Semakan yang berjaya tidak dikira.
+	$slow = false;
+	if ( $sent && ! $bot ) {
+		$ip   = class_exists( 'WC_Geolocation' ) ? WC_Geolocation::get_ip_address() : ( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '' );
+		$rkey = 'f11_tk_' . substr( md5( wp_salt() . $ip ), 0, 20 );
+		$slow = (int) get_transient( $rkey ) >= (int) apply_filters( 'f11_track_limit', 10 );
+	}
+	if ( $sent && ! $bot && ! $slow && '' !== $num && is_email( $mail ) && function_exists( 'wc_get_order' ) ) {
 		$o = wc_get_order( (int) $num );
 		if ( $o && is_a( $o, 'WC_Order' ) && 0 === strcasecmp( (string) $o->get_billing_email(), $mail ) ) {
 			$order = $o;
@@ -209,11 +217,14 @@ function f11_track_form() {
 		$out .= '</div><h3 class="f11-track__s">Order summary</h3>' . f11_order_summary_html( $order ) . '</section>';
 	}
 	$err  = $sent && ! $order;
+	if ( $err && ! $bot && ! $slow ) {
+		set_transient( $rkey, (int) get_transient( $rkey ) + 1, HOUR_IN_SECONDS );
+	}
 	$out .= '<form class="f11-form f11-form--track" method="post" action="' . esc_url( f11_page_link( 'track-order' ) ) . '">';
 	if ( $order ) {
 		$out .= '<p class="f11-track__again">Check another order</p>';
 	}
-	$out .= '<p class="f11-form__err" role="alert"' . ( $err ? '' : ' hidden' ) . '>We can’t find an order with that number and email. Check both in your receipt email, or write to ' . esc_html( f11_brand_email() ) . ' and we will help.</p>';
+	$out .= $slow ? '<p class="f11-form__err" role="alert">Too many tries from this connection. Please wait an hour and try again, or write to ' . esc_html( f11_brand_email() ) . ' and we will help.</p>' : '<p class="f11-form__err" role="alert"' . ( $err ? '' : ' hidden' ) . '>We can’t find an order with that number and email. Check both in your receipt email, or write to ' . esc_html( f11_brand_email() ) . ' and we will help.</p>';
 	$out .= '<div class="f11-form__row"><label for="f11-t-order">Order number</label><input type="text" id="f11-t-order" name="f11_t_order" inputmode="numeric" maxlength="12" autocomplete="off" value="' . esc_attr( $err ? $num : '' ) . '" required><span class="f11-form__hint">For example 1042. It is in your receipt email.</span></div>';
 	$out .= '<div class="f11-form__row"><label for="f11-t-email">Email address</label><input type="email" id="f11-t-email" name="f11_t_email" autocomplete="email" inputmode="email" maxlength="120" value="' . esc_attr( $err ? $mail : '' ) . '" required><span class="f11-form__hint">The one you used at checkout.</span></div>';
 	$out .= '<div class="f11-form__hp" aria-hidden="true"><label for="f11-t-web">Leave this field empty</label><input type="text" id="f11-t-web" name="f11_website" tabindex="-1" autocomplete="off"></div>';
