@@ -97,6 +97,33 @@ function f11_cart_more() {
 }
 
 /**
+ * v0.11.21 (Audit GUI 1, G9): troli kosong papar poster pilihan kedai (produk "featured" = Our picks), bukan halaman kosong.
+ * Sentiasa ditulis dalam halaman troli; cart.js membuka bila troli kosong dan menutup bila berisi (troli berubah tanpa muat semula).
+ */
+function f11_cart_picks( $n = 4 ) {
+	if ( ! function_exists( 'wc_get_featured_product_ids' ) ) {
+		return '';
+	}
+	$cards = '';
+	$count = 0;
+	foreach ( array_map( 'intval', wc_get_featured_product_ids() ) as $id ) {
+		$p = wc_get_product( $id );
+		if ( ! $p || ! $p->is_visible() ) {
+			continue;
+		}
+		$cards .= f11_card( $p );
+		if ( ++$count >= $n ) {
+			break;
+		}
+	}
+	if ( ! $cards ) {
+		return '';
+	}
+	$empty = ! WC()->cart || WC()->cart->is_empty();
+	return '<section class="f11-con f11-picks" data-f11-picks aria-labelledby="f11-picks-h"' . ( $empty ? '' : ' hidden' ) . '><h2 class="f11-h2" id="f11-picks-h">Start with our picks</h2><div class="f11-grid f11-grid--4">' . $cards . '</div></section>';
+}
+
+/**
  * Baris jaminan + lencana cara bayar.
  * Troli dengan cetakan: ayat ganti percuma (disahkan pemilik). Troli digital sahaja: ayat muat turun.
  * Kedua-dua baris ditulis; cart.js menukar ikut isi troli semasa (troli boleh berubah tanpa muat semula).

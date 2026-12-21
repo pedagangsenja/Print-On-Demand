@@ -218,7 +218,8 @@
 		if (!window.HTMLDialogElement) { return; }
 		/* v0.11.20 (Audit GUI 1, G3): gambar bilik juga boleh zum. Slaid yang hanya ada <img> dibalut pautan zum ke fail saiz penuh. */
 		var hint0 = q('.f11-zoom__hint');
-		qa('.f11-gal__slide').forEach(function (s) {
+		/* v0.11.21 (G7): gambar "In your space" juga boleh zum. */
+		qa('.f11-gal__slide, .f11-space__slide').forEach(function (s) {
 			var g = s.firstElementChild;
 			if (!g || g.tagName !== 'IMG' || !g.getAttribute('src')) { return; }
 			var a = d.createElement('a'); a.className = 'f11-zoom'; a.href = g.getAttribute('src'); a.setAttribute('data-f11-zoom', ''); a.setAttribute('aria-label', 'Zoom in on this photo');

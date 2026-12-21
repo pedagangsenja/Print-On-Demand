@@ -8,6 +8,10 @@
 		if (t) { t.textContent = n ? n + (n === 1 ? ' item' : ' items') : ''; }
 		var more = d.querySelector('[data-f11-more]');
 		if (more) { more.hidden = n === 0; }
+		/* v0.11.21 (G9): troli kosong = poster pilihan, tanpa pautan "Continue shopping" kedua. */
+		var picks = d.querySelector('[data-f11-picks]'), end = d.querySelector('[data-f11-cartend]');
+		if (picks) { picks.hidden = n > 0; }
+		if (end) { end.hidden = n === 0; }
 	}
 	/* Baris jaminan: troli digital sahaja tidak dihantar, jadi papar ayat muat turun, bukan ayat ganti cetakan. */
 	function assure(ship) {

@@ -260,3 +260,39 @@
 	window.addEventListener('hashchange', openHash);
 	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', openHash); } else { openHash(); }
 })();
+
+/* v0.11.21 (Audit GUI 1, G8): kepala ringkas melekat. Baris atas (logo, carian, troli) jadi position:fixed selepas kepala asal
+   keluar skrin; ia muncul bila pembeli skrol ke atas dan hilang bila skrol ke bawah. Tinggi asal diganti padding supaya halaman tidak melompat. */
+(function () {
+	'use strict';
+	var d = document, head = d.getElementById('masthead'), top = head && head.querySelector('.f11-head__top');
+	if (!top || head.classList.contains('is-simple')) { return; }
+	var lastY = window.pageYOffset, stuck = false, shown = false, tick = false;
+	function set(s, v) {
+		if (s !== stuck) {
+			if (s) { head.style.setProperty('--f11-hh', top.offsetHeight + 'px'); }
+			head.classList.toggle('is-stuck', s);
+			if (!s) { head.classList.remove('is-hide'); }
+			stuck = s;
+		}
+		if (v !== shown) {
+			head.classList.toggle('is-show', v);
+			head.classList.toggle('is-hide', stuck && !v);
+			d.documentElement.classList.toggle('f11-hs', v); /* panel sisi melekat turun di bawah kepala (f11-pages.css) */
+			shown = v;
+		}
+	}
+	function run() {
+		tick = false;
+		var y = window.pageYOffset, dy = y - lastY, max = d.documentElement.scrollHeight - window.innerHeight;
+		if (y <= head.offsetTop) { lastY = y; set(false, false); return; }
+		if (!stuck) { lastY = y; if (y > head.offsetTop + head.offsetHeight) { set(true, false); } return; }
+		if (Math.abs(dy) < 6 || y > max - 2) { return; }
+		lastY = y;
+		if (dy < 0) { set(true, true); } else if (d.activeElement !== d.getElementById('f11-s')) { set(true, false); }
+	}
+	window.addEventListener('scroll', function () { if (!tick) { tick = true; window.requestAnimationFrame(run); } }, { passive: true });
+	/* Papan kekunci: fokus masuk ke baris yang tersorok = papar. */
+	head.addEventListener('focusin', function (e) { if (stuck && top.contains(e.target)) { set(true, true); } });
+	run();
+})();
