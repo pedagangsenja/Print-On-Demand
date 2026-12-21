@@ -98,6 +98,45 @@ function f11_mail_rows( $rows ) {
 	return $out . '</table>';
 }
 
+/**
+ * Gambar kecil produk untuk emel sebagai JPEG (v0.11.18). Gambar laman ialah WebP, dan sesetengah aplikasi emel
+ * (cth. Outlook desktop) tidak memaparkan WebP. Salinan JPEG 224x280 dibuat sekali di sebelah fail asal
+ * (<nama>-email.jpg) dan URL-nya disimpan dalam meta lampiran. Jika gagal, pulang URL WebP seperti dahulu.
+ */
+function f11_mail_thumb( $id ) {
+	$id = (int) $id;
+	if ( ! $id ) {
+		return '';
+	}
+	$web = (string) wp_get_attachment_image_url( $id, 'f11_card' );
+	$url = (string) get_post_meta( $id, '_f11_mail_jpg', true );
+	if ( '' !== $url ) {
+		return $url;
+	}
+	$src = get_attached_file( $id );
+	if ( ! $src || ! file_exists( $src ) ) {
+		return $web;
+	}
+	$ed = wp_get_image_editor( $src );
+	if ( is_wp_error( $ed ) ) {
+		return $web;
+	}
+	$ed->resize( 224, 280, true );
+	$ed->set_quality( 82 );
+	$dest = preg_replace( '/\.[a-z0-9]+$/i', '', $src ) . '-email.jpg';
+	$res  = $ed->save( $dest, 'image/jpeg' );
+	if ( is_wp_error( $res ) || empty( $res['path'] ) || ! file_exists( $res['path'] ) ) {
+		return $web;
+	}
+	$base = wp_get_attachment_url( $id );
+	$url  = $base ? trailingslashit( dirname( $base ) ) . basename( $res['path'] ) : '';
+	if ( '' === $url ) {
+		return $web;
+	}
+	update_post_meta( $id, '_f11_mail_jpg', $url );
+	return $url;
+}
+
 /** Senarai item + jumlah. */
 function f11_mail_summary( $order ) {
 	$c   = f11_mail_colors();
@@ -105,7 +144,7 @@ function f11_mail_summary( $order ) {
 	$out = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">';
 	foreach ( $order->get_items() as $item ) {
 		$p   = $item->get_product();
-		$img = $p ? wp_get_attachment_image_url( $p->get_image_id(), 'f11_card' ) : '';
+		$img = $p ? f11_mail_thumb( $p->get_image_id() ) : '';
 		$out .= '<tr><td width="56" valign="top" style="padding:12px 12px 12px 0;border-bottom:1px solid ' . $c['line'] . ';">' . ( $img ? '<img src="' . esc_url( $img ) . '" width="56" height="70" alt="" style="display:block;margin:0;width:56px;height:70px;border-radius:3px;object-fit:cover;background:' . $c['band'] . ';">' : '' ) . '</td>';
 		$out .= '<td valign="top" style="padding:12px 0;border-bottom:1px solid ' . $c['line'] . ';font-family:' . $ff . ';font-size:15px;line-height:1.4;color:' . $c['ink'] . ';"><strong style="font-weight:600;">' . esc_html( f11_item_title( $item ) ) . '</strong><br><span style="font-size:14px;color:' . $c['sub'] . ';">' . esc_html( f11_item_variant( $item ) ) . ( $item->get_quantity() > 1 ? ' × ' . (int) $item->get_quantity() : '' ) . '</span></td>';
 		$out .= '<td valign="top" align="right" style="padding:12px 0 12px 12px;border-bottom:1px solid ' . $c['line'] . ';font-family:' . $ff . ';font-size:15px;font-weight:600;white-space:nowrap;color:' . $c['ink'] . ';">' . wp_kses_post( $order->get_formatted_line_subtotal( $item ) ) . '</td></tr>';
