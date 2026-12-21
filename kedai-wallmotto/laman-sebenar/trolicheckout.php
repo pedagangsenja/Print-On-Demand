@@ -56,7 +56,7 @@ $checkout = '<!-- wp:woocommerce/checkout {"showOrderNotes":false,"showReturnToC
 	$step( 'checkout-contact-information-block', 'Contact', 'For your receipt, tracking and download link.' ) . "\n\n" .
 	f11s_inner( 'checkout-shipping-method-block' ) . "\n\n" .
 	f11s_inner( 'checkout-pickup-options-block' ) . "\n\n" .
-	$step( 'checkout-shipping-address-block', 'Delivery', 'We ship worldwide. Outside the US, your country may charge import duties or taxes on delivery.' ) . "\n\n" .
+	$step( 'checkout-shipping-address-block', 'Delivery', 'We ship to the US and most other countries. Outside the US, your country may charge import duties or taxes on delivery.' ) . "\n\n" .
 	$step( 'checkout-billing-address-block', 'Billing details' ) . "\n\n" .
 	$step( 'checkout-shipping-methods-block', 'Shipping' ) . "\n\n" .
 	$step( 'checkout-payment-block', 'Payment' ) . "\n\n" .
