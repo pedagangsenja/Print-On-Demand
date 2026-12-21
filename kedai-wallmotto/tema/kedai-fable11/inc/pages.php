@@ -251,6 +251,23 @@ function f11_contact_to() {
 	return apply_filters( 'f11_contact_to', get_option( 'admin_email' ) );
 }
 
+/**
+ * Kunci tapak Cloudflare Turnstile untuk borang Contact (v0.11.14).
+ * Guna kunci plugin Simple Cloudflare Turnstile; kosong = plugin tiada atau kunci belum diisi (borang tetap jalan dengan perangkap bot).
+ * Sebab: 20 Dis 2026 MailChannels (penapis emel keluar Hostinger) menyekat satu mesej borang sebagai "Spam Content".
+ */
+function f11_contact_ts_key() {
+	if ( ! function_exists( 'cfturnstile_check' ) || ! get_option( 'cfturnstile_secret' ) ) {
+		return '';
+	}
+	return (string) apply_filters( 'f11_contact_ts_key', sanitize_text_field( (string) get_option( 'cfturnstile_key' ) ) );
+}
+
+/** Bilangan pautan web dalam teks (http, https, www). */
+function f11_contact_links( $text ) {
+	return (int) preg_match_all( '~(?:https?://|www\.)\S+~i', (string) $text );
+}
+
 function f11_contact_form() {
 	$sent = isset( $_GET['sent'] ); // phpcs:ignore WordPress.Security.NonceVerification
 	$err  = isset( $_GET['err'] ); // phpcs:ignore WordPress.Security.NonceVerification
@@ -270,6 +287,12 @@ function f11_contact_form() {
 	$out .= '<div class="f11-form__row"><label for="f11-c-order">Order number <span class="f11-form__opt">(optional)</span></label><input type="text" id="f11-c-order" name="f11_order" inputmode="numeric" maxlength="20" autocomplete="off"><span class="f11-form__hint">It is in your order email, for example #1042.</span></div>';
 	$out .= '<div class="f11-form__row"><label for="f11-c-msg">Message</label><textarea id="f11-c-msg" name="f11_message" rows="6" maxlength="3000" required></textarea><span class="f11-form__hint" data-f11-damaged hidden>For a damaged poster, send this form first. We reply by email, and you can attach your photo to that reply.</span></div>';
 	$out .= '<div class="f11-form__hp" aria-hidden="true"><label for="f11-c-web">Leave this field empty</label><input type="text" id="f11-c-web" name="f11_website" tabindex="-1" autocomplete="off"></div>';
+	$ts = f11_contact_ts_key();
+	if ( '' !== $ts ) {
+		// Widget Turnstile (lukisan automatik): skrip Cloudflare menambah medan cf-turnstile-response ke dalam borang.
+		wp_enqueue_script( 'f11-turnstile', 'https://challenges.cloudflare.com/turnstile/v0/api.js', array(), null, array( 'strategy' => 'defer', 'in_footer' => true ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+		$out .= '<div class="f11-form__row f11-form__ts"><div class="cf-turnstile" data-sitekey="' . esc_attr( $ts ) . '" data-action="contact" data-size="flexible" data-theme="light"></div></div>';
+	}
 	$out .= '<button type="submit" class="f11-btn f11-btn--dark">Send message</button>';
 	$out .= '</form>';
 	return $out;
@@ -302,6 +325,17 @@ function f11_contact_handle( $in ) {
 	if ( $bad ) {
 		return $bad;
 	}
+	// Mesej berisi banyak pautan = ciri utama spam bot: pura-pura berjaya, tiada emel (elak MailChannels sekat hello@).
+	if ( f11_contact_links( $msg . ' ' . $name ) > 2 ) {
+		return true;
+	}
+	if ( '' !== f11_contact_ts_key() ) {
+		$tok = isset( $in['cf-turnstile-response'] ) ? sanitize_text_field( wp_unslash( $in['cf-turnstile-response'] ) ) : '';
+		$chk = '' === $tok ? array( 'success' => false ) : cfturnstile_check( $tok, 'f11-contact' );
+		if ( empty( $chk['success'] ) ) {
+			return array( 'captcha' );
+		}
+	}
 	// Had: 5 mesej sejam bagi setiap alamat IP (IP tidak disimpan, hanya cincangnya).
 	// Di belakang proksi (cth. Cloudflare) REMOTE_ADDR ialah alamat proksi, jadi guna pengesan IP WooCommerce.
 	$ip  = class_exists( 'WC_Geolocation' ) ? WC_Geolocation::get_ip_address() : ( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '' );
@@ -313,9 +347,13 @@ function f11_contact_handle( $in ) {
 	set_transient( $key, $n + 1, HOUR_IN_SECONDS );
 
 	$brand = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
-	$body  = "Topic: {$topics[ $topic ]}\nName: $name\nEmail: $email\nOrder: " . ( $ord ? $ord : '-' ) . "\n\n$msg\n";
+	$host  = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+	$body  = "New message from the Contact form on $host.\nReply to this email to answer the customer.\n\n"
+		. "Topic: {$topics[ $topic ]}\nName: $name\nEmail: $email\nOrder: " . ( $ord ? $ord : '-' ) . "\n\n"
+		. "Message:\n$msg\n\n-- \nSent by the $brand website contact form.\n";
 	$rname = trim( preg_replace( '/[",;:<>\\\\]+/', ' ', $name ) );
-	$sent  = wp_mail( f11_contact_to(), '[' . $brand . '] ' . $topics[ $topic ] . ( $ord ? ' (order ' . $ord . ')' : '' ), $body, array( 'Reply-To: ' . $rname . ' <' . $email . '>' ) );
+	$subj  = '[' . $brand . '] Contact form: ' . $topics[ $topic ] . ( $ord ? ' (order ' . $ord . ')' : '' );
+	$sent  = wp_mail( f11_contact_to(), $subj, $body, array( 'Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . $rname . ' <' . $email . '>' ) );
 	if ( ! $sent ) {
 		return array( 'send' ); // Mesej tidak keluar: beritahu pembeli, jangan pura-pura berjaya.
 	}

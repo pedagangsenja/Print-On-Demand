@@ -56,9 +56,13 @@
 					return;
 				}
 				var mail = err.getAttribute('data-f11-mail') || '';
+				// Token Turnstile hanya sah sekali: minta token baharu selepas setiap cubaan yang gagal.
+				if (window.turnstile && form.querySelector('.cf-turnstile')) { try { window.turnstile.reset(form.querySelector('.cf-turnstile')); } catch (x) { /* tiada widget */ } }
+				var fields = (r.body && r.body.fields) || [];
+				if (fields.indexOf('captcha') !== -1) { fail('Please wait for the security check above the button to finish, then send again.'); return; }
 				if (r.status === 429) { fail('You have sent several messages in a short time. Try again in an hour, or email us at ' + mail + '.'); return; }
 				if (r.status >= 500) { fail('Your message could not be sent. Please email us at ' + mail + '.'); return; }
-				fail('Please check the highlighted fields and send again.', (r.body && r.body.fields) || []);
+				fail('Please check the highlighted fields and send again.', fields);
 			})
 			.catch(function () { fail('Your message could not be sent. Check your connection and try again, or email us at ' + (err.getAttribute('data-f11-mail') || '') + '.'); })
 			.then(function () { btn.disabled = false; btn.textContent = label; });

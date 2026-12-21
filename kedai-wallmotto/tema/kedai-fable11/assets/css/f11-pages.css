@@ -186,3 +186,4 @@
 .f11 .f11-track__s{margin:20px 0 10px;font:600 17px/1.3 var(--f11-fh)}
 .f11 .f11-track__again{margin:0 0 4px;font-weight:600}
 .f11-form--track{max-width:460px}
+.f11-form__ts{min-height:65px}
