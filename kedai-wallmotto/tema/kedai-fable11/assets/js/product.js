@@ -151,7 +151,7 @@
 		say(st.f ? 'Choose a size first.' : 'Choose a format first.', false);
 	}
 
-	form.addEventListener('change', function () { say('', false); render(true); });
+	form.addEventListener('change', function () { say('', false); render(true); stShow(); });
 	form.addEventListener('submit', function (e) {
 		e.preventDefault();
 		var st = state();
@@ -173,14 +173,25 @@
 		doAdd(+b.getAttribute('data-f11-add'), b, b, function () { b.textContent = old; });
 	});
 
-	/* Bar beli melekat: naik selepas butang utama ditatal ke atas skrin. */
+	/* Bar beli melekat: naik selepas butang utama ditatal ke atas skrin. v0.11.20 (Audit GUI 1, G1): juga naik apabila butang utama
+	   berada di BAWAH skrin selepas format dipilih (rajah saiz menolak butang ke bawah lipatan pada desktop dan telefon). */
+	var stPos = 'in';
+	function stShow() {
+		if (!sticky) { return; }
+		var on = stPos === 'above' || (stPos === 'below' && !!state().f);
+		sticky.classList.toggle('is-on', on);
+		sticky.setAttribute('aria-hidden', on ? 'false' : 'true');
+		stBtn.tabIndex = on ? 0 : -1;
+		/* Lawatan pertama: jalur cookie (z-index lebih tinggi) duduk di bawah skrin; bar beli naik di atasnya supaya butang tidak tertutup. */
+		sticky.style.bottom = ck && !ck.hidden && ck.classList.contains('f11-ck--first') ? ck.offsetHeight + 'px' : '';
+	}
+	var ck = d.getElementById('f11-ck');
+	if (ck && sticky && window.MutationObserver) { new MutationObserver(stShow).observe(ck, { attributes: true, attributeFilter: ['hidden', 'class'] }); }
 	if (sticky && 'IntersectionObserver' in window) {
 		new IntersectionObserver(function (es) {
 			es.forEach(function (en) {
-				var on = !en.isIntersecting && en.boundingClientRect.top < 0;
-				sticky.classList.toggle('is-on', on);
-				sticky.setAttribute('aria-hidden', on ? 'false' : 'true');
-				stBtn.tabIndex = on ? 0 : -1;
+				stPos = en.isIntersecting ? 'in' : (en.boundingClientRect.top < 0 ? 'above' : 'below');
+				stShow();
 			});
 		}, { threshold: 0 }).observe(btn);
 	}
@@ -204,18 +215,31 @@
 
 	/* Zum design rata: klik buka paparan penuh; klik gambar = zum masuk/keluar di titik klik; cubit skrin juga berfungsi. Esc atau Close menutup. */
 	(function () {
+		if (!window.HTMLDialogElement) { return; }
+		/* v0.11.20 (Audit GUI 1, G3): gambar bilik juga boleh zum. Slaid yang hanya ada <img> dibalut pautan zum ke fail saiz penuh. */
+		var hint0 = q('.f11-zoom__hint');
+		qa('.f11-gal__slide').forEach(function (s) {
+			var g = s.firstElementChild;
+			if (!g || g.tagName !== 'IMG' || !g.getAttribute('src')) { return; }
+			var a = d.createElement('a'); a.className = 'f11-zoom'; a.href = g.getAttribute('src'); a.setAttribute('data-f11-zoom', ''); a.setAttribute('aria-label', 'Zoom in on this photo');
+			s.insertBefore(a, g); a.appendChild(g);
+			if (hint0) { a.appendChild(hint0.cloneNode(true)); }
+		});
 		var links = qa('[data-f11-zoom]');
-		if (!links.length || !window.HTMLDialogElement) { return; }
-		var dlg = d.createElement('dialog'); dlg.className = 'f11-zb'; dlg.setAttribute('aria-label', 'Full design');
-		dlg.innerHTML = '<div class="f11-zb__s"><img class="f11-zb__img" alt=""></div><button type="button" class="f11-zb__x">Close</button><p class="f11-zb__tip">Tap or click the design to zoom in</p>';
+		if (!links.length) { return; }
+		var TIP = 'Tap or click the image to zoom in';
+		var dlg = d.createElement('dialog'); dlg.className = 'f11-zb'; dlg.setAttribute('aria-label', 'Full size image');
+		dlg.innerHTML = '<div class="f11-zb__s"><img class="f11-zb__img" alt=""></div><button type="button" class="f11-zb__x">Close</button><p class="f11-zb__tip"></p>';
 		d.body.appendChild(dlg);
 		var sc = q('.f11-zb__s', dlg), im = q('.f11-zb__img', dlg), tip = q('.f11-zb__tip', dlg);
 		var shut = function () { dlg.classList.remove('is-in'); dlg.close(); };
 		q('.f11-zb__x', dlg).addEventListener('click', shut);
+		/* Zum tidak melebihi piksel sebenar fail (gambar bilik lebih kecil daripada design rata 2000 px), supaya tidak kabur. */
+		im.addEventListener('load', function () { im.style.setProperty('--f11-zw', Math.min(2000, im.naturalWidth) + 'px'); });
 		im.addEventListener('click', function (e) {
 			var r = im.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
 			var on = dlg.classList.toggle('is-in');
-			tip.textContent = on ? 'Tap or click again to zoom out' : 'Tap or click the design to zoom in';
+			tip.textContent = on ? 'Tap or click again to zoom out' : TIP;
 			if (on) { sc.scrollLeft = fx * im.offsetWidth - sc.clientWidth / 2; sc.scrollTop = fy * im.offsetHeight - sc.clientHeight / 2; }
 		});
 		links.forEach(function (a) {
@@ -223,7 +247,7 @@
 				e.preventDefault();
 				var g = q('img', a);
 				im.alt = g ? g.alt : ''; im.src = a.href;
-				dlg.classList.remove('is-in'); tip.textContent = 'Tap or click the design to zoom in';
+				dlg.classList.remove('is-in'); tip.textContent = TIP;
 				dlg.showModal();
 			});
 		});

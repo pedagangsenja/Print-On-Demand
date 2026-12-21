@@ -635,3 +635,22 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-pdp[data-f11-fmt=digital] .f11-card__add--dg{display:inline-flex}
 /* v0.11.13: telefon, butang laman utama masuk skrin pertama (ayat pengenalan diulang oleh dua kotak format di bawahnya) */
 @media (max-width:599.98px){.f11-hero__img img{aspect-ratio:390/260}.f11 .f11-hero__tx p{display:none}.f11-hero__tx{padding-top:18px}.f11-hero__cta{margin-top:16px}}
+
+/* v0.11.20 (Audit GUI 1, 22 Dis 2026) */
+/* G2 desktop: slaid galeri 1:1. Mockup segi empat sama tidak lagi dipotong ~20% lebar, dan gambar muat dalam skrin laptop. */
+@media (min-width:1024px){.f11-gal__slide{aspect-ratio:1/1}}
+/* G3: zum gambar bilik tidak melebihi piksel sebenar fail (--f11-zw diset product.js) */
+.f11-zb.is-in .f11-zb__img{width:max(100%,min(var(--f11-zw,2000px),300vw))}
+/* G4: butang hero satu baris; pautan turun ke baris kedua jika lajur sempit (1024 px) */
+.f11-hero__cta .f11-btn{flex-shrink:0;white-space:nowrap}
+@media (min-width:1024px){.f11-hero__cta{flex-wrap:wrap;gap:14px 24px}}
+/* G4: 1024 hingga 1159 px, bar atas guna ayat pendek supaya kekal satu baris */
+@media (min-width:1024px) and (max-width:1159.98px){.f11-util__d{display:none}.f11-util__m{display:inline}}
+/* G4: tablet menegak (768 hingga 1023 px), hero dua lajur supaya gambar tidak memenuhi skrin pertama */
+@media (min-width:768px) and (max-width:1023.98px){
+.f11-hero.f11-con{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:center;margin-top:16px;padding:0 var(--f11-pad)}
+.f11-hero__img{order:2}
+.f11-hero__img img{aspect-ratio:1/1}
+.f11-hero__tx{padding:0}
+.f11 .f11-hero__tx h1{font-size:34px}
+}
