@@ -86,7 +86,8 @@ add_action(
 			public function calculate_shipping( $package = array() ) {
 				$cc    = isset( $package['destination']['country'] ) ? (string) $package['destination']['country'] : '';
 				$zone  = f11_ship_zone( $cc );
-				$t     = f11_ship_table( $zone );
+				$rz    = f11_rate_zone( $cc ); // 'eu' = kadar termasuk VAT
+				$t     = f11_ship_table( $rz );
 				$units = array(); // setiap cetakan tanpa bingkai: array( kadar pertama, kadar tambahan )
 				$framed = 0.0;
 				$n      = 0;
@@ -129,7 +130,7 @@ add_action(
 				$this->add_rate(
 					array(
 						'id'      => $this->get_rate_id(),
-						'label'   => sprintf( 'Shipping to %s, %d %s', $where, $n, 1 === $n ? 'print' : 'prints' ),
+						'label'   => sprintf( 'eu' === $rz ? 'Shipping to %s with VAT, %d %s' : 'Shipping to %s, %d %s', $where, $n, 1 === $n ? 'print' : 'prints' ),
 						'cost'    => round( $cost, 2 ),
 						'package' => $package,
 					)

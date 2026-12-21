@@ -26,8 +26,8 @@
 		}
 		if (s && s.value !== cc && s.querySelector('option[value="' + cc + '"]')) { s.value = cc; }
 		if (n) { n.hidden = cc === 'US'; }
-		var z = d.querySelectorAll('[data-f11-z]'), k = cc === 'US' ? 'data-us' : 'data-intl';
-		for (var j = 0; j < z.length; j++) { var t = z[j].getAttribute(k); if (t && z[j].textContent !== t) { z[j].textContent = t; } }
+		var z = d.querySelectorAll('[data-f11-z]'), k = cc === 'US' ? 'data-us' : (cfg && cfg.vat && cfg.vat.indexOf(cc) >= 0 ? 'data-eu' : 'data-intl');
+		for (var j = 0; j < z.length; j++) { var t = z[j].getAttribute(k) || (k === 'data-eu' ? z[j].getAttribute('data-intl') : null); if (t && z[j].textContent !== t) { z[j].textContent = t; } }
 	}
 	function boot() {
 		var st = window.wp && window.wp.data && window.wp.data.select('wc/store/cart');

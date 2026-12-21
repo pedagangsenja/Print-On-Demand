@@ -70,9 +70,10 @@ function f11_eta_days_text( $kind = 'unframed' ) {
 }
 
 function f11_sc_ship_table( $atts = array() ) {
-	$zone = isset( $atts['zone'] ) && 'intl' === $atts['zone'] ? 'intl' : 'us';
+	$zone = isset( $atts['zone'] ) && in_array( $atts['zone'], array( 'intl', 'eu' ), true ) ? $atts['zone'] : 'us';
 	$t    = f11_ship_table( $zone );
-	$out  = '<table class="f11-table"><caption class="f11-sr">' . ( 'intl' === $zone ? 'Shipping cost outside the United States by poster size' : 'Shipping cost to US addresses by poster size' ) . '</caption><thead><tr><th scope="col">Poster size</th><th scope="col">First print</th><th scope="col">Each extra print</th></tr></thead><tbody>';
+	$cap  = array( 'us' => 'Shipping cost to US addresses by poster size', 'intl' => 'Shipping cost outside the United States by poster size', 'eu' => 'Shipping cost with VAT to the EU, the UK and Norway by poster size' );
+	$out  = '<table class="f11-table"><caption class="f11-sr">' . $cap[ $zone ] . '</caption><thead><tr><th scope="col">Poster size</th><th scope="col">First print</th><th scope="col">Each extra print</th></tr></thead><tbody>';
 	foreach ( f11_sizes() as $k => $z ) {
 		if ( isset( $t['unframed'][ $k ] ) ) {
 			$out .= '<tr><th scope="row">' . esc_html( $z['label'] ) . ' in</th><td>' . esc_html( f11_money( $t['unframed'][ $k ] ) ) . '</td><td>' . esc_html( f11_money( f11_ship_extra( $t, $k ) ) ) . '</td></tr>';
@@ -123,6 +124,10 @@ add_action(
 		add_shortcode( 'f11_ship_first_i', static function () use ( $ti ) { return esc_html( f11_money( min( $ti['unframed'] ) ) ); } );
 		add_shortcode( 'f11_ship_large_i', static function () use ( $ti ) { return esc_html( f11_money( max( $ti['unframed'] ) ) ); } );
 		add_shortcode( 'f11_ship_extra_i', static function () use ( $ti ) { return esc_html( f11_money( $ti['extra'] ) ); } );
+		$te = f11_ship_table( 'eu' );
+		add_shortcode( 'f11_ship_first_e', static function () use ( $te ) { return esc_html( f11_money( min( $te['unframed'] ) ) ); } );
+		add_shortcode( 'f11_ship_large_e', static function () use ( $te ) { return esc_html( f11_money( max( $te['unframed'] ) ) ); } );
+		add_shortcode( 'f11_ship_extra_e', static function () use ( $te ) { return esc_html( f11_money( $te['extra'] ) ); } );
 		add_shortcode( 'f11_eta_i', static function () { return esc_html( f11_eta_weeks_text( 'intl' ) ); } );
 		add_shortcode( 'f11_ship_first', static function () use ( $t ) { return esc_html( f11_money( min( $t['unframed'] ) ) ); } );
 		add_shortcode( 'f11_ship_large', static function () use ( $t ) { return esc_html( f11_money( max( $t['unframed'] ) ) ); } );

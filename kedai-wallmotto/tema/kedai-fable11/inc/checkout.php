@@ -68,21 +68,21 @@ function f11_cart_more() {
 	}
 	$print = WC()->cart->needs_shipping();
 	$cc    = WC()->customer ? (string) WC()->customer->get_shipping_country() : '';
-	$zone  = f11_ship_zone( $cc ); // kadar ikut negara pos semasa pembeli
+	$zone  = f11_rate_zone( $cc ); // kadar ikut negara pos semasa pembeli ('us', 'eu' atau 'intl')
 	$txt   = array();
 	$tu    = f11_ship_table( 'us' );
 	$tx    = f11_ship_table( 'intl' );
-	foreach ( array( 'us', 'intl' ) as $z ) {
+	foreach ( array( 'us', 'intl', 'eu' ) as $z ) {
 		$t         = f11_ship_table( $z );
 		$txt[ $z ] = array(
 			$print ? 'Add another print and it ships for ' . f11_money( $t['extra'] ) : 'Add a print to your order',
 			$print ? 'Shipping is charged once per order, not once per poster.' : 'The first print ships for ' . f11_money( min( $tu['unframed'] ) ) . ' in the US (' . f11_money( min( $tx['unframed'] ) ) . ' elsewhere), each extra print from ' . f11_money( $tu['extra'] ) . '.', // troli digital: tiada pilihan negara
 		);
 	}
-	// Kedua-dua zon ditulis sebagai data-*: cart.js menukar ayat bila pembeli menukar negara pos tanpa muat semula.
+	// Semua zon ditulis sebagai data-*: cart.js menukar ayat bila pembeli menukar negara pos tanpa muat semula.
 	$out   = '<section class="f11-more" data-f11-more aria-labelledby="f11-more-h"><div class="f11-more__in">';
-	$out  .= '<div class="f11-more__h">' . f11_icon( 'truck', 22 ) . '<div><h2 id="f11-more-h" data-f11-z data-us="' . esc_attr( $txt['us'][0] ) . '" data-intl="' . esc_attr( $txt['intl'][0] ) . '">' . esc_html( $txt[ $zone ][0] ) . '</h2>';
-	$out  .= '<p data-f11-z data-us="' . esc_attr( $txt['us'][1] ) . '" data-intl="' . esc_attr( $txt['intl'][1] ) . '">' . esc_html( $txt[ $zone ][1] ) . '</p></div></div><div class="f11-more__grid">';
+	$out  .= '<div class="f11-more__h">' . f11_icon( 'truck', 22 ) . '<div><h2 id="f11-more-h" data-f11-z data-us="' . esc_attr( $txt['us'][0] ) . '" data-intl="' . esc_attr( $txt['intl'][0] ) . '" data-eu="' . esc_attr( $txt['eu'][0] ) . '">' . esc_html( $txt[ $zone ][0] ) . '</h2>';
+	$out  .= '<p data-f11-z data-us="' . esc_attr( $txt['us'][1] ) . '" data-intl="' . esc_attr( $txt['intl'][1] ) . '" data-eu="' . esc_attr( $txt['eu'][1] ) . '">' . esc_html( $txt[ $zone ][1] ) . '</p></div></div><div class="f11-more__grid">';
 	foreach ( $list as $p ) {
 		$d = f11_product_data( $p );
 		if ( empty( $d['unframed']['11x14'] ) ) {
@@ -145,7 +145,7 @@ function f11_shipto_data() {
 			$list[] = array( $cc, html_entity_decode( $name, ENT_QUOTES, 'UTF-8' ) );
 		}
 	}
-	return array( 'cur' => '' === $cur ? 'US' : $cur, 'list' => $list );
+	return array( 'cur' => '' === $cur ? 'US' : $cur, 'list' => $list, 'vat' => f11_vat_countries() );
 }
 function f11_cart_shipto() {
 	if ( ! function_exists( 'WC' ) || ! WC()->countries ) {
@@ -161,7 +161,9 @@ function f11_cart_shipto() {
 	$out     = '<div class="f11-shipto" data-f11-as="ship"' . ( $digital ? ' hidden' : '' ) . '><label for="f11-shipto">Shipping to</label>';
 	// Blok Cart menapis atribut value/selected pada <option>, jadi senarai negara diisi oleh cart.js daripada window.f11ship.
 	$out    .= '<div class="f11-shipto__f"><select id="f11-shipto" data-f11-shipto autocomplete="country"><option>' . esc_html( isset( $all[ $cur ] ) ? $all[ $cur ] : $all['US'] ) . '</option></select></div>';
-	$out .= '<p class="f11-shipto__n" data-f11-shipto-note' . ( 'US' === $cur ? ' hidden' : '' ) . '>Delivery outside the US usually takes ' . esc_html( f11_eta_weeks_text( 'intl' ) ) . '. Your country may charge import duties or taxes on delivery.</p>';
+	$n_i  = 'Delivery outside the US usually takes ' . f11_eta_weeks_text( 'intl' ) . '. Your country may charge import duties or taxes on delivery.';
+	$n_e  = 'Delivery outside the US usually takes ' . f11_eta_weeks_text( 'intl' ) . '. Shipping to the EU, the UK and Norway already includes VAT.';
+	$out .= '<p class="f11-shipto__n" data-f11-shipto-note data-f11-z data-us="' . esc_attr( $n_i ) . '" data-intl="' . esc_attr( $n_i ) . '" data-eu="' . esc_attr( $n_e ) . '"' . ( 'US' === $cur ? ' hidden' : '' ) . '>' . esc_html( 'eu' === f11_rate_zone( $cur ) ? $n_e : $n_i ) . '</p>';
 	return $out . '</div>';
 }
 

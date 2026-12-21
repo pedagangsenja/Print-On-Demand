@@ -179,7 +179,7 @@ function f11_google_shipping( $format, $size ) {
 	$ok  = array_keys( (array) WC()->countries->get_shipping_countries() );
 	$cur = get_woocommerce_currency();
 	$out = array();
-	foreach ( apply_filters( 'f11_google_ship_countries', array( 'us' => array( 'US' ), 'intl' => array( 'CA', 'GB', 'AU' ) ) ) as $zone => $ccs ) {
+	foreach ( apply_filters( 'f11_google_ship_countries', array( 'us' => array( 'US' ), 'intl' => array( 'CA', 'AU' ), 'eu' => array( 'GB' ) ) ) as $zone => $ccs ) {
 		$t = f11_ship_table( $zone );
 		if ( ! isset( $t[ $kind ][ $size ] ) ) {
 			continue;

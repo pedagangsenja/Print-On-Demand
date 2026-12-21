@@ -54,6 +54,10 @@ function f11_sizes() {
  * 'intl' = semua negara lain (pos seluruh dunia, keputusan pemilik 13 Dis 2026). Sumber: API Printify 13 Dis 2026,
  *          blueprint 282, pembekal Printify Choice, profil REST_OF_THE_WORLD: item pertama 12.19 (24x36: 13.19),
  *          item tambahan 2.99 (24x36: 4.99). Kanada (12.09) disatukan ke kadar ini. Bingkai tidak dijual ke luar AS.
+ * 'eu'   = EU, UK dan Norway (v0.11.17, keputusan pemilik 21 Dis 2026: kos pos dinaikkan untuk tampung VAT). Printify mengenakan
+ *          VAT negara pembeli kepada kedai atas (kos cetak + pos): diuji 21 Dis 2026 melalui API pesanan (DE 19%, GB 20%, FR 20%,
+ *          IE 23%, NO 25%, HU 27%; CH, AU, CA, NZ tiada cukai). Kadar = kadar 'intl' + 21% x (kos cetak Printify Choice + pos),
+ *          dibundar; kos cetak 21 Dis: 8x10 8.25, 11x14 5.92, 16x20 10.77, 18x24 10.62, 24x36 15.79. Satu kadar untuk empat saiz kecil.
  * 'extra' = kadar setiap cetakan tambahan; 'extra_by' = kadar tambahan khas ikut saiz (jika ada).
  */
 function f11_ship_zones() {
@@ -72,6 +76,12 @@ function f11_ship_zones() {
 				'extra'    => 2.99,
 				'extra_by' => array( '24x36' => 4.99 ),
 			),
+			'eu'   => array(
+				'unframed' => array( '8x10' => 16.99, '11x14' => 16.99, '16x20' => 16.99, '18x24' => 16.99, '24x36' => 19.29 ),
+				'framed'   => array(),
+				'extra'    => 5.89,
+				'extra_by' => array( '24x36' => 9.39 ),
+			),
 		)
 	);
 }
@@ -88,6 +98,23 @@ function f11_print_origin( $zone = 'us' ) {
 function f11_ship_zone( $country ) {
 	$country = strtoupper( (string) $country );
 	return ( '' === $country || 'US' === $country ) ? 'us' : 'intl';
+}
+
+/** Negara yang VAT-nya dikenakan Printify kepada kedai (EU 27 + UK + Norway). Kos pos ke sini sudah termasuk VAT. */
+function f11_vat_countries() {
+	return apply_filters( 'f11_vat_countries', array( 'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'GB', 'NO' ) );
+}
+
+/**
+ * Zon KADAR bagi satu kod negara: 'us', 'eu' (kos pos termasuk VAT) atau 'intl'.
+ * f11_ship_zone() kekal dua zon ('us' / 'intl') untuk ayat tempoh hantar dan tempat cetak.
+ */
+function f11_rate_zone( $country ) {
+	$country = strtoupper( (string) $country );
+	if ( in_array( $country, f11_vat_countries(), true ) ) {
+		return 'eu';
+	}
+	return f11_ship_zone( $country );
 }
 
 function f11_ship_table( $zone = 'us' ) {

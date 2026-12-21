@@ -15,6 +15,7 @@ function f11_product_data( $product ) {
 	}
 	$ship = f11_ship_table();
 	$intl = f11_ship_table( 'intl' );
+	$eu   = f11_ship_table( 'eu' );
 	$d    = array(
 		'id'       => $pid,
 		'name'     => $product->get_name(),
@@ -23,6 +24,7 @@ function f11_product_data( $product ) {
 		'framed'   => array(),
 		'extra'    => (float) $ship['extra'],
 		'intl'     => array( 'ship' => array_map( 'floatval', $intl['unframed'] ), 'extra' => (float) $intl['extra'], 'weeks' => f11_eta_weeks_text( 'intl' ) ),
+		'eu'       => array( 'ship' => array_map( 'floatval', $eu['unframed'] ) ),
 		'eta'      => get_option( 'f11_eta_days' ) ? get_option( 'f11_eta_days' ) : null,
 	);
 	foreach ( $product->get_children() as $vid ) {
@@ -214,6 +216,7 @@ function f11_accordion_items( $d = array() ) {
 	$ti     = f11_ship_table( 'intl' );
 	$ship   = sprintf( 'In the US, the first print ships for %1$s (%2$s for 24×36) and each extra print for %3$s. ', f11_money( min( $t['unframed'] ) ), f11_money( max( $t['unframed'] ) ), f11_money( $t['extra'] ) ) . ( $framed ? sprintf( 'Framed prints ship from %s. ', f11_money( min( $t['framed'] ) ) ) : '' )
 		. sprintf( 'Outside the US, the first print ships for %1$s (%2$s for 24×36) and each extra print from %3$s; delivery usually takes %4$s, and your country may charge import duties or taxes on delivery. ', f11_money( min( $ti['unframed'] ) ), f11_money( max( $ti['unframed'] ) ), f11_money( $ti['extra'] ), f11_eta_weeks_text( 'intl' ) )
+		. sprintf( 'To the EU, the UK and Norway, shipping includes VAT: %1$s for the first print (%2$s for 24×36). ', f11_money( min( f11_ship_table( 'eu' )['unframed'] ) ), f11_money( max( f11_ship_table( 'eu' )['unframed'] ) ) )
 		. 'You see the exact shipping cost in your cart before you pay.';
 	$paper  = 'Printed to order on museum-grade matte poster paper with archival pigment inks by our print partner. US orders are printed in the USA. Colors can look slightly different on a screen and on paper.';
 	$repl   = 'Free replacement if your poster arrives damaged or misprinted: email us a photo within 30 days and we print it again. Each print is made to order, so we can’t take returns for a change of mind.';
