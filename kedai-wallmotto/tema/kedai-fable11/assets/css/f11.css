@@ -724,3 +724,5 @@ html{scroll-padding-top:72px}
 .f11 .f11-sg .f11-sg__both{margin:12px 0 0;color:var(--f11-ink)}
 .f11-pdp[data-f11-fmt=digital] .f11-sg__both,.f11-pdp[data-f11-fmt=unframed] .f11-sg__both,.f11-pdp[data-f11-fmt=framed] .f11-sg__both,.f11-pdp[data-f11-fmt=digital] .f11-sg__p,.f11-pdp[data-f11-fmt=unframed] .f11-sg__d,.f11-pdp[data-f11-fmt=framed] .f11-sg__d{display:none}
 @media (min-width:600px){.f11-sg{height:auto;max-height:88vh;border-radius:8px}}
+/* v0.11.30: butang cadangan yang baru ditekan masih berfokus, jadi peraturan :focus memaparkannya dalam format yang salah dan ketikan seterusnya hilang. */
+.f11-pdp[data-f11-fmt=digital] .f11-card__add--pr,.f11-pdp:not([data-f11-fmt=digital]) .f11-card__add--dg{display:none!important}

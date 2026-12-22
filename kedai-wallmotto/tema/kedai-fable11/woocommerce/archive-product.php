@@ -19,6 +19,8 @@ if ( is_search() ) {
 	$f11_title = 'Our picks';
 } elseif ( 'digital' === $f11_show ) {
 	$f11_title = 'Digital downloads';
+} elseif ( isset( $_GET['orderby'] ) && 'date' === $_GET['orderby'] ) { // phpcs:ignore
+	$f11_title = 'New posters'; // pautan menu "New"
 } else {
 	$f11_title = 'All posters';
 }

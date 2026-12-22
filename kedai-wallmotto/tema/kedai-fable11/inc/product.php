@@ -150,6 +150,11 @@ function f11_card( $p, $add = false ) {
 	$url  = get_permalink( $p->get_id() );
 	$name = esc_html( $p->get_name() );
 	$d    = $p->is_type( 'variable' ) ? f11_product_data( $p ) : null;
+	// v0.11.30: dalam senarai Digital downloads, harga digital dahulu dan halaman produk dibuka dengan Digital file dipilih.
+	$dgl  = ! $add && $d && ! empty( $d['digital'] ) && ! is_product() && isset( $_GET['show'] ) && 'digital' === $_GET['show']; // phpcs:ignore
+	if ( $dgl ) {
+		$url .= '#digital';
+	}
 	$out  = '<div class="f11-card"><a class="f11-card__a" href="' . esc_url( $url ) . '"><span class="f11-card__frame f11-card__frame--flat">' . $img . '</span><span class="f11-card__t">' . $name . '</span>';
 	if ( $add && $d && isset( $d['unframed']['11x14'] ) ) {
 		$v    = $d['unframed']['11x14'];
@@ -175,7 +180,10 @@ function f11_card( $p, $add = false ) {
 			$line = $kinds ? implode( ', ', $kinds ) . ' or ' . $last : $last;
 		}
 		// v0.11.12: harga cetak dahulu (pembeli Pinterest mahu poster); dahulu "From $9.90" = harga digital sahaja.
-		if ( $d && ! empty( $d['from']['unframed'] ) ) {
+		if ( $dgl ) {
+			$out .= '<span class="f11-card__p">Digital file ' . esc_html( f11_money( $d['digital']['price'] ) ) . '</span>';
+			$out .= ! empty( $d['from']['unframed'] ) ? '<span class="f11-card__s">Printed poster from ' . esc_html( f11_money( $d['from']['unframed'] ) ) . '</span>' : '';
+		} elseif ( $d && ! empty( $d['from']['unframed'] ) ) {
 			$out .= '<span class="f11-card__p">Print from ' . esc_html( f11_money( $d['from']['unframed'] ) ) . '</span>';
 			$out .= ! empty( $d['digital'] ) ? '<span class="f11-card__s">Digital file ' . esc_html( f11_money( $d['digital']['price'] ) ) . '</span>' : '';
 		} else {

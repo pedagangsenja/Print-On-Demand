@@ -274,7 +274,11 @@
 		q('[data-f11-sgx]', g).addEventListener('click', function () { g.close(); });
 		g.addEventListener('click', function (e) { if (e.target === g) { g.close(); } });
 	})();
+	/* v0.11.30: datang dari senarai Digital downloads (#digital) = Digital file sudah dipilih. */
+	if (location.hash === '#digital' && !val('f11_format') && D.digital) { q('input[name="f11_format"][value="digital"]', form).checked = true; }
 	render(false);
+	/* Butang Back: pelayar memulihkan pilihan SELEPAS skrip ini jalan, jadi harga, kotak "You get" dan bar beli dikira semula. */
+	window.addEventListener('pageshow', function () { render(false); });
 
 	/* "In your space": semua mockup produk; leret (scroll-snap) atau butang kiri/kanan. Titik dan butang ikut slaid semasa. */
 	var spTrack = q('[data-f11-space-track]');
