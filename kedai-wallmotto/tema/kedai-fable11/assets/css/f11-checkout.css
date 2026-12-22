@@ -254,3 +254,5 @@ body.f11-own .wc-block-components-button{transition:none!important}
 .f11-cartpage__end{padding-bottom:0}
 .f11 .f11-picks .f11-h2{margin-bottom:18px}
 }
+/* v0.11.22 (Audit GUI 1, G11): ringkasan checkout, nama item rapat dengan variasinya (dahulu nama diregang dan variasi jatuh ~40 px di bawah) */
+body.f11-own .wc-block-components-order-summary-item .wc-block-components-product-name{flex-grow:0;font-size:15px;font-weight:600}

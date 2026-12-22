@@ -64,9 +64,9 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 			<div class="f11-gal" data-f11-gal>
 				<div class="f11-gal__thumbs">
 					<?php foreach ( $slides as $i => $id ) : ?>
-					<button type="button" class="f11-gal__th<?php echo 0 === $i ? ' is-on' : ''; ?>" aria-label="Photo <?php echo (int) $i + 1; ?>" data-f11-slide="<?php echo (int) $i; ?>"><?php echo wp_get_attachment_image( $id, 'medium', false, array( 'alt' => '', 'loading' => 'lazy' ) ); ?></button>
+					<button type="button" class="f11-gal__th<?php echo 0 === $i ? ' is-on' : ''; ?>" aria-label="Photo <?php echo (int) $i + 1; ?>" data-f11-slide="<?php echo (int) $i; ?>"><?php echo wp_get_attachment_image( $id, 'medium', false, array( 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'low', 'decoding' => 'async', 'sizes' => '64px' ) ); // v0.11.22 (G13): gambar kecil dimuat terus, saiz ikut kotak sebenar ?></button>
 					<?php endforeach; ?>
-					<button type="button" class="f11-gal__th f11-gal__th--chart" aria-label="All sizes" data-f11-slide="<?php echo count( $slides ); ?>"><?php echo $f11_sz ? wp_get_attachment_image( $f11_sz, 'medium', false, array( 'alt' => '', 'loading' => 'lazy' ) ) : f11_sizechart( 62, '', false, false ); ?></button>
+					<button type="button" class="f11-gal__th f11-gal__th--chart" aria-label="All sizes" data-f11-slide="<?php echo count( $slides ); ?>"><?php echo $f11_sz ? wp_get_attachment_image( $f11_sz, 'medium', false, array( 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'low', 'decoding' => 'async', 'sizes' => '110px' ) ) : f11_sizechart( 62, '', false, false ); ?></button>
 					<button type="button" class="f11-gal__th f11-gal__th--chart f11-gal__th--get" aria-label="What you get" data-f11-slide="<?php echo count( $slides ) + 1; ?>"><?php echo f11_whatyouget( true ); ?></button>
 				</div>
 				<div class="f11-gal__main">

@@ -122,3 +122,11 @@ Pemilik "ya" 22 Dis 6:52 AM (G5 hingga G9 satu demi satu; G6 warna jenama menung
 - G8: kepala ringkas melekat (`site.js` blok akhir + `f11.css`). Selepas kepala asal keluar skrin, baris atas (menu, logo, carian, troli) jadi `position:fixed`; muncul bila skrol ke atas, hilang bila skrol ke bawah. Tinggi asal diganti `padding-top` (`--f11-hh`) supaya halaman tidak melompat. Telefon: kotak carian disorok dalam kepala ringkas, butang kanta membukanya. Checkout (`is-simple`) tidak terlibat. `html.f11-hs` menurunkan panel sisi melekat (`f11-pages.css`).
 - G5: skala saiz fon dikemas: 27 saiz (banyak separuh piksel) jadi 14: isi 12, 13, 14, 15, 16, 18 (+ 11 untuk lencana troli); tajuk 20, 22, 24, 28, 32, 38, 48. Peta: 12.5→13, 13.5→14, 14.5→15, 15.5→16, 16.5→16, 17→18, 19→20, 21→20, 25→24, 26→24, 30→28, 34→32, 36→38, 40→38. Teks kaki laman 14 px (15 px mematahkan pautan pada 1024 px). Saiz baharu mesti diambil daripada skala ini.
 - Uji: `/mnt/project-files/kedai-web/audit-gui-1/skrip/` = `g7.js`, `g8.js`, `g9.js` (BASE=http://127.0.0.1:8080 untuk laman tempatan), `g5snap.js` + `g5diff.py` (banding tinggi setiap elemen berteks sebelum / selepas, 19 keadaan halaman x 6 lebar), `t20.js`.
+
+## v0.11.22 (22 Dis 2026): pembaikan Audit GUI 1 (G10, G11, G13)
+Pemilik "ya" 22 Dis 7:59 AM.
+- G10: cadangan semasa menaip dalam kotak carian (`site.js` blok akhir, `.f11-sug` dalam `f11.css`). Sumber: Store API `wc/store/v1/products?search=` (awam, 5 poster), selepas 2 huruf, tunda 180 ms. Papan kekunci: anak panah, Enter, Esc; `role=combobox` + `listbox`. Harga sengaja tidak dipapar (kad produk papar harga cetak dahulu, keputusan v0.11.12).
+- G11: ringkasan checkout, nama item tidak lagi diregang (`flex-grow:0`), jadi variasi duduk terus di bawah nama. Ringkasan desktop memang sudah melekat (`is-sticky`); dapatan audit itu salah.
+- G13: gambar kecil galeri `loading=eager`, `fetchpriority=low`, `sizes` ikut kotak sebenar (64 px; carta saiz 110 px, jadi DPR 2 ambil fail 300 px, bukan 150 px). Gambar hover kad disemak: sudah tajam (fail 1234 px pada DPR 2).
+- G12 (ruang ~90 px atas butang Send borang Contact): bukan pepijat. `.f11-form__ts{min-height:65px}` ialah tempat widget Cloudflare Turnstile; hos itu disekat dalam sesi ujian, jadi ruang nampak kosong.
+- Uji: `g10.js`, `g11b.js`, `g13b.js` dalam `/mnt/project-files/kedai-web/audit-gui-1/skrip/`.

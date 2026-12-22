@@ -296,3 +296,65 @@
 	head.addEventListener('focusin', function (e) { if (stuck && top.contains(e.target)) { set(true, true); } });
 	run();
 })();
+
+/* v0.11.22 (Audit GUI 1, G10): cadangan semasa menaip dalam kotak carian. Sumber: Store API WooCommerce (awam), 5 poster.
+   Papan kekunci: anak panah atas/bawah pilih, Enter buka, Esc tutup. Tanpa JS atau tanpa rangkaian, borang carian biasa tetap jalan. */
+(function () {
+	'use strict';
+	var d = document, cfg = window.f11cfg || {}, form = d.getElementById('f11-search'), inp = d.getElementById('f11-s');
+	var host = form && form.parentNode;
+	if (!form || !inp || !cfg.api || !window.fetch) { return; }
+	var box = d.createElement('div'), cache = {}, timer = 0, seq = 0, act = -1, dec = d.createElement('textarea');
+	box.className = 'f11-sug'; box.id = 'f11-sug'; box.setAttribute('role', 'listbox'); box.setAttribute('aria-label', 'Suggested posters'); box.hidden = true;
+	host.appendChild(box);
+	inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list'); inp.setAttribute('aria-controls', 'f11-sug'); inp.setAttribute('aria-expanded', 'false');
+	function txt(s) { dec.innerHTML = String(s || ''); return dec.value; }
+	function place() { box.style.left = form.offsetLeft + 'px'; box.style.top = (form.offsetTop + form.offsetHeight) + 'px'; box.style.width = form.offsetWidth + 'px'; }
+	function opts() { return Array.prototype.slice.call(box.querySelectorAll('a')); }
+	function mark(i) {
+		var o = opts(); act = o.length ? (i + o.length) % o.length : -1;
+		o.forEach(function (a, k) { a.classList.toggle('is-on', k === act); a.setAttribute('aria-selected', k === act ? 'true' : 'false'); });
+		if (act >= 0) { inp.setAttribute('aria-activedescendant', o[act].id); } else { inp.removeAttribute('aria-activedescendant'); }
+	}
+	function close() { box.hidden = true; act = -1; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); }
+	function show(q, list) {
+		box.textContent = '';
+		list.forEach(function (p, i) {
+			var a = d.createElement('a'), im = p.images && p.images[0];
+			a.href = p.permalink; a.id = 'f11-sug-' + i; a.setAttribute('role', 'option');
+			if (im && im.thumbnail) { var g = d.createElement('img'); g.src = im.thumbnail; g.alt = ''; g.width = 40; g.height = 50; g.loading = 'lazy'; a.appendChild(g); }
+			var t = d.createElement('span'); t.textContent = txt(p.name); a.appendChild(t);
+			box.appendChild(a);
+		});
+		if (list.length) {
+			var all = d.createElement('a'); all.className = 'f11-sug__all'; all.id = 'f11-sug-all'; all.setAttribute('role', 'option');
+			all.href = form.action + (form.action.indexOf('?') < 0 ? '?' : '&') + 's=' + encodeURIComponent(q) + '&post_type=product';
+			all.textContent = 'See all results for \u201c' + q + '\u201d'; box.appendChild(all);
+		} else {
+			var n = d.createElement('p'); n.className = 'f11-sug__none'; n.textContent = 'No posters match \u201c' + q + '\u201d. Try one word, such as gym or courage.'; box.appendChild(n);
+		}
+		place(); box.hidden = false; act = -1; inp.setAttribute('aria-expanded', 'true');
+	}
+	function ask() {
+		var q = inp.value.trim(), my = ++seq;
+		if (q.length < 2) { close(); return; }
+		if (cache[q]) { show(q, cache[q]); return; }
+		fetch(cfg.api + 'products?per_page=5&search=' + encodeURIComponent(q), { credentials: 'omit' })
+			.then(function (r) { return r.ok ? r.json() : []; })
+			.then(function (list) { cache[q] = Array.isArray(list) ? list : []; if (my === seq && d.activeElement === inp) { show(q, cache[q]); } })
+			.catch(function () { /* tiada rangkaian: borang carian biasa masih jalan */ });
+	}
+	inp.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(ask, 180); });
+	inp.addEventListener('focus', function () { if (inp.value.trim().length >= 2) { ask(); } });
+	inp.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape') { if (!box.hidden) { e.preventDefault(); close(); } return; }
+		if (box.hidden) { return; }
+		if (e.key === 'ArrowDown') { e.preventDefault(); mark(act + 1); }
+		else if (e.key === 'ArrowUp') { e.preventDefault(); mark(act < 0 ? -1 : act - 1); }
+		else if (e.key === 'Enter' && act >= 0) { e.preventDefault(); window.location.href = opts()[act].href; }
+	});
+	box.addEventListener('mousedown', function (e) { e.preventDefault(); }); /* fokus kekal di kotak carian supaya klik pada cadangan tidak terlepas */
+	d.addEventListener('click', function (e) { if (!box.hidden && !box.contains(e.target) && e.target !== inp) { close(); } });
+	inp.addEventListener('blur', function () { setTimeout(function () { if (!box.contains(d.activeElement)) { close(); } }, 150); });
+	window.addEventListener('resize', function () { if (!box.hidden) { place(); } });
+})();

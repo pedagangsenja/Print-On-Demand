@@ -677,3 +677,12 @@ html{scroll-padding-top:72px}
 }
 @media (min-width:1024px){.f11-head.is-stuck .f11-head__top.f11-con{height:64px}}
 @media (prefers-reduced-motion:reduce){.f11-head.is-stuck .f11-head__top.f11-con{transition:none!important}}
+/* v0.11.22 (Audit GUI 1, G10): cadangan semasa menaip di bawah kotak carian (site.js) */
+.f11-head__top.f11-con{position:relative}
+.f11-sug{position:absolute;z-index:5;margin-top:6px;padding:6px;border:1px solid var(--f11-line);border-radius:var(--f11-r);background:#fff;box-shadow:0 12px 32px rgba(23,32,28,.14);box-sizing:border-box;text-align:left}
+.f11-sug[hidden]{display:none}
+.f11-sug a,.f11-sug a:hover{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 8px;border-radius:4px;font-size:15px;font-weight:600;line-height:1.3;color:var(--f11-ink)}
+.f11-sug a:hover,.f11-sug a.is-on{background:var(--f11-band)}
+.f11-sug img{flex:0 0 40px;width:40px;height:50px;object-fit:cover;background:var(--f11-band)}
+.f11-sug a.f11-sug__all,.f11-sug a.f11-sug__all:hover{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.f11-sug__none{margin:0;padding:12px 8px;font-size:14px;color:var(--f11-sub)}
