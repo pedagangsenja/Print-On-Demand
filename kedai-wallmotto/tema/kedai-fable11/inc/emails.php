@@ -226,7 +226,7 @@ function f11_mail_order_body( $order, $kind, $sent_to_admin = false, $plain_text
 	$one   = 1 === count( $parts['prints'] ) && 1 === (int) $parts['prints'][0]->get_quantity();
 	$date  = $order->get_date_created() ? $order->get_date_created()->getTimestamp() : time();
 	$page  = f11_downloads_url( $order );
-	$repl  = array( 'Free replacement if your poster arrives damaged', 'Send us a photo within 30 days of delivery and we print it again.' );
+	$repl  = array( '30-day promise on every print', 'Damaged, or not happy with it? Tell us within 30 days of delivery and we reprint it or refund it.' );
 	// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 
 	echo f11_mail_p( $first ? 'Hi ' . esc_html( $first ) . ',' : 'Hi,' );

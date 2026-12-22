@@ -201,7 +201,7 @@ function f11_pay_line() {
 function f11_trust_rows() {
 	return array(
 		array( 'truck', 'Printed to order', 'US orders are printed in the USA. Shipped rolled in a protective tube.' ),
-		array( 'shield', 'Free replacement if your poster arrives damaged', 'Send us a photo within 30 days and we print it again.' ),
+		array( 'shield', '30-day promise on every print', 'Damaged, or not happy with it? We reprint it or refund it.' ),
 		array( 'lock', 'Secure checkout', f11_pay_line() ),
 		array( 'mail', 'Need help?', 'Email ' . f11_brand_email() . ' or use the contact form.' ),
 	);

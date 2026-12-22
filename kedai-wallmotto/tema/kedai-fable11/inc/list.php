@@ -198,3 +198,72 @@ function f11_tile_three() {
 function f11_tile_size() {
 	return '<div class="f11-tile f11-tile--line"><div class="f11-tile__h">Not sure about size?</div>' . f11_sizechart( 170, '', false, 'ends' ) . '<p>Five sizes from 8×10 to 24×36 inches. Every product page shows them to scale next to a 7 ft sofa.</p><a class="f11-link f11-link--sm" href="' . esc_url( f11_page_link( 'size-guide' ) ) . '">Size guide</a></div>';
 }
+
+/**
+ * Carian produk: padan MANA-MANA kata, juga nama tema (kategori, tag) dan ayat poster (v0.11.24, keputusan pemilik 22 Dis 2026).
+ * Carian asal WordPress mahu SEMUA kata ada dalam tajuk atau huraian, jadi "funny office" atau "gym poster" kosong
+ * walaupun ada tema Office dan Gym. Kata bawah 3 huruf diabaikan. Kata umum (poster, print, wall ...) diabaikan
+ * bila ada kata lain, kerana ia padan hampir semua produk. Susunan: produk yang padan paling banyak kata di atas.
+ */
+function f11_search_any_word( $search, $q ) {
+	global $wpdb, $f11_search_parts;
+	$f11_search_parts = array();
+	if ( is_admin() || ! $q->is_main_query() || ! $q->is_search() || '' === trim( (string) $search ) ) {
+		return $search;
+	}
+	$terms = array();
+	foreach ( (array) $q->get( 'search_terms' ) as $t ) {
+		$t = trim( (string) $t );
+		if ( function_exists( 'mb_strlen' ) ? mb_strlen( $t ) >= 3 : strlen( $t ) >= 3 ) {
+			$terms[] = $t;
+		}
+	}
+	$generic  = array( 'poster', 'posters', 'print', 'prints', 'printable', 'printables', 'wall', 'art', 'decor', 'sign', 'signs', 'quote', 'quotes', 'the', 'and', 'for', 'with' );
+	$specific = array();
+	foreach ( $terms as $t ) {
+		if ( ! in_array( strtolower( $t ), $generic, true ) ) {
+			$specific[] = $t;
+		}
+	}
+	if ( $specific ) {
+		$terms = $specific;
+	}
+	if ( ! $terms ) {
+		return $search;
+	}
+	$or = array();
+	foreach ( array_slice( $terms, 0, 6 ) as $t ) {
+		$like = '%' . $wpdb->esc_like( $t ) . '%';
+		$or[] = $wpdb->prepare(
+			"({$wpdb->posts}.post_title LIKE %s OR {$wpdb->posts}.post_excerpt LIKE %s OR {$wpdb->posts}.post_content LIKE %s"
+			. " OR EXISTS (SELECT 1 FROM {$wpdb->term_relationships} f11tr INNER JOIN {$wpdb->term_taxonomy} f11tt ON f11tt.term_taxonomy_id = f11tr.term_taxonomy_id INNER JOIN {$wpdb->terms} f11t ON f11t.term_id = f11tt.term_id WHERE f11tr.object_id = {$wpdb->posts}.ID AND f11tt.taxonomy IN ('product_cat','product_tag') AND f11t.name LIKE %s)"
+			. " OR EXISTS (SELECT 1 FROM {$wpdb->postmeta} f11pm WHERE f11pm.post_id = {$wpdb->posts}.ID AND f11pm.meta_key = '_f11_words' AND f11pm.meta_value LIKE %s))",
+			$like,
+			$like,
+			$like,
+			$like,
+			$like
+		);
+	}
+	$f11_search_parts = $or;
+	$out              = ' AND (' . implode( ' OR ', $or ) . ') ';
+	if ( ! is_user_logged_in() ) {
+		$out .= " AND ({$wpdb->posts}.post_password = '') ";
+	}
+	return $out;
+}
+add_filter( 'posts_search', 'f11_search_any_word', 20, 2 );
+
+/** Susunan carian ikut kaitan: bilangan kata yang padan, kemudian susunan asal WordPress (tajuk dahulu). */
+function f11_search_any_word_order( $orderby, $q ) {
+	global $f11_search_parts;
+	if ( is_admin() || ! $q->is_main_query() || ! $q->is_search() || empty( $f11_search_parts ) || count( $f11_search_parts ) < 2 ) {
+		return $orderby;
+	}
+	$score = array();
+	foreach ( $f11_search_parts as $part ) {
+		$score[] = "(CASE WHEN $part THEN 1 ELSE 0 END)";
+	}
+	return '(' . implode( ' + ', $score ) . ') DESC' . ( '' !== trim( (string) $orderby ) ? ', ' . $orderby : '' );
+}
+add_filter( 'posts_search_orderby', 'f11_search_any_word_order', 20, 2 );

@@ -65,7 +65,7 @@ function f11_header() {
 	<div class="f11-util" role="region" aria-label="Shipping information">
 		<div class="f11-con f11-util__in">
 			<span class="f11-util__d">Made to order and shipped to the US and most other countries. US orders are printed in the USA. US shipping from <?php echo esc_html( $first ); ?>, international from <?php echo esc_html( $first_i ); ?>.</span>
-			<span class="f11-util__m">Made to order. Ships to most countries.</span>
+			<span class="f11-util__m"><span class="f11-util__mx">Printed to order. </span>US orders are printed in the USA.</span>
 			<span class="f11-util__links"><?php echo f11_util_links(); // phpcs:ignore ?></span>
 		</div>
 	</div>

@@ -74,7 +74,7 @@ else :
 						}
 						?>
 						<div class="f11-tb__r"><?php echo f11_icon( 'pencil', 20 ); ?><div><div class="f11-tb__t">Need to change something?</div><div class="f11-tb__d">Write to <?php echo esc_html( $f11_mail ); ?> within 12 hours of ordering and we will change or cancel it. After that it may already be printing.</div></div></div>
-						<div class="f11-tb__r"><?php echo f11_icon( 'shield', 20 ); ?><div><div class="f11-tb__t">Free replacement if your poster arrives damaged</div><div class="f11-tb__d">Send us a photo within 30 days and we print it again.</div></div></div>
+						<div class="f11-tb__r"><?php echo f11_icon( 'shield', 20 ); ?><div><div class="f11-tb__t">30-day promise on every print</div><div class="f11-tb__d">Damaged, or not happy with it? Tell us within 30 days of delivery and we reprint it or refund it.</div></div></div>
 					</div>
 					<?php if ( $order->needs_shipping_address() && $order->get_formatted_shipping_address() ) : ?>
 					<div class="f11-ty__addr"><div class="f11-ty__k">Shipping to</div><address><?php echo wp_kses_post( $order->get_formatted_shipping_address() ); ?></address></div>

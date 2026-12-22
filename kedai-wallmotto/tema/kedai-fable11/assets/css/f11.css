@@ -45,6 +45,7 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-util__d,.f11-util__links{display:none}
 .f11-util a,.f11-util a:hover{color:var(--f11-ink);text-decoration:none}
 .f11-util a:hover{text-decoration:underline}
+@media (max-width:359.98px){.f11-util__mx{display:none}}
 .f11-head{background:#fff;color:var(--f11-ink);border-bottom:1px solid var(--f11-line);font-family:var(--f11-fb)}
 .f11-head a,.f11-head a:hover,.f11-foot a,.f11-foot a:hover{text-decoration:none}
 .f11-head__top.f11-con{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:4px 6px}

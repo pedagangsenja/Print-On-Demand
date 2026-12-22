@@ -225,7 +225,7 @@ function f11_accordion_items( $d = array() ) {
 		. sprintf( 'To the EU, the UK and Norway, shipping includes VAT: %1$s for the first print (%2$s for 24×36). ', f11_money( min( f11_ship_table( 'eu' )['unframed'] ) ), f11_money( max( f11_ship_table( 'eu' )['unframed'] ) ) )
 		. 'You see the exact shipping cost in your cart before you pay.';
 	$paper  = 'Printed to order on museum-grade matte poster paper with archival pigment inks by our print partner. US orders are printed in the USA. Colors can look slightly different on a screen and on paper.';
-	$repl   = 'Free replacement if your poster arrives damaged or misprinted: email us a photo within 30 days and we print it again. Each print is made to order, so we can’t take returns for a change of mind.';
+	$repl   = 'Every print has a 30-day promise. If your poster arrives damaged or misprinted, email us a photo and we print it again for free. Not happy with it for another reason? Tell us within 30 days of delivery and we reprint it once in another size or design, or refund the poster. You don’t need to send it back.'; // v0.11.24: janji 30 hari (keputusan pemilik 22 Dis 2026)
 	return apply_filters(
 		'f11_accordion_items',
 		array(
@@ -343,7 +343,7 @@ function f11_buybox( $product, $d ) {
 			echo f11_tb_row( 'download', 'Download right after payment', 'The link is on the confirmation page and in your email.', 'digital' );
 			echo f11_tb_row( 'mail', 'Trouble with a file?', 'Email us and we send the link again.', 'digital' );
 			echo f11_tb_row( 'truck', 'Printed to order', '', 'unframed framed', ' data-f11-shiprow hidden' );
-			echo f11_tb_row( 'shield', 'Free replacement if your poster arrives damaged', 'Send us a photo within 30 days and we print it again.', 'landing unframed framed' );
+			echo f11_tb_row( 'shield', '30-day promise on every print', 'Damaged, or not happy with it? We reprint it or refund it.', 'landing unframed framed' );
 			echo f11_tb_row( 'lock', 'Secure checkout', f11_pay_line(), 'landing digital unframed framed' );
 			// phpcs:enable
 			?>

@@ -13,8 +13,8 @@
 	var btn = q('[data-f11-submit]', form), btnT = q('[data-f11-submit-t]', form), msg = q('[data-f11-msg]', form), shipRow = q('[data-f11-shiprow]', form);
 	var sticky = q('[data-f11-sticky]'), stA = q('[data-f11-st-a]'), stB = q('[data-f11-st-b]'), stBtn = q('[data-f11-st-btn]');
 	var NOTES = {
-		digital: ['Instant download. Nothing is shipped.', 'You get 5 print-ready JPG files (8×10 to 24×36 in) and a printing guide. For personal use. Digital files can’t be refunded.'],
-		unframed: ['Poster only, frame not included.', 'Ships rolled in a tube.'],
+		digital: ['Instant download. Nothing is shipped.', 'You get print-ready JPG files at 300 DPI (8×10 to 24×36 in, plus A sizes) and a printing guide. Print at home or at any print shop, for your own home, office or classroom. Digital files can’t be refunded.'],
+		unframed: ['Poster only, frame not included.', 'Ships rolled in a tube. All five sizes fit standard US frames.'],
 		framed: ['Arrives framed and ready to hang.', 'Choose a black or white frame.']
 	};
 	var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -26,11 +26,12 @@
 		if (f === 'digital') { v = D.digital; } else if (f === 'unframed') { v = (D.unframed || {})[s]; } else if (f === 'framed') { v = ((D.framed || {})[c] || {})[s]; }
 		return { f: f, s: s, c: c, v: v || null };
 	}
-	function bdays(n) { var t = new Date(); while (n > 0) { t.setDate(t.getDate() + 1); if (t.getDay() !== 0 && t.getDay() !== 6) { n--; } } return t; }
+	/* v0.11.24: kira dari tarikh UTC, sama dengan f11_add_bdays() + gmdate() di pelayan, supaya produk, troli dan checkout papar tarikh yang sama (dahulu jam pelawat). */
+	function bdays(n) { var x = new Date(), t = new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate(), 12)); while (n > 0) { t.setUTCDate(t.getUTCDate() + 1); if (t.getUTCDay() !== 0 && t.getUTCDay() !== 6) { n--; } } return t; }
 	function eta(f) {
 		if (!D.eta || !D.eta[f]) { return ''; }
 		var a = bdays(+D.eta[f][0]), b = bdays(+D.eta[f][1]);
-		return 'Estimated delivery ' + MON[a.getMonth()] + ' ' + a.getDate() + '–' + (a.getMonth() === b.getMonth() ? '' : MON[b.getMonth()] + ' ') + b.getDate();
+		return 'Estimated delivery ' + MON[a.getUTCMonth()] + ' ' + a.getUTCDate() + '–' + (a.getUTCMonth() === b.getUTCMonth() ? '' : MON[b.getUTCMonth()] + ' ') + b.getUTCDate();
 	}
 	function minFrom() { return Math.min.apply(null, Object.keys(D.from).map(function (k) { return D.from[k]; })); }
 	function setPrice(p, s, animate) {
