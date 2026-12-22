@@ -316,7 +316,7 @@ function f11_buybox( $product, $d ) {
 		<?php endif; ?>
 
 		<div class="f11-fs" role="radiogroup" aria-labelledby="f11-l-size" data-f11-size hidden>
-			<div class="f11-lab f11-lab--row"><span id="f11-l-size">Size, in inches</span><a class="f11-link f11-link--sm" href="#f11-space">Size guide</a></div>
+			<div class="f11-lab f11-lab--row"><span id="f11-l-size">Size, in inches</span><?php $f11_szg = f11_attachment_by_file( $product->get_slug() . '-poster-sizes' ); // v0.11.28: "Size guide" buka gambar lima saiz (boleh zum); dahulu melompat ke "In your space" yang tiada carta lagi ?><?php if ( $f11_szg ) : ?><a class="f11-link f11-link--sm" href="<?php echo esc_url( wp_get_original_image_url( $f11_szg ) ); ?>" data-f11-zoom aria-label="Size guide: see all five sizes with this design">Size guide</a><?php else : ?><a class="f11-link f11-link--sm" href="<?php echo esc_url( home_url( '/size-guide/' ) ); ?>">Size guide</a><?php endif; ?></div>
 			<div class="f11-chips f11-chips--size">
 			<?php
 			foreach ( $sizes as $k => $z ) {
