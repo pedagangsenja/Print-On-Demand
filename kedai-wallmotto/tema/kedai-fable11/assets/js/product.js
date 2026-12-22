@@ -191,10 +191,11 @@
 	if (sticky && 'IntersectionObserver' in window) {
 		new IntersectionObserver(function (es) {
 			es.forEach(function (en) {
-				stPos = en.isIntersecting ? 'in' : (en.boundingClientRect.top < 0 ? 'above' : 'below');
+				/* v0.11.25: butang yang separuh terpotong di tepi skrin dikira tidak nampak, supaya bar beli naik (dahulu sebarang piksel = nampak). */
+				stPos = en.isIntersecting && en.intersectionRatio >= 0.95 ? 'in' : (en.boundingClientRect.top < 0 ? 'above' : 'below');
 				stShow();
 			});
-		}, { threshold: 0 }).observe(btn);
+		}, { threshold: [0, 0.95] }).observe(btn);
 	}
 
 	/* Galeri: leret (scroll-snap) atau tekan gambar kecil. */
