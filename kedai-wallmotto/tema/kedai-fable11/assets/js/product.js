@@ -89,7 +89,7 @@
 			var wi = f === 'unframed' && D.intl && D.intl.ship && D.intl.ship[st.s] != null ? ' Outside the US: ' + money(D.intl.ship[st.s]) + ', usually ' + D.intl.weeks + '.' + (D.eu && D.eu.ship && D.eu.ship[st.s] != null ? ' EU, UK and Norway: ' + money(D.eu.ship[st.s]) + ' with VAT.' : '') : '';
 			q('.f11-tb__d', shipRow).textContent = v && v.ship != null ? (f === 'unframed' ? 'US shipping ' + money(v.ship) + ', each extra print ' + money(D.extra) + '.' + wi : 'US shipping ' + money(v.ship) + ' for a framed print.') : '';
 		}
-		qa('.f11-sc [data-size]').forEach(function (e) { e.classList.toggle('is-on', print && e.getAttribute('data-size') === st.s); });
+		qa('.f11-sc [data-size], .f11-sg [data-size]').forEach(function (e) { e.classList.toggle('is-on', print && e.getAttribute('data-size') === st.s); });
 		var cap = q('[data-f11-sizecap]', form);
 		if (cap && print && sz.label) { cap.textContent = 'Shown: ' + sz.label + ' in (' + sz.cm + ' cm)'; }
 		if (sticky) {
@@ -263,6 +263,16 @@
 				dlg.showModal();
 			});
 		});
+	})();
+	/* v0.11.29: semua pautan "Size guide" di halaman produk buka dialog yang sama; isi ikut format dipilih (CSS data-f11-fmt). */
+	(function () {
+		var g = q('[data-f11-sgd]');
+		if (!g || !g.showModal) { return; }
+		qa('[data-f11-sg]').forEach(function (a) {
+			a.addEventListener('click', function (e) { e.preventDefault(); g.showModal(); q('.f11-sg__s', g).scrollTop = 0; });
+		});
+		q('[data-f11-sgx]', g).addEventListener('click', function () { g.close(); });
+		g.addEventListener('click', function (e) { if (e.target === g) { g.close(); } });
 	})();
 	render(false);
 

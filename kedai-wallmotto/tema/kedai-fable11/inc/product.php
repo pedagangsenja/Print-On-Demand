@@ -95,9 +95,51 @@ function f11_card_media( $p, $sizes ) {
 	return $out;
 }
 
+/**
+ * Size guide dalam dialog (v0.11.29, keputusan pemilik 23 Dis 2026): belum pilih = poster + digital, sudah pilih = format itu sahaja
+ * (CSS ikut data-f11-fmt pada .f11-pdp). Tanpa JS pautan membuka halaman /size-guide/.
+ */
+function f11_size_guide_dialog( $product, $d ) {
+	$out = '<dialog class="f11-sg" data-f11-sgd aria-labelledby="f11-sg-t"><div class="f11-sg__h"><h2 id="f11-sg-t">Size guide</h2><button type="button" class="f11-sg__x" data-f11-sgx>Close</button></div><div class="f11-sg__s">';
+	if ( ! empty( $d['unframed'] ) && ! empty( $d['digital'] ) ) {
+		$out .= '<p class="f11-sg__both">You can buy this design as a <strong>printed poster</strong> or a <strong>digital file</strong>. Sizes for both are below.</p>';
+	}
+	if ( ! empty( $d['unframed'] ) ) {
+		$img  = f11_attachment_by_file( $product->get_slug() . '-poster-sizes' );
+		$out .= '<section class="f11-sg__p"><h3>Printed poster, ' . count( $d['unframed'] ) . ' sizes</h3><p>We print the size you choose. The frame is not included.</p>';
+		$out .= $img ? wp_get_attachment_image( $img, 'full', false, array( 'class' => 'f11-sg__img', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(min-width: 600px) 560px, 100vw' ) ) : '';
+		$out .= '<table><thead><tr><th scope="col">Inches</th><th scope="col">Centimeters</th><th scope="col">Price</th></tr></thead><tbody>';
+		foreach ( f11_sizes() as $k => $z ) {
+			if ( isset( $d['unframed'][ $k ] ) ) {
+				$out .= '<tr data-size="' . esc_attr( $k ) . '"><th scope="row">' . esc_html( $z['label'] ) . '</th><td>' . esc_html( f11_size_cm( $z ) ) . '</td><td>' . esc_html( f11_money( $d['unframed'][ $k ]['price'] ) ) . '</td></tr>';
+			}
+		}
+		$out .= '</tbody></table></section>';
+	}
+	if ( ! empty( $d['digital'] ) ) {
+		// 26 saiz = 7 nisbah fail; mesti sama dengan pakej digital sebenar.
+		$rows = array(
+			'2:3'         => '4×6, 8×12, 12×18, 16×24, 20×30, 24×36',
+			'3:4'         => '6×8, 9×12, 12×16, 18×24',
+			'4:5'         => '4×5, 8×10, 16×20, 24×30',
+			'5:7'         => '5×7, 10×14, 20×28, 50×70 cm',
+			'11:14'       => '11×14, 22×28',
+			'US Letter'   => '8.5×11',
+			'A sizes'     => 'A5, A4, A3, A2, A1',
+		);
+		$out .= '<section class="f11-sg__d"><h3>Digital file, 26 sizes</h3><p>All sizes are included for ' . esc_html( f11_money( $d['digital']['price'] ) ) . '. Pick the file that matches your frame and print it yourself.</p>';
+		$out .= '<table><thead><tr><th scope="col">File</th><th scope="col">Prints these sizes (inches)</th></tr></thead><tbody>';
+		foreach ( $rows as $k => $t ) {
+			$out .= '<tr><th scope="row">' . esc_html( $k ) . '</th><td>' . esc_html( $t ) . '</td></tr>';
+		}
+		$out .= '</tbody></table></section>';
+	}
+	return $out . '</div></dialog>';
+}
+
 /** Nota ilustrasi bawah galeri (peraturan 11 Dis). v0.11.12: ayat ikut format; mod Digital tidak sebut bingkai/warna cetak. */
 function f11_photo_note() {
-	$sg = ' See exact sizes in the <a class="f11-link" href="' . esc_url( home_url( '/size-guide/' ) ) . '">size guide</a>.';
+	$sg = ' See exact sizes in the <a class="f11-link" data-f11-sg href="' . esc_url( home_url( '/size-guide/' ) ) . '">size guide</a>.';
 	return '<span class="f11-note--pr">Photos are for illustration. The frame is not included and print colors can vary slightly.' . $sg . '</span>'
 		. '<span class="f11-note--dg">Photos are for illustration. You get the files only: no print, paper or frame.' . $sg . '</span>';
 }
@@ -316,7 +358,7 @@ function f11_buybox( $product, $d ) {
 		<?php endif; ?>
 
 		<div class="f11-fs" role="radiogroup" aria-labelledby="f11-l-size" data-f11-size hidden>
-			<div class="f11-lab f11-lab--row"><span id="f11-l-size">Size, in inches</span><?php $f11_szg = f11_attachment_by_file( $product->get_slug() . '-poster-sizes' ); // v0.11.28: "Size guide" buka gambar lima saiz (boleh zum); dahulu melompat ke "In your space" yang tiada carta lagi ?><?php if ( $f11_szg ) : ?><a class="f11-link f11-link--sm" href="<?php echo esc_url( wp_get_original_image_url( $f11_szg ) ); ?>" data-f11-zoom aria-label="Size guide: see all five sizes with this design">Size guide</a><?php else : ?><a class="f11-link f11-link--sm" href="<?php echo esc_url( home_url( '/size-guide/' ) ); ?>">Size guide</a><?php endif; ?></div>
+			<div class="f11-lab f11-lab--row"><span id="f11-l-size">Size, in inches</span><a class="f11-link f11-link--sm" data-f11-sg href="<?php echo esc_url( home_url( '/size-guide/' ) ); ?>">Size guide</a></div>
 			<div class="f11-chips f11-chips--size">
 			<?php
 			foreach ( $sizes as $k => $z ) {
