@@ -1189,6 +1189,6 @@ Setiap ubahan aturan (3.4–3.10) direkod di sini, dan juga dalam `designs/lette
 ### K65 skrip swash (IMG_5778a, 23 Dis 2026)
 - **Kamus v1.7:** EKR (ekor swash huruf pertama dan akhir kata besar) dan HSK (huruf pertama baris atas = skrip tinggi yang turun ke baris bawah; laluan anggaran). Kuasa dua frasa itu, 9 imej: ekor swash muncul pada semua imej; HSK 0 / 9. Pengguna meluluskan pembinaan frasa ini (kad decode, 23 Dis 2026).
 - **Laluan jana GPU:** `gen_space.py` (MOSS, FLUX 3 Klein melalui Space Hugging Face; `GEN_DEVICE=space`), prompt, seed dan kanvas sama. Kuota percuma habis selepas 9 imej.
-- **QC mata:** 6 / 9 lulus (klein3 3 / 3, MOSS 3 / 6). MOSS seed 123 menulis perkataan arahan ("SMALL CAPILS") dalam gambar pada kedua-dua ayat.
+- **QC mata:** 5 / 9 lulus (klein3 3 / 3, MOSS 2 / 6). MOSS seed 123 menulis perkataan arahan ("SMALL CAPILS") dalam gambar pada kedua-dua ayat.
 - **Jurang dengan rujukan:** S skrip bersambung caps, condong huruf (rujukan lebih condong), swash bersilang bawah. Cadangan jana seterusnya: condong_huruf_utama -> "strongly slanted to the right" (SK10).
 - **Sudut blok:** SK09 = 24.2 darjah "tidak pasti", SK05 = 9.6 darjah; SK01 tidak memutar. Poster akhir dipusing 8 darjah selepas QC.
