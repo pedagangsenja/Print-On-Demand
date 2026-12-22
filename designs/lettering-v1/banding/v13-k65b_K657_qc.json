@@ -1,0 +1,92 @@
+{
+ "versi": "enjin v1.5",
+ "batch": "v13-k65b",
+ "kod": "K657",
+ "ayat": "Rise Gently Shine Brightly",
+ "rujukan": "IMG_5778a",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "klein3",
+   "imej": "K657_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "gently",
+    "brightly"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "1 / 3",
+   "ciri_semua": "4 / 7",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "condong",
+     "sangat condong"
+    ],
+    [
+     "condong_blok",
+     "mendatar",
+     "naik jelas ke kanan"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "condong",
+    "ke": "sangat condong",
+    "frasa_sasaran": "strongly slanted to the right"
+   },
+   "skor_maklumat": 69.7
+  },
+  {
+   "model": "klein3",
+   "imej": "K657_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "brightly"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "1 / 4",
+   "ciri_semua": "4 / 8",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "condong",
+     "sangat condong"
+    ],
+    [
+     "condong_blok",
+     "naik sedikit ke kanan",
+     "naik jelas ke kanan"
+    ],
+    [
+     "jenis_condong",
+     "ricih (skew)",
+     "tidak pasti (semua huruf condong)"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "condong",
+    "ke": "sangat condong",
+    "frasa_sasaran": "strongly slanted to the right"
+   },
+   "skor_maklumat": 81.8
+  }
+ ]
+}

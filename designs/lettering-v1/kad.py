@@ -181,6 +181,14 @@ AYAT = {
               baris=[("Stay", "penyambung"), ("Hungry", "utama"), ("Stay", "penyambung"), ("Foolish", "utama")]),
     "4": dict(nama="pendek", laluan=1, ayat="Dream Boldly Live Fully",
               baris=[("Dream", "penyambung"), ("Boldly", "utama"), ("Live", "penyambung"), ("Fully", "utama")]),
+    # 23 Dis 2026 (pusingan 2 K65, pengguna: "2.ya"): tiga ayat sendiri, bentuk sama (kecil / besar / kecil / besar), kata besar
+    # berakhir "y" untuk ekor swash. Saringan 2a: carian web frasa tepat, tiada padanan (bukan carian pangkalan data USPTO).
+    "5": dict(nama="pendek", laluan=1, ayat="Begin Bravely Finish Proudly",
+              baris=[("Begin", "penyambung"), ("Bravely", "utama"), ("Finish", "penyambung"), ("Proudly", "utama")]),
+    "6": dict(nama="pendek", laluan=1, ayat="Work Quietly Grow Boldly",
+              baris=[("Work", "penyambung"), ("Quietly", "utama"), ("Grow", "penyambung"), ("Boldly", "utama")]),
+    "7": dict(nama="pendek", laluan=1, ayat="Rise Gently Shine Brightly",
+              baris=[("Rise", "penyambung"), ("Gently", "utama"), ("Shine", "penyambung"), ("Brightly", "utama")]),
     # 30 Nov 2026: ujian Enjin v1.3 pada IMG_5884 (kad K59; dalam sesi focused-hamilton = kad K57, ayat 's'; dinomborkan
     # semula 1 Dis 2026 bila cawangan digabung, kerana K57 = IMG_5875). Ayat dipilih Claude atas arahan pengguna. 4 perkataan,
     # 0 perkataan 7+ huruf, tiada ulangan. Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (bukti lemah).

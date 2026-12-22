@@ -1,7 +1,7 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
  "tarikh": "2026-12-22",
- "imej": 1074,
+ "imej": 1080,
  "suka": 0,
  "tolak": 14,
  "model": {
@@ -588,12 +588,12 @@
      "design": 34
     },
     "r2": {
-     "imej": 65,
-     "lulus": 60,
+     "imej": 71,
+     "lulus": 65,
      "pct": 92,
      "suka": 0,
      "tolak": 0,
-     "design": 21
+     "design": 24
     },
     "r3": {
      "imej": 3,
@@ -605,27 +605,27 @@
     }
    },
    "semasa": {
-    "imej": 65,
-    "lulus": 60,
+    "imej": 71,
+    "lulus": 65,
     "pct": 92,
     "suka": 0,
     "tolak": 0,
-    "design": 21
+    "design": 24
    },
    "semua": {
-    "imej": 191,
-    "lulus": 170,
+    "imej": 197,
+    "lulus": 175,
     "pct": 89,
     "suka": 0,
     "tolak": 0,
-    "design": 57
+    "design": 60
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 62,
-     "gagal": 2,
+     "imej": 68,
+     "gagal": 3,
      "design": [
       "K55d",
       "K55r",
@@ -641,6 +641,9 @@
       "K641",
       "K653",
       "K654",
+      "K655",
+      "K656",
+      "K657",
       "charming-pascal:K58x",
       "dazzling-ritchie:K58o",
       "ecstatic-mayer:K57s",

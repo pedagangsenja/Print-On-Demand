@@ -1,0 +1,31 @@
+{
+ "nota": "Enjin v1.5, K65 pusingan 2, FLUX 3 Klein CPU 768x1152, 23 Dis 2026, tiga ayat sendiri. Semakan mata Claude. S skrip bersambung caps (HSK) tidak muncul 0/6.",
+ "v13-k65b": {
+  "klein3": {
+   "K655_s42": [
+    true,
+    "Ejaan betul; swash y bersambung ke garis bawah"
+   ],
+   "K655_s7": [
+    true,
+    "Ejaan betul; ekor y pada Bravely masuk ke atas FINISH, paling hampir gaya rujukan"
+   ],
+   "K656_s42": [
+    true,
+    "Ejaan betul; W pada GROW rapat dengan ekor y, dianjak dalam kemasan poster"
+   ],
+   "K656_s7": [
+    true,
+    "Ejaan betul; ekor y masuk antara baris, garis bawah naik ke kanan"
+   ],
+   "K657_s42": [
+    false,
+    "Bentuk: ekor y pada Gently bertaut dengan E pada SHINE"
+   ],
+   "K657_s7": [
+    true,
+    "Ejaan betul; R pada RISE rapat dengan G, dianjak dalam kemasan poster"
+   ]
+  }
+ }
+}
