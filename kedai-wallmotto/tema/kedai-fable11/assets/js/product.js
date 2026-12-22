@@ -13,7 +13,7 @@
 	var btn = q('[data-f11-submit]', form), btnT = q('[data-f11-submit-t]', form), msg = q('[data-f11-msg]', form), shipRow = q('[data-f11-shiprow]', form);
 	var sticky = q('[data-f11-sticky]'), stA = q('[data-f11-st-a]'), stB = q('[data-f11-st-b]'), stBtn = q('[data-f11-st-btn]');
 	var NOTES = {
-		digital: ['Instant download. Nothing is shipped.', 'You get print-ready JPG files at 300 DPI (8×10 to 24×36 in, plus A sizes) and a printing guide. Print at home or at any print shop, for your own home, office or classroom. Digital files can’t be refunded.'],
+		digital: ['Instant download. Nothing is shipped.', 'You get 14 print-ready JPG files at 300 DPI, in light and dark, for 26 print sizes from 4×5 to 24×36 in, plus a printing guide. Print at home or at any print shop, for your own home, office or classroom. Digital files can’t be refunded.'],
 		unframed: ['Poster only, frame not included.', 'Ships rolled in a tube. All five sizes fit standard US frames.'],
 		framed: ['Arrives framed and ready to hang.', 'Choose a black or white frame.']
 	};
@@ -65,7 +65,7 @@
 		} else { noteEl.hidden = true; }
 		var p, s;
 		if (!f) { p = 'From ' + money(minFrom()); s = 'Choose a format below'; }
-		else if (f === 'digital' && v) { p = money(v.price); s = 'Digital download, 5 files'; }
+		else if (f === 'digital' && v) { p = money(v.price); s = '26 sizes, 2 colors'; }
 		else if (v) { p = money(v.price); s = (f === 'unframed' ? 'Unframed print, ' : 'Framed print, ') + sz.label + ' in' + (f === 'framed' ? ', ' + st.c + ' frame' : ''); }
 		else { p = 'From ' + money(D.from[f]); s = 'Choose a size'; }
 		setPrice(p, s, animate);

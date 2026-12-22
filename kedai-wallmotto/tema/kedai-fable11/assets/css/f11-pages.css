@@ -125,6 +125,11 @@
 .f11-dl__list{margin:0 0 14px;padding:0;list-style:none;border-top:1px solid var(--f11-line)}
 .f11-dl__list li{margin:0;padding:0}
 .f11 a.f11-dl__f,.f11 a.f11-dl__f:hover{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:54px;padding:8px 0;border-bottom:1px solid var(--f11-line);font-size:15px;line-height:1.35;color:var(--f11-ink)}
+.f11-dl__list .f11-dl__r{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:7px 0;border-bottom:1px solid var(--f11-line);font-size:15px;line-height:1.35}
+.f11-dl__c{display:flex;flex:0 0 auto;gap:8px}
+.f11 a.f11-dl__b,.f11 a.f11-dl__b:hover{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:78px;height:44px;padding:0 10px;border:1px solid var(--f11-field);border-radius:var(--f11-r);font-size:15px;font-weight:600;color:var(--f11-ink);text-decoration:none}
+.f11 a.f11-dl__b:hover{background:var(--f11-band)}
+.f11 .f11-dl__g{margin-top:12px;font-size:14px;color:var(--f11-sub)}
 .f11-dl__a{display:inline-flex;gap:6px;align-items:center;font-weight:600;white-space:nowrap}
 .f11-dl__a span{text-decoration:underline;text-underline-offset:3px}
 .f11 a.f11-dl__f:hover{background:var(--f11-band)}

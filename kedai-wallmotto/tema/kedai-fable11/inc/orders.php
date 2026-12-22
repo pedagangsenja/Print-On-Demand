@@ -49,12 +49,12 @@ function f11_eta_weeks_text( $kind = 'intl' ) {
 	return max( 1, (int) floor( $eta[ $kind ][0] / 5 ) ) . ' to ' . (int) ceil( $eta[ $kind ][1] / 5 ) . ' weeks';
 }
 
-/** Label variasi untuk pembeli: "Digital download, 5 files" atau "Unframed print, 11×14 in". */
+/** Label variasi untuk pembeli: "Digital download, 26 sizes, 2 colors" atau "Unframed print, 11×14 in". */
 function f11_item_variant( $item ) {
 	$f = (string) $item->get_meta( 'pa_format' );
 	$s = (string) $item->get_meta( 'pa_size' );
 	if ( 'digital-download' === $f ) {
-		return 'Digital download, 5 files';
+		return 'Digital download, 26 sizes, 2 colors';
 	}
 	$ft = $f ? get_term_by( 'slug', $f, 'pa_format' ) : null;
 	$st = $s ? get_term_by( 'slug', $s, 'pa_size' ) : null;
@@ -100,15 +100,30 @@ function f11_order_downloads( $order ) {
 		if ( ! $files ) {
 			continue;
 		}
-		$row = array( 'title' => f11_item_title( $item ), 'thumb' => f11_item_thumb( $item, 48 ), 'files' => array(), 'zip' => '' );
+		$row = array( 'title' => f11_item_title( $item ), 'thumb' => f11_item_thumb( $item, 48 ), 'files' => array(), 'zip' => '', 'guide' => '' );
 		foreach ( $files as $f ) {
 			if ( preg_match( '/\.zip(\?|$)/i', (string) $f['file'] ) ) {
 				$row['zip'] = $f['download_url'];
+			} elseif ( preg_match( '/\.pdf(\?|$)/i', (string) $f['file'] ) ) {
+				$row['guide'] = $f['download_url'];
 			} else {
 				$row['files'][] = array( 'name' => $f['name'], 'url' => $f['download_url'] );
 			}
 		}
 		$out[] = $row;
+	}
+	return $out;
+}
+
+/** Kumpulkan "Light, 8×10 ..." + "Dark, 8×10 ..." menjadi satu baris: array( label => array( 'Light' => url, 'Dark' => url ) ). Kosong jika nama bukan corak itu. */
+function f11_download_pairs( $files ) {
+	$out = array();
+	foreach ( $files as $f ) {
+		if ( ! preg_match( '/^(Light|Dark), (.+)$/u', $f['name'], $m ) ) {
+			return array();
+		}
+		$label = preg_replace( '/ (in|cm)\b(?! )/u', "\u{00a0}$1", str_replace( ' in and ', "\u{00a0}in and ", $m[2] ) );
+		$out[ $label ][ $m[1] ] = $f['url'];
 	}
 	return $out;
 }
@@ -122,12 +137,23 @@ function f11_downloads_html( $order ) {
 	$out = '';
 	foreach ( f11_order_downloads( $order ) as $d ) {
 		$out .= '<div class="f11-dl"><div class="f11-dl__p">' . $d['thumb'] . '<div><div class="f11-dl__t">' . esc_html( $d['title'] ) . '</div><div class="f11-dl__s">' . count( $d['files'] ) . ' JPG files, 300 DPI</div></div></div><ul class="f11-dl__list">';
-		foreach ( $d['files'] as $f ) {
+		$pairs = f11_download_pairs( $d['files'] );
+		foreach ( $pairs as $label => $urls ) {
+			$out .= '<li class="f11-dl__r"><span class="f11-dl__n">' . esc_html( $label ) . '</span><span class="f11-dl__c">';
+			foreach ( $urls as $col => $url ) {
+				$out .= '<a class="f11-dl__b" href="' . esc_url( $url ) . '" aria-label="' . esc_attr( 'Download ' . strtolower( $col ) . ' file, ' . $label ) . '">' . f11_icon( 'download', 16, '1.8' ) . esc_html( $col ) . '</a>';
+			}
+			$out .= '</span></li>';
+		}
+		foreach ( $pairs ? array() : $d['files'] as $f ) {
 			$out .= '<li><a class="f11-dl__f" href="' . esc_url( $f['url'] ) . '"><span class="f11-dl__n">' . esc_html( $f['name'] ) . '</span><span class="f11-dl__a">' . f11_icon( 'download', 18, '1.8' ) . '<span>Download</span></span></a></li>';
 		}
 		$out .= '</ul>';
 		if ( $d['zip'] ) {
 			$out .= '<a class="f11-btn f11-btn--ghost f11-btn--full f11-dl__zip" href="' . esc_url( $d['zip'] ) . '">Download all ' . count( $d['files'] ) . ' files (ZIP)</a>';
+		}
+		if ( $d['guide'] ) {
+			$out .= '<p class="f11-dl__g"><a class="f11-link" href="' . esc_url( $d['guide'] ) . '">Printing guide (PDF)</a> shows which file fits your frame.</p>';
 		}
 		$out .= '</div>';
 	}

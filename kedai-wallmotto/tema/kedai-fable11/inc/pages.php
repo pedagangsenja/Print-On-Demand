@@ -92,22 +92,24 @@ function f11_sc_size_table() {
 	return $out . '</tbody></table>';
 }
 
-/** Lima fail dalam pek digital (sama dengan hasil enjin design: 300 DPI, sRGB). */
+/** Tujuh bentuk dalam pek digital, setiap satu cerah + gelap (300 DPI, sRGB). 26 saiz: 6 + 4 + 4 + 4 + 2 + 1 + 5. */
 function f11_digital_files() {
 	return apply_filters(
 		'f11_digital_files',
 		array(
 			array( '2:3 ratio', '7200 × 10800 px', '4×6, 8×12, 12×18, 16×24, 20×30 and 24×36 in' ),
 			array( '3:4 ratio', '5400 × 7200 px', '6×8, 9×12, 12×16 and 18×24 in' ),
-			array( '4:5 ratio', '4800 × 6000 px', '4×5, 8×10 and 16×20 in' ),
-			array( '11×14 in', '3300 × 4200 px', '11×14 in' ),
+			array( '4:5 ratio', '7200 × 9000 px', '4×5, 8×10, 16×20 and 24×30 in' ),
+			array( '5:7 ratio', '6000 × 8400 px', '5×7, 10×14 and 20×28 in, and 50×70 cm (19¾×27½ in)' ),
+			array( '11:14 ratio', '6600 × 8400 px', '11×14 and 22×28 in' ),
+			array( 'US Letter', '2550 × 3300 px', '8.5×11 in' ),
 			array( 'A sizes', '7016 × 9933 px', 'A5, A4, A3, A2 and A1' ),
 		)
 	);
 }
 
 function f11_sc_file_table() {
-	$out = '<table class="f11-table"><caption class="f11-sr">The five files in every digital download</caption><thead><tr><th scope="col">File</th><th scope="col">Prints at</th><th scope="col">Pixels</th></tr></thead><tbody>';
+	$out = '<table class="f11-table"><caption class="f11-sr">The seven shapes in every digital download</caption><thead><tr><th scope="col">File</th><th scope="col">Prints at</th><th scope="col">Pixels</th></tr></thead><tbody>';
 	foreach ( f11_digital_files() as $f ) {
 		$out .= '<tr><th scope="row">' . esc_html( $f[0] ) . '</th><td>' . esc_html( $f[2] ) . '</td><td>' . esc_html( $f[1] ) . '</td></tr>';
 	}

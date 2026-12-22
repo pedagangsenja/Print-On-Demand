@@ -222,6 +222,12 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-buy__msg:empty{display:none}
 .f11-buy__msg.is-err{color:var(--f11-err)}
 .f11-buy__pin,.f11-buy__pin:hover,.f11-buy__pin:focus{height:48px;margin-top:10px;font-size:16px}
+.f11-two{display:flex;align-items:center;gap:10px;margin-top:14px}
+.f11-two[hidden]{display:none}
+.f11-two__f{flex:0 0 72px;margin:0;text-align:center;font-size:13px;line-height:1.3;color:var(--f11-sub)}
+.f11-two__f img{display:block;width:72px;height:90px;margin-bottom:5px;border:1px solid var(--f11-line)}
+.f11 .f11-two__p{flex:1;min-width:0;padding-left:4px;font-size:14px;line-height:1.45;color:var(--f11-sub)}
+.f11-two__p strong{display:block;font-weight:600;color:var(--f11-ink)}
 .f11-tb{margin-top:16px;border:1px solid var(--f11-line);border-radius:var(--f11-r)}
 .f11-tb__r{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;font-size:14px;line-height:1.4}
 .f11-tb__r[hidden]{display:none}

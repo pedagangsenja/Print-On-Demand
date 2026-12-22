@@ -188,7 +188,7 @@ function f11_whatyouget( $mini = false ) {
 		return '<svg viewBox="0 0 44 44" width="30" height="30" fill="none" stroke="' . $ink . '" stroke-width="1.6" aria-hidden="true"><rect x="13" y="5" width="18" height="23" fill="#fff"/><rect x="6" y="32" width="32" height="8" rx="4" fill="#F3F4F1"/></svg>';
 	}
 	$f  = 'font-family="Instrument Sans,Helvetica Neue,Arial,sans-serif"';
-	$o  = '<svg viewBox="0 0 360 290" role="img" aria-labelledby="f11-wyg-t f11-wyg-d" ' . $f . '><title id="f11-wyg-t">What you get</title><desc id="f11-wyg-d">Unframed print: one poster, rolled in a protective tube, with no frame. Digital download: five JPG files that you print yourself.</desc>';
+	$o  = '<svg viewBox="0 0 360 290" role="img" aria-labelledby="f11-wyg-t f11-wyg-d" ' . $f . '><title id="f11-wyg-t">What you get</title><desc id="f11-wyg-d">Unframed print: one poster, rolled in a protective tube, with no frame. Digital download: 14 JPG files, in light and dark, that you print yourself.</desc>';
 	$o .= '<text x="180" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="' . $ink . '">What you get</text>';
 	// Kiri: helaian poster + tiub.
 	$o .= '<g stroke="' . $ink . '" stroke-width="1.5" stroke-linejoin="round"><rect x="50" y="44" width="80" height="106" fill="#fff"/><rect x="24" y="166" width="132" height="26" rx="13" fill="#F3F4F1"/><ellipse cx="143" cy="179" rx="6" ry="13" fill="#fff"/></g>';
@@ -196,14 +196,14 @@ function f11_whatyouget( $mini = false ) {
 	$o .= '<text x="90" y="222" text-anchor="middle" font-size="14" font-weight="600" fill="' . $ink . '">Unframed print</text>';
 	$o .= '<text text-anchor="middle" font-size="12.5" fill="#57605B"><tspan x="90" y="242">One poster, rolled in a</tspan><tspan x="90" y="259">protective tube. No frame.</tspan></text>';
 	$o .= '<line x1="180" y1="44" x2="180" y2="264" stroke="#DDE0DB" stroke-width="1"/>';
-	// Kanan: lima fail JPG bertindih.
+	// Kanan: fail JPG bertindih.
 	$o .= '<g stroke="' . $ink . '" stroke-width="1.5" stroke-linejoin="round" fill="#fff">';
 	for ( $i = 0; $i < 5; $i++ ) {
 		$o .= '<rect x="' . ( 216 + 9 * $i ) . '" y="' . ( 44 + 9 * $i ) . '" width="72" height="90"/>';
 	}
 	$o .= '</g><text x="288" y="135" text-anchor="middle" font-size="15" font-weight="600" fill="' . $ink . '">JPG</text>';
 	$o .= '<text x="270" y="222" text-anchor="middle" font-size="14" font-weight="600" fill="' . $ink . '">Digital download</text>';
-	$o .= '<text text-anchor="middle" font-size="12.5" fill="#57605B"><tspan x="270" y="242">Five JPG files that</tspan><tspan x="270" y="259">you print yourself.</tspan></text>';
+	$o .= '<text text-anchor="middle" font-size="12.5" fill="#57605B"><tspan x="270" y="242">JPG files in 26 sizes.</tspan><tspan x="270" y="259">You print them yourself.</tspan></text>';
 	return $o . '</svg>';
 }
 
@@ -230,18 +230,18 @@ function f11_accordion_items( $d = array() ) {
 		'f11_accordion_items',
 		array(
 			// Belum pilih format: terangkan kedua-dua pilihan.
-			array( 'What you get', 'Choose a format above. Digital download: 5 print-ready JPG files that you print yourself. Unframed print: one matte poster, printed to order and shipped rolled in a protective tube.', 'landing' ),
+			array( 'What you get', 'Choose a format above. Digital download: 14 print-ready JPG files that you print yourself, for 26 sizes in light and dark. Unframed print: one matte poster, printed to order and shipped rolled in a protective tube.', 'landing' ),
 			array( 'Paper and print', $paper, 'landing' ),
 			array( 'Shipping and delivery', 'Digital downloads are ready right after payment and nothing is shipped. Prints ship to the US and most other countries. ' . $ship, 'landing' ),
 			array( 'Returns and replacements', $repl . ' Digital files can’t be refunded.', 'landing' ),
-			array( 'How to print a digital download', 'You get 5 print-ready JPG files that cover every size from 8×10 to 24×36 in, plus A sizes, and a short printing guide. Print at home, at a local print shop or with an online print service. For personal use.', 'landing' ),
+			array( 'How to print a digital download', 'You get 14 print-ready JPG files for 26 sizes from 4×5 to 24×36 in, in light and dark, and a printing guide that shows which file fits your frame. Print at home, at a local print shop or with an online print service. For personal use.', 'landing' ),
 			// Cetakan.
 			array( 'What you get', 'One matte poster in the size you choose, printed to order and shipped rolled in a protective tube.' . ( $framed ? ' The frame is included only with Framed print.' : '' ), $print ),
 			array( 'Paper and print', $paper, $print ),
 			array( 'Shipping and delivery', 'We ship to the US and most other countries. ' . $ship, $print ),
 			array( 'Returns and replacements', $repl, $print ),
 			// Muat turun digital: tiada apa-apa dihantar.
-			array( 'What you get', '5 print-ready JPG files at 300 DPI and a short printing guide. The files cover 2:3 ratio (up to 24×36 in), 3:4 ratio (up to 18×24 in), 4:5 ratio (8×10 and 16×20 in), 11×14 in and A sizes (up to A1). Nothing is shipped: no paper, print or frame is included.', 'digital' ),
+			array( 'What you get', '14 print-ready JPG files at 300 DPI: seven shapes, each in a light and a dark version. Together they print 26 sizes from 4×5 to 24×36 in, including 5×7, 8×10, 8.5×11, 11×14, 16×20, 18×24, 50×70 cm and A5 to A1. You also get a two-page PDF guide that shows which file fits your frame. Nothing is shipped: no paper, print or frame is included.', 'digital' ),
 			array( 'How to print your files', 'Pick the file that matches your frame size. Print at home, at a local print shop or with an online print service, on matte or heavyweight paper. Colors can look slightly different on a screen and on paper.', 'digital' ),
 			array( 'Download and delivery', 'Instant download. Your link is on the confirmation page and in your email right after payment. Nothing is shipped, so there is no shipping cost.', 'digital' ),
 			array( 'Refunds and file help', 'Digital files can’t be refunded. If a file is damaged or won’t open, email us and we fix it or send it again.', 'digital' ),
@@ -249,6 +249,19 @@ function f11_accordion_items( $d = array() ) {
 		),
 		$d
 	);
+}
+
+/** Dua warna dalam pek digital (keputusan pemilik 22 Dis 2026): gambar kecil versi cerah + gelap, hanya bila Digital dipilih. */
+function f11_two_colors( $product ) {
+	$out = '';
+	foreach ( array( 'light' => 'Light', 'dark' => 'Dark' ) as $k => $t ) {
+		$id = f11_attachment_by_file( $product->get_slug() . '-digital-' . $k );
+		if ( ! $id ) {
+			return '';
+		}
+		$out .= '<figure class="f11-two__f">' . wp_get_attachment_image( $id, 'full', false, array( 'loading' => 'lazy', 'alt' => $product->get_name() . ', ' . strtolower( $t ) . ' version' ) ) . '<figcaption>' . $t . '</figcaption></figure>';
+	}
+	return '<div class="f11-two" data-f11-show="digital" hidden>' . $out . '<p class="f11-two__p"><strong>Both versions included.</strong> Light uses less ink on a home printer. Dark looks best from a print shop.</p></div>';
 }
 
 /** Kotak beli: tajuk, harga, cip format, saiz, warna bingkai, butang, kotak jaminan. */
@@ -333,6 +346,7 @@ function f11_buybox( $product, $d ) {
 			<button type="submit" class="f11-btn f11-btn--buy f11-btn--full is-wait" data-f11-submit aria-describedby="f11-buy-msg"><span data-f11-submit-t>Choose a format</span></button>
 			<p class="f11-buy__msg" id="f11-buy-msg" role="status" aria-live="polite" data-f11-msg></p>
 		</div>
+		<?php echo f11_two_colors( $product ); // phpcs:ignore ?>
 		<a class="f11-btn f11-btn--ghost f11-btn--full f11-buy__pin" href="<?php echo esc_url( f11_pin_url( $product ) ); ?>" target="_blank" rel="noopener"><?php echo f11_icon( 'save', 18, '1.8' ); // phpcs:ignore ?>Save to Pinterest</a>
 
 		<div class="f11-tb">

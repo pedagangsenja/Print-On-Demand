@@ -177,11 +177,22 @@ function f11_mail_downloads( $order ) {
 	foreach ( $dls as $d ) {
 		$out .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;border:1px solid ' . $c['line'] . ';border-radius:6px;border-collapse:separate;">';
 		$out .= '<tr><td colspan="2" style="padding:14px 16px 10px;font-family:' . $ff . ';font-size:16px;font-weight:600;color:' . $c['ink'] . ';">' . esc_html( $d['title'] ) . '<br><span style="font-size:13.5px;font-weight:400;color:' . $c['sub'] . ';">' . count( $d['files'] ) . ' JPG files, 300 DPI</span></td></tr>';
-		foreach ( $d['files'] as $f ) {
+		$pairs = f11_download_pairs( $d['files'] );
+		foreach ( $pairs as $label => $urls ) {
+			$l = array();
+			foreach ( $urls as $col => $url ) {
+				$l[] = '<a href="' . esc_url( $url ) . '" style="font-weight:600;color:' . $c['ink'] . ';text-decoration:underline;">' . esc_html( $col ) . '</a>';
+			}
+			$out .= '<tr><td style="padding:11px 8px 11px 16px;border-top:1px solid ' . $c['line'] . ';font-family:' . $ff . ';font-size:15px;line-height:1.35;color:' . $c['ink'] . ';">' . esc_html( $label ) . '</td><td align="right" style="padding:11px 16px 11px 8px;border-top:1px solid ' . $c['line'] . ';font-family:' . $ff . ';font-size:15px;white-space:nowrap;">' . implode( ' &nbsp;&nbsp; ', $l ) . '</td></tr>';
+		}
+		foreach ( $pairs ? array() : $d['files'] as $f ) {
 			$out .= '<tr><td style="padding:11px 8px 11px 16px;border-top:1px solid ' . $c['line'] . ';font-family:' . $ff . ';font-size:15px;line-height:1.35;color:' . $c['ink'] . ';">' . esc_html( $f['name'] ) . '</td><td align="right" style="padding:11px 16px 11px 8px;border-top:1px solid ' . $c['line'] . ';font-family:' . $ff . ';font-size:15px;white-space:nowrap;"><a href="' . esc_url( $f['url'] ) . '" style="font-weight:600;color:' . $c['ink'] . ';text-decoration:underline;">Download</a></td></tr>';
 		}
 		if ( $d['zip'] ) {
 			$out .= '<tr><td colspan="2" style="padding:11px 16px 13px;border-top:1px solid ' . $c['line'] . ';font-family:' . $ff . ';font-size:15px;"><a href="' . esc_url( $d['zip'] ) . '" style="font-weight:600;color:' . $c['ink'] . ';text-decoration:underline;">Download all ' . count( $d['files'] ) . ' files as a ZIP</a> <span style="color:' . $c['sub'] . ';">(easier on a computer)</span></td></tr>';
+		}
+		if ( ! empty( $d['guide'] ) ) {
+			$out .= '<tr><td colspan="2" style="padding:11px 16px 13px;border-top:1px solid ' . $c['line'] . ';font-family:' . $ff . ';font-size:15px;color:' . $c['sub'] . ';"><a href="' . esc_url( $d['guide'] ) . '" style="font-weight:600;color:' . $c['ink'] . ';text-decoration:underline;">Printing guide (PDF)</a> shows which file fits your frame.</td></tr>';
 		}
 		$out .= '</table>';
 	}
