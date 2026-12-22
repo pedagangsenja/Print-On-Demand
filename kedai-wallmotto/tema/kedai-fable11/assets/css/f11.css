@@ -726,3 +726,41 @@ html{scroll-padding-top:72px}
 @media (min-width:600px){.f11-sg{height:auto;max-height:88vh;border-radius:8px}}
 /* v0.11.30: butang cadangan yang baru ditekan masih berfokus, jadi peraturan :focus memaparkannya dalam format yang salah dan ketikan seterusnya hilang. */
 .f11-pdp[data-f11-fmt=digital] .f11-card__add--pr,.f11-pdp:not([data-f11-fmt=digital]) .f11-card__add--dg{display:none!important}
+/* v0.11.31 (pemilik 23 Dis 2026): slaid "Sizes" dan "What you get" ikut format dipilih. */
+.f11-only--dg,.f11-pdp[data-f11-fmt=digital] .f11-only--pr{display:none}
+.f11-pdp[data-f11-fmt=digital] .f11-only--dg{display:contents}
+.f11-only--pr{display:contents}
+.f11-gal__th26{display:none;font-size:12px;font-weight:600;line-height:1.15;text-align:center;color:var(--f11-ink)}
+.f11-pdp[data-f11-fmt=digital] .f11-gal__th26{display:block}
+.f11-pdp[data-f11-fmt=digital] .f11-gal__th--chart:not(.f11-gal__th--get)>img,.f11-pdp[data-f11-fmt=digital] .f11-gal__th--chart:not(.f11-gal__th--get)>svg{display:none}
+.f11-gal__slide--sizes>.f11-zoom,.f11-szp--dg{display:none}
+.f11-pdp[data-f11-fmt=unframed] .f11-gal__slide--sizes>.f11-zoom,.f11-pdp[data-f11-fmt=framed] .f11-gal__slide--sizes>.f11-zoom{display:block}
+.f11-pdp[data-f11-fmt=digital] .f11-szp--dg{display:block}
+.f11-pdp[data-f11-fmt=digital] .f11-szp--both,.f11-pdp[data-f11-fmt=unframed] .f11-szp--both,.f11-pdp[data-f11-fmt=framed] .f11-szp--both{display:none}
+.f11-szp,.f11-wyg{width:100%;max-width:520px;margin:auto;padding:52px 16px 12px;text-align:center;color:var(--f11-ink)}
+.f11-szp__t,.f11-wyg__t{font-size:16px;font-weight:600;line-height:1.3}
+.f11 .f11-szp p,.f11 .f11-wyg p{margin:2px 0 0;font-size:14px;line-height:1.4;color:var(--f11-sub)}
+.f11-wyg p strong{white-space:nowrap;font-weight:600;color:var(--f11-ink)}
+.f11-szp__img{display:block;width:100%;height:auto;aspect-ratio:1/.53;object-fit:cover;object-position:50% 64%;margin:2px 0 10px}
+.f11-szp ul{display:grid;grid-template-columns:repeat(30,1fr);gap:6px 0;margin:12px 0 0;padding:0;list-style:none}
+.f11-szp li{grid-column:span 6;margin:0 3px;padding:6px 0;border:1px solid var(--f11-line);border-radius:4px;background:#fff;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap}
+.f11-szp li:nth-child(21){grid-column:span 10}
+.f11-szp li:nth-child(n+22){grid-column:span 4}
+.f11-gal__slide--get{padding:0}
+.f11-pdp:not([data-f11-fmt=landing]) .f11-wyg__each{display:none}
+.f11-wyg__h{font-size:16px;font-weight:600;line-height:1.3;margin-bottom:12px}
+.f11-wyg__c{display:flex;gap:20px}
+.f11-wyg__b{flex:1;min-width:0}
+.f11-wyg__a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:158px;margin-bottom:10px}
+.f11-wyg__a img{width:auto;height:118px;max-width:none;border:1px solid var(--f11-line)}
+.f11-wyg__tube{width:112px;height:auto;flex:none}
+.f11-wyg__b--dg .f11-wyg__a{flex-direction:row;gap:6px}
+.f11-wyg__b--dg .f11-wyg__a img{height:auto;width:calc(50% - 3px);max-width:84px}
+.f11-pdp[data-f11-fmt=digital] .f11-wyg__b--pr,.f11-pdp[data-f11-fmt=unframed] .f11-wyg__b--dg,.f11-pdp[data-f11-fmt=framed] .f11-wyg__b--dg{display:none}
+.f11-pdp[data-f11-fmt=digital] .f11-wyg__a,.f11-pdp[data-f11-fmt=unframed] .f11-wyg__a{height:192px}
+.f11-pdp[data-f11-fmt=unframed] .f11-wyg__b--pr .f11-wyg__a img{height:150px}
+.f11-pdp[data-f11-fmt=unframed] .f11-wyg__tube{width:140px}
+.f11-pdp[data-f11-fmt=digital] .f11-wyg__b--dg .f11-wyg__a{gap:12px}
+.f11-pdp[data-f11-fmt=digital] .f11-wyg__b--dg .f11-wyg__a img{width:auto;height:180px;max-width:46%;object-fit:contain}
+@media (max-width:359.98px){.f11-szp,.f11-wyg{padding-top:48px;padding-bottom:4px}.f11-szp ul{gap:4px 0;margin-top:6px}.f11-szp li{margin:0 2px;padding:3px 0;font-size:12px}.f11 .f11-szp p,.f11 .f11-wyg p{font-size:13px}.f11-wyg__h{margin-bottom:4px}.f11-wyg__a,.f11-pdp[data-f11-fmt] .f11-wyg__a{height:128px;margin-bottom:6px;gap:6px}.f11-wyg__a img,.f11-pdp[data-f11-fmt] .f11-wyg__b--pr .f11-wyg__a img{height:94px}.f11-pdp[data-f11-fmt=digital] .f11-wyg__b--dg .f11-wyg__a img{height:124px}}
+@media (min-width:1024px){.f11-szp ul{gap:8px 0;margin-top:18px}.f11-szp li{padding:10px 0;font-size:15px}.f11-szp__t,.f11-wyg__t,.f11-wyg__h{font-size:19px}.f11 .f11-szp p,.f11 .f11-wyg p{font-size:15px}.f11-wyg__a,.f11-pdp[data-f11-fmt] .f11-wyg__a{height:270px}.f11-wyg__a img,.f11-pdp[data-f11-fmt] .f11-wyg__b--pr .f11-wyg__a img{height:215px}.f11-wyg__b--dg .f11-wyg__a img{max-width:120px}}

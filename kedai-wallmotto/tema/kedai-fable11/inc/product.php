@@ -227,34 +227,48 @@ function f11_product_about( $product ) {
 	return $out . '</section>';
 }
 
+/** 26 saiz dalam pakej digital, kecil ke besar. Mesti sama dengan f11_size_guide_dialog() dan fail sebenar. */
+function f11_digital_sizes() {
+	return array( '4×5', '4×6', '5×7', '6×8', '8×10', '8.5×11', '8×12', '9×12', '10×14', '11×14', '12×16', '12×18', '16×20', '16×24', '18×24', '20×28', '20×30', '22×28', '24×30', '24×36', '50×70 cm', 'A5', 'A4', 'A3', 'A2', 'A1' );
+}
+
 /**
- * Lukisan "What you get" (Audit Web 3 no. 9): semua gambar galeri berbingkai kayu, tetapi yang dijual ialah
- * poster tanpa bingkai atau fail. Ini LUKISAN garis (seperti carta saiz), bukan mockup, jadi tidak melalui pintu gambar.
- * $mini = ikon kecil untuk thumbnail.
+ * Slaid galeri "Sizes" (v0.11.31, pemilik 23 Dis 2026): belum pilih = poster + digital berlabel; Digital file = 26 saiz sahaja;
+ * Printed poster = gambar lima saiz (dalam templat). CSS ikut data-f11-fmt pada .f11-pdp.
  */
-function f11_whatyouget( $mini = false ) {
-	$ink = '#17201C';
-	if ( $mini ) {
-		return '<svg viewBox="0 0 44 44" width="30" height="30" fill="none" stroke="' . $ink . '" stroke-width="1.6" aria-hidden="true"><rect x="13" y="5" width="18" height="23" fill="#fff"/><rect x="6" y="32" width="32" height="8" rx="4" fill="#F3F4F1"/></svg>';
+function f11_sizes_panels( $img ) {
+	$all = f11_digital_sizes();
+	$out = '<div class="f11-szp f11-szp--both"><div class="f11-szp__t">Printed poster, 5 sizes</div>' . wp_get_attachment_image( $img, 'full', false, array( 'class' => 'f11-szp__img', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => F11_GAL_SIZES ) )
+		. '<div class="f11-szp__t">Digital file, ' . count( $all ) . ' sizes</div><p>From 4×5 to 24×36 in, plus 50×70 cm and A5 to A1. All in one download.</p></div>';
+	$out .= '<div class="f11-szp f11-szp--dg"><div class="f11-szp__t">Digital file, ' . count( $all ) . ' sizes</div><p>All included in one download. Sizes in inches.</p><ul>';
+	foreach ( $all as $z ) {
+		$out .= '<li>' . esc_html( $z ) . '</li>';
 	}
-	$f  = 'font-family="Instrument Sans,Helvetica Neue,Arial,sans-serif"';
-	$o  = '<svg viewBox="0 0 360 290" role="img" aria-labelledby="f11-wyg-t f11-wyg-d" ' . $f . '><title id="f11-wyg-t">What you get</title><desc id="f11-wyg-d">Printed poster: one poster, rolled in a protective tube, with no frame. Digital file: 14 JPG files, in light and dark, that you print yourself.</desc>';
-	$o .= '<text x="180" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="' . $ink . '">What you get</text>';
-	// Kiri: helaian poster + tiub.
-	$o .= '<g stroke="' . $ink . '" stroke-width="1.5" stroke-linejoin="round"><rect x="50" y="44" width="80" height="106" fill="#fff"/><rect x="24" y="166" width="132" height="26" rx="13" fill="#F3F4F1"/><ellipse cx="143" cy="179" rx="6" ry="13" fill="#fff"/></g>';
-	$o .= '<g fill="' . $ink . '"><rect x="62" y="76" width="46" height="7"/><rect x="62" y="89" width="38" height="7"/><rect x="62" y="102" width="52" height="7"/></g>';
-	$o .= '<text x="90" y="222" text-anchor="middle" font-size="14" font-weight="600" fill="' . $ink . '">Printed poster</text>';
-	$o .= '<text text-anchor="middle" font-size="12.5" fill="#57605B"><tspan x="90" y="242">One poster, rolled in a</tspan><tspan x="90" y="259">protective tube. No frame.</tspan></text>';
-	$o .= '<line x1="180" y1="44" x2="180" y2="264" stroke="#DDE0DB" stroke-width="1"/>';
-	// Kanan: fail JPG bertindih.
-	$o .= '<g stroke="' . $ink . '" stroke-width="1.5" stroke-linejoin="round" fill="#fff">';
-	for ( $i = 0; $i < 5; $i++ ) {
-		$o .= '<rect x="' . ( 216 + 9 * $i ) . '" y="' . ( 44 + 9 * $i ) . '" width="72" height="90"/>';
-	}
-	$o .= '</g><text x="288" y="135" text-anchor="middle" font-size="15" font-weight="600" fill="' . $ink . '">JPG</text>';
-	$o .= '<text x="270" y="222" text-anchor="middle" font-size="14" font-weight="600" fill="' . $ink . '">Digital file</text>';
-	$o .= '<text text-anchor="middle" font-size="12.5" fill="#57605B"><tspan x="270" y="242">JPG files in 26 sizes.</tspan><tspan x="270" y="259">You print them yourself.</tspan></text>';
-	return $o . '</svg>';
+	return $out . '</ul></div>';
+}
+
+/**
+ * Slaid galeri "What you get" (Audit Web 3 no. 9; v0.11.31 ikut format): design sebenar tanpa bingkai + tiub, dan fail cerah + gelap.
+ * Belum pilih = dua lajur; sudah pilih = format itu sahaja, lebih besar.
+ */
+function f11_whatyouget( $product, $flat ) {
+	$tube = '<svg class="f11-wyg__tube" viewBox="0 0 136 30" aria-hidden="true"><g stroke="#17201C" stroke-width="1.5"><rect x="1" y="1" width="134" height="28" rx="14" fill="#F3F4F1"/><ellipse cx="121" cy="15" rx="6" ry="14" fill="#fff"/></g></svg>';
+	$at   = array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' );
+	$slug = $product->get_slug();
+	$l    = f11_attachment_by_file( $slug . '-digital-light' );
+	$k    = f11_attachment_by_file( $slug . '-digital-dark' );
+	$art  = $l && $k ? wp_get_attachment_image( $l, 'full', false, $at ) . wp_get_attachment_image( $k, 'full', false, $at ) : ( $flat ? wp_get_attachment_image( $flat, 'medium', false, $at ) : '' );
+	return '<div class="f11-wyg"><div class="f11-wyg__h">What you get<span class="f11-wyg__each"> with each one</span></div><div class="f11-wyg__c">'
+		. '<div class="f11-wyg__b f11-wyg__b--pr"><div class="f11-wyg__a">' . ( $flat ? wp_get_attachment_image( $flat, 'medium', false, $at ) : '' ) . $tube . '</div><div class="f11-wyg__t">Printed poster</div><p>One poster, rolled in a protective tube. <strong>No frame.</strong></p></div>'
+		. '<div class="f11-wyg__b f11-wyg__b--dg"><div class="f11-wyg__a">' . $art . '</div><div class="f11-wyg__t">Digital file</div><p>JPG files to print yourself, light and dark. <strong>Nothing is shipped.</strong></p></div>'
+		. '</div></div>';
+}
+
+/** Ikon gambar kecil "What you get": poster + tiub, atau fail JPG bertindih. */
+function f11_wyg_icon( $dg = false ) {
+	$in = $dg ? '<rect x="8" y="5" width="20" height="25" fill="#fff"/><rect x="16" y="13" width="20" height="25" fill="#fff"/><path d="M26 19v11m-4-4 4 4 4-4"/>'
+		: '<rect x="13" y="5" width="18" height="23" fill="#fff"/><rect x="6" y="32" width="32" height="8" rx="4" fill="#F3F4F1"/>';
+	return '<svg viewBox="0 0 44 44" width="30" height="30" fill="none" stroke="#17201C" stroke-width="1.6" aria-hidden="true">' . $in . '</svg>';
 }
 
 function f11_studio() {
