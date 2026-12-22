@@ -48,11 +48,11 @@ $f11_see = '<a class="f11-tile f11-tile--band f11-tile--see" href="' . esc_url( 
 	<section class="f11-con f11-ways" aria-label="Two ways to buy">
 		<a class="f11-way" href="<?php echo esc_url( add_query_arg( 'show', 'digital', $f11_shop ) ); ?>">
 			<?php echo $f11_img['digital'] ? wp_get_attachment_image( $f11_img['digital'], 'woocommerce_thumbnail', false, array( 'loading' => 'lazy', 'sizes' => '88px', 'alt' => '' ) ) : ''; ?>
-			<span class="f11-way__tx"><span class="f11-way__h">Digital download <b><?php echo esc_html( f11_money( $f11_min['digital'] ) ); ?></b></span><span class="f11-way__d">26 print sizes in light and dark, ready right after payment.</span></span>
+			<span class="f11-way__tx"><span class="f11-way__h">Digital file <b><?php echo esc_html( f11_money( $f11_min['digital'] ) ); ?></b></span><span class="f11-way__d">26 print sizes in light and dark, ready right after payment.</span></span>
 		</a>
 		<a class="f11-way" href="<?php echo esc_url( $f11_shop ); ?>">
 			<?php echo $f11_img['unframed'] ? wp_get_attachment_image( $f11_img['unframed'], 'woocommerce_thumbnail', false, array( 'loading' => 'lazy', 'sizes' => '88px', 'alt' => '' ) ) : ''; ?>
-			<span class="f11-way__tx"><span class="f11-way__h">Unframed print <b>From <?php echo esc_html( f11_money( $f11_min['unframed'] ) ); ?></b></span><span class="f11-way__d">Matte poster paper in five sizes, shipped rolled in a tube.</span></span>
+			<span class="f11-way__tx"><span class="f11-way__h">Printed poster <b>From <?php echo esc_html( f11_money( $f11_min['unframed'] ) ); ?></b></span><span class="f11-way__d">Matte poster paper in five sizes, shipped rolled in a tube.</span></span>
 		</a>
 	</section>
 

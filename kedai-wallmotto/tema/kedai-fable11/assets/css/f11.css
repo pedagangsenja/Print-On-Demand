@@ -693,3 +693,16 @@ html{scroll-padding-top:72px}
 .f11-sug img{flex:0 0 40px;width:40px;height:50px;object-fit:cover;background:var(--f11-band)}
 .f11-sug a.f11-sug__all,.f11-sug a.f11-sug__all:hover{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .f11-sug__none{margin:0;padding:12px 8px;font-size:14px;color:var(--f11-sub)}
+
+/* v0.11.27: kotak "You get" + lencana gambar bilik (keputusan pemilik 22 Dis 2026). Tebal hanya untuk benda diterima dan benda tidak termasuk. */
+.f11-get{margin-top:12px;padding:12px 14px;border:1px solid var(--f11-field);border-radius:var(--f11-r);background:var(--f11-band)}
+.f11-get[hidden]{display:none}
+.f11-get__h{font-size:14px;font-weight:600;color:var(--f11-ink);margin-bottom:6px}
+.f11-get__l{list-style:none;margin:0;padding:0}
+.f11-get__l li{position:relative;margin:0;padding:4px 0 4px 26px;font-size:15px;line-height:1.35;color:var(--f11-ink)}
+.f11-get__l li:before{content:"\2713";position:absolute;left:2px;top:4px;font-weight:700;color:#0E7A4F}
+.f11-get__l strong{font-weight:600}
+.f11-get__l li.f11-get__no{margin-top:6px;padding-top:10px;border-top:1px solid var(--f11-field)}
+.f11-get__l li.f11-get__no:before{content:"\2715";top:10px;color:var(--f11-sub)}
+.f11-gal__slide--room{position:relative}
+.f11-gal__badge{position:absolute;left:10px;bottom:10px;z-index:2;padding:6px 10px;border-radius:6px;background:rgba(255,255,255,.94);font-size:13px;font-weight:600;line-height:1.2;color:var(--f11-ink);pointer-events:none}

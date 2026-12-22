@@ -13,9 +13,10 @@
 	var btn = q('[data-f11-submit]', form), btnT = q('[data-f11-submit-t]', form), msg = q('[data-f11-msg]', form), shipRow = q('[data-f11-shiprow]', form);
 	var sticky = q('[data-f11-sticky]'), stA = q('[data-f11-st-a]'), stB = q('[data-f11-st-b]'), stBtn = q('[data-f11-st-btn]');
 	var NOTES = {
-		digital: ['Instant download. Nothing is shipped.', 'You get 14 print-ready JPG files at 300 DPI, in light and dark, for 26 print sizes from 4×5 to 24×36 in, plus a printing guide. Print at home or at any print shop, for your own home, office or classroom. Digital files can’t be refunded.'],
-		unframed: ['Poster only, frame not included.', 'Ships rolled in a tube. All five sizes fit standard US frames.'],
-		framed: ['Arrives framed and ready to hang.', 'Choose a black or white frame.']
+		/* v0.11.27: kotak "You get" (keputusan pemilik 22 Dis 2026). Setiap baris: [awalan, kata tebal, akhiran]; baris terakhir = apa yang TIDAK termasuk. {size} = saiz dipilih. */
+		digital: [['', 'Instant download', ' after payment'], ['Prints ', '26 sizes', ', from 4×5 to 24×36 in'], ['', 'Light and dark', ' version, plus a printing guide'], ['', 'Nothing is shipped.', ' No refunds on files.']],
+		unframed: [['', '1 matte poster', ', {size} in'], ['', 'Ships rolled', ' in a protective tube'], ['Fits ', 'standard US frames', ''], ['', 'Frame not included.', '']],
+		framed: [['', '1 framed poster', ', {size} in'], ['', 'Ready to hang', ''], ['', 'Black or white', ' frame'], ['', 'Nothing else to buy.', '']]
 	};
 	var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 	var busy = false, nonce = null, swapT = 0;
@@ -59,14 +60,22 @@
 		}
 		if (f && NOTES[f]) {
 			noteEl.textContent = '';
-			var b = d.createElement('strong'); b.textContent = NOTES[f][0];
-			noteEl.appendChild(b); noteEl.appendChild(d.createTextNode(' ' + NOTES[f][1]));
+			var gh = d.createElement('div'); gh.className = 'f11-get__h'; gh.textContent = 'You get'; noteEl.appendChild(gh);
+			var gl = d.createElement('ul'); gl.className = 'f11-get__l';
+			NOTES[f].forEach(function (r, i) {
+				var li = d.createElement('li'), b = d.createElement('strong');
+				if (i === NOTES[f].length - 1 && f !== 'framed') { li.className = 'f11-get__no'; }
+				b.textContent = r[1];
+				li.appendChild(d.createTextNode(r[0])); li.appendChild(b); li.appendChild(d.createTextNode(r[2].replace('{size}', sz.label || '')));
+				gl.appendChild(li);
+			});
+			noteEl.appendChild(gl);
 			noteEl.hidden = false;
 		} else { noteEl.hidden = true; }
 		var p, s;
-		if (!f) { p = 'From ' + money(minFrom()); s = 'Choose a format below'; }
-		else if (f === 'digital' && v) { p = money(v.price); s = '26 sizes, 2 colors'; }
-		else if (v) { p = money(v.price); s = (f === 'unframed' ? 'Unframed print, ' : 'Framed print, ') + sz.label + ' in' + (f === 'framed' ? ', ' + st.c + ' frame' : ''); }
+		if (!f) { var two = D.from && D.from.digital != null && D.from.unframed != null; p = two ? 'Digital ' + money(D.from.digital) : 'From ' + money(minFrom()); s = two ? 'Printed poster from ' + money(D.from.unframed) : 'Choose below'; }
+		else if (f === 'digital' && v) { p = money(v.price); s = 'Digital file, 26 sizes'; }
+		else if (v) { p = money(v.price); s = (f === 'unframed' ? 'Printed poster, ' : 'Framed print, ') + sz.label + ' in' + (f === 'framed' ? ', ' + st.c + ' frame' : ''); }
 		else { p = 'From ' + money(D.from[f]); s = 'Choose a size'; }
 		setPrice(p, s, animate);
 		var ready = !!v;
@@ -85,7 +94,7 @@
 		if (cap && print && sz.label) { cap.textContent = 'Shown: ' + sz.label + ' in (' + sz.cm + ' cm)'; }
 		if (sticky) {
 			if (ready) {
-				stA.textContent = f === 'digital' ? 'Digital download' : (f === 'unframed' ? 'Unframed, ' : 'Framed, ') + sz.label;
+				stA.textContent = f === 'digital' ? 'Digital file' : (f === 'unframed' ? 'Printed poster, ' : 'Framed, ') + sz.label;
 				stB.textContent = money(v.price);
 				if (!busy) { stBtn.textContent = 'Add to cart'; }
 			} else {

@@ -77,7 +77,7 @@ function f11s_attr( $label, $slug, $terms ) {
 	}
 	return wc_attribute_taxonomy_id_by_name( $slug );
 }
-$fid = f11s_attr( 'Format', 'format', array( 'digital-download' => 'Digital download', 'unframed-print' => 'Unframed print' ) );
+$fid = f11s_attr( 'Format', 'format', array( 'digital-download' => 'Digital file', 'unframed-print' => 'Printed poster' ) );
 $sid = f11s_attr( 'Size', 'size', array( '5-files' => '5 files, 8×10 to 24×36 in', '8x10' => '8×10 in', '11x14' => '11×14 in', '16x20' => '16×20 in', '18x24' => '18×24 in', '24x36' => '24×36 in' ) );
 
 // 3. Kategori.

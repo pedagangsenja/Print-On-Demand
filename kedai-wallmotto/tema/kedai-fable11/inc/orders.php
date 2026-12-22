@@ -54,7 +54,7 @@ function f11_item_variant( $item ) {
 	$f = (string) $item->get_meta( 'pa_format' );
 	$s = (string) $item->get_meta( 'pa_size' );
 	if ( 'digital-download' === $f ) {
-		return 'Digital download, 26 sizes, 2 colors';
+		return 'Digital file, 26 sizes, light and dark';
 	}
 	$ft = $f ? get_term_by( 'slug', $f, 'pa_format' ) : null;
 	$st = $s ? get_term_by( 'slug', $s, 'pa_size' ) : null;

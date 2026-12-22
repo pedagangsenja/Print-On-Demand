@@ -171,7 +171,7 @@
 		});
 		var sub = el('div', 'f11-cs__sub'); sub.appendChild(el('span', '', 'Subtotal')); sub.appendChild(el('span', '', money(cart.totals.total_items, cart.totals)));
 		foot.appendChild(sub);
-		if (cart.needs_shipping === false) { foot.appendChild(el('p', 'f11-cs__note', 'Digital download: no shipping. Your files are ready right after payment.')); }
+		if (cart.needs_shipping === false) { foot.appendChild(el('p', 'f11-cs__note', 'Digital file: nothing is shipped. Your files are ready right after payment.')); }
 		else if (cfg.shipNote) { foot.appendChild(el('p', 'f11-cs__note', cfg.shipNote)); }
 		var a = el('a', 'f11-btn f11-btn--buy f11-btn--full', 'Checkout'); a.href = cfg.checkout; foot.appendChild(a);
 		var b = el('a', 'f11-btn f11-btn--ghost f11-btn--full', 'View cart'); b.href = cfg.cart; foot.appendChild(b);

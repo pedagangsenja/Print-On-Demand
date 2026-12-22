@@ -79,7 +79,7 @@ function f11_sc_ship_table( $atts = array() ) {
 			$out .= '<tr><th scope="row">' . esc_html( $z['label'] ) . ' in</th><td>' . esc_html( f11_money( $t['unframed'][ $k ] ) ) . '</td><td>' . esc_html( f11_money( f11_ship_extra( $t, $k ) ) ) . '</td></tr>';
 		}
 	}
-	$out .= '<tr><th scope="row">Digital download</th><td>No shipping</td><td>No shipping</td></tr></tbody></table>';
+	$out .= '<tr><th scope="row">Digital file</th><td>No shipping</td><td>No shipping</td></tr></tbody></table>';
 	return $out;
 }
 

@@ -77,7 +77,7 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 						<?php if ( $f11_tall ) : // Design rata (tanpa bingkai, tanpa mockup): WAJIB boleh zum supaya tulisan kecil terbaca. ?>
 						<div class="f11-gal__slide f11-gal__slide--fit"><a class="f11-zoom" href="<?php echo esc_url( wp_get_original_image_url( $id ) ); // fail asal: WordPress mengecilkan gambar > 2560 px ?>" data-f11-zoom aria-label="Zoom in on the full design"><?php echo $f11_img; ?><span class="f11-zoom__hint"><?php echo f11_icon( 'search', 16, '1.8' ); ?>Zoom</span></a></div>
 						<?php else : ?>
-						<div class="f11-gal__slide"><?php echo $f11_img; ?></div>
+						<div class="f11-gal__slide f11-gal__slide--room"><?php echo $f11_img; ?><span class="f11-gal__badge"><span class="f11-note--pr">Frame for display only</span><span class="f11-note--dg">Example. You get files only.</span></span></div>
 						<?php endif; ?>
 						<?php endforeach; ?>
 						<?php if ( $f11_sz ) : // dari 5 fail cetak sebenar; boleh zum supaya label + design 8x10 terbaca ?>

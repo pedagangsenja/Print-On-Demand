@@ -111,17 +111,17 @@ function f11_card( $p, $add = false ) {
 	$out  = '<div class="f11-card"><a class="f11-card__a" href="' . esc_url( $url ) . '"><span class="f11-card__frame f11-card__frame--flat">' . $img . '</span><span class="f11-card__t">' . $name . '</span>';
 	if ( $add && $d && isset( $d['unframed']['11x14'] ) ) {
 		$v    = $d['unframed']['11x14'];
-		$out .= '<span class="f11-card__s f11-card__s--pr">Unframed 11×14, ' . esc_html( f11_money( $v['price'] ) ) . '</span>';
+		$out .= '<span class="f11-card__s f11-card__s--pr">Printed poster 11×14, ' . esc_html( f11_money( $v['price'] ) ) . '</span>';
 		// v0.11.12: pembeli yang memilih Digital ditawar fail digital, bukan poster cetak (Audit Web 3).
 		$dg   = ! empty( $d['digital'] ) ? $d['digital'] : null;
-		$out .= $dg ? '<span class="f11-card__s f11-card__s--dg">Digital download, ' . esc_html( f11_money( $dg['price'] ) ) . '</span>' : '';
-		$out .= '</a><button type="button" class="f11-btn f11-btn--ghost f11-btn--sm f11-card__add--pr" data-f11-add="' . (int) $v['id'] . '" aria-label="Add to cart: ' . esc_attr( $p->get_name() ) . ', unframed 11×14">Add to cart</button>';
-		$out .= $dg ? '<button type="button" class="f11-btn f11-btn--ghost f11-btn--sm f11-card__add--dg" data-f11-add="' . (int) $dg['id'] . '" aria-label="Add to cart: ' . esc_attr( $p->get_name() ) . ', digital download">Add to cart</button>' : '';
+		$out .= $dg ? '<span class="f11-card__s f11-card__s--dg">Digital file, ' . esc_html( f11_money( $dg['price'] ) ) . '</span>' : '';
+		$out .= '</a><button type="button" class="f11-btn f11-btn--ghost f11-btn--sm f11-card__add--pr" data-f11-add="' . (int) $v['id'] . '" aria-label="Add to cart: ' . esc_attr( $p->get_name() ) . ', printed poster 11×14">Add to cart</button>';
+		$out .= $dg ? '<button type="button" class="f11-btn f11-btn--ghost f11-btn--sm f11-card__add--dg" data-f11-add="' . (int) $dg['id'] . '" aria-label="Add to cart: ' . esc_attr( $p->get_name() ) . ', digital file">Add to cart</button>' : '';
 	} else {
 		$min   = $d && $d['from'] ? min( $d['from'] ) : (float) $p->get_price();
 		$kinds = array();
 		if ( $d ) {
-			foreach ( array( 'digital' => 'Digital', 'unframed' => 'unframed print', 'framed' => 'framed' ) as $k => $t ) {
+			foreach ( array( 'digital' => 'Digital file', 'unframed' => 'printed poster', 'framed' => 'framed' ) as $k => $t ) {
 				if ( ! empty( $d[ $k ] ) ) {
 					$kinds[] = $t;
 				}
@@ -135,7 +135,7 @@ function f11_card( $p, $add = false ) {
 		// v0.11.12: harga cetak dahulu (pembeli Pinterest mahu poster); dahulu "From $9.90" = harga digital sahaja.
 		if ( $d && ! empty( $d['from']['unframed'] ) ) {
 			$out .= '<span class="f11-card__p">Print from ' . esc_html( f11_money( $d['from']['unframed'] ) ) . '</span>';
-			$out .= ! empty( $d['digital'] ) ? '<span class="f11-card__s">Digital download ' . esc_html( f11_money( $d['digital']['price'] ) ) . '</span>' : '';
+			$out .= ! empty( $d['digital'] ) ? '<span class="f11-card__s">Digital file ' . esc_html( f11_money( $d['digital']['price'] ) ) . '</span>' : '';
 		} else {
 			$out .= '<span class="f11-card__p">From ' . esc_html( f11_money( $min ) ) . '</span>';
 			$out .= $line ? '<span class="f11-card__s">' . esc_html( ucfirst( $line ) ) . '</span>' : '';
@@ -188,12 +188,12 @@ function f11_whatyouget( $mini = false ) {
 		return '<svg viewBox="0 0 44 44" width="30" height="30" fill="none" stroke="' . $ink . '" stroke-width="1.6" aria-hidden="true"><rect x="13" y="5" width="18" height="23" fill="#fff"/><rect x="6" y="32" width="32" height="8" rx="4" fill="#F3F4F1"/></svg>';
 	}
 	$f  = 'font-family="Instrument Sans,Helvetica Neue,Arial,sans-serif"';
-	$o  = '<svg viewBox="0 0 360 290" role="img" aria-labelledby="f11-wyg-t f11-wyg-d" ' . $f . '><title id="f11-wyg-t">What you get</title><desc id="f11-wyg-d">Unframed print: one poster, rolled in a protective tube, with no frame. Digital download: 14 JPG files, in light and dark, that you print yourself.</desc>';
+	$o  = '<svg viewBox="0 0 360 290" role="img" aria-labelledby="f11-wyg-t f11-wyg-d" ' . $f . '><title id="f11-wyg-t">What you get</title><desc id="f11-wyg-d">Printed poster: one poster, rolled in a protective tube, with no frame. Digital file: 14 JPG files, in light and dark, that you print yourself.</desc>';
 	$o .= '<text x="180" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="' . $ink . '">What you get</text>';
 	// Kiri: helaian poster + tiub.
 	$o .= '<g stroke="' . $ink . '" stroke-width="1.5" stroke-linejoin="round"><rect x="50" y="44" width="80" height="106" fill="#fff"/><rect x="24" y="166" width="132" height="26" rx="13" fill="#F3F4F1"/><ellipse cx="143" cy="179" rx="6" ry="13" fill="#fff"/></g>';
 	$o .= '<g fill="' . $ink . '"><rect x="62" y="76" width="46" height="7"/><rect x="62" y="89" width="38" height="7"/><rect x="62" y="102" width="52" height="7"/></g>';
-	$o .= '<text x="90" y="222" text-anchor="middle" font-size="14" font-weight="600" fill="' . $ink . '">Unframed print</text>';
+	$o .= '<text x="90" y="222" text-anchor="middle" font-size="14" font-weight="600" fill="' . $ink . '">Printed poster</text>';
 	$o .= '<text text-anchor="middle" font-size="12.5" fill="#57605B"><tspan x="90" y="242">One poster, rolled in a</tspan><tspan x="90" y="259">protective tube. No frame.</tspan></text>';
 	$o .= '<line x1="180" y1="44" x2="180" y2="264" stroke="#DDE0DB" stroke-width="1"/>';
 	// Kanan: fail JPG bertindih.
@@ -202,7 +202,7 @@ function f11_whatyouget( $mini = false ) {
 		$o .= '<rect x="' . ( 216 + 9 * $i ) . '" y="' . ( 44 + 9 * $i ) . '" width="72" height="90"/>';
 	}
 	$o .= '</g><text x="288" y="135" text-anchor="middle" font-size="15" font-weight="600" fill="' . $ink . '">JPG</text>';
-	$o .= '<text x="270" y="222" text-anchor="middle" font-size="14" font-weight="600" fill="' . $ink . '">Digital download</text>';
+	$o .= '<text x="270" y="222" text-anchor="middle" font-size="14" font-weight="600" fill="' . $ink . '">Digital file</text>';
 	$o .= '<text text-anchor="middle" font-size="12.5" fill="#57605B"><tspan x="270" y="242">JPG files in 26 sizes.</tspan><tspan x="270" y="259">You print them yourself.</tspan></text>';
 	return $o . '</svg>';
 }
@@ -230,11 +230,11 @@ function f11_accordion_items( $d = array() ) {
 		'f11_accordion_items',
 		array(
 			// Belum pilih format: terangkan kedua-dua pilihan.
-			array( 'What you get', 'Choose a format above. Digital download: 14 print-ready JPG files that you print yourself, for 26 sizes in light and dark. Unframed print: one matte poster, printed to order and shipped rolled in a protective tube.', 'landing' ),
+			array( 'What you get', 'Choose above. Digital file: 14 print-ready JPG files that you print yourself, for 26 sizes in light and dark. Printed poster: one matte poster, printed to order and shipped rolled in a protective tube.', 'landing' ),
 			array( 'Paper and print', $paper, 'landing' ),
-			array( 'Shipping and delivery', 'Digital downloads are ready right after payment and nothing is shipped. Prints ship to the US and most other countries. ' . $ship, 'landing' ),
+			array( 'Shipping and delivery', 'Digital files are ready right after payment and nothing is shipped. Printed posters ship to the US and most other countries. ' . $ship, 'landing' ),
 			array( 'Returns and replacements', $repl . ' Digital files can’t be refunded.', 'landing' ),
-			array( 'How to print a digital download', 'You get 14 print-ready JPG files for 26 sizes from 4×5 to 24×36 in, in light and dark, and a printing guide that shows which file fits your frame. Print at home, at a local print shop or with an online print service. For personal use.', 'landing' ),
+			array( 'How to print a digital file', 'You get 14 print-ready JPG files for 26 sizes from 4×5 to 24×36 in, in light and dark, and a printing guide that shows which file fits your frame. Print at home, at a local print shop or with an online print service. For personal use.', 'landing' ),
 			// Cetakan.
 			array( 'What you get', 'One matte poster in the size you choose, printed to order and shipped rolled in a protective tube.' . ( $framed ? ' The frame is included only with Framed print.' : '' ), $print ),
 			array( 'Paper and print', $paper, $print ),
@@ -271,8 +271,8 @@ function f11_buybox( $product, $d ) {
 	$kind  = $kind ? $kind : 'Typography poster';
 	$from  = $d['from'] ? min( $d['from'] ) : 0;
 	$fl    = array(
-		'digital'  => array( 'Digital download', 'Digital', isset( $d['from']['digital'] ) ? f11_money( $d['from']['digital'] ) : '' ),
-		'unframed' => array( 'Unframed print', 'Unframed', isset( $d['from']['unframed'] ) ? 'from ' . f11_money( $d['from']['unframed'] ) : '' ),
+		'digital'  => array( 'Digital file', 'Digital file', isset( $d['from']['digital'] ) ? f11_money( $d['from']['digital'] ) : '' ),
+		'unframed' => array( 'Printed poster', 'Printed poster', isset( $d['from']['unframed'] ) ? 'from ' . f11_money( $d['from']['unframed'] ) : '' ),
 		'framed'   => array( 'Framed print', 'Framed', isset( $d['from']['framed'] ) ? 'from ' . f11_money( $d['from']['framed'] ) : '' ),
 	);
 	$ship  = f11_ship_table();
@@ -280,10 +280,10 @@ function f11_buybox( $product, $d ) {
 	<form class="f11-buy" method="post" action="<?php echo esc_url( get_permalink( $product->get_id() ) ); ?>" data-f11-buy novalidate>
 		<h1 class="f11-buy__h"><?php echo esc_html( $product->get_name() ); ?></h1>
 		<p class="f11-buy__kind"><?php echo esc_html( $kind ); ?></p>
-		<div class="f11-price"><span class="f11-price__v" data-f11-price>From <?php echo esc_html( f11_money( $from ) ); ?></span> <span class="f11-price__s" data-f11-sub>Choose a format below</span></div>
+		<div class="f11-price"><?php $f11_two = isset( $d['from']['digital'], $d['from']['unframed'] ); // v0.11.27: dua harga dinamakan, supaya "From $9.90" tidak dibaca sebagai harga poster berbingkai dalam gambar ?><span class="f11-price__v" data-f11-price><?php echo esc_html( $f11_two ? 'Digital ' . f11_money( $d['from']['digital'] ) : 'From ' . f11_money( $from ) ); ?></span> <span class="f11-price__s" data-f11-sub><?php echo esc_html( $f11_two ? 'Printed poster from ' . f11_money( $d['from']['unframed'] ) : 'Choose below' ); ?></span></div>
 
 		<div class="f11-fs" role="radiogroup" aria-labelledby="f11-l-format" data-f11-format>
-			<div class="f11-lab" id="f11-l-format">Format</div>
+			<div class="f11-lab" id="f11-l-format">Choose what you want</div>
 			<div class="f11-chips f11-chips--fmt">
 			<?php
 			foreach ( $fl as $k => $t ) {
@@ -295,7 +295,7 @@ function f11_buybox( $product, $d ) {
 			?>
 			</div>
 		</div>
-		<p class="f11-note" data-f11-note hidden></p>
+		<div class="f11-get" data-f11-note hidden></div>
 
 		<?php if ( ! empty( $d['framed'] ) ) : ?>
 		<div class="f11-fs" role="radiogroup" aria-labelledby="f11-l-frame" data-f11-frame hidden>
@@ -353,11 +353,12 @@ function f11_buybox( $product, $d ) {
 			<?php
 			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 			$ship_i = f11_ship_table( 'intl' );
-			echo f11_tb_row( 'truck', 'Made to order, ships to most countries', sprintf( 'US shipping from %s. International from %s.', f11_money( min( $ship['unframed'] ) ), f11_money( min( $ship_i['unframed'] ) ) ), 'landing' );
+			echo f11_tb_row( 'truck', 'Printed poster: ships to most countries', sprintf( 'US shipping from %s. International from %s.', f11_money( min( $ship['unframed'] ) ), f11_money( min( $ship_i['unframed'] ) ) ), 'landing' );
+			echo f11_tb_row( 'download', 'Digital file: instant download', 'Nothing is shipped. You print it yourself.', 'landing' );
 			echo f11_tb_row( 'download', 'Download right after payment', 'The link is on the confirmation page and in your email.', 'digital' );
 			echo f11_tb_row( 'mail', 'Trouble with a file?', 'Email us and we send the link again.', 'digital' );
 			echo f11_tb_row( 'truck', 'Printed to order', '', 'unframed framed', ' data-f11-shiprow hidden' );
-			echo f11_tb_row( 'shield', '30-day promise on every print', 'Damaged, or not happy with it? We reprint it or refund it.', 'landing unframed framed' );
+			echo f11_tb_row( 'shield', '30-day promise on every printed poster', 'Damaged, or not happy with it? We reprint it or refund it.', 'landing unframed framed' );
 			echo f11_tb_row( 'lock', 'Secure checkout', f11_pay_line(), 'landing digital unframed framed' );
 			// phpcs:enable
 			?>
