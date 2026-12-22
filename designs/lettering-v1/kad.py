@@ -174,6 +174,13 @@ AYAT = {
     # dagangan dikenal pasti (semakan Claude, bukti lemah).
     "1": dict(nama="sederhana", laluan=2, ayat="The Less You Fear the More You Live",
               baris=[("The Less", "utama"), ("You Fear", "sokongan"), ("The More", "utama"), ("You Live", "sokongan")]),
+    # 23 Dis 2026: K65 (skrip tebal licin + caps kecil + ekor swash; upload IMG_5778a). "3" = ayat rujukan, UJIAN KEMIRIPAN
+    # sahaja (bukan untuk dijual); "4" = ayat sendiri, bentuk sama (kecil / besar / kecil / besar), dipilih Claude: huruf
+    # awal B dan F serta ekor y memberi tempat kepada swash. Saringan trademark: frasa umum (semakan Claude, bukti lemah).
+    "3": dict(nama="pendek", laluan=1, ayat="Stay Hungry Stay Foolish",
+              baris=[("Stay", "penyambung"), ("Hungry", "utama"), ("Stay", "penyambung"), ("Foolish", "utama")]),
+    "4": dict(nama="pendek", laluan=1, ayat="Dream Boldly Live Fully",
+              baris=[("Dream", "penyambung"), ("Boldly", "utama"), ("Live", "penyambung"), ("Fully", "utama")]),
     # 30 Nov 2026: ujian Enjin v1.3 pada IMG_5884 (kad K59; dalam sesi focused-hamilton = kad K57, ayat 's'; dinomborkan
     # semula 1 Dis 2026 bila cawangan digabung, kerana K57 = IMG_5875). Ayat dipilih Claude atas arahan pengguna. 4 perkataan,
     # 0 perkataan 7+ huruf, tiada ulangan. Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (bukti lemah).

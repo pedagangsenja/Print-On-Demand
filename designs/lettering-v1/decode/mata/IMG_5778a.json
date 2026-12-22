@@ -18,7 +18,7 @@
   "susun atur tepat",
   "bentuk swash tepat"
  ],
- "nota": "Potongan panel 1 daripada IMG_5778 (6 poster, 1200 x 1200); panel 400 x 600 dibesarkan 2x. Putih krim atas hitam, butir halus dalam dakwat. Rujukan gaya sahaja.",
+ "nota": "Potongan panel 1 daripada IMG_5778 (6 poster, 1200 x 1200); panel 400 x 600 dibesarkan 2x. Putih krim atas hitam, butir halus dalam dakwat. Rujukan gaya sahaja. 23 Dis 2026: pengguna memilih 'Lulus + bina frasa swash'; dua ciri tiada_kod kini EKR dan HSK (kamus v1.7). GRS dibuang: garis di sisi STAY ialah hujung ekor swash (diliputi EKR), dan frasa GRS ('thin double rule') bukan bentuk itu.",
  "kata": [
   {
    "teks": "STAY",
@@ -122,8 +122,12 @@
     "pada": "bawah"
    },
    {
-    "kod": "GRS",
-    "pada": "sisi"
+    "kod": "EKR",
+    "pada": "huruf"
+   },
+   {
+    "kod": "HSK",
+    "pada": "huruf"
    }
   ],
   "ikon": [],
@@ -136,9 +140,6 @@
    "tarikh": "22 Dis 2026",
    "catatan": "6 potongan dilihat. Skrip tebal licin, kontras tebal-nipis, hujung strok bulat (ball terminal). Ekor swash keluar dari huruf sendiri: atas S, kiri H, ekor y memanjang ke kanan dan bergelung, kiri F, kanan h. Flourish bawah berbentuk angka lapan baring (dua gelung). Sengkang lengkung pendek di kiri dan kanan STAY kedua. S pertama ialah huruf skrip besar; TAY caps sans sederhana tebal. Tepi bersih, butir sangat halus dalam dakwat. Tiada bayang, tiada garis luar, tiada font ketiga."
   },
-  "tiada_kod": [
-   "ekor swash keluar dari huruf pertama / terakhir SETIAP kata skrip (bukan hanya garis bawah), hujung bulat",
-   "huruf pertama skrip besar disambung dengan caps sans kecil dalam satu kata (S + TAY)"
-  ]
+  "tiada_kod": []
  }
 }

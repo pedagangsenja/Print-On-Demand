@@ -335,7 +335,7 @@ def draf_kad(r):
     # hiasan untuk prompt: skrip hanya mengesan ada / tiada, jadi ayatnya datang daripada mata (medan 'blok_mata':
     # latar_isi, hiasan, hiasan_kotak, sisi, tertinggi). Ditanda sumber "mata".
     for kunci, nilai in (mata.get("blok_mata") or {}).items():
-        if kunci in ("latar_isi", "hiasan", "hiasan_kotak", "sisi", "tertinggi", "medium", "gaya"):
+        if kunci in ("latar_isi", "hiasan", "hiasan_baki", "hiasan_kotak", "sisi", "tertinggi", "medium", "gaya"):
             blok[kunci] = nilai
             sumber[kunci] = "mata (blok_mata)"
     # v1.2 (30 Nov 2026): kata dalam bekas (label / kotak / reben) daripada mata, medan 'bekas_peranan':

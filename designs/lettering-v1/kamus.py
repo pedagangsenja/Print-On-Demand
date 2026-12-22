@@ -31,7 +31,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSI = "kamus v1.6"  # v1.6 (2 Dis 2026, gabung cawangan laughing-einstein ke induk, keputusan pengguna): LN, LK, LKB, BTG laluan prompt (IMG_5846 / K62, QC mata v13-k62b); TSB kekal nama G (dahulu SMB di laughing-einstein). v1.5 (1 Dis 2026, keputusan pengguna): W2, LCR, BYG laluan "kemasan" (SK17 + SK07 + SK08, langkah 6), bukan luar skop. v1.4 (1 Dis 2026): + 15 kod daripada ujian liputan (LGK, SLK, TGK, RBA, PNL, BKS, KBL, PTK, JLR, GTK, EKB, TKC, LCR, FTO; lihat decode/liputan/). v1.3: v1.3 (1 Dis 2026, gabungan cawangan): laluan "tekstur" (KSR + 5 kod tekstur -> SK13 + SK06; dahulu "v1.1" sesi cuba-buat-guna) + STN, TSB, TTS laluan skrip SK15 (dahulu "v1.1 / v1.2" sesi charming-pascal). TSB = tepi semburan (dahulu SMB dalam sesi charming-pascal; SMB kekal = bintik semburan halus, tekstur). LK prompt + SK16, TR skrip SK14
+VERSI = "kamus v1.7"  # v1.7 (23 Dis 2026, IMG_5778a / K65, diluluskan pengguna): + EKR, HSK dan pada = "huruf" (ayat hiasan yang melekat pada huruf: blok hiasan + hiasan_baki). v1.6 (2 Dis 2026, gabung cawangan laughing-einstein ke induk, keputusan pengguna): LN, LK, LKB, BTG laluan prompt (IMG_5846 / K62, QC mata v13-k62b); TSB kekal nama G (dahulu SMB di laughing-einstein). v1.5 (1 Dis 2026, keputusan pengguna): W2, LCR, BYG laluan "kemasan" (SK17 + SK07 + SK08, langkah 6), bukan luar skop. v1.4 (1 Dis 2026): + 15 kod daripada ujian liputan (LGK, SLK, TGK, RBA, PNL, BKS, KBL, PTK, JLR, GTK, EKB, TKC, LCR, FTO; lihat decode/liputan/). v1.3: v1.3 (1 Dis 2026, gabungan cawangan): laluan "tekstur" (KSR + 5 kod tekstur -> SK13 + SK06; dahulu "v1.1" sesi cuba-buat-guna) + STN, TSB, TTS laluan skrip SK15 (dahulu "v1.1 / v1.2" sesi charming-pascal). TSB = tepi semburan (dahulu SMB dalam sesi charming-pascal; SMB kekal = bintik semburan halus, tekstur). LK prompt + SK16, TR skrip SK14
 MODEL = ("moss", "ernie", "klein3", "zturbo", "klein4b")
 
 # (kumpulan, kod, nama, frasa, laluan, cari, kelas SK11 / catatan)
@@ -98,6 +98,13 @@ _E = [
     ("hiasan", "PRC", "garis percikan / kilau pendek di sisi", "three short white sparkle strokes", "prompt", r"sparkle strokes|burst strokes", "sisi"),
     ("hiasan", "SNR", "sinar / sunburst", "a fan of short white sunburst rays", "prompt", r"sunburst", "atas"),
     ("hiasan", "SWS", "swash / ekor huruf panjang", "a long curved swash underline", "prompt", r"swash", "bawah"),
+    # v1.7 (23 Dis 2026, IMG_5778a): ayat penuh, dipakai dengan pada = "huruf" (bukan kotak berasingan).
+    ("hiasan", "EKR", "ekor swash keluar dari huruf pertama dan akhir kata besar",
+     "long curled swash tails extend from the first and last letters of the large words and sweep into the gaps beside the small words",
+     "prompt", r"swash tails extend from the first", "huruf"),
+    ("hiasan", "HSK", "huruf pertama skrip besar, selebihnya huruf besar kecil",
+     "the first letter of the top line is a tall looping script capital that hangs down into the line below",
+     "anggaran", r"tall looping script capital", "huruf"),
     ("hiasan", "GRB", "sapuan berus di bawah", "a long dry brush stroke underline", "prompt", r"brush stroke underline|brush swoosh|brush swash", "bawah"),
     ("hiasan", "SPS", "sapuan berus pendek di sisi", "short rough white brush strokes", "prompt", r"short rough white brush stroke|bracket stroke", "sisi"),
     ("hiasan", "GRS", "garis pembahagi / rule", "a thin double rule", "prompt", r"double rule|thin solid white bar", "atas"),
@@ -209,10 +216,11 @@ def terbit_mata(mata):
                                         if kr.get("huruf") in ("sn", "SP", "SL", "SB") else "heavy black lettering")
                 terbit.append("bekas_peranan %s = %s" % (k["peranan"], b["frasa"]))
     bm = m.setdefault("blok_mata", {})
+    baki = []                            # v1.7: ayat hiasan tanpa kotak (pada = "huruf")
     ayat_hiasan = []                     # v1.3: semua hiasan dalam satu ayat (dahulu hanya yang pertama; 'sekeliling' hilang)
     for h in rs.get("hiasan") or []:
         e = entri("hiasan", h["kod"])
-        if not e or e["laluan"] != "prompt":
+        if not e or not (e["laluan"] == "prompt" or (e["laluan"] == "anggaran" and h.get("pada") == "huruf")):
             continue
         pada = h.get("pada") or e["catatan"]
         satu = e["frasa"].startswith(("a ", "an ", "one "))
@@ -233,11 +241,18 @@ def terbit_mata(mata):
         elif pada == "sekeliling":
             ayat_hiasan.append("%s scattered around the lettering" % (e["frasa"][:1].upper() + e["frasa"][1:]))
             terbit.append("hiasan sekeliling = " + e["frasa"])
+        elif pada == "huruf":                # v1.7: tiada kotak sendiri; klein3 membaca hiasan_baki, model lain membaca hiasan
+            ayat = e["frasa"][:1].upper() + e["frasa"][1:]
+            ayat_hiasan.append(ayat)
+            baki.append(ayat + ".")
+            terbit.append("hiasan huruf = " + e["frasa"])
         elif pada == "latar" and not bm.get("latar_isi"):
             bm["latar_isi"] = e["frasa"]
             terbit.append("latar_isi = " + e["frasa"])
     if ayat_hiasan and not bm.get("hiasan"):
         bm["hiasan"] = "; ".join(ayat_hiasan[:1] + [a[:1].lower() + a[1:] for a in ayat_hiasan[1:]]) + "."
+    if baki and not bm.get("hiasan_baki"):
+        bm["hiasan_baki"] = " ".join(baki)
     if not bm:
         m.pop("blok_mata")
     return m, terbit

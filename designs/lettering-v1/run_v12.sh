@@ -24,6 +24,7 @@ for e1 in ${@:-moss ernie klein3 zturbo klein4b}; do
   for cubaan in 1 2 3; do
     baki=$(( HAD_SAAT - ($(date +%s) - t0) )); [ $baki -le 0 ] && { rc=124; break; }
     if [ -n "${PERINTAH_UJI:-}" ]; then timeout "$baki" bash -c "$PERINTAH_UJI" _ "$e1"   # ujian skrip ini sahaja
+    elif [ "$GEN_DEVICE" = space ] && { [ "$e1" = moss ] || [ "$e1" = klein3 ]; }; then timeout "$baki" python3 "$HERE/gen_space.py" "$e1" $IDS   # 23 Dis 2026: model sama di GPU Space
     elif [ "$e1" = moss ]; then timeout "$baki" python3 "$HERE/gen_moss.py" $IDS
     elif [ "$e1" = klein3 ]; then timeout "$baki" python3 "$HERE/gen_flux3.py" $IDS
     else timeout "$baki" python3 "$HERE/gen.py" "$e1" $IDS; fi

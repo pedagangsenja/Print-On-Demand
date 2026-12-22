@@ -24,20 +24,26 @@ import SK03_kedudukan
 import SK04_hitam_putih
 import SK16_lengkung
 import SK14_tirus
+import SK18_garis_luar
 
-VERSI = "5b v1.10 (1 Dis 2026)"  # v1.10: gabungan cawangan: SK01 v1.3 (sudut rujukan "tidak pasti" tidak diputar; dahulu "v1.7" sesi ecstatic-mayer) + SK16 lengkung baris pertama (dahulu SK16, "v1.7" sesi serene-carson) + SK14 tirus baris pertama (v1.8) + SK02 v1.2 tepi_utama (v1.9). v1.4 hab (ukur_semula + had_ikut_skala) + SK01 v1.1: kad tiada condong dengan sudut rujukan terukur diluruskan
+VERSI = "5b v1.11 (23 Dis 2026)"  # v1.11: SK18 garis luar pelekat dibuang dahulu (kad yang melarang outline). v1.10: gabungan cawangan: SK01 v1.3 (sudut rujukan "tidak pasti" tidak diputar; dahulu "v1.7" sesi ecstatic-mayer) + SK16 lengkung baris pertama (dahulu SK16, "v1.7" sesi serene-carson) + SK14 tirus baris pertama (v1.8) + SK02 v1.2 tepi_utama (v1.9). v1.4 hab (ukur_semula + had_ikut_skala) + SK01 v1.1: kad tiada condong dengan sudut rujukan terukur diluruskan
 MIN = 0.0005  # had bintik SK05 (bahagian kanvas) pada imej asal
 
 
 def betulkan(rgb, ruj, had=asas.HAD):
     # v1.7 (1 Dis 2026, keputusan pengguna): SK16 melenturkan baris pertama dahulu, bila kad ada rujukan lengkung.
     # v1.8 (1 Dis 2026): SK14 tirus baris pertama dahulu (sebelum lenturan), bila kad ada rujukan tirus.
-    t13 = t14 = None
+    t13 = t14 = t18 = None
+    # v1.11 (23 Dis 2026): SK18 dahulu, supaya ukuran condong / ruang tepi / kedudukan dibuat pada huruf, bukan garis luar.
+    if ruj.get("tiada_garis_luar"):
+        rgb, t18 = SK18_garis_luar.buang(rgb)
     if ruj.get("tirus_baris1_pct") is not None:
         rgb, t14 = SK14_tirus.tirus(rgb, ruj["tirus_baris1_pct"])
     if ruj.get("lengkung_baris1_pct") is not None:
         rgb, t13 = SK16_lengkung.lentur(rgb, ruj["lengkung_baris1_pct"])
     sebelum, M, tindakan, semasa = asas.ukur(rgb), np.eye(3), {}, rgb
+    if t18:
+        tindakan["SK18"] = t18
     if t14:
         tindakan["SK14"] = t14
     if t13:

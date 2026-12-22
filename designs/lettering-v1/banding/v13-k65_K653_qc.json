@@ -1,0 +1,232 @@
+{
+ "versi": "enjin v1.5",
+ "batch": "v13-k65",
+ "kod": "K653",
+ "ayat": "Stay Hungry Stay Foolish",
+ "rujukan": "IMG_5778a",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "klein3",
+   "imej": "K653_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "hungry"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "6 / 8",
+   "ciri_gagal": [
+    [
+     "condong_blok",
+     "naik sedikit ke kanan",
+     "naik jelas ke kanan"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "garis_sapuan",
+    "teras": false,
+    "dari": "ada",
+    "ke": "tiada",
+    "frasa_sasaran": null
+   },
+   "skor_maklumat": 69.0
+  },
+  {
+   "model": "klein3",
+   "imej": "K653_s7.png",
+   "ejaan_auto": "lulus auto",
+   "ejaan_hilang": [],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "1 / 3",
+   "ciri_semua": "4 / 7",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "condong",
+     "sangat condong"
+    ],
+    [
+     "condong_blok",
+     "mendatar",
+     "naik jelas ke kanan"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "condong",
+    "ke": "sangat condong",
+    "frasa_sasaran": "strongly slanted to the right"
+   },
+   "skor_maklumat": 77.8
+  },
+  {
+   "model": "moss",
+   "imej": "K653_s123.png",
+   "ejaan_auto": "tanda",
+   "ejaan_hilang": [
+    "hungry",
+    "foolish"
+   ],
+   "ejaan_tambahan": [
+    "cafils",
+    "small",
+    "your",
+    "wees"
+   ],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "1 / 3",
+   "ciri_semua": "2 / 7",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "condong sedikit",
+     "sangat condong"
+    ],
+    [
+     "condong_blok",
+     "mendatar",
+     "naik jelas ke kanan"
+    ],
+    [
+     "hubungan_baris",
+     "terpisah",
+     "bertindih sedikit"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ],
+    [
+     "bentuk_blok",
+     "segi empat",
+     "bujur / membulat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "condong sedikit",
+    "ke": "sangat condong",
+    "frasa_sasaran": "strongly slanted to the right"
+   },
+   "skor_maklumat": 57.9
+  },
+  {
+   "model": "moss",
+   "imej": "K653_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "hungry",
+    "foolish"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK18",
+    "SK04"
+   ],
+   "ciri_teras": "1 / 3",
+   "ciri_semua": "1 / 6",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "condong",
+     "sangat condong"
+    ],
+    [
+     "condong_blok",
+     "mendatar",
+     "naik jelas ke kanan"
+    ],
+    [
+     "hubungan_baris",
+     "rapat",
+     "bertindih sedikit"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ],
+    [
+     "bentuk_blok",
+     "segi empat",
+     "bujur / membulat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "condong",
+    "ke": "sangat condong",
+    "frasa_sasaran": "strongly slanted to the right"
+   },
+   "skor_maklumat": 70.2
+  },
+  {
+   "model": "moss",
+   "imej": "K653_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "hungry",
+    "foolish"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [
+    "SK18",
+    "SK04"
+   ],
+   "ciri_teras": "1 / 3",
+   "ciri_semua": "3 / 7",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "condong sedikit",
+     "sangat condong"
+    ],
+    [
+     "condong_blok",
+     "mendatar",
+     "naik jelas ke kanan"
+    ],
+    [
+     "hubungan_baris",
+     "terpisah",
+     "bertindih sedikit"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "condong sedikit",
+    "ke": "sangat condong",
+    "frasa_sasaran": "strongly slanted to the right"
+   },
+   "skor_maklumat": 70.7
+  }
+ ]
+}

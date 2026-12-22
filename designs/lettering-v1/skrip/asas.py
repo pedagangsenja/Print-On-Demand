@@ -26,7 +26,7 @@ HAD = dict(condong=1.5, tepi=2.0, pusat=1.5, kelabu_rata=0.3, latar=4)   # darja
 def rujukan(kid, condong=None, tepi=None):
     b = kad.BLOK[kid]
     r = dict(tepi_pct=kad.KAD[kid]["ruang_tepi"], condong_darjah=None, kad_condong=bool(b.get("condong")),
-             kad_bayang="shadow" in b.get("tepi", ""), sumber="kad")
+             kad_bayang="shadow" in b.get("tepi", ""), tiada_garis_luar="outline" in (b.get("tiada") or []), sumber="kad")
     if b.get("rujukan"):
         r.update(b["rujukan"])
     if condong is not None:

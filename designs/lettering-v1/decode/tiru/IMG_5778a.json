@@ -1,5 +1,5 @@
 {
- "versi": "kamus v1.6",
+ "versi": "kamus v1.7",
  "model": [
   "moss",
   "ernie",
@@ -8,21 +8,21 @@
  "ringkas": {
   "moss": {
    "boleh": 9,
-   "anggaran": 0,
+   "anggaran": 1,
    "tidak": 0,
-   "jumlah": 9
+   "jumlah": 10
   },
   "ernie": {
    "boleh": 9,
-   "anggaran": 0,
+   "anggaran": 1,
    "tidak": 0,
-   "jumlah": 9
+   "jumlah": 10
   },
   "klein3": {
    "boleh": 9,
-   "anggaran": 0,
+   "anggaran": 1,
    "tidak": 0,
-   "jumlah": 9
+   "jumlah": 10
   }
  },
  "item": [
@@ -149,10 +149,10 @@
   },
   {
    "kumpulan": "hiasan",
-   "kod": "GRS",
-   "nama": "garis pembahagi / rule",
+   "kod": "EKR",
+   "nama": "ekor swash keluar dari huruf pertama dan akhir kata besar",
    "pada": [
-    "sisi"
+    "huruf"
    ],
    "laluan": "prompt",
    "sampai_draf": true,
@@ -162,9 +162,29 @@
     "klein3": "teruji"
    },
    "bukti": {
-    "moss": "5 / 5 imej lulus",
-    "ernie": "5 / 5 imej lulus",
-    "klein3": "5 / 5 imej lulus"
+    "moss": "8 / 8 imej lulus",
+    "ernie": "12 / 15 imej lulus",
+    "klein3": "11 / 11 imej lulus"
+   }
+  },
+  {
+   "kumpulan": "hiasan",
+   "kod": "HSK",
+   "nama": "huruf pertama skrip besar, selebihnya huruf besar kecil",
+   "pada": [
+    "huruf"
+   ],
+   "laluan": "anggaran",
+   "sampai_draf": true,
+   "status": {
+    "moss": "anggaran",
+    "ernie": "anggaran",
+    "klein3": "anggaran"
+   },
+   "bukti": {
+    "moss": "tiada imej QC bagi model ini",
+    "ernie": "tiada imej QC bagi model ini",
+    "klein3": "tiada imej QC bagi model ini"
    }
   },
   {

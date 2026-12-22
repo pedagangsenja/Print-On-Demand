@@ -115,7 +115,7 @@ def cmd_decode(a):
         uk = S13.ukur(g, mt.get("kata"))
         rt, am_t = S13.resipi(uk, [x["kod"] if isinstance(x, dict) else x for x in (mt.get("resipi") or {}).get("kesan") or []],
                               kamus.entri)
-        r["tekstur"] = dict(ukuran=uk, resipi=rt, amaran=am_t)
+        r["tekstur"] = dict(r.get("tekstur") or {}, ukuran=uk, resipi=rt, amaran=am_t)
         d = S11.draf_kad(r)
         tr = kamus.tiru(r, d) if mt.get("resipi") else None
         if tr:

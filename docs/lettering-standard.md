@@ -784,6 +784,7 @@ Skrip di sini ialah kerja SELEPAS jana (pembetulan 5b dan kemasan langkah 6). Al
 | SK15 | Stensil semburan (`SK15_stensil.py`) | 6 | Celah stensil, titisan, tepi semburan, karat pada imej hitam putih | kod kamus STN, TSB, TTS | Dibina 1 Dis 2026 (sesi charming-pascal) kerana frasa stensil tidak muncul 18 / 18 imej K58; dijalankan pada 9 imej v13-k58b. Bentuk celah ikut peraturan mudah. Bukti lemah |
 | SK17 | Decode warna ikut peranan (`SK17_warna_decode.py`) | 1u | Warna setiap kata dan peranan daripada gambar upload → resipi warna kad | – | Dibina 1 Dis 2026; diuji pada 7 gambar upload; IMG_5775 = peta kad K3 buatan tangan. Bukti lemah |
 | SK14 | Tirus baris pertama (`SK14_tirus.py`) | 5b (sebelum SK16) | Skala menegak piksel baris pertama sahaja sekitar garis dasarnya, lurus ikut x, sehingga tirus sama dengan rujukan | `rujukan.tirus_baris1_pct` (garis_kata, cara SK09) | Dibina 1 Dis 2026 (keputusan pengguna, IMG_5775 'SUCCESS' -27.7%); diuji pada 9 imej v13-k55r-lk: 8 dijalankan, tirus -4.3..+2.5 → -27.2..-29.0 (Klein3 s42 ukuran selepas -9.5 tidak stabil; mata: tirus nampak), 1 dalam had (ERNIE s42 -25.8); 5b lulus 9/9. Satu laluan sahaja (ulang memberi ukuran berayun) |
+| SK18 | Buang garis luar pelekat (`SK18_garis_luar.py`) | 5b (pertama) | Buang komponen putih nipis dan panjang yang terpisah daripada huruf (garis luar gaya pelekat yang MOSS tambah sendiri) | `tiada` kad mengandungi "outline" | Dibina 23 Dis 2026 (K65). Dijalankan pada 9 imej v13-k65: garis dibuang pada 5 imej, huruf tidak disentuh; serpihan kecil tinggal pada 1 imej (moss K653_s7). Had: garis luar yang bercantum dengan huruf tidak dikesan. Bukti lemah (satu kad) |
 
 Semua skrip di `designs/lettering-v1/skrip/`. Jalan 5b penuh: `python3 skrip/betulkan.py <kad> <folder keluar> <imej…> [--condong D] [--tepi P]` (satu folder keluar bagi setiap model). Ukur gambar upload: `python3 skrip/SK05_ukur.py <gambar>`.
 
@@ -1184,3 +1185,10 @@ Setiap ubahan aturan (3.4–3.10) direkod di sini, dan juga dalam `designs/lette
 - Ujian laluan 3 pada satu ayat ~12 perkataan.
 - PyTorch, diffusers dan OCR dalam skrip setup environment.
 - Kerja lettering masih di 7 cawangan (tidak digabung, keputusan pengguna 25 Nov); peta: handover bahagian 6.
+
+### K65 skrip swash (IMG_5778a, 23 Dis 2026)
+- **Kamus v1.7:** EKR (ekor swash huruf pertama dan akhir kata besar) dan HSK (huruf pertama baris atas = skrip tinggi yang turun ke baris bawah; laluan anggaran). Kuasa dua frasa itu, 9 imej: ekor swash muncul pada semua imej; HSK 0 / 9. Pengguna meluluskan pembinaan frasa ini (kad decode, 23 Dis 2026).
+- **Laluan jana GPU:** `gen_space.py` (MOSS, FLUX 3 Klein melalui Space Hugging Face; `GEN_DEVICE=space`), prompt, seed dan kanvas sama. Kuota percuma habis selepas 9 imej.
+- **QC mata:** 6 / 9 lulus (klein3 3 / 3, MOSS 3 / 6). MOSS seed 123 menulis perkataan arahan ("SMALL CAPILS") dalam gambar pada kedua-dua ayat.
+- **Jurang dengan rujukan:** S skrip bersambung caps, condong huruf (rujukan lebih condong), swash bersilang bawah. Cadangan jana seterusnya: condong_huruf_utama -> "strongly slanted to the right" (SK10).
+- **Sudut blok:** SK09 = 24.2 darjah "tidak pasti", SK05 = 9.6 darjah; SK01 tidak memutar. Poster akhir dipusing 8 darjah selepas QC.

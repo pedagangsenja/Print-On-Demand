@@ -1,0 +1,45 @@
+{
+ "nota": "Enjin v1.5, K65 (IMG_5778a, 'Stay Hungry Stay Foolish'), ayat 3 = ayat rujukan (ujian tiru, bukan untuk jual), ayat 4 = 'Dream Boldly Live Fully'. MOSS + FLUX 3 Klein melalui Space Hugging Face, 768x1152, 22 Dis 2026. klein3 berhenti pada 3 imej (kuota ZeroGPU habis). Semakan mata Claude selepas 5b v1.11 (SK18 buang garis luar). Rujukan dalam semua imej: S skrip bersambung dengan TAY tidak ditiru.",
+ "v13-k65": {
+  "klein3": {
+   "K653_s42": [
+    true,
+    "Ejaan betul; paling hampir rujukan; skrip tebal licin, blok naik ke kanan"
+   ],
+   "K653_s7": [
+    true,
+    "Ejaan betul; ekor g menyentuh STAY kedua, masih mudah dibaca"
+   ],
+   "K654_s42": [
+    true,
+    "Ejaan betul; jalur berus kering dalam strok pada imej mentah; gelung dalam huruf o seperti e, masih dibaca Boldly"
+   ]
+  },
+  "moss": {
+   "K653_s42": [
+    true,
+    "Ejaan betul; swash besar dari h ke bawah; garis luar pelekat dibuang SK18"
+   ],
+   "K653_s7": [
+    false,
+    "Garis luar pelekat: serpihan kecil masih tinggal dekat STAY selepas SK18"
+   ],
+   "K653_s123": [
+    false,
+    "Ejaan: perkataan arahan SMALL dan CAFILS ditulis dalam gambar; teks liar"
+   ],
+   "K654_s42": [
+    true,
+    "Ejaan betul; swash kecil di sisi DREAM dan LIVE; garis luar pelekat dibuang SK18"
+   ],
+   "K654_s7": [
+    false,
+    "Bentuk: ekor B bertaut dengan D pada DREAM dan M menyentuh l"
+   ],
+   "K654_s123": [
+    false,
+    "Ejaan: perkataan arahan SMALL dan CAPILS ditulis dalam gambar; teks liar"
+   ]
+  }
+ }
+}
