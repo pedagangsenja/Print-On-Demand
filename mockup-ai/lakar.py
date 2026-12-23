@@ -27,8 +27,11 @@ WARNA = {
 def tetapan(x):
     """paras hingar permulaan dan lebihan nisbah lakaran bagi satu arahan"""
     if x["saiz"] == "24x36":
-        return 0.99, 1.0
-    return (0.98, 1.1) if x["saiz"] == "18x24" else (0.975, 1.1)
+        return 0.985, 0.98
+    senget = x["sudut"] in ("kiri", "kanan", "rendah")  # FLUX menyempitkan poster yang dilihat dari sisi
+    if x["saiz"] == "18x24":
+        return 0.975, 1.2 if senget else 1.06
+    return 0.975, 1.28 if senget else 1.1
 
 
 def penjuru(nisbah, w, h, yaw, pitch, roll, luas, cy, dasar, f=1.4):
