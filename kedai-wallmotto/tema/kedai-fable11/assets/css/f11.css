@@ -174,8 +174,6 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-gal__track::-webkit-scrollbar{display:none}
 .f11-gal__slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:390/384;overflow:hidden;background:var(--f11-band)}
 .f11-gal__img{display:block;width:100%;height:100%!important;object-fit:cover;object-position:50% 42%}
-.f11-gal__slide--chart{display:flex;align-items:center;justify-content:center;padding:24px;background:#fff;border:1px solid var(--f11-line)}
-.f11-gal__slide--chart>svg{width:100%;max-width:330px;height:auto}
 .f11-gal__thumbs{position:relative;display:flex;gap:8px;padding:8px var(--f11-pad) 0;overflow-x:auto;scrollbar-width:none}
 .f11-gal__thumbs::-webkit-scrollbar{display:none}
 .f11 .f11-gal__note{margin:10px var(--f11-pad) 0;font-size:13px;line-height:1.5;color:var(--f11-sub)}
@@ -184,7 +182,6 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-gal__th,.f11-gal__th:hover,.f11-gal__th:focus{display:flex;flex:0 0 auto;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border:1px solid var(--f11-line);border-radius:0;background:#fff;box-shadow:none;overflow:hidden;cursor:pointer}
 .f11-gal__th.is-on,.f11-gal__th.is-on:hover,.f11-gal__th.is-on:focus{border:2px solid var(--f11-ink)}
 .f11-gal__th img{display:block;width:100%;height:100%!important;object-fit:contain}
-.f11-gal__th--chart svg{width:34px;height:auto}
 .f11-gal__pin,.f11-gal__pin:hover,.f11-gal__pin:focus{display:none}
 .f11-pdp__box{padding:16px var(--f11-pad) 0}
 .f11-buy__h{font:600 28px/1.12 var(--f11-fh);letter-spacing:-.012em;color:var(--f11-ink)}
@@ -373,7 +370,6 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11 .f11-gal__note--d{display:block}
 .f11 .f11-gal__note--m{display:none}
 .f11-gal__th,.f11-gal__th:hover,.f11-gal__th:focus{width:61px;height:61px}
-.f11-gal__th--chart svg{width:44px}
 .f11-gal__main{flex:1}
 .f11-gal__slide{aspect-ratio:4/5}
 .f11-gal__img{object-position:50% 50%}
@@ -592,9 +588,6 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-doc__photo{margin:0 0 28px;max-width:520px}
 .f11-doc__photo img{display:block;width:100%;height:auto}
 /* Slaid imej semua saiz (dari fail cetak sebenar, latar krim dalam imej): penuh, tidak dipotong. */
-.f11-gal__slide--sizes{padding:0;border:0;background:#F4F1EC}
-.f11-gal__slide--sizes .f11-gal__img{width:100%;height:100%;object-fit:contain}
-.f11-gal__th--chart img{object-fit:cover!important;transform:scale(1.7)}
 
 /* Audit Web 3 (v0.10.0): huraian design, slaid "What you get", zum poster putih nampak tepi */
 .f11-about{margin:22px 0 8px}
@@ -602,8 +595,6 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-about p{margin:0 0 10px!important;font-size:15px;line-height:1.55;color:var(--f11-sub)}
 .f11-about p.f11-about__w{color:var(--f11-ink)}
 .f11-about__k{display:block;margin-bottom:2px;font-size:13px;color:var(--f11-sub)}
-.f11-gal__slide--get>svg{max-width:360px}
-.f11-gal__th--get svg{width:30px!important}
 .f11-zb,.f11-zb::backdrop{background:var(--f11-band)}
 .f11-zb__img{outline:1px solid var(--f11-line);outline-offset:-1px}
 /* Bar admin WordPress (pentadbir log masuk sahaja): laci troli mula di bawah bar, tajuk tidak tertutup */
@@ -726,44 +717,6 @@ html{scroll-padding-top:72px}
 @media (min-width:600px){.f11-sg{height:auto;max-height:88vh;border-radius:8px}}
 /* v0.11.30: butang cadangan yang baru ditekan masih berfokus, jadi peraturan :focus memaparkannya dalam format yang salah dan ketikan seterusnya hilang. */
 .f11-pdp[data-f11-fmt=digital] .f11-card__add--pr,.f11-pdp:not([data-f11-fmt=digital]) .f11-card__add--dg{display:none!important}
-/* v0.11.31 (pemilik 23 Dis 2026): slaid "Sizes" dan "What you get" ikut format dipilih. */
-.f11-only--dg,.f11-pdp[data-f11-fmt=digital] .f11-only--pr{display:none}
-.f11-pdp[data-f11-fmt=digital] .f11-only--dg{display:contents}
-.f11-only--pr{display:contents}
-.f11-gal__th26{display:none;font-size:12px;font-weight:600;line-height:1.15;text-align:center;color:var(--f11-ink)}
-.f11-pdp[data-f11-fmt=digital] .f11-gal__th26{display:block}
-.f11-pdp[data-f11-fmt=digital] .f11-gal__th--chart:not(.f11-gal__th--get)>img,.f11-pdp[data-f11-fmt=digital] .f11-gal__th--chart:not(.f11-gal__th--get)>svg{display:none}
-.f11-gal__slide--sizes>.f11-zoom,.f11-szp--dg{display:none}
-.f11-pdp[data-f11-fmt=unframed] .f11-gal__slide--sizes>.f11-zoom,.f11-pdp[data-f11-fmt=framed] .f11-gal__slide--sizes>.f11-zoom{display:block}
-.f11-pdp[data-f11-fmt=digital] .f11-szp--dg{display:block}
-.f11-pdp[data-f11-fmt=digital] .f11-szp--both,.f11-pdp[data-f11-fmt=unframed] .f11-szp--both,.f11-pdp[data-f11-fmt=framed] .f11-szp--both{display:none}
-.f11-szp,.f11-wyg{width:100%;max-width:520px;margin:auto;padding:52px 16px 12px;text-align:center;color:var(--f11-ink)}
-.f11-szp__t,.f11-wyg__t{font-size:16px;font-weight:600;line-height:1.3}
-.f11 .f11-szp p,.f11 .f11-wyg p{margin:2px 0 0;font-size:14px;line-height:1.4;color:var(--f11-sub)}
-.f11-wyg p strong{white-space:nowrap;font-weight:600;color:var(--f11-ink)}
-.f11-szp__img{display:block;width:100%;height:auto;aspect-ratio:1/.53;object-fit:cover;object-position:50% 64%;margin:2px 0 10px}
-.f11-szp ul{display:grid;grid-template-columns:repeat(30,1fr);gap:6px 0;margin:12px 0 0;padding:0;list-style:none}
-.f11-szp li{grid-column:span 6;margin:0 3px;padding:6px 0;border:1px solid var(--f11-line);border-radius:4px;background:#fff;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap}
-.f11-szp li:nth-child(21){grid-column:span 10}
-.f11-szp li:nth-child(n+22){grid-column:span 4}
-.f11-gal__slide--get{padding:0}
-.f11-pdp:not([data-f11-fmt=landing]) .f11-wyg__each{display:none}
-.f11-wyg__h{font-size:16px;font-weight:600;line-height:1.3;margin-bottom:12px}
-.f11-wyg__c{display:flex;gap:20px}
-.f11-wyg__b{flex:1;min-width:0}
-.f11-wyg__a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:158px;margin-bottom:10px}
-.f11-wyg__a img{width:auto;height:118px;max-width:none;border:1px solid var(--f11-line)}
-.f11-wyg__tube{width:112px;height:auto;flex:none}
-.f11-wyg__b--dg .f11-wyg__a{flex-direction:row;gap:6px}
-.f11-wyg__b--dg .f11-wyg__a img{height:auto;width:calc(50% - 3px);max-width:84px}
-.f11-pdp[data-f11-fmt=digital] .f11-wyg__b--pr,.f11-pdp[data-f11-fmt=unframed] .f11-wyg__b--dg,.f11-pdp[data-f11-fmt=framed] .f11-wyg__b--dg{display:none}
-.f11-pdp[data-f11-fmt=digital] .f11-wyg__a,.f11-pdp[data-f11-fmt=unframed] .f11-wyg__a{height:192px}
-.f11-pdp[data-f11-fmt=unframed] .f11-wyg__b--pr .f11-wyg__a img{height:150px}
-.f11-pdp[data-f11-fmt=unframed] .f11-wyg__tube{width:140px}
-.f11-pdp[data-f11-fmt=digital] .f11-wyg__b--dg .f11-wyg__a{gap:12px}
-.f11-pdp[data-f11-fmt=digital] .f11-wyg__b--dg .f11-wyg__a img{width:auto;height:180px;max-width:46%;object-fit:contain}
-@media (max-width:359.98px){.f11-szp,.f11-wyg{padding-top:48px;padding-bottom:4px}.f11-szp ul{gap:4px 0;margin-top:6px}.f11-szp li{margin:0 2px;padding:3px 0;font-size:12px}.f11 .f11-szp p,.f11 .f11-wyg p{font-size:13px}.f11-wyg__h{margin-bottom:4px}.f11-wyg__a,.f11-pdp[data-f11-fmt] .f11-wyg__a{height:128px;margin-bottom:6px;gap:6px}.f11-wyg__a img,.f11-pdp[data-f11-fmt] .f11-wyg__b--pr .f11-wyg__a img{height:94px}.f11-pdp[data-f11-fmt=digital] .f11-wyg__b--dg .f11-wyg__a img{height:124px}}
-@media (min-width:1024px){.f11-szp ul{gap:8px 0;margin-top:18px}.f11-szp li{padding:10px 0;font-size:15px}.f11-szp__t,.f11-wyg__t,.f11-wyg__h{font-size:19px}.f11 .f11-szp p,.f11 .f11-wyg p{font-size:15px}.f11-wyg__a,.f11-pdp[data-f11-fmt] .f11-wyg__a{height:270px}.f11-wyg__a img,.f11-pdp[data-f11-fmt] .f11-wyg__b--pr .f11-wyg__a img{height:215px}.f11-wyg__b--dg .f11-wyg__a img{max-width:120px}}
 /* v0.11.32 (pemilik 23 Dis 2026): "Frame not included" pada gambar utama (kecil, di bawah bingkai), bar beli dan troli. */
 .f11-gal__slide{position:relative}
 .f11-gal__nf{position:absolute;left:8px;bottom:4px;padding:0 6px;border-radius:3px;background:rgba(255,255,255,.92);color:var(--f11-ink);font-size:12px;font-weight:500;line-height:18px;pointer-events:none}
@@ -789,4 +742,3 @@ html{scroll-padding-top:72px}
 .f11-pdp__box [data-f11-format] .f11-lab{margin:8px 0 6px}
 .f11-pdp__box .f11-chips--fmt .f11-chip{height:50px}
 }
-@media (max-width:359.98px){.f11-wyg__a,.f11-pdp[data-f11-fmt] .f11-wyg__a{height:112px;margin-bottom:4px}.f11-wyg__a img,.f11-pdp[data-f11-fmt] .f11-wyg__b--pr .f11-wyg__a img{height:80px}}

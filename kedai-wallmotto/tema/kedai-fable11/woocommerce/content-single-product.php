@@ -22,10 +22,9 @@ if ( ! $product->is_type( 'variable' ) ) {
 $d      = f11_product_data( $product );
 $main   = (int) $product->get_image_id();
 $gal    = array_map( 'intval', $product->get_gallery_image_ids() );
-$f11_sz = 0; // imej semua saiz (fail ...-poster-sizes): dipapar sebagai slaid saiz, bukan slaid biasa
+// v0.11.35 (pemilik 23 Dis 2026): galeri = mockup + design rata sahaja. Imej semua saiz (fail ...-poster-sizes) dipapar di bawah pemilih saiz dan dalam Size guide.
 foreach ( $gal as $f11_k => $f11_g ) {
 	if ( false !== strpos( (string) get_post_meta( $f11_g, '_wp_attached_file', true ), '-poster-sizes' ) ) {
-		$f11_sz = (int) $f11_g;
 		unset( $gal[ $f11_k ] );
 	}
 }
@@ -38,7 +37,6 @@ foreach ( array_reverse( $gal ) as $f11_g ) { // mockup pandangan jauh terakhir 
 	$f11_gm = wp_get_attachment_metadata( $f11_g );
 	if ( ! empty( $f11_gm['width'] ) && $f11_gm['height'] <= 1.2 * $f11_gm['width'] ) { $room = (int) $f11_g; break; }
 }
-$f11_si = f11_size_images( $product ); // design setiap saiz untuk carta (pratonton saiz hidup)
 $cross  = $product->get_cross_sell_ids();
 if ( ! $cross ) {
 	$cross = wc_get_related_products( $product->get_id(), 4 );
@@ -66,27 +64,18 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 					<?php foreach ( $slides as $i => $id ) : ?>
 					<button type="button" class="f11-gal__th<?php echo 0 === $i ? ' is-on' : ''; ?>" aria-label="Photo <?php echo (int) $i + 1; ?>" data-f11-slide="<?php echo (int) $i; ?>"><?php echo wp_get_attachment_image( $id, 'medium', false, array( 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'low', 'decoding' => 'async', 'sizes' => '64px' ) ); // v0.11.22 (G13): gambar kecil dimuat terus, saiz ikut kotak sebenar ?></button>
 					<?php endforeach; ?>
-					<button type="button" class="f11-gal__th f11-gal__th--chart" aria-label="All sizes" data-f11-slide="<?php echo count( $slides ); ?>"><?php echo $f11_sz ? wp_get_attachment_image( $f11_sz, 'medium', false, array( 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'low', 'decoding' => 'async', 'sizes' => '110px' ) ) : f11_sizechart( 62, '', false, false ); ?><span class="f11-gal__th26">26<br>sizes</span></button>
-					<button type="button" class="f11-gal__th f11-gal__th--chart f11-gal__th--get" aria-label="What you get" data-f11-slide="<?php echo count( $slides ) + 1; ?>"><span class="f11-only--pr"><?php echo f11_wyg_icon(); ?></span><span class="f11-only--dg"><?php echo f11_wyg_icon( true ); ?></span></button>
 				</div>
 				<div class="f11-gal__main">
 					<div class="f11-gal__track" data-f11-track tabindex="0" aria-label="Product photos">
-						<?php $f11_flat = 0; foreach ( $slides as $i => $id ) : ?>
+						<?php foreach ( $slides as $i => $id ) : ?>
 						<?php $f11_m = wp_get_attachment_metadata( $id ); $f11_tall = ! empty( $f11_m['height'] ) && $f11_m['height'] > 1.2 * $f11_m['width']; ?>
 						<?php $f11_img = wp_get_attachment_image( $id, $f11_tall ? 'large' : 'full', false, array( 'class' => 'f11-gal__img', 'loading' => 0 === $i ? 'eager' : 'lazy', 'fetchpriority' => 0 === $i ? 'high' : 'auto', 'decoding' => 'async', 'sizes' => F11_GAL_SIZES ) ); ?>
-						<?php if ( $f11_tall ) { $f11_flat = $id; } ?>
 						<?php if ( $f11_tall ) : // Design rata (tanpa bingkai, tanpa mockup): WAJIB boleh zum supaya tulisan kecil terbaca. ?>
 						<div class="f11-gal__slide f11-gal__slide--fit"><a class="f11-zoom" href="<?php echo esc_url( wp_get_original_image_url( $id ) ); // fail asal: WordPress mengecilkan gambar > 2560 px ?>" data-f11-zoom aria-label="Zoom in on the full design"><?php echo $f11_img; ?><span class="f11-zoom__hint"><?php echo f11_icon( 'search', 16, '1.8' ); ?>Zoom</span></a></div>
 						<?php else : ?>
 						<div class="f11-gal__slide"><?php echo $f11_img; ?><?php if ( 0 === $i ) : ?><span class="f11-gal__nf">Frame not included</span><?php endif; ?></div>
 						<?php endif; ?>
 						<?php endforeach; ?>
-						<?php if ( $f11_sz ) : // dari 5 fail cetak sebenar; boleh zum supaya label + design 8x10 terbaca ?>
-						<div class="f11-gal__slide f11-gal__slide--chart f11-gal__slide--sizes"><a class="f11-zoom" href="<?php echo esc_url( wp_get_original_image_url( $f11_sz ) ); ?>" data-f11-zoom aria-label="Zoom in on all five sizes"><?php echo wp_get_attachment_image( $f11_sz, 'full', false, array( 'class' => 'f11-gal__img', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => F11_GAL_SIZES ) ); ?><span class="f11-zoom__hint"><?php echo f11_icon( 'search', 16, '1.8' ); ?>Zoom</span></a><?php echo f11_sizes_panels( $f11_sz ); ?></div>
-						<?php else : ?>
-						<div class="f11-gal__slide f11-gal__slide--chart"><?php echo f11_sizechart( 330, '', true, true, $f11_si ); ?></div>
-						<?php endif; ?>
-						<div class="f11-gal__slide f11-gal__slide--chart f11-gal__slide--get"><?php echo f11_whatyouget( $product, $f11_flat ); ?></div>
 					</div>
 					<a class="f11-btn f11-btn--ghost f11-gal__pin" aria-label="Save to Pinterest" href="<?php echo esc_url( f11_pin_url( $product ) ); ?>" target="_blank" rel="noopener"><?php echo f11_icon( 'save', 17, '1.8' ); ?><span>Save<span class="f11-gal__pin-x"> to Pinterest</span></span></a>
 				</div>
