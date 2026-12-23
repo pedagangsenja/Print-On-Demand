@@ -384,14 +384,25 @@ function f11_buybox( $product, $d ) {
 	<?php
 }
 
-function f11_pin_url( $product ) {
-	$img = wp_get_attachment_image_url( $product->get_image_id(), 'full' );
-	return add_query_arg(
-		array(
-			'url'         => rawurlencode( get_permalink( $product->get_id() ) ),
-			'media'       => rawurlencode( (string) $img ),
-			'description' => rawurlencode( $product->get_name() ),
-		),
-		'https://www.pinterest.com/pin/create/button/'
+/**
+ * v0.11.40: apa yang disimpan pembeli ke Pinterest. Gambar = imej pin 2:3 produk (meta `f11_pin_image`, ID lampiran);
+ * jika belum ada, gambar utama produk. Huraian = ayat pertama produk + format yang dijual (tanpa bingkai).
+ */
+function f11_pin_data( $product ) {
+	$aid = (int) $product->get_meta( 'f11_pin_image' );
+	$img = $aid ? wp_get_attachment_image_url( $aid, 'full' ) : false;
+	if ( ! $img ) {
+		$img = wp_get_attachment_image_url( $product->get_image_id(), 'full' );
+	}
+	$ayat = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( $product->get_short_description() ) ) );
+	$ayat = preg_match( '/^.+?[.!?](?=\s|$)/u', $ayat, $m ) ? $m[0] . ' ' : '';
+	return array(
+		'url'         => get_permalink( $product->get_id() ),
+		'media'       => (string) $img,
+		'description' => html_entity_decode( $product->get_name(), ENT_QUOTES, 'UTF-8' ) . ' poster. ' . $ayat . 'Printed poster or digital download, frame not included.',
 	);
+}
+
+function f11_pin_url( $product ) {
+	return add_query_arg( array_map( 'rawurlencode', f11_pin_data( $product ) ), 'https://www.pinterest.com/pin/create/button/' );
 }

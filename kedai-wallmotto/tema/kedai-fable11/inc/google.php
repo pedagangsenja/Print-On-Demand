@@ -310,6 +310,7 @@ add_action(
 			'name'     => get_bloginfo( 'name' ),
 			'url'      => home_url( '/' ),
 			'logo'     => get_stylesheet_directory_uri() . '/assets/img/favicon-192.png',
+			'sameAs'   => array( F11_PINTEREST ),
 		);
 		echo '<script type="application/ld+json">' . wp_json_encode( $org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 	},

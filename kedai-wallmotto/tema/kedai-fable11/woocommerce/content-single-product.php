@@ -67,9 +67,10 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 				</div>
 				<div class="f11-gal__main">
 					<div class="f11-gal__track" data-f11-track tabindex="0" aria-label="Product photos">
+						<?php $f11_pd = f11_pin_data( $product ); ?>
 						<?php foreach ( $slides as $i => $id ) : ?>
 						<?php $f11_m = wp_get_attachment_metadata( $id ); $f11_tall = ! empty( $f11_m['height'] ) && $f11_m['height'] > 1.2 * $f11_m['width']; ?>
-						<?php $f11_img = wp_get_attachment_image( $id, $f11_tall ? 'large' : 'full', false, array( 'class' => 'f11-gal__img', 'loading' => 0 === $i ? 'eager' : 'lazy', 'fetchpriority' => 0 === $i ? 'high' : 'auto', 'decoding' => 'async', 'sizes' => F11_GAL_SIZES ) ); ?>
+						<?php $f11_img = wp_get_attachment_image( $id, $f11_tall ? 'large' : 'full', false, array( 'class' => 'f11-gal__img', 'loading' => 0 === $i ? 'eager' : 'lazy', 'fetchpriority' => 0 === $i ? 'high' : 'auto', 'decoding' => 'async', 'sizes' => F11_GAL_SIZES, 'data-pin-url' => $f11_pd['url'], 'data-pin-media' => $f11_pd['media'], 'data-pin-description' => $f11_pd['description'] ) ); ?>
 						<?php if ( $f11_tall ) : // Design rata (tanpa bingkai, tanpa mockup): WAJIB boleh zum supaya tulisan kecil terbaca. ?>
 						<div class="f11-gal__slide f11-gal__slide--fit"><a class="f11-zoom" href="<?php echo esc_url( wp_get_original_image_url( $id ) ); // fail asal: WordPress mengecilkan gambar > 2560 px ?>" data-f11-zoom aria-label="Zoom in on the full design"><?php echo $f11_img; ?><span class="f11-zoom__hint"><?php echo f11_icon( 'search', 16, '1.8' ); ?>Zoom</span></a></div>
 						<?php else : ?>

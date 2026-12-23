@@ -133,6 +133,7 @@ function f11_footer() {
 				<div class="f11-logo"><?php echo esc_html( $name ); ?></div>
 				<p>Typography posters designed by an independent studio and printed to order.</p>
 				<p><a class="f11-link" href="mailto:<?php echo esc_attr( f11_brand_email() ); ?>"><?php echo esc_html( f11_brand_email() ); ?></a></p>
+				<p><a class="f11-link" href="<?php echo esc_url( F11_PINTEREST ); ?>" target="_blank" rel="me noopener">Follow us on Pinterest</a></p>
 			</div>
 			<?php foreach ( f11_footer_cols() as $h => $links ) : ?>
 			<nav class="f11-foot__col" aria-label="<?php echo esc_attr( $h ); ?>">
