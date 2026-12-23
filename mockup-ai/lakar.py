@@ -51,7 +51,7 @@ def penjuru(nisbah, w, h, yaw, pitch, roll, luas, cy, dasar, f=1.4):
     return q
 
 
-def lukis(x, benih, w, h, lebih=1.0, luas=.30):
+def lukis(x, benih, w, h, lebih=1.0, luas=.26):
     """x = satu baris arahan.py -> (lakaran PIL RGB, penjuru kertas yang diminta)."""
     r = random.Random(f"{x['tempat']}{x['p']}{benih}")
     dinding, lantai, paras = WARNA.get(x["tempat"], (KRIM, OAK, .84))
@@ -82,7 +82,22 @@ def lukis(x, benih, w, h, lebih=1.0, luas=.30):
     d = ImageDraw.Draw(im)
     d.polygon([tuple(a) for a in luar], fill=BINGKAI[x["bingkai"]])
     d.polygon([tuple(a) for a in q], fill=(246, 243, 238))
-    return im, q
+    return cahaya(im, r), q
+
+
+def cahaya(im, r):
+    """jalur cahaya tingkap hangat yang kabur, supaya lakaran tidak menarik gambar menjadi rata"""
+    w, h = im.size
+    m = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(m)
+    arah, y = r.choice((-1, 1)), r.uniform(-.15, .15) * h
+    for tinggi, geser in ((.30, 0), (.22, .42)):
+        a, b = y + geser * h, y + (geser + tinggi) * h
+        x0, x1 = (0, w) if arah > 0 else (w, 0)
+        d.polygon([(x0, a), (x1, a + .45 * h), (x1, b + .45 * h), (x0, b)], fill=255)
+    m = np.asarray(m.filter(ImageFilter.GaussianBlur(w * .035)), np.float32)[..., None] / 255
+    k = np.array([.84, .83, .83]) * (1 - m) + np.array([1.06, 1.0, .92]) * m
+    return Image.fromarray((np.asarray(im, np.float32) * k).clip(0, 255).astype(np.uint8))
 
 
 def jana(p, emb, sk, benih, s0, langkah=4):
