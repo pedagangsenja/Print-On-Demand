@@ -154,8 +154,9 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-card{display:flex;flex-direction:column;min-width:0}
 .f11-card__frame{position:relative;display:block;overflow:hidden}
 .f11-card__frame--flat{aspect-ratio:4/5;background:var(--f11-band)}
+/* aspect-ratio mesti nombor, bukan auto: Chrome beri gambar lazy sizes="auto" tinggi 1500 px jika tiada nisbah (v0.11.41) */
 /* box-shadow, bukan filter:drop-shadow: enjin WebKit melukis petak hitam di penjuru halaman (23 Dis 2026) */
-.f11 .f11-card__img--flat{position:absolute;inset:0;width:70%;margin:auto;aspect-ratio:auto;background:none;box-shadow:0 3px 8px rgba(23,32,28,.2)}
+.f11 .f11-card__img--flat{position:absolute;inset:0;width:70%;height:auto;margin:auto;aspect-ratio:2/3;background:none;box-shadow:0 3px 8px rgba(23,32,28,.2)}
 .f11-card__frame .f11-card__img--room{position:absolute;inset:0;height:100%;opacity:0}
 @media (hover:none){.f11-card__frame .f11-card__img--room{display:none}}
 @media (hover:hover){.f11-card__a:hover .f11-card__frame .f11-card__img--room,.f11-card__a:focus-visible .f11-card__frame .f11-card__img--room{opacity:1}}
@@ -550,7 +551,7 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-zb.is-in .f11-zb__img{flex:none;max-width:none;max-height:none;width:max(100%,min(2000px,300vw));height:auto;margin:0;cursor:zoom-out}
 .f11-zb__x{position:fixed;top:12px;right:12px;height:44px;padding:0 16px;border:1px solid var(--f11-ink);border-radius:6px;background:#fff;font:600 15px/1 var(--f11-fb,inherit);color:var(--f11-ink);cursor:pointer}
 .f11-zb__tip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);margin:0;padding:8px 12px;border-radius:6px;background:var(--f11-ink);font-size:13px;line-height:1;color:#fff;white-space:nowrap;pointer-events:none}
-.f11-gal__slide--fit .f11-gal__img{width:auto;margin:0 auto;object-fit:contain;object-position:50% 50%;box-shadow:0 6px 14px rgba(23,32,28,.18)}
+.f11-gal__slide--fit .f11-gal__img{width:auto;margin:0 auto;aspect-ratio:2/3;object-fit:contain;object-position:50% 50%;box-shadow:0 6px 14px rgba(23,32,28,.18)}
 .f11-hero__img img{object-position:50% 0}
 /* Animasi kecil bila pembeli bertindak (hover, klik): 150-250 ms, transform + opacity sahaja */
 @media (prefers-reduced-motion:no-preference){
