@@ -747,3 +747,9 @@ html{scroll-padding-top:72px}
 /* Jadual: ukuran tidak pecah dua baris di telefon */
 .f11-table--size td:nth-child(2),.f11-table--files td:last-child{white-space:nowrap}
 @media (max-width:359.98px){.f11-table--files td,.f11-table--files th{font-size:13px;padding-right:6px}}
+/* v0.11.38: kilauan sekali pada butang beli selepas pembeli selesai memilih (Azim 23 Dis 2026); transform sahaja, tidak menghalang ketikan */
+@media (prefers-reduced-motion:no-preference){
+.f11-btn.is-shine{position:relative;overflow:hidden;isolation:isolate}
+.f11-btn.is-shine::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.12) 25%,rgba(255,255,255,.36) 50%,rgba(255,255,255,.12) 75%,rgba(255,255,255,0));transform:translateX(-125%) skewX(-16deg);animation:f11-shine 800ms ease-in-out 200ms 1 both;pointer-events:none}
+@keyframes f11-shine{from{transform:translateX(-125%) skewX(-16deg)}to{transform:translateX(250%) skewX(-16deg)}}
+}

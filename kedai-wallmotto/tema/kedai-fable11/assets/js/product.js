@@ -150,7 +150,7 @@
 	}
 	function doAdd(id, b, label, done) {
 		if (busy) { return; }
-		busy = true; b.classList.add('is-busy'); b.setAttribute('aria-busy', 'true'); say('', false);
+		busy = true; shine(false); b.classList.add('is-busy'); b.setAttribute('aria-busy', 'true'); say('', false);
 		label.textContent = 'Adding\u2026'; /* tanda sedang tambah: tulisan + gelang berpusing (Test Drive 13 Dis, dapatan 8) */
 		addItem(id).then(function (cart) {
 			label.textContent = 'Added'; b.classList.add('is-done'); say('Added to your cart.', false); warm();
@@ -167,8 +167,18 @@
 		say(st.f ? 'Choose a size first.' : 'Choose a format first.', false);
 	}
 
+	/* v0.11.38: satu kilauan pada butang beli sebaik pilihan lengkap (belum sedia -> sedia). Tidak semasa halaman dibuka dan tidak bila hanya tukar saiz. */
+	var shineT = 0;
+	function shine(on) {
+		clearTimeout(shineT);
+		[btn, stBtn].forEach(function (b) { if (b) { b.classList.toggle('is-shine', on); } });
+		if (on) { shineT = setTimeout(function () { shine(false); }, 1200); }
+	}
 	form.addEventListener('change', function (e) {
+		var wasReady = !btn.classList.contains('is-wait');
 		say('', false); render(true); stShow();
+		var ready = !btn.classList.contains('is-wait');
+		if (!ready || busy) { shine(false); } else if (!wasReady && !reduce) { shine(true); }
 		/* v0.11.33: di telefon bar beli naik dan menutup butang format; tatal sedikit supaya pilihan, "You get" dan saiz nampak bersama. */
 		if (e.isTrusted && e.target.name === 'f11_format' && sticky && sticky.classList.contains('is-on') && window.innerWidth < 600) {
 			if (fmtFs.getBoundingClientRect().bottom > window.innerHeight - sticky.offsetHeight) { window.scrollBy({ top: fmtFs.getBoundingClientRect().top - 72, behavior: reduce ? 'auto' : 'smooth' }); }
