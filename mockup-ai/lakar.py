@@ -56,7 +56,7 @@ def penjuru(nisbah, w, h, yaw, pitch, roll, luas, cy, dasar, f=1.4):
 def lukis(x, benih, w, h, lebih=1.0, luas=.30):
     """x = satu baris arahan.py -> (lakaran PIL RGB, penjuru kertas yang diminta)."""
     r = random.Random(f"{x['tempat']}{x['p']}{benih}")
-    dinding, lantai, paras = WARNA.get(x["tempat"], (KRIM, OAK, .84))
+    dinding, lantai, paras = x.get("warna") or WARNA.get(x["tempat"], (KRIM, OAK, .84))
     s, sisi = x["sudut"], -1 if "from the left side" in x["p"] or "the left side, looking" in x["p"] else 1
     yaw = pitch = roll = 0
     if s in ("kiri", "kanan"):
@@ -67,12 +67,19 @@ def lukis(x, benih, w, h, lebih=1.0, luas=.30):
         roll = (-1 if "counter-clockwise" in x["p"] else 1) * (12 if "twelve" in x["p"] else 8)
     elif s == "lurus":
         pitch = -2
+    if x.get("pusing"):  # sudut khas gaya.py
+        yaw, pitch, roll = x["pusing"]
     tepi = .028
-    q = penjuru(NISBAH[x["saiz"]] * lebih, w, h, yaw, pitch, roll, luas, .5 if s.startswith("rata") else .46, paras and paras - .02 if paras and paras < .9 else None)
+    q = penjuru(NISBAH[x["saiz"]] * lebih, w, h, yaw, pitch, roll, luas, x.get("cy") or (.5 if s.startswith("rata") else .46), paras and paras - .02 if paras and paras < .9 else None)
     im = Image.new("RGB", (w, h), dinding)
     if paras:
-        ImageDraw.Draw(im).rectangle((0, paras * h, w, h), fill=lantai)
+        c, u = (q[2] + q[3]) / 2, q[2] - q[3]
+        g = u[1] / u[0] if roll and not s.startswith("rata") else 0  # kamera miring: garis lantai ikut condong
+        y = c[1] - .01 * h if g else paras * h
+        ImageDraw.Draw(im).polygon([(0, y - g * c[0]), (w, y + g * (w - c[0])), (w, h), (0, h)], fill=lantai)
     im = im.filter(ImageFilter.GaussianBlur(w * .02))
+    if x.get("corak"):
+        im = corak(im, x["corak"], q.mean(0), r)
     t = float(tepi * np.hypot(*(q[1] - q[0]))) + 2
     luar = []
     for i in range(4):
@@ -84,7 +91,67 @@ def lukis(x, benih, w, h, lebih=1.0, luas=.30):
     d = ImageDraw.Draw(im)
     d.polygon([tuple(a) for a in luar], fill=BINGKAI[x["bingkai"]])
     d.polygon([tuple(a) for a in q], fill=(246, 243, 238))
-    return cahaya(im, r), q
+    return im if x.get("corak") else cahaya(im, r), q
+
+
+def corak(im, jenis, c, r):
+    """cahaya istimewa pada dinding (gaya.py): matahari bulat, kaca warna, renda, riak air, bidai, jejari, hati, bintik pelangi / disko"""
+    w, h = im.size
+    m = Image.new("RGBA", (w, h), (255, 255, 255, 0))
+    d = ImageDraw.Draw(m)
+    hangat, kabur = (255, 246, 222), .006
+    if jenis == "bulat":
+        for k, warna in ((.52, (255, 176, 140)), (.44, (255, 150, 104)), (.33, (255, 196, 120))):
+            d.ellipse((c[0] - k * w, c[1] * .82 - k * w, c[0] + k * w, c[1] * .82 + k * w), fill=warna + (255,))
+        kabur = .02
+    elif jenis == "kaca":
+        for i in range(-3, 9):
+            for j in range(8):
+                x0, y0 = (i + j * .55) * w * .17, j * h * .11
+                d.polygon([(x0, y0), (x0 + w * .15, y0 + h * .03), (x0 + w * .22, y0 + h * .12), (x0 + w * .07, y0 + h * .09)],
+                          fill=r.choice([(250, 170, 180), (255, 200, 150), (168, 218, 216), (252, 226, 150), (222, 186, 226)]) + (200,))
+        kabur = .012
+    elif jenis == "renda":
+        for i in range(-1, 9):
+            for j in range(-1, 13):
+                x0, y0 = (i + .5 * (j % 2)) * w * .14, j * w * .13
+                for s in range(6):
+                    a = s * math.pi / 3
+                    e, k = (x0 + math.cos(a) * w * .034, y0 + math.sin(a) * w * .034), w * .017
+                    d.ellipse((e[0] - k, e[1] - k, e[0] + k, e[1] + k), fill=hangat + (235,))
+                d.ellipse((x0 - w * .011, y0 - w * .011, x0 + w * .011, y0 + w * .011), fill=hangat + (235,))
+        kabur = .004
+    elif jenis == "riak":
+        for j in range(-2, 30):
+            p = [(i * w / 40, j * h * .035 + math.sin(i * .55 + j * 1.9) * h * .016 + math.sin(i * .21 + j) * h * .014) for i in range(42)]
+            d.line(p, fill=hangat + (255,), width=int(w * .012))
+        kabur = .005
+    elif jenis == "bidai":
+        for j in range(-8, 26):
+            y = j * h * .05
+            d.polygon([(0, y), (w, y + h * .22), (w, y + h * .245), (0, y + h * .025)], fill=hangat + (255,))
+        kabur = .004
+    elif jenis == "jejari":
+        for s in range(44):
+            a = s * math.pi / 22
+            d.polygon([(0, h * .72), (math.cos(a) * 2 * h, h * .72 + math.sin(a) * 2 * h), (math.cos(a + .07) * 2 * h, h * .72 + math.sin(a + .07) * 2 * h)], fill=hangat + (235,))
+        kabur = .008
+    elif jenis == "hati":
+        k, cx, cy = w * .030, c[0] - w * .1, h * .27
+        d.polygon([(cx + k * 16 * math.sin(a) ** 3, cy - k * (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a))) for a in np.linspace(0, 2 * math.pi, 90)], fill=hangat + (255,))
+        kabur = .012
+    else:  # pelangi / disko: bintik kecil bertaburan
+        for _ in range(70):
+            x0, y0, k = r.uniform(0, w), r.uniform(0, h * .82), w * r.uniform(.008, .016)
+            if jenis == "disko":
+                d.ellipse((x0 - k, y0 - k * .8, x0 + k, y0 + k * .8), fill=(255, 250, 236, 255))
+            else:
+                for n, warna in enumerate(((250, 150, 150), (253, 220, 140), (160, 222, 176), (150, 196, 240), (206, 170, 236))):
+                    d.rectangle((x0 + n * k * .9, y0, x0 + (n + 1) * k * .9, y0 + k * 1.3), fill=warna + (220,))
+        kabur = .003
+    m = m.filter(ImageFilter.GaussianBlur(w * kabur))
+    gelap = Image.blend(im, Image.new("RGB", (w, h), (150, 120, 104)), .16)
+    return Image.composite(Image.blend(im, Image.merge("RGB", m.split()[:3]), .85), gelap, m.split()[3])
 
 
 def cahaya(im, r):
