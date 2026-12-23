@@ -774,3 +774,18 @@ html{scroll-padding-top:72px}
 .wc-block-components-product-metadata>.wc-block-components-product-details:has(+.wc-block-components-product-details){order:2}
 .f11 .f11-cs__nf,.wc-block-components-product-metadata>.wc-block-components-product-details:has(+.wc-block-components-product-details) .wc-block-components-product-details__value{color:var(--f11-ink,#17201C)}
 @media (max-width:359.98px){.f11-sticky__img{display:none!important}.f11-sticky .f11-btn,.f11-sticky .f11-btn:hover,.f11-sticky .f11-btn:focus{padding:0 14px}}
+/* v0.11.33 (pemilik 23 Dis 2026): jumlah ke AS dekat butang; butang pilihan format nampak penuh pada skrin 390x664. */
+.f11 .f11-buy__sum{margin:0 0 10px;font-size:15px;line-height:1.4;color:var(--f11-ink)}
+.f11-buy__sum[hidden]{display:none}
+.f11-buy__sum strong{font-weight:600}
+.f11-buy__sum-x{display:block;font-size:13px;color:var(--f11-sub)}
+@media (max-width:599.98px){
+.f11-gal__slide{aspect-ratio:390/368!important}
+.f11-gal__nf{bottom:2px}
+.f11-gal__th,.f11-gal__th:hover,.f11-gal__th:focus{width:40px;height:40px}
+.f11-gal__thumbs{padding-top:6px}
+.f11-pdp__box{padding-top:8px}
+.f11-pdp__box .f11-price{margin-top:2px}
+.f11-pdp__box [data-f11-format] .f11-lab{margin:8px 0 6px}
+.f11-pdp__box .f11-chips--fmt .f11-chip{height:50px}
+}

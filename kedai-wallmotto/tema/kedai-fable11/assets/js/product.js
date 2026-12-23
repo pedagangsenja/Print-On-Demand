@@ -10,11 +10,11 @@
 	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	var priceEl = q('[data-f11-price]', form), subEl = q('[data-f11-sub]', form), noteEl = q('[data-f11-note]', form);
 	var sizeFs = q('[data-f11-size]', form), frameFs = q('[data-f11-frame]', form), fmtFs = q('[data-f11-format]', form), hintEl = q('[data-f11-hint]', form);
-	var btn = q('[data-f11-submit]', form), btnT = q('[data-f11-submit-t]', form), msg = q('[data-f11-msg]', form), shipRow = q('[data-f11-shiprow]', form);
+	var btn = q('[data-f11-submit]', form), btnT = q('[data-f11-submit-t]', form), msg = q('[data-f11-msg]', form), shipRow = q('[data-f11-shiprow]', form), sumEl = q('[data-f11-sum]', form);
 	var sticky = q('[data-f11-sticky]'), stA = q('[data-f11-st-a]'), stB = q('[data-f11-st-b]'), stBtn = q('[data-f11-st-btn]');
 	var NOTES = {
 		/* v0.11.27: kotak "You get" (keputusan pemilik 22 Dis 2026). Setiap baris: [awalan, kata tebal, akhiran]; baris terakhir = apa yang TIDAK termasuk. {size} = saiz dipilih. */
-		digital: [['', 'Instant download', ' after payment'], ['Prints ', '26 sizes', ', from 4×5 to 24×36 in'], ['', 'Light and dark', ' version, plus a printing guide'], ['', 'Nothing is shipped.', ' No refunds on files.']],
+		digital: [['', 'Instant download', ' after payment'], ['Prints ', '26 sizes', ', from 4×5 to 24×36 in'], ['', 'Light and dark', ' version of every size'], ['', 'PDF guide', ' shows which file fits each frame size'], ['', 'Nothing is shipped.', ' No refunds on files.']],
 		unframed: [['', '1 matte poster', ', {size} in'], ['', 'Ships rolled', ' in a protective tube'], ['Fits ', 'standard US frames', ''], ['', 'Frame not included.', '']],
 		framed: [['', '1 framed poster', ', {size} in'], ['', 'Ready to hang', ''], ['', 'Black or white', ' frame'], ['', 'Nothing else to buy.', '']]
 	};
@@ -56,7 +56,7 @@
 				e.textContent = o ? money(o.price) : '';
 				e.closest('.f11-chip').hidden = !o;
 			});
-			hintEl.textContent = sz.hint || '';
+			hintEl.textContent = sz.hint || ''; hintEl.hidden = !sz.hint;
 		}
 		if (f && NOTES[f]) {
 			noteEl.textContent = '';
@@ -66,7 +66,7 @@
 				var li = d.createElement('li'), b = d.createElement('strong');
 				if (i === NOTES[f].length - 1 && f !== 'framed') { li.className = 'f11-get__no'; }
 				b.textContent = r[1];
-				li.appendChild(d.createTextNode(r[0])); li.appendChild(b); li.appendChild(d.createTextNode(r[2].replace('{size}', sz.label || '')));
+				li.appendChild(d.createTextNode(r[0])); li.appendChild(b); li.appendChild(d.createTextNode((sz.label ? r[2].replace('{size}', sz.label) : r[2].replace('{size} in', 'in the size you choose'))));
 				gl.appendChild(li);
 			});
 			noteEl.appendChild(gl);
@@ -76,10 +76,16 @@
 		if (!f) { var two = D.from && D.from.digital != null && D.from.unframed != null; p = two ? 'Digital ' + money(D.from.digital) : 'From ' + money(minFrom()); s = two ? 'Printed poster from ' + money(D.from.unframed) : 'Choose below'; }
 		else if (f === 'digital' && v) { p = money(v.price); s = 'Digital file, 26 sizes'; }
 		else if (v) { p = money(v.price); s = (f === 'unframed' ? 'Printed poster, ' : 'Framed print, ') + sz.label + ' in' + (f === 'framed' ? ', ' + st.c + ' frame' : ''); }
-		else { p = 'From ' + money(D.from[f]); s = 'Choose a size'; }
+		else { p = 'From ' + money(D.from[f]); s = (f === 'unframed' ? 'Printed poster, ' : 'Framed print, ') + Object.keys(f === 'unframed' ? D.unframed : ((D.framed || {})[st.c] || {})).length + ' sizes'; }
 		setPrice(p, s, animate);
 		var ready = !!v;
 		btn.classList.toggle('is-wait', !ready);
+		/* v0.11.33: jumlah satu poster ke AS (harga + pos) di atas butang beli. Luar AS: kadar berbeza ikut negara, jadi dirujuk ke troli. */
+		if (sumEl) {
+			var tot = f === 'unframed' && v && v.ship != null;
+			sumEl.hidden = !tot;
+			if (tot) { q('[data-f11-sum-a]', sumEl).textContent = money(v.price) + ' + ' + money(v.ship) + ' US shipping = '; q('strong', sumEl).textContent = money(+v.price + +v.ship); }
+		}
 		if (!busy) { btnT.textContent = ready ? 'Add to cart' : (f ? 'Choose a size' : 'Choose a format'); }
 		var key = f || 'landing';
 		var root = form.closest('.f11-pdp'); if (root) { root.setAttribute('data-f11-fmt', key); } // v0.11.12: CSS ubah nota, In your space dan cadangan ikut format
@@ -87,18 +93,18 @@
 		if (shipRow && print) {
 			q('.f11-tb__t', shipRow).textContent = eta(f) ? eta(f) + ' in the US' : 'Printed to order';
 			var wi = f === 'unframed' && D.intl && D.intl.ship && D.intl.ship[st.s] != null ? ' Outside the US: ' + money(D.intl.ship[st.s]) + ', usually ' + D.intl.weeks + '.' + (D.eu && D.eu.ship && D.eu.ship[st.s] != null ? ' EU, UK and Norway: ' + money(D.eu.ship[st.s]) + ' with VAT.' : '') : '';
-			q('.f11-tb__d', shipRow).textContent = v && v.ship != null ? (f === 'unframed' ? 'US shipping ' + money(v.ship) + ', each extra print ' + money(D.extra) + '.' + wi : 'US shipping ' + money(v.ship) + ' for a framed print.') : '';
+			q('.f11-tb__d', shipRow).textContent = v && v.ship != null ? (f === 'unframed' ? 'US shipping ' + money(v.ship) + ', each extra print ' + money(D.extra) + '.' + wi : 'US shipping ' + money(v.ship) + ' for a framed print.') : (f === 'unframed' && D.shipFrom != null ? 'US shipping from ' + money(D.shipFrom) + '. Choose a size to see the total.' : '');
 		}
 		qa('.f11-sc [data-size], .f11-sg [data-size]').forEach(function (e) { e.classList.toggle('is-on', print && e.getAttribute('data-size') === st.s); });
 		var cap = q('[data-f11-sizecap]', form);
-		if (cap && print && sz.label) { cap.textContent = 'Shown: ' + sz.label + ' in (' + sz.cm + ' cm)'; }
+		if (cap && print) { cap.textContent = sz.label ? 'Shown: ' + sz.label + ' in (' + sz.cm + ' cm)' : 'All five sizes, shown to scale'; }
 		if (sticky) {
 			if (ready) {
 				stA.textContent = f === 'digital' ? 'Digital file' : (f === 'unframed' ? 'Printed poster, ' : 'Framed, ') + sz.label;
 				stB.textContent = money(v.price);
 				if (!busy) { stBtn.textContent = 'Add to cart'; }
 			} else {
-				stA.textContent = D.name; stB.textContent = p;
+				stA.textContent = f === 'unframed' ? 'Printed poster' : (f === 'framed' ? 'Framed print' : D.name); stB.textContent = p;
 				stBtn.textContent = f ? 'Choose a size' : 'Choose a format';
 			}
 			stBtn.classList.toggle('is-wait', !ready);
@@ -161,7 +167,13 @@
 		say(st.f ? 'Choose a size first.' : 'Choose a format first.', false);
 	}
 
-	form.addEventListener('change', function () { say('', false); render(true); stShow(); });
+	form.addEventListener('change', function (e) {
+		say('', false); render(true); stShow();
+		/* v0.11.33: di telefon bar beli naik dan menutup butang format; tatal sedikit supaya pilihan, "You get" dan saiz nampak bersama. */
+		if (e.isTrusted && e.target.name === 'f11_format' && sticky && sticky.classList.contains('is-on') && window.innerWidth < 600) {
+			if (fmtFs.getBoundingClientRect().bottom > window.innerHeight - sticky.offsetHeight) { window.scrollBy({ top: fmtFs.getBoundingClientRect().top - 72, behavior: reduce ? 'auto' : 'smooth' }); }
+		}
+	});
 	form.addEventListener('submit', function (e) {
 		e.preventDefault();
 		var st = state();

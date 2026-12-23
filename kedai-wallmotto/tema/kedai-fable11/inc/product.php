@@ -385,7 +385,7 @@ function f11_buybox( $product, $d ) {
 			<?php
 			foreach ( $sizes as $k => $z ) {
 				$p = isset( $d['unframed'][ $k ] ) ? f11_money( $d['unframed'][ $k ]['price'] ) : '';
-				echo f11_chip( 'f11_size', $k, esc_html( $z['label'] ), '<span data-f11-sp="' . esc_attr( $k ) . '">' . esc_html( $p ) . '</span>', '11x14' === $k ? ' checked' : '' ); // phpcs:ignore
+				echo f11_chip( 'f11_size', $k, esc_html( $z['label'] ), '<span data-f11-sp="' . esc_attr( $k ) . '">' . esc_html( $p ) . '</span>' ); // v0.11.33: tiada saiz dipilih awal; pembeli pilih sendiri (pemilik 23 Dis 2026). phpcs:ignore
 			}
 			?>
 			</div>
@@ -396,17 +396,17 @@ function f11_buybox( $product, $d ) {
 			$f11_si = f11_size_images( $product );
 			$f11_sz = f11_attachment_by_file( $product->get_slug() . '-poster-sizes' );
 			if ( $f11_si ) :
-				$f11_on = $sizes['11x14'];
 				?>
 			<div class="f11-sizeprev" data-f11-sizeprev>
-				<?php echo f11_sizechart( 400, '11x14', true, true, $f11_si ); // phpcs:ignore ?>
-				<p class="f11-sizeprev__cap"><strong data-f11-sizecap>Shown: <?php echo esc_html( $f11_on['label'] ); ?> in (<?php echo esc_html( f11_size_cm( $f11_on ) ); ?> cm)</strong><?php if ( $f11_sz ) : ?> · <a class="f11-link f11-link--sm" href="<?php echo esc_url( wp_get_original_image_url( $f11_sz ) ); ?>" data-f11-zoom>See all five sizes with this design</a><?php endif; ?></p>
+				<?php echo f11_sizechart( 400, '', true, true, $f11_si ); // phpcs:ignore ?>
+				<p class="f11-sizeprev__cap"><strong data-f11-sizecap>All five sizes, shown to scale</strong><?php if ( $f11_sz ) : ?> · <a class="f11-link f11-link--sm" href="<?php echo esc_url( wp_get_original_image_url( $f11_sz ) ); ?>" data-f11-zoom>See all five sizes with this design</a><?php endif; ?></p>
 			</div>
 			<?php endif; ?>
 		</div>
 
 		<input type="hidden" name="f11_add" value="<?php echo (int) $product->get_id(); ?>">
 		<div class="f11-buy__cta">
+			<p class="f11-buy__sum" data-f11-sum hidden><span data-f11-sum-a></span><strong></strong><span class="f11-buy__sum-x">Outside the US? Your cart shows the shipping for your country.</span></p>
 			<button type="submit" class="f11-btn f11-btn--buy f11-btn--full is-wait" data-f11-submit aria-describedby="f11-buy-msg"><span data-f11-submit-t>Choose a format</span></button>
 			<p class="f11-buy__msg" id="f11-buy-msg" role="status" aria-live="polite" data-f11-msg></p>
 		</div>
@@ -422,7 +422,11 @@ function f11_buybox( $product, $d ) {
 			echo f11_tb_row( 'download', 'Download right after payment', 'The link is on the confirmation page and in your email.', 'digital' );
 			echo f11_tb_row( 'mail', 'Trouble with a file?', 'Email us and we send the link again.', 'digital' );
 			echo f11_tb_row( 'truck', 'Printed to order', '', 'unframed framed', ' data-f11-shiprow hidden' );
+			if ( ! empty( $d['digital'] ) ) {
+				echo f11_tb_row( 'download', 'Need it sooner?', 'The digital file is ready right after payment.', 'unframed framed' );
+			}
 			echo f11_tb_row( 'shield', '30-day promise on every printed poster', 'Damaged, or not happy with it? We reprint it or refund it.', 'landing unframed framed' );
+			echo '<div class="f11-tb__r" data-f11-show="landing digital unframed framed">' . f11_icon( 'pencil', 20 ) . '<div><div class="f11-tb__t">Independent studio, run by Azim</div><div class="f11-tb__d"><a class="f11-link" href="' . esc_url( home_url( '/about/' ) ) . '">About the studio</a></div></div></div>';
 			echo f11_tb_row( 'lock', 'Secure checkout', f11_pay_line(), 'landing digital unframed framed' );
 			// phpcs:enable
 			?>

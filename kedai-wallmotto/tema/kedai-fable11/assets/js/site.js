@@ -247,8 +247,15 @@
 		}
 	});
 	d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { close(); } });
-	// Lawatan pertama (tiada pilihan, tiada GPC): kotak dibuka tanpa curi fokus.
-	if (!get() && !navigator.globalPrivacyControl) { setTimeout(function () { if (!get()) { paint(); box.classList.add('f11-ck--first'); box.hidden = false; } }, 1200); }
+	// Lawatan pertama (tiada pilihan, tiada GPC): kotak dibuka tanpa curi fokus, hanya selepas pelawat mula menatal (v0.11.33, supaya butang pilihan tidak tertutup).
+	if (!get() && !navigator.globalPrivacyControl) {
+		var first = function () {
+			if (window.pageYOffset < 40) { return; }
+			window.removeEventListener('scroll', first);
+			if (!get() && box.hidden) { paint(); box.classList.add('f11-ck--first'); box.hidden = false; }
+		};
+		window.addEventListener('scroll', first, { passive: true }); first();
+	}
 })();
 
 /* v0.11.12 (Audit Web 3): pautan ke soalan FAQ (#change, #paper) membuka jawapan, bukan soalan tertutup. */

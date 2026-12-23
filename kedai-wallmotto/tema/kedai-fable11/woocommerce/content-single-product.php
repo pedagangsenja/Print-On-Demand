@@ -171,6 +171,7 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 </div>
 <?php
 $json           = $d;
+$json['shipFrom'] = min( f11_ship_table()['unframed'] );
 $json['sizes']  = array_map(
 	function ( $z ) {
 		return array( 'label' => $z['label'], 'hint' => $z['hint'], 'cm' => f11_size_cm( $z ) );
