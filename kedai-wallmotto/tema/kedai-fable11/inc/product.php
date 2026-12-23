@@ -374,9 +374,6 @@ function f11_buybox( $product, $d ) {
 			echo f11_tb_row( 'download', 'Download right after payment', 'The link is on the confirmation page and in your email.', 'digital' );
 			echo f11_tb_row( 'mail', 'Trouble with a file?', 'Email us and we send the link again.', 'digital' );
 			echo f11_tb_row( 'truck', 'Printed to order', '', 'unframed framed', ' data-f11-shiprow hidden' );
-			if ( ! empty( $d['digital'] ) ) {
-				echo f11_tb_row( 'download', 'Need it sooner?', 'The digital file is ready right after payment.', 'unframed framed' );
-			}
 			echo f11_tb_row( 'shield', '30-day promise on every printed poster', 'Damaged, or not happy with it? We reprint it or refund it.', 'landing unframed framed' );
 			echo '<div class="f11-tb__r" data-f11-show="landing digital unframed framed">' . f11_icon( 'pencil', 20 ) . '<div><div class="f11-tb__t">Independent studio, run by Azim</div><div class="f11-tb__d"><a class="f11-link" href="' . esc_url( home_url( '/about/' ) ) . '">About the studio</a></div></div></div>';
 			echo f11_tb_row( 'lock', 'Secure checkout', f11_pay_line(), 'landing digital unframed framed' );
