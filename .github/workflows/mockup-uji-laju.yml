@@ -1,0 +1,20 @@
+name: mockup-uji-laju
+on:
+  push:
+    branches: ["claude/project-thread-4i1478"]
+    paths: ["mockup-ai/uji_laju.py", ".github/workflows/mockup-uji-laju.yml"]
+permissions: {contents: read}
+jobs:
+  uji:
+    strategy:
+      fail-fast: false
+      matrix: {cara: [torch, ov, sdcpp, torch2]}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: mockup-ai, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: lscpu | grep -E 'Model name|^CPU\(s\)|Thread'; lscpu | grep -oE 'avx512_bf16|amx_bf16|avx512f|avx_vnni|avx2' | sort -u; free -g | head -2; df -h / /mnt | cat
+      - run: timeout 2400 python mockup-ai/uji_laju.py ${{ matrix.cara }}
