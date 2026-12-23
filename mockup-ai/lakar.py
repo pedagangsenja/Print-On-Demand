@@ -1,7 +1,7 @@
-"""Lakaran susun atur ringkas (bingkai nisbah jualan, perspektif sebenar) sebagai laten permulaan.
+"""Lakaran susun atur ringkas (bingkai nisbah jualan, perspektif sebenar) sebagai GAMBAR RUJUKAN FLUX.2 klein.
 
-FLUX klein suka membuat bingkai terlalu tinggi; lakaran kabur pada hingar ~0.98 menolaknya ke saiz jualan
-tanpa mengubah gaya gambar.
+FLUX klein suka membuat bingkai terlalu tinggi; lakaran memberitahunya saiz, tempat dan sudut bingkai.
+Cara lama (lakaran + hingar sebagai laten permulaan) memberi bingkai patah pada 1 daripada 3 gambar, jadi dibuang.
 """
 import math
 import random
@@ -24,14 +24,13 @@ WARNA = {
 }
 
 
+AWAL = ("Turn the simple layout sketch into a real photograph. Keep the poster frame exactly where it is in the sketch, "
+        "with the same size, the same angle and the same width to height proportions. ")
+
+
 def tetapan(x):
-    """paras hingar permulaan dan lebihan nisbah lakaran bagi satu arahan"""
-    if x["saiz"] == "24x36":
-        return 0.985, 0.98
-    senget = x["sudut"] in ("kiri", "kanan", "rendah")  # FLUX menyempitkan poster yang dilihat dari sisi
-    if x["saiz"] == "18x24":
-        return 0.975, 1.2 if senget else 1.06
-    return 0.975, 1.28 if senget else 1.1
+    """lebihan nisbah lakaran bagi satu arahan"""
+    return 1.0
 
 
 def penjuru(nisbah, w, h, yaw, pitch, roll, luas, cy, dasar, f=1.4):
@@ -54,7 +53,7 @@ def penjuru(nisbah, w, h, yaw, pitch, roll, luas, cy, dasar, f=1.4):
     return q
 
 
-def lukis(x, benih, w, h, lebih=1.0, luas=.27):
+def lukis(x, benih, w, h, lebih=1.0, luas=.30):
     """x = satu baris arahan.py -> (lakaran PIL RGB, penjuru kertas yang diminta)."""
     r = random.Random(f"{x['tempat']}{x['p']}{benih}")
     dinding, lantai, paras = WARNA.get(x["tempat"], (KRIM, OAK, .84))
@@ -103,18 +102,8 @@ def cahaya(im, r):
     return Image.fromarray((np.asarray(im, np.float32) * k).clip(0, 255).astype(np.uint8))
 
 
-def jana(p, emb, sk, benih, s0, langkah=4):
-    """p = Flux2KleinPipeline; sk = lakaran; s0 = paras hingar permulaan (1 = tiada lakaran)."""
-    from diffusers.pipelines.flux2.pipeline_flux2_klein import compute_empirical_mu
+def jana(p, emb, sk, benih, langkah=4, lebar=480):
+    """p = Flux2KleinPipeline; emb = arahan yang bermula dengan AWAL; sk = lakaran (dikecilkan supaya laju)."""
     w, h = sk.size
-    g = torch.Generator().manual_seed(benih)
-    x = torch.from_numpy(np.asarray(sk, np.float32).copy()).permute(2, 0, 1)[None].to(torch.bfloat16) / 127.5 - 1
-    with torch.no_grad():
-        z = p._encode_vae_image(x, g).float()
-        n = torch.randn(z.shape, generator=g)
-        e = math.exp(compute_empirical_mu(z.shape[2] * z.shape[3], langkah))
-        asal = [e / (e + langkah / (langkah - i) - 1) for i in range(langkah)]
-        sigma = [s0] + [min(s, s0 * .99) for s in asal[1:]]
-        mentah = [1 / (1 + e * (1 / s - 1)) for s in sigma]
-        return p(prompt_embeds=emb, width=w, height=h, num_inference_steps=langkah, sigmas=mentah, guidance_scale=1.0,
-                 latents=((1 - s0) * z + s0 * n).to(torch.bfloat16)).images[0]
+    return p(image=sk.resize((lebar, lebar * h // w)), prompt_embeds=emb, width=w, height=h, num_inference_steps=langkah, guidance_scale=1.0,
+             generator=torch.Generator().manual_seed(benih)).images[0]

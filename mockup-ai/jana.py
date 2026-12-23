@@ -42,19 +42,19 @@ def main():
     semua = arahan.bina()
     p = Flux2KleinPipeline.from_pretrained(m, transformer=None, vae=None, torch_dtype=torch.bfloat16)
     with torch.no_grad():
-        emb = {k: p.encode_prompt(semua[k]["p"])[0] for k in {x[0] for x in kerja}}
+        emb = {k: p.encode_prompt(lakar.AWAL + semua[k]["p"])[0] for k in {x[0] for x in kerja}}
     del p
     gc.collect()
     print("arahan dibaca", len(emb), round(time.time() - mula), "s", flush=True)
     p = Flux2KleinPipeline.from_pretrained(m, text_encoder=None, tokenizer=None, torch_dtype=torch.bfloat16)
     p.set_progress_bar_config(disable=True)
     lama = 0
-    for k, benih, *uji in kerja:  # uji = [paras hingar, lebih nisbah], pilihan
+    for k, benih, *uji in kerja:  # uji = [lebih nisbah], pilihan
         if time.time() - mula + lama > minit * 60:
             break
         t = time.time()
-        s0, lebih = uji or lakar.tetapan(semua[k])
-        im = lakar.jana(p, emb[k], lakar.lukis(semua[k], benih, LEBAR, TINGGI, lebih)[0], benih, s0)
+        lebih = uji[0] if uji else lakar.tetapan(semua[k])
+        im = lakar.jana(p, emb[k], lakar.lukis(semua[k], benih, LEBAR, TINGGI, lebih)[0], benih)
         lama = time.time() - t
         hantar(f"{k}_{benih}" + "".join(f"_{u}" for u in uji), im)
         print("KEPUTUSAN", k, benih, round(lama), "s", flush=True)
