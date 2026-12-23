@@ -195,8 +195,24 @@
 (function () {
 	'use strict';
 	var d = document, KEY = 'f11consent', box = d.getElementById('f11-ck');
+	// Peranti pasukan (v0.11.44): buka laman dengan ?team=1 sekali pada setiap peranti sendiri, lawatannya tidak dikira oleh GA4 / Clarity. ?team=0 = kira semula.
+	// Admin yang sedang log masuk juga tidak dikira.
+	var team = false, ask = /[?&]team=([01])(?:&|$)/.exec(location.search);
+	try {
+		if (ask) { if (ask[1] === '1') { localStorage.setItem('f11team', '1'); } else { localStorage.removeItem('f11team'); } }
+		team = localStorage.getItem('f11team') === '1';
+	} catch (e) {}
+	if (ask) {
+		var note = d.createElement('p');
+		note.setAttribute('role', 'status');
+		note.style.cssText = 'position:fixed;left:16px;right:16px;top:16px;z-index:99999;margin:0;padding:14px 16px;background:#111;color:#fff;font-size:16px;line-height:1.4;text-align:center';
+		note.textContent = team ? 'Team device: visits from this browser are not counted.' : 'Visits from this browser are counted again.';
+		d.body.appendChild(note);
+		setTimeout(function () { note.remove(); }, 8000);
+	}
+	team = team || !!d.getElementById('wpadminbar');
 	function get() {
-		if (navigator.globalPrivacyControl) { return 'no'; }
+		if (team || navigator.globalPrivacyControl) { return 'no'; }
 		try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; }
 	}
 	window.f11consent = get;

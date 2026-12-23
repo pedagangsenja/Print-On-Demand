@@ -6,7 +6,7 @@
  *     Jenis gambar dibaca daripada nama fail: -poster-framed (mockup), -poster-design (design rata), -poster-sizes (semua saiz).
  *  3. Schema: brand + semua gambar; di halaman produk, setiap variasi (format + saiz) jadi Product dengan Offer sendiri di bawah
  *     ProductGroup, kerana Google hanya membaca harga tepat dan kos pos pada Offer, bukan pada AggregateOffer (julat harga).
- *     Kos pos dibaca daripada f11_ship_table(), sumber yang sama dengan troli. Tiada tempoh hantar selagi f11_eta_days nilai contoh.
+ *     Kos pos dibaca daripada f11_ship_table(), sumber yang sama dengan troli. Tempoh hantar + polisi pulangan sejak v0.11.44.
  *     Tiada polisi pulangan dalam schema (belum diputuskan pemilik).
  *     Suis: tetapan f11_schema_group (REST /wp/v2/settings) = false mengembalikan Product + AggregateOffer WooCommerce.
  *  4. Pautan variasi (?attribute_pa_format=...&attribute_pa_size=...) memilih format dan saiz itu (assets/js/variant.js).
@@ -170,6 +170,49 @@ add_filter(
 
 /* ---------- 3. Schema ---------- */
 
+/**
+ * Tempoh hantar (hari bekerja) untuk schema (v0.11.44): masa cetak 2-7 hari + masa pos = tetapan f11_eta_days, jadi jumlahnya
+ * sentiasa sama dengan tempoh pada halaman produk dan Shipping. Kosong jika tetapan tiada.
+ */
+function f11_google_delivery_time( $kind ) {
+	$eta = get_option( 'f11_eta_days' );
+	if ( empty( $eta[ $kind ][0] ) || empty( $eta[ $kind ][1] ) ) {
+		return array();
+	}
+	$make = apply_filters( 'f11_google_handling_days', array( 2, 7 ) );
+	$a    = array( min( (int) $make[0], (int) $eta[ $kind ][0] ), min( (int) $make[1], (int) $eta[ $kind ][1] ) );
+	$q    = static function ( $min, $max ) {
+		return array( '@type' => 'QuantitativeValue', 'minValue' => $min, 'maxValue' => $max, 'unitCode' => 'DAY' );
+	};
+	return array(
+		'@type'        => 'ShippingDeliveryTime',
+		'handlingTime' => $q( $a[0], $a[1] ),
+		'transitTime'  => $q( (int) $eta[ $kind ][0] - $a[0], (int) $eta[ $kind ][1] - $a[1] ),
+	);
+}
+
+/**
+ * Polisi pulangan untuk schema (v0.11.44). MESTI sama dengan halaman Returns and replacements:
+ * cetakan = 30 hari selepas sampai, wang poster dipulangkan, tiada yang perlu dihantar balik; fail digital = tidak dipulangkan.
+ * returnMethod sengaja tiada: pembeli simpan poster, jadi "hantar melalui pos" tidak benar.
+ */
+function f11_google_return_policy( $digital ) {
+	$p = array(
+		'@type'              => 'MerchantReturnPolicy',
+		'applicableCountry'  => array( 'US', 'CA', 'AU', 'GB' ),
+		'merchantReturnLink' => f11_page_link( 'returns-and-replacements' ),
+	);
+	if ( $digital ) {
+		$p['returnPolicyCategory'] = 'https://schema.org/MerchantReturnNotPermitted';
+		return $p;
+	}
+	$p['returnPolicyCategory'] = 'https://schema.org/MerchantReturnFiniteReturnWindow';
+	$p['merchantReturnDays']   = 30;
+	$p['returnFees']           = 'https://schema.org/FreeReturn';
+	$p['refundType']           = 'https://schema.org/FullRefund';
+	return $p;
+}
+
 /** Kos pos satu variasi cetakan untuk schema: AS + beberapa negara utama zon luar AS. Kosong bagi fail digital. */
 function f11_google_shipping( $format, $size ) {
 	$kind = 'unframed-print' === $format ? 'unframed' : ( 0 === strpos( $format, 'framed-' ) ? 'framed' : '' );
@@ -188,11 +231,16 @@ function f11_google_shipping( $format, $size ) {
 			if ( ! in_array( $cc, $ok, true ) || in_array( $cc, f11_no_ship_countries(), true ) ) {
 				continue;
 			}
-			$out[] = array(
+			$row = array(
 				'@type'               => 'OfferShippingDetails',
 				'shippingRate'        => array( '@type' => 'MonetaryAmount', 'value' => wc_format_decimal( $t[ $kind ][ $size ], 2 ), 'currency' => $cur ),
 				'shippingDestination' => array( '@type' => 'DefinedRegion', 'addressCountry' => $cc ),
 			);
+			$time = f11_google_delivery_time( 'us' === $zone ? $kind : 'intl' );
+			if ( $time ) {
+				$row['deliveryTime'] = $time;
+			}
+			$out[] = $row;
 		}
 	}
 	return $out;
@@ -253,6 +301,7 @@ add_filter(
 			if ( $ship ) {
 				$offer['shippingDetails'] = $ship;
 			}
+			$offer['hasMerchantReturnPolicy'] = f11_google_return_policy( 'digital-download' === $f );
 			$one = array(
 				'@type' => 'Product',
 				'name'  => $base . ', ' . ( 'digital-download' === $f ? 'Digital Download' : ( $ft ? $ft->name : $f ) . ' ' . $size ),

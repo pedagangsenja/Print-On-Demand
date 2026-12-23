@@ -7,7 +7,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'F11_VER', '0.11.43' );
+define( 'F11_VER', '0.11.44' );
 define( 'F11_PINTEREST', 'https://www.pinterest.com/wallmotto/' );
 // Audit Akaun 2 (N15): editor fail tema / plugin dalam wp-admin ditutup. Kemas kini tema (f11/v1/tema) dan plugin tidak terjejas.
 if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
