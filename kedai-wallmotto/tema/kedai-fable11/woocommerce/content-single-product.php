@@ -78,7 +78,7 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 						<?php if ( $f11_tall ) : // Design rata (tanpa bingkai, tanpa mockup): WAJIB boleh zum supaya tulisan kecil terbaca. ?>
 						<div class="f11-gal__slide f11-gal__slide--fit"><a class="f11-zoom" href="<?php echo esc_url( wp_get_original_image_url( $id ) ); // fail asal: WordPress mengecilkan gambar > 2560 px ?>" data-f11-zoom aria-label="Zoom in on the full design"><?php echo $f11_img; ?><span class="f11-zoom__hint"><?php echo f11_icon( 'search', 16, '1.8' ); ?>Zoom</span></a></div>
 						<?php else : ?>
-						<div class="f11-gal__slide"><?php echo $f11_img; ?></div>
+						<div class="f11-gal__slide"><?php echo $f11_img; ?><?php if ( 0 === $i ) : ?><span class="f11-gal__nf">Frame not included</span><?php endif; ?></div>
 						<?php endif; ?>
 						<?php endforeach; ?>
 						<?php if ( $f11_sz ) : // dari 5 fail cetak sebenar; boleh zum supaya label + design 8x10 terbaca ?>
@@ -165,7 +165,7 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 	<?php echo f11_size_guide_dialog( $product, $d ); ?>
 	<div class="f11-sticky" data-f11-sticky aria-hidden="true">
 		<?php echo wp_get_attachment_image( $main, 'medium', false, array( 'class' => 'f11-sticky__img', 'alt' => '', 'loading' => 'lazy' ) ); ?>
-		<div class="f11-sticky__t"><div class="f11-sticky__a" data-f11-st-a><?php echo esc_html( $name ); ?></div><div class="f11-sticky__b" data-f11-st-b>From <?php echo esc_html( f11_money( $d['from'] ? min( $d['from'] ) : 0 ) ); ?></div></div>
+		<div class="f11-sticky__t"><div class="f11-sticky__a" data-f11-st-a><?php echo esc_html( $name ); ?></div><div class="f11-sticky__b" data-f11-st-b>From <?php echo esc_html( f11_money( $d['from'] ? min( $d['from'] ) : 0 ) ); ?></div><div class="f11-sticky__nf">Frame not included</div></div>
 		<button type="button" class="f11-btn f11-btn--buy" data-f11-st-btn tabindex="-1">Choose a format</button>
 	</div>
 </div>

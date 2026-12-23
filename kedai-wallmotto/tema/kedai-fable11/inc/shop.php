@@ -193,3 +193,11 @@ add_action(
 		);
 	}
 );
+
+/** v0.11.32 (pemilik 23 Dis 2026): laci, troli dan checkout sebut "Frame not included" pada poster cetak, kerana gambarnya berbingkai. */
+add_filter( 'woocommerce_get_item_data', function ( $data, $item ) {
+	if ( isset( $item['variation']['attribute_pa_format'] ) && 'unframed-print' === $item['variation']['attribute_pa_format'] ) {
+		$data[] = array( 'key' => '', 'value' => 'Frame not included' );
+	}
+	return $data;
+}, 10, 2 );

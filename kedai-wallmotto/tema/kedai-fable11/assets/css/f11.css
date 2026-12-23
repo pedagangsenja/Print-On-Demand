@@ -764,3 +764,13 @@ html{scroll-padding-top:72px}
 .f11-pdp[data-f11-fmt=digital] .f11-wyg__b--dg .f11-wyg__a img{width:auto;height:180px;max-width:46%;object-fit:contain}
 @media (max-width:359.98px){.f11-szp,.f11-wyg{padding-top:48px;padding-bottom:4px}.f11-szp ul{gap:4px 0;margin-top:6px}.f11-szp li{margin:0 2px;padding:3px 0;font-size:12px}.f11 .f11-szp p,.f11 .f11-wyg p{font-size:13px}.f11-wyg__h{margin-bottom:4px}.f11-wyg__a,.f11-pdp[data-f11-fmt] .f11-wyg__a{height:128px;margin-bottom:6px;gap:6px}.f11-wyg__a img,.f11-pdp[data-f11-fmt] .f11-wyg__b--pr .f11-wyg__a img{height:94px}.f11-pdp[data-f11-fmt=digital] .f11-wyg__b--dg .f11-wyg__a img{height:124px}}
 @media (min-width:1024px){.f11-szp ul{gap:8px 0;margin-top:18px}.f11-szp li{padding:10px 0;font-size:15px}.f11-szp__t,.f11-wyg__t,.f11-wyg__h{font-size:19px}.f11 .f11-szp p,.f11 .f11-wyg p{font-size:15px}.f11-wyg__a,.f11-pdp[data-f11-fmt] .f11-wyg__a{height:270px}.f11-wyg__a img,.f11-pdp[data-f11-fmt] .f11-wyg__b--pr .f11-wyg__a img{height:215px}.f11-wyg__b--dg .f11-wyg__a img{max-width:120px}}
+/* v0.11.32 (pemilik 23 Dis 2026): "Frame not included" pada gambar utama (kecil, di bawah bingkai), bar beli dan troli. */
+.f11-gal__slide{position:relative}
+.f11-gal__nf{position:absolute;left:8px;bottom:4px;padding:0 6px;border-radius:3px;background:rgba(255,255,255,.92);color:var(--f11-ink);font-size:12px;font-weight:500;line-height:18px;pointer-events:none}
+@media (min-width:1024px){.f11-gal__nf{left:14px;bottom:12px;padding:2px 9px;font-size:14px;line-height:20px}}
+.f11-sticky__nf{display:none;font-size:13px;line-height:1.25;color:var(--f11-ink);white-space:nowrap}
+.f11-pdp[data-f11-fmt=unframed] .f11-sticky__nf,.f11-pdp[data-f11-fmt=unframed]~.f11-sticky .f11-sticky__nf{display:block}
+.wc-block-components-product-metadata:has(>.wc-block-components-product-details+.wc-block-components-product-details){display:flex;flex-direction:column}
+.wc-block-components-product-metadata>.wc-block-components-product-details:has(+.wc-block-components-product-details){order:2}
+.f11 .f11-cs__nf,.wc-block-components-product-metadata>.wc-block-components-product-details:has(+.wc-block-components-product-details) .wc-block-components-product-details__value{color:var(--f11-ink,#17201C)}
+@media (max-width:359.98px){.f11-sticky__img{display:none!important}.f11-sticky .f11-btn,.f11-sticky .f11-btn:hover,.f11-sticky .f11-btn:focus{padding:0 14px}}
