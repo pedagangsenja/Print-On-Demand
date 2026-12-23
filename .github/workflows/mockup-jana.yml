@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with: {sparse-checkout: mockup-ai, fetch-depth: 1}
       - id: s
-        run: echo "senarai=$(python3 -c "import json;print(list(range(json.load(open('mockup-ai/pusingan.json'))['bahagian'])))")" >> "$GITHUB_OUTPUT"
+        run: echo "senarai=$(python3 -c "import json;p=json.load(open('mockup-ai/pusingan.json'));print(list(range(p['bahagian']*2+10)))")" >> "$GITHUB_OUTPUT"
   jana:
     needs: sedia
     runs-on: ubuntu-latest
@@ -42,10 +42,14 @@ jobs:
           lscpu | sed -n 's/^Model name: */CPU /p'
           if lscpu | grep -qE 'avx512_bf16|amx_bf16'; then echo "OK=1" >> "$GITHUB_ENV"; else echo "CPU lama, langkau"; fi
       - if: env.OK == '1'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python rebut.py ${{ matrix.b }}
+      - if: env.BAHAGIAN
         run: |
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q diffusers==0.42.0 transformers accelerate
-      - if: env.OK == '1'
+      - if: env.BAHAGIAN
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python jana.py ${{ matrix.b }} 300
+        run: python jana.py ${{ env.BAHAGIAN }} 300

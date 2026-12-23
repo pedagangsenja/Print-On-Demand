@@ -26,7 +26,9 @@ WARNA = {
 
 def tetapan(x):
     """paras hingar permulaan dan lebihan nisbah lakaran bagi satu arahan"""
-    return 0.985, 1.0
+    if x["saiz"] == "24x36":
+        return 0.99, 1.0
+    return (0.985, 1.15) if x["saiz"] == "18x24" else (0.98, 1.2)
 
 
 def penjuru(nisbah, w, h, yaw, pitch, roll, luas, cy, dasar, f=1.4):
@@ -49,7 +51,7 @@ def penjuru(nisbah, w, h, yaw, pitch, roll, luas, cy, dasar, f=1.4):
     return q
 
 
-def lukis(x, benih, w, h, lebih=1.0, luas=.33):
+def lukis(x, benih, w, h, lebih=1.0, luas=.30):
     """x = satu baris arahan.py -> (lakaran PIL RGB, penjuru kertas yang diminta)."""
     r = random.Random(f"{x['tempat']}{x['p']}{benih}")
     dinding, lantai, paras = WARNA.get(x["tempat"], (KRIM, OAK, .84))

@@ -1,7 +1,7 @@
 """Jana bilik mockup (bingkai berisi kertas kosong) dengan FLUX.2 klein 4B atas CPU, satu demi satu.
 
 guna: jana.py <bahagian> <minit>
-Baca pusingan.json {"kerja": [[id, benih], ...], "bahagian": m}; ambil kerja[bahagian::m].
+Baca pusingan.json {"kerja": [[id, benih], ...], "bahagian": m}; ambil kerja[bahagian::m] (rebut.py memilih bahagian).
 Setiap gambar siap terus disimpan sebagai blob git (tiada commit, tiada cawangan) dan sha-nya ditulis
 sebagai status commit "<id>_<benih>", supaya hasil boleh dibaca sementara job masih berjalan.
 """
@@ -12,7 +12,6 @@ import json
 import os
 import sys
 import time
-import urllib.request
 
 import torch
 from diffusers import Flux2KleinPipeline
@@ -20,22 +19,10 @@ from huggingface_hub import snapshot_download
 
 import arahan
 import lakar
+from rebut import api
 
 MODEL = "black-forest-labs/FLUX.2-klein-4B"
 LEBAR, TINGGI = 960, 1440
-
-
-def api(laluan, data):
-    r = urllib.request.Request(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{laluan}", json.dumps(data).encode(),
-                               {"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "Accept": "application/vnd.github+json"})
-    for cuba in range(5):
-        try:
-            with urllib.request.urlopen(r, timeout=60) as x:
-                return json.load(x)
-        except OSError as e:
-            print("cuba lagi", laluan.split("/")[0], e, flush=True)
-            time.sleep(15 * (cuba + 1))
-    raise SystemExit("GitHub API gagal 5 kali; berhenti")
 
 
 def hantar(nama, im):
