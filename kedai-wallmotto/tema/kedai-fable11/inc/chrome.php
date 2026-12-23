@@ -109,10 +109,10 @@ function f11_paybadges() {
 	return '<div class="f11-pay" aria-label="Accepted payment methods">' . $out . '</div>';
 }
 
-function f11_trust_strip() {
+function f11_trust_strip( $digital = false ) {
 	$out = '';
-	foreach ( f11_trust_rows() as $r ) {
-		if ( 'mail' === $r[0] ) { // v0.11.12: emel sudah ada di kaki laman tepat di bawah jalur ini (Audit Web 3: ulangan)
+	foreach ( f11_trust_rows( $digital ) as $r ) {
+		if ( ! $digital && 'mail' === $r[0] ) { // v0.11.12: emel sudah ada di kaki laman tepat di bawah jalur ini (Audit Web 3: ulangan)
 			continue;
 		}
 		$out .= '<div class="f11-trust__i">' . f11_icon( $r[0], 26, '1.5' ) . '<div><div class="f11-trust__t">' . esc_html( $r[1] ) . '</div><div class="f11-trust__d">' . esc_html( $r[2] ) . '</div></div></div>';

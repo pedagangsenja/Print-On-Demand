@@ -198,7 +198,14 @@ function f11_pay_line() {
 }
 
 /** Empat baris jaminan (laman utama, senarai, troli). */
-function f11_trust_rows() {
+function f11_trust_rows( $digital = false ) {
+	if ( $digital ) { // v0.11.42: senarai Digital downloads tidak menyebut cetakan atau pos
+		return array(
+			array( 'download', 'Download right after payment', 'The link is on the confirmation page and in your email.' ),
+			array( 'mail', 'Trouble with a file?', 'Email us and we send the link again.' ),
+			array( 'lock', 'Secure checkout', f11_pay_line() ),
+		);
+	}
 	return array(
 		array( 'truck', 'Printed to order', 'US orders are printed in the USA. Shipped rolled in a protective tube.' ),
 		array( 'shield', '30-day promise on every print', 'Damaged, or not happy with it? We reprint it or refund it.' ),

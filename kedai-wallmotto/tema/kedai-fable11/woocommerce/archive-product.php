@@ -81,10 +81,10 @@ if ( $f11_blank ) {
 						}
 						echo f11_card( $f11_p );
 						$f11_i++;
-						if ( 1 === $f11_paged && 4 === $f11_i ) {
+						if ( 1 === $f11_paged && 4 === $f11_i && 'digital' !== $f11_show ) {
 							echo f11_tile_three();
 						}
-						if ( 1 === $f11_paged && 8 === $f11_i ) {
+						if ( 1 === $f11_paged && 8 === $f11_i && 'digital' !== $f11_show ) {
 							echo f11_tile_size();
 						}
 					}
@@ -106,7 +106,7 @@ if ( $f11_blank ) {
 		</div>
 		<?php endif; ?>
 	</div>
-	<?php echo f11_trust_strip(); ?>
+	<?php echo f11_trust_strip( 'digital' === $f11_show ); ?>
 </div>
 <?php
 get_footer( 'shop' );

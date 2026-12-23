@@ -754,3 +754,5 @@ html{scroll-padding-top:72px}
 .f11-btn.is-shine::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.12) 25%,rgba(255,255,255,.36) 50%,rgba(255,255,255,.12) 75%,rgba(255,255,255,0));transform:translateX(-125%) skewX(-16deg);animation:f11-shine 800ms ease-in-out 200ms 1 both;pointer-events:none}
 @keyframes f11-shine{from{transform:translateX(-125%) skewX(-16deg)}to{transform:translateX(250%) skewX(-16deg)}}
 }
+/* v0.11.42: tiada satu perkataan bersendirian di baris akhir */
+.f11-trust__d,.f11-tb__d,.f11-tile p,.f11-gal__note,.f11-buy__sum{text-wrap:pretty}

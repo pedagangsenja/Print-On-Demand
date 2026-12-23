@@ -41,6 +41,10 @@ $cross  = $product->get_cross_sell_ids();
 if ( ! $cross ) {
 	$cross = wc_get_related_products( $product->get_id(), 4 );
 }
+if ( count( $cross ) < 4 ) { // v0.11.42: isi baris sampai 4 poster, tiada petak kosong di desktop
+	$f11_more = wc_get_products( array( 'limit' => 8, 'status' => 'publish', 'orderby' => 'menu_order', 'order' => 'ASC', 'return' => 'ids', 'exclude' => array_merge( array( $product->get_id() ), $cross ) ) );
+	$cross    = array_merge( $cross, $f11_more );
+}
 $cross = array_slice( $cross, 0, 4 );
 $name  = $product->get_name();
 if ( function_exists( 'WC' ) && WC()->structured_data ) {
