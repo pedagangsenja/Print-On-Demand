@@ -19,6 +19,7 @@ from diffusers import Flux2KleinPipeline
 from huggingface_hub import snapshot_download
 
 import arahan
+import lakar
 
 MODEL = "black-forest-labs/FLUX.2-klein-4B"
 LEBAR, TINGGI = 960, 1440
@@ -54,22 +55,21 @@ def main():
     semua = arahan.bina()
     p = Flux2KleinPipeline.from_pretrained(m, transformer=None, vae=None, torch_dtype=torch.bfloat16)
     with torch.no_grad():
-        emb = {k: p.encode_prompt(semua[k]["p"])[0] for k, _ in kerja}
+        emb = {k: p.encode_prompt(semua[k]["p"])[0] for k in {x[0] for x in kerja}}
     del p
     gc.collect()
     print("arahan dibaca", len(emb), round(time.time() - mula), "s", flush=True)
     p = Flux2KleinPipeline.from_pretrained(m, text_encoder=None, tokenizer=None, torch_dtype=torch.bfloat16)
     p.set_progress_bar_config(disable=True)
     lama = 0
-    for k, benih in kerja:
+    for k, benih, *uji in kerja:  # uji = [paras hingar, lebih nisbah], pilihan
         if time.time() - mula + lama > minit * 60:
             break
         t = time.time()
-        with torch.no_grad():
-            im = p(prompt_embeds=emb[k], width=LEBAR, height=TINGGI, num_inference_steps=4, guidance_scale=1.0,
-                   generator=torch.Generator().manual_seed(benih)).images[0]
+        s0, lebih = uji or lakar.tetapan(semua[k])
+        im = lakar.jana(p, emb[k], lakar.lukis(semua[k], benih, LEBAR, TINGGI, lebih)[0], benih, s0)
         lama = time.time() - t
-        hantar(f"{k}_{benih}", im)
+        hantar(f"{k}_{benih}" + "".join(f"_{u}" for u in uji), im)
         print("KEPUTUSAN", k, benih, round(lama), "s", flush=True)
 
 
