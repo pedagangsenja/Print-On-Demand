@@ -5,7 +5,7 @@
 defined( 'ABSPATH' ) || exit;
 
 get_header();
-$f11_picks = function_exists( 'wc_get_products' ) ? wc_get_products( array( 'featured' => true, 'limit' => 4, 'status' => 'publish', 'orderby' => 'date', 'order' => 'DESC' ) ) : array();
+$f11_picks = function_exists( 'wc_get_products' ) ? wc_get_products( array( 'featured' => true, 'limit' => 4, 'status' => 'publish', 'orderby' => 'menu_order', 'order' => 'ASC' ) ) : array();
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 ?>
 <div class="f11 f11-doc f11-nf">

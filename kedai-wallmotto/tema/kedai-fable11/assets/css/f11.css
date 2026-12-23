@@ -153,8 +153,9 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 12px}
 .f11-card{display:flex;flex-direction:column;min-width:0}
 .f11-card__frame{position:relative;display:block;overflow:hidden}
-.f11-card__frame--flat{background:var(--f11-band)}
-.f11 .f11-card__img--flat{box-sizing:border-box;padding:9% 15%;object-fit:contain;background:none;filter:drop-shadow(0 3px 8px rgba(23,32,28,.2))}
+.f11-card__frame--flat{aspect-ratio:4/5;background:var(--f11-band)}
+/* box-shadow, bukan filter:drop-shadow: enjin WebKit melukis petak hitam di penjuru halaman (23 Dis 2026) */
+.f11 .f11-card__img--flat{position:absolute;inset:0;width:70%;margin:auto;aspect-ratio:auto;background:none;box-shadow:0 3px 8px rgba(23,32,28,.2)}
 .f11-card__frame .f11-card__img--room{position:absolute;inset:0;height:100%;opacity:0}
 @media (hover:none){.f11-card__frame .f11-card__img--room{display:none}}
 @media (hover:hover){.f11-card__a:hover .f11-card__frame .f11-card__img--room,.f11-card__a:focus-visible .f11-card__frame .f11-card__img--room{opacity:1}}
@@ -276,10 +277,6 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-rel__h .f11-link{display:none}
 .f11-rel .f11-card:nth-child(n+3){display:none}
 .f11-rel .f11-card__s{font-size:14px}
-.f11-studio{background:var(--f11-band);font-size:15px;line-height:1.55}
-.f11-studio strong{font-weight:600}
-.f11-studio--m{margin-top:40px;padding:18px 16px}
-.f11-studio--d{display:none}
 .f11-sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px var(--f11-pad) calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--f11-line);box-shadow:0 -6px 18px rgba(23,32,28,.10);transform:translateY(110%);visibility:hidden;transition:transform 220ms ease-out,visibility 0s 220ms}
 .f11-sticky.is-on{transform:none;visibility:visible;transition:transform 220ms ease-out,visibility 0s}
 .f11-sticky__img{width:36px;height:45px!important;object-fit:cover}
@@ -374,8 +371,6 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-gal__slide{aspect-ratio:4/5}
 .f11-gal__img{object-position:50% 50%}
 .f11-gal__pin,.f11-gal__pin:hover,.f11-gal__pin:focus{display:inline-flex;position:absolute;top:16px;right:16px;height:42px;padding:0 16px;font-size:15px}
-.f11-studio--d{display:block;margin-top:24px;padding:22px 24px;font-size:15px}
-.f11-studio--m{display:none}
 .f11-pdp__box{padding:0}
 .f11-buy__h{font-size:38px}
 .f11-buy__kind{font-size:15px}
@@ -555,7 +550,7 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-zb.is-in .f11-zb__img{flex:none;max-width:none;max-height:none;width:max(100%,min(2000px,300vw));height:auto;margin:0;cursor:zoom-out}
 .f11-zb__x{position:fixed;top:12px;right:12px;height:44px;padding:0 16px;border:1px solid var(--f11-ink);border-radius:6px;background:#fff;font:600 15px/1 var(--f11-fb,inherit);color:var(--f11-ink);cursor:pointer}
 .f11-zb__tip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);margin:0;padding:8px 12px;border-radius:6px;background:var(--f11-ink);font-size:13px;line-height:1;color:#fff;white-space:nowrap;pointer-events:none}
-.f11-gal__slide--fit .f11-gal__img{object-fit:contain;object-position:50% 50%;filter:drop-shadow(0 6px 14px rgba(23,32,28,.18))}
+.f11-gal__slide--fit .f11-gal__img{width:auto;margin:0 auto;object-fit:contain;object-position:50% 50%;box-shadow:0 6px 14px rgba(23,32,28,.18)}
 .f11-hero__img img{object-position:50% 0}
 /* Animasi kecil bila pembeli bertindak (hover, klik): 150-250 ms, transform + opacity sahaja */
 @media (prefers-reduced-motion:no-preference){
@@ -742,3 +737,13 @@ html{scroll-padding-top:72px}
 .f11-pdp__box [data-f11-format] .f11-lab{margin:8px 0 6px}
 .f11-pdp__box .f11-chips--fmt .f11-chip{height:50px}
 }
+/* v0.11.36 (semakan penuh 23 Dis 2026) */
+/* Desktop: gambar ikut tatal, supaya lajur kiri tidak kosong di sebelah kotak beli yang panjang */
+@media (min-width:1024px){.f11-pdp__media{position:sticky;top:88px}}
+@media (min-width:1024px) and (max-height:860px){.f11-pdp__media{top:16px}}
+/* Senarai poster: tiada jubin bersendirian di baris akhir; tablet isi ruang sebelum jalur penuh */
+@media (min-width:1024px){.f11-grid--list>.f11-tile--line:last-child:nth-child(3n+1){display:none}}
+@media (min-width:600px) and (max-width:1023.98px){.f11-grid--list{grid-auto-flow:dense}}
+/* Jadual: ukuran tidak pecah dua baris di telefon */
+.f11-table--size td:nth-child(2),.f11-table--files td:last-child{white-space:nowrap}
+@media (max-width:359.98px){.f11-table--files td,.f11-table--files th{font-size:13px;padding-right:6px}}

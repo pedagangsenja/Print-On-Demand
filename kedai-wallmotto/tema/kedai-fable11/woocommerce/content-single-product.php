@@ -81,7 +81,6 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 				</div>
 			</div>
 			<p class="f11-gal__note f11-gal__note--d"><?php echo f11_photo_note(); ?></p>
-			<div class="f11-studio f11-studio--d"><?php echo f11_studio(); ?></div>
 		</div>
 
 		<div class="f11-pdp__box">

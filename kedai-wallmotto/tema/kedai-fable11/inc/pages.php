@@ -84,7 +84,7 @@ function f11_sc_ship_table( $atts = array() ) {
 }
 
 function f11_sc_size_table() {
-	$out = '<table class="f11-table"><caption class="f11-sr">Poster sizes in inches and centimeters</caption><thead><tr><th scope="col">Size</th><th scope="col">Centimeters</th><th scope="col">Where it works</th></tr></thead><tbody>';
+	$out = '<table class="f11-table f11-table--size"><caption class="f11-sr">Poster sizes in inches and centimeters</caption><thead><tr><th scope="col">Size</th><th scope="col">Centimeters</th><th scope="col">Where it works</th></tr></thead><tbody>';
 	foreach ( f11_sizes() as $z ) {
 		$hint = preg_replace( '/^\S+\s+/', '', $z['hint'] );
 		$out .= '<tr><th scope="row">' . esc_html( $z['label'] ) . ' in</th><td>' . esc_html( number_format( $z['w'] * 2.54, 1 ) . ' × ' . number_format( $z['h'] * 2.54, 1 ) ) . ' cm</td><td>' . esc_html( ucfirst( rtrim( $hint, '.' ) ) ) . '</td></tr>';
@@ -109,7 +109,7 @@ function f11_digital_files() {
 }
 
 function f11_sc_file_table() {
-	$out = '<table class="f11-table"><caption class="f11-sr">The seven shapes in every digital download</caption><thead><tr><th scope="col">File</th><th scope="col">Prints at</th><th scope="col">Pixels</th></tr></thead><tbody>';
+	$out = '<table class="f11-table f11-table--files"><caption class="f11-sr">The seven shapes in every digital download</caption><thead><tr><th scope="col">File</th><th scope="col">Prints at</th><th scope="col">Pixels</th></tr></thead><tbody>';
 	foreach ( f11_digital_files() as $f ) {
 		$out .= '<tr><th scope="row">' . esc_html( $f[0] ) . '</th><td>' . esc_html( $f[2] ) . '</td><td>' . esc_html( $f[1] ) . '</td></tr>';
 	}

@@ -227,10 +227,6 @@ function f11_product_about( $product ) {
 	return $out . '</section>';
 }
 
-function f11_studio() {
-	return '<p><strong>From the studio.</strong> Designed in our own studio<span class="f11-note--pr"> and printed to order on matte poster paper</span>. Questions? <a class="f11-link" href="mailto:' . esc_attr( f11_brand_email() ) . '">' . esc_html( f11_brand_email() ) . '</a></p>';
-}
-
 /**
  * Maklumat produk ikut format. Setiap item: array( tajuk, isi, keadaan ), keadaan = landing | digital | unframed | framed
  * (sama dengan data-f11-show kotak jaminan). Bila pembeli pilih Digital, item cetakan disorok, bukan ditambah.

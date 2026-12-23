@@ -101,13 +101,12 @@ function f11_cart_more() {
  * Sentiasa ditulis dalam halaman troli; cart.js membuka bila troli kosong dan menutup bila berisi (troli berubah tanpa muat semula).
  */
 function f11_cart_picks( $n = 4 ) {
-	if ( ! function_exists( 'wc_get_featured_product_ids' ) ) {
+	if ( ! function_exists( 'wc_get_products' ) ) {
 		return '';
 	}
 	$cards = '';
 	$count = 0;
-	foreach ( array_map( 'intval', wc_get_featured_product_ids() ) as $id ) {
-		$p = wc_get_product( $id );
+	foreach ( wc_get_products( array( 'featured' => true, 'limit' => $n * 2, 'status' => 'publish', 'orderby' => 'menu_order', 'order' => 'ASC' ) ) as $p ) {
 		if ( ! $p || ! $p->is_visible() ) {
 			continue;
 		}

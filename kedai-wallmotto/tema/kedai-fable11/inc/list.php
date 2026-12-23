@@ -192,7 +192,7 @@ function f11_three_ship() {
 
 function f11_tile_three() {
 	$s = f11_three_ship();
-	return '<div class="f11-tile f11-tile--band"><div class="f11-tile__h">Three prints ship for ' . esc_html( f11_money( $s['sum'] ) ) . ' in the US</div><p>That is ' . esc_html( f11_money( $s['each'] ) ) . ' each, instead of ' . esc_html( f11_money( $s['first'] ) ) . ' for one.</p><a class="f11-link f11-link--sm" href="' . esc_url( wc_get_page_permalink( 'shop' ) ) . '">Shop all posters</a></div>';
+	return '<div class="f11-tile f11-tile--band"><div class="f11-tile__h">Three prints ship for ' . esc_html( f11_money( $s['sum'] ) ) . ' in the US</div><p>That is ' . esc_html( f11_money( $s['each'] ) ) . ' each, instead of ' . esc_html( f11_money( $s['first'] ) ) . ' for one.</p><a class="f11-link f11-link--sm" href="' . esc_url( f11_page_link( 'shipping-and-delivery' ) ) . '">See shipping costs</a></div>';
 }
 
 function f11_tile_size() {

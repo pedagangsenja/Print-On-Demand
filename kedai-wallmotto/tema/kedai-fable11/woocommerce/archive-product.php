@@ -46,16 +46,16 @@ if ( $f11_blank ) {
 			<?php endif; ?>
 		</div>
 		<?php if ( 'digital' === $f11_show ) : ?>
-		<p class="f11-list__note">Every design comes as an instant download for <?php echo esc_html( f11_money( 9.90 ) ); ?>: 26 print sizes from 4×5 to 24×36 in, in light and dark. Open a design and choose Digital.</p>
+		<p class="f11-list__note">Every design comes as an instant download for <?php echo esc_html( f11_money( 9.90 ) ); ?>: 26 print sizes from 4×5 to 24×36 in, in light and dark. Open a design and the digital file is already selected.</p>
 		<?php endif; ?>
 		<?php echo f11_theme_pills(); ?>
 		<?php if ( $f11_blank ) : ?>
 		<div class="f11-list__blank">
-			<p>Check the spelling, try one word instead of a phrase, or pick a theme above.</p>
+			<p>Check the spelling, try one word instead of a phrase, or pick a theme from the menu.</p>
 			<a class="f11-btn f11-btn--dark" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>">See all posters</a>
 		</div>
 		<?php
-			$f11_picks = wc_get_products( array( 'featured' => true, 'limit' => 4, 'status' => 'publish', 'orderby' => 'date', 'order' => 'DESC' ) );
+			$f11_picks = wc_get_products( array( 'featured' => true, 'limit' => 4, 'status' => 'publish', 'orderby' => 'menu_order', 'order' => 'ASC' ) );
 			if ( $f11_picks ) :
 				echo '<section class="f11-list__picks" aria-labelledby="f11-picks-h"><h2 class="f11-h2" id="f11-picks-h">Our picks</h2><div class="f11-grid f11-grid--4">';
 				foreach ( $f11_picks as $f11_pk ) {
