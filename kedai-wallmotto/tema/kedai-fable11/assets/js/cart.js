@@ -120,3 +120,32 @@
 		if (b && !b.disabled) { clearTimeout(timer); arm = null; }
 	}, true);
 })();
+
+/* v0.11.43: checkout Woo memapar "Please select a valid option" di bawah State sebaik halaman dibuka. Ralat itu disorok
+   sehingga pembeli menyentuh medan State atau menekan Pay; pengesahan Woo sendiri tidak berubah. */
+(function () {
+	'use strict';
+	var d = document, IDS = ['shipping_state', 'billing_state'], S = 'wc/store/validation', live = true, tries = 0, off = null;
+	if (!d.body.classList.contains('woocommerce-checkout')) { return; }
+	function stop() { live = false; if (off) { off(); off = null; } }
+	function hide() {
+		if (!live) { return; }
+		var s = wp.data.select(S), a = wp.data.dispatch(S);
+		IDS.forEach(function (id) {
+			var e = s.getValidationError(id);
+			if (e && !e.hidden) { a.hideValidationError(id); }
+		});
+	}
+	(function start() {
+		if (!live) { return; }
+		if (window.wp && wp.data && wp.data.select(S) && wp.data.dispatch(S).hideValidationError) { off = wp.data.subscribe(hide); hide(); return; }
+		if (++tries < 100) { setTimeout(start, 100); }
+	})();
+	function touch(e) {
+		var t = e.target;
+		if (t && t.closest && t.closest(e.type === 'focusin' ? '.wc-block-components-address-form__state' : '.wc-block-components-checkout-place-order-button')) { stop(); }
+	}
+	d.addEventListener('focusin', touch, true);
+	d.addEventListener('click', touch, true);
+	d.addEventListener('submit', stop, true);
+})();
