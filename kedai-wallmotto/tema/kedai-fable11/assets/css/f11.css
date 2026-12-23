@@ -789,3 +789,4 @@ html{scroll-padding-top:72px}
 .f11-pdp__box [data-f11-format] .f11-lab{margin:8px 0 6px}
 .f11-pdp__box .f11-chips--fmt .f11-chip{height:50px}
 }
+@media (max-width:359.98px){.f11-wyg__a,.f11-pdp[data-f11-fmt] .f11-wyg__a{height:112px;margin-bottom:4px}.f11-wyg__a img,.f11-pdp[data-f11-fmt] .f11-wyg__b--pr .f11-wyg__a img{height:80px}}
