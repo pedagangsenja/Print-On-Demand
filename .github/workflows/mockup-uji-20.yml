@@ -1,0 +1,20 @@
+name: mockup-uji-20
+# Uji pendek: berapa job berjalan serentak dan jenis CPU setiap runner (tiada kerja berat).
+on:
+  push:
+    branches: [claude/project-thread-4i1478]
+    paths: [.github/workflows/mockup-uji-20.yml]
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    steps:
+      - run: |
+          echo "CPUINFO|$(date -u +%T)|$(lscpu | sed -n 's/^Model name: *//p')|$(lscpu | grep -oE 'amx_bf16|avx512_bf16' | sort -u | tr '\n' ' ')|$(nproc)"
+          sleep 25
