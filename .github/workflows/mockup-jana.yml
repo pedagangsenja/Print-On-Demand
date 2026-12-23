@@ -5,7 +5,8 @@ on:
     branches: [claude/project-thread-4i1478]
     paths: [mockup-ai/pusingan.json]
 permissions:
-  contents: read
+  contents: write # simpan gambar sebagai blob git, tanpa commit
+  statuses: write # senarai hasil
 concurrency:
   group: mockup-jana
   cancel-in-progress: false
@@ -45,7 +46,6 @@ jobs:
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q diffusers==0.42.0 transformers accelerate
       - if: env.OK == '1'
-        run: python jana.py ${{ matrix.b }} 50
-      - if: env.OK == '1'
-        uses: actions/upload-artifact@v4
-        with: {name: "g-${{ matrix.b }}-1", path: mockup-ai/keluar, retention-days: 3, compression-level: 0, if-no-files-found: ignore}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python jana.py ${{ matrix.b }} 300
