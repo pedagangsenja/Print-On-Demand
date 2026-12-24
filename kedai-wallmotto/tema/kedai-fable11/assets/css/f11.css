@@ -778,6 +778,7 @@ body.f11-own .f11-pk__s li svg{display:block;flex:none;width:56px;height:56px;ma
 .f11-pk__s li span{display:block}
 /* v0.11.46: jadual kadar pos + jadual fail digital dalam akordion produk */
 .f11-pk__l--w .f11-pk__r dt{flex-basis:92px}
+.f11-pk__l--x .f11-pk__r dt{flex-basis:108px} /* v0.11.49: label dua perkataan (Printed poster) kekal sebaris */
 .f11-pk__t{width:100%;margin:0 0 18px;border-collapse:collapse;font-size:14px;line-height:1.35;color:var(--f11-ink)}
 .f11-pk__t th,.f11-pk__t td{padding:9px 8px 9px 0;border-bottom:1px solid var(--f11-line);text-align:left;vertical-align:top;font-weight:400}
 .f11-pk__t th:last-child,.f11-pk__t td:last-child{padding-right:0}

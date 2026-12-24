@@ -366,12 +366,32 @@ function f11_returns_html( $landing = false ) {
  * v0.11.48: empat bahagian Digital sebagai senarai, ganti perenggan. ISI TIDAK BERUBAH, susunan sahaja (keputusan penyelaras 24 Dis 2026, sambungan gaya v0.11.46-47).
  * $rows = senarai array( label, isi HTML ).
  */
-function f11_pk_rows( $rows ) {
+function f11_pk_rows( $rows, $before = '', $x = false ) {
 	$h = '';
 	foreach ( $rows as $r ) {
 		$h .= '<div class="f11-pk__r"><dt>' . $r[0] . '</dt><dd>' . $r[1] . '</dd></div>';
 	}
-	return array( 'html' => '<div class="f11-pk"><dl class="f11-pk__l f11-pk__l--w">' . $h . '</dl></div>' );
+	// $before = ayat pendek di atas senarai; $x = label lebih lebar (cth. "Printed poster" tidak patah baris).
+	return array( 'html' => '<div class="f11-pk">' . ( $before ? '<p>' . $before . '</p>' : '' ) . '<dl class="f11-pk__l f11-pk__l--w' . ( $x ? ' f11-pk__l--x' : '' ) . '">' . $h . '</dl></div>' );
+}
+
+/**
+ * v0.11.49: dua perenggan terakhir (belum pilih format) sebagai senarai. ISI TIDAK BERUBAH, susunan sahaja (pemilik 24 Dis 2026 10:26 AM "ya").
+ */
+function f11_landing_lists() {
+	return array(
+		'get'   => f11_pk_rows( array(
+			array( 'Digital file', '<strong>14 print-ready JPG files</strong> that you print yourself, for 26 sizes in light and dark' ),
+			array( 'Printed poster', '<strong>One matte poster</strong>, printed to order and shipped rolled in a protective tube' ),
+		), 'Choose above.', true ),
+		'print' => f11_pk_rows( array(
+			array( 'Files', '<strong>14 print-ready JPG files</strong>, in light and dark' ),
+			array( 'Sizes', '<strong>26 sizes</strong>, from 4×5 to 24×36 in' ),
+			array( 'Guide', 'A <strong>printing guide</strong> shows which file fits your frame' ),
+			array( 'Where', 'Print <strong>at home</strong>, at a <strong>local print shop</strong> or with an <strong>online print service</strong>' ),
+			array( 'Use', 'For <strong>personal use</strong>' ),
+		) ),
+	);
 }
 
 function f11_digital_lists() {
@@ -406,16 +426,17 @@ function f11_accordion_items( $d = array() ) {
 	$framed = ! empty( $d['framed'] );
 	$print  = 'unframed framed';
 	$dl     = f11_digital_lists();
+	$ll     = f11_landing_lists();
 	$paper  = array( 'html' => f11_paper_html() ); // v0.11.45: senarai + lukisan, ganti perenggan
 	return apply_filters(
 		'f11_accordion_items',
 		array(
 			// Belum pilih format: terangkan kedua-dua pilihan.
-			array( 'What you get', 'Choose above. Digital file: 14 print-ready JPG files that you print yourself, for 26 sizes in light and dark. Printed poster: one matte poster, printed to order and shipped rolled in a protective tube.', 'landing' ),
+			array( 'What you get', $ll['get'], 'landing' ),
 			array( 'Paper and print', $paper, 'landing' ),
 			array( 'Shipping and delivery', array( 'html' => f11_ship_html( $framed, true ) ), 'landing' ),
 			array( 'Returns and replacements', array( 'html' => f11_returns_html( true ) ), 'landing' ),
-			array( 'How to print a digital file', 'You get 14 print-ready JPG files for 26 sizes from 4×5 to 24×36 in, in light and dark, and a printing guide that shows which file fits your frame. Print at home, at a local print shop or with an online print service. For personal use.', 'landing' ),
+			array( 'How to print a digital file', $ll['print'], 'landing' ),
 			// Cetakan.
 			array( 'What you get', 'One matte poster in the size you choose, printed to order and shipped rolled in a protective tube.' . ( $framed ? ' The frame is included only with Framed print.' : '' ), $print ),
 			array( 'Paper and print', $paper, $print ),
