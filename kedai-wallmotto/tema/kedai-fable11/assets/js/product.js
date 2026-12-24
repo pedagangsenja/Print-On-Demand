@@ -12,10 +12,11 @@
 	var sizeFs = q('[data-f11-size]', form), frameFs = q('[data-f11-frame]', form), fmtFs = q('[data-f11-format]', form), hintEl = q('[data-f11-hint]', form);
 	var btn = q('[data-f11-submit]', form), btnT = q('[data-f11-submit-t]', form), msg = q('[data-f11-msg]', form), shipRow = q('[data-f11-shiprow]', form), sumEl = q('[data-f11-sum]', form);
 	var sticky = q('[data-f11-sticky]'), stA = q('[data-f11-st-a]'), stB = q('[data-f11-st-b]'), stBtn = q('[data-f11-st-btn]');
+	var GSM = {}; try { GSM = JSON.parse((q('[data-f11-paper]') || d.documentElement).getAttribute('data-f11-gsm') || '{}') || {}; } catch (e) { GSM = {}; }
 	var NOTES = {
 		/* v0.11.27: kotak "You get" (keputusan pemilik 22 Dis 2026). Setiap baris: [awalan, kata tebal, akhiran]; baris terakhir = apa yang TIDAK termasuk. {size} = saiz dipilih. */
 		digital: [['', 'Instant download', ' after payment'], ['Prints ', '26 sizes', ', from 4×5 to 24×36 in'], ['', 'Light and dark', ' version of every size'], ['', 'PDF guide', ' shows which file fits each frame size'], ['', 'Nothing is shipped.', ' No refunds on files.']],
-		unframed: [['', '1 matte poster', ', {size} in'], ['', 'Ships rolled', ' in a protective tube'], ['Fits ', 'standard US frames', ''], ['', 'Frame not included.', '']],
+		unframed: [['', '1 matte poster', ', {size} in'], ['', 'Museum-grade paper', ', no shine{gsm}'], ['', 'Ships rolled', ' in a protective tube'], ['Fits ', 'standard US frames', ''], ['', 'Frame not included.', '']],
 		framed: [['', '1 framed poster', ', {size} in'], ['', 'Ready to hang', ''], ['', 'Black or white', ' frame'], ['', 'Nothing else to buy.', '']]
 	};
 	var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -58,6 +59,15 @@
 			});
 			hintEl.textContent = sz.hint || ''; hintEl.hidden = !sz.hint;
 		}
+		/* v0.11.45: berat kertas hanya untuk saiz yang ada angka sah daripada pembekal (data-f11-gsm, lihat f11_paper_gsm). Tiada angka = baris berat + lukisan banding disorok. */
+		var gsm = f === 'unframed' && st.s && GSM[st.s] ? +GSM[st.s] : 0;
+		qa('[data-f11-paper]').forEach(function (pk) {
+			qa('[data-f11-gsm-row]', pk).forEach(function (e) { e.hidden = !gsm; });
+			if (!gsm) { return; }
+			qa('[data-f11-gsm-v]', pk).forEach(function (e) { e.textContent = gsm; });
+			qa('[data-f11-gsm-x]', pk).forEach(function (e) { e.textContent = Math.round(gsm / 75 * 2) / 2; });
+			qa('[data-f11-gsm-bar]', pk).forEach(function (e) { e.style.height = Math.round(gsm / 75 * 4) + 'px'; });
+		});
 		if (f && NOTES[f]) {
 			noteEl.textContent = '';
 			var gh = d.createElement('div'); gh.className = 'f11-get__h'; gh.textContent = 'You get'; noteEl.appendChild(gh);
@@ -66,7 +76,7 @@
 				var li = d.createElement('li'), b = d.createElement('strong');
 				if (i === NOTES[f].length - 1 && f !== 'framed') { li.className = 'f11-get__no'; }
 				b.textContent = r[1];
-				li.appendChild(d.createTextNode(r[0])); li.appendChild(b); li.appendChild(d.createTextNode((sz.label ? r[2].replace('{size}', sz.label) : r[2].replace('{size} in', 'in the size you choose'))));
+				li.appendChild(d.createTextNode(r[0])); li.appendChild(b); li.appendChild(d.createTextNode((sz.label ? r[2].replace('{size}', sz.label) : r[2].replace('{size} in', 'in the size you choose')).replace('{gsm}', gsm ? ', ' + gsm + ' gsm' : '')));
 				gl.appendChild(li);
 			});
 			noteEl.appendChild(gl);

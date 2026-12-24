@@ -98,7 +98,7 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 				<?php list( $t, $body, $f11_show ) = $f11_it; ?>
 				<details class="f11-acc__i" data-f11-show="<?php echo esc_attr( $f11_show ); ?>"<?php echo 'What you get' === $t ? ' open' : ''; ?><?php echo false === strpos( $f11_show, 'landing' ) ? ' hidden' : ''; ?>>
 					<summary><span><?php echo esc_html( $t ); ?></span><span class="f11-acc__x" aria-hidden="true"></span></summary>
-					<div class="f11-acc__b"><p><?php echo esc_html( $body ); ?></p></div>
+					<div class="f11-acc__b"><?php if ( is_array( $body ) ) : ?><?php echo $body['html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML dibina tema sendiri (f11_paper_html) ?><?php else : ?><p><?php echo esc_html( $body ); ?></p><?php endif; ?></div>
 				</details>
 				<?php endforeach; ?>
 			</div>

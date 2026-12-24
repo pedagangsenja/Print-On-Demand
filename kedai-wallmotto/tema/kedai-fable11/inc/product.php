@@ -228,7 +228,51 @@ function f11_product_about( $product ) {
 }
 
 /**
- * Maklumat produk ikut format. Setiap item: array( tajuk, isi, keadaan ), keadaan = landing | digital | unframed | framed
+ * v0.11.45: berat kertas (g/m²) ikut saiz, HANYA angka yang disahkan sumber rasmi pembekal (keputusan pemilik 24 Dis 2026: "make sure semua data accurate").
+ * Sumber: katalog Printify, blueprint 282 "Matte Vertical Posters", dibaca 24 Dis 2026: Printify Choice = 189 g/m². 24×36 dicetak Printify Choice.
+ * 8×10 hingga 18×24 dicetak Today's Graphics, yang beratnya TIDAK dinyatakan Printify: jangan isi sehingga disahkan. Saiz tanpa angka = baris berat tidak dipapar.
+ */
+function f11_paper_gsm() {
+	return apply_filters( 'f11_paper_gsm', array( '24x36' => 189 ) );
+}
+
+/**
+ * v0.11.45: isi "Paper and print" sebagai senarai boleh imbas + dua lukisan (bukan foto), ganti satu perenggan.
+ * Setiap baris bersumber: katalog Printify bp282 (kertas, dakwat, kemasan matte, dalam rumah, saiz lari 1/16 in), bantuan Printify "How are the products packaged?" (tiub),
+ * produk Printify kedai (fail cetak skala 1 di tengah = cetak penuh hingga tepi). Baris berat + lukisan banding berat dipapar product.js hanya bila saiz terpilih ada angka sah.
+ */
+function f11_paper_html() {
+	$ic  = '<svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
+	$row = function ( $k, $v, $attr = '' ) {
+		return '<div class="f11-pk__r"' . $attr . '><dt>' . $k . '</dt><dd>' . $v . '</dd></div>';
+	};
+	return '<div class="f11-pk" data-f11-paper data-f11-gsm="' . esc_attr( wp_json_encode( f11_paper_gsm() ) ) . '">'
+		. '<dl class="f11-pk__l">'
+		. $row( 'Paper', '<strong>Matte</strong>, museum-grade archival paper' )
+		. $row( 'Weight', '<strong><span data-f11-gsm-v></span> gsm</strong>, about <span data-f11-gsm-x></span> times the weight of office paper', ' data-f11-gsm-row hidden' )
+		. $row( 'Finish', '<strong>No shine.</strong> Matte paper does not reflect light' )
+		. $row( 'Ink', 'Archival pigment inks' )
+		. $row( 'Edges', 'Printed <strong>edge to edge</strong>. No white border is added' )
+		. $row( 'Size', 'Can vary by up to <strong>1/16 in</strong>' )
+		. $row( 'Made', 'Printed to order. US orders are printed <strong>in the USA</strong>' )
+		. '</dl>'
+		. '<div data-f11-gsm-row hidden><h3 class="f11-pk__h">How heavy is the paper?</h3>'
+		. '<figure class="f11-pk__f"><div class="f11-pk__w"><span>Office paper, 75 gsm</span><i style="height:4px"></i></div>'
+		. '<div class="f11-pk__w f11-pk__w--us"><span>Your poster, <span data-f11-gsm-v></span> gsm</span><i data-f11-gsm-bar></i></div>'
+		. '<div class="f11-pk__w"><span>Postcard, about 300 gsm</span><i style="height:16px"></i></div>'
+		. '<figcaption>Drawing to compare paper weight. Not a photo.</figcaption></figure></div>'
+		. '<h3 class="f11-pk__h">How it arrives</h3>'
+		. '<figure class="f11-pk__f"><ol class="f11-pk__s">'
+		. '<li>' . $ic . '<path d="M14 42 44 12a6 6 0 0 1 8.5 8.5L22.5 50.5"/><circle cx="18.2" cy="46.2" r="6"/><path d="M40 16l8.500 8.500"/></svg><span>Arrives <strong>rolled in a tube</strong></span></li>'
+		. '<li>' . $ic . '<path d="M6 50h52"/><rect x="14" y="36" width="36" height="8" rx="1"/><rect x="18" y="27" width="30" height="8" rx="1"/><path d="M22 40h8M24 31h8"/></svg><span>Rest it under <strong>a few books for a day</strong></span></li>'
+		. '<li>' . $ic . '<rect x="16" y="8" width="32" height="46" rx="1"/><rect x="21" y="13" width="22" height="36"/><path d="M26 24h12M26 30h12M26 36h8"/></svg><span>Frame it. <strong>Frame not included</strong></span></li>'
+		. '</ol><figcaption>Drawing, not a photo.</figcaption></figure>'
+		. '<p>For indoor use. Colors can look slightly different on a screen and on paper.</p>'
+		. '</div>';
+}
+
+/**
+ * Maklumat produk ikut format. Setiap item: array( tajuk, isi, keadaan ); isi = teks biasa, atau array( 'html' => ... ) untuk isi HTML tema sendiri (v0.11.45), keadaan = landing | digital | unframed | framed
  * (sama dengan data-f11-show kotak jaminan). Bila pembeli pilih Digital, item cetakan disorok, bukan ditambah.
  */
 function f11_accordion_items( $d = array() ) {
@@ -240,7 +284,7 @@ function f11_accordion_items( $d = array() ) {
 		. sprintf( 'Outside the US, the first print ships for %1$s (%2$s for 24×36) and each extra print from %3$s; delivery usually takes %4$s, and your country may charge import duties or taxes on delivery. ', f11_money( min( $ti['unframed'] ) ), f11_money( max( $ti['unframed'] ) ), f11_money( $ti['extra'] ), f11_eta_weeks_text( 'intl' ) )
 		. sprintf( 'To the EU, the UK and Norway, shipping includes VAT: %1$s for the first print (%2$s for 24×36). ', f11_money( min( f11_ship_table( 'eu' )['unframed'] ) ), f11_money( max( f11_ship_table( 'eu' )['unframed'] ) ) )
 		. 'You see the exact shipping cost in your cart before you pay.';
-	$paper  = 'Printed to order on museum-grade matte poster paper with archival pigment inks by our print partner. US orders are printed in the USA. Colors can look slightly different on a screen and on paper.';
+	$paper  = array( 'html' => f11_paper_html() ); // v0.11.45: senarai + lukisan, ganti perenggan
 	$repl   = 'Every print has a 30-day promise. If your poster arrives damaged or misprinted, email us a photo and we print it again for free. Not happy with it for another reason? Tell us within 30 days of delivery and we reprint it once in another size or design, or refund the poster. You don’t need to send it back.'; // v0.11.24: janji 30 hari (keputusan pemilik 22 Dis 2026)
 	return apply_filters(
 		'f11_accordion_items',
