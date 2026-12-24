@@ -100,6 +100,18 @@ CUBA3 += [("M0252", "G2406", "11x14", 1), ("M0262", "A0046", "11x14", 1), ("M027
           ("M0466", "A0224", "8x10", 1), ("M0499", "G1701", "8x10", 1), ("M0526", "G2401", "8x10", 1), ("M0898", "A0080", "18x24", 1), ("M0938", "G0519", "11x14", 1),
           ("M1070", "G4409", "11x14", 1), ("M1183", "G4411", "11x14", 1), ("M1253", "G4412", "16x20", 1), ("M1198", "G4406", "8x10", 1), ("M1123", "G4404", "11x14", 1),
           ("M0284", "G2407", "16x20", 1), ("M0441", "G2422", "8x10", 1), ("M0892", "G2416", "18x24", 1), ("M0918", "G2428", "16x20", 1)]
+# Cubaan 5 (24 Dis 10:40 PM): jubin lukisan tangan sentiasa bertompok dan jubin biru polos gagal QC 3; yang lulus = jubin polos warna hangat (M0061). Rak + kerusi: arahan yang lulus.
+
+
+def jubin(warna):
+    return {"tukar": [("hand-painted .*? Mediterranean floor tiles", f"large plain square {warna} stone floor tiles with straight narrow cream grout lines, every tile the same plain even colour, no painted pattern, no stains and no cracks"),
+                      ("Three ripe peaches lie", "Two fresh lemons with green leaves lie")], "warna": ((242, 224, 204), (242, 224, 204), None)}
+
+
+CUBA3 += [("M0184", "G2402", "16x20", jubin("soft blush pink")), ("M0252", "G2424", "11x14", jubin("pale terracotta")), ("M0284", "G2403", "16x20", jubin("pale terracotta")),
+          ("M0441", "G2423", "11x14", jubin("warm honey cream")), ("M0526", "G2404", "11x14", jubin("pale peach")), ("M0892", "G2408", "16x20", jubin("soft blush pink")),
+          ("M0918", "G2411", "16x20", jubin("warm sandstone cream")), ("M0479", "A0183", "8x10", 1), ("M0720", "A0244", "8x10", 1), ("M0004", "A0346", "16x20", 1),
+          ("M0006", "A0846", "11x14", 1), ("M0111", "A0939", "11x14", 1), ("M0275", "G3020", "11x14", 0), ("M0262", "A0129", "11x14", 1)]
 
 
 def satu(x, tempat, saiz, khas):
@@ -120,4 +132,4 @@ def bina():
     semua = {**arahan.bina(), **gaya.bina(), **varian.bina(), **hangat.bina(), **variasi.bina()}
     return {f"G{6000 + n}": dict(satu(semua[a], semua[a]["tempat"], s, k[0] if k else {}), asal=a, ganti=m)
             for n, (m, (a, s, *k)) in enumerate(sorted(GANTI.items()) + [(m, (a, s)) for m, a, s in TAMBAHAN]
-                                                    + [(m, (a, s, {"tukar": [("$^", "")]} if asli else {})) for m, a, s, asli in CUBA3], 1)}
+                                                    + [(m, (a, s, asli if isinstance(asli, dict) else {"tukar": [("$^", "")]} if asli else {})) for m, a, s, asli in CUBA3], 1)}
