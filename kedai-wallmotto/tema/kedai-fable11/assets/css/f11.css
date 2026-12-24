@@ -761,7 +761,7 @@ html{scroll-padding-top:72px}
 .f11-pk__l{margin:0 0 18px;border-top:1px solid var(--f11-line)}
 .f11-pk__r{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--f11-line);font-size:15px;line-height:1.4}
 .f11-pk__r[hidden],.f11-pk [hidden]{display:none}
-.f11-pk__r dt{flex:0 0 68px;margin:0;font-weight:400;color:var(--f11-sub)}
+.f11-pk__r dt{flex:0 0 108px;margin:0;font-weight:400;color:var(--f11-sub)} /* v0.11.50: SATU lebar label untuk semua bahagian (dahulu 68 / 92 / 108); 108 = "Printed poster" sebaris */
 .f11-pk__r dd{flex:1;min-width:0;margin:0;color:var(--f11-ink)}
 .f11-pk strong{font-weight:600}
 .f11-pk__h{margin:0 0 10px;font-family:var(--f11-fh);font-size:16px;font-weight:600;line-height:1.3;color:var(--f11-ink)}
@@ -777,8 +777,6 @@ html{scroll-padding-top:72px}
 body.f11-own .f11-pk__s li svg{display:block;flex:none;width:56px;height:56px;margin:0 auto 6px;color:var(--f11-ink)}
 .f11-pk__s li span{display:block}
 /* v0.11.46: jadual kadar pos + jadual fail digital dalam akordion produk */
-.f11-pk__l--w .f11-pk__r dt{flex-basis:92px}
-.f11-pk__l--x .f11-pk__r dt{flex-basis:108px} /* v0.11.49: label dua perkataan (Printed poster) kekal sebaris */
 .f11-pk__t{width:100%;margin:0 0 18px;border-collapse:collapse;font-size:14px;line-height:1.35;color:var(--f11-ink)}
 .f11-pk__t th,.f11-pk__t td{padding:9px 8px 9px 0;border-bottom:1px solid var(--f11-line);text-align:left;vertical-align:top;font-weight:400}
 .f11-pk__t th:last-child,.f11-pk__t td:last-child{padding-right:0}
