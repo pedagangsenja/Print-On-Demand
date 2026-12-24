@@ -78,7 +78,7 @@ def lukis(x, benih, w, h, lebih=1.0, luas=.30):
         y = c[1] - .01 * h if g else paras * h
         ImageDraw.Draw(im).polygon([(0, y - g * c[0]), (w, y + g * (w - c[0])), (w, h), (0, h)], fill=lantai)
     im = im.filter(ImageFilter.GaussianBlur(w * .02))
-    if x.get("corak"):
+    if x.get("corak") and x["corak"] != "jendela":
         im = corak(im, x["corak"], q.mean(0), r)
     t = float(tepi * np.hypot(*(q[1] - q[0]))) + 2
     luar = []
@@ -91,7 +91,32 @@ def lukis(x, benih, w, h, lebih=1.0, luas=.30):
     d = ImageDraw.Draw(im)
     d.polygon([tuple(a) for a in luar], fill=BINGKAI[x["bingkai"]])
     d.polygon([tuple(a) for a in q], fill=(246, 243, 238))
+    if x.get("corak") == "jendela":  # cahaya tingkap jatuh pada dinding DAN poster
+        return jendela(im, r), q
     return im if x.get("corak") else cahaya(im, r), q
+
+
+def petak(d, w, h, r, warna):
+    """petak cahaya tingkap berjeriji pada kanvas d"""
+    lajur, baris, arah = r.choice((2, 3)), r.choice((3, 4)), r.choice((-1, 1))
+    lw, lh, palang = w * .92 / lajur, h * .62 / baris, w * .03
+    x0, y0, condong = w * r.uniform(-.06, .10), h * r.uniform(-.04, .08), arah * r.uniform(.28, .42)
+    for i in range(lajur):
+        for j in range(baris):
+            a, b = x0 + i * lw + palang / 2, x0 + (i + 1) * lw - palang / 2
+            c0, c1 = y0 + j * lh + palang / 2, y0 + (j + 1) * lh - palang / 2
+            g = lambda x: condong * (x - w / 2)
+            d.polygon([(a, c0 + g(a)), (b, c0 + g(b)), (b, c1 + g(b)), (a, c1 + g(a))], fill=warna)
+
+
+def jendela(im, r):
+    """cahaya tingkap berjeriji yang jatuh pada seluruh gambar, termasuk kertas"""
+    w, h = im.size
+    m = Image.new("L", (w, h), 0)
+    petak(ImageDraw.Draw(m), w, h, r, 255)
+    m = np.asarray(m.filter(ImageFilter.GaussianBlur(w * .008)), np.float32)[..., None] / 255
+    k = np.array([.86, .84, .82]) * (1 - m) + np.array([1.05, 1.0, .93]) * m
+    return Image.fromarray((np.asarray(im, np.float32) * k).clip(0, 255).astype(np.uint8))
 
 
 def corak(im, jenis, c, r):
@@ -132,15 +157,7 @@ def corak(im, jenis, c, r):
             d.polygon([(0, y), (w, y + h * .22), (w, y + h * .245), (0, y + h * .025)], fill=hangat + (255,))
         kabur = .004
     elif jenis == "tingkap":  # petak cahaya tingkap berjeriji, condong ikut matahari
-        lajur, baris, arah = r.choice((2, 3)), r.choice((3, 4)), r.choice((-1, 1))
-        lw, lh, palang = w * .92 / lajur, h * .62 / baris, w * .03
-        x0, y0, condong = w * r.uniform(-.06, .10), h * r.uniform(-.04, .08), arah * r.uniform(.28, .42)
-        for i in range(lajur):
-            for j in range(baris):
-                a, b = x0 + i * lw + palang / 2, x0 + (i + 1) * lw - palang / 2
-                c0, c1 = y0 + j * lh + palang / 2, y0 + (j + 1) * lh - palang / 2
-                g = lambda x: condong * (x - w / 2)
-                d.polygon([(a, c0 + g(a)), (b, c0 + g(b)), (b, c1 + g(b)), (a, c1 + g(a))], fill=hangat + (255,))
+        petak(d, w, h, r, hangat + (255,))
         kabur = .008
     elif jenis == "jejari":
         for s in range(44):
