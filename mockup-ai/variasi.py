@@ -1,7 +1,7 @@
 """Variasi 16 gaya segar pilihan pemilik (24 Dis 2026, 7:09 PM): 20 bilik setiap gaya, warna, benda, cahaya dan sudut berbeza.
 
 bina() -> {"G<40..55><varian 2 digit>": baris seperti segar.bina()}, cth. G4001 = gaya segar no 1 varian 1.
-Pengajaran: benda kecil hanya untuk saiz kecil; benda di tepi gambar dan terpotong oleh tepi; pandangan atas = benda di dua
+Pengajaran: gaya 1 jangan sebut bunga (FLUX melukis bunga sebenar terapung di atas bayang); benda kecil hanya untuk saiz kecil; benda di tepi gambar dan terpotong oleh tepi; pandangan atas = benda di dua
 penjuru yang lapang (bingkai ikut jam: kiri atas + kanan bawah; lawan jam: kanan atas + kiri bawah).
 """
 import itertools
@@ -39,9 +39,9 @@ def _r(satu, dua):
 
 # no gaya segar: (kod, nama, tempat, corak, saiz, sudut, ayat, dinding / kain, lantai / meja, benda, cahaya, cy, berat bingkai kayu cerah : hitam : kayu gelap)
 V = {
-    1: ("40", "Bayang dahan bunga", "bayang-dahan", "dahan", LANTAI, SENGET, "{F} stands on a {l} and leans back on a {d} plaster wall. The room is otherwise empty, there are no real flowers in the picture.",
+    1: ("40", "Bayang dahan bunga", "bayang-dahan", "dahan", LANTAI, SENGET, "{F} stands on a {l} and leans back on a completely bare {d} plaster wall. The room is empty. Only soft blurred shadows are visible on the wall.",
         [PINK, PEACH, KRIM, LILAC, SAGE], [OAK, BATU, HERING], [""],
-        ["Golden sunlight throws a large soft shadow of a %s diagonally across the wall and lightly over the frame." % x for x in ("blossoming cherry branch", "blooming magnolia branch", "flowering almond branch", "delicate wild rose branch")], None, (11, 6, 3)),
+        ["Golden sunlight throws one large soft blurred dark shadow of a %s, which stands outside the picture, diagonally across the wall and lightly over the frame." % x for x in ("tree branch with small round leaves", "slender olive tree branch", "tree branch with wide leaves", "thin eucalyptus branch")], None, (11, 6, 3)),
     6: ("41", "Langsir ditiup angin", "langsir-angin", "jendela", LANTAI, SENGET, "{F} stands on a {l} and leans back on a {d} wall. {b}",
         [PUTIH, KRIM, PINK, PEACH], [OAK, HERING, BATU], [_b("A long sheer %s curtain billows gently in the breeze" % x) for x in ("white", "cream linen", "pale blush")],
         ["Bright morning sun glows through the moving sheer curtain and makes soft wavy folds of light and shadow on the wall.", "Golden sun glows through the sheer curtain and a soft window shadow falls over the wall."], None, (11, 6, 3)),
@@ -66,7 +66,7 @@ V = {
          [_b("A cream enamel jug full of %s stands" % x) for x in ("soft blue hydrangeas", "white hydrangeas", "fresh lavender", "pale pink garden roses", "white and lilac sweet peas")], MATAHARI, None, (12, 5, 3)),
     22: ("47", "Basikal bakul bunga", "basikal", None, BESAR, LANDAI, "{F} stands on a pale stone pavement and leans back on a plain sunlit {d} street wall. {b}",
          [PEACH, PINK, KRIM, KUNING, SAGE], [("", (224, 212, 196))],
-         [_b("The front wheel and wicker basket of a %s vintage bicycle, filled with %s, are visible" % x, "the bicycle") for x in (("cream", "pink and white flowers"), ("pale mint", "white daisies and roses"), ("soft pink", "peach and cream roses"), ("powder blue", "pink tulips"), ("cream", "lavender and white flowers"))], MATAHARI, None, (9, 8, 3)),
+         ["Only the front edge of the wheel and half of the wicker basket of a %s vintage bicycle, filled with %s, enter the picture at the far {sisi} edge; the rest of the bicycle is cut off, and the wheel stays well away from the frame with empty pavement between them." % x for x in (("cream", "pink and white flowers"), ("pale mint", "white daisies and roses"), ("soft pink", "peach and cream roses"), ("powder blue", "pink tulips"), ("cream", "lavender and white flowers"))], MATAHARI, None, (9, 8, 3)),
     23: ("48", "Pintu pastel di jalan bunga", "pintu-pastel", None, BESAR, TEGAK, "{F} stands on a wide clean stone doorstep and leans back on a {d} panelled front door of a white townhouse. {b} No signs and no house number.",
          [("pastel pink", (240, 200, 196)), ("pale powder blue", (200, 216, 226)), ("soft sage green", (204, 214, 190)), ("pale butter yellow", (246, 230, 184)), ("soft lilac", (220, 206, 224))], [("", (226, 216, 202))],
          [_b("A round terracotta pot of %s stands" % x) for x in ("white and pink roses", "blue hydrangeas", "white daisies", "lavender", "pink geraniums")],
@@ -83,11 +83,11 @@ V = {
                            ("One small pale blue porcelain teacup on its saucer is", "a few white daisies lie"), ("One small blush pink teacup on its saucer is", "a sprig of white baby's breath lies"))], CAHAYA_RATA, None, (13, 4, 3)),
     27: ("52", "Tulle dan reben balet", "tulle", None, SEDERHANA, RATA, "Top-down flat lay photograph. {F} lies flat on layers of soft {d} tulle fabric. {b}",
          [("blush pink", (242, 212, 208)), ("champagne", (242, 226, 204)), ("pale lilac", (228, 216, 230)), ("ivory", (248, 242, 230)), ("pale peach", (248, 218, 198))], [None],
-         [_r(*x) for x in (("One loose cream satin ballet ribbon curls,", "three small white ranunculus flowers lie"), ("One loose blush satin ribbon curls,", "two small pale pink roses lie"), ("One loose ivory silk ribbon curls,", "a small bunch of white sweet peas lies"), ("One loose champagne satin ribbon curls,", "one open pale pink peony lies"))],
+         [_r(*x) for x in (("One loose cream satin ballet ribbon curls,", "three small white ranunculus flowers lie"), ("One loose blush satin ribbon curls,", "two small pale pink roses lie"), ("One loose ivory silk ribbon curls,", "a small bunch of white sweet peas lies"), ("One loose champagne satin ribbon curls,", "one small pale pink rose lies"))],
          CAHAYA_RATA, None, (9, 9, 2)),
     28: ("53", "Kapas sulam dan bunga", "kapas-sulam", "jendela", SEDERHANA, RATA, "Top-down flat lay photograph. {F} lies flat on {d} with gentle folds. {b}",
          [("white embroidered cotton eyelet fabric", (248, 244, 236)), ("cream embroidered cotton eyelet fabric", (246, 236, 218)), ("pale blush embroidered cotton fabric", (244, 220, 212)), ("natural white washed linen fabric", (242, 234, 220))], [None],
-         ["One large %s partly cut off by the far {a} corner of the picture, well away from the frame. The other corners are empty." % x for x in ("pale pink hydrangea bloom lies", "soft blue hydrangea bloom lies", "white peony bloom lies", "blush pink peony bloom lies", "bunch of white lilac blossoms lies")],
+         ["One small %s mostly cut off by the far {a} corner of the picture, with a wide empty strip of fabric between it and the frame. The other corners are empty." % x for x in ("pale pink hydrangea bloom lies", "soft blue hydrangea bloom lies", "white peony bloom lies", "blush pink peony bloom lies", "bunch of white lilac blossoms lies")],
          ["Warm sunlight with a soft window shadow falls across the cotton."], None, (13, 4, 3)),
     29: ("54", "Selimut rajut tebal", "selimut-rajut", None, SEDERHANA, RATA, "Top-down flat lay photograph. {F} lies flat on a chunky hand knitted {d} wool blanket. {b}",
          [("cream", (242, 230, 210)), ("soft blush pink", (240, 212, 204)), ("warm oatmeal", (230, 214, 190)), ("ivory white", (246, 240, 228))], [None],
