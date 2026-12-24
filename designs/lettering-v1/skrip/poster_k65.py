@@ -2,7 +2,8 @@
 v2 (23 Dis 2026): v1 MEMUTAR blok 8 darjah, jadi strok tegak ikut berpusing ke kiri dan huruf hilang condong (12 lawan 16
 darjah pada rujukan). Kini blok dinaikkan dengan RICIH MENEGAK (garis dasar naik, strok kekal arah) dan baki condong
 diisi RICIH MENDATAR sehingga puncak condong strok = sasaran rujukan.
-Guna: python3 -I poster_ai2.py <imej.png> <keluar.jpg> [naik=9.6] [condong=16] [lebar=0.84]"""
+Guna: python3 -I poster_ai2.py <imej.png> <keluar.jpg> [naik=9.6] [condong=16] [lebar=0.84] [tebal=0]
+tebal = sasaran tebal strok skrip / lebar blok (rujukan 0.032; 0 = asal). Caps kecil tidak ditebalkan."""
 import sys
 import cv2
 import numpy as np
@@ -10,6 +11,7 @@ from PIL import Image
 
 W, H, LATAR, DAKWAT = 2400, 3600, (13, 13, 13), (231, 231, 229)
 CAPS = 9.0   # condong caps kecil (darjah), dianggar daripada batang T dan Y pada STAY rujukan
+CELAH_DALAM = 5   # celah / lubang huruf minimum selepas ditebalkan (piksel pada imej 768 lebar)
 CELAH = 7     # jarak minimum caps ke skrip (piksel pada imej 768 lebar)
 
 
@@ -35,7 +37,40 @@ def bersih(g):
     return b, f
 
 
-def condong_caps(b, f, tan):
+def tebal_strok(b):
+    """Median tebal strok skrip (piksel) pada garis tengah."""
+    d = cv2.distanceTransform(b, cv2.DIST_L2, 5)
+    return float(2 * np.median(d[(d >= cv2.dilate(d, np.ones((3, 3), np.float32))) & (d > 3)]))
+
+
+def tebalkan(f, sasar):
+    """Kembangkan strok sama rata (medan jarak, skala 4x). Celah dan lubang huruf dikekalkan sekurang-kurangnya CELAH_DALAM piksel."""
+    z = 4
+    g = cv2.GaussianBlur(cv2.resize(f, None, fx=z, fy=z, interpolation=cv2.INTER_CUBIC), (0, 0), z * 0.9)
+    b = (g > 0.5).astype(np.uint8)
+    t = max(0.0, (sasar * z - tebal_strok(b)) / 2)
+    d = cv2.distanceTransform(1 - b, cv2.DIST_L2, 5)
+    # separuh lebar celah setempat = jarak pada garis tengah celah, disebarkan ke piksel sekelilingnya
+    r = int(np.ceil(t + CELAH_DALAM * z / 2)) + 1
+    lok = cv2.dilate(d, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1)))
+    had = cv2.GaussianBlur(np.clip(lok - CELAH_DALAM * z / 2, 0, t).astype(np.float32), (0, 0), z * 1.5)
+    out = np.clip((had - d) / z + 0.5, 0, 1).astype(np.float32)
+    out[b > 0] = 1.0
+    # celah serpihan (lebih sempit daripada ~3 piksel) ditutup terus supaya sambungan huruf bersih, bukan garis rambut
+    k = int(round(1.6 * z)) * 2 + 1
+    penuh = cv2.morphologyEx((out > 0.5).astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    n, L, S, _ = cv2.connectedComponentsWithStats(1 - penuh, connectivity=4)
+    dalam = cv2.distanceTransform(1 - penuh, cv2.DIST_L2, 5)
+    for i in range(1, n):
+        x, y, bw, bh = S[i, :4]
+        separuh = dalam[y:y + bh, x:x + bw][L[y:y + bh, x:x + bw] == i].max()
+        if S[i, 4] < 26 * z * z or (S[i, 4] < 90 * z * z and separuh < 2.6 * z):                                              # lubang kecil yang nampak seperti kotoran
+            penuh[L == i] = 1
+    out = np.maximum(out, cv2.GaussianBlur(penuh.astype(np.float32), (0, 0), z * 0.4))
+    return cv2.resize(cv2.GaussianBlur(out, (0, 0), z * 0.5), (f.shape[1], f.shape[0]), interpolation=cv2.INTER_AREA), t / z
+
+
+def condong_caps(b, f, tan, tebal=0.0):
     """Condongkan setiap huruf caps kecil (komponen setinggi 4-8.5% kanvas, bukan swash / titik i) pada pusatnya sendiri."""
     n, L, S, C = cv2.connectedComponentsWithStats(b, connectivity=8)
     h, w = b.shape
@@ -45,6 +80,10 @@ def condong_caps(b, f, tan):
     tp = {i: cv2.dilate((L == i).astype(np.uint8), np.ones((3, 3), np.uint8)) for i in pilih}
     for i in pilih:
         fo[tp[i] > 0] = 0
+    if tebal:
+        x = np.nonzero(b.any(0))[0]
+        fo, t = tebalkan(fo, tebal * (x[-1] - x[0]))
+        print("  skrip ditebalkan %.1f piksel setiap sisi" % t)
     # baris caps = kumpulan huruf dengan pusat y berdekatan; setiap baris dianjak sedikit supaya tidak menyentuh skrip
     baris = []
     for i in sorted(pilih, key=lambda i: C[i][1]):
@@ -87,7 +126,7 @@ def lukis(b, f, naik, geser, lebar):
 
 if __name__ == "__main__":
     f, keluar = sys.argv[1:3]
-    naik, sasar, lebar = (float(sys.argv[i]) if len(sys.argv) > i else d for i, d in ((3, 9.6), (4, 16.0), (5, 0.84)))
+    naik, sasar, lebar, tebal = (float(sys.argv[i]) if len(sys.argv) > i else d for i, d in ((3, 9.6), (4, 16.0), (5, 0.84), (6, 0.0)))
     b, fl = bersih(cv2.imread(f, 0))
     geser = 0.0
     for _ in range(3):
@@ -96,7 +135,7 @@ if __name__ == "__main__":
         if abs(s - sasar) < 0.7:
             break
         geser += np.tan(np.radians(sasar)) - np.tan(np.radians(s))
-    b, fl, ncaps = condong_caps(b, fl, np.tan(np.radians(CAPS)) - geser)       # caps ikut condong ke kanan seperti rujukan
+    b, fl, ncaps = condong_caps(b, fl, np.tan(np.radians(CAPS)) - geser, tebal)       # caps ikut condong ke kanan seperti rujukan
     m = lukis(b, fl, naik, geser, lebar)
     s = condong_strok((m * 255).astype(np.uint8))
     out = np.stack([(LATAR[i] + (DAKWAT[i] - LATAR[i]) * m).astype(np.uint8) for i in range(3)], -1)
