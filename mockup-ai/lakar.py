@@ -5,6 +5,7 @@ Cara lama (lakaran + hingar sebagai laten permulaan) memberi bingkai patah pada 
 """
 import math
 import random
+import re
 
 import numpy as np
 import torch
@@ -57,12 +58,12 @@ def lukis(x, benih, w, h, lebih=1.0, luas=.30):
     """x = satu baris arahan.py -> (lakaran PIL RGB, penjuru kertas yang diminta)."""
     r = random.Random(f"{x['tempat']}{x['p']}{benih}")
     dinding, lantai, paras = x.get("warna") or WARNA.get(x["tempat"], (KRIM, OAK, .84))
-    s, sisi = x["sudut"], -1 if "from the left side" in x["p"] or "the left side, looking" in x["p"] else 1
+    s, sisi = x["sudut"], -1 if re.search(r"angle (near the floor )?from the left side", x["p"]) else 1  # "streams in from the left side" = cahaya, bukan kamera
     yaw = pitch = roll = 0
     if s in ("kiri", "kanan"):
-        yaw, pitch = sisi * r.uniform(17, 25), r.uniform(-6, -3)
+        yaw, pitch = sisi * r.uniform(16, 23), r.uniform(-3, -1)
     elif s == "rendah":
-        yaw, pitch = sisi * r.uniform(14, 21), r.uniform(-11, -7)
+        yaw, pitch = sisi * r.uniform(14, 20), r.uniform(-5, -3)
     elif s == "rata-putar":
         roll = (-1 if "counter-clockwise" in x["p"] else 1) * (12 if "twelve" in x["p"] else 8)
     elif s == "lurus":
@@ -74,8 +75,12 @@ def lukis(x, benih, w, h, lebih=1.0, luas=.30):
     im = Image.new("RGB", (w, h), dinding)
     if paras:
         c, u = (q[2] + q[3]) / 2, q[2] - q[3]
-        g = u[1] / u[0] if roll and not s.startswith("rata") else 0  # kamera miring: garis lantai ikut condong
-        y = c[1] - .01 * h if g else paras * h
+        g = u[1] / u[0] if (roll or yaw) and not s.startswith("rata") else 0  # garis lantai selari dengan bingkai (titik lenyap sama / kamera miring)
+        y = c[1] - .02 * h if g else paras * h
+        if yaw and not roll:
+            a = (q[1] - q[0])[1] / (q[1] - q[0])[0]
+            vx = c[0] + (c[1] - (q[0] + q[1])[1] / 2) / (a - g) if abs(a - g) > .01 else 1e6
+            g = (c[1] + g * (vx - c[0]) - y) / (vx - c[0])
         ImageDraw.Draw(im).polygon([(0, y - g * c[0]), (w, y + g * (w - c[0])), (w, h), (0, h)], fill=lantai)
     im = im.filter(ImageFilter.GaussianBlur(w * .02))
     if x.get("tingkap"):  # tingkap putih berjeriji nampak sebahagian di tepi
