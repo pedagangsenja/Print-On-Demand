@@ -1,6 +1,6 @@
 """Ganti 80 mockup yang ditolak dalam QC semula (24 Dis 2026, 9:35 PM): gaya, bingkai dan sudut sama, punca pelik dibuang.
 
-bina() -> {"G60<01..94>": baris seperti variasi.bina() + "asal" (arahan asal) + "ganti" (nombor M yang diganti)}.
+bina() -> {"G6001".."G6105": baris seperti variasi.bina() + "asal" (arahan asal) + "ganti" (nombor M yang diganti)}.
 Punca yang dibaiki: perabot rumit -> papan lurus merentas gambar; jubin lukisan tangan -> jubin polos sewarna; klip rambut,
 mutiara, balang, croissant -> bunga atau cawan ringkas; dahan -> tulip pendek; 24x36 dengan benda kecil -> saiz kecil;
 pandangan atas ikut jam: benda di kiri atas dan kanan bawah (penjuru yang lapang).
@@ -92,6 +92,9 @@ GANTI = {
 TAMBAHAN = [("M0065", "A0281", "8x10"), ("M0131", "A0250", "8x10"), ("M0243", "G3708", "18x24"), ("M0284", "G2403", "16x20"), ("M0358", "A0289", "18x24"),
             ("M0441", "G2423", "16x20"), ("M0451", "G1728", "16x20"), ("M0462", "G3530", "18x24"), ("M0479", "A0203", "8x10"), ("M0540", "G3714", "8x10"),
             ("M0596", "G1706", "11x14"), ("M0720", "A0336", "8x10"), ("M0892", "G2408", "18x24"), ("M0918", "G2411", "16x20")]
+# gagal dua kali dengan arahan pembaikan: guna arahan lain yang sudah terbukti lulus (asli=1: ayat asal, tanpa TEMPAT)
+CUBA3 = [("M0004", "A0262", "16x20", 1), ("M0006", "A0234", "11x14", 1), ("M0077", "A0479", "16x20", 1), ("M0111", "A0065", "16x20", 1), ("M0018", "A0256", "11x14", 0),
+         ("M0043", "A0305", "18x24", 1), ("M0184", "G2424", "16x20", 0), ("M0249", "G3429", "18x24", 1), ("M0614", "G2101", "8x10", 0), ("M0663", "G2102", "11x14", 0), ("M0862", "G2609", "24x36", 1)]
 
 
 def satu(x, tempat, saiz, khas):
@@ -110,5 +113,6 @@ def satu(x, tempat, saiz, khas):
 
 def bina():
     semua = {**arahan.bina(), **gaya.bina(), **varian.bina(), **hangat.bina(), **variasi.bina()}
-    return {f"G60{n:02d}": dict(satu(semua[a], semua[a]["tempat"], s, k[0] if k else {}), asal=a, ganti=m)
-            for n, (m, (a, s, *k)) in enumerate(sorted(GANTI.items()) + [(m, (a, s)) for m, a, s in TAMBAHAN], 1)}
+    return {f"G{6000 + n}": dict(satu(semua[a], semua[a]["tempat"], s, k[0] if k else {}), asal=a, ganti=m)
+            for n, (m, (a, s, *k)) in enumerate(sorted(GANTI.items()) + [(m, (a, s)) for m, a, s in TAMBAHAN]
+                                                    + [(m, (a, s, {"tukar": [("$^", "")]} if asli else {})) for m, a, s, asli in CUBA3], 1)}
