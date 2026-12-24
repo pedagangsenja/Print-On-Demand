@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with: {sparse-checkout: mockup-ai, fetch-depth: 1}
       - id: s
-        run: echo "senarai=$(python3 -c "import json;p=json.load(open('mockup-ai/pusingan.json'));print(list(range(p['bahagian']*2+10)))")" >> "$GITHUB_OUTPUT"
+        run: echo "senarai=$(python3 -c "import json;p=json.load(open('mockup-ai/pusingan.json'));print(list(range(p['bahagian']*4)))")" >> "$GITHUB_OUTPUT"
   jana:
     needs: sedia
     runs-on: ubuntu-latest
@@ -40,7 +40,8 @@ jobs:
       - name: Semak CPU
         run: |
           lscpu | sed -n 's/^Model name: */CPU /p'
-          if lscpu | grep -qE 'avx512_bf16|amx_bf16'; then echo "OK=1" >> "$GITHUB_ENV"; else echo "CPU lama, langkau"; fi
+          # segambar: Intel AMX ~4 min, AMD Zen 5 ~9 min, AMD Zen 4 ~15 min (langkau; satu slot 5.5 jam terlalu berharga)
+          if lscpu | grep -qE 'amx_bf16|avx_vnni|8573C|9V45'; then echo "OK=1" >> "$GITHUB_ENV"; else echo "CPU perlahan, langkau"; fi
       - if: env.OK == '1'
         env:
           GITHUB_TOKEN: ${{ github.token }}
