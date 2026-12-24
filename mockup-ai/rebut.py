@@ -1,13 +1,16 @@
 """API GitHub + rebut satu bahagian kerja. guna: rebut.py <slot> -> BAHAGIAN=<b> dalam $GITHUB_ENV (tiada jika semua sudah diambil)
 
 Slot menulis status commit "ambil_<b>"; tuntutan yang terawal menang. Slot lebih banyak daripada bahagian kerana
-separuh mesin GitHub ber-CPU lama dan terus keluar.
+kebanyakan mesin GitHub ber-CPU perlahan dan terus keluar. KERJA_SHA = commit yang memegang senarai kerja; run tambahan
+(tambah.json) menggunakan commit asal supaya semua mesin berkongsi satu senarai tuntutan.
 """
 import json
 import os
 import sys
 import time
 import urllib.request
+
+SHA = os.environ.get("KERJA_SHA") or os.environ.get("GITHUB_SHA")
 
 
 def api(laluan, data=None):
@@ -27,7 +30,7 @@ def tuntutan():
     """{bahagian: slot yang terawal menuntutnya}"""
     d, i = {}, 1
     while True:
-        x = api(f"commits/{os.environ['GITHUB_SHA']}/statuses?per_page=100&page={i}")
+        x = api(f"commits/{SHA}/statuses?per_page=100&page={i}")
         for s in x:
             if s["context"].startswith("ambil_"):
                 d.setdefault(int(s["context"][6:]), []).append((s["id"], s["description"]))
@@ -42,7 +45,7 @@ def rebut(slot, m):
         b = next((i for i in range(m) if i not in ada), None)
         if b is None:
             return None
-        api("statuses/" + os.environ["GITHUB_SHA"], {"state": "pending", "context": f"ambil_{b}", "description": slot})
+        api("statuses/" + SHA, {"state": "pending", "context": f"ambil_{b}", "description": slot})
         time.sleep(4)
         if tuntutan().get(b) == slot:
             return b

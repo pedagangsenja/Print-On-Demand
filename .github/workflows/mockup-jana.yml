@@ -1,14 +1,15 @@
 name: mockup-jana
 # Jana gambar mockup kedai (dashboard > My mockup). Satu pusingan bermula bila mockup-ai/pusingan.json berubah.
+# tambah.json {"sha": "<commit pusingan>"} = tambah mesin kepada pusingan yang sedang berjalan ({} untuk pusingan baharu).
 on:
   push:
     branches: [claude/project-thread-4i1478]
-    paths: [mockup-ai/pusingan.json]
+    paths: [mockup-ai/pusingan.json, mockup-ai/tambah.json]
 permissions:
   contents: write # simpan gambar sebagai blob git, tanpa commit
   statuses: write # senarai hasil
 concurrency:
-  group: mockup-jana
+  group: mockup-jana-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   sedia:
@@ -16,11 +17,17 @@ jobs:
     timeout-minutes: 3
     outputs:
       senarai: ${{ steps.s.outputs.senarai }}
+      sha: ${{ steps.s.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: mockup-ai, fetch-depth: 1}
       - id: s
-        run: echo "senarai=$(python3 -c "import json;p=json.load(open('mockup-ai/pusingan.json'));print(list(range(p['bahagian']*4)))")" >> "$GITHUB_OUTPUT"
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          print("senarai=", list(range(250)), sep="")
+          print("sha=", json.load(open("mockup-ai/tambah.json")).get("sha") or os.environ["GITHUB_SHA"], sep="")
+          PY
   jana:
     needs: sedia
     runs-on: ubuntu-latest
@@ -40,12 +47,13 @@ jobs:
       - name: Semak CPU
         run: |
           lscpu | sed -n 's/^Model name: */CPU /p'
-          # segambar: Intel AMX ~4 min, AMD Zen 5 ~9 min, AMD Zen 4 ~15 min (langkau; satu slot 5.5 jam terlalu berharga)
-          if lscpu | grep -qE 'amx_bf16|avx_vnni|8573C|9V45'; then echo "OK=1" >> "$GITHUB_ENV"; else echo "CPU perlahan, langkau"; fi
+          # segambar: Intel AMX ~5 min; AMD Zen 5 ~9 min, Zen 4 ~15 min (langkau: slot serentak terhad)
+          if lscpu | grep -q amx_bf16; then echo "OK=1" >> "$GITHUB_ENV"; else echo "CPU perlahan, langkau"; fi
       - if: env.OK == '1'
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python rebut.py ${{ matrix.b }}
+          KERJA_SHA: ${{ needs.sedia.outputs.sha }}
+        run: python rebut.py ${{ github.run_id }}-${{ matrix.b }}
       - if: env.BAHAGIAN
         run: |
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
@@ -53,4 +61,12 @@ jobs:
       - if: env.BAHAGIAN
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python jana.py ${{ env.BAHAGIAN }} 300
+          KERJA_SHA: ${{ needs.sedia.outputs.sha }}
+        run: |
+          # satu bahagian selepas satu hingga senarai habis atau hampir 5 jam; mesin perlahan keluar sendiri (kod 3)
+          b=$BAHAGIAN
+          while [ -n "$b" ]; do
+            python jana.py "$b" $((300 - SECONDS / 60)) || break
+            [ $SECONDS -gt 16200 ] && break
+            b=$(python rebut.py ${{ github.run_id }}-${{ matrix.b }} | sed -n 's/^bahagian \([0-9]*\)$/\1/p')
+          done

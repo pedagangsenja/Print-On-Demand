@@ -11,6 +11,7 @@ import io
 import json
 import os
 import sys
+import threading
 import time
 
 import torch
@@ -22,7 +23,7 @@ import gaya
 import hangat
 import lakar
 import varian
-from rebut import api
+from rebut import SHA, api
 
 MODEL = "black-forest-labs/FLUX.2-klein-4B"
 LEBAR, TINGGI = 960, 1440
@@ -32,12 +33,24 @@ def hantar(nama, im):
     b = io.BytesIO()
     im.save(b, "JPEG", quality=96, subsampling=0)
     sha = api("git/blobs", {"content": base64.b64encode(b.getvalue()).decode(), "encoding": "base64"})["sha"]
-    api("statuses/" + os.environ["GITHUB_SHA"], {"state": "success", "context": nama, "description": sha})
+    api("statuses/" + SHA, {"state": "success", "context": nama, "description": sha})
+
+
+def jaga(minit):
+    """keluar jika mesin terlalu perlahan (gambar biasa ~5 minit); baki bahagian dijana semula dalam pusingan seterusnya"""
+    def henti():
+        print("mesin perlahan: lebih", minit, "minit, berhenti", flush=True)
+        os._exit(3)
+    t = threading.Timer(minit * 60, henti)
+    t.daemon = True
+    t.start()
+    return t
 
 
 def main():
     bahagian, minit = int(sys.argv[1]), float(sys.argv[2])
     mula = time.time()
+    had = jaga(25)  # muat turun model + baca arahan + gambar pertama
     p = json.load(open("pusingan.json"))
     kerja = p["kerja"][bahagian::p["bahagian"]]
     torch.set_num_threads(4)
@@ -59,6 +72,8 @@ def main():
         lebih = uji[0] if uji else lakar.tetapan(semua[k])
         im = lakar.jana(p, emb[k], lakar.lukis(semua[k], benih, LEBAR, TINGGI, lebih)[0], benih)
         lama = time.time() - t
+        had.cancel()
+        had = jaga(9)
         hantar(f"{k}_{benih}" + "".join(f"_{u}" for u in uji), im)
         print("KEPUTUSAN", k, benih, round(lama), "s", flush=True)
 
