@@ -32,6 +32,11 @@ def _b(teks, itu="it"):
     return f"{teks} at the far {{sisi}} edge of the picture, " + JAUH.format(itu=itu)
 
 
+def _k(bekas, bunga):
+    """bekas bunga kecil: pusingan 10 bunga besar menyentuh sisi bingkai pada separuh gambar piano dan desa"""
+    return f"One small slim {bekas} with a short small bunch of {bunga} stands half outside the picture at the far {{sisi}} edge. The flowers are lower than the middle of the frame and far from it, with a wide strip of empty wall between the flowers and the frame."
+
+
 def _r(satu, dua):
     """dua benda di penjuru pandangan atas"""
     return f"{satu} partly cut off by the far {{a}} corner of the picture and {dua} at the far {{b}} corner, both well away from the frame."
@@ -56,14 +61,14 @@ V = {
          [KOSONG, _b("A small white jug of garden roses stands"), _b("A small cream vase with three pale tulips stands"), _b("A small glass vase with white baby's breath stands")], MATAHARI, None, (12, 5, 3)),
     16: ("44", "Atas piano putih", "piano-putih", "jendela", SEDERHANA, SENGET, "{F} stands on the closed top of a glossy {l} upright piano and leans back on a {d} wall. {b}",
          [KRIM, PUTIH, PINK, PEACH, SAGE], [("white", (250, 248, 244)), ("cream", (244, 236, 220))],
-         [_b("A clear glass vase with %s stands" % x) for x in ("pale pink peonies", "white tulips", "blush garden roses", "white hydrangeas", "lilac sweet peas")], MATAHARI, None, (12, 5, 3)),
+         [_k("clear glass vase", x) for x in ("pale pink peonies", "white tulips", "blush garden roses", "white hydrangeas", "lilac sweet peas")], MATAHARI, None, (12, 5, 3)),
     17: ("45", "Sudut membaca, kerusi baldu", "kerusi-baldu", "jendela", BESAR, SENGET, "{F} stands on a {l} and leans back on a {d} wall. {b}",
          [KRIM, PUTIH, PINK, PEACH], [OAK, HERING, ("soft cream carpet", (238, 228, 210))],
          [_b("The side of a curved %s is visible" % x, "the chair") for x in ("dusty pink velvet armchair with a cream knitted throw", "pale sage velvet armchair with a cream throw", "cream boucle armchair with a blush cushion", "soft caramel velvet armchair with an ivory throw", "powder blue velvet armchair with a cream knitted throw")],
          MATAHARI, None, (9, 8, 3)),
     18: ("46", "Desa Perancis, bunga dalam jag", "desa-perancis", None, SEDERHANA, SENGET, "{F} stands on a {l} and leans back on a {d} panelled wall. {b}",
          [BIRU, SAGE, PUTIH, LILAC, KRIM], [("rustic limewashed wood sideboard", (228, 212, 190)), ("weathered cream wooden bench", (238, 226, 206))],
-         [_b("A cream enamel jug full of %s stands" % x) for x in ("soft blue hydrangeas", "white hydrangeas", "fresh lavender", "pale pink garden roses", "white and lilac sweet peas")], MATAHARI, None, (12, 5, 3)),
+         [_k("cream enamel jug", x) for x in ("soft blue hydrangeas", "white hydrangeas", "fresh lavender", "pale pink garden roses", "white and lilac sweet peas")], MATAHARI, None, (12, 5, 3)),
     22: ("47", "Basikal bakul bunga", "basikal", None, BESAR, LANDAI, "{F} stands on a pale stone pavement and leans back on a plain sunlit {d} street wall. {b}",
          [PEACH, PINK, KRIM, KUNING, SAGE], [("", (224, 212, 196))],
          ["Only the front edge of the wheel and half of the wicker basket of a %s vintage bicycle, filled with %s, enter the picture at the far {sisi} edge; the rest of the bicycle is cut off, and the wheel stays well away from the frame with empty pavement between them." % x for x in (("cream", "pink and white flowers"), ("pale mint", "white daisies and roses"), ("soft pink", "peach and cream roses"), ("powder blue", "pink tulips"), ("cream", "lavender and white flowers"))], MATAHARI, None, (9, 8, 3)),
