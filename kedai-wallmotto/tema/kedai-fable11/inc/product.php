@@ -363,12 +363,49 @@ function f11_returns_html( $landing = false ) {
 }
 
 /**
+ * v0.11.48: empat bahagian Digital sebagai senarai, ganti perenggan. ISI TIDAK BERUBAH, susunan sahaja (keputusan penyelaras 24 Dis 2026, sambungan gaya v0.11.46-47).
+ * $rows = senarai array( label, isi HTML ).
+ */
+function f11_pk_rows( $rows ) {
+	$h = '';
+	foreach ( $rows as $r ) {
+		$h .= '<div class="f11-pk__r"><dt>' . $r[0] . '</dt><dd>' . $r[1] . '</dd></div>';
+	}
+	return array( 'html' => '<div class="f11-pk"><dl class="f11-pk__l f11-pk__l--w">' . $h . '</dl></div>' );
+}
+
+function f11_digital_lists() {
+	return array(
+		'print'    => f11_pk_rows( array(
+			array( 'File', 'Pick the file that <strong>matches your frame size</strong>' ),
+			array( 'Where', 'Print <strong>at home</strong>, at a <strong>local print shop</strong> or with an <strong>online print service</strong>' ),
+			array( 'Paper', 'Use <strong>matte or heavyweight</strong> paper' ),
+			array( 'Color', 'Colors can look slightly different on a screen and on paper' ),
+		) ),
+		'download' => f11_pk_rows( array(
+			array( 'Download', '<strong>Instant download</strong> right after payment' ),
+			array( 'Your link', 'On the <strong>confirmation page</strong> and <strong>in your email</strong>' ),
+			array( 'Shipping', '<strong>Nothing is shipped</strong>, so there is no shipping cost' ),
+		) ),
+		'refund'   => f11_pk_rows( array(
+			array( 'Refunds', 'Digital files <strong>can’t be refunded</strong>' ),
+			array( 'File help', 'File damaged or won’t open? Email us and <strong>we fix it or send it again</strong>' ),
+		) ),
+		'use'      => f11_pk_rows( array(
+			array( 'Allowed', 'Print the design <strong>as often as you like</strong> for your own home, office or classroom, or as a gift' ),
+			array( 'Not allowed', 'You can’t <strong>share or resell the files</strong>, or <strong>sell prints</strong> of the design' ),
+		) ),
+	);
+}
+
+/**
  * Maklumat produk ikut format. Setiap item: array( tajuk, isi, keadaan ); isi = teks biasa, atau array( 'html' => ... ) untuk isi HTML tema sendiri (v0.11.45), keadaan = landing | digital | unframed | framed
  * (sama dengan data-f11-show kotak jaminan). Bila pembeli pilih Digital, item cetakan disorok, bukan ditambah.
  */
 function f11_accordion_items( $d = array() ) {
 	$framed = ! empty( $d['framed'] );
 	$print  = 'unframed framed';
+	$dl     = f11_digital_lists();
 	$paper  = array( 'html' => f11_paper_html() ); // v0.11.45: senarai + lukisan, ganti perenggan
 	return apply_filters(
 		'f11_accordion_items',
@@ -386,10 +423,10 @@ function f11_accordion_items( $d = array() ) {
 			array( 'Returns and replacements', array( 'html' => f11_returns_html() ), $print ),
 			// Muat turun digital: tiada apa-apa dihantar.
 			array( 'What you get', array( 'html' => f11_digital_get_html() ), 'digital' ),
-			array( 'How to print your files', 'Pick the file that matches your frame size. Print at home, at a local print shop or with an online print service, on matte or heavyweight paper. Colors can look slightly different on a screen and on paper.', 'digital' ),
-			array( 'Download and delivery', 'Instant download. Your link is on the confirmation page and in your email right after payment. Nothing is shipped, so there is no shipping cost.', 'digital' ),
-			array( 'Refunds and file help', 'Digital files can’t be refunded. If a file is damaged or won’t open, email us and we fix it or send it again.', 'digital' ),
-			array( 'Personal use', 'Print the design as often as you like for your own home, office or classroom, or as a gift. You can’t share or resell the files, or sell prints of the design.', 'digital' ),
+			array( 'How to print your files', $dl['print'], 'digital' ),
+			array( 'Download and delivery', $dl['download'], 'digital' ),
+			array( 'Refunds and file help', $dl['refund'], 'digital' ),
+			array( 'Personal use', $dl['use'], 'digital' ),
 		),
 		$d
 	);
