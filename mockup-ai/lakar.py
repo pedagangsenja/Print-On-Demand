@@ -29,8 +29,8 @@ AWAL = ("Turn the simple layout sketch into a real photograph. Keep the poster f
 
 
 def tetapan(x):
-    """lebihan nisbah lakaran bagi satu arahan"""
-    return 1.0
+    """lebihan nisbah lakaran bagi satu arahan: sudut tiga suku keluar ~10% terlalu tirus (diukur 24 Dis: 24x36 jadi .55, 16x20 jadi 18x24)"""
+    return 1.1 if x["sudut"] in ("kiri", "kanan", "rendah") else 1.0
 
 
 def penjuru(nisbah, w, h, yaw, pitch, roll, luas, cy, dasar, f=1.4):
@@ -101,8 +101,8 @@ def lukis(x, benih, w, h, lebih=1.0, luas=.30):
     d.polygon([tuple(a) for a in q], fill=(246, 243, 238))
     if x.get("corak") == "jendela":  # cahaya tingkap jatuh pada dinding DAN poster
         return jendela(im, r), q
-    if x.get("corak") == "matahari":  # rumah hangat: kontras kuat, putih neutral
-        return jendela(im, r, (.76, .76, .77), (1.05, 1.02, .97), 1 if x["tingkap"] == "left" else -1), q
+    if x.get("corak") == "matahari":  # rumah hangat: kontras kuat, putih hangat
+        return jendela(im, r, (.79, .755, .715), (1.06, 1.02, .95), 1 if x["tingkap"] == "left" else -1), q
     return im if x.get("corak") else cahaya(im, r), q
 
 
