@@ -4,7 +4,9 @@ guna:  python tampal.py M0339 design.jpg keluar.jpg            satu gambar
        python tampal.py senarai.txt folder_keluar              banyak; setiap baris: M0339<TAB>design.jpg[<TAB>nama.jpg]
 Perlu: opencv-python, numpy. Folder mockup (senarai.json + bilik/) = MOCKUP_DIR atau folder induk fail ini.
 
-senarai.json: Q = 4 penjuru kertas (kiri atas, kanan atas, kanan bawah, kiri bawah), saiz = saiz bingkai yang dijual.
+senarai.json: Q = 4 penjuru kertas (kiri atas, kanan atas, kanan bawah, kiri bawah), saiz = saiz bingkai yang dijual,
+had = lebar jalur tepi (px, jika berbeza daripada 9), rupa = "kecil" jika poster nampak lebih kecil daripada saiznya.
+halangan/M....png = topeng bunga, daun atau kain yang berada di hadapan poster (putih); benda itu kekal di hadapan design.
 Nisbah design mesti padan dengan saiz bingkai (beza <=1.5%); jika tidak, kerja itu ditolak supaya design tidak teregang.
 """
 import json
@@ -26,20 +28,25 @@ def jalur(B,q,had=9.):
     for i in range(4):
         a,b=q[i],q[(i+1)%4];l=np.hypot(*(b-a));d=(b-a)/l;n=np.array([d[1],-d[0]]);p=a+np.linspace(0,l,N)[:,None]*d;XY=(p[:,None]+s[None,:,None]*n).astype(np.float32)
         V=cv2.blur(cv2.remap(lab,XY[...,0],XY[...,1],cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE),(1,5));t=np.full(N,np.nan)
-        K=np.median(V[:,s<-3],1);F=np.median(V[:,(s>8)&(s<16)],1);g=np.array([.36,1.69,1.69]);u=F-K;w=(u*u*g).sum(1);Z=((V-K[:,None])*g*u[:,None]).sum(2)/(w[:,None]+1e-6)
+        K=np.median(V[:,s<-3],1);F=np.median(V[:,(s>11)&(s<19)],1);g=np.array([.36,1.69,1.69]);u=F-K;w=(u*u*g).sum(1);Z=((V-K[:,None])*g*u[:,None]).sum(2)/(w[:,None]+1e-6)
         for k in range(N):
             if w[k]<144:continue
             j=np.where((Z[k]<.55)&(s<had))[0]
             if len(j)==0:t[k]=0;continue
             j=j[-1]
             if Z[k][j+1:j+9].mean()<.7:continue
+            l0=V[k,:,0];c=np.where((s>=-3)&(s<=s[j]))[0]        # garis gelap = tepi bingkai; bibir cerah selepasnya bukan kertas
+            for z in c:
+                if l0[z]<=l0[max(z-2,0):z+3].min()+.01 and l0[z:z+11].max()-l0[z]>7 and l0[:z+1].max()-l0[z]>5:j=z;break
             t[k]=max(0,s[j]+.75)
         ok=~np.isnan(t)
         if ok.mean()<.3:hu.append((p[0],p[-1],n,0,0));continue
         t=np.interp(np.arange(N),np.where(ok)[0],t[ok]);f=np.array([np.median(t[max(0,k-7):k+8]) for k in range(N)]);
-        if np.median(w)<1200:                 # kayu cerah hampir sewarna kertas: garis lurus sahaja, had 5 px
-            x=np.arange(N);g1=np.polyfit(x,f,1);r1=abs(f-np.polyval(g1,x));g1=np.polyfit(x[r1<=np.percentile(r1,70)],f[r1<=np.percentile(r1,70)],1);f=np.clip(np.polyval(g1,x),0,5.)
-        f=np.minimum(f,had);f=cv2.blur(f[None].astype(np.float32),(9,1))[0]
+        if np.median(w)<1200:                 # kayu cerah hampir sewarna kertas: lengkung licin (darjah 2) sahaja
+            x=np.linspace(-1,1,N);w1=np.ones(N)
+            for _ in range(6):g1=np.polyfit(x,f,2,w=w1);w1=1/np.maximum(abs(f-np.polyval(g1,x)),.7)
+            f=np.clip(np.polyval(g1,x),0,had)
+        f=np.minimum(f,had);f=cv2.blur(f[None].astype(np.float32),(25,1))[0]
         o=p+f[:,None]*n;e=p-3*n;cv2.fillPoly(m,[np.round(np.r_[e,o[::-1]]*16).astype(np.int32)],255,cv2.LINE_AA,4);hu.append((p[0],p[-1],n,f[0],f[-1]))
     for i in range(4):                       # penjuru antara tepi i-1 (hujung) dan i (mula); titik putih kecil di penjuru bulat
         c=q[i];n0,n1=hu[i-1][2],hu[i][2];t0,t1=hu[i-1][4],hu[i][3];P=np.array([c-3*n0-3*n1,c+n0*t0-3*n1,c+n0*t0+n1*t1,c+n1*t1-3*n0]);cv2.fillPoly(m,[np.round(P*16).astype(np.int32)],255,cv2.LINE_AA,4)
@@ -48,9 +55,9 @@ def jalur(B,q,had=9.):
         if dl.sum()<10 or lu.sum()<10:continue
         K=np.median(z[dl],0);F=np.median(z[lu],0);u=F-K;w=(u*u*[.36,1.69,1.69]).sum()
         if w<1200:continue
-        r=((z-K)*[.36,1.69,1.69]*u).sum(2)/w;h=((r<.38)&(np.maximum(v0,v1)>-3)&(np.maximum(v0,v1)<6)).astype(np.uint8);h=h*255;h=cv2.GaussianBlur(h,(3,3),0);m[y0:y1,x0:x1]=np.maximum(m[y0:y1,x0:x1],h)
+        r=((z-K)*[.36,1.69,1.69]*u).sum(2)/w;h=((r<.38)&(np.maximum(v0,v1)>-3)&(v0<t0+3)&(v1<t1+3)).astype(np.uint8);h=h*255;h=cv2.GaussianBlur(h,(3,3),0);m[y0:y1,x0:x1]=np.maximum(m[y0:y1,x0:x1],h)
     return m
-def tampal(B,Q,D,kembang=1.6,had=9.):
+def tampal(B,Q,D,kembang=1.6,had=9.,H=None):
     """sama seperti kedai.tampal tetapi topeng = 4 penjuru + jalur kertas yang masih nampak"""
     c=Q.mean(0);q=[]
     for i in range(4):
@@ -60,6 +67,7 @@ def tampal(B,Q,D,kembang=1.6,had=9.):
     M=cv2.getPerspectiveTransform(np.float32([[-.5,-.5],[dw-.5,-.5],[dw-.5,dh-.5],[-.5,dh-.5]]),p.astype(np.float32));P=cv2.warpPerspective(D,M,(w,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
     m=np.zeros((h,w),np.uint8);cv2.fillConvexPoly(m,np.round(p*16).astype(np.int32),255,cv2.LINE_AA,4);L=LL[R];px=L[m>252][::7];lum=px@np.float32([.0722,.7152,.2126]);ref=np.median(px[lum>np.percentile(lum,70)],0)
     m=np.maximum(m,jalur(R,p,had))
+    if H is not None:m=(m*(1-cv2.GaussianBlur(H[y0:y1,x0:x1],(0,0),1.1)/255.)).astype(np.uint8)   # benda di hadapan poster kekal di hadapan
     C=np.clip(L/ref,0,1.12);C=.6*C+.4*(C@np.float32([.0722,.7152,.2126]))[...,None];a=(m/255.).astype(np.float32)[...,None]
     O=srg((LL[P]*C*.9+.010*C)*a+L*(1-a));o=B.copy();o[y0:y1,x0:x1]=(np.clip(O,0,1)*255+.5).astype(np.uint8);return o,q
 
@@ -71,7 +79,9 @@ def satu(x, design, keluar, folder):
     beza = D.shape[1] / D.shape[0] / NIS[x["saiz"]] - 1
     if abs(beza) > .015:
         return f"GAGAL: nisbah design {beza * 100:+.1f}% daripada bingkai {x['saiz']}; guna fail design untuk saiz itu"
-    o, _ = tampal(cv2.imread(os.path.join(folder, "bilik", x["id"] + ".jpg")), np.array(x["Q"], float), D)
+    h = os.path.join(folder, "halangan", x["id"] + ".png")
+    H = cv2.imread(h, 0) if os.path.exists(h) else None  # benda di hadapan poster
+    o, _ = tampal(cv2.imread(os.path.join(folder, "bilik", x["id"] + ".jpg")), np.array(x["Q"], float), D, had=x.get("had", 9.0), H=H)
     os.makedirs(os.path.dirname(os.path.abspath(keluar)), exist_ok=True)
     cv2.imwrite(keluar, o, [cv2.IMWRITE_JPEG_QUALITY, 92])
     return "SIAP"
