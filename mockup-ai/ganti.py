@@ -1,6 +1,6 @@
 """Ganti 80 mockup yang ditolak dalam QC semula (24 Dis 2026, 9:35 PM): gaya, bingkai dan sudut sama, punca pelik dibuang.
 
-bina() -> {"G60<01..80>": baris seperti variasi.bina() + "asal" (arahan asal) + "ganti" (nombor M yang diganti)}.
+bina() -> {"G60<01..94>": baris seperti variasi.bina() + "asal" (arahan asal) + "ganti" (nombor M yang diganti)}.
 Punca yang dibaiki: perabot rumit -> papan lurus merentas gambar; jubin lukisan tangan -> jubin polos sewarna; klip rambut,
 mutiara, balang, croissant -> bunga atau cawan ringkas; dahan -> tulip pendek; 24x36 dengan benda kecil -> saiz kecil;
 pandangan atas ikut jam: benda di kiri atas dan kanan bawah (penjuru yang lapang).
@@ -33,7 +33,7 @@ TEMPAT = {
     "meja-tulis": [("a light wood writing desk", "a plain light wood table top " + PAPAN), (r"A cream ceramic cup stands at the far (left|right) edge, away from the frame\.", rf"A small round white vase with {TULIP} stands at the far \1 edge of the picture, {SELA}.")],
     "dinding-batu": [(r"hangs on a pale", "hangs flat and close on a pale"), (TAMBAH, " The frame is very shallow, only two centimetres deep. ")],
     "tangga": [("a step of a pale oak staircase", "the wide lower step of a simple straight pale oak staircase"), (r"The other steps are clean and empty\.", "Only three plain straight level steps are visible, all parallel, clean and empty, with a bare wall: no railing and no window.")],
-    "lemon": [(r"hand-painted (?:cream|white) and (?:soft |pale )?(terracotta|blue|olive green) Mediterranean floor tiles", lambda m: "large plain square " + {"terracotta": "pale terracotta", "blue": "pale powder blue", "olive green": "pale sage green"}[m[1]] + " stone floor tiles with straight narrow cream grout lines, every tile the same plain even colour, no painted pattern, no stains and no cracks"),
+    "lemon": [(r"hand-painted (?:cream|white) and (?:soft |pale )?(terracotta|blue|olive green|yellow) Mediterranean floor tiles", lambda m: "large plain square " + {"terracotta": "pale terracotta", "blue": "pale powder blue", "olive green": "pale sage green", "yellow": "pale butter cream"}[m[1]] + " stone floor tiles with straight narrow cream grout lines, every tile the same plain even colour, no painted pattern, no stains and no cracks"),
               ("Three ripe peaches lie", "Two fresh lemons with green leaves lie")],
     "konsol-oak": [("a light oak console table", "a plain light oak table top " + PAPAN)],
     "meja-solek": [("a white dressing table", f"a plain smooth white table top {PAPAN}, no drawers visible"), (r"stands at the far left edge, away from the frame\.", f"stands at the far left edge of the picture, {SELA}.")],
@@ -64,6 +64,7 @@ TEMPAT = {
     "dinding-bunga": [(r"completely covered with real ([^.]*)\.", r"completely covered with hundreds of small real \1, all fully open, with green leaves between them and nothing else, no fruit."), (r"Warm golden sunlight falls diagonally over the flowers and the frame\.", "Soft bright golden daylight glows evenly over the flowers.")],
     "piano-putih": [(r"the closed top of a glossy (white|cream) upright piano", rf"the flat closed top of a plain glossy \1 upright piano, seen from close so that only the smooth top board {PAPAN} is visible and no keys")],
     "pintu-pastel": [("panelled front door of a white townhouse", "front door with simple symmetrical classic panels, set in a white townhouse"), (r"No signs and no house number\.", "No glass, no letterbox, no handle, no signs and no house number.")],
+    "lantai-biru": [(r"A cream ceramic vase with dried branches stands at the far (left|right) edge, away from the frame\.", rf"A tall cream ceramic vase with {TULIP}, lower than the middle of the frame, stands at the far \1 edge of the picture, {SELA}.")],
     "bayang-dahan": [(r"The room is empty\. Only soft blurred shadows are visible on the wall\.", "The room is empty."), (r"Golden sunlight throws one large soft blurred dark shadow of[^.]*\.", "Golden sunlight throws a large soft blurred window shadow with faint blurred leaf shadows diagonally across the wall and lightly over the frame.")],
 }
 
@@ -87,6 +88,10 @@ GANTI = {
     "M1253": ("G4403", "16x20"), "M1124": ("G5003", "24x36"), "M1162": ("G5009", "11x14"), "M1198": ("G4410", "8x10"), "M1123": ("G4418", "11x14"), "M0978": ("G3627", "11x14"),
     "M1204": ("G5405", "16x20"), "M0584": ("G2414", "8x10"),
 }
+# QC mata pusingan kedua (24 Dis, 9:45 PM): 14 lagi; senarai ini hanya ditambah di hujung supaya nombor G60xx tidak berubah
+TAMBAHAN = [("M0065", "A0281", "8x10"), ("M0131", "A0250", "8x10"), ("M0243", "G3708", "18x24"), ("M0284", "G2403", "16x20"), ("M0358", "A0289", "18x24"),
+            ("M0441", "G2423", "16x20"), ("M0451", "G1728", "16x20"), ("M0462", "G3530", "18x24"), ("M0479", "A0203", "8x10"), ("M0540", "G3714", "8x10"),
+            ("M0596", "G1706", "11x14"), ("M0720", "A0336", "8x10"), ("M0892", "G2408", "18x24"), ("M0918", "G2411", "16x20")]
 
 
 def satu(x, tempat, saiz, khas):
@@ -106,4 +111,4 @@ def satu(x, tempat, saiz, khas):
 def bina():
     semua = {**arahan.bina(), **gaya.bina(), **varian.bina(), **hangat.bina(), **variasi.bina()}
     return {f"G60{n:02d}": dict(satu(semua[a], semua[a]["tempat"], s, k[0] if k else {}), asal=a, ganti=m)
-            for n, (m, (a, s, *k)) in enumerate(sorted(GANTI.items()), 1)}
+            for n, (m, (a, s, *k)) in enumerate(sorted(GANTI.items()) + [(m, (a, s)) for m, a, s in TAMBAHAN], 1)}
