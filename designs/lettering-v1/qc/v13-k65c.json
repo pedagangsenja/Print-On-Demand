@@ -1,0 +1,27 @@
+{
+ "nota": "Enjin v1.5, K65 pusingan 3 (seed SD049), FLUX Klein melalui Space, 768x1152, 24 Dis 2026, tiga ayat sendiri. Semakan mata Claude. S skrip bersambung caps (HSK) tidak muncul 0/5.",
+ "v13-k65c": {
+  "klein3": {
+   "K654_s7": [
+    true,
+    "Ejaan betul; dua sapuan hiasan nipis di tepi LIVE dibuang dalam kemasan poster"
+   ],
+   "K658_s42": [
+    true,
+    "Ejaan betul; ekor y bersambung ke garis bawah"
+   ],
+   "K658_s7": [
+    false,
+    "Bentuk: K pada SPEAK bertaut dengan l pada Kindly"
+   ],
+   "K659_s42": [
+    true,
+    "Ejaan betul; caps duduk kemas antara kata skrip"
+   ],
+   "K659_s7": [
+    true,
+    "Ejaan betul; ada garis sapuan nipis di kiri dan kanan DREAM, tidak dipilih"
+   ]
+  }
+ }
+}

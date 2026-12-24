@@ -1,0 +1,75 @@
+{
+ "versi": "enjin v1.5",
+ "batch": "v13-k65c",
+ "kod": "K658",
+ "ayat": "Speak Kindly Listen Deeply",
+ "rujukan": "IMG_5778a",
+ "nota": "QC automatik enjin: ejaan (menanda), 5b, QC B ikut ciri. QC A mata dan kelulusan pengguna belum; rekod keputusan mata dalam qc/<batch>.json.",
+ "imej": [
+  {
+   "model": "klein3",
+   "imej": "K658_s42.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "deeply"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "1 / 3",
+   "ciri_semua": "3 / 7",
+   "ciri_gagal": [
+    [
+     "condong_huruf_utama",
+     "condong",
+     "sangat condong"
+    ],
+    [
+     "condong_blok",
+     "mendatar",
+     "naik jelas ke kanan"
+    ],
+    [
+     "garis_sapuan",
+     "ada",
+     "tiada"
+    ],
+    [
+     "bentuk_blok",
+     "segi empat",
+     "bujur / membulat"
+    ]
+   ],
+   "ubahan_seterusnya": {
+    "ciri": "condong_huruf_utama",
+    "teras": true,
+    "dari": "condong",
+    "ke": "sangat condong",
+    "frasa_sasaran": "strongly slanted to the right"
+   },
+   "skor_maklumat": 70.8
+  },
+  {
+   "model": "klein3",
+   "imej": "K658_s7.png",
+   "ejaan_auto": "semak mata",
+   "ejaan_hilang": [
+    "deeply"
+   ],
+   "ejaan_tambahan": [],
+   "pembetulan_5b": "lulus",
+   "tindakan_5b": [],
+   "ciri_teras": "3 / 4",
+   "ciri_semua": "7 / 8",
+   "ciri_gagal": [
+    [
+     "condong_blok",
+     "naik sedikit ke kanan",
+     "naik jelas ke kanan"
+    ]
+   ],
+   "ubahan_seterusnya": null,
+   "skor_maklumat": 88.3
+  }
+ ]
+}

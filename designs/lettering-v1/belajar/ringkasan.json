@@ -1,7 +1,7 @@
 {
  "versi": "b1.5 (28 Nov 2026)",
- "tarikh": "2026-12-22",
- "imej": 1080,
+ "tarikh": "2026-12-24",
+ "imej": 1085,
  "suka": 0,
  "tolak": 14,
  "model": {
@@ -588,12 +588,12 @@
      "design": 34
     },
     "r2": {
-     "imej": 71,
-     "lulus": 65,
-     "pct": 92,
+     "imej": 76,
+     "lulus": 69,
+     "pct": 91,
      "suka": 0,
      "tolak": 0,
-     "design": 24
+     "design": 26
     },
     "r3": {
      "imej": 3,
@@ -605,27 +605,27 @@
     }
    },
    "semasa": {
-    "imej": 71,
-    "lulus": 65,
-    "pct": 92,
+    "imej": 76,
+    "lulus": 69,
+    "pct": 91,
     "suka": 0,
     "tolak": 0,
-    "design": 24
+    "design": 26
    },
    "semua": {
-    "imej": 197,
-    "lulus": 175,
+    "imej": 202,
+    "lulus": 179,
     "pct": 89,
     "suka": 0,
     "tolak": 0,
-    "design": 60
+    "design": 62
    },
    "berulang": [
     {
      "kelas": "lain",
      "nama": "Cacat lain (tiada kelas)",
-     "imej": 68,
-     "gagal": 3,
+     "imej": 73,
+     "gagal": 4,
      "design": [
       "K55d",
       "K55r",
@@ -644,6 +644,8 @@
       "K655",
       "K656",
       "K657",
+      "K658",
+      "K659",
       "charming-pascal:K58x",
       "dazzling-ritchie:K58o",
       "ecstatic-mayer:K57s",
@@ -699,6 +701,18 @@
      "gagal": 0,
      "design": [
       "K61I"
+     ],
+     "cadangan": null,
+     "cadangan_teks": "Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna"
+    },
+    {
+     "kelas": "bentuk",
+     "nama": "Bentuk huruf atau saiz label lain daripada kad",
+     "imej": 2,
+     "gagal": 0,
+     "design": [
+      "K654",
+      "K659"
      ],
      "cadangan": null,
      "cadangan_teks": "Pilihan ubahan habis: tukar ke model seterusnya ikut jadual model × gaya, kemudian pendekkan ayat, kemudian lapor kepada pengguna"

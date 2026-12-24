@@ -189,6 +189,12 @@ AYAT = {
               baris=[("Work", "penyambung"), ("Quietly", "utama"), ("Grow", "penyambung"), ("Boldly", "utama")]),
     "7": dict(nama="pendek", laluan=1, ayat="Rise Gently Shine Brightly",
               baris=[("Rise", "penyambung"), ("Gently", "utama"), ("Shine", "penyambung"), ("Brightly", "utama")]),
+    # 24 Dis 2026 (seed SD049, pengguna: "jadikan seed baru"; peraturan seed: 6 mockup = 6 ayat): dua ayat sendiri lagi, bentuk
+    # sama. Saringan 2a: carian web frasa tepat, tiada padanan (bukan carian pangkalan data USPTO).
+    "8": dict(nama="pendek", laluan=1, ayat="Speak Kindly Listen Deeply",
+              baris=[("Speak", "penyambung"), ("Kindly", "utama"), ("Listen", "penyambung"), ("Deeply", "utama")]),
+    "9": dict(nama="pendek", laluan=1, ayat="Start Simply Dream Wildly",
+              baris=[("Start", "penyambung"), ("Simply", "utama"), ("Dream", "penyambung"), ("Wildly", "utama")]),
     # 30 Nov 2026: ujian Enjin v1.3 pada IMG_5884 (kad K59; dalam sesi focused-hamilton = kad K57, ayat 's'; dinomborkan
     # semula 1 Dis 2026 bila cawangan digabung, kerana K57 = IMG_5875). Ayat dipilih Claude atas arahan pengguna. 4 perkataan,
     # 0 perkataan 7+ huruf, tiada ulangan. Saringan trademark: frasa umum, tiada tanda dagangan dikenal pasti (bukti lemah).
