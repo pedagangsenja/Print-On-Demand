@@ -776,3 +776,17 @@ html{scroll-padding-top:72px}
 .f11-pk__s li{margin:0;padding:0;font-size:13px;line-height:1.35;text-align:center;color:var(--f11-ink)}
 body.f11-own .f11-pk__s li svg{display:block;flex:none;width:56px;height:56px;margin:0 auto 6px;color:var(--f11-ink)}
 .f11-pk__s li span{display:block}
+/* v0.11.46: jadual kadar pos + jadual fail digital dalam akordion produk */
+.f11-pk__l--w .f11-pk__r dt{flex-basis:92px}
+.f11-pk__t{width:100%;margin:0 0 18px;border-collapse:collapse;font-size:14px;line-height:1.35;color:var(--f11-ink)}
+.f11-pk__t th,.f11-pk__t td{padding:9px 8px 9px 0;border-bottom:1px solid var(--f11-line);text-align:left;vertical-align:top;font-weight:400}
+.f11-pk__t th:last-child,.f11-pk__t td:last-child{padding-right:0}
+.f11-pk__t thead th{font-size:13px;color:var(--f11-sub);border-bottom-color:var(--f11-field);vertical-align:bottom}
+.f11-pk__t tbody th{font-weight:600}
+.f11-pk__t tbody th small{display:block;font-size:12.5px;font-weight:400;color:var(--f11-sub)}
+.f11-pk__t td{white-space:nowrap;font-variant-numeric:tabular-nums}
+.f11-pk__t--f td{white-space:normal;font-variant-numeric:normal}
+.f11-pk__t--f tbody th{width:92px;white-space:nowrap}
+.f11-pk>p{margin:0 0 10px!important;font-size:15px;line-height:1.5;color:var(--f11-sub)}
+.f11-pk>p strong{color:var(--f11-ink)}
+

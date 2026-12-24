@@ -272,18 +272,84 @@ function f11_paper_html() {
 }
 
 /**
+ * v0.11.46: "Shipping and delivery" sebagai jadual kadar + senarai, ganti satu perenggan panjang. Semua angka daripada f11_ship_zones()
+ * dan tetapan f11_eta_days (sumber tunggal yang sama dengan troli dan checkout), jadi jadual tidak boleh lari daripada caj sebenar.
+ * $landing = belum pilih format: tambah baris bahawa fail digital tidak dihantar.
+ */
+function f11_ship_html( $framed = false, $landing = false ) {
+	$sm   = array_keys( f11_sizes() );
+	$big  = end( $sm );
+	$rows = array(
+		array( 'us', 'United States', '' ),
+		array( 'eu', 'EU, UK and Norway', 'VAT included' ),
+		array( 'intl', 'Other countries', '' ),
+	);
+	$out  = '<div class="f11-pk">';
+	if ( $landing ) {
+		$out .= '<p><strong>Digital file:</strong> nothing is shipped. You download it right after payment.</p><p><strong>Printed poster:</strong></p>';
+	}
+	$out .= '<table class="f11-pk__t"><caption class="f11-sr">Shipping cost for one printed poster, by destination</caption><thead><tr><th scope="col">Ship to</th><th scope="col">' . esc_html( f11_sizes()[ $sm[0] ]['label'] . ' to ' . f11_sizes()[ $sm[ count( $sm ) - 2 ] ]['label'] ) . '</th><th scope="col">' . esc_html( f11_sizes()[ $big ]['label'] ) . '</th><th scope="col">Each extra print</th></tr></thead><tbody>';
+	foreach ( $rows as $r ) {
+		$t     = f11_ship_table( $r[0] );
+		$small = $t['unframed'];
+		unset( $small[ $big ] );
+		$ex    = array_merge( array( (float) $t['extra'] ), array_map( 'floatval', array_values( $t['extra_by'] ) ) );
+		$out  .= '<tr><th scope="row">' . esc_html( $r[1] ) . ( $r[2] ? '<small>' . esc_html( $r[2] ) . '</small>' : '' ) . '</th>'
+			. '<td>' . esc_html( ( min( $small ) < max( $small ) ? 'from ' : '' ) . f11_money( min( $small ) ) ) . '</td>'
+			. '<td>' . esc_html( f11_money( $t['unframed'][ $big ] ) ) . '</td>'
+			. '<td>' . esc_html( ( min( $ex ) < max( $ex ) ? 'from ' : '' ) . f11_money( min( $ex ) ) ) . '</td></tr>';
+	}
+	$out .= '</tbody></table>';
+	$row  = function ( $k, $v ) {
+		return '<div class="f11-pk__r"><dt>' . $k . '</dt><dd>' . $v . '</dd></div>';
+	};
+	$eta  = get_option( 'f11_eta_days' );
+	$out .= '<dl class="f11-pk__l f11-pk__l--w">'
+		. ( ! empty( $eta['unframed'] ) ? $row( 'In the US', 'Usually <strong>' . esc_html( f11_eta_days_text( 'unframed' ) ) . '</strong>, printing included' ) : '' )
+		. $row( 'Elsewhere', 'Usually <strong>' . esc_html( f11_eta_weeks_text( 'intl' ) ) . '</strong>' )
+		. $row( 'Duties', 'Outside the US, your country may charge <strong>import duties or taxes</strong> on delivery' )
+		. $row( 'Your total', 'Your cart shows the <strong>exact shipping cost</strong> before you pay' )
+		. '</dl>';
+	if ( $framed ) {
+		$out .= '<p>' . esc_html( sprintf( 'Framed prints ship from %s in the US.', f11_money( min( f11_ship_table()['framed'] ) ) ) ) . '</p>';
+	}
+	return $out . '</div>';
+}
+
+/**
+ * v0.11.46: "What you get" bagi Digital file sebagai senarai + jadual fail, ganti satu perenggan. Jadual daripada f11_digital_files()
+ * (sumber tunggal yang sama dengan halaman "How to print a download"); bilangan fail dan saiz DIKIRA daripada senarai itu.
+ */
+function f11_digital_get_html() {
+	$files = f11_digital_files();
+	$n     = 0;
+	foreach ( $files as $f ) {
+		$n += count( preg_split( '/,| and /', preg_replace( '/\s*\([^)]*\)/', '', $f[2] ), -1, PREG_SPLIT_NO_EMPTY ) );
+	}
+	$row = function ( $k, $v ) {
+		return '<div class="f11-pk__r"><dt>' . $k . '</dt><dd>' . $v . '</dd></div>';
+	};
+	$out = '<div class="f11-pk"><dl class="f11-pk__l f11-pk__l--w">'
+		. $row( 'Files', '<strong>' . ( 2 * count( $files ) ) . ' print-ready JPG files</strong> at 300 DPI' )
+		. $row( 'Versions', count( $files ) . ' shapes, each in a <strong>light and a dark</strong> version' )
+		. $row( 'Sizes', 'Prints <strong>' . $n . ' sizes</strong>, from 4×5 to 24×36 in' )
+		. $row( 'Guide', '<strong>Two-page PDF</strong> shows which file fits your frame' )
+		. $row( 'Not included', 'Nothing is shipped: <strong>no paper, print or frame</strong>' )
+		. '</dl><h3 class="f11-pk__h">Which file prints which size</h3>'
+		. '<table class="f11-pk__t f11-pk__t--f"><caption class="f11-sr">The ' . count( $files ) . ' file shapes in every digital download and the sizes each one prints</caption><thead><tr><th scope="col">File</th><th scope="col">Prints at</th></tr></thead><tbody>';
+	foreach ( $files as $f ) {
+		$out .= '<tr><th scope="row">' . esc_html( $f[0] ) . '</th><td>' . esc_html( $f[2] ) . '</td></tr>';
+	}
+	return $out . '</tbody></table></div>';
+}
+
+/**
  * Maklumat produk ikut format. Setiap item: array( tajuk, isi, keadaan ); isi = teks biasa, atau array( 'html' => ... ) untuk isi HTML tema sendiri (v0.11.45), keadaan = landing | digital | unframed | framed
  * (sama dengan data-f11-show kotak jaminan). Bila pembeli pilih Digital, item cetakan disorok, bukan ditambah.
  */
 function f11_accordion_items( $d = array() ) {
-	$t      = f11_ship_table();
 	$framed = ! empty( $d['framed'] );
 	$print  = 'unframed framed';
-	$ti     = f11_ship_table( 'intl' );
-	$ship   = sprintf( 'In the US, the first print ships for %1$s (%2$s for 24×36) and each extra print for %3$s. ', f11_money( min( $t['unframed'] ) ), f11_money( max( $t['unframed'] ) ), f11_money( $t['extra'] ) ) . ( $framed ? sprintf( 'Framed prints ship from %s. ', f11_money( min( $t['framed'] ) ) ) : '' )
-		. sprintf( 'Outside the US, the first print ships for %1$s (%2$s for 24×36) and each extra print from %3$s; delivery usually takes %4$s, and your country may charge import duties or taxes on delivery. ', f11_money( min( $ti['unframed'] ) ), f11_money( max( $ti['unframed'] ) ), f11_money( $ti['extra'] ), f11_eta_weeks_text( 'intl' ) )
-		. sprintf( 'To the EU, the UK and Norway, shipping includes VAT: %1$s for the first print (%2$s for 24×36). ', f11_money( min( f11_ship_table( 'eu' )['unframed'] ) ), f11_money( max( f11_ship_table( 'eu' )['unframed'] ) ) )
-		. 'You see the exact shipping cost in your cart before you pay.';
 	$paper  = array( 'html' => f11_paper_html() ); // v0.11.45: senarai + lukisan, ganti perenggan
 	$repl   = 'Every print has a 30-day promise. If your poster arrives damaged or misprinted, email us a photo and we print it again for free. Not happy with it for another reason? Tell us within 30 days of delivery and we reprint it once in another size or design, or refund the poster. You don’t need to send it back.'; // v0.11.24: janji 30 hari (keputusan pemilik 22 Dis 2026)
 	return apply_filters(
@@ -292,16 +358,16 @@ function f11_accordion_items( $d = array() ) {
 			// Belum pilih format: terangkan kedua-dua pilihan.
 			array( 'What you get', 'Choose above. Digital file: 14 print-ready JPG files that you print yourself, for 26 sizes in light and dark. Printed poster: one matte poster, printed to order and shipped rolled in a protective tube.', 'landing' ),
 			array( 'Paper and print', $paper, 'landing' ),
-			array( 'Shipping and delivery', 'Digital files are ready right after payment and nothing is shipped. Printed posters ship to the US and most other countries. ' . $ship, 'landing' ),
+			array( 'Shipping and delivery', array( 'html' => f11_ship_html( $framed, true ) ), 'landing' ),
 			array( 'Returns and replacements', $repl . ' Digital files can’t be refunded.', 'landing' ),
 			array( 'How to print a digital file', 'You get 14 print-ready JPG files for 26 sizes from 4×5 to 24×36 in, in light and dark, and a printing guide that shows which file fits your frame. Print at home, at a local print shop or with an online print service. For personal use.', 'landing' ),
 			// Cetakan.
 			array( 'What you get', 'One matte poster in the size you choose, printed to order and shipped rolled in a protective tube.' . ( $framed ? ' The frame is included only with Framed print.' : '' ), $print ),
 			array( 'Paper and print', $paper, $print ),
-			array( 'Shipping and delivery', 'We ship to the US and most other countries. ' . $ship, $print ),
+			array( 'Shipping and delivery', array( 'html' => f11_ship_html( $framed ) ), $print ),
 			array( 'Returns and replacements', $repl, $print ),
 			// Muat turun digital: tiada apa-apa dihantar.
-			array( 'What you get', '14 print-ready JPG files at 300 DPI: seven shapes, each in a light and a dark version. Together they print 26 sizes from 4×5 to 24×36 in, including 5×7, 8×10, 8.5×11, 11×14, 16×20, 18×24, 50×70 cm and A5 to A1. You also get a two-page PDF guide that shows which file fits your frame. Nothing is shipped: no paper, print or frame is included.', 'digital' ),
+			array( 'What you get', array( 'html' => f11_digital_get_html() ), 'digital' ),
 			array( 'How to print your files', 'Pick the file that matches your frame size. Print at home, at a local print shop or with an online print service, on matte or heavyweight paper. Colors can look slightly different on a screen and on paper.', 'digital' ),
 			array( 'Download and delivery', 'Instant download. Your link is on the confirmation page and in your email right after payment. Nothing is shipped, so there is no shipping cost.', 'digital' ),
 			array( 'Refunds and file help', 'Digital files can’t be refunded. If a file is damaged or won’t open, email us and we fix it or send it again.', 'digital' ),
