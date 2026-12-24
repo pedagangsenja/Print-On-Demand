@@ -29,8 +29,8 @@ AWAL = ("Turn the simple layout sketch into a real photograph. Keep the poster f
 
 
 def tetapan(x):
-    """lebihan nisbah lakaran bagi satu arahan: sudut tiga suku keluar ~10% terlalu tirus (diukur 24 Dis: 24x36 jadi .55, 16x20 jadi 18x24)"""
-    return 1.1 if x["sudut"] in ("kiri", "kanan", "rendah") else 1.0
+    """lebihan nisbah lakaran bagi satu arahan: sudut tiga suku keluar ~10% terlalu tirus (24 Dis: 24x36 jadi .55); 1.1 untuk nisbah 4:5 pula terlalu lebar (.87)"""
+    return {"24x36": 1.1, "18x24": 1.07, "11x14": 1.05}.get(x["saiz"], 1.02) if x["sudut"] in ("kiri", "kanan", "rendah") else 1.0
 
 
 def penjuru(nisbah, w, h, yaw, pitch, roll, luas, cy, dasar, f=1.4):
