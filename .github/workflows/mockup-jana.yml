@@ -26,8 +26,8 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'PY'
           import json, os
-          print("senarai=", list(range(250)), sep="")
-          print("os=", json.dumps(["ubuntu-22.04", "ubuntu-24.04"] * 125), sep="")  # dua imej: ubuntu-latest sahaja lambat dapat mesin (24 Dis, 1 mesin / 5 min)
+          print("senarai=", list(range(200)), sep="")
+          print("os=", json.dumps(["ubuntu-22.04", "ubuntu-24.04"] * 100), sep="")  # dua imej: ubuntu-latest sahaja lambat dapat mesin (24 Dis, 1 mesin / 5 min)
           print("sha=", json.load(open("mockup-ai/tambah.json")).get("sha") or os.environ["GITHUB_SHA"], sep="")
           PY
   jana:
@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 330
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 20
       matrix:
         b: ${{ fromJson(needs.sedia.outputs.senarai) }}
     defaults:
