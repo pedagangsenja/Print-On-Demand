@@ -78,7 +78,15 @@ def lukis(x, benih, w, h, lebih=1.0, luas=.30):
         y = c[1] - .01 * h if g else paras * h
         ImageDraw.Draw(im).polygon([(0, y - g * c[0]), (w, y + g * (w - c[0])), (w, h), (0, h)], fill=lantai)
     im = im.filter(ImageFilter.GaussianBlur(w * .02))
-    if x.get("corak") and x["corak"] != "jendela":
+    if x.get("tingkap"):  # tingkap putih berjeriji nampak sebahagian di tepi
+        d, kiri = ImageDraw.Draw(im), x["tingkap"] == "left"
+        X = lambda a: a * w if kiri else (1 - a) * w
+        d.polygon([(X(0), .02 * h), (X(.125), .07 * h), (X(.125), .60 * h), (X(0), .66 * h)], fill=(250, 250, 248))
+        for a, b in ((.17, .19), (.32, .33), (.47, .46)):
+            d.line([(X(0), a * h), (X(.125), b * h)], fill=(206, 204, 200), width=int(w * .008))
+        d.line([(X(.065), .045 * h), (X(.065), .63 * h)], fill=(206, 204, 200), width=int(w * .008))
+        d.line([(X(.128), .07 * h), (X(.128), .60 * h)], fill=(222, 220, 214), width=int(w * .014))
+    if x.get("corak") and x["corak"] not in ("jendela", "matahari"):
         im = corak(im, x["corak"], q.mean(0), r)
     t = float(tepi * np.hypot(*(q[1] - q[0]))) + 2
     luar = []
@@ -93,12 +101,14 @@ def lukis(x, benih, w, h, lebih=1.0, luas=.30):
     d.polygon([tuple(a) for a in q], fill=(246, 243, 238))
     if x.get("corak") == "jendela":  # cahaya tingkap jatuh pada dinding DAN poster
         return jendela(im, r), q
+    if x.get("corak") == "matahari":  # rumah hangat: kontras kuat, putih neutral
+        return jendela(im, r, (.76, .76, .77), (1.05, 1.02, .97), 1 if x["tingkap"] == "left" else -1), q
     return im if x.get("corak") else cahaya(im, r), q
 
 
-def petak(d, w, h, r, warna):
+def petak(d, w, h, r, warna, ke=None):
     """petak cahaya tingkap berjeriji pada kanvas d"""
-    lajur, baris, arah = r.choice((2, 3)), r.choice((3, 4)), r.choice((-1, 1))
+    lajur, baris, arah = r.choice((2, 3)), r.choice((3, 4)), ke or r.choice((-1, 1))
     lw, lh, palang = w * .92 / lajur, h * .62 / baris, w * .03
     x0, y0, condong = w * r.uniform(-.06, .10), h * r.uniform(-.04, .08), arah * r.uniform(.28, .42)
     for i in range(lajur):
@@ -109,13 +119,13 @@ def petak(d, w, h, r, warna):
             d.polygon([(a, c0 + g(a)), (b, c0 + g(b)), (b, c1 + g(b)), (a, c1 + g(a))], fill=warna)
 
 
-def jendela(im, r):
+def jendela(im, r, teduh=(.86, .84, .82), terang=(1.05, 1.0, .93), ke=None):
     """cahaya tingkap berjeriji yang jatuh pada seluruh gambar, termasuk kertas"""
     w, h = im.size
     m = Image.new("L", (w, h), 0)
-    petak(ImageDraw.Draw(m), w, h, r, 255)
+    petak(ImageDraw.Draw(m), w, h, r, 255, ke)
     m = np.asarray(m.filter(ImageFilter.GaussianBlur(w * .008)), np.float32)[..., None] / 255
-    k = np.array([.86, .84, .82]) * (1 - m) + np.array([1.05, 1.0, .93]) * m
+    k = np.array(teduh) * (1 - m) + np.array(terang) * m
     return Image.fromarray((np.asarray(im, np.float32) * k).clip(0, 255).astype(np.uint8))
 
 
