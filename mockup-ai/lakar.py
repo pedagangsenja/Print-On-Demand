@@ -131,6 +131,17 @@ def corak(im, jenis, c, r):
             y = j * h * .05
             d.polygon([(0, y), (w, y + h * .22), (w, y + h * .245), (0, y + h * .025)], fill=hangat + (255,))
         kabur = .004
+    elif jenis == "tingkap":  # petak cahaya tingkap berjeriji, condong ikut matahari
+        lajur, baris, arah = r.choice((2, 3)), r.choice((3, 4)), r.choice((-1, 1))
+        lw, lh, palang = w * .92 / lajur, h * .62 / baris, w * .03
+        x0, y0, condong = w * r.uniform(-.06, .10), h * r.uniform(-.04, .08), arah * r.uniform(.28, .42)
+        for i in range(lajur):
+            for j in range(baris):
+                a, b = x0 + i * lw + palang / 2, x0 + (i + 1) * lw - palang / 2
+                c0, c1 = y0 + j * lh + palang / 2, y0 + (j + 1) * lh - palang / 2
+                g = lambda x: condong * (x - w / 2)
+                d.polygon([(a, c0 + g(a)), (b, c0 + g(b)), (b, c1 + g(b)), (a, c1 + g(a))], fill=hangat + (255,))
+        kabur = .008
     elif jenis == "jejari":
         for s in range(44):
             a = s * math.pi / 22

@@ -20,6 +20,7 @@ from huggingface_hub import snapshot_download
 import arahan
 import gaya
 import lakar
+import varian
 from rebut import api
 
 MODEL = "black-forest-labs/FLUX.2-klein-4B"
@@ -40,7 +41,7 @@ def main():
     kerja = p["kerja"][bahagian::p["bahagian"]]
     torch.set_num_threads(4)
     m = snapshot_download(MODEL, local_dir="model", allow_patterns=["model_index.json", "scheduler/*", "transformer/*", "vae/*", "text_encoder/*", "tokenizer/*"])
-    semua = {**arahan.bina(), **gaya.bina()}
+    semua = {**arahan.bina(), **gaya.bina(), **varian.bina()}
     p = Flux2KleinPipeline.from_pretrained(m, transformer=None, vae=None, torch_dtype=torch.bfloat16)
     with torch.no_grad():
         emb = {k: p.encode_prompt(lakar.AWAL + semua[k]["p"])[0] for k in {x[0] for x in kerja}}
