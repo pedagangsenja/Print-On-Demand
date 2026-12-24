@@ -344,6 +344,25 @@ function f11_digital_get_html() {
 }
 
 /**
+ * v0.11.47: "Returns and replacements" sebagai senarai, ganti satu perenggan. ISI POLISI TIDAK BERUBAH: janji 30 hari (keputusan pemilik 22 Dis 2026, v0.11.24):
+ * rosak / salah cetak = cetak semula percuma dengan gambar; tidak puas hati dalam 30 hari dari penghantaran = cetak semula sekali (saiz / design lain) atau bayar balik;
+ * tidak perlu pulangkan; fail digital tidak dibayar balik. Jika polisi berubah, ubah juga halaman Returns dan f11_google_return_policy (inc/google.php).
+ * $landing = belum pilih format: tambah baris fail digital.
+ */
+function f11_returns_html( $landing = false ) {
+	$row = function ( $k, $v ) {
+		return '<div class="f11-pk__r"><dt>' . $k . '</dt><dd>' . $v . '</dd></div>';
+	};
+	return '<div class="f11-pk"><dl class="f11-pk__l f11-pk__l--w">'
+		. $row( 'Promise', '<strong>30 days</strong> on every printed poster' )
+		. $row( 'Damaged', 'Arrived damaged or misprinted? Email us a photo and <strong>we print it again for free</strong>' )
+		. $row( 'Not happy', 'Tell us within 30 days of delivery. We <strong>reprint it once</strong> in another size or design, <strong>or refund</strong> the poster' )
+		. $row( 'Send back', 'You <strong>don’t need</strong> to send it back' )
+		. ( $landing ? $row( 'Digital file', 'Digital files <strong>can’t be refunded</strong>' ) : '' )
+		. '</dl></div>';
+}
+
+/**
  * Maklumat produk ikut format. Setiap item: array( tajuk, isi, keadaan ); isi = teks biasa, atau array( 'html' => ... ) untuk isi HTML tema sendiri (v0.11.45), keadaan = landing | digital | unframed | framed
  * (sama dengan data-f11-show kotak jaminan). Bila pembeli pilih Digital, item cetakan disorok, bukan ditambah.
  */
@@ -351,7 +370,6 @@ function f11_accordion_items( $d = array() ) {
 	$framed = ! empty( $d['framed'] );
 	$print  = 'unframed framed';
 	$paper  = array( 'html' => f11_paper_html() ); // v0.11.45: senarai + lukisan, ganti perenggan
-	$repl   = 'Every print has a 30-day promise. If your poster arrives damaged or misprinted, email us a photo and we print it again for free. Not happy with it for another reason? Tell us within 30 days of delivery and we reprint it once in another size or design, or refund the poster. You don’t need to send it back.'; // v0.11.24: janji 30 hari (keputusan pemilik 22 Dis 2026)
 	return apply_filters(
 		'f11_accordion_items',
 		array(
@@ -359,13 +377,13 @@ function f11_accordion_items( $d = array() ) {
 			array( 'What you get', 'Choose above. Digital file: 14 print-ready JPG files that you print yourself, for 26 sizes in light and dark. Printed poster: one matte poster, printed to order and shipped rolled in a protective tube.', 'landing' ),
 			array( 'Paper and print', $paper, 'landing' ),
 			array( 'Shipping and delivery', array( 'html' => f11_ship_html( $framed, true ) ), 'landing' ),
-			array( 'Returns and replacements', $repl . ' Digital files can’t be refunded.', 'landing' ),
+			array( 'Returns and replacements', array( 'html' => f11_returns_html( true ) ), 'landing' ),
 			array( 'How to print a digital file', 'You get 14 print-ready JPG files for 26 sizes from 4×5 to 24×36 in, in light and dark, and a printing guide that shows which file fits your frame. Print at home, at a local print shop or with an online print service. For personal use.', 'landing' ),
 			// Cetakan.
 			array( 'What you get', 'One matte poster in the size you choose, printed to order and shipped rolled in a protective tube.' . ( $framed ? ' The frame is included only with Framed print.' : '' ), $print ),
 			array( 'Paper and print', $paper, $print ),
 			array( 'Shipping and delivery', array( 'html' => f11_ship_html( $framed ) ), $print ),
-			array( 'Returns and replacements', $repl, $print ),
+			array( 'Returns and replacements', array( 'html' => f11_returns_html() ), $print ),
 			// Muat turun digital: tiada apa-apa dihantar.
 			array( 'What you get', array( 'html' => f11_digital_get_html() ), 'digital' ),
 			array( 'How to print your files', 'Pick the file that matches your frame size. Print at home, at a local print shop or with an online print service, on matte or heavyweight paper. Colors can look slightly different on a screen and on paper.', 'digital' ),
