@@ -18,6 +18,7 @@ jobs:
     outputs:
       senarai: ${{ steps.s.outputs.senarai }}
       sha: ${{ steps.s.outputs.sha }}
+      os: ${{ steps.s.outputs.os }}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: mockup-ai, fetch-depth: 1}
@@ -26,11 +27,12 @@ jobs:
           python3 - >> "$GITHUB_OUTPUT" <<'PY'
           import json, os
           print("senarai=", list(range(250)), sep="")
+          print("os=", json.dumps(["ubuntu-22.04", "ubuntu-24.04"] * 125), sep="")  # dua imej: ubuntu-latest sahaja lambat dapat mesin (24 Dis, 1 mesin / 5 min)
           print("sha=", json.load(open("mockup-ai/tambah.json")).get("sha") or os.environ["GITHUB_SHA"], sep="")
           PY
   jana:
     needs: sedia
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJson(needs.sedia.outputs.os)[matrix.b] }}
     timeout-minutes: 330
     strategy:
       fail-fast: false

@@ -179,6 +179,40 @@ def corak(im, jenis, c, r):
             a = s * math.pi / 22
             d.polygon([(0, h * .72), (math.cos(a) * 2 * h, h * .72 + math.sin(a) * 2 * h), (math.cos(a + .07) * 2 * h, h * .72 + math.sin(a + .07) * 2 * h)], fill=hangat + (235,))
         kabur = .008
+    elif jenis == "lengkung":  # cahaya satu tingkap melengkung berjeriji (segar.py)
+        s, x0, y0 = r.choice((-1, 1)) * r.uniform(.22, .32), w * r.uniform(.14, .24), h * .30
+        g = lambda x, y: (x, y + s * (x - w / 2))
+        lw, tinggi = w * .62, h * .52
+        bulat = [g(x0 + lw / 2 + lw / 2 * math.cos(a), y0 - lw / 2 * math.sin(a)) for a in np.linspace(0, math.pi, 40)]
+        d.polygon([g(x0 + lw, y0 + tinggi), *bulat, g(x0, y0 + tinggi)], fill=hangat + (255,))
+        for i in (1 / 3, 2 / 3):
+            d.line([g(x0 + lw * i, y0 - lw * .48), g(x0 + lw * i, y0 + tinggi)], fill=(255, 255, 255, 0), width=int(w * .022))
+        for j in (0, .25, .5, .75):
+            d.line([g(x0, y0 + tinggi * j), g(x0 + lw, y0 + tinggi * j)], fill=(255, 255, 255, 0), width=int(w * .022))
+        kabur = .008
+    elif jenis == "kerawang":  # bintang lapan bucu berulang (segar.py)
+        for i in range(10):
+            for j in range(15):
+                x0, y0 = (i + .5 * (j % 2)) * w * .12, j * w * .105
+                for a0 in (0, math.pi / 4):
+                    d.polygon([(x0 + w * .036 * math.cos(a0 + k * math.pi / 2), y0 + w * .036 * math.sin(a0 + k * math.pi / 2)) for k in range(4)], fill=hangat + (240,))
+        kabur = .004
+    elif jenis == "dahan":  # cahaya penuh dengan bayang dahan berbunga (segar.py)
+        dinding = im.getpixel((w // 2, h // 60))
+        d.rectangle((0, 0, w, h * .81), fill=tuple((2 * a + b) // 3 for a, b in zip(dinding, hangat)) + (255,))
+        teduh = tuple(int(c * .74) for c in dinding) + (255,)
+        kiri = r.choice((True, False))
+        X = lambda v: v if kiri else w - v
+        for y0, y1, n in ((.10, .44, 9), (.02, .20, 7), (.30, .66, 6)):
+            titik = [(X(w * t), h * (y0 + (y1 - y0) * t ** 1.3)) for t in np.linspace(0, .9, n)]
+            d.line(titik, fill=teduh, width=int(w * .010))
+            for x, y in titik[1:]:
+                for _ in range(3):
+                    cx, cy, k = x + r.uniform(-.05, .05) * w, y + r.uniform(-.04, .04) * h, w * r.uniform(.014, .022)
+                    for t in range(5):
+                        e = (cx + k * math.cos(t * 1.257), cy + k * math.sin(t * 1.257))
+                        d.ellipse((e[0] - k * .7, e[1] - k * .7, e[0] + k * .7, e[1] + k * .7), fill=teduh)
+        kabur = .006
     elif jenis == "hati":
         k, cx, cy = w * .030, c[0] - w * .1, h * .27
         d.polygon([(cx + k * 16 * math.sin(a) ** 3, cy - k * (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a))) for a in np.linspace(0, 2 * math.pi, 90)], fill=hangat + (255,))
