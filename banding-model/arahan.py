@@ -83,6 +83,7 @@ BANDING = {
     "brave": (["Take", "Brave", "Steps"], "Style: professional brush-script hand lettering by a lettering artist, not a font. Slightly right-leaning letters, thick downstrokes and thinner upstrokes with rounded brush ends, tall narrow lowercase, small loops, a long sweeping entry stroke on each capital, the crossbar of the letter t drawn as one long tapering swash, one tapered horizontal stroke under the last line, the three lines tightly interlocked with even black gaps so the block reads as one compact shape."),
     "going": (["Keep", "going", "You are", "close"], "Style: professional brush-pen hand lettering by a lettering artist, not a font. Heavy tall condensed slanted letters with thick downstrokes and needle-thin hairlines, lines stacked so tightly that the strokes interlock, long thick brush swashes with split dry-bristle tips growing out of the capitals and crossbars, extra hairline loops that echo the letter outlines, and small round ink splatter dots around the edges."),
     "bilik": "Professional interior photograph in portrait 2:3 format. A calm Scandinavian living room corner in soft morning light from a window on the left. One large empty picture frame with a thin black border and a blank white sheet inside hangs centered on a plain warm white wall, perfectly straight and seen exactly from the front. Below it stands a low light oak sideboard with a ceramic vase holding dried pampas grass, two stacked books and a small round table lamp. A woven rug and the edge of a beige linen sofa are at the bottom right. Realistic shadows, natural colors, sharp focus, 35mm lens, no people, no text.",
+    "bilik2": "Professional interior photograph in portrait 2:3 format, taken from about three metres away. A calm Scandinavian living room in soft morning light from a window on the left. On a plain warm white wall hangs one single poster frame, 24 x 36 inches (61 cm wide, 91 cm tall), aspect ratio 2:3, with a thin black wooden border and a completely blank white sheet inside. The frame is perfectly level, seen exactly from the front, fully visible, with a lot of empty wall around it. Below it stands a low light oak sideboard, 180 cm long, so the frame is only one third as wide as the sideboard. On the sideboard, clearly below the frame, are a small ceramic vase with a few short stems of dried pampas grass, two stacked books and a small round table lamp. A woven rug and the edge of a beige linen sofa are at the bottom right. Realistic shadows, natural colors, sharp focus, 35mm lens, no people, no text.",  # bingkai saiz jualan sebenar (24x36 inci)
 }
 SENARAI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "senarai.txt")
 if os.path.exists(SENARAI):
@@ -117,7 +118,7 @@ def saiz(kod):
 
 def arahan(kod):
     kod = kod.split("@")[0]
-    if kod == "bilik":
+    if isinstance(BANDING.get(kod), str):  # foto bilik
         return BANDING[kod]
     if kod in BANDING:
         baris, huraian = BANDING[kod]
