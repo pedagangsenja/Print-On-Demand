@@ -100,12 +100,12 @@ def flux2(kerja):
 
 
 def resipi(k):
-    """Pilihan setiap gaya selepas ujian 25 Dis. Berus kasar cukup 4 langkah. Reben dan ikal 8 langkah TANPA rujukan: dengan rujukan, perkataan
+    """Pilihan setiap gaya selepas ujian 25 Dis. Berus kasar cukup 4 langkah. Reben, ikal dan logo berat 8 langkah TANPA rujukan: dengan rujukan, perkataan
     gambar rujukan terikut masuk ("Tunshine", "Fratitude"). Gaya lain 8 langkah + rujukan."""
     g = gaya(k)
     if g in ("berus-kering", "potong-tebal", "marker-bersudut"):
         return 4, False, kapsyen
-    if g in ("papan-tanda", "ikal-padat"):  # kapsyen memberi huruf rata; arahan melukis garis halus di dalam huruf
+    if g in ("papan-tanda", "ikal-padat", "logo-berat"):  # kapsyen memberi huruf rata; arahan melukis garis halus di dalam huruf
         return 8, False, kapsyen
     return 8, True, arahan
 
