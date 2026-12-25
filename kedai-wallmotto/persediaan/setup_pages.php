@@ -64,12 +64,12 @@ $checkout = '<!-- wp:woocommerce/checkout {"showOrderNotes":false,"showReturnToC
 	$step( 'checkout-contact-information-block', 'Contact', 'For your receipt, tracking and download link.' ) . "\n\n" .
 	f11s_inner( 'checkout-shipping-method-block' ) . "\n\n" .
 	f11s_inner( 'checkout-pickup-options-block' ) . "\n\n" .
-	$step( 'checkout-shipping-address-block', 'Delivery', 'We ship to the US and most other countries. Outside the US, your country may charge import duties or taxes on delivery.' ) . "\n\n" .
+	$step( 'checkout-shipping-address-block', 'Delivery', 'We ship to the US and most other countries. For the EU, the UK and Norway, shipping includes VAT. Other countries may charge import duties or taxes on delivery.' ) . "\n\n" .
 	$step( 'checkout-billing-address-block', 'Billing details' ) . "\n\n" .
 	$step( 'checkout-shipping-methods-block', 'Shipping' ) . "\n\n" .
 	$step( 'checkout-payment-block', 'Payment' ) . "\n\n" .
-	f11s_inner( 'checkout-additional-information-block' ) . "\n\n" .
-	f11s_inner( 'checkout-terms-block', array( 'showSeparator' => false, 'text' => 'By paying you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.' ) ) . "\n\n" .
+	f11s_inner( 'checkout-additional-information-block', array( 'title' => 'Your digital files', 'showStepNumber' => false ) ) . "\n\n" .
+	f11s_inner( 'checkout-terms-block', array( 'showSeparator' => false, 'text' => 'Prices are in US dollars. By paying you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.' ) ) . "\n\n" .
 	f11s_inner( 'checkout-actions-block', array( 'placeOrderButtonLabel' => 'Pay', 'className' => 'is-style-with-price', 'priceSeparator' => '' ) ) . '</div>' . "\n" .
 	'<!-- /wp:woocommerce/checkout-fields-block -->' . "\n\n" .
 	'<!-- wp:woocommerce/checkout-totals-block -->' . "\n" .

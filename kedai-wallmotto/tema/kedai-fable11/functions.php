@@ -7,7 +7,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'F11_VER', '0.11.50' );
+define( 'F11_VER', '0.11.51' );
 define( 'F11_PINTEREST', 'https://www.pinterest.com/wallmotto/' );
 // Audit Akaun 2 (N15): editor fail tema / plugin dalam wp-admin ditutup. Kemas kini tema (f11/v1/tema) dan plugin tidak terjejas.
 if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
@@ -16,7 +16,7 @@ if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
 // Lebar sebenar slaid galeri produk: telefon 80% skrin (bukan 100vw), supaya gambar utama memilih fail 1024, bukan 1536 (ukuran 19 Dis).
 define( 'F11_GAL_SIZES', '(min-width: 1024px) 617px, 100vw' );
 
-foreach ( array( 'data', 'chrome', 'product', 'shop', 'checkout', 'list', 'orders', 'pages', 'emails', 'seo', 'live', 'printify', 'pf-jejak', 'privasi', 'google', 'kukuh' ) as $f11_file ) {
+foreach ( array( 'data', 'chrome', 'product', 'shop', 'checkout', 'list', 'orders', 'pages', 'emails', 'seo', 'live', 'printify', 'pf-jejak', 'privasi', 'google', 'kukuh', 'hak' ) as $f11_file ) {
 	require get_stylesheet_directory() . '/inc/' . $f11_file . '.php';
 }
 
@@ -41,7 +41,7 @@ function f11_is_own_view() {
 	if ( ! function_exists( 'is_woocommerce' ) ) {
 		return false;
 	}
-	return is_front_page() || is_woocommerce() || is_cart() || is_checkout() || is_404() || is_search() || ( is_page() && ! is_account_page() );
+	return is_front_page() || is_woocommerce() || is_cart() || is_checkout() || is_404() || is_search() || ( is_page() && ( ! is_account_page() || f11_is_hak_view() ) );
 }
 
 /** Halaman "Order received" (selepas bayar): tiada blok Checkout, tiada skrip WooCommerce. */
@@ -114,11 +114,11 @@ add_action(
 				'api'      => esc_url_raw( rest_url( 'wc/store/v1/' ) ),
 				'cart'     => wc_get_cart_url(),
 				'checkout' => wc_get_checkout_url(),
-				'shipNote' => sprintf( 'US shipping is %1$s for the first print (%4$s for a 24×36) and %2$s for each extra print. Outside the US it starts at %3$s. Your cart shows the exact amount.', f11_money( min( $t['unframed'] ) ), f11_money( $t['extra'] ), f11_money( min( f11_ship_table( 'intl' )['unframed'] ) ), f11_money( max( $t['unframed'] ) ) ),
+				'shipNote' => sprintf( 'US shipping is %1$s for the first print (%4$s for a 24×36) and %2$s for each extra print. EU, UK and Norway from %5$s with VAT, other countries from %3$s. Your cart shows the exact amount.', f11_money( min( $t['unframed'] ) ), f11_money( $t['extra'] ), f11_money( min( f11_ship_table( 'intl' )['unframed'] ) ), f11_money( max( $t['unframed'] ) ), f11_money( min( f11_ship_table( 'eu' )['unframed'] ) ) ),
 			);
 			wp_add_inline_script( 'f11-site', 'window.f11cfg=' . wp_json_encode( $cfg ) . ';', 'before' );
 		}
-		if ( is_404() || f11_is_done_view() || ( is_page() && ! is_front_page() && ! f11_is_block_view() && ! ( function_exists( 'is_account_page' ) && is_account_page() ) ) ) {
+		if ( is_404() || f11_is_done_view() || f11_is_hak_view() || ( is_page() && ! is_front_page() && ! f11_is_block_view() && ! ( function_exists( 'is_account_page' ) && is_account_page() ) ) ) {
 			wp_enqueue_style( 'f11-pages', $uri . '/assets/css/f11-pages.css', array( 'f11' ), F11_VER );
 		}
 		if ( is_page( 'contact' ) ) {

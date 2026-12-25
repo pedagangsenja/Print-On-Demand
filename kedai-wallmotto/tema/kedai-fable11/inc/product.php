@@ -26,6 +26,7 @@ function f11_product_data( $product ) {
 		'intl'     => array( 'ship' => array_map( 'floatval', $intl['unframed'] ), 'extra' => (float) $intl['extra'], 'weeks' => f11_eta_weeks_text( 'intl' ) ),
 		'eu'       => array( 'ship' => array_map( 'floatval', $eu['unframed'] ) ),
 		'eta'      => get_option( 'f11_eta_days' ) ? get_option( 'f11_eta_days' ) : null,
+		'hol'      => f11_holidays(),
 	);
 	foreach ( $product->get_children() as $vid ) {
 		$v = wc_get_product( $vid );
@@ -307,7 +308,8 @@ function f11_ship_html( $framed = false, $landing = false ) {
 	$out .= '<dl class="f11-pk__l f11-pk__l--w">'
 		. ( ! empty( $eta['unframed'] ) ? $row( 'In the US', 'Usually <strong>' . esc_html( f11_eta_days_text( 'unframed' ) ) . '</strong>, printing included' ) : '' )
 		. $row( 'Elsewhere', 'Usually <strong>' . esc_html( f11_eta_weeks_text( 'intl' ) ) . '</strong>' )
-		. $row( 'Duties', 'Outside the US, your country may charge <strong>import duties or taxes</strong> on delivery' )
+		. $row( 'Taxes', 'EU, UK and Norway: <strong>VAT is included</strong> in the shipping price. Other countries may charge <strong>import duties or taxes</strong> on delivery' )
+		. $row( 'Currency', 'All prices are in <strong>US dollars</strong>' )
 		. $row( 'Your total', 'Your cart shows the <strong>exact shipping cost</strong> before you pay' )
 		. '</dl>';
 	if ( $framed ) {
@@ -358,6 +360,7 @@ function f11_returns_html( $landing = false ) {
 		. $row( 'Damaged', 'Arrived damaged or misprinted? Email us a photo and <strong>we print it again for free</strong>' )
 		. $row( 'Not happy', 'Tell us within 30 days of delivery. We <strong>reprint it once</strong> in another size or design, <strong>or refund</strong> the poster' )
 		. $row( 'Send back', 'You <strong>don’t need</strong> to send it back' )
+		. ( f11_hak_url() ? $row( 'EU and UK', 'You also have <strong>14 days to withdraw</strong> after delivery. See <a class="f11-link" href="' . esc_url( f11_page_link( 'returns-and-replacements' ) ) . '#withdraw">Returns and replacements</a>' ) : '' )
 		. ( $landing ? $row( 'Digital file', 'Digital files <strong>can’t be refunded</strong>' ) : '' )
 		. '</dl></div>';
 }
@@ -555,7 +558,7 @@ function f11_buybox( $product, $d ) {
 			<?php
 			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 			$ship_i = f11_ship_table( 'intl' );
-			echo f11_tb_row( 'truck', 'Printed poster: ships to most countries', sprintf( 'US shipping from %s. International from %s.', f11_money( min( $ship['unframed'] ) ), f11_money( min( $ship_i['unframed'] ) ) ), 'landing' );
+			echo f11_tb_row( 'truck', 'Printed poster: ships to most countries', sprintf( 'US shipping from %1$s, EU and UK from %3$s, other countries from %2$s. Prices in US dollars.', f11_money( min( $ship['unframed'] ) ), f11_money( min( $ship_i['unframed'] ) ), f11_money( min( f11_ship_table( 'eu' )['unframed'] ) ) ), 'landing' );
 			echo f11_tb_row( 'download', 'Digital file: instant download', 'Nothing is shipped. You print it yourself.', 'landing' );
 			echo f11_tb_row( 'download', 'Download right after payment', 'The link is on the confirmation page and in your email.', 'digital' );
 			echo f11_tb_row( 'mail', 'Trouble with a file?', 'Email us and we send the link again.', 'digital' );

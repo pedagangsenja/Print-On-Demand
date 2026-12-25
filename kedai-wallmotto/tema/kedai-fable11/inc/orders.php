@@ -11,12 +11,36 @@ function f11_page_link( $slug ) {
 	return $p ? get_permalink( $p ) : '#';
 }
 
-/** Tambah n hari bekerja (Isnin hingga Jumaat) pada satu cap masa. Sama dengan kiraan dalam product.js. */
+/**
+ * Cuti pos AS (USPS, 11 hari) tahun ini dan dua tahun berikutnya: array( 'Y-m-d' ). Cuti hari Ahad diganti Isnin. v0.11.51 (Audit Web 5 no. 7).
+ * Dikira, bukan senarai tetap, jadi tidak perlu dikemas kini setiap tahun. product.js membaca senarai yang sama (D.hol).
+ */
+function f11_holidays() {
+	static $out = null;
+	if ( null === $out ) {
+		$out = array();
+		$y0  = (int) gmdate( 'Y' );
+		for ( $y = $y0; $y <= $y0 + 2; $y++ ) {
+			foreach ( array( '01-01', '06-19', '07-04', '11-11', '12-25' ) as $d ) {
+				$t     = strtotime( "$y-$d 12:00:00 UTC" );
+				$out[] = gmdate( 'Y-m-d', 0 === (int) gmdate( 'w', $t ) ? $t + DAY_IN_SECONDS : $t );
+			}
+			foreach ( array( 'third monday of january', 'third monday of february', 'last monday of may', 'first monday of september', 'second monday of october', 'fourth thursday of november' ) as $d ) {
+				$out[] = gmdate( 'Y-m-d', strtotime( "$d $y 12:00:00 UTC" ) );
+			}
+		}
+		sort( $out );
+	}
+	return $out;
+}
+
+/** Tambah n hari bekerja (Isnin hingga Jumaat, tolak cuti pos AS) pada satu cap masa. Sama dengan kiraan dalam product.js. */
 function f11_add_bdays( $ts, $n ) {
+	$hol = f11_holidays();
 	while ( $n > 0 ) {
 		$ts += DAY_IN_SECONDS;
 		$dow = (int) gmdate( 'w', $ts );
-		if ( 0 !== $dow && 6 !== $dow ) {
+		if ( 0 !== $dow && 6 !== $dow && ! in_array( gmdate( 'Y-m-d', $ts ), $hol, true ) ) {
 			--$n;
 		}
 	}
@@ -166,12 +190,45 @@ function f11_order_tracking( $order ) {
 	if ( '' === $n ) {
 		return null;
 	}
-	return array(
+	$one = array(
 		'number'  => $n,
 		'url'     => (string) $order->get_meta( '_f11_tracking_url' ),
 		'carrier' => (string) $order->get_meta( '_f11_tracking_carrier' ),
 	);
+	// v0.11.51 (Audit Web 5 no. 4): pesanan dua kilang (24×36 + saiz lain) = lebih satu bungkusan; 'all' = semuanya.
+	$all = json_decode( (string) $order->get_meta( '_f11_tracking_all' ), true );
+	$all = is_array( $all ) ? array_values( array_filter( $all, static fn( $s ) => is_array( $s ) && ! empty( $s['number'] ) ) ) : array();
+	$all = array_map( static fn( $s ) => array( 'number' => (string) $s['number'], 'url' => (string) ( $s['url'] ?? '' ), 'carrier' => (string) ( $s['carrier'] ?? '' ) ), $all );
+	return $one + array( 'all' => $all ? $all : array( $one ) );
 }
+
+/** Baris "Shipped with ..." untuk halaman pesanan dan Track your order: satu baris bagi setiap bungkusan. */
+function f11_tracking_rows( $track ) {
+	$out = '';
+	$n   = count( $track['all'] );
+	foreach ( $track['all'] as $i => $s ) {
+		$num  = $s['url'] ? '<a class="f11-link" href="' . esc_url( $s['url'] ) . '">' . esc_html( $s['number'] ) . '</a>' : esc_html( $s['number'] );
+		$out .= '<div class="f11-tb__r">' . f11_icon( 'truck', 20 ) . '<div><div class="f11-tb__t">' . ( $n > 1 ? 'Parcel ' . ( $i + 1 ) . ' of ' . $n . ', shipped' : 'Shipped' ) . ( $s['carrier'] ? ' with ' . esc_html( $s['carrier'] ) : '' ) . '</div><div class="f11-tb__d">Tracking number ' . $num . '</div></div></div>';
+	}
+	return $out;
+}
+
+/** Pesanan AS yang mencampur 24×36 dengan saiz lain dicetak di dua tempat, jadi sampai dalam dua bungkusan (peta pembekal: f11_pfj_route). */
+function f11_order_two_parcels( $order ) {
+	if ( 'us' !== f11_ship_zone( $order->get_shipping_country() ) ) {
+		return false;
+	}
+	$pp = array();
+	foreach ( f11_order_parts( $order )['prints'] as $i ) {
+		$route = f11_pfj_route()['us']['by_size'];
+		$s     = (string) $i->get_meta( 'pa_size' );
+		if ( isset( $route[ $s ] ) ) {
+			$pp[ $route[ $s ] ] = 1;
+		}
+	}
+	return count( $pp ) > 1;
+}
+const F11_TWO_PARCELS = 'Your 24×36 poster is made at a different print shop, so it ships in its own tube and may arrive on a different day.';
 
 /** Baris ringkasan pesanan (item + jumlah), dikongsi oleh halaman "Order received". */
 function f11_order_summary_html( $order ) {

@@ -66,11 +66,13 @@ else :
 					<div class="f11-tb f11-tb--open">
 						<?php
 						if ( $f11_track ) {
-							$f11_tl = $f11_track['url'] ? '<a class="f11-link" href="' . esc_url( $f11_track['url'] ) . '">' . esc_html( $f11_track['number'] ) . '</a>' : esc_html( $f11_track['number'] );
-							echo '<div class="f11-tb__r">' . f11_icon( 'truck', 20 ) . '<div><div class="f11-tb__t">Shipped' . ( $f11_track['carrier'] ? ' with ' . esc_html( $f11_track['carrier'] ) : '' ) . '</div><div class="f11-tb__d">Tracking number ' . $f11_tl . '</div></div></div>';
+							echo f11_tracking_rows( $f11_track );
 						} else {
 							$f11_eta = f11_eta_text( $f11_date, f11_order_eta_kind( $order ) );
 							echo '<div class="f11-tb__r">' . f11_icon( 'truck', 20 ) . '<div><div class="f11-tb__t">' . ( $f11_eta ? 'Estimated arrival ' . esc_html( $f11_eta ) : 'Printed to order' ) . '</div><div class="f11-tb__d">' . esc_html( f11_print_origin( f11_ship_zone( $order->get_shipping_country() ) ) ) . ' We email your tracking number as soon as it ships.</div></div></div>';
+						}
+						if ( f11_order_two_parcels( $order ) && ( ! $f11_track || count( $f11_track['all'] ) < 2 ) ) {
+							echo '<div class="f11-tb__r">' . f11_icon( 'help', 20 ) . '<div><div class="f11-tb__t">Two parcels</div><div class="f11-tb__d">' . esc_html( F11_TWO_PARCELS ) . '</div></div></div>';
 						}
 						?>
 						<div class="f11-tb__r"><?php echo f11_icon( 'pencil', 20 ); ?><div><div class="f11-tb__t">Need to change something?</div><div class="f11-tb__d">Write to <?php echo esc_html( $f11_mail ); ?> within 12 hours of ordering and we will change or cancel it. After that it may already be printing.</div></div></div>
@@ -80,6 +82,10 @@ else :
 					<div class="f11-ty__addr"><div class="f11-ty__k">Shipping to</div><address><?php echo wp_kses_post( $order->get_formatted_shipping_address() ); ?></address></div>
 					<?php endif; ?>
 				</section>
+				<?php endif; ?>
+				<?php $f11_hak = f11_hak_url() ? f11_hak_text( $order ) : null; ?>
+				<?php if ( $f11_hak ) : ?>
+				<p class="f11-ty__note"><?php echo f11_icon( 'help', 20 ); ?><span><strong><?php echo esc_html( $f11_hak[0] ); ?>.</strong> <?php echo esc_html( $f11_hak[1] ); ?> <a class="f11-link" href="<?php echo esc_url( f11_hak_url() ); ?>">Withdraw from this order</a></span></p>
 				<?php endif; ?>
 			</div>
 

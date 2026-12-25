@@ -226,11 +226,13 @@ function f11_track_form() {
 		$out  .= '<h2 class="f11-track__h" id="f11-track-h">' . esc_html( $st[0] ) . '</h2><p class="f11-track__d">' . esc_html( $st[1] ) . '</p><div class="f11-tb f11-tb--open">';
 		if ( $parts['prints'] && $order->is_paid() ) {
 			if ( $track ) {
-				$tl   = $track['url'] ? '<a class="f11-link" href="' . esc_url( $track['url'] ) . '">' . esc_html( $track['number'] ) . '</a>' : esc_html( $track['number'] );
-				$out .= '<div class="f11-tb__r">' . f11_icon( 'truck', 20 ) . '<div><div class="f11-tb__t">Shipped' . ( $track['carrier'] ? ' with ' . esc_html( $track['carrier'] ) : '' ) . '</div><div class="f11-tb__d">Tracking number ' . $tl . '</div></div></div>';
+				$out .= f11_tracking_rows( $track );
 			} else {
 				$eta  = f11_eta_text( $date, f11_order_eta_kind( $order ) );
 				$out .= '<div class="f11-tb__r">' . f11_icon( 'truck', 20 ) . '<div><div class="f11-tb__t">' . ( $eta ? 'Estimated arrival ' . esc_html( $eta ) : 'Printed to order' ) . '</div><div class="f11-tb__d">We email your tracking number as soon as it ships.</div></div></div>';
+			}
+			if ( f11_order_two_parcels( $order ) && ( ! $track || count( $track['all'] ) < 2 ) ) {
+				$out .= '<div class="f11-tb__r">' . f11_icon( 'help', 20 ) . '<div><div class="f11-tb__t">Two parcels</div><div class="f11-tb__d">' . esc_html( F11_TWO_PARCELS ) . '</div></div></div>';
 			}
 		}
 		if ( $parts['digital'] && $order->is_paid() ) {
@@ -261,7 +263,7 @@ function f11_track_form() {
 add_action(
 	'template_redirect',
 	static function () {
-		if ( function_exists( 'is_account_page' ) && is_account_page() && ! is_user_logged_in() ) {
+		if ( function_exists( 'is_account_page' ) && is_account_page() && ! is_user_logged_in() && ! f11_is_hak_view() ) {
 			wp_safe_redirect( f11_page_link( 'track-order' ) );
 			exit;
 		}

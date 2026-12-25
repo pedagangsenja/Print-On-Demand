@@ -18,7 +18,8 @@ Peraturan:
 - Setiap fail dalam persediaan/img/ mesti ada dalam gambar-sumber.json dengan sha256 yang sama.
 - Mockup mesti ada rekod QC: auto, mata_1, mata_2 = LULUS (log di /mnt/project-files/qc/log-mockup/).
 - Setiap mockup mesti ada gambar rata (flat) design yang sama: tanpa bingkai, tanpa mockup, nisbah 2:3,
-  lebar sekurang-kurangnya 1800 px supaya tulisan kecil terbaca bila dizum (peraturan Azim 11 Dis 2026).
+  lebar tepat 1200 px: tulisan kecil masih terbaca bila dizum (peraturan Azim 11 Dis 2026), tetapi tidak cukup
+  untuk dicetak percuma (Audit Web 5, Azim "A ya" 25 Dis 2026; dahulu 2000 px).
 - Setiap produk ada 3 hingga 7 mockup (pemilik 19 Dis 2026: 3 dahulu = gambar utama dekat + dekat bilik lain + bilik
   pandangan jauh; 4 lagi hanya bila produk dapat jualan pertama atau masuk 10 teratas lawatan bulanan). Gambar utama mesti templat
   "Imej utama" (crop, ID templat berakhir -C). Tiada mockup berulang dalam satu produk (Azim 11 Dis 2026).
@@ -44,7 +45,7 @@ IMG = os.path.join(SINI, 'persediaan', 'img')
 DAFTAR = os.path.join(SINI, 'gambar-sumber.json')
 LOG = '/mnt/project-files/qc/log-mockup/'
 LAPIS = ('auto', 'mata_1', 'mata_2')
-RATA_LEBAR_MIN = 1800  # px; design rata mesti boleh dizum
+RATA_LEBAR = 1200  # px; cukup untuk zum, tidak cukup untuk cetak percuma
 JUMLAH_MOCKUP = 7      # paling banyak: 1 Imej utama + 6
 MIN_MOCKUP = 3         # keputusan pemilik 19 Dis 2026 10:07 AM: 3 dahulu (Imej utama dekat + dekat bilik lain + bilik pandangan jauh; 3 gambar untuk pin); 4 lagi bila produk ada trafik
 POLA_MOCKUP = re.compile(r'^(.+)-mockup(?:-([2-7]))?\.webp$')
@@ -259,8 +260,8 @@ def semak():
             if '/poster/' not in e['sumber']:
                 ralat.append('%s: sumber bukan fail poster rata (%s)' % (f, e['sumber']))
             w, h = saiz(os.path.join(IMG, f))
-            if w < RATA_LEBAR_MIN:
-                ralat.append('%s: lebar %d px < %d px (tidak cukup untuk zum)' % (f, w, RATA_LEBAR_MIN))
+            if w != RATA_LEBAR:
+                ralat.append('%s: lebar %d px, mesti %d px (zum jelas, tidak boleh cetak percuma)' % (f, w, RATA_LEBAR))
             if abs(w / h - 2 / 3) > 0.01:
                 ralat.append('%s: nisbah %.3f bukan 2:3' % (f, w / h))
         if langsung and (not os.path.exists(e['sumber']) or sha(e['sumber']) != e['sha256_sumber']):

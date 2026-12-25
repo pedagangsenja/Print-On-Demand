@@ -120,7 +120,8 @@ function f11_pf_apply( $order, $po ) {
 	}
 	$new = 0;
 	$order->update_meta_data( '_f11_printify_order', sanitize_text_field( (string) ( $po['id'] ?? '' ) ) );
-	if ( $ship && $order->get_meta( '_f11_tracking_number' ) !== $ship[0]['number'] ) {
+	$old = json_decode( (string) $order->get_meta( '_f11_tracking_all' ), true );
+	if ( $ship && wp_list_pluck( is_array( $old ) ? $old : array(), 'number' ) !== wp_list_pluck( $ship, 'number' ) ) { // v0.11.51: juga bila bungkusan kedua menyusul
 		$order->update_meta_data( '_f11_tracking_number', $ship[0]['number'] );
 		$order->update_meta_data( '_f11_tracking_url', $ship[0]['url'] );
 		$order->update_meta_data( '_f11_tracking_carrier', $ship[0]['carrier'] );

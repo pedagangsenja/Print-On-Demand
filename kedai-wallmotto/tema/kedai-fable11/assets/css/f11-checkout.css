@@ -257,3 +257,8 @@ body.f11-own .wc-block-components-button{transition:none!important}
 /* v0.11.22 (Audit GUI 1, G11): ringkasan checkout, nama item rapat dengan variasinya (dahulu nama diregang dan variasi jatuh ~40 px di bawah) */
 body.f11-own .wc-block-components-order-summary-item .wc-block-components-product-name{flex-grow:0;font-size:15px;font-weight:600}
 @media (max-width:359.98px){body.f11-own .wc-block-cart table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__quantity{gap:10px}}
+/* v0.11.51 (Audit Web 5): kotak setuju fail digital (EU, UK); ralat di bawah ayat, bukan di sebelah */
+body.f11-own .wc-block-components-validated-checkbox-control label{flex-wrap:wrap}
+body.f11-own .wc-block-components-validated-checkbox-control .wc-block-components-checkbox__label{flex:1 1 0;min-width:calc(100% - 34px)}
+body.f11-own .wc-block-components-validated-checkbox-control .wc-block-components-validation-error{flex:0 0 100%;margin:0;padding:0 0 0 32px}
+body.f11-own .wc-block-components-validated-checkbox-control .wc-block-components-validation-error>p{font-size:14px;line-height:1.4}

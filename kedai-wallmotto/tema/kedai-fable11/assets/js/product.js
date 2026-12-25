@@ -29,7 +29,7 @@
 		return { f: f, s: s, c: c, v: v || null };
 	}
 	/* v0.11.24: kira dari tarikh UTC, sama dengan f11_add_bdays() + gmdate() di pelayan, supaya produk, troli dan checkout papar tarikh yang sama (dahulu jam pelawat). */
-	function bdays(n) { var x = new Date(), t = new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate(), 12)); while (n > 0) { t.setUTCDate(t.getUTCDate() + 1); if (t.getUTCDay() !== 0 && t.getUTCDay() !== 6) { n--; } } return t; }
+	function bdays(n) { var x = new Date(), t = new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate(), 12)); while (n > 0) { t.setUTCDate(t.getUTCDate() + 1); if (t.getUTCDay() !== 0 && t.getUTCDay() !== 6 && (D.hol || []).indexOf(t.toISOString().slice(0, 10)) < 0) { n--; } } return t; }
 	function eta(f) {
 		if (!D.eta || !D.eta[f]) { return ''; }
 		var a = bdays(+D.eta[f][0]), b = bdays(+D.eta[f][1]);

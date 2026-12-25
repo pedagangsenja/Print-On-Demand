@@ -256,15 +256,20 @@ function f11_mail_order_body( $order, $kind, $sent_to_admin = false, $plain_text
 		) . '</div>';
 	} elseif ( 'shipped' === $kind ) {
 		$t = f11_order_tracking( $order );
-		echo f11_mail_p( 'Your order #' . esc_html( $no ) . ' has shipped.' );
+		echo f11_mail_p( 'Your order #' . esc_html( $no ) . ' has shipped.' . ( $t && count( $t['all'] ) > 1 ? ' It comes in ' . count( $t['all'] ) . ' parcels, and they may arrive on different days.' : '' ) );
 		if ( $t ) {
-			$num = $t['url'] ? f11_mail_link( $t['number'], $t['url'] ) : esc_html( $t['number'] );
-			echo f11_mail_rows( array( array( 'Shipped' . ( $t['carrier'] ? ' with ' . $t['carrier'] : '' ), 'Tracking number ' . $num . '<br>Tracking can take a day or two to show its first update.' ) ) );
-			if ( $t['url'] ) {
+			$rows = array();
+			$n    = count( $t['all'] );
+			foreach ( $t['all'] as $i => $s ) {
+				$num    = $s['url'] ? f11_mail_link( $s['number'], $s['url'] ) : esc_html( $s['number'] );
+				$rows[] = array( ( $n > 1 ? 'Parcel ' . ( $i + 1 ) . ' of ' . $n . ', shipped' : 'Shipped' ) . ( $s['carrier'] ? ' with ' . $s['carrier'] : '' ), 'Tracking number ' . $num . ( $i === $n - 1 ? '<br>Tracking can take a day or two to show its first update.' : '' ) );
+			}
+			echo f11_mail_rows( $rows );
+			if ( 1 === $n && $t['url'] ) {
 				echo '<div style="margin:18px 0 0;">' . f11_mail_button( 'Track your parcel', $t['url'] ) . '</div>';
 			}
 		} else {
-			echo f11_mail_rows( array( array( 'No tracking number for this parcel', 'If it has not arrived 30 days after today, reply to this email and we will look into it.' ) ) );
+			echo f11_mail_rows( array( array( 'No tracking number for this parcel', 'If it has not arrived ' . ( 'us' === f11_ship_zone( $order->get_shipping_country() ) ? '30 days' : '8 weeks' ) . ' after today, reply to this email and we will look into it.' ) ) );
 		}
 		echo f11_mail_address( $order );
 		echo '<div style="margin-top:22px;">' . f11_mail_rows( array( $repl ) ) . '</div>';
@@ -289,13 +294,19 @@ function f11_mail_order_body( $order, $kind, $sent_to_admin = false, $plain_text
 			echo f11_mail_h2( $one ? 'Your print' : 'Your prints' );
 			echo f11_mail_rows(
 				array(
-					array( $eta ? 'Estimated arrival ' . $eta : 'Printed to order', f11_print_origin( f11_ship_zone( $order->get_shipping_country() ) ) . ' We email your tracking number as soon as it ships.' ),
+					array( $eta ? 'Estimated arrival ' . $eta : 'Printed to order', f11_print_origin( f11_ship_zone( $order->get_shipping_country() ) ) . ' We email your tracking number as soon as it ships.' . ( f11_order_two_parcels( $order ) ? ' ' . F11_TWO_PARCELS : '' ) ),
 					array( 'Need to change something?', 'Reply to this email within 12 hours of ordering and we will change or cancel it. After that it may already be printing.' ),
 					$repl,
 				)
 			);
 			echo f11_mail_address( $order );
 		}
+	}
+
+	// v0.11.51: hak batal 14 hari (EU, UK, Norway) + pengesahan kotak fail digital, supaya pembeli menyimpannya dalam emel.
+	$hak = f11_hak_url() ? f11_hak_text( $order ) : null;
+	if ( $hak ) {
+		echo '<div style="margin-top:22px;">' . f11_mail_rows( array( array( $hak[0], esc_html( $hak[1] ) . ' ' . f11_mail_link( 'Withdraw from this order', f11_hak_url() ) ) ) ) . '</div>';
 	}
 
 	echo f11_mail_h2( 'Order summary' );
@@ -317,7 +328,7 @@ function f11_mail_order_pre( $order, $kind ) {
 	}
 	if ( 'shipped' === $kind ) {
 		$t = f11_order_tracking( $order );
-		return $t ? 'Tracking number ' . $t['number'] : 'Order #' . $order->get_order_number() . ' is on its way.';
+		return $t ? ( count( $t['all'] ) > 1 ? 'Tracking numbers ' . implode( ', ', wp_list_pluck( $t['all'], 'number' ) ) : 'Tracking number ' . $t['number'] ) : 'Order #' . $order->get_order_number() . ' is on its way.';
 	}
 	$eta = $parts['prints'] ? f11_eta_text( $order->get_date_created() ? $order->get_date_created()->getTimestamp() : time(), f11_order_eta_kind( $order ) ) : '';
 	return 'Order #' . $order->get_order_number() . ( $eta ? ': estimated arrival ' . $eta . '.' : ' is confirmed.' );

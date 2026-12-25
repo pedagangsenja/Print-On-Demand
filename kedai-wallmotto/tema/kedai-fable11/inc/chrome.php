@@ -145,7 +145,7 @@ function f11_footer() {
 			<?php endforeach; ?>
 		</div>
 		<div class="f11-con"><div class="f11-foot__bar">
-			<span>© <?php echo esc_html( gmdate( 'Y' ) . ' ' . $name ); ?>. Designed independently. Printed to order. <button type="button" class="f11-foot__ck" data-f11-cookie aria-haspopup="dialog">Cookie settings</button></span>
+			<span>© <?php echo esc_html( gmdate( 'Y' ) . ' ' . $name ); ?>. Designed independently. Printed to order. Prices in US dollars. <button type="button" class="f11-foot__ck" data-f11-cookie aria-haspopup="dialog">Cookie settings</button></span>
 			<?php echo f11_paybadges(); // phpcs:ignore ?>
 		</div></div>
 	</footer>

@@ -1,7 +1,7 @@
 // Semakan halaman sebelum pautan diberi: setiap halaman produk, telefon + desktop.
 // 1) Kesan gambar terpotong: mana-mana gambar yang kotaknya menyorok > HAD bahagian gambar = GAGAL.
 // 2) Simpan gambar skrin galeri + "In your space" untuk disemak dengan mata.
-// 3) Setiap produk WAJIB ada design rata (tanpa bingkai/mockup) yang boleh dizum: fail >= 1800 px lebar, zum berfungsi.
+// 3) Setiap produk WAJIB ada design rata (tanpa bingkai/mockup) yang boleh dizum: fail >= 1200 px lebar, zum berfungsi.
 // 4) Maklumat produk ikut format: bila Digital dipilih tiada item cetakan/pos kelihatan, dan sebaliknya.
 // 5) Galeri setiap produk: 3 hingga 7 mockup (gambar utama = Imej utama; keputusan pemilik 19 Dis: 3 dahulu, 4 lagi bila produk ada trafik) + design rata + carta saiz; semua slaid dimuat.
 // 6) Pratonton saiz hidup (14 Dis): di bawah pemilih saiz ada carta skala dengan 5 design (satu setiap saiz) yang dimuat,
@@ -76,9 +76,9 @@ const HAD = 0.40, AMARAN = 0.25; // bahagian gambar tersorok: > HAD gagal; antar
         if (z.tiada) gagal.push(`${mod} ${u}: TIADA design rata boleh zum`);
         else if (z.takBuka) gagal.push(`${mod} ${u}: zum tidak terbuka`);
         else {
-          if (z.nw < 1800) gagal.push(`${mod} ${u}: design rata hanya ${z.nw} px lebar (< 1800)`);
+          if (z.nw < 1200) gagal.push(`${mod} ${u}: design rata hanya ${z.nw} px lebar (< 1200)`);
           if (Math.abs(z.nw / z.nh - 2 / 3) > 0.01) gagal.push(`${mod} ${u}: design rata bukan 2:3`);
-          if (!z.in || z.zum < Math.min(1800, 2.5 * vp.width)) gagal.push(`${mod} ${u}: zum masuk gagal (${z.muat} -> ${z.zum} px)`);
+          if (!z.in || z.zum < Math.min(1200, 2.5 * vp.width)) gagal.push(`${mod} ${u}: zum masuk gagal (${z.muat} -> ${z.zum} px)`);
           await p.screenshot({ path: `${out}/${mod}-${nama}-zum.png` });
           await p.evaluate(() => document.querySelector('dialog.f11-zb .f11-zb__x').click());
         }

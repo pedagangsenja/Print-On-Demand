@@ -76,7 +76,7 @@ function f11_cart_more() {
 		$t         = f11_ship_table( $z );
 		$txt[ $z ] = array(
 			$print ? 'Add another print and it ships for ' . f11_money( $t['extra'] ) : 'Add a print to your order',
-			$print ? 'Shipping is charged once per order, not once per poster.' : 'The first print ships for ' . f11_money( min( $tu['unframed'] ) ) . ' in the US (' . f11_money( min( $tx['unframed'] ) ) . ' elsewhere), each extra print from ' . f11_money( $tu['extra'] ) . '.', // troli digital: tiada pilihan negara
+			$print ? 'Shipping is charged once per order, not once per poster.' : 'The first print ships for ' . f11_money( min( $tu['unframed'] ) ) . ' in the US (from ' . f11_money( min( $tx['unframed'] ) ) . ' elsewhere), each extra print from ' . f11_money( $tu['extra'] ) . '.', // troli digital: tiada pilihan negara
 		);
 	}
 	// Semua zon ditulis sebagai data-*: cart.js menukar ayat bila pembeli menukar negara pos tanpa muat semula.
@@ -91,7 +91,7 @@ function f11_cart_more() {
 		$v    = $d['unframed']['11x14'];
 		$out .= '<div class="f11-card"><a class="f11-card__a" href="' . esc_url( get_permalink( $p->get_id() ) ) . '"><span class="f11-card__frame f11-card__frame--flat">' . f11_card_media( $p, '(min-width: 1024px) 200px, 30vw' );
 		$out .= '</span><span class="f11-card__t">' . esc_html( $p->get_name() ) . '</span><span class="f11-card__s">11×14, ' . esc_html( f11_money( $v['price'] ) ) . '</span></a>';
-		$out .= '<button type="button" class="f11-btn f11-btn--ghost f11-btn--sm" data-f11-add="' . (int) $v['id'] . '" aria-label="Add: ' . esc_attr( $p->get_name() ) . ', unframed 11×14">Add</button></div>';
+		$out .= '<button type="button" class="f11-btn f11-btn--ghost f11-btn--sm" data-f11-add="' . (int) $v['id'] . '" aria-label="Add: ' . esc_attr( $p->get_name() ) . ', printed poster 11×14">Add</button></div>';
 	}
 	return $out . '</div></div></section>';
 }
@@ -187,8 +187,8 @@ function f11_cart_shipto() {
 	$out     = '<div class="f11-shipto" data-f11-as="ship"' . ( $digital ? ' hidden' : '' ) . '><label for="f11-shipto">Shipping to</label>';
 	// Blok Cart menapis atribut value/selected pada <option>, jadi senarai negara diisi oleh cart.js daripada window.f11ship.
 	$out    .= '<div class="f11-shipto__f"><select id="f11-shipto" data-f11-shipto autocomplete="country"><option>' . esc_html( isset( $all[ $cur ] ) ? $all[ $cur ] : $all['US'] ) . '</option></select></div>';
-	$n_i  = 'Delivery outside the US usually takes ' . f11_eta_weeks_text( 'intl' ) . '. Your country may charge import duties or taxes on delivery.';
-	$n_e  = 'Delivery outside the US usually takes ' . f11_eta_weeks_text( 'intl' ) . '. Shipping to the EU, the UK and Norway already includes VAT.';
+	$n_i  = 'Delivery outside the US usually takes ' . f11_eta_weeks_text( 'intl' ) . '. Your country may charge import duties or taxes on delivery. Prices are in US dollars.';
+	$n_e  = 'Delivery outside the US usually takes ' . f11_eta_weeks_text( 'intl' ) . '. Shipping to the EU, the UK and Norway already includes VAT. Prices are in US dollars.';
 	$out .= '<p class="f11-shipto__n" data-f11-shipto-note data-f11-z data-us="' . esc_attr( $n_i ) . '" data-intl="' . esc_attr( $n_i ) . '" data-eu="' . esc_attr( $n_e ) . '"' . ( 'US' === $cur ? ' hidden' : '' ) . '>' . esc_html( 'eu' === f11_rate_zone( $cur ) ? $n_e : $n_i ) . '</p>';
 	return $out . '</div>';
 }
