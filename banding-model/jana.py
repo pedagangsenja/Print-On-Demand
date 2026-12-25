@@ -100,8 +100,12 @@ def flux2(kerja):
 
 
 def resipi(k):
-    """Pilihan setiap gaya selepas ujian 25 Dis: berus kasar cukup 4 langkah; skrip dan ikal perlu 8 langkah + rujukan."""
-    return (4, False, kapsyen) if gaya(k) in ("berus-kering", "potong-tebal", "logo-marker", "marker-bersudut") else (8, True, arahan)
+    """Pilihan setiap gaya selepas ujian 25 Dis. Berus kasar cukup 4 langkah. Reben dan ikal 8 langkah TANPA rujukan: dengan rujukan, perkataan
+    gambar rujukan terikut masuk ("Tunshine", "Fratitude"). Gaya lain 8 langkah + rujukan."""
+    g = gaya(k)
+    if g in ("berus-kering", "potong-tebal", "logo-marker", "marker-bersudut"):
+        return 4, False, kapsyen
+    return 8, g not in ("papan-tanda", "ikal-padat"), arahan
 
 
 def flux3(kerja, langkah=16, rujuk=False, tulis=arahan, pilih=None):
