@@ -15,7 +15,7 @@
 	var GSM = {}; try { GSM = JSON.parse((q('[data-f11-paper]') || d.documentElement).getAttribute('data-f11-gsm') || '{}') || {}; } catch (e) { GSM = {}; }
 	var NOTES = {
 		/* v0.11.27: kotak "You get" (keputusan pemilik 22 Dis 2026). Setiap baris: [awalan, kata tebal, akhiran]; baris terakhir = apa yang TIDAK termasuk. {size} = saiz dipilih. */
-		digital: [['', 'Instant download', ' after payment'], ['Prints ', '26 sizes', ', from 4×5 to 24×36 in'], ['', 'Light and dark', ' version of every size'], ['', 'PDF guide', ' shows which file fits each frame size'], ['', 'Nothing is shipped.', ' No refunds on files.']],
+		digital: [['', 'Instant download', ' after payment'], ['Prints ', '26 sizes', ', from 4×5 to 24×36 in'], ['', '7 JPG files', ' in the color shown'], ['', 'PDF guide', ' shows which file fits each frame size'], ['', 'Nothing is shipped.', ' No refunds on files.']],
 		unframed: [['', '1 matte poster', ', {size} in'], ['', 'Museum-grade paper', ', no shine{gsm}'], ['', 'Ships rolled', ' in a protective tube'], ['Fits ', 'standard US frames', ''], ['', 'Frame not included.', '']],
 		framed: [['', '1 framed poster', ', {size} in'], ['', 'Ready to hang', ''], ['', 'Black or white', ' frame'], ['', 'Nothing else to buy.', '']]
 	};

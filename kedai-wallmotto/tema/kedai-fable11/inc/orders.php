@@ -73,12 +73,12 @@ function f11_eta_weeks_text( $kind = 'intl' ) {
 	return max( 1, (int) floor( $eta[ $kind ][0] / 5 ) ) . ' to ' . (int) ceil( $eta[ $kind ][1] / 5 ) . ' weeks';
 }
 
-/** Label variasi untuk pembeli: "Digital download, 26 sizes, 2 colors" atau "Unframed print, 11×14 in". */
+/** Label variasi untuk pembeli: "Digital download, 26 sizes" atau "Unframed print, 11×14 in". */
 function f11_item_variant( $item ) {
 	$f = (string) $item->get_meta( 'pa_format' );
 	$s = (string) $item->get_meta( 'pa_size' );
 	if ( 'digital-download' === $f ) {
-		return 'Digital file, 26 sizes, light and dark';
+		return 'Digital file, 26 sizes';
 	}
 	$ft = $f ? get_term_by( 'slug', $f, 'pa_format' ) : null;
 	$st = $s ? get_term_by( 'slug', $s, 'pa_size' ) : null;
@@ -139,7 +139,7 @@ function f11_order_downloads( $order ) {
 	return $out;
 }
 
-/** Kumpulkan "Light, 8×10 ..." + "Dark, 8×10 ..." menjadi satu baris: array( label => array( 'Light' => url, 'Dark' => url ) ). Kosong jika nama bukan corak itu. */
+/** Kumpulkan "Light, 8×10 ..." + "Dark, 8×10 ..." menjadi satu baris: array( label => array( 'Light' => url, 'Dark' => url ) ). Kosong jika nama bukan corak itu (fail satu warna sejak v0.11.52 dipapar sebagai senarai biasa). */
 function f11_download_pairs( $files ) {
 	$out = array();
 	foreach ( $files as $f ) {

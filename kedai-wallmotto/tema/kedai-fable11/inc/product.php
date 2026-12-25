@@ -332,8 +332,8 @@ function f11_digital_get_html() {
 		return '<div class="f11-pk__r"><dt>' . $k . '</dt><dd>' . $v . '</dd></div>';
 	};
 	$out = '<div class="f11-pk"><dl class="f11-pk__l f11-pk__l--w">'
-		. $row( 'Files', '<strong>' . ( 2 * count( $files ) ) . ' print-ready JPG files</strong> at 300 DPI' )
-		. $row( 'Versions', count( $files ) . ' shapes, each in a <strong>light and a dark</strong> version' )
+		. $row( 'Files', '<strong>' . count( $files ) . ' print-ready JPG files</strong> at 300 DPI' )
+		. $row( 'Color', 'The <strong>color shown</strong> on this page' )
 		. $row( 'Sizes', 'Prints <strong>' . $n . ' sizes</strong>, from 4×5 to 24×36 in' )
 		. $row( 'Guide', '<strong>Two-page PDF</strong> shows which file fits your frame' )
 		. $row( 'Not included', 'Nothing is shipped: <strong>no paper, print or frame</strong>' )
@@ -384,11 +384,11 @@ function f11_pk_rows( $rows, $before = '', $x = false ) {
 function f11_landing_lists() {
 	return array(
 		'get'   => f11_pk_rows( array(
-			array( 'Digital file', '<strong>14 print-ready JPG files</strong> that you print yourself, for 26 sizes in light and dark' ),
+			array( 'Digital file', '<strong>7 print-ready JPG files</strong> that you print yourself, for 26 sizes' ),
 			array( 'Printed poster', '<strong>One matte poster</strong>, printed to order and shipped rolled in a protective tube' ),
 		), 'Choose above.', true ),
 		'print' => f11_pk_rows( array(
-			array( 'Files', '<strong>14 print-ready JPG files</strong>, in light and dark' ),
+			array( 'Files', '<strong>7 print-ready JPG files</strong>, in the color shown' ),
 			array( 'Sizes', '<strong>26 sizes</strong>, from 4×5 to 24×36 in' ),
 			array( 'Guide', 'A <strong>printing guide</strong> shows which file fits your frame' ),
 			array( 'Where', 'Print <strong>at home</strong>, at a <strong>local print shop</strong> or with an <strong>online print service</strong>' ),
@@ -454,19 +454,6 @@ function f11_accordion_items( $d = array() ) {
 		),
 		$d
 	);
-}
-
-/** Dua warna dalam pek digital (keputusan pemilik 22 Dis 2026): gambar kecil versi cerah + gelap, hanya bila Digital dipilih. */
-function f11_two_colors( $product ) {
-	$out = '';
-	foreach ( array( 'light' => 'Light', 'dark' => 'Dark' ) as $k => $t ) {
-		$id = f11_attachment_by_file( $product->get_slug() . '-digital-' . $k );
-		if ( ! $id ) {
-			return '';
-		}
-		$out .= '<figure class="f11-two__f">' . wp_get_attachment_image( $id, 'full', false, array( 'loading' => 'lazy', 'alt' => $product->get_name() . ', ' . strtolower( $t ) . ' version' ) ) . '<figcaption>' . $t . '</figcaption></figure>';
-	}
-	return '<div class="f11-two" data-f11-show="digital" hidden>' . $out . '<p class="f11-two__p"><strong>Both versions included.</strong> Light uses less ink on a home printer. Dark looks best from a print shop.</p></div>';
 }
 
 /** Kotak beli: tajuk, harga, cip format, saiz, warna bingkai, butang, kotak jaminan. */
@@ -551,7 +538,6 @@ function f11_buybox( $product, $d ) {
 			<button type="submit" class="f11-btn f11-btn--buy f11-btn--full is-wait" data-f11-submit aria-describedby="f11-buy-msg"><span data-f11-submit-t>Choose a format</span></button>
 			<p class="f11-buy__msg" id="f11-buy-msg" role="status" aria-live="polite" data-f11-msg></p>
 		</div>
-		<?php echo f11_two_colors( $product ); // phpcs:ignore ?>
 		<a class="f11-btn f11-btn--ghost f11-btn--full f11-buy__pin" href="<?php echo esc_url( f11_pin_url( $product ) ); ?>" target="_blank" rel="noopener"><?php echo f11_icon( 'save', 18, '1.8' ); // phpcs:ignore ?>Save to Pinterest</a>
 
 		<div class="f11-tb">

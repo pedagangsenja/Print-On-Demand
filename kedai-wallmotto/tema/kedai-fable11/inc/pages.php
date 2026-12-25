@@ -92,7 +92,7 @@ function f11_sc_size_table() {
 	return $out . '</tbody></table>';
 }
 
-/** Tujuh bentuk dalam pek digital, setiap satu cerah + gelap (300 DPI, sRGB). 26 saiz: 6 + 4 + 4 + 4 + 2 + 1 + 5. */
+/** Tujuh bentuk dalam pek digital, satu warna = warna design asal (keputusan pemilik 25 Dis 2026; 300 DPI, sRGB). 26 saiz: 6 + 4 + 4 + 4 + 2 + 1 + 5. */
 function f11_digital_files() {
 	return apply_filters(
 		'f11_digital_files',
