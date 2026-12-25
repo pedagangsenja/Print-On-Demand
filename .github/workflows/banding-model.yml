@@ -1,5 +1,5 @@
 name: banding-model
-# Hantar ayat yang sama kepada beberapa model imej serentak: satu mesin percuma bagi setiap pasangan model + ayat.
+# Hantar ayat yang sama kepada beberapa model imej serentak: satu mesin CPU percuma bagi setiap pasangan model + ayat.
 # Bermula bila banding-model/kerja.json berubah.
 on:
   push:
@@ -18,14 +18,14 @@ jobs:
       - uses: actions/checkout@v4
         with: {sparse-checkout: banding-model, persist-credentials: false}
       - id: s
-        run: echo "kerja=$(jq -c . banding-model/kerja.json)" >> "$GITHUB_OUTPUT"
+        run: echo "kerja=$(python3 banding-model/sedia.py matriks)" >> "$GITHUB_OUTPUT"
   jana:
     needs: sedia
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 12
       matrix: ${{ fromJson(needs.sedia.outputs.kerja) }}
     defaults:
       run: {working-directory: banding-model}
@@ -34,17 +34,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: banding-model, persist-credentials: false}
+      - name: Semak CPU dan ambil kerja
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 sedia.py tuntut "$NAMA" ${{ matrix.slot }} | tee -a "$GITHUB_ENV"
       - uses: actions/setup-python@v5
+        if: env.OK == '1'
         with: {python-version: "3.12"}
       - name: Kosongkan cakera dan tambah memori tukar
+        if: env.OK == '1'
         run: |
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/hostedtoolcache/CodeQL /opt/ghc /usr/local/.ghcup /usr/share/swift
           sudo fallocate -l 8G /tukar && sudo chmod 600 /tukar && sudo mkswap /tukar && sudo swapon /tukar
           lscpu | sed -n 's/^Model name: */CPU /p'; free -g | head -2; df -h / | tail -1
-      - run: |
+      - if: env.OK == '1'
+        run: |
           pip install -q torch==2.16.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
           pip install -q transformers==5.27.1 accelerate==1.16.0 safetensors==0.8.0 "diffusers @ git+https://github.com/huggingface/diffusers@0fe91f0368fa636e43701120873fd4270a2e0915"
       - name: Jana
+        if: env.OK == '1'
         shell: bash
         run: |
           set -o pipefail
@@ -55,7 +63,7 @@ jobs:
             python jana.py ${{ matrix.model }} ${{ matrix.kod }} 2>&1 | tee -a "log_$NAMA.txt"
           fi
       - name: Hantar hasil
-        if: always()
+        if: always() && env.OK == '1'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python hantar.py "out/$NAMA.png" "log_$NAMA.txt"

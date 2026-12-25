@@ -1,1 +1,1 @@
-{"model": ["z-image", "flux2-klein", "moss-image", "qwen-image", "ming-image"], "kod": ["brave", "going"]}
+{"slot": 4, "kerja": [["z-image", "brave"], ["z-image", "going"], ["flux2-klein", "going"], ["moss-image", "going"], ["qwen-image", "brave"]]}
