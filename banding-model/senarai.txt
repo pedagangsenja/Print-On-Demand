@@ -1,0 +1,101 @@
+# kod | gaya | baris / baris / baris      (gaya: lihat GAYA dalam arahan.py)
+U001 | berus-kering | Start / before you / feel / Ready
+U002 | berus-kering | Make / your own / kind of / Luck
+U003 | berus-kering | Slow / steps still / climb / Mountains
+U004 | berus-kering | Trust / the work / you did in / Silence
+U005 | berus-kering | Rest / then go / again / Stronger
+U006 | berus-kering | Leave / room for / something / Better
+U007 | berus-kering | Show up / even when / nobody / Claps
+U008 | berus-kering | Fear / is only / the front / Door
+U009 | berus-kering | Choose / the harder / kinder / Road
+U010 | berus-kering | Grow / where the / light is / Honest
+U011 | berus-tebal | Less / talking / More / doing
+U012 | berus-tebal | Dream / louder / Work / quieter
+U013 | berus-tebal | Burn / the map / Follow / fire
+U014 | berus-tebal | Aim / higher / Breathe / deeper
+U015 | berus-tebal | Break / limits / Not / promises
+U016 | berus-tebal | Storms / pass / Roots / remain
+U017 | berus-tebal | Move / first / Doubt / later
+U018 | berus-tebal | Finish / what you / Once / started
+U019 | berus-tebal | Keep / the fire / Drop / the noise
+U020 | berus-tebal | Earn / today / Enjoy / tomorrow
+U021 | potong-tebal | NO / MORE / MAYBE
+U022 | potong-tebal | MAKE / SOME / NOISE
+U023 | potong-tebal | DO IT / FOR / YOU
+U024 | potong-tebal | HUSTLE / THEN / REST
+U025 | potong-tebal | OWN / YOUR / STORY
+U026 | potong-tebal | BE / THE / SPARK
+U027 | potong-tebal | PLAY / TO / LEARN
+U028 | potong-tebal | FEAR / LESS / LIVE
+U029 | potong-tebal | BOLD / MOVES / ONLY
+U030 | potong-tebal | SHOW / UP / LOUD
+U031 | logo-marker | Stay / Curious
+U032 | logo-marker | Good / Energy
+U033 | logo-marker | Pure / Magic
+U034 | logo-marker | Wild / Heart
+U035 | logo-marker | Onward / Always
+U036 | logo-marker | Dream / Bigger
+U037 | logo-marker | Never / Boring
+U038 | logo-marker | Make / Waves
+U039 | logo-marker | Big / Plans
+U040 | logo-marker | Stay / Restless
+U041 | papan-tanda | Joy / is / Enough
+U042 | papan-tanda | Home / is a / Feeling
+U043 | papan-tanda | Patience / is / Power
+U044 | papan-tanda | Progress / not / Perfection
+U045 | papan-tanda | Gratitude / over / Grumbling
+U046 | papan-tanda | Courage / over / Comfort
+U047 | papan-tanda | Laughter / is / Sunshine
+U048 | papan-tanda | Simple / is / Beautiful
+U049 | papan-tanda | Hope / is / Stubborn
+U050 | papan-tanda | Today / is a / Gift
+U051 | logo-berat | Heck / Yeah
+U052 | logo-berat | Real / Deal
+U053 | logo-berat | Thick / Skin
+U054 | logo-berat | Big / Love
+U055 | logo-berat | Old / Soul
+U056 | logo-berat | Slow / Sunday
+U057 | logo-berat | True / North
+U058 | logo-berat | Hot / Coffee
+U059 | logo-berat | Loud / Dreams
+U060 | logo-berat | Solid / Gold
+U061 | marker-bersudut | WORK / LIKE YOU / MEAN IT
+U062 | marker-bersudut | SWEAT / NOW SHINE / LATER
+U063 | marker-bersudut | BUILT / NOT / BOUGHT
+U064 | marker-bersudut | TOUGH / DAYS / PASS
+U065 | marker-bersudut | PUSH / PAST / PAIN
+U066 | marker-bersudut | EARN / YOUR / REST
+U067 | marker-bersudut | DREAMS / NEED / SWEAT
+U068 | marker-bersudut | RISE / GRIND / REPEAT
+U069 | marker-bersudut | FOCUS / BEATS / TALENT
+U070 | marker-bersudut | NO / SHORT / CUTS!
+U071 | skrip-bulat | Follow / Your / Courage
+U072 | skrip-bulat | Make / Today / Count
+U073 | skrip-bulat | Bloom / Right / Here
+U074 | skrip-bulat | Find / Quiet / Strength
+U075 | skrip-bulat | Love / Beyond / Reason
+U076 | skrip-bulat | Chase / Better / Mornings
+U077 | skrip-bulat | Hold / Onto / Wonder
+U078 | skrip-bulat | Dance / Through / Rain
+U079 | skrip-bulat | Speak / With / Kindness
+U080 | skrip-bulat | Always / Begin / Again
+U081 | satu-garis | You / Belong / right / Here
+U082 | satu-garis | Happy / Looks / good on / You
+U083 | satu-garis | Gather / Your / brave / Thoughts
+U084 | satu-garis | Small / Joys / every / Day
+U085 | satu-garis | Be / Gentle / with your / Heart
+U086 | satu-garis | Smile / More / worry / Less
+U087 | satu-garis | Home / Is where / love / Lives
+U088 | satu-garis | Let / Love / lead the / Way
+U089 | satu-garis | Sunny / Days / are / Coming
+U090 | satu-garis | Better / Things / are / Blooming
+U091 | ikal-padat | Good / things take / time and / Coffee
+U092 | ikal-padat | The / best views / come after / Hard / Climbs
+U093 | ikal-padat | Collect / moments / not / Things
+U094 | ikal-padat | Some / days you / just need / Music
+U095 | ikal-padat | What / you water / will / Grow
+U096 | ikal-padat | Stay / close to / what feels / like / Sunlight
+U097 | ikal-padat | Life / is short / eat the / Cake
+U098 | ikal-padat | Every / little / thing / Counts
+U099 | ikal-padat | Wander / often / wonder / Always
+U100 | ikal-padat | Turn / your / dreams / into / Plans

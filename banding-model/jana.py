@@ -18,11 +18,10 @@ from huggingface_hub import snapshot_download
 from safetensors import safe_open
 from safetensors.torch import load_file
 
-from arahan import arahan, saiz
+from arahan import arahan, benih, saiz
 from hantar import hantar
 from sensenova import sensenova
 
-BENIH = 42
 DT = torch.bfloat16
 REV = {
     "Tongyi-MAI/Z-Image-Turbo": "f332072aa78be7aecdf3ee76d5c247082da564a6",
@@ -46,13 +45,9 @@ def ambil(repo, *corak):
     return d
 
 
-def benih():
-    return torch.Generator("cpu").manual_seed(BENIH)
-
-
 def ukuran(kod):
     lebar, tinggi = saiz(kod)
-    return {"width": lebar, "height": tinggi, "generator": benih()}
+    return {"width": lebar, "height": tinggi, "generator": torch.Generator("cpu").manual_seed(benih(kod))}
 
 
 def pasang_lora(model, fail, awalan="", kuat=1.0, turun="lora_down", naik="lora_up"):

@@ -4,6 +4,7 @@ Kenapa laju: tiada VAE, satu token = 32x32 piksel (model lain 16x16) dan 4-8 lan
 Berat fp8 (19 GB) dipeta terus dari cakera; setiap lapisan dibuka ke bf16 oleh fp8.c (~7 ms) sebaik sebelum dikira.
 Kod model datang dari Space hugging-apps/sensenova-sensenova-u1-5-8b-mot, dikunci pada versi yang sudah dibaca.
 """
+import copy
 import ctypes
 import json
 import mmap
@@ -17,12 +18,14 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from arahan import arahan, saiz
+from arahan import arahan, benih, saiz
+from unduh import unduh
 
 DT = torch.bfloat16
 BERAT = ("sensenova/SenseNova-U1.6-8B-MoT-Native", "9b9c8ff526211695daa654342a566c945a1e7b10", "SenseNova-U1.6-FP8-E4M3FN-W8A8.safetensors")
 LORA = ("sensenova/SenseNova-U1.6-8B-MoT-LoRAs", "2b75cdcdc11f7dc5f78058c47c3725ccebe77936", "SenseNova-U1.6-8B-MoT-LoRA-{}step-v1.0.safetensors")
 KOD = ("hugging-apps/sensenova-sensenova-u1-5-8b-mot", "48d2688c667d403d18bd5fe265dfcd93188f7bf4")
+FOLDER = "model/sensenova"
 SINI = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -105,28 +108,28 @@ def muat(folder, fail, fail_lora):
     return m
 
 
-def sensenova(kerja, langkah, benih=42):
-    from huggingface_hub import hf_hub_download, snapshot_download
+def sensenova(kerja, langkah):
+    from huggingface_hub import snapshot_download
     from PIL import Image
     from transformers import AutoTokenizer
 
     from jana import catat
     warnings.filterwarnings("ignore")
     sys.path.insert(0, snapshot_download(KOD[0], repo_type="space", revision=KOD[1], local_dir="sensenova_kod", allow_patterns=["sensenova_u1/*"]))
-    d = snapshot_download(BERAT[0], revision=BERAT[1], local_dir="model/sensenova", allow_patterns=["*.json", "merges.txt", BERAT[2]])
-    lora = hf_hub_download(LORA[0], LORA[2].format(langkah), revision=LORA[1], local_dir="model/sensenova")
+    d = snapshot_download(BERAT[0], revision=BERAT[1], local_dir=FOLDER, allow_patterns=["*.json", "merges.txt"])
+    fail = [unduh(r, v, f.format(langkah), FOLDER) for r, v, f in (BERAT, LORA)]
     catat("dimuat turun")
-    m = muat(d, f"{d}/{BERAT[2]}", lora)
+    m = muat(d, *fail)
     tok = AutoTokenizer.from_pretrained(d)
     # semua arahan dibaca dahulu (cabang teks), supaya cabang imej sahaja yang tinggal dalam RAM semasa menjana
     asal, siap = m._t2i_prefix_forward, {}
     from sensenova_u1.models.neo_unify.modeling_neo_chat import SYSTEM_MESSAGE_FOR_GEN
-    for k in kerja:
+    for k in {arahan(k): k for k in kerja}.values():
         soalan = m._build_t2i_query(arahan(k), system_message=SYSTEM_MESSAGE_FOR_GEN, append_text="<think>\n\n</think>\n\n<img>")
         ids, indeks, topeng = m._build_t2i_text_inputs(tok, soalan)
         siap[tuple(ids[0].tolist())] = asal(ids, indeks, topeng)
-    m._t2i_prefix_forward = lambda ids, indeks, topeng: siap.pop(tuple(ids[0].tolist()))
+    m._t2i_prefix_forward = lambda ids, indeks, topeng: copy.deepcopy(siap[tuple(ids[0].tolist())])
     catat("arahan dibaca", len(siap))
     for k in kerja:
-        y = m.t2i_generate(tok, arahan(k), cfg_scale=1, timestep_shift=3.0, image_size=saiz(k), num_steps=langkah, seed=benih)
+        y = m.t2i_generate(tok, arahan(k), cfg_scale=1, timestep_shift=3.0, image_size=saiz(k), num_steps=langkah, seed=benih(k))
         yield k, Image.fromarray(((y[0].float() * 0.5 + 0.5).clamp(0, 1) * 255).round().byte().permute(1, 2, 0).numpy())

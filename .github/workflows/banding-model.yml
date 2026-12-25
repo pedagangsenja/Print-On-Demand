@@ -41,16 +41,21 @@ jobs:
       - uses: actions/setup-python@v5
         if: env.OK == '1'
         with: {python-version: "3.12"}
-      - name: Kosongkan cakera dan tambah memori tukar
+      - name: Sediakan mesin
         if: env.OK == '1'
         run: |
-          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/hostedtoolcache/CodeQL /opt/ghc /usr/local/.ghcup /usr/share/swift
-          sudo fallocate -l 8G /tukar && sudo chmod 600 /tukar && sudo mkswap /tukar && sudo swapon /tukar
           lscpu | sed -n 's/^Model name: */CPU /p'; free -g | head -2; df -h / | tail -1
-      - if: env.OK == '1'
-        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/hostedtoolcache/CodeQL /opt/ghc /usr/local/.ghcup /usr/share/swift &
+          case "$NAMA" in
+            sensenova-*) # model dimuat turun serentak dengan pip; tiada memori tukar atau diffusers diperlukan
+              python3 unduh.py sensenova/SenseNova-U1.6-8B-MoT-Native 9b9c8ff526211695daa654342a566c945a1e7b10 SenseNova-U1.6-FP8-E4M3FN-W8A8.safetensors model/sensenova & unduh=$! ;;
+            *)
+              sudo fallocate -l 8G /tukar && sudo chmod 600 /tukar && sudo mkswap /tukar && sudo swapon /tukar
+              pip install -q accelerate==1.16.0 "diffusers @ git+https://github.com/huggingface/diffusers@0fe91f0368fa636e43701120873fd4270a2e0915" --no-deps ;;
+          esac
           pip install -q torch==2.16.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q transformers==5.27.1 accelerate==1.16.0 safetensors==0.8.0 "diffusers @ git+https://github.com/huggingface/diffusers@0fe91f0368fa636e43701120873fd4270a2e0915"
+          pip install -q transformers==5.27.1 safetensors==0.8.0 psutil importlib_metadata requests
+          if [ -n "$unduh" ]; then wait "$unduh"; fi
       - name: Jana
         if: env.OK == '1'
         shell: bash
