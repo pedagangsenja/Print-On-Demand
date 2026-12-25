@@ -105,9 +105,9 @@ def resipi(k):
     g = gaya(k)
     if g in ("berus-kering", "potong-tebal", "marker-bersudut"):
         return 4, False, kapsyen
-    if g == "papan-tanda":  # kapsyen memberi huruf rata; arahan melukis garis halus di dalam huruf
+    if g in ("papan-tanda", "ikal-padat"):  # kapsyen memberi huruf rata; arahan melukis garis halus di dalam huruf
         return 8, False, kapsyen
-    return 8, g != "ikal-padat", arahan
+    return 8, True, arahan
 
 
 def flux3(kerja, langkah=16, rujuk=False, tulis=arahan, pilih=None):
