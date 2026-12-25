@@ -103,9 +103,11 @@ def resipi(k):
     """Pilihan setiap gaya selepas ujian 25 Dis. Berus kasar cukup 4 langkah. Reben dan ikal 8 langkah TANPA rujukan: dengan rujukan, perkataan
     gambar rujukan terikut masuk ("Tunshine", "Fratitude"). Gaya lain 8 langkah + rujukan."""
     g = gaya(k)
-    if g in ("berus-kering", "potong-tebal", "logo-marker", "marker-bersudut"):
+    if g in ("berus-kering", "potong-tebal", "marker-bersudut"):
         return 4, False, kapsyen
-    return 8, g not in ("papan-tanda", "ikal-padat"), arahan
+    if g == "papan-tanda":  # kapsyen memberi huruf rata; arahan melukis garis halus di dalam huruf
+        return 8, False, kapsyen
+    return 8, g != "ikal-padat", arahan
 
 
 def flux3(kerja, langkah=16, rujuk=False, tulis=arahan, pilih=None):
