@@ -1,7 +1,7 @@
-"""Jana satu poster dengan Ming-Image-0.2-Design (MIT), CPU sahaja (mesin 16 GB).
+"""Jana lettering dengan Ming-Image-0.2-Design (MIT), CPU sahaja (mesin 16 GB).
 
-guna: python ming.py teks <kod>   -> emb_ming.pt   (pengekod teks 34 GB, dimuat turun dan dikira lapisan demi lapisan)
-      python ming.py imej <kod>   -> out/ming-image_<kod>.png
+guna: python ming.py teks <kod,kod,...>   -> emb_ming.pt   (pengekod teks 34 GB, dimuat turun dan dikira lapisan demi lapisan)
+      python ming.py imej <kod,kod,...>   -> out/ming-image_<kod>.png
 Kod model datang dari Space komuniti hugging-apps/ming-image-0-2-design, dikunci pada versi yang sudah dibaca.
 """
 import gc
@@ -16,7 +16,8 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from safetensors import safe_open
 
 from arahan import arahan
-from jana import BENIH, DT, LEBAR, TINGGI, catat
+from hantar import hantar
+from jana import DT, catat, ukuran
 
 REPO, REV = "inclusionAI/Ming-Image-0.2-Design", "0d203f806e99f4979d26ea3d19f60a7bd4f2292b"
 KOD, KOD_REV = "hugging-apps/ming-image-0-2-design", "6b683646f5a7e1b5e33c3907cf2d69a9cd8ae0da"
@@ -40,7 +41,7 @@ class Penangkap(nn.Module):
         raise Tangkap
 
 
-def teks(kod):
+def teks(kerja):
     from transformers import AutoModelForCausalLM, PreTrainedTokenizerFast
     from ming_kod.ming.configuration_bailing_moe_v2 import BailingMoeV2Config
     from ming_kod.ming.modeling_bailing_moe_v2 import BailingMoeV2ForCausalLM, BailingMoeV2RotaryEmbedding3D
@@ -69,23 +70,25 @@ def teks(kod):
     with safe_open(M + "mlp/model.safetensors", framework="pt") as f:
         sd = {k: f.get_tensor(k) for k in f.keys()}
     n = 256
-    ids = tok(SYSTEM_PROMPT + EOS + USER_PREFIX + arahan(kod) + EOS + ASSISTANT_PREFIX + "<image>" + "<imagePatch>" * n + "</image>", return_tensors="pt")["input_ids"]
-    assert ids[0, -(n + 2):].tolist() == [cfg.image_start_token] + [cfg.image_patch_token] * n + [cfg.image_end_token]
-    emb = m.word_embeddings(ids).clone()
-    emb[0, -(n + 1):-1] = sd["query_tokens_dict.16x16"].to(DT)
-    lapisan, p = m.layers, Penangkap()
-    m.layers = nn.ModuleList([p])
-    try:
-        m(input_ids=ids, attention_mask=torch.ones_like(ids), inputs_embeds=emb, use_cache=False, image_mask=ids == cfg.image_patch_token, output_hidden_states=True)
-    except Tangkap:
-        pass
-    h, semua = p.h, [p.h]
+    lapisan, keadaan = m.layers, {}
+    for kod in kerja:
+        ids = tok(SYSTEM_PROMPT + EOS + USER_PREFIX + arahan(kod) + EOS + ASSISTANT_PREFIX + "<image>" + "<imagePatch>" * n + "</image>", return_tensors="pt")["input_ids"]
+        assert ids[0, -(n + 2):].tolist() == [cfg.image_start_token] + [cfg.image_patch_token] * n + [cfg.image_end_token]
+        emb = m.word_embeddings(ids).clone()
+        emb[0, -(n + 1):-1] = sd["query_tokens_dict.16x16"].to(DT)
+        p = Penangkap()
+        m.layers = nn.ModuleList([p])
+        try:
+            m(input_ids=ids, attention_mask=torch.ones_like(ids), inputs_embeds=emb, use_cache=False, image_mask=ids == cfg.image_patch_token, output_hidden_states=True)
+        except Tangkap:
+            pass
+        keadaan[kod] = (p.k, [p.h])
     for i, l in enumerate(lapisan):
         awal = f"model.model.layers.{i}."
         l.load_state_dict({k[len(awal):]: v for k, v in berat([k for k in peta if k.startswith(awal)]).items()}, assign=True, strict=True)
-        h = l(h, **p.k)[0]
-        assert torch.isfinite(h).all()
-        semua.append(h)
+        for k, semua in keadaan.values():
+            semua.append(l(semua[-1], **k)[0])
+            assert torch.isfinite(semua[-1]).all()
         l.to("meta")
         gc.collect()
         baki = {peta[k] for j in range(i + 1, len(lapisan)) for k in peta if k.startswith(f"model.model.layers.{j}.")}
@@ -93,7 +96,6 @@ def teks(kod):
             if os.path.exists(M + "mllm/" + s):
                 os.remove(M + "mllm/" + s)
         catat("lapisan", i)
-    semua[-1] = m.norm(semua[-1])
     con = AutoModelForCausalLM.from_pretrained(M + "connector", dtype=DT).eval()
     for l in con.model.layers:
         l.self_attn.is_causal = False
@@ -103,18 +105,23 @@ def teks(kod):
     masuk.load_state_dict({"weight": sd["proj_in.weight"], "bias": sd["proj_in.bias"]})
     keluar.load_state_dict({"weight": sd["proj_out.weight"], "bias": sd["proj_out.bias"]})
     terus.load_state_dict({"0.weight": sd["proj_directvlm.0.weight"], "1.weight": sd["proj_directvlm.1.weight"], "1.bias": sd["proj_directvlm.1.bias"]})
-    x = con.model(inputs_embeds=masuk(semua[-1][:, -(n + 1):-1]), attention_mask={"full_attention": torch.zeros((1, 1, n, n), dtype=DT)}, output_hidden_states=True).hidden_states[-1]
-    x = keluar(x)
-    if c2["connector_norm"]:
-        x = F.normalize(x, dim=-1)
-    if c2["text_encoder_norm"]:
-        x = x * 1000.0
-    d = terus(torch.cat([semua[j][:, :ids.shape[1] - (n + 2)] for j in c2["selected_hidden_states_layers"]], -1))
-    torch.save((x[0].clone(), d[0].clone()), "emb_ming.pt")
+    hasil = {}
+    for kod, (_, semua) in keadaan.items():
+        semua[-1] = m.norm(semua[-1])
+        x = con.model(inputs_embeds=masuk(semua[-1][:, -(n + 1):-1]), attention_mask={"full_attention": torch.zeros((1, 1, n, n), dtype=DT)}, output_hidden_states=True).hidden_states[-1]
+        x = keluar(x)
+        if c2["connector_norm"]:
+            x = F.normalize(x, dim=-1)
+        if c2["text_encoder_norm"]:
+            x = x * 1000.0
+        d = terus(torch.cat([semua[j][:, :-(n + 2)] for j in c2["selected_hidden_states_layers"]], -1))
+        hasil[kod] = (x[0].clone(), d[0].clone())
+    torch.save(hasil, "emb_ming.pt")
     catat("arahan dibaca")
 
 
-def imej(kod):
+def imej(kerja):
+    from PIL import Image
     from diffusers import FlowMatchEulerDiscreteScheduler
     from diffusers.models.autoencoders import AutoencoderKLQwenImage
     from ming_kod.ming import pipeline as pl
@@ -134,15 +141,17 @@ def imej(kod):
             s.transformer, s.vae, s.scheduler, s.device = tr.eval(), vae.eval(), jadual, "cpu"
 
         def encode_prompt(s, k):
-            return torch.load("emb_ming.pt")
+            return emb[k]
 
-    x = Paip()(kod, height=TINGGI, width=LEBAR, num_inference_steps=12, generator=torch.Generator("cpu").manual_seed(BENIH), callback=lambda i, n: catat("langkah", i, n))
-    im = pl.decode_to_pil(x)
-    asas = im.convert("RGBA")  # model ini boleh memberi latar lutsinar; rata atas hitam
-    from PIL import Image
-    hitam = Image.new("RGBA", asas.size, (0, 0, 0, 255))
-    Image.alpha_composite(hitam, asas).convert("RGB").save(f"out/ming-image_{kod}.png")
-    catat("SIAP ming-image", kod, im.size, im.mode)
+    emb = torch.load("emb_ming.pt")
+    for kod in kerja:
+        im = pl.decode_to_pil(Paip()(kod, num_inference_steps=12, callback=lambda i, n: catat("langkah", i, n), **ukuran(kod)))
+        asas = im.convert("RGBA")  # model ini boleh memberi latar lutsinar; rata atas hitam
+        fail = f"out/ming-image_{kod}.png"
+        Image.alpha_composite(Image.new("RGBA", asas.size, (0, 0, 0, 255)), asas).convert("RGB").save(fail)
+        catat("SIAP ming-image", kod, im.size, im.mode)
+        if "GITHUB_TOKEN" in os.environ:
+            hantar(fail)
 
 
 if __name__ == "__main__":
@@ -151,4 +160,4 @@ if __name__ == "__main__":
     if not os.path.exists("ming_kod/ming"):
         snapshot_download(KOD, repo_type="space", revision=KOD_REV, local_dir="ming_kod", allow_patterns=["ming/*.py"])
     with torch.no_grad():
-        {"teks": teks, "imej": imej}[sys.argv[1]](sys.argv[2])
+        {"teks": teks, "imej": imej}[sys.argv[1]](sys.argv[2].split(","))

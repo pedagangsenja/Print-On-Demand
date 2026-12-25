@@ -1,1 +1,15 @@
-{"slot": 7, "kerja": [["ming-image", "going"]]}
+{"slot": 6, "kerja": [
+  ["qwen-image", "R8,R1,R6"],
+  ["qwen-image", "R2,R9,R4"],
+  ["qwen-image", "R3,R10"],
+  ["qwen-image", "R5,R7"],
+  ["qwen-2langkah", "R8,R2,R9,R1,R5"],
+  ["qwen-2langkah", "R3,R4,R6,R7,R10"],
+  ["moss-image", "R8,R1,R2,R9,R5"],
+  ["moss-image", "R3,R4,R6,R7,R10"],
+  ["z-image", "R8,R1,R2,R9,R5"],
+  ["z-image", "R3,R4,R6,R7,R10"],
+  ["ming-image", "R8,R1,R2,R9,R5"],
+  ["ming-image", "R3,R4,R6,R7,R10"],
+  ["flux2-klein", "R1,R2,R3,R4,R5,R6,R7,R8,R9,R10"]
+]}

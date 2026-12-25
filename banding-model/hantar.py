@@ -8,7 +8,7 @@ import os
 import sys
 import urllib.request
 
-API = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/"
+API = f"https://api.github.com/repos/{os.environ.get('GITHUB_REPOSITORY')}/"
 
 
 def api(laluan, data=None):
@@ -17,10 +17,13 @@ def api(laluan, data=None):
         return json.load(x)
 
 
+def hantar(f):
+    sha = api("git/blobs", {"content": base64.b64encode(open(f, "rb").read()).decode(), "encoding": "base64"})["sha"]
+    api("statuses/" + os.environ["GITHUB_SHA"], {"state": "success", "context": os.path.basename(f), "description": sha})
+    print(f, sha, flush=True)
+
+
 if __name__ == "__main__":
     for f in sys.argv[1:]:
-        if not os.path.exists(f):
-            continue
-        sha = api("git/blobs", {"content": base64.b64encode(open(f, "rb").read()).decode(), "encoding": "base64"})["sha"]
-        api("statuses/" + os.environ["GITHUB_SHA"], {"state": "success", "context": os.path.basename(f), "description": sha})
-        print(f, sha)
+        if os.path.exists(f):
+            hantar(f)

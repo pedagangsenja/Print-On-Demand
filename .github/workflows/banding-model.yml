@@ -1,5 +1,5 @@
 name: banding-model
-# Hantar ayat yang sama kepada beberapa model imej serentak: satu mesin CPU percuma bagi setiap pasangan model + ayat.
+# Hantar ayat yang sama kepada beberapa model imej serentak: satu mesin CPU percuma bagi setiap baris kerja (model + beberapa ayat).
 # Bermula bila banding-model/kerja.json berubah.
 on:
   push:
@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: 20
       matrix: ${{ fromJson(needs.sedia.outputs.kerja) }}
     defaults:
       run: {working-directory: banding-model}
@@ -54,6 +54,8 @@ jobs:
       - name: Jana
         if: env.OK == '1'
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
           lscpu | sed -n 's/^Model name: */CPU /p' > "log_$NAMA.txt"
@@ -66,4 +68,4 @@ jobs:
         if: always() && env.OK == '1'
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python hantar.py "out/$NAMA.png" "log_$NAMA.txt"
+        run: python hantar.py "log_$NAMA.txt"
