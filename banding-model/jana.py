@@ -20,6 +20,7 @@ from safetensors import safe_open
 from safetensors.torch import load_file
 
 from arahan import arahan, benih, gaya, saiz
+from flux import kapsyen, panjang, pendek, sunting
 from hantar import hantar
 from sensenova import sensenova
 from unduh import unduh
@@ -94,7 +95,7 @@ def flux2(kerja):
         yield k, p(prompt_embeds=emb[k], num_inference_steps=4, guidance_scale=1.0, **ukuran(k)).images[0]
 
 
-def flux3(kerja, langkah=16, rujuk=False):
+def flux3(kerja, langkah=16, rujuk=False, tulis=arahan):
     """rujuk: gambar rujukan gaya = design kita sendiri dalam rujukan/<gaya>.png (bukan karya pereka lain)."""
     from diffusers import ModularPipeline
     from PIL import Image
@@ -113,7 +114,7 @@ def flux3(kerja, langkah=16, rujuk=False):
     te.load_components(dtype={"default": DT})
     emb = {}
     for k in kerja:
-        st = te(prompt=(DERMA if rujuk else "") + arahan(k))
+        st = te(prompt=(DERMA if rujuk and tulis is arahan else "") + tulis(k))
         emb[k] = {o.name: st.get(o.name) for o in teks.intermediate_outputs if st.get(o.name) is not None}
     del te
     gc.collect()
@@ -247,6 +248,10 @@ def qwen(kerja, langkah=4):
 
 MODEL = {"z-image": zimage, "flux2-klein": flux2,
          **{f"flux3-{n}": partial(flux3, langkah=n) for n in (4, 8, 16)}, **{f"flux3r-{n}": partial(flux3, langkah=n, rujuk=True) for n in (4, 8, 16)},
+         **{f"flux3k-{n}": partial(flux3, langkah=n, tulis=kapsyen) for n in (4, 8, 16)},
+         **{f"flux3kr-{n}": partial(flux3, langkah=n, rujuk=True, tulis=sunting) for n in (4, 8, 16)},
+         **{f"flux3pendek-{n}": partial(flux3, langkah=n, tulis=pendek) for n in (4, 8, 16)},
+         **{f"flux3panjang-{n}": partial(flux3, langkah=n, tulis=panjang) for n in (4, 8, 16)},
          "moss-image": moss, "qwen-image": qwen, "qwen-2langkah": partial(qwen, langkah=2),
          "sensenova-4": partial(sensenova, langkah=4), "sensenova-8": partial(sensenova, langkah=8)}
 
