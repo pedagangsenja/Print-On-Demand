@@ -54,14 +54,18 @@ def benih(kod):
     return int((kod.split("@") + ["42"])[1])
 
 
+def gaya(kod):
+    return AYAT[kod.split("@")[0]][0]
+
+
 def saiz(kod):
-    return GAYA[AYAT[kod.split("@")[0]][0]][1]
+    return GAYA[gaya(kod)][1]
 
 
 def arahan(kod):
     kod = kod.split("@")[0]
-    gaya, baris = AYAT[kod]
-    warna, _, huraian = GAYA[gaya]
+    nama, baris = AYAT[kod]
+    warna, _, huraian = GAYA[nama]
     ayat = ", ".join(f'"{b}"' for b in baris)
     besar = " and ".join(f'"{b}"' for b in BESAR.get(kod, [baris[0], baris[-1]]))
     return f"{AWAL.format(warna=warna)}The text is {BILANGAN[len(baris)]} stacked lines reading exactly {ayat}. {huraian.replace('{besar}', besar)}{AKHIR}"

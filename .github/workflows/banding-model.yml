@@ -50,6 +50,11 @@ jobs:
             sensenova-*) # model dimuat turun serentak dengan pip; tiada memori tukar atau diffusers diperlukan
               python3 unduh.py sensenova/SenseNova-U1.6-8B-MoT-Native 9b9c8ff526211695daa654342a566c945a1e7b10 SenseNova-U1.6-FP8-E4M3FN-W8A8.safetensors model/sensenova & unduh=$! ;;
             *)
+              if [[ "$NAMA" = flux3* ]]; then
+                r="unsloth/flux-3-image-klein 67662613c10c92a1364cb3da8c6f7447977c7ce9"; d=model/flux-3-image-klein
+                (for f in text_encoder/model transformer/diffusion_pytorch_model; do for i in 1 2; do
+                  python3 unduh.py $r $f-0000$i-of-00002.safetensors $d; done; done) & unduh=$!
+              fi
               sudo fallocate -l 8G /tukar && sudo chmod 600 /tukar && sudo mkswap /tukar && sudo swapon /tukar
               pip install -q accelerate==1.16.0 "diffusers @ git+https://github.com/huggingface/diffusers@0fe91f0368fa636e43701120873fd4270a2e0915" --no-deps ;;
           esac

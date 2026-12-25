@@ -1,7 +1,8 @@
 """Jana lettering dengan satu model, CPU sahaja (mesin 16 GB). Model dimuat sekali, kemudian semua ayat dijana berturut-turut.
 
 guna: python jana.py <model> <kod,kod,...>    -> out/<model>_<kod>.png (terus dihantar jika dalam GitHub Actions)
-Semua model di sini berlesen Apache 2.0 atau MIT (boleh guna untuk komersial). Lesen disemak 25 Dis 2026.
+Semua model di sini berlesen Apache 2.0 atau MIT, kecuali FLUX 3 Image Klein: FLUX Kommunity License, output boleh dijual
+selagi hasil setahun < US$5 juta dan setiap output disemak dahulu. Lesen disemak 25 Dis 2026.
 Versi model dikunci (REV) supaya hasil boleh diulang.
 """
 import gc
@@ -18,9 +19,10 @@ from huggingface_hub import snapshot_download
 from safetensors import safe_open
 from safetensors.torch import load_file
 
-from arahan import arahan, benih, saiz
+from arahan import arahan, benih, gaya, saiz
 from hantar import hantar
 from sensenova import sensenova
+from unduh import unduh
 
 DT = torch.bfloat16
 REV = {
@@ -28,10 +30,14 @@ REV = {
     "Qwen/Qwen-Image-2512": "25468b98e3276ca6700de15c6628e51b7de54a26",
     "lightx2v/Qwen-Image-2512-Lightning": "4609161e308ce82018a42c2a0c9b107e865bb751",
     "black-forest-labs/FLUX.2-klein-4B": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+    "unsloth/flux-3-image-klein": "67662613c10c92a1364cb3da8c6f7447977c7ce9",  # salinan bait demi bait daripada black-forest-labs
     "OpenMOSS-Team/MOSS-Image-SFT": "f972bd4b4b9e3852133cc5da954d87bc32cd8fb9",
     "Wuli-art/Qwen-Image-2512-Turbo-LoRA-2-Steps": "85afdc701a730b8866d9aa7c7a2eb5bf019b8c00",
     "lodestones/MOSS-Image-SFT-8-steps-dmd": "f95df83b5e90ae91ea412434b3f9b7f1c8c6314f",
 }
+DERMA = ("Create new artwork, using the first image only as the lettering-style donor: take its stroke construction, slant and line stacking, "
+         "but none of its words. ")
+FLUX3 = [f"{b}-0000{i}-of-00002.safetensors" for b in ("text_encoder/model", "transformer/diffusion_pytorch_model") for i in (1, 2)]
 MULA = time.time()
 
 
@@ -86,6 +92,39 @@ def flux2(kerja):
     p = Flux2KleinPipeline.from_pretrained(d, text_encoder=None, tokenizer=None, torch_dtype=DT)
     for k in kerja:
         yield k, p(prompt_embeds=emb[k], num_inference_steps=4, guidance_scale=1.0, **ukuran(k)).images[0]
+
+
+def flux3(kerja, langkah=16, rujuk=False):
+    """rujuk: gambar rujukan gaya = design kita sendiri dalam rujukan/<gaya>.png (bukan karya pereka lain)."""
+    from diffusers import ModularPipeline
+    from PIL import Image
+    r = "unsloth/flux-3-image-klein"
+    d = ambil(r, "*.json", "*.txt", "vae/*")
+    for f in FLUX3:
+        unduh(r, REV[r], f, d)
+    with open(d + "/modular_model_index.json", encoding="utf-8") as f:
+        indeks = f.read()
+    with open(d + "/modular_model_index.json", "w", encoding="utf-8") as f:
+        f.write(indeks.replace("black-forest-labs/flux-3-image-klein", os.path.abspath(d)))
+    blok = ModularPipeline.from_pretrained(d).blocks
+    blok.sub_blocks.pop("prompt_upsampler")
+    teks = blok.sub_blocks.pop("text_encoder")
+    te = teks.init_pipeline(d)
+    te.load_components(dtype={"default": DT})
+    emb = {}
+    for k in kerja:
+        st = te(prompt=(DERMA if rujuk else "") + arahan(k))
+        emb[k] = {o.name: st.get(o.name) for o in teks.intermediate_outputs if st.get(o.name) is not None}
+    del te
+    gc.collect()
+    catat("arahan dibaca", len(kerja))
+    p = blok.init_pipeline(d)
+    p.load_components(dtype={"vae": torch.float32, "default": DT})
+    for k in kerja:
+        kw = ukuran(k)
+        if rujuk:
+            kw["image"] = Image.open(f"rujukan/{gaya(k)}.png").convert("RGB")
+        yield k, p(**emb[k], num_inference_steps=langkah, output="images", **kw)[0]
 
 
 def moss(kerja):
@@ -206,7 +245,9 @@ def qwen(kerja, langkah=4):
         yield k, p.image_processor.postprocess(p.vae.decode(z * sisihan + purata, return_dict=False)[0][:, :, 0])[0]
 
 
-MODEL = {"z-image": zimage, "flux2-klein": flux2, "moss-image": moss, "qwen-image": qwen, "qwen-2langkah": partial(qwen, langkah=2),
+MODEL = {"z-image": zimage, "flux2-klein": flux2,
+         **{f"flux3-{n}": partial(flux3, langkah=n) for n in (4, 8, 16)}, **{f"flux3r-{n}": partial(flux3, langkah=n, rujuk=True) for n in (4, 8, 16)},
+         "moss-image": moss, "qwen-image": qwen, "qwen-2langkah": partial(qwen, langkah=2),
          "sensenova-4": partial(sensenova, langkah=4), "sensenova-8": partial(sensenova, langkah=8)}
 
 if __name__ == "__main__":
