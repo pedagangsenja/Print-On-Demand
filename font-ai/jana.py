@@ -1,0 +1,290 @@
+"""Jana lettering dengan satu model, CPU sahaja (mesin 16 GB). Model dimuat sekali, kemudian semua ayat dijana berturut-turut.
+
+guna: python jana.py <model> <kod,kod,...>    -> out/<model>_<kod>.png (terus dihantar jika dalam GitHub Actions)
+Semua model di sini berlesen Apache 2.0 atau MIT, kecuali FLUX 3 Image Klein: FLUX Kommunity License, output boleh dijual
+selagi hasil setahun < US$5 juta dan setiap output disemak dahulu. Lesen disemak 25 Dis 2026.
+Versi model dikunci (REV) supaya hasil boleh diulang.
+"""
+import gc
+import os
+import shutil
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
+
+import torch
+import torch.nn.functional as F
+from huggingface_hub import snapshot_download
+from safetensors import safe_open
+from safetensors.torch import load_file
+
+from arahan import COMEL, arahan, benih, gaya, saiz
+from flux import kapsyen, panjang, pendek, sunting
+from hantar import hantar
+from sensenova import sensenova
+from unduh import unduh
+
+DT = torch.bfloat16
+REV = {
+    "Tongyi-MAI/Z-Image-Turbo": "f332072aa78be7aecdf3ee76d5c247082da564a6",
+    "Qwen/Qwen-Image-2512": "25468b98e3276ca6700de15c6628e51b7de54a26",
+    "lightx2v/Qwen-Image-2512-Lightning": "4609161e308ce82018a42c2a0c9b107e865bb751",
+    "black-forest-labs/FLUX.2-klein-4B": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+    "unsloth/flux-3-image-klein": "67662613c10c92a1364cb3da8c6f7447977c7ce9",  # salinan bait demi bait daripada black-forest-labs
+    "OpenMOSS-Team/MOSS-Image-SFT": "f972bd4b4b9e3852133cc5da954d87bc32cd8fb9",
+    "Wuli-art/Qwen-Image-2512-Turbo-LoRA-2-Steps": "85afdc701a730b8866d9aa7c7a2eb5bf019b8c00",
+    "lodestones/MOSS-Image-SFT-8-steps-dmd": "f95df83b5e90ae91ea412434b3f9b7f1c8c6314f",
+}
+DERMA = ("Create new artwork, using the first image only as the lettering-style donor: take its stroke construction, slant and line stacking, "
+         "but none of its words. ")
+DERMA_PECAH = ("The first image is a contact sheet of brush-stroke samples by one lettering artist. Use it only to learn the pen, stroke weight, slant, "
+               "stroke ends and curls. Do not reproduce its grid, its panels, its letters or its words. ")
+RUJUK = int(os.environ.get("RUJUK", 576))  # sisi panjang gambar rujukan; lebih kecil = lebih laju
+LANGKAH = (4, 6, 8, 16)
+FLUX3 = [f"{b}-0000{i}-of-00002.safetensors" for b in ("text_encoder/model", "transformer/diffusion_pytorch_model") for i in (1, 2)]
+MULA = time.time()
+
+
+def catat(*a):
+    print(round(time.time() - MULA), "s |", *a, flush=True)
+
+
+def ambil(repo, *corak):
+    d = snapshot_download(repo, revision=REV[repo], local_dir="model/" + repo.split("/")[1], allow_patterns=list(corak))
+    catat("dimuat turun", repo, corak)
+    return d
+
+
+def ukuran(kod):
+    lebar, tinggi = saiz(kod)
+    return {"width": lebar, "height": tinggi, "generator": torch.Generator("cpu").manual_seed(benih(kod))}
+
+
+def pasang_lora(model, fail, awalan="", kuat=1.0, turun="lora_down", naik="lora_up"):
+    """LoRA tidak dicantum ke dalam pemberat: perubahan kecil hilang jika dibundarkan ke bf16 / fp8."""
+    s = load_file(fail)
+    nama = [k[len(awalan):-len(f".{turun}.weight")] for k in s if k.endswith(f".{turun}.weight")]
+    for n in nama:
+        d, u = s[f"{awalan}{n}.{turun}.weight"], s[f"{awalan}{n}.{naik}.weight"]
+        skala = float(s.get(f"{awalan}{n}.alpha", d.shape[0])) / d.shape[0] * kuat
+        model.get_submodule(n).register_forward_hook(lambda m, x, y, d=d.to(DT), u=u.to(DT), skala=skala: y + F.linear(F.linear(x[0], d), u) * skala)
+    catat("LoRA", len(nama), "lapisan, kekuatan", kuat)
+
+
+def zimage(kerja):
+    from diffusers import ZImagePipeline
+    d = ambil("Tongyi-MAI/Z-Image-Turbo", "*.json", "scheduler/*", "tokenizer/*", "text_encoder/*", "transformer/*", "vae/*")
+    p = ZImagePipeline.from_pretrained(d, transformer=None, vae=None, torch_dtype=DT)
+    emb = {k: p.encode_prompt(arahan(k), device="cpu", do_classifier_free_guidance=False)[0] for k in kerja}
+    del p
+    gc.collect()
+    catat("arahan dibaca")
+    p = ZImagePipeline.from_pretrained(d, text_encoder=None, tokenizer=None, torch_dtype=DT)
+    p.vae.to(torch.float32)
+    for k in kerja:
+        yield k, p(prompt_embeds=emb[k], num_inference_steps=9, guidance_scale=0.0, **ukuran(k)).images[0]
+
+
+def flux2(kerja):
+    from diffusers import Flux2KleinPipeline
+    d = ambil("black-forest-labs/FLUX.2-klein-4B", "*.json", "scheduler/*", "tokenizer/*", "text_encoder/*", "transformer/*", "vae/*")
+    p = Flux2KleinPipeline.from_pretrained(d, transformer=None, vae=None, torch_dtype=DT)
+    emb = {k: p.encode_prompt(arahan(k), device="cpu")[0] for k in kerja}
+    del p
+    gc.collect()
+    catat("arahan dibaca")
+    p = Flux2KleinPipeline.from_pretrained(d, text_encoder=None, tokenizer=None, torch_dtype=DT)
+    for k in kerja:
+        yield k, p(prompt_embeds=emb[k], num_inference_steps=4, guidance_scale=1.0, **ukuran(k)).images[0]
+
+
+def resipi(k):
+    """Pilihan setiap gaya selepas ujian 25 Dis. Berus kasar cukup 4 langkah. Reben, ikal dan logo berat 8 langkah TANPA rujukan: dengan rujukan, perkataan
+    gambar rujukan terikut masuk ("Tunshine", "Fratitude"). Gaya lain 8 langkah + rujukan."""
+    g = gaya(k)
+    if g == "spesimen":  # abjad font: 8 langkah, arahan penuh, tanpa rujukan
+        return 8, False, arahan
+    if g in ("berus-kering", "potong-tebal", "marker-bersudut"):
+        return 4, False, kapsyen
+    if g in COMEL or g in ("papan-tanda", "ikal-padat", "logo-berat"):  # kapsyen memberi huruf rata; arahan melukis garis halus di dalam huruf
+        return 8, False, kapsyen
+    return 8, True, arahan
+
+
+def flux3(kerja, langkah=16, rujuk=False, tulis=arahan, pilih=None):
+    """rujuk: gambar rujukan gaya = design kita sendiri dalam rujukan/<gaya>.png (bukan karya pereka lain); "pecah" = rujukan dipotong 6 petak dan
+    disusun rawak, supaya model belajar bentuk strok tetapi tidak menyalin perkataannya. pilih(k) menentukan ketiga-tiganya bagi setiap ayat."""
+    pilih = pilih or (lambda k: (langkah, rujuk, tulis))
+    from diffusers import ModularPipeline
+    from PIL import Image
+    r = "unsloth/flux-3-image-klein"
+    d = ambil(r, "*.json", "*.txt", "vae/*")
+    for f in FLUX3:
+        unduh(r, REV[r], f, d)
+    with open(d + "/modular_model_index.json", encoding="utf-8") as f:
+        indeks = f.read()
+    with open(d + "/modular_model_index.json", "w", encoding="utf-8") as f:
+        f.write(indeks.replace("black-forest-labs/flux-3-image-klein", os.path.abspath(d)))
+    blok = ModularPipeline.from_pretrained(d).blocks
+    blok.sub_blocks.pop("prompt_upsampler")
+    teks = blok.sub_blocks.pop("text_encoder")
+    te = teks.init_pipeline(d)
+    te.load_components(dtype={"default": DT})
+    emb = {}
+    for k in kerja:
+        _, rujuk, tulis = pilih(k)
+        awal = "" if not rujuk or tulis is not arahan else DERMA_PECAH if rujuk == "pecah" else DERMA
+        st = te(prompt=awal + tulis(k))
+        emb[k] = {o.name: st.get(o.name) for o in teks.intermediate_outputs if st.get(o.name) is not None}
+    del te
+    gc.collect()
+    catat("arahan dibaca", len(kerja))
+    p = blok.init_pipeline(d)
+    p.load_components(dtype={"vae": torch.float32, "default": DT})
+    for k in kerja:
+        kw, (langkah, rujuk, _) = ukuran(k), pilih(k)
+        if rujuk:
+            kw["image"] = Image.open(f"rujukan/{'pecah/' if rujuk == 'pecah' else ''}{gaya(k)}.png").convert("RGB")
+            kw["image"].thumbnail((RUJUK, RUJUK))
+        yield k, p(**emb[k], num_inference_steps=langkah, output="images", **kw)[0]
+
+
+def moss(kerja):
+    from transformers import AutoModel, AutoTokenizer
+    a = "OpenMOSS-Team/MOSS-Image-SFT"
+    d = ambil(a, "*.json", "*.py", "scheduler/*", "tokenizer/*", "text_encoder/*", "vae/*")
+    sys.path.insert(0, d)
+    from pipeline_moss_image import MOSSImagePipeline, MOSSImageScheduler, MOSSImageTransformer
+    from diffusers import AutoencoderKLFlux2
+    tok = AutoTokenizer.from_pretrained(d + "/tokenizer")
+    te = AutoModel.from_pretrained(d + "/text_encoder", dtype=DT, device_map="auto", max_memory={"cpu": "9GiB"}, offload_folder="sementara").eval()
+    emb = {}
+    for k in kerja:
+        f = tok.apply_chat_template([{"role": "user", "content": arahan(k)}], tokenize=False, add_generation_prompt=True, enable_thinking=True)
+        emb[k] = te(**tok(f, return_tensors="pt"), use_cache=False, return_dict=True).last_hidden_state.to("cpu").clone()
+    del te
+    gc.collect()
+    shutil.rmtree(d + "/text_encoder")
+    catat("arahan dibaca")
+    ambil(a, "transformer/*")
+    tr = MOSSImageTransformer.from_pretrained(d + "/transformer", torch_dtype=DT).eval()
+    pasang_lora(tr, ambil("lodestones/MOSS-Image-SFT-8-steps-dmd", "lora_latest.safetensors") + "/lora_latest.safetensors", "diffusion_model.", 0.7)
+    p = MOSSImagePipeline(transformer=tr, scheduler=MOSSImageScheduler.from_pretrained(d + "/scheduler"), text_encoder=None, tokenizer=None,
+                          vae=AutoencoderKLFlux2.from_pretrained(d + "/vae", torch_dtype=torch.float32))
+    for k in kerja:
+        yield k, p(prompt_embeds=emb[k], num_inference_steps=8, guidance_scale=1.0, **ukuran(k)).images[0]
+
+
+class AlirBlok:
+    """Pemberat fp8 20 GB tidak muat dalam RAM: blok seterusnya dibaca di belakang tabir semasa blok semasa dikira."""
+
+    def __init__(self, model, fail, simpan=18):
+        self.f = safe_open(fail, framework="pt")
+        self.kunci = {}
+        for k in self.f.keys():
+            t = k.split(".")
+            self.kunci.setdefault(int(t[1]) if t[0] == "transformer_blocks" else -1, []).append(k)
+        self.ram = {i: self.baca(i) for i in range(simpan)}
+        self.n = len(model.transformer_blocks)
+        self.pekerja, self.janji = ThreadPoolExecutor(1), {}
+        model.load_state_dict(self.buka(-1), assign=True, strict=False)
+        for i, b in enumerate(model.transformer_blocks):
+            b.register_forward_pre_hook(lambda m, x, i=i: m.load_state_dict(self.buka(i), assign=True, strict=True) and None)
+            b.register_forward_hook(lambda m, x, y: m.to("meta") and None)
+
+    def baca(self, i):
+        return {k: self.f.get_tensor(k).clone() for k in self.kunci[i]}
+
+    def buka(self, i):
+        j = self.janji.pop(i, None)
+        w = self.ram.get(i) or (j.result() if j else self.baca(i))
+        if i >= 0:
+            depan = (i + 1) % self.n
+            if depan not in self.ram and depan not in self.janji:
+                self.janji[depan] = self.pekerja.submit(self.baca, depan)
+        potong = len(f"transformer_blocks.{i}.") if i >= 0 else 0
+        o = {}
+        for k, v in w.items():
+            if k.endswith(".weight_scale"):
+                continue
+            if v.dtype == torch.float8_e4m3fn:
+                v = v.to(torch.float32).mul_(w[k + "_scale"].to(torch.float32))
+            o[k[potong:]] = v.to(DT)
+        return o
+
+
+def qwen(kerja, langkah=4):
+    import math
+
+    from diffusers import FlowMatchEulerDiscreteScheduler, QwenImagePipeline, QwenImageTransformer2DModel
+    from diffusers.models.transformers.transformer_qwenimage import QwenEmbedRope
+    from transformers import Qwen2_5_VLForConditionalGeneration
+    a = "Qwen/Qwen-Image-2512"
+    d = ambil(a, "*.json", "scheduler/*", "tokenizer/*", "text_encoder/*", "vae/*", "transformer/config.json")
+    te = Qwen2_5_VLForConditionalGeneration.from_pretrained(d + "/text_encoder", dtype=DT, device_map="auto", max_memory={"cpu": "9GiB"}, offload_folder="sementara").eval()
+    p = QwenImagePipeline.from_pretrained(d, transformer=None, vae=None, text_encoder=te, torch_dtype=DT)
+    emb = {}
+    for k in kerja:
+        e, topeng = p.encode_prompt(arahan(k), device="cpu")
+        emb[k] = {"prompt_embeds": e.to("cpu", DT).clone(), "prompt_embeds_mask": topeng}
+    del p, te
+    gc.collect()
+    shutil.rmtree(d + "/text_encoder")
+    catat("arahan dibaca")
+    n = "lightx2v/Qwen-Image-2512-Lightning"
+    berat, lora = "qwen_image_2512_fp8_e4m3fn_scaled.safetensors", "Qwen-Image-2512-Lightning-4steps-V1.0-bf16.safetensors"
+    laju = ambil(n, berat, *([lora] if langkah == 4 else []))
+    with torch.device("meta"):
+        tr = QwenImageTransformer2DModel.from_config(QwenImageTransformer2DModel.load_config(d + "/transformer")).to(DT)
+    tr.pos_embed = QwenEmbedRope(theta=10000, axes_dim=list(tr.config.axes_dims_rope), scale_rope=True)
+    alir = AlirBlok(tr, f"{laju}/{berat}")
+    if langkah == 4:
+        pasang_lora(tr, f"{laju}/{lora}")
+    else:
+        w, lora = "Wuli-art/Qwen-Image-2512-Turbo-LoRA-2-Steps", "Wuli-Qwen-Image-2512-Turbo-LoRA-2steps-V1.0-bf16.safetensors"
+        pasang_lora(tr, f"{ambil(w, lora)}/{lora}", "diffusion_model.", turun="lora_A", naik="lora_B")
+    # jadual asal pembuat LoRA: Lightning 4 langkah = anjakan tetap 3; Wuli 2 langkah = anjakan 2.5 berakhir pada 0.7155
+    anjakan, hujung = (math.log(3), None) if langkah == 4 else (math.log(2.5), 0.7155)
+    jadual = FlowMatchEulerDiscreteScheduler.from_config({
+        "base_image_seq_len": 256, "base_shift": anjakan, "invert_sigmas": False, "max_image_seq_len": 8192, "max_shift": anjakan,
+        "num_train_timesteps": 1000, "shift": 1.0, "shift_terminal": hujung, "stochastic_sampling": False, "time_shift_type": "exponential",
+        "use_beta_sigmas": False, "use_dynamic_shifting": True, "use_exponential_sigmas": False, "use_karras_sigmas": False})
+    p = QwenImagePipeline.from_pretrained(d, transformer=tr, text_encoder=None, tokenizer=None, scheduler=jadual, torch_dtype=DT)
+    p.vae.to(torch.float32)
+    p.vae.enable_tiling()
+
+    lat = {}
+    for k in kerja:
+        lat[k] = p(**emb[k], num_inference_steps=langkah, true_cfg_scale=1.0, output_type="latent", **ukuran(k)).images
+        catat("kiraan siap", k)
+    alir.ram.clear()  # beri ruang kepada VAE
+    alir.janji.clear()
+    c = p.vae.config
+    purata, sisihan = (torch.tensor(x).view(1, c.z_dim, 1, 1, 1) for x in (c.latents_mean, c.latents_std))
+    for k in kerja:
+        lebar, tinggi = saiz(k)
+        z = p._unpack_latents(lat[k], tinggi, lebar, p.vae_scale_factor).to(torch.float32)
+        yield k, p.image_processor.postprocess(p.vae.decode(z * sisihan + purata, return_dict=False)[0][:, :, 0])[0]
+
+
+MODEL = {"z-image": zimage, "flux2-klein": flux2, "flux3": partial(flux3, pilih=resipi),
+         **{f"flux3-{n}": partial(flux3, langkah=n) for n in LANGKAH}, **{f"flux3r-{n}": partial(flux3, langkah=n, rujuk=True) for n in LANGKAH},
+         **{f"flux3p-{n}": partial(flux3, langkah=n, rujuk="pecah") for n in LANGKAH},
+         **{f"flux3k-{n}": partial(flux3, langkah=n, tulis=kapsyen) for n in LANGKAH},
+         **{f"flux3kr-{n}": partial(flux3, langkah=n, rujuk=True, tulis=sunting) for n in LANGKAH},
+         **{f"flux3pendek-{n}": partial(flux3, langkah=n, tulis=pendek) for n in LANGKAH},
+         **{f"flux3panjang-{n}": partial(flux3, langkah=n, tulis=panjang) for n in LANGKAH},
+         "moss-image": moss, "qwen-image": qwen, "qwen-2langkah": partial(qwen, langkah=2),
+         "sensenova-4": partial(sensenova, langkah=4), "sensenova-8": partial(sensenova, langkah=8)}
+
+if __name__ == "__main__":
+    torch.set_num_threads(os.cpu_count())
+    os.makedirs("out", exist_ok=True)
+    with torch.inference_mode():
+        for kod, im in MODEL[sys.argv[1]](sys.argv[2].split(",")):
+            fail = f"out/{sys.argv[1]}_{kod}.png"
+            im.convert("RGB").save(fail)
+            catat("SIAP", sys.argv[1], kod, im.size)
+            if "GITHUB_TOKEN" in os.environ:
+                hantar(fail)

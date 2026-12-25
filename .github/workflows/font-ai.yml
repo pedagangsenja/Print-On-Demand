@@ -1,0 +1,81 @@
+name: font-ai
+# Font AI (26 Dis 2026): setiap model melukis abjad yang sama (teks sahaja) di CPU percuma; hasil = blob git, sha dalam status commit.
+# Bermula bila font-ai/kerja.json berubah.
+on:
+  push:
+    branches: [claude/project-thread-vu5v07]
+    paths: [font-ai/kerja.json]
+permissions:
+  contents: write # simpan gambar sebagai blob git, tanpa commit
+  statuses: write # senarai hasil
+jobs:
+  sedia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      kerja: ${{ steps.s.outputs.kerja }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: font-ai, persist-credentials: false}
+      - id: s
+        run: echo "kerja=$(python3 font-ai/sedia.py matriks)" >> "$GITHUB_OUTPUT"
+  jana:
+    needs: sedia
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.sedia.outputs.kerja) }}
+    defaults:
+      run: {working-directory: font-ai}
+    env:
+      NAMA: ${{ matrix.model }}_${{ matrix.kod }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: font-ai, persist-credentials: false}
+      - name: Semak CPU dan ambil kerja
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 sedia.py tuntut "$NAMA" ${{ matrix.slot }} | tee -a "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        if: env.OK == '1'
+        with: {python-version: "3.12"}
+      - name: Sediakan mesin
+        if: env.OK == '1'
+        run: |
+          lscpu | sed -n 's/^Model name: */CPU /p'; free -g | head -2; df -h / | tail -1
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/hostedtoolcache/CodeQL /opt/ghc /usr/local/.ghcup /usr/share/swift &
+          case "$NAMA" in
+            sensenova-*) # model dimuat turun serentak dengan pip; tiada memori tukar atau diffusers diperlukan
+              python3 unduh.py sensenova/SenseNova-U1.6-8B-MoT-Native 9b9c8ff526211695daa654342a566c945a1e7b10 SenseNova-U1.6-FP8-E4M3FN-W8A8.safetensors model/sensenova & unduh=$! ;;
+            *)
+              if [[ "$NAMA" = flux3* ]]; then
+                r="unsloth/flux-3-image-klein 67662613c10c92a1364cb3da8c6f7447977c7ce9"; d=model/flux-3-image-klein
+                (for f in text_encoder/model transformer/diffusion_pytorch_model; do for i in 1 2; do
+                  python3 unduh.py $r $f-0000$i-of-00002.safetensors $d; done; done) & unduh=$!
+              fi
+              sudo fallocate -l 8G /tukar && sudo chmod 600 /tukar && sudo mkswap /tukar && sudo swapon /tukar
+              pip install -q accelerate==1.16.0 "diffusers @ git+https://github.com/huggingface/diffusers@0fe91f0368fa636e43701120873fd4270a2e0915" --no-deps ;;
+          esac
+          pip install -q torch==2.16.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers==5.27.1 safetensors==0.8.0 psutil importlib_metadata requests
+          if [ -n "$unduh" ]; then wait "$unduh"; fi
+      - name: Jana
+        if: env.OK == '1'
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          lscpu | sed -n 's/^Model name: */CPU /p' > "log_$NAMA.txt"
+          if [ "${{ matrix.model }}" = ming-image ]; then
+            (python ming.py teks ${{ matrix.kod }} && python ming.py imej ${{ matrix.kod }}) 2>&1 | tee -a "log_$NAMA.txt"
+          else
+            python jana.py ${{ matrix.model }} ${{ matrix.kod }} 2>&1 | tee -a "log_$NAMA.txt"
+          fi
+      - name: Hantar hasil
+        if: always() && env.OK == '1'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python hantar.py "log_$NAMA.txt"
