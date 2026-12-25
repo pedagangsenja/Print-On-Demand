@@ -75,12 +75,14 @@ AYAT = {
     "W60": ("berus-kering", ["In this house we laugh", "too loud and eat dessert", "before dinner on Sundays", "we say sorry first and", "mean it every single time", "we dance in the kitchen", "forgive the broken plates", "hug longer than needed and", "leave the porch light on", "so everyone who wanders far", "from this small front door", "can always find the way", "back home"]),
 }
 BESAR = {"R1": ["Dare", "Hard"]}
-# ayat banding model 25 Dis 2026: arahan, saiz dan benih dikekalkan sama tepat supaya model baharu boleh diletak sebelah gambar lama
+# ayat banding model 25 Dis 2026: arahan, saiz dan benih dikekalkan sama tepat supaya model baharu boleh diletak sebelah gambar lama.
+# "bilik" (26 Dis) = foto bilik dengan bingkai kosong, untuk menilai model pada kerja selain lettering
 AWAL_BANDING = "Create a hand-lettered quote poster in portrait 2:3 format. Flat pure white lettering on a solid black background, no texture. "
 AKHIR_BANDING = " Crisp vector edges, no additional words, symbols, borders or signature, wide empty margins around the lettering."
 BANDING = {
     "brave": (["Take", "Brave", "Steps"], "Style: professional brush-script hand lettering by a lettering artist, not a font. Slightly right-leaning letters, thick downstrokes and thinner upstrokes with rounded brush ends, tall narrow lowercase, small loops, a long sweeping entry stroke on each capital, the crossbar of the letter t drawn as one long tapering swash, one tapered horizontal stroke under the last line, the three lines tightly interlocked with even black gaps so the block reads as one compact shape."),
     "going": (["Keep", "going", "You are", "close"], "Style: professional brush-pen hand lettering by a lettering artist, not a font. Heavy tall condensed slanted letters with thick downstrokes and needle-thin hairlines, lines stacked so tightly that the strokes interlock, long thick brush swashes with split dry-bristle tips growing out of the capitals and crossbars, extra hairline loops that echo the letter outlines, and small round ink splatter dots around the edges."),
+    "bilik": "Professional interior photograph in portrait 2:3 format. A calm Scandinavian living room corner in soft morning light from a window on the left. One large empty picture frame with a thin black border and a blank white sheet inside hangs centered on a plain warm white wall, perfectly straight and seen exactly from the front. Below it stands a low light oak sideboard with a ceramic vase holding dried pampas grass, two stacked books and a small round table lamp. A woven rug and the edge of a beige linen sofa are at the bottom right. Realistic shadows, natural colors, sharp focus, 35mm lens, no people, no text.",
 }
 SENARAI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "senarai.txt")
 if os.path.exists(SENARAI):
@@ -115,6 +117,8 @@ def saiz(kod):
 
 def arahan(kod):
     kod = kod.split("@")[0]
+    if kod == "bilik":
+        return BANDING[kod]
     if kod in BANDING:
         baris, huraian = BANDING[kod]
         return f"{AWAL_BANDING}The text is {BILANGAN[len(baris)]} stacked lines reading exactly " + ", ".join(f'"{b}"' for b in baris) + f". {huraian}{AKHIR_BANDING}"

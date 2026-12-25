@@ -22,6 +22,7 @@ from safetensors.torch import load_file
 from arahan import COMEL, TEGAK, arahan, benih, gaya, saiz
 from flux import POSTER, berwarna, cetakan, kapsyen, lukis_semula, panjang, pendek, pratonton, sunting
 from hantar import hantar
+from hidream import hidream
 from sensenova import sensenova
 from unduh import unduh
 
@@ -38,6 +39,8 @@ REV = {
     "akhaliq/MOSS-Image-SFT-4-steps": "2ded95c37a029360245926fe72e475e30039bbfb",
     "lodestones/Kromoss": "6aa0ae3503a073dc1b23d506a188972cc3cb8972",
     "ChenDY/NitroFusion2": "31614c6fc9ef01ebb74d5ca99b830b277d876b02",
+    "byliutao/Longcat-Image-Turbo": "9e24b978544d2c7f7223ab3bfda718dc8db69c80",
+    "ATH-MaaS/Ovis-Image-7B": "41be1c5821a92c970d63d7eb595a2fd3fe32b22e",
 }
 DERMA = ("Create new artwork, using the first image only as the lettering-style donor: take its stroke construction, slant and line stacking, "
          "but none of its words. ")
@@ -209,6 +212,51 @@ def moss(kerja, langkah=8, lora=("lodestones/MOSS-Image-SFT-8-steps-dmd", "lora_
         yield k, p(prompt_embeds=emb[k], num_inference_steps=langkah, guidance_scale=1.0, **ukuran(k)).images[0]
 
 
+def longcat(kerja, langkah=4):
+    """LongCat-Image disuling kepada 4 langkah (CDM). Teks dalam "..." dieja huruf demi huruf oleh pipeline; penulisan semula arahan dimatikan
+    supaya setiap model menerima arahan yang sama."""
+    from diffusers import LongCatImagePipeline
+    from transformers import Qwen2_5_VLForConditionalGeneration
+    r = "byliutao/Longcat-Image-Turbo"
+    d = ambil(r, "*.json", "scheduler/*", "tokenizer/*", "text_processor/*", "text_encoder/*", "vae/*")
+    te = Qwen2_5_VLForConditionalGeneration.from_pretrained(d + "/text_encoder", dtype=DT, device_map="auto", max_memory={"cpu": "9GiB"}, offload_folder="sementara").eval()
+    p = LongCatImagePipeline.from_pretrained(d, transformer=None, vae=None, text_encoder=te, torch_dtype=DT)
+    emb = {}
+    for k in kerja:
+        e, kedudukan = p.encode_prompt(arahan(k))
+        emb[arahan(k)] = (e.to("cpu", DT).clone(), kedudukan.to("cpu"))
+    del p, te
+    gc.collect()
+    shutil.rmtree(d + "/text_encoder")
+    catat("arahan dibaca")
+    ambil(r, "transformer/*")
+    p = LongCatImagePipeline.from_pretrained(d, text_encoder=None, tokenizer=None, text_processor=None, torch_dtype=DT)
+    p.vae.to(torch.float32)
+    p.encode_prompt = lambda prompt, **kw: emb[prompt]
+    for k in kerja:
+        yield k, p(arahan(k), num_inference_steps=langkah, guidance_scale=1.0, enable_prompt_rewrite=False, **ukuran(k)).images[0]
+
+
+def ovis(kerja):
+    from diffusers import OvisImagePipeline
+    r = "ATH-MaaS/Ovis-Image-7B"
+    d = ambil(r, "model_index.json", "scheduler/*", "tokenizer/*", "text_encoder/*", "vae/*")
+    p = OvisImagePipeline.from_pretrained(d, transformer=None, vae=None, torch_dtype=DT)
+    emb = {}
+    for k in kerja:
+        e, tolak, _, _ = p.encode_prompt(arahan(k), "", device="cpu")
+        emb[k] = {"prompt_embeds": e.to(DT), "negative_prompt_embeds": tolak.to(DT)}
+    del p
+    gc.collect()
+    shutil.rmtree(d + "/text_encoder")
+    catat("arahan dibaca")
+    ambil(r, "transformer/*")
+    p = OvisImagePipeline.from_pretrained(d, text_encoder=None, tokenizer=None, torch_dtype=DT)
+    p.vae.to(torch.float32)
+    for k in kerja:
+        yield k, p(**emb[k], negative_prompt=None, num_inference_steps=50, guidance_scale=5.0, **ukuran(k)).images[0]
+
+
 class AlirBlok:
     """Pemberat fp8 20 GB tidak muat dalam RAM: blok seterusnya dibaca di belakang tabir semasa blok semasa dikira."""
 
@@ -312,7 +360,7 @@ MODEL = {"z-image": zimage, "flux2-klein": flux2, "flux3": partial(flux3, pilih=
          **{f"flux3semula-{n}": partial(flux3, langkah=n, rujuk="font", tulis=lukis_semula) for n in LANGKAH},
          **{f"flux3pendek-{n}": partial(flux3, langkah=n, tulis=pendek) for n in LANGKAH},
          **{f"flux3panjang-{n}": partial(flux3, langkah=n, tulis=panjang) for n in LANGKAH},
-         "nitrofusion2": partial(zimage, nitro=True),
+         "hidream-o1": hidream, "longcat-turbo": longcat, "ovis-image": ovis, "nitrofusion2": partial(zimage, nitro=True),
          "moss-4langkah": partial(moss, langkah=4, lora=("akhaliq/MOSS-Image-SFT-4-steps", "lora.safetensors", 1.0)),
          "kromoss": partial(moss, kromoss="diffusion_models/kromoss_bf16_OPD-priming.safetensors",
                             lora=("lodestones/Kromoss", "experimental/opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors", 1.0)),

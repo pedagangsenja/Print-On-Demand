@@ -55,6 +55,9 @@ jobs:
                 (for f in text_encoder/model transformer/diffusion_pytorch_model; do for i in 1 2; do
                   python3 unduh.py $r $f-0000$i-of-00002.safetensors $d; done; done) & unduh=$!
               fi
+              if [[ "$NAMA" = hidream* ]]; then
+                python3 unduh.py drbaph/HiDream-O1-Image-Dev-2604-BF16 aa278c14956674fcddb9b78feed8905fe9a5364a model.safetensors model/hidream & unduh=$!
+              fi
               sudo fallocate -l 8G /tukar && sudo chmod 600 /tukar && sudo mkswap /tukar && sudo swapon /tukar
               pip install -q accelerate==1.16.0 "diffusers @ git+https://github.com/huggingface/diffusers@0fe91f0368fa636e43701120873fd4270a2e0915" --no-deps ;;
           esac
