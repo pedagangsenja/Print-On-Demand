@@ -253,6 +253,8 @@ def ovis(kerja):
     ambil(r, "transformer/*")
     p = OvisImagePipeline.from_pretrained(d, text_encoder=None, tokenizer=None, torch_dtype=DT)
     p.vae.to(torch.float32)
+    dekod = p.vae.decode
+    p.vae.decode = lambda z, **kw: dekod(z.float(), **kw)  # latent keluar bf16, VAE fp32
     for k in kerja:
         yield k, p(**emb[k], negative_prompt=None, num_inference_steps=50, guidance_scale=5.0, **ukuran(k)).images[0]
 
