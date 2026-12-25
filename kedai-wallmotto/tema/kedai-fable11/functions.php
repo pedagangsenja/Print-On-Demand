@@ -7,7 +7,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'F11_VER', '0.11.52' );
+define( 'F11_VER', '0.11.53' );
 define( 'F11_PINTEREST', 'https://www.pinterest.com/wallmotto/' );
 // Audit Akaun 2 (N15): editor fail tema / plugin dalam wp-admin ditutup. Kemas kini tema (f11/v1/tema) dan plugin tidak terjejas.
 if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
@@ -16,7 +16,7 @@ if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
 // Lebar sebenar slaid galeri produk: telefon 80% skrin (bukan 100vw), supaya gambar utama memilih fail 1024, bukan 1536 (ukuran 19 Dis).
 define( 'F11_GAL_SIZES', '(min-width: 1024px) 617px, 100vw' );
 
-foreach ( array( 'data', 'chrome', 'product', 'shop', 'checkout', 'list', 'orders', 'pages', 'emails', 'seo', 'live', 'printify', 'pf-jejak', 'privasi', 'google', 'kukuh', 'hak' ) as $f11_file ) {
+foreach ( array( 'data', 'chrome', 'product', 'shop', 'checkout', 'list', 'orders', 'pages', 'emails', 'seo', 'live', 'printify', 'pf-jejak', 'privasi', 'google', 'kukuh', 'hak', 'digital' ) as $f11_file ) {
 	require get_stylesheet_directory() . '/inc/' . $f11_file . '.php';
 }
 
