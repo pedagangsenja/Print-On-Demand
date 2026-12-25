@@ -9,4 +9,4 @@ Design baharu:
 4. Variasi sedia ada: `naik_induk.py <folder> pasang <slug>=<produk>/<variasi>`.
 
 Design bertekstur (ambition-definition): PNG lebih besar daripada JPG, jadi induknya ialah JPG jualan (53 MB).
-Sandaran + salinan induk: `/mnt/project-files/digital-nilai/jana-lepas-bayar/`.
+Salinan induk: `/mnt/project-files/digital-nilai/jana-lepas-bayar/induk-8-design.tar` (sandaran variasi dalam folder sama). Simpan induk sebagai tar SAHAJA: storan projek menambah metadata ~5.8 KB pada setiap PNG/JPG, jadi sha256 tidak lagi sepadan dengan rekod.json. Bekerja dalam `/tmp`, bukan terus dari storan projek.
