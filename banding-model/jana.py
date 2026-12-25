@@ -38,6 +38,8 @@ REV = {
 }
 DERMA = ("Create new artwork, using the first image only as the lettering-style donor: take its stroke construction, slant and line stacking, "
          "but none of its words. ")
+DERMA_PECAH = ("The first image is a contact sheet of brush-stroke samples by one lettering artist. Use it only to learn the pen, stroke weight, slant, "
+               "stroke ends and curls. Do not reproduce its grid, its panels, its letters or its words. ")
 RUJUK = int(os.environ.get("RUJUK", 576))  # sisi panjang gambar rujukan; lebih kecil = lebih laju
 LANGKAH = (4, 6, 8, 16)
 FLUX3 = [f"{b}-0000{i}-of-00002.safetensors" for b in ("text_encoder/model", "transformer/diffusion_pytorch_model") for i in (1, 2)]
@@ -103,7 +105,8 @@ def resipi(k):
 
 
 def flux3(kerja, langkah=16, rujuk=False, tulis=arahan, pilih=None):
-    """rujuk: gambar rujukan gaya = design kita sendiri dalam rujukan/<gaya>.png (bukan karya pereka lain). pilih(k) menentukan ketiga-tiganya bagi setiap ayat."""
+    """rujuk: gambar rujukan gaya = design kita sendiri dalam rujukan/<gaya>.png (bukan karya pereka lain); "pecah" = rujukan dipotong 6 petak dan
+    disusun rawak, supaya model belajar bentuk strok tetapi tidak menyalin perkataannya. pilih(k) menentukan ketiga-tiganya bagi setiap ayat."""
     pilih = pilih or (lambda k: (langkah, rujuk, tulis))
     from diffusers import ModularPipeline
     from PIL import Image
@@ -123,7 +126,8 @@ def flux3(kerja, langkah=16, rujuk=False, tulis=arahan, pilih=None):
     emb = {}
     for k in kerja:
         _, rujuk, tulis = pilih(k)
-        st = te(prompt=(DERMA if rujuk and tulis is arahan else "") + tulis(k))
+        awal = "" if not rujuk or tulis is not arahan else DERMA_PECAH if rujuk == "pecah" else DERMA
+        st = te(prompt=awal + tulis(k))
         emb[k] = {o.name: st.get(o.name) for o in teks.intermediate_outputs if st.get(o.name) is not None}
     del te
     gc.collect()
@@ -133,7 +137,7 @@ def flux3(kerja, langkah=16, rujuk=False, tulis=arahan, pilih=None):
     for k in kerja:
         kw, (langkah, rujuk, _) = ukuran(k), pilih(k)
         if rujuk:
-            kw["image"] = Image.open(f"rujukan/{gaya(k)}.png").convert("RGB")
+            kw["image"] = Image.open(f"rujukan/{'pecah/' if rujuk == 'pecah' else ''}{gaya(k)}.png").convert("RGB")
             kw["image"].thumbnail((RUJUK, RUJUK))
         yield k, p(**emb[k], num_inference_steps=langkah, output="images", **kw)[0]
 
@@ -258,6 +262,7 @@ def qwen(kerja, langkah=4):
 
 MODEL = {"z-image": zimage, "flux2-klein": flux2, "flux3": partial(flux3, pilih=resipi),
          **{f"flux3-{n}": partial(flux3, langkah=n) for n in LANGKAH}, **{f"flux3r-{n}": partial(flux3, langkah=n, rujuk=True) for n in LANGKAH},
+         **{f"flux3p-{n}": partial(flux3, langkah=n, rujuk="pecah") for n in LANGKAH},
          **{f"flux3k-{n}": partial(flux3, langkah=n, tulis=kapsyen) for n in LANGKAH},
          **{f"flux3kr-{n}": partial(flux3, langkah=n, rujuk=True, tulis=sunting) for n in LANGKAH},
          **{f"flux3pendek-{n}": partial(flux3, langkah=n, tulis=pendek) for n in LANGKAH},
