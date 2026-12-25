@@ -19,8 +19,8 @@ from huggingface_hub import snapshot_download
 from safetensors import safe_open
 from safetensors.torch import load_file
 
-from arahan import COMEL, arahan, benih, gaya, saiz
-from flux import kapsyen, panjang, pendek, sunting
+from arahan import COMEL, TEGAK, arahan, benih, gaya, saiz
+from flux import POSTER, berwarna, cetakan, kapsyen, lukis_semula, panjang, pendek, pratonton, sunting
 from hantar import hantar
 from sensenova import sensenova
 from unduh import unduh
@@ -141,9 +141,12 @@ def flux3(kerja, langkah=16, rujuk=False, tulis=arahan, pilih=None):
     p = blok.init_pipeline(d)
     p.load_components(dtype={"vae": torch.float32, "default": DT})
     for k in kerja:
-        kw, (langkah, rujuk, _) = ukuran(k), pilih(k)
+        kw, (langkah, rujuk, tulis) = ukuran(k), pilih(k)
+        if tulis in POSTER:
+            kw["width"], kw["height"] = TEGAK
         if rujuk:
-            kw["image"] = Image.open(f"rujukan/{'pecah/' if rujuk == 'pecah' else ''}{gaya(k)}.png").convert("RGB")
+            nama = f"font/{k.split('@')[0]}" if rujuk == "font" else f"{'pecah/' if rujuk == 'pecah' else ''}{gaya(k)}"
+            kw["image"] = Image.open(f"rujukan/{nama}.png").convert("RGB")
             kw["image"].thumbnail((RUJUK, RUJUK))
         yield k, p(**emb[k], num_inference_steps=langkah, output="images", **kw)[0]
 
@@ -271,6 +274,10 @@ MODEL = {"z-image": zimage, "flux2-klein": flux2, "flux3": partial(flux3, pilih=
          **{f"flux3p-{n}": partial(flux3, langkah=n, rujuk="pecah") for n in LANGKAH},
          **{f"flux3k-{n}": partial(flux3, langkah=n, tulis=kapsyen) for n in LANGKAH},
          **{f"flux3kr-{n}": partial(flux3, langkah=n, rujuk=True, tulis=sunting) for n in LANGKAH},
+         **{f"flux3pratonton-{n}": partial(flux3, langkah=n, tulis=pratonton) for n in LANGKAH},
+         **{f"flux3cetakan-{n}": partial(flux3, langkah=n, tulis=cetakan) for n in LANGKAH},
+         **{f"flux3warna-{n}": partial(flux3, langkah=n, tulis=berwarna) for n in LANGKAH},
+         **{f"flux3semula-{n}": partial(flux3, langkah=n, rujuk="font", tulis=lukis_semula) for n in LANGKAH},
          **{f"flux3pendek-{n}": partial(flux3, langkah=n, tulis=pendek) for n in LANGKAH},
          **{f"flux3panjang-{n}": partial(flux3, langkah=n, tulis=panjang) for n in LANGKAH},
          "moss-image": moss, "qwen-image": qwen, "qwen-2langkah": partial(qwen, langkah=2),
