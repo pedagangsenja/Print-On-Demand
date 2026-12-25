@@ -32,8 +32,10 @@ def _asas(kod):
     gaya, baris = AYAT[kod]
     palet, bahan, huraian = GAYA[gaya]
     # sebut "baris lain" hanya jika memang ada: jika tidak, FLUX 3 mereka tulisan tambahan (ujian W01)
-    besar = "" if len(baris) < 3 else " and ".join(f'"{b}"' for b in BESAR.get(kod, [baris[0], baris[-1]])) + (
-        " are three times larger than the other lines, which are small quick brush handwriting tucked between them. ")
+    # dan besarkan baris pendek sahaja: baris panjang yang dipaksa besar jadi sempit lalu salah eja (ujian W12, "truly worth loving")
+    pendek_ = [f'"{b}"' for b in BESAR.get(kod, [baris[0], baris[-1]]) if len(b) <= 10] if len(baris) > 2 else []
+    besar = " and ".join(pendek_) + (" are" if len(pendek_) > 1 else " is") + (
+        " three times larger than the other lines, which are small quick brush handwriting tucked between them. ") if pendek_ else ""
     huraian = huraian.format(a=baris[0].split()[0], z=baris[-1].split()[-1], besar=besar)
     return baris, palet, bahan, huraian
 
