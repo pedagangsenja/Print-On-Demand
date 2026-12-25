@@ -75,6 +75,13 @@ AYAT = {
     "W60": ("berus-kering", ["In this house we laugh", "too loud and eat dessert", "before dinner on Sundays", "we say sorry first and", "mean it every single time", "we dance in the kitchen", "forgive the broken plates", "hug longer than needed and", "leave the porch light on", "so everyone who wanders far", "from this small front door", "can always find the way", "back home"]),
 }
 BESAR = {"R1": ["Dare", "Hard"]}
+# ayat banding model 25 Dis 2026: arahan, saiz dan benih dikekalkan sama tepat supaya model baharu boleh diletak sebelah gambar lama
+AWAL_BANDING = "Create a hand-lettered quote poster in portrait 2:3 format. Flat pure white lettering on a solid black background, no texture. "
+AKHIR_BANDING = " Crisp vector edges, no additional words, symbols, borders or signature, wide empty margins around the lettering."
+BANDING = {
+    "brave": (["Take", "Brave", "Steps"], "Style: professional brush-script hand lettering by a lettering artist, not a font. Slightly right-leaning letters, thick downstrokes and thinner upstrokes with rounded brush ends, tall narrow lowercase, small loops, a long sweeping entry stroke on each capital, the crossbar of the letter t drawn as one long tapering swash, one tapered horizontal stroke under the last line, the three lines tightly interlocked with even black gaps so the block reads as one compact shape."),
+    "going": (["Keep", "going", "You are", "close"], "Style: professional brush-pen hand lettering by a lettering artist, not a font. Heavy tall condensed slanted letters with thick downstrokes and needle-thin hairlines, lines stacked so tightly that the strokes interlock, long thick brush swashes with split dry-bristle tips growing out of the capitals and crossbars, extra hairline loops that echo the letter outlines, and small round ink splatter dots around the edges."),
+}
 SENARAI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "senarai.txt")
 if os.path.exists(SENARAI):
     with open(SENARAI, encoding="utf-8") as f:
@@ -95,6 +102,8 @@ def gaya(kod):
 
 def saiz(kod):
     """Gaya comel: huruf memenuhi bingkai, jadi bentuk kanvas menentukan lebar huruf. Ambil pertengahan antara bentuk asli ayat dan poster 2:3."""
+    if kod.split("@")[0] in BANDING:
+        return 768, 1152
     g, baris = AYAT[kod.split("@")[0]]
     if g not in COMEL:
         return GAYA[g][1]
@@ -106,6 +115,9 @@ def saiz(kod):
 
 def arahan(kod):
     kod = kod.split("@")[0]
+    if kod in BANDING:
+        baris, huraian = BANDING[kod]
+        return f"{AWAL_BANDING}The text is {BILANGAN[len(baris)]} stacked lines reading exactly " + ", ".join(f'"{b}"' for b in baris) + f". {huraian}{AKHIR_BANDING}"
     nama, baris = AYAT[kod]
     warna, _, huraian = GAYA[nama]
     ayat = ", ".join(f'"{b}"' for b in baris)

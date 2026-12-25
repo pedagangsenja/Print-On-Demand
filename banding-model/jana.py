@@ -35,6 +35,9 @@ REV = {
     "OpenMOSS-Team/MOSS-Image-SFT": "f972bd4b4b9e3852133cc5da954d87bc32cd8fb9",
     "Wuli-art/Qwen-Image-2512-Turbo-LoRA-2-Steps": "85afdc701a730b8866d9aa7c7a2eb5bf019b8c00",
     "lodestones/MOSS-Image-SFT-8-steps-dmd": "f95df83b5e90ae91ea412434b3f9b7f1c8c6314f",
+    "akhaliq/MOSS-Image-SFT-4-steps": "2ded95c37a029360245926fe72e475e30039bbfb",
+    "lodestones/Kromoss": "6aa0ae3503a073dc1b23d506a188972cc3cb8972",
+    "ChenDY/NitroFusion2": "31614c6fc9ef01ebb74d5ca99b830b277d876b02",
 }
 DERMA = ("Create new artwork, using the first image only as the lettering-style donor: take its stroke construction, slant and line stacking, "
          "but none of its words. ")
@@ -63,27 +66,45 @@ def ukuran(kod):
 
 def pasang_lora(model, fail, awalan="", kuat=1.0, turun="lora_down", naik="lora_up"):
     """LoRA tidak dicantum ke dalam pemberat: perubahan kecil hilang jika dibundarkan ke bf16 / fp8."""
-    s = load_file(fail)
+    s, pegangan = load_file(fail), []
     nama = [k[len(awalan):-len(f".{turun}.weight")] for k in s if k.endswith(f".{turun}.weight")]
     for n in nama:
         d, u = s[f"{awalan}{n}.{turun}.weight"], s[f"{awalan}{n}.{naik}.weight"]
         skala = float(s.get(f"{awalan}{n}.alpha", d.shape[0])) / d.shape[0] * kuat
-        model.get_submodule(n).register_forward_hook(lambda m, x, y, d=d.to(DT), u=u.to(DT), skala=skala: y + F.linear(F.linear(x[0], d), u) * skala)
+        pegangan.append(model.get_submodule(n).register_forward_hook(lambda m, x, y, d=d.to(DT), u=u.to(DT), skala=skala: y + F.linear(F.linear(x[0], d), u) * skala))
     catat("LoRA", len(nama), "lapisan, kekuatan", kuat)
+    return pegangan
 
 
-def zimage(kerja):
-    from diffusers import ZImagePipeline
-    d = ambil("Tongyi-MAI/Z-Image-Turbo", "*.json", "scheduler/*", "tokenizer/*", "text_encoder/*", "transformer/*", "vae/*")
+def zimage(kerja, nitro=False):
+    """nitro: NitroFusion2, Z-Image-Turbo disuling semula kepada 2 langkah; LoRA pembuatnya dipasang pada langkah pertama sahaja."""
+    from diffusers import FlowMatchEulerDiscreteScheduler, ZImagePipeline, ZImageTransformer2DModel
+    d = ambil("Tongyi-MAI/Z-Image-Turbo", "*.json", "scheduler/*", "tokenizer/*", "text_encoder/*", "vae/*", *([] if nitro else ["transformer/*"]))
     p = ZImagePipeline.from_pretrained(d, transformer=None, vae=None, torch_dtype=DT)
     emb = {k: p.encode_prompt(arahan(k), device="cpu", do_classifier_free_guidance=False)[0] for k in kerja}
     del p
     gc.collect()
     catat("arahan dibaca")
-    p = ZImagePipeline.from_pretrained(d, text_encoder=None, tokenizer=None, torch_dtype=DT)
+    if nitro:
+        n, lora = "ChenDY/NitroFusion2", "nf2-dedistill-lora.safetensors"
+        n = ambil(n, "transformer/*", lora)
+        tr = ZImageTransformer2DModel.from_pretrained(n, subfolder="transformer", torch_dtype=DT)
+        p = ZImagePipeline.from_pretrained(d, text_encoder=None, tokenizer=None, transformer=tr, torch_dtype=DT)
+        p.scheduler = FlowMatchEulerDiscreteScheduler.from_config(p.scheduler.config, shift=6.0)
+    else:
+        p = ZImagePipeline.from_pretrained(d, text_encoder=None, tokenizer=None, torch_dtype=DT)
     p.vae.to(torch.float32)
     for k in kerja:
-        yield k, p(prompt_embeds=emb[k], num_inference_steps=9, guidance_scale=0.0, **ukuran(k)).images[0]
+        kw = {"num_inference_steps": 9}
+        if nitro:
+            pegangan = pasang_lora(tr, f"{n}/{lora}", "transformer.", 0.5, turun="lora_A", naik="lora_B")
+
+            def lepas(p, i, t, isi):
+                for h in pegangan:
+                    h.remove()
+                return isi
+            kw = {"num_inference_steps": 2, "sigmas": [1.0, 0.5], "callback_on_step_end": lepas}
+        yield k, p(prompt_embeds=emb[k], guidance_scale=0.0, **kw, **ukuran(k)).images[0]
 
 
 def flux2(kerja):
@@ -151,7 +172,8 @@ def flux3(kerja, langkah=16, rujuk=False, tulis=arahan, pilih=None):
         yield k, p(**emb[k], num_inference_steps=langkah, output="images", **kw)[0]
 
 
-def moss(kerja):
+def moss(kerja, langkah=8, lora=("lodestones/MOSS-Image-SFT-8-steps-dmd", "lora_latest.safetensors", 0.7), kromoss=None):
+    """kromoss: nama fail pemberat Kromoss (MOSS ditala semula pada 1024 px); pengekod teks dan VAE sama dengan MOSS."""
     from transformers import AutoModel, AutoTokenizer
     a = "OpenMOSS-Team/MOSS-Image-SFT"
     d = ambil(a, "*.json", "*.py", "scheduler/*", "tokenizer/*", "text_encoder/*", "vae/*")
@@ -168,13 +190,23 @@ def moss(kerja):
     gc.collect()
     shutil.rmtree(d + "/text_encoder")
     catat("arahan dibaca")
-    ambil(a, "transformer/*")
-    tr = MOSSImageTransformer.from_pretrained(d + "/transformer", torch_dtype=DT).eval()
-    pasang_lora(tr, ambil("lodestones/MOSS-Image-SFT-8-steps-dmd", "lora_latest.safetensors") + "/lora_latest.safetensors", "diffusion_model.", 0.7)
+    if kromoss:
+        w = load_file(unduh("lodestones/Kromoss", REV["lodestones/Kromoss"], kromoss, "model/Kromoss"))
+        for k in [k for k in w if k.endswith(".proj.qkv.weight")]:  # susun atur ComfyUI: q, k, v dicantum
+            w.update(zip((k.replace("qkv", x) for x in "qkv"), (x.clone() for x in w.pop(k).chunk(3))))
+        with torch.device("meta"):
+            tr = MOSSImageTransformer()
+        tr.load_state_dict(w, assign=True, strict=True)
+        tr.eval()
+    else:
+        ambil(a, "transformer/*")
+        tr = MOSSImageTransformer.from_pretrained(d + "/transformer", torch_dtype=DT).eval()
+    r, fail, kuat = lora
+    pasang_lora(tr, unduh(r, REV[r], fail, "model/" + r.split("/")[1]), "diffusion_model.", kuat)
     p = MOSSImagePipeline(transformer=tr, scheduler=MOSSImageScheduler.from_pretrained(d + "/scheduler"), text_encoder=None, tokenizer=None,
                           vae=AutoencoderKLFlux2.from_pretrained(d + "/vae", torch_dtype=torch.float32))
     for k in kerja:
-        yield k, p(prompt_embeds=emb[k], num_inference_steps=8, guidance_scale=1.0, **ukuran(k)).images[0]
+        yield k, p(prompt_embeds=emb[k], num_inference_steps=langkah, guidance_scale=1.0, **ukuran(k)).images[0]
 
 
 class AlirBlok:
@@ -280,6 +312,10 @@ MODEL = {"z-image": zimage, "flux2-klein": flux2, "flux3": partial(flux3, pilih=
          **{f"flux3semula-{n}": partial(flux3, langkah=n, rujuk="font", tulis=lukis_semula) for n in LANGKAH},
          **{f"flux3pendek-{n}": partial(flux3, langkah=n, tulis=pendek) for n in LANGKAH},
          **{f"flux3panjang-{n}": partial(flux3, langkah=n, tulis=panjang) for n in LANGKAH},
+         "nitrofusion2": partial(zimage, nitro=True),
+         "moss-4langkah": partial(moss, langkah=4, lora=("akhaliq/MOSS-Image-SFT-4-steps", "lora.safetensors", 1.0)),
+         "kromoss": partial(moss, kromoss="diffusion_models/kromoss_bf16_OPD-priming.safetensors",
+                            lora=("lodestones/Kromoss", "experimental/opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors", 1.0)),
          "moss-image": moss, "qwen-image": qwen, "qwen-2langkah": partial(qwen, langkah=2),
          "sensenova-4": partial(sensenova, langkah=4), "sensenova-8": partial(sensenova, langkah=8)}
 
