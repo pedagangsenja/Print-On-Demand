@@ -114,3 +114,4 @@ FB07 | caps-bola | SWeeT / LIKe / SUNDAY
 FB14 | campur-kemas | WaRM / SOCKS / GOOD / BOOKS
 FB22 | cetak-kemas | What if / it turns out / better than / you dreamed
 FB39 | gelung-halus | soft light / slow / breakfast
+FB19 | kecil-bulat | cozy / is my / hobby
