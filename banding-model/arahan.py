@@ -46,6 +46,7 @@ AYAT = {
     "W12": ("berus-kering", ["You do not", "have to be", "perfect to be", "truly worth loving"]),
     "W16": ("berus-kering", ["The day you", "plant the seed", "is not the day", "you eat the fruit", "be patient"]),
     "W20": ("berus-kering", ["Be the reason", "someone smiles today", "and the calm", "someone remembers", "when the whole", "world gets loud", "again and again"]),
+    "W25": ("berus-kering", ["Some people arrive", "and make such", "a beautiful noise", "in your life", "that you stop", "missing the silence", "you once needed", "every single night"]),
     "W30": ("berus-kering", ["Slow mornings and", "strong coffee and", "an open window", "taught me more", "about happiness than", "all the busy", "years I spent", "chasing things that", "never waited for", "me to arrive"]),
     "W40": ("berus-kering", ["One day you will", "look back and see", "that the quiet years", "were not wasted time", "they were deep roots", "growing under the snow", "holding you very still", "until the warm season", "came back to you", "and you finally bloomed"]),
 }
