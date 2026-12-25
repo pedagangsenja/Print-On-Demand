@@ -22,6 +22,7 @@ import arahan
 import ganti
 import gaya
 import hangat
+import jauh
 import lakar
 import segar
 import variasi
@@ -58,10 +59,11 @@ def main():
     kerja = p["kerja"][bahagian::p["bahagian"]]
     torch.set_num_threads(4)
     m = snapshot_download(MODEL, local_dir="model", allow_patterns=["model_index.json", "scheduler/*", "transformer/*", "vae/*", "text_encoder/*", "tokenizer/*"])
-    semua = {**arahan.bina(), **gaya.bina(), **varian.bina(), **hangat.bina(), **segar.bina(), **variasi.bina(), **ganti.bina()}
+    jauhan = jauh.bina()  # J.. bilik jauh + P.. ganti 24: lakaran 3D, bingkai dikunci, arahan sudah lengkap
+    semua = {} if all(x[0] in jauhan for x in kerja) else {**arahan.bina(), **gaya.bina(), **varian.bina(), **hangat.bina(), **segar.bina(), **variasi.bina(), **ganti.bina()}
     p = Flux2KleinPipeline.from_pretrained(m, transformer=None, vae=None, torch_dtype=torch.bfloat16)
     with torch.no_grad():
-        emb = {k: p.encode_prompt(lakar.AWAL + semua[k]["p"])[0] for k in {x[0] for x in kerja}}
+        emb = {k: p.encode_prompt(jauhan[k]["p"] if k in jauhan else lakar.AWAL + semua[k]["p"])[0] for k in {x[0] for x in kerja}}
     del p
     gc.collect()
     print("arahan dibaca", len(emb), round(time.time() - mula), "s", flush=True)
@@ -72,8 +74,11 @@ def main():
         if time.time() - mula + lama > minit * 60:
             break
         t = time.time()
-        lebih = uji[0] if uji else lakar.tetapan(semua[k])
-        im = lakar.jana(p, emb[k], lakar.lukis(semua[k], benih, LEBAR, TINGGI, lebih)[0], benih)
+        if k in jauhan:
+            im = jauh.jana(p, emb[k], jauh.lakaran(jauhan[k], benih), benih)
+        else:
+            lebih = uji[0] if uji else lakar.tetapan(semua[k])
+            im = lakar.jana(p, emb[k], lakar.lukis(semua[k], benih, LEBAR, TINGGI, lebih)[0], benih)
         lama = time.time() - t
         had.cancel()
         had = jaga(9)

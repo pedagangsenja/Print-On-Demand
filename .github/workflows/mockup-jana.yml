@@ -3,7 +3,7 @@ name: mockup-jana
 # tambah.json {"sha": "<commit pusingan>"} = tambah mesin kepada pusingan yang sedang berjalan ({} untuk pusingan baharu).
 on:
   push:
-    branches: [claude/project-thread-4i1478]
+    branches: [claude/project-thread-4i1478, claude/project-thread-0mnwuo]
     paths: [mockup-ai/pusingan.json, mockup-ai/tambah.json]
 permissions:
   contents: write # simpan gambar sebagai blob git, tanpa commit
@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 330
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 10
       matrix:
         b: ${{ fromJson(needs.sedia.outputs.senarai) }}
     defaults:
