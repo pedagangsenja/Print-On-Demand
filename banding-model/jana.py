@@ -20,6 +20,7 @@ from safetensors.torch import load_file
 
 from arahan import arahan, saiz
 from hantar import hantar
+from sensenova import sensenova
 
 BENIH = 42
 DT = torch.bfloat16
@@ -210,7 +211,8 @@ def qwen(kerja, langkah=4):
         yield k, p.image_processor.postprocess(p.vae.decode(z * sisihan + purata, return_dict=False)[0][:, :, 0])[0]
 
 
-MODEL = {"z-image": zimage, "flux2-klein": flux2, "moss-image": moss, "qwen-image": qwen, "qwen-2langkah": partial(qwen, langkah=2)}
+MODEL = {"z-image": zimage, "flux2-klein": flux2, "moss-image": moss, "qwen-image": qwen, "qwen-2langkah": partial(qwen, langkah=2),
+         "sensenova-4": partial(sensenova, langkah=4), "sensenova-8": partial(sensenova, langkah=8)}
 
 if __name__ == "__main__":
     torch.set_num_threads(os.cpu_count())
