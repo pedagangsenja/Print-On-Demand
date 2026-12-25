@@ -19,7 +19,7 @@ from huggingface_hub import snapshot_download
 from safetensors import safe_open
 from safetensors.torch import load_file
 
-from arahan import arahan, benih, gaya, saiz
+from arahan import COMEL, arahan, benih, gaya, saiz
 from flux import kapsyen, panjang, pendek, sunting
 from hantar import hantar
 from sensenova import sensenova
@@ -105,7 +105,7 @@ def resipi(k):
     g = gaya(k)
     if g in ("berus-kering", "potong-tebal", "marker-bersudut"):
         return 4, False, kapsyen
-    if g in ("papan-tanda", "ikal-padat", "logo-berat"):  # kapsyen memberi huruf rata; arahan melukis garis halus di dalam huruf
+    if g in COMEL or g in ("papan-tanda", "ikal-padat", "logo-berat"):  # kapsyen memberi huruf rata; arahan melukis garis halus di dalam huruf
         return 8, False, kapsyen
     return 8, True, arahan
 

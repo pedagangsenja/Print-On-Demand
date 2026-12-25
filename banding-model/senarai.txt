@@ -99,3 +99,18 @@ U097 | ikal-padat | Life / is short / eat the / Cake
 U098 | ikal-padat | Every / little / thing / Counts
 U099 | ikal-padat | Wander / often / wonder / Always
 U100 | ikal-padat | Turn / your / dreams / into / Plans
+# tulisan tangan comel (26 Dis): nombor = contoh yang gayanya dirujuk dalam memori projek
+FB21 | marker-besar | MORE / HUGS / PLEASE
+FB06 | berus-tinggi | BRAVE / LITTLE / HEART
+FB24 | marker-cetak | Dance / in the / Kitchen
+FB29 | marker-campur | BIG / DReAMS / SOFT / HeART
+FB27 | gebu | SNACKS / FIRST / FEELINGS / LATER
+FB25 | kecil-melantun | today / might be / lovely
+FB05 | gelung-marker | soft days / strong / coffee
+FB13 | kurus-tinggi | Little / moments / big / Magic
+FB20 | caps-tinggi-nipis | HOME / SMELLS / LIKE / COOKIES
+FB37 | caps-tebal-tinggi | LAUGH / LOUD / LIVE / SLOW
+FB07 | caps-bola | SWeeT / LIKe / SUNDAY
+FB14 | campur-kemas | WaRM / SOCKS / GOOD / BOOKS
+FB22 | cetak-kemas | What if / it turns out / better than / you dreamed
+FB39 | gelung-halus | soft light / slow / breakfast

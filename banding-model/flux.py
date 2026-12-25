@@ -4,11 +4,12 @@ Teks sahaja (kapsyen): satu perenggan 100-350 patah kata: medium dan gaya dahulu
 dalam tanda petikan dengan pecahan baris; nyatakan apa yang ADA (bukan "tiada itu, tiada ini"); tiada kata pujian.
 Dengan rujukan (suntingan): 50-150 patah kata: apa yang diambil daripada gambar pertama, apa yang baharu.
 """
-from arahan import AYAT, BESAR, BILANGAN
+from arahan import AYAT, BESAR, BILANGAN, COMEL
 
 HITAM = ("Black-and-white typographic poster artwork, flat graphic painting seen straight on.", "The background is one flat solid black field.", "white")
 PUTIH = ("Black-and-white typographic poster artwork, flat ink painting seen straight on.", "The background is one flat plain white field.", "black")
 RATA = ("Black-and-white typographic poster, flat vector artwork seen straight on.", "The background is one flat solid black field.", "white")
+RATA_PUTIH = ("Black-and-white typographic poster, flat vector artwork seen straight on.", "The background is one flat plain white field.", "black")
 KRIM = ("Two-color typographic logo artwork, flat vector shapes seen straight on.", "The background is one flat charcoal black field.", "cream")
 NAIK = "Every line climbs from lower left to upper right at about fifteen degrees, and the lines are packed so closely that the tall letters of one line reach up into the gaps of the line above."
 # gaya: (palet, bahan huruf, huraian; {a} = kata pertama, {z} = kata terakhir)
@@ -24,6 +25,7 @@ GAYA = {
     "satu-garis": (RATA, "monoline script", "The letters are joined rounded script drawn with one thick marker: every stroke has exactly the same thickness and round ends, slanted to the right. " + NAIK + " The first capital starts with one big open loop, the last letter of \"{z}\" ends in a looping ribbon tail that runs back under the block, and one small solid heart sits inside a loop at the right edge."),
     "ikal-padat": (RATA, "retro script", "The letters are heavy rounded joined script with ball-shaped stroke ends and big curled swashes that roll into circles. The curls of one line fill the gaps of the next, one stroke passes over another with a thin even black gap at the crossing, and the whole block forms one dense egg-shaped mass that climbs to the right."),
 }
+GAYA.update({k: (RATA_PUTIH, bahan, huraian) for k, (bahan, huraian) in COMEL.items()})
 TEMPAT = {1: ["across the middle"], 2: ["in the upper half", "in the lower half"]}
 
 
