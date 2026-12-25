@@ -36,7 +36,28 @@
 	function boot() {
 		var st = window.wp && window.wp.data && window.wp.data.select('wc/store/cart');
 		if (!st) { if (tries++ < 40) { setTimeout(boot, 250); } return; }
-		var last = -1, lastShip = null, lastCc = '';
+		var last = -1, lastShip = null, lastCc = '', auto = '', tried = false;
+		/* v0.11.56: pelawat baharu dari luar AS: negara pos dipilih awal ikut negara pelawat (window.f11.country), supaya troli dan
+		   checkout memapar kos pos dan tarikh yang sama dengan halaman produk. Hanya bila troli ada cetakan, negara masih lalai (AS),
+		   alamat belum diisi dan pembeli belum memilih negara sendiri. Pembeli boleh menukarnya bila-bila masa. */
+		var fresh = function (c) { var a = (c && c.shippingAddress) || {}; return a.country === 'US' && !a.state && !a.address_1 && !a.city && !a.postcode; };
+		var preselect = function (c) {
+			if (tried || !c || !c.itemsCount || !c.needsShipping) { return; }
+			tried = true;
+			var F = window.f11, ds = window.wp.data.dispatch('wc/store/cart'), cfg = window.f11ship;
+			if (!fresh(c) || !F || !F.country || !ds || !ds.updateCustomerData) { return; }
+			F.country(function (cc) {
+				if (!cc || cc === 'US' || !fresh(st.getCartData())) { return; }
+				if (cfg && cfg.list && !cfg.list.some(function (x) { return x[0] === cc; })) { return; }
+				auto = cc;
+				var box = d.querySelector('.f11-shipto'), done = function () { if (box) { box.classList.remove('is-busy'); } };
+				if (box) { box.classList.add('is-busy'); }
+				ds.updateCustomerData({
+					shipping_address: { country: cc, state: '', postcode: '', city: '' },
+					billing_address: { country: cc, state: '', postcode: '', city: '' }
+				}, false).then(done, function () { auto = ''; done(); });
+			});
+		};
 		var read = function () {
 			if (!st.hasFinishedResolution('getCartData')) { st.getCartData(); return; }
 			var c = st.getCartData(), n = c ? c.itemsCount : 0;
@@ -44,7 +65,12 @@
 			var ship = !!(c && c.needsShipping);
 			if (n > 0 && ship !== lastShip) { lastShip = ship; assure(ship); }
 			var cc = c && c.shippingAddress && c.shippingAddress.country;
-			if (cc && cc !== lastCc) { lastCc = cc; shipto(cc); }
+			if (cc && cc !== lastCc) {
+				/* Negara yang pembeli tukar sendiri (pilihan "Shipping to" atau borang alamat checkout) diingat untuk halaman produk. */
+				if (lastCc && cc !== auto && window.f11 && window.f11.setCountry) { window.f11.setCountry(cc); }
+				lastCc = cc; shipto(cc);
+			}
+			preselect(c);
 		};
 		window.wp.data.subscribe(read);
 		read();

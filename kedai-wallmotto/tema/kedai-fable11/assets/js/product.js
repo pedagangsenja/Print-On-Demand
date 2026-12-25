@@ -21,6 +21,9 @@
 	};
 	var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 	var busy = false, nonce = null, swapT = 0;
+	/* v0.11.56: negara pelawat (window.f11.country dalam site.js). zone 'us' = AS atau tidak diketahui (paparan lama);
+	   'eu' = EU, UK, Norway (kos pos termasuk VAT); 'intl' = negara lain. Ukuran cm, jumlah, kos pos dan tarikh sampai ikut negara ini. */
+	var G = { cc: '', zone: 'us', name: '' };
 
 	function val(name) { var i = form.querySelector('input[name="' + name + '"]:checked'); return i ? i.value : ''; }
 	function state() {
@@ -35,6 +38,9 @@
 		var a = bdays(+D.eta[f][0]), b = bdays(+D.eta[f][1]);
 		return 'Estimated delivery ' + MON[a.getUTCMonth()] + ' ' + a.getUTCDate() + '–' + (a.getUTCMonth() === b.getUTCMonth() ? '' : MON[b.getUTCMonth()] + ' ') + b.getUTCDate();
 	}
+	/* Jadual kos pos zon pelawat (luar AS sahaja) dan kadar paling rendah di dalamnya. */
+	function ztab() { return G.zone === 'us' ? null : (D[G.zone] || null); }
+	function zmin(t) { return Math.min.apply(null, Object.keys(t.ship).map(function (k) { return t.ship[k]; })); }
 	function minFrom() { return Math.min.apply(null, Object.keys(D.from).map(function (k) { return D.from[k]; })); }
 	function setPrice(p, s, animate) {
 		var box = priceEl.parentNode;
@@ -72,9 +78,15 @@
 			noteEl.textContent = '';
 			var gh = d.createElement('div'); gh.className = 'f11-get__h'; gh.textContent = 'You get'; noteEl.appendChild(gh);
 			var gl = d.createElement('ul'); gl.className = 'f11-get__l';
-			NOTES[f].forEach(function (r, i) {
+			var rows = NOTES[f];
+			/* v0.11.56: luar AS, "standard US frames" diganti ukuran bingkai sebenar dalam inci dan cm (24×36 in dijual sebagai 61×91 cm). */
+			if (f === 'unframed' && G.zone !== 'us') {
+				rows = rows.slice();
+				rows[3] = !sz.label ? ['', 'US frame sizes', ', shown in cm too'] : (sz.fcm ? ['Fits ', sz.fcm + ' cm frames', ' (' + sz.label + ' in)'] : ['Fits ', sz.label + ' in frames', ' (' + sz.cm + ' cm)']);
+			}
+			rows.forEach(function (r, i) {
 				var li = d.createElement('li'), b = d.createElement('strong');
-				if (i === NOTES[f].length - 1 && f !== 'framed') { li.className = 'f11-get__no'; }
+				if (i === rows.length - 1 && f !== 'framed') { li.className = 'f11-get__no'; }
 				b.textContent = r[1];
 				li.appendChild(d.createTextNode(r[0])); li.appendChild(b); li.appendChild(d.createTextNode((sz.label ? r[2].replace('{size}', sz.label) : r[2].replace('{size} in', 'in the size you choose')).replace('{gsm}', gsm ? ', ' + gsm + ' gsm' : '')));
 				gl.appendChild(li);
@@ -91,19 +103,38 @@
 		var ready = !!v;
 		btn.classList.toggle('is-wait', !ready);
 		/* v0.11.33: jumlah satu poster ke AS (harga + pos) di atas butang beli. Luar AS: kadar berbeza ikut negara, jadi dirujuk ke troli. */
+		/* v0.11.56: pelawat luar AS nampak jumlah ke negaranya sendiri (kadar zon yang sama dengan troli). */
+		var zt = ztab(), zs = zt ? zt.ship[st.s] : (v ? v.ship : null);
 		if (sumEl) {
-			var tot = f === 'unframed' && v && v.ship != null;
+			var tot = f === 'unframed' && v && zs != null;
 			sumEl.hidden = !tot;
-			if (tot) { q('[data-f11-sum-a]', sumEl).textContent = money(v.price) + ' + ' + money(v.ship) + ' US shipping = '; q('strong', sumEl).textContent = money(+v.price + +v.ship); }
+			if (tot) {
+				q('[data-f11-sum-a]', sumEl).textContent = money(v.price) + ' + ' + money(zs) + (zt ? ' shipping to ' + G.name : ' US shipping') + ' = '; q('strong', sumEl).textContent = money(+v.price + +zs);
+				var sx = q('[data-f11-sum-x]', sumEl);
+				if (sx) { sx.textContent = zt ? (G.zone === 'eu' ? 'VAT included. ' : '') + 'Shipping somewhere else? Change the country in your cart.' : 'Outside the US? Your cart shows the shipping for your country.'; }
+			}
 		}
 		if (!busy) { btnT.textContent = ready ? 'Add to cart' : (f ? 'Choose a size' : 'Choose a format'); }
 		var key = f || 'landing';
-		var root = form.closest('.f11-pdp'); if (root) { root.setAttribute('data-f11-fmt', key); } // v0.11.12: CSS ubah nota, In your space dan cadangan ikut format
+		var root = form.closest('.f11-pdp'); if (root) { root.setAttribute('data-f11-fmt', key); root.setAttribute('data-f11-geo', zt ? 'x' : 'us'); } // v0.11.12: CSS ubah nota, In your space dan cadangan ikut format; v0.11.56: data-f11-geo="x" = pelawat luar AS (baris cm pada butang saiz)
+		var lab = q('[data-f11-sizelab]', form); if (lab) { lab.textContent = zt ? 'Size, in inches and cm' : 'Size, in inches'; }
+		qa('.f11-chip__c', form).forEach(function (e) { e.hidden = !zt; });
 		qa('[data-f11-show]', form.closest('.f11-pdp__box') || form).forEach(function (r) { r.hidden = r.getAttribute('data-f11-show').split(' ').indexOf(key) < 0; });
-		if (shipRow && print) {
+		/* v0.11.56: "usually 2 to 8 weeks" diganti tarikh sebenar (hari bekerja yang sama dengan troli dan emel); luar AS: baris ini tentang negara pelawat sahaja. */
+		var etaI = eta('intl'), vat = G.zone === 'eu' ? ' with VAT' : '';
+		if (shipRow && print && zt && f === 'unframed') {
+			q('.f11-tb__t', shipRow).textContent = etaI ? etaI + ' in ' + G.name : 'Printed to order';
+			q('.f11-tb__d', shipRow).textContent = v && zs != null ? 'Shipping ' + money(zs) + vat + ', each extra print from ' + money(zt.extra) + '.' + (G.zone === 'intl' ? ' Your country may charge import duties or taxes on delivery.' : '') : 'Shipping from ' + money(zmin(zt)) + vat + '. Choose a size to see the total.';
+		} else if (shipRow && print) {
 			q('.f11-tb__t', shipRow).textContent = eta(f) ? eta(f) + ' in the US' : 'Printed to order';
-			var wi = f === 'unframed' && D.intl && D.intl.ship && D.intl.ship[st.s] != null ? ' Outside the US: ' + money(D.intl.ship[st.s]) + ', usually ' + D.intl.weeks + '.' + (D.eu && D.eu.ship && D.eu.ship[st.s] != null ? ' EU, UK and Norway: ' + money(D.eu.ship[st.s]) + ' with VAT.' : '') : '';
+			var wi = f === 'unframed' && D.intl && D.intl.ship && D.intl.ship[st.s] != null ? ' Outside the US: ' + money(D.intl.ship[st.s]) + ', ' + (etaI ? etaI.replace('Estimated', 'estimated') : 'usually ' + D.intl.weeks) + '.' + (D.eu && D.eu.ship && D.eu.ship[st.s] != null ? ' EU, UK and Norway: ' + money(D.eu.ship[st.s]) + ' with VAT.' : '') : '';
 			q('.f11-tb__d', shipRow).textContent = v && v.ship != null ? (f === 'unframed' ? 'US shipping ' + money(v.ship) + ', each extra print ' + money(D.extra) + '.' + wi : 'US shipping ' + money(v.ship) + ' for a framed print.') : (f === 'unframed' && D.shipFrom != null ? 'US shipping from ' + money(D.shipFrom) + '. Choose a size to see the total.' : '');
+		}
+		/* Baris "ships to most countries" (sebelum format dipilih): luar AS ditulis untuk negara pelawat. Teks asal pelayan kekal untuk AS. */
+		var land = q('[data-f11-landship]', form);
+		if (land && zt) {
+			q('.f11-tb__t', land).textContent = 'Printed poster: ships to ' + G.name;
+			q('.f11-tb__d', land).textContent = 'Shipping from ' + money(zmin(zt)) + vat + '. ' + (etaI ? etaI + '. ' : '') + 'Prices in US dollars.';
 		}
 		qa('.f11-sc [data-size], .f11-sg [data-size]').forEach(function (e) { e.classList.toggle('is-on', print && e.getAttribute('data-size') === st.s); });
 		var cap = q('[data-f11-sizecap]', form);
@@ -141,6 +172,17 @@
 			return api('cart/add-item', { method: 'POST', headers: { 'Content-Type': 'application/json', Nonce: n }, body: JSON.stringify({ id: id, quantity: 1 }) });
 		});
 	}
+	/* v0.11.56: pelawat baharu dari luar AS: sebaik cetakan masuk troli, negara pos sesi ditukar kepada negara pelawat di latar belakang,
+	   supaya troli dan checkout terus memapar kos pos dan tarikh yang sama dengan halaman ini. Hanya bila negara sesi masih lalai (AS)
+	   dan alamat belum diisi; cart.js membuat semakan yang sama jika panggilan ini belum sempat siap. Gagal = tiada apa berubah. */
+	function shipHome(cart) {
+		var a = (cart && cart.shipping_address) || {};
+		if (G.zone === 'us' || !G.cc || !cart || !cart.needs_shipping || a.country !== 'US' || a.state || a.address_1 || a.city || a.postcode) { return; }
+		var adr = { country: G.cc, state: '', postcode: '', city: '' };
+		getNonce().then(function (n) {
+			return api('cart/update-customer', { method: 'POST', headers: { 'Content-Type': 'application/json', Nonce: n }, body: JSON.stringify({ shipping_address: adr, billing_address: adr }) });
+		}).catch(function () {});
+	}
 	/* Selepas item masuk troli: muat skrip troli dan checkout semasa pelayar melahu, supaya halaman seterusnya cepat. */
 	var warmed = false;
 	function warm() {
@@ -163,7 +205,7 @@
 		busy = true; shineStop(); b.classList.add('is-busy'); b.setAttribute('aria-busy', 'true'); say('', false);
 		label.textContent = 'Adding\u2026'; /* tanda sedang tambah: tulisan + gelang berpusing (Test Drive 13 Dis, dapatan 8) */
 		addItem(id).then(function (cart) {
-			label.textContent = 'Added'; b.classList.add('is-done'); say('Added to your cart.', false); warm();
+			label.textContent = 'Added'; b.classList.add('is-done'); say('Added to your cart.', false); warm(); shipHome(cart);
 			if (window.f11 && window.f11.showCart) { setTimeout(function () { window.f11.showCart(cart); }, reduce ? 0 : 350); }
 			setTimeout(function () { b.classList.remove('is-done'); busy = false; done(); }, 1800);
 		}).catch(function (err) {
@@ -317,6 +359,17 @@
 	/* v0.11.30: datang dari senarai Digital downloads (#digital) = Digital file sudah dipilih. */
 	if (location.hash === '#digital' && !val('f11_format') && D.digital) { q('input[name="f11_format"][value="digital"]', form).checked = true; }
 	render(false);
+	/* v0.11.56: negara pelawat tiba selepas render pertama (halaman dicache). Negara yang tidak dilayan atau tidak diketahui = paparan lama. */
+	if (window.f11 && window.f11.country && D.unframed && Object.keys(D.unframed).length) {
+		window.f11.country(function (cc) {
+			/* Tanpa senarai negara (HTML lama daripada cache bersama skrip baharu) zon tidak dapat ditentukan: kekal paparan lama. */
+			if (!cc || cc === 'US' || !D.vat || !D.noship || D.noship.indexOf(cc) >= 0) { return; }
+			var z = D.vat.indexOf(cc) >= 0 ? 'eu' : 'intl';
+			if (!D[z] || !D[z].ship || !Object.keys(D[z].ship).length) { return; }
+			G = { cc: cc, zone: z, name: (window.f11.cname && window.f11.cname(cc)) || 'your country' };
+			render(false);
+		});
+	}
 	/* Butang Back: pelayar memulihkan pilihan SELEPAS skrip ini jalan, jadi harga, kotak "You get" dan bar beli dikira semula. */
 	window.addEventListener('pageshow', function () { render(false); if (!shineI) { shineLoop(); } });
 

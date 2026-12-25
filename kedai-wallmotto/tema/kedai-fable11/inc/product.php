@@ -23,8 +23,11 @@ function f11_product_data( $product ) {
 		'unframed' => array(),
 		'framed'   => array(),
 		'extra'    => (float) $ship['extra'],
-		'intl'     => array( 'ship' => array_map( 'floatval', $intl['unframed'] ), 'extra' => (float) $intl['extra'], 'weeks' => f11_eta_weeks_text( 'intl' ) ),
-		'eu'       => array( 'ship' => array_map( 'floatval', $eu['unframed'] ) ),
+		'intl'     => array( 'ship' => array_map( 'floatval', $intl['unframed'] ), 'extra' => (float) $intl['extra'], 'extra_by' => (object) array_map( 'floatval', $intl['extra_by'] ), 'weeks' => f11_eta_weeks_text( 'intl' ) ),
+		'eu'       => array( 'ship' => array_map( 'floatval', $eu['unframed'] ), 'extra' => (float) $eu['extra'], 'extra_by' => (object) array_map( 'floatval', $eu['extra_by'] ) ),
+		// v0.11.56: negara pelawat dibaca di pelayar (halaman dicache); senarai ini menentukan zon kadar dan negara yang tidak dilayan.
+		'vat'      => f11_vat_countries(),
+		'noship'   => f11_no_ship_countries(),
 		'eta'      => get_option( 'f11_eta_days' ) ? get_option( 'f11_eta_days' ) : null,
 		'hol'      => f11_holidays(),
 	);
@@ -107,7 +110,7 @@ function f11_size_guide_dialog( $product, $d ) {
 	}
 	if ( ! empty( $d['unframed'] ) ) {
 		$img  = f11_attachment_by_file( $product->get_slug() . '-poster-sizes' );
-		$out .= '<section class="f11-sg__p"><h3>Printed poster, ' . count( $d['unframed'] ) . ' sizes</h3><p>We print the size you choose. The frame is not included.</p>';
+		$out .= '<section class="f11-sg__p"><h3>Printed poster, ' . count( $d['unframed'] ) . ' sizes</h3><p>We print the size you choose. The frame is not included. Buying a frame outside the US? Go by the centimeters: 24×36 in is sold as 61×91 cm.</p>';
 		$out .= $img ? wp_get_attachment_image( $img, 'full', false, array( 'class' => 'f11-sg__img', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(min-width: 600px) 560px, 100vw' ) ) : '';
 		$out .= '<table><thead><tr><th scope="col">Inches</th><th scope="col">Centimeters</th><th scope="col">Price</th></tr></thead><tbody>';
 		foreach ( f11_sizes() as $k => $z ) {
@@ -508,12 +511,13 @@ function f11_buybox( $product, $d ) {
 		<?php endif; ?>
 
 		<div class="f11-fs" role="radiogroup" aria-labelledby="f11-l-size" data-f11-size hidden>
-			<div class="f11-lab f11-lab--row"><span id="f11-l-size">Size, in inches</span><a class="f11-link f11-link--sm" data-f11-sg href="<?php echo esc_url( home_url( '/size-guide/' ) ); ?>">Size guide</a></div>
+			<div class="f11-lab f11-lab--row"><span id="f11-l-size" data-f11-sizelab>Size, in inches</span><a class="f11-link f11-link--sm" data-f11-sg href="<?php echo esc_url( home_url( '/size-guide/' ) ); ?>">Size guide</a></div>
 			<div class="f11-chips f11-chips--size">
 			<?php
 			foreach ( $sizes as $k => $z ) {
 				$p = isset( $d['unframed'][ $k ] ) ? f11_money( $d['unframed'][ $k ]['price'] ) : '';
-				echo f11_chip( 'f11_size', $k, esc_html( $z['label'] ), '<span data-f11-sp="' . esc_attr( $k ) . '">' . esc_html( $p ) . '</span>' ); // v0.11.33: tiada saiz dipilih awal; pembeli pilih sendiri (pemilik 23 Dis 2026). phpcs:ignore
+				// v0.11.56: baris cm (f11-chip__c) ditulis tersorok; product.js membukanya hanya untuk pelawat luar AS.
+				echo f11_chip( 'f11_size', $k, esc_html( $z['label'] ), '<span class="f11-chip__c" hidden>' . esc_html( f11_size_cm_round( $z ) ) . '<span class="f11-chip__u"> cm</span></span><span data-f11-sp="' . esc_attr( $k ) . '">' . esc_html( $p ) . '</span>' ); // v0.11.33: tiada saiz dipilih awal; pembeli pilih sendiri (pemilik 23 Dis 2026). phpcs:ignore
 			}
 			?>
 			</div>
@@ -534,7 +538,7 @@ function f11_buybox( $product, $d ) {
 
 		<input type="hidden" name="f11_add" value="<?php echo (int) $product->get_id(); ?>">
 		<div class="f11-buy__cta">
-			<p class="f11-buy__sum" data-f11-sum hidden><span data-f11-sum-a></span><strong></strong><span class="f11-buy__sum-x">Outside the US? Your cart shows the shipping for your country.</span></p>
+			<p class="f11-buy__sum" data-f11-sum hidden><span data-f11-sum-a></span><strong></strong><span class="f11-buy__sum-x" data-f11-sum-x>Outside the US? Your cart shows the shipping for your country.</span></p>
 			<button type="submit" class="f11-btn f11-btn--buy f11-btn--full is-wait" data-f11-submit aria-describedby="f11-buy-msg"><span data-f11-submit-t>Choose a format</span></button>
 			<p class="f11-buy__msg" id="f11-buy-msg" role="status" aria-live="polite" data-f11-msg></p>
 		</div>
@@ -544,7 +548,7 @@ function f11_buybox( $product, $d ) {
 			<?php
 			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 			$ship_i = f11_ship_table( 'intl' );
-			echo f11_tb_row( 'truck', 'Printed poster: ships to most countries', sprintf( 'US shipping from %1$s, EU and UK from %3$s, other countries from %2$s. Prices in US dollars.', f11_money( min( $ship['unframed'] ) ), f11_money( min( $ship_i['unframed'] ) ), f11_money( min( f11_ship_table( 'eu' )['unframed'] ) ) ), 'landing' );
+			echo f11_tb_row( 'truck', 'Printed poster: ships to most countries', sprintf( 'US shipping from %1$s, EU and UK from %3$s, other countries from %2$s. Prices in US dollars.', f11_money( min( $ship['unframed'] ) ), f11_money( min( $ship_i['unframed'] ) ), f11_money( min( f11_ship_table( 'eu' )['unframed'] ) ) ), 'landing', ' data-f11-landship' );
 			echo f11_tb_row( 'download', 'Digital file: instant download', 'Nothing is shipped. You print it yourself.', 'landing' );
 			echo f11_tb_row( 'download', 'Download right after payment', 'The link is on the confirmation page and in your email.', 'digital' );
 			echo f11_tb_row( 'mail', 'Trouble with a file?', 'Email us and we send the link again.', 'digital' );

@@ -230,6 +230,20 @@ function f11_size_cm( $z ) {
 	return number_format( $z['w'] * 2.54, 1 ) . ' × ' . number_format( $z['h'] * 2.54, 1 );
 }
 
+/** v0.11.56: ukuran sentimeter dibundar ("46×61") untuk butang saiz pelawat luar AS; ukuran tepat kekal f11_size_cm(). */
+function f11_size_cm_round( $z ) {
+	return round( $z['w'] * 2.54 ) . '×' . round( $z['h'] * 2.54 );
+}
+
+/**
+ * v0.11.56: nama bingkai metrik yang SAMA saiz dengan saiz inci, jika ada. Hanya 24×36 in (60.96 × 91.44 cm): dijual sebagai
+ * "61×91 cm" di luar AS (IKEA, JYSK; disemak 26 Dis 2026). Saiz lain tiada padanan metrik tepat (40×50 cm lebih kecil daripada 16×20 in).
+ */
+function f11_size_frame_cm( $key ) {
+	$m = apply_filters( 'f11_size_frame_cm', array( '24x36' => '61×91' ) );
+	return isset( $m[ $key ] ) ? $m[ $key ] : '';
+}
+
 /**
  * Thumbnail design produk bagi setiap saiz jualan: <slug>-poster-size-<saiz>.webp (dari 5 fail cetak Printify,
  * didaftar oleh semak_gambar.py daftar-saiz-5). Pulangan: saiz => URL fail asal; kosong jika tidak lengkap 5.

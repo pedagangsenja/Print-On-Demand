@@ -7,7 +7,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'F11_VER', '0.11.55' );
+define( 'F11_VER', '0.11.56' );
 define( 'F11_PINTEREST', 'https://www.pinterest.com/wallmotto/' );
 // Audit Akaun 2 (N15): editor fail tema / plugin dalam wp-admin ditutup. Kemas kini tema (f11/v1/tema) dan plugin tidak terjejas.
 if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
@@ -116,6 +116,15 @@ add_action(
 				'checkout' => wc_get_checkout_url(),
 				'shipNote' => sprintf( 'US shipping is %1$s for the first print (%4$s for a 24×36) and %2$s for each extra print. EU, UK and Norway from %5$s with VAT, other countries from %3$s. Your cart shows the exact amount.', f11_money( min( $t['unframed'] ) ), f11_money( $t['extra'] ), f11_money( min( f11_ship_table( 'intl' )['unframed'] ) ), f11_money( max( $t['unframed'] ) ), f11_money( min( f11_ship_table( 'eu' )['unframed'] ) ) ),
 			);
+			// v0.11.56: kadar zon luar AS [cetakan pertama, 24×36, setiap cetakan tambahan dari] + senarai negara, supaya nota laci troli ditulis untuk negara pelawat.
+			foreach ( array( 'eu', 'intl' ) as $z ) {
+				$zt = f11_ship_table( $z );
+				if ( ! empty( $zt['unframed'] ) ) {
+					$cfg['shipZ'][ $z ] = array( (float) min( $zt['unframed'] ), (float) max( $zt['unframed'] ), (float) $zt['extra'] );
+				}
+			}
+			$cfg['vat']    = f11_vat_countries();
+			$cfg['noship'] = f11_no_ship_countries();
 			wp_add_inline_script( 'f11-site', 'window.f11cfg=' . wp_json_encode( $cfg ) . ';', 'before' );
 		}
 		if ( is_404() || f11_is_done_view() || f11_is_hak_view() || ( is_page() && ! is_front_page() && ! f11_is_block_view() && ! ( function_exists( 'is_account_page' ) && is_account_page() ) ) ) {

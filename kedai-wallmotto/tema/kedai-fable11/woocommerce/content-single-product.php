@@ -171,6 +171,9 @@ $json['sizes']  = array_map(
 	},
 	f11_sizes()
 );
+foreach ( $json['sizes'] as $f11_k => $f11_v ) {
+	$json['sizes'][ $f11_k ]['fcm'] = f11_size_frame_cm( $f11_k ); // v0.11.56: bingkai metrik yang sama saiz (24×36 in = 61×91 cm)
+}
 $json['api']    = esc_url_raw( rest_url( 'wc/store/v1/' ) );
 $json['cartUrl'] = wc_get_cart_url();
 echo '<script type="application/json" id="f11-product-data">' . wp_json_encode( $json ) . '</script>';

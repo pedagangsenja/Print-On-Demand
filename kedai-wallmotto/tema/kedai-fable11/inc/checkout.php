@@ -139,9 +139,10 @@ function f11_cart_assure() {
 	// Bila sampai: diulang di troli dan checkout (Audit Web 2). Dua versi ditulis; cart.js menukar ikut negara pos.
 	$cc  = function_exists( 'WC' ) && WC()->customer ? (string) WC()->customer->get_shipping_country() : '';
 	$us  = f11_eta_text( time(), 'unframed' );
+	$in  = f11_eta_text( time(), 'intl' ); // v0.11.56: tarikh sebenar menggantikan "2 to 8 weeks" (keputusan pemilik 26 Dis 2026)
 	$eta = array(
 		'us'   => $us ? 'Estimated delivery ' . $us : 'Printed to order in the USA',
-		'intl' => 'Usually arrives in ' . f11_eta_weeks_text( 'intl' ),
+		'intl' => $in ? 'Estimated delivery ' . $in : 'Usually arrives in ' . f11_eta_weeks_text( 'intl' ),
 	);
 	$out .= '<div class="f11-assure__row" data-f11-as="ship"' . ( $digital ? ' hidden' : '' ) . '>' . f11_icon( 'truck', 22 ) . '<div><div class="f11-assure__t" data-f11-z data-us="' . esc_attr( $eta['us'] ) . '" data-intl="' . esc_attr( $eta['intl'] ) . '">' . esc_html( $eta[ f11_ship_zone( $cc ) ] ) . '</div><div class="f11-assure__d" data-f11-z data-us="' . esc_attr( f11_print_origin( 'us' ) . ' We email your tracking number when it ships.' ) . '" data-intl="' . esc_attr( f11_print_origin( 'intl' ) . ' We email your tracking number when it ships.' ) . '">' . esc_html( f11_print_origin( f11_ship_zone( $cc ) ) ) . ' We email your tracking number when it ships.</div></div></div>';
 	if ( $r ) {
@@ -187,8 +188,11 @@ function f11_cart_shipto() {
 	$out     = '<div class="f11-shipto" data-f11-as="ship"' . ( $digital ? ' hidden' : '' ) . '><label for="f11-shipto">Shipping to</label>';
 	// Blok Cart menapis atribut value/selected pada <option>, jadi senarai negara diisi oleh cart.js daripada window.f11ship.
 	$out    .= '<div class="f11-shipto__f"><select id="f11-shipto" data-f11-shipto autocomplete="country"><option>' . esc_html( isset( $all[ $cur ] ) ? $all[ $cur ] : $all['US'] ) . '</option></select></div>';
-	$n_i  = 'Delivery outside the US usually takes ' . f11_eta_weeks_text( 'intl' ) . '. Your country may charge import duties or taxes on delivery. Prices are in US dollars.';
-	$n_e  = 'Delivery outside the US usually takes ' . f11_eta_weeks_text( 'intl' ) . '. Shipping to the EU, the UK and Norway already includes VAT. Prices are in US dollars.';
+	// v0.11.56: tarikh sebenar (hari bekerja yang sama dengan halaman produk dan emel) menggantikan "usually takes 2 to 8 weeks".
+	$n_d  = f11_eta_text( time(), 'intl' );
+	$n_d  = $n_d ? 'Estimated delivery ' . $n_d . '.' : 'Delivery outside the US usually takes ' . f11_eta_weeks_text( 'intl' ) . '.';
+	$n_i  = $n_d . ' Your country may charge import duties or taxes on delivery. Prices are in US dollars.';
+	$n_e  = $n_d . ' Shipping to the EU, the UK and Norway already includes VAT. Prices are in US dollars.';
 	$out .= '<p class="f11-shipto__n" data-f11-shipto-note data-f11-z data-us="' . esc_attr( $n_i ) . '" data-intl="' . esc_attr( $n_i ) . '" data-eu="' . esc_attr( $n_e ) . '"' . ( 'US' === $cur ? ' hidden' : '' ) . '>' . esc_html( 'eu' === f11_rate_zone( $cur ) ? $n_e : $n_i ) . '</p>';
 	return $out . '</div>';
 }

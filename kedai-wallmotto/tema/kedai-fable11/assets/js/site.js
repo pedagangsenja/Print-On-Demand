@@ -5,6 +5,41 @@
 	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	var qa = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
 
+	/* v0.11.56: negara pelawat, supaya halaman produk, troli dan checkout papar ukuran cm, kos pos dan tarikh sampai ikut negara.
+	   Halaman dicache, jadi negara dibaca di pelayar: 1) ?f11cc=XX (pratonton pemilik, untuk paparan itu sahaja);
+	   2) negara yang pembeli pilih sendiri di troli atau checkout (localStorage f11cc, ditulis hanya bila pembeli menukarnya);
+	   3) Cloudflare /cdn-cgi/trace (baris loc=XX; dijawab di pinggir rangkaian, tidak sampai ke pelayan kedai).
+	   Tidak dapat dibaca = '' dan paparan kekal seperti dahulu (AS). */
+	var ccV = null, ccQ = [], ccBusy = false;
+	function ccOk(v) { return typeof v === 'string' && /^[A-Z]{2}$/.test(v) && v !== 'XX' && v !== 'T1' ? v : ''; }
+	F.setCountry = function (cc) {
+		cc = ccOk(cc);
+		if (!cc) { return; }
+		ccV = cc;
+		try { localStorage.setItem('f11cc', cc); } catch (e) {}
+	};
+	F.country = function (cb) {
+		if (ccV !== null) { cb(ccV); return; }
+		ccQ.push(cb);
+		if (ccBusy) { return; }
+		ccBusy = true;
+		var done = function (v) { ccV = ccOk(v); ccQ.splice(0).forEach(function (f) { f(ccV); }); };
+		var m = /[?&]f11cc=([A-Za-z]{2})(?:&|$)/.exec(location.search), v = m ? ccOk(m[1].toUpperCase()) : '';
+		if (!v) { try { v = ccOk(localStorage.getItem('f11cc') || ''); } catch (e) { v = ''; } }
+		if (v || !window.fetch) { done(v); return; }
+		fetch('/cdn-cgi/trace', { cache: 'no-store', credentials: 'omit' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+			var k = /^loc=([A-Z]{2})\s*$/m.exec(t || '');
+			done(k ? k[1] : '');
+		}).catch(function () { done(''); });
+	};
+	/* Nama negara dalam ayat Inggeris ("Germany", "the UK"). Pelayar tanpa Intl.DisplayNames: '' dan pemanggil menulis "your country". */
+	F.cname = function (cc) {
+		var n = { US: 'US', GB: 'UK', CD: 'DR Congo', CG: 'Congo' }[cc] || '';
+		if (!n) { try { n = new Intl.DisplayNames(['en'], { type: 'region', style: 'short' }).of(cc) || ''; } catch (e) { n = ''; } }
+		if (!n || n === cc || /^Unknown/.test(n)) { return ''; }
+		return (/^(United |U[KS]$|UAE$|Netherlands$|Philippines$|Bahamas$|Maldives$|Seychelles$|Gambia$|Comoros$)|(Islands|Republic|Emirates|Territories)$/.test(n) ? 'the ' : '') + n;
+	};
+
 	/* Laci umum: buka, tutup, Esc, pulangkan fokus. */
 	function Sheet(el, opener) {
 		var last = null;
@@ -173,7 +208,12 @@
 		var sub = el('div', 'f11-cs__sub'); sub.appendChild(el('span', '', 'Subtotal')); sub.appendChild(el('span', '', money(cart.totals.total_items, cart.totals)));
 		foot.appendChild(sub);
 		if (cart.needs_shipping === false) { foot.appendChild(el('p', 'f11-cs__note', 'Digital file: nothing is shipped. Your files are ready right after payment.')); }
-		else if (cfg.shipNote) { foot.appendChild(el('p', 'f11-cs__note', cfg.shipNote)); }
+		else if (cfg.shipNote) {
+			/* v0.11.56: pelawat luar AS yang negaranya sudah diketahui membaca kos pos ke negaranya sendiri, bukan ayat umum yang bermula dengan AS. */
+			var note = cfg.shipNote, zk = ccV && ccV !== 'US' && (cfg.noship || []).indexOf(ccV) < 0 ? ((cfg.vat || []).indexOf(ccV) >= 0 ? 'eu' : 'intl') : '', zr = zk && cfg.shipZ ? cfg.shipZ[zk] : null, usd = function (n) { return '$' + Number(n).toFixed(2); };
+			if (zr) { note = 'Shipping to ' + (F.cname(ccV) || 'your country') + ' is ' + usd(zr[0]) + (zk === 'eu' ? ' with VAT' : '') + ' for the first print' + (zr[1] > zr[0] ? ' (' + usd(zr[1]) + ' for a 24×36)' : '') + ' and from ' + usd(zr[2]) + ' for each extra print. Your cart shows the exact amount.'; }
+			foot.appendChild(el('p', 'f11-cs__note', note));
+		}
 		var a = el('a', 'f11-btn f11-btn--buy f11-btn--full', 'Checkout'); a.href = cfg.checkout; foot.appendChild(a);
 		var b = el('a', 'f11-btn f11-btn--ghost f11-btn--full', 'View cart'); b.href = cfg.cart; foot.appendChild(b);
 		sheet.open();

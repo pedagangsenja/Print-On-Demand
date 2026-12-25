@@ -783,3 +783,10 @@ body.f11-own .f11-pk__s li svg{display:block;flex:none;width:56px;height:56px;ma
 .f11-pk>p{margin:0 0 10px!important;font-size:15px;line-height:1.5;color:var(--f11-sub)}
 .f11-pk>p strong{color:var(--f11-ink)}
 
+/* v0.11.56: baris cm pada butang saiz, hanya untuk pelawat luar AS (product.js membuang atribut hidden dan menetapkan data-f11-geo="x").
+   Telefon: 11px supaya "28×36 cm" muat dalam butang 61px (skrin 360); di bawah 360 unit disorok kerana label sudah menyebut "inches and cm". */
+.f11-chip__c{display:block;font-size:11px;line-height:1.3;white-space:nowrap}
+.f11-chip__c[hidden]{display:none}
+.f11-pdp[data-f11-geo="x"] .f11-chips--size .f11-chip{height:70px}
+@media (max-width:359.98px){.f11-chip__u{display:none}}
+@media (min-width:600px){.f11-chip__c{font-size:12px}.f11-pdp[data-f11-geo="x"] .f11-chips--size .f11-chip{height:74px}}
