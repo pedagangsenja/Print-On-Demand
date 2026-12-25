@@ -91,15 +91,26 @@ def panjang(kod):
 WATAK = {
     "marker-besar": ("rounded marker capitals", "wide friendly capitals drawn with one thick round-tipped marker. The bars of A, E and H sit low, the leg of R is long and curved, the M has splayed legs, the S is a little bigger on top"),
     "berus-tinggi": ("tall skinny brush capitals", "tall slim capitals drawn with a soft brush pen, thick stems and slightly thinner bars with blunt round ends. B and R have a small high bowl and a long lower half, the bars of A, E and H sit low, and two T's side by side share one long bar"),
-    "marker-campur": ("chunky mixed-case marker letters", "tall chunky capitals drawn with one thick round-tipped marker, mixed with a round lowercase e and a lowercase n and r that are as tall as the capitals. The K kicks its leg out, the bars sit low"),
-    "gebu": ("bubbly tall capitals", "tall narrow bubbly capitals drawn with one thick round-tipped marker. The bars of A, E, F and R sit low, the legs of R and K kick outward, the S is top-heavy, the Y has a curved tail"),
+    "marker-cetak": ("rounded marker print", "friendly upper and lower case letters drawn with one thick round-tipped marker. The bowls of a, e and c are wide and open, the K kicks its leg out, the t is short with a curved foot, the i has a big round dot"),
+    "marker-campur": ("chunky marker capitals", "tall chunky capitals drawn with one thick round-tipped marker. The leg of R kicks outward, the bars of A, E, F and H sit low, the G has a short flat shelf, the S is a little bigger on top"),
+    "gebu": ("bubbly tall capitals", "tall narrow bubbly capitals drawn with one thick round-tipped marker. The bars of A, E, F and R sit low, the legs of R and K kick outward, the S is top-heavy, the N leans a little"),
     "kecil-melantun": ("chunky bouncy lowercase letters", "chunky lowercase letters drawn with a thick felt marker. The m has uneven humps, the t is tall with a short tilted bar, the l is one long stick, the y and g have long curled tails"),
     "gelung-marker": ("loopy lowercase marker letters", "round lowercase letters drawn with one medium-thick marker line, relaxed like cursive but mostly unjoined. The f, d and y have open loops, the s is small and curly, the g has a big round tail"),
+    "kurus-tinggi": ("tall skinny marker print", "tall narrow upper and lower case letters drawn with one medium marker line. The stems of L, t, l and b are very long, the bowls of o, e, a and g are small ovals, the g has a long curled tail, the M has a deep middle point"),
+    "caps-tinggi-nipis": ("tall skinny capitals", "very tall slim capitals drawn with one medium felt-pen line. The O is a long oval, the M and E are narrow, the S is a long slim curve with a small curl at both ends, the K stands on long legs, the bars of H and E sit high"),
     "caps-tebal-tinggi": ("tall bold marker capitals", "tall narrow capitals drawn with one thick soft marker. The bars of A, E and H sit low, the U and O are long and slim, the G has a short flat shelf, the W has uneven points"),
+    "caps-bola": ("storybook capitals with dot ends", "tall slim capitals drawn with one medium line, and every loose stroke end finishes in a small round dot. The bars sit low, the S is long and curvy, the W has a tall middle point, the Y has a curved tail"),
+    "campur-kemas": ("tidy round marker capitals", "round tidy capitals drawn with one medium-thick marker line. The O is a full round circle, the K kicks its leg out, the W has uneven points, the bars of A and R sit low"),
     "cetak-kemas": ("neat round handwriting", "neat upright handwriting in upper and lower case drawn with one medium marker line. The tall letters are twice as high as the small ones, the f has a wide hook, the r is a short stem with a curl, the y has a curved tail"),
+    "gelung-halus": ("airy lowercase handwriting", "round airy lowercase letters drawn with one medium pen line, mostly unjoined. The f has a tall open loop, the g has a looped tail, the k has a small curled arm, the b is a tall stem with a wide round bowl"),
     "kecil-bulat": ("round lowercase marker letters", "round calm lowercase letters drawn with one medium-bold marker line. The o, b and c are full circles, the z is wide, the y has one curved tail, the h has a tall stem"),
 }
-CAPS = {"marker-besar", "berus-tinggi", "marker-campur", "gebu", "caps-tebal-tinggi"}
+KILAU = "Two tiny four-pointed sparkles sit at the upper corner of the block."
+HATI = "One small solid heart sits beside the last word."
+KOSONG = "The lettering is the only thing on the page."
+HIASAN = {"FB21": HATI + " " + KILAU, "FB06": HATI, "FB05": HATI, "FB07": HATI, "FB20": HATI, "FB19": HATI, "FB29": KILAU, "FB13": KILAU, "FB22": KILAU, "FB14": KILAU,
+          "FB25": "One tiny simple daisy sits beside the last word.", "FB24": "Three short curved lines burst out from the upper corner of the block."}
+CAPS = {"marker-besar", "berus-tinggi", "marker-campur", "gebu", "caps-tinggi-nipis", "caps-tebal-tinggi", "caps-bola", "campur-kemas"}
 
 
 def _comel(kod):
@@ -127,7 +138,7 @@ def cetakan(kod):
     baris, nama, watak, bil = _comel(kod)
     teks = "\n".join(baris)
     return (f'Hand-lettered quote print by a modern lettering artist, cute and cozy, solid black ink on plain white paper, scanned flat. '
-            f'The lettering reads, in {bil}, "{teks}". The letters are {watak}. {SUSUN} One small solid heart sits beside the last word and two tiny four-pointed sparkles sit at the upper corner of the block. '
+            f'The lettering reads, in {bil}, "{teks}". The letters are {watak}. {SUSUN} {HIASAN.get(kod.split("@")[0], KOSONG)} '
             f'Every letter is one solid flat black shape with smooth clean edges.')
 
 
@@ -138,13 +149,4 @@ def berwarna(kod, huruf="raspberry pink", latar="pale pink and cream vertical st
             f'The lettering is solid {huruf} and reads, in {bil}, "{teks}". The letters are {watak}. {SUSUN} Every letter is one solid flat {huruf} shape with smooth clean edges.')
 
 
-def lukis_semula(kod):
-    """Dengan rujukan rujukan/font/<kod>.png: ayat yang sama ditaip dengan font kita sendiri (OFL), FLUX melukis semula sebagai tulisan tangan."""
-    baris, nama, watak, bil = _comel(kod)
-    teks = "\n".join(baris)
-    return (f'Redraw the lettering of the first image as original hand lettering by a modern lettering artist. Keep the same {bil} reading "{teks}", the same letter size, the same stroke thickness and the same wide empty white margin. '
-            f'Every letter is drawn individually by hand: {watak}. The letters hop slightly up and down, each tilted a few degrees, and a letter that appears twice gets a slightly different shape each time. '
-            f'Solid flat black letters with smooth clean edges on a plain white background.')
-
-
-POSTER = {pratonton, cetakan, berwarna, lukis_semula}  # kanvas 2:3 dengan tepi kosong, bukan huruf penuh bingkai
+POSTER = {pratonton, cetakan, berwarna}  # kanvas 2:3 dengan tepi kosong, bukan huruf penuh bingkai
