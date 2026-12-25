@@ -357,7 +357,7 @@ add_action(
 							'url'   => $r ? array_map( static fn( $n ) => $a['url'] . '/jana/' . $slug . '/' . $n, array_merge( array_keys( $r['fail'] ), array( $r['zip'] ) ) ) : array(),
 						);
 					}
-					return array( 'memori' => ini_get( 'memory_limit' ), 'gd' => function_exists( 'imagecreatefrompng' ), 'zip' => class_exists( 'ZipArchive' ), 'design' => (object) $out );
+					return array( 'memori' => ini_get( 'memory_limit' ), 'gd' => function_exists( 'imagecreatefrompng' ), 'zip' => class_exists( 'ZipArchive' ), 'kerja_menunggu' => count( as_get_scheduled_actions( array( 'hook' => 'f11_dg_jana', 'status' => 'pending', 'per_page' => 50 ), 'ids' ) ), 'design' => (object) $out );
 				},
 			)
 		);
