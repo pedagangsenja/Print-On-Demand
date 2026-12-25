@@ -38,6 +38,8 @@ REV = {
 }
 DERMA = ("Create new artwork, using the first image only as the lettering-style donor: take its stroke construction, slant and line stacking, "
          "but none of its words. ")
+RUJUK = int(os.environ.get("RUJUK", 576))  # sisi panjang gambar rujukan; lebih kecil = lebih laju
+LANGKAH = (4, 6, 8, 16)
 FLUX3 = [f"{b}-0000{i}-of-00002.safetensors" for b in ("text_encoder/model", "transformer/diffusion_pytorch_model") for i in (1, 2)]
 MULA = time.time()
 
@@ -95,8 +97,14 @@ def flux2(kerja):
         yield k, p(prompt_embeds=emb[k], num_inference_steps=4, guidance_scale=1.0, **ukuran(k)).images[0]
 
 
-def flux3(kerja, langkah=16, rujuk=False, tulis=arahan):
-    """rujuk: gambar rujukan gaya = design kita sendiri dalam rujukan/<gaya>.png (bukan karya pereka lain)."""
+def resipi(k):
+    """Pilihan setiap gaya selepas ujian 25 Dis: berus kasar cukup 4 langkah; skrip dan ikal perlu 8 langkah + rujukan."""
+    return (4, False, kapsyen) if gaya(k) in ("berus-kering", "potong-tebal", "logo-marker", "marker-bersudut") else (8, True, arahan)
+
+
+def flux3(kerja, langkah=16, rujuk=False, tulis=arahan, pilih=None):
+    """rujuk: gambar rujukan gaya = design kita sendiri dalam rujukan/<gaya>.png (bukan karya pereka lain). pilih(k) menentukan ketiga-tiganya bagi setiap ayat."""
+    pilih = pilih or (lambda k: (langkah, rujuk, tulis))
     from diffusers import ModularPipeline
     from PIL import Image
     r = "unsloth/flux-3-image-klein"
@@ -114,6 +122,7 @@ def flux3(kerja, langkah=16, rujuk=False, tulis=arahan):
     te.load_components(dtype={"default": DT})
     emb = {}
     for k in kerja:
+        _, rujuk, tulis = pilih(k)
         st = te(prompt=(DERMA if rujuk and tulis is arahan else "") + tulis(k))
         emb[k] = {o.name: st.get(o.name) for o in teks.intermediate_outputs if st.get(o.name) is not None}
     del te
@@ -122,9 +131,10 @@ def flux3(kerja, langkah=16, rujuk=False, tulis=arahan):
     p = blok.init_pipeline(d)
     p.load_components(dtype={"vae": torch.float32, "default": DT})
     for k in kerja:
-        kw = ukuran(k)
+        kw, (langkah, rujuk, _) = ukuran(k), pilih(k)
         if rujuk:
             kw["image"] = Image.open(f"rujukan/{gaya(k)}.png").convert("RGB")
+            kw["image"].thumbnail((RUJUK, RUJUK))
         yield k, p(**emb[k], num_inference_steps=langkah, output="images", **kw)[0]
 
 
@@ -246,12 +256,12 @@ def qwen(kerja, langkah=4):
         yield k, p.image_processor.postprocess(p.vae.decode(z * sisihan + purata, return_dict=False)[0][:, :, 0])[0]
 
 
-MODEL = {"z-image": zimage, "flux2-klein": flux2,
-         **{f"flux3-{n}": partial(flux3, langkah=n) for n in (4, 8, 16)}, **{f"flux3r-{n}": partial(flux3, langkah=n, rujuk=True) for n in (4, 8, 16)},
-         **{f"flux3k-{n}": partial(flux3, langkah=n, tulis=kapsyen) for n in (4, 8, 16)},
-         **{f"flux3kr-{n}": partial(flux3, langkah=n, rujuk=True, tulis=sunting) for n in (4, 8, 16)},
-         **{f"flux3pendek-{n}": partial(flux3, langkah=n, tulis=pendek) for n in (4, 8, 16)},
-         **{f"flux3panjang-{n}": partial(flux3, langkah=n, tulis=panjang) for n in (4, 8, 16)},
+MODEL = {"z-image": zimage, "flux2-klein": flux2, "flux3": partial(flux3, pilih=resipi),
+         **{f"flux3-{n}": partial(flux3, langkah=n) for n in LANGKAH}, **{f"flux3r-{n}": partial(flux3, langkah=n, rujuk=True) for n in LANGKAH},
+         **{f"flux3k-{n}": partial(flux3, langkah=n, tulis=kapsyen) for n in LANGKAH},
+         **{f"flux3kr-{n}": partial(flux3, langkah=n, rujuk=True, tulis=sunting) for n in LANGKAH},
+         **{f"flux3pendek-{n}": partial(flux3, langkah=n, tulis=pendek) for n in LANGKAH},
+         **{f"flux3panjang-{n}": partial(flux3, langkah=n, tulis=panjang) for n in LANGKAH},
          "moss-image": moss, "qwen-image": qwen, "qwen-2langkah": partial(qwen, langkah=2),
          "sensenova-4": partial(sensenova, langkah=4), "sensenova-8": partial(sensenova, langkah=8)}
 

@@ -11,7 +11,7 @@ import os
 AWAL = "Create a hand-lettered quote artwork. {warna} "
 AKHIR = " The lettering block is large and fills most of the frame, with a small even margin on every side. Every letter is drawn by hand by a professional lettering artist, not a font. Exact spelling, no additional words, no symbols, no border, no signature."
 PUTIH = "Flat pure white lettering on a solid black background, no texture, crisp vector edges."
-BILANGAN = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+BILANGAN = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve", 13: "thirteen"}
 KUNCI = " Dynamic lockup: every baseline climbs from lower left to upper right at a steep angle, and the lines nest into each other, tall strokes of one line pushing up into the gaps of the line above, so there is no straight empty strip between the lines."
 TEGAK, LEBAR = (640, 960), (960, 640)
 # gaya: (warna, saiz kanvas, huraian)
@@ -46,9 +46,11 @@ AYAT = {
     "W12": ("berus-kering", ["You do not", "have to be", "perfect to be", "truly worth loving"]),
     "W16": ("berus-kering", ["The day you", "plant the seed", "is not the day", "you eat the fruit", "be patient"]),
     "W20": ("berus-kering", ["Be the reason", "someone smiles today", "and the calm", "someone remembers", "when the whole", "world gets loud", "again and again"]),
-    "W25": ("berus-kering", ["Some people arrive", "and make such", "a beautiful noise", "in your life", "that you stop", "missing the silence", "you once needed", "every single night"]),
+    "W24": ("berus-kering", ["Some people arrive", "and make such", "a beautiful noise", "in your life", "that you stop", "missing the silence", "you once needed", "every single night"]),
     "W30": ("berus-kering", ["Slow mornings and", "strong coffee and", "an open window", "taught me more", "about happiness than", "all the busy", "years I spent", "chasing things that", "never waited for", "me to arrive"]),
     "W40": ("berus-kering", ["One day you will", "look back and see", "that the quiet years", "were not wasted time", "they were deep roots", "growing under the snow", "holding you very still", "until the warm season", "came back to you", "and you finally bloomed"]),
+    "W50": ("berus-kering", ["Wake up before the noise", "and pour something warm", "sit beside the window", "until the sky turns gold", "write down three things", "you would hate to lose", "then carry that short list", "gently through the day", "because gratitude is quiet", "work that changes everything", "softly from deep within us all"]),
+    "W60": ("berus-kering", ["In this house we laugh", "too loud and eat dessert", "before dinner on Sundays", "we say sorry first and", "mean it every single time", "we dance in the kitchen", "forgive the broken plates", "hug longer than needed and", "leave the porch light on", "so everyone who wanders far", "from this small front door", "can always find the way", "back home"]),
 }
 BESAR = {"R1": ["Dare", "Hard"]}
 SENARAI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "senarai.txt")
