@@ -7,7 +7,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'F11_VER', '0.11.54' );
+define( 'F11_VER', '0.11.55' );
 define( 'F11_PINTEREST', 'https://www.pinterest.com/wallmotto/' );
 // Audit Akaun 2 (N15): editor fail tema / plugin dalam wp-admin ditutup. Kemas kini tema (f11/v1/tema) dan plugin tidak terjejas.
 if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
@@ -170,6 +170,10 @@ add_filter(
 	'intermediate_image_sizes_advanced',
 	function ( $sizes, $meta = array() ) {
 		$GLOBALS['f11_q_file'] = is_array( $meta ) && isset( $meta['file'] ) ? (string) $meta['file'] : '';
+		// Gambar pin (<slug>-poster-v2-pin-1.jpg) dibaca Pinterest dalam saiz penuh sahaja: simpan thumbnail untuk wp-admin, tiada salinan lain.
+		if ( preg_match( '/-pin-\d+(-\d+)?\.[a-z]+$/', $GLOBALS['f11_q_file'] ) ) {
+			return array_intersect_key( $sizes, array( 'thumbnail' => 1 ) );
+		}
 		return $sizes;
 	},
 	10,
