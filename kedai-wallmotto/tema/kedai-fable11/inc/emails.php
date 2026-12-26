@@ -1,10 +1,12 @@
 <?php
 /**
- * Empat emel pesanan dengan gaya yang sama:
+ * Emel pembeli dengan gaya yang sama. Empat emel utama:
  *   1. Pesanan disahkan           (WooCommerce "processing": pesanan dengan cetakan)
  *   2. Fail sedia dimuat turun    (WooCommerce "completed" bagi pesanan digital sahaja)
  *   3. Pesanan dihantar + jejak   (WooCommerce "completed" bagi pesanan dengan cetakan)
  *   4. Permintaan ganti diterima  (dihantar bila borang Contact dipilih "My poster arrived damaged")
+ * Dan tujuh emel yang jarang dihantar (v0.11.61, Audit Web 6 no. 4): bayar balik, bayaran gagal, menunggu bayaran, pautan bayar / butiran
+ * pesanan, nota, pesanan dibatalkan, permintaan batal diterima. Dahulu semuanya memakai teks asal WooCommerce.
  * Templat: woocommerce/emails/ dalam tema ini. Warna dan font ikut token Fable 11 (font sistem dalam emel).
  */
 defined( 'ABSPATH' ) || exit;
@@ -57,7 +59,53 @@ add_filter(
 	2
 );
 
-// Emel "on-hold" lalai WooCommerce tidak dipakai (bayaran kad dan PayPal disahkan serta-merta).
+// Emel yang jarang dihantar: subjek (%s = nombor pesanan) dan tajuk.
+$f11_mails = array(
+	'customer_failed_order'    => array( 'Your payment for order #%s didn’t go through', 'Your payment didn’t go through' ),
+	'customer_on_hold_order'   => array( 'Order #%s: waiting for your payment to confirm', 'We are waiting for your payment' ),
+	'customer_invoice'         => array( 'Order #%s is ready to pay', 'Your order is ready to pay' ),
+	'customer_invoice_paid'    => array( 'Details for your order #%s', 'Your order details' ),
+	'customer_note'            => array( 'A note about your order #%s', 'A note about your order' ),
+	'customer_cancelled_order' => array( 'Your order #%s has been cancelled', 'Your order has been cancelled' ),
+);
+foreach ( array_keys( $f11_mails ) as $f11_id ) {
+	add_filter(
+		'woocommerce_email_subject_' . $f11_id,
+		static function ( $s, $order ) use ( $f11_id, $f11_mails ) {
+			return $order instanceof WC_Order ? sprintf( $f11_mails[ f11_mail_kind( $f11_id, $order ) ][0], $order->get_order_number() ) : $s;
+		},
+		10,
+		2
+	);
+	add_filter(
+		'woocommerce_email_heading_' . $f11_id,
+		static function ( $h, $order = null ) use ( $f11_id, $f11_mails ) {
+			return $f11_mails[ f11_mail_kind( $f11_id, $order ) ][1];
+		},
+		10,
+		2
+	);
+}
+/** Pautan bayar untuk pesanan yang bayarannya gagal memakai subjek dan tajuk bayaran gagal. */
+function f11_mail_kind( $id, $order ) {
+	return 'customer_invoice' === $id && $order instanceof WC_Order && $order->has_status( 'failed' ) ? 'customer_failed_order' : $id;
+}
+add_filter(
+	'woocommerce_email_subject_customer_refunded_order',
+	static function ( $s, $order, $email = null ) {
+		return $order instanceof WC_Order ? sprintf( empty( $email->partial_refund ) ? 'Your order #%s has been refunded' : 'Part of your order #%s has been refunded', $order->get_order_number() ) : $s;
+	},
+	10,
+	3
+);
+add_filter(
+	'woocommerce_email_heading_customer_refunded_order',
+	static function ( $h, $order, $email = null ) {
+		return empty( $email->partial_refund ) ? 'Your order has been refunded' : 'Part of your order has been refunded';
+	},
+	10,
+	3
+);
 
 /* ---------- Kepingan HTML emel (jadual + gaya sebaris, selamat untuk klien emel) ---------- */
 
@@ -158,6 +206,11 @@ function f11_mail_summary( $order ) {
 		$rows[] = array( 'Tax', wc_price( $order->get_total_tax(), array( 'currency' => $order->get_currency() ) ), false );
 	}
 	$rows[] = array( 'Total', wc_price( $order->get_total(), array( 'currency' => $order->get_currency() ) ), true );
+	$back   = (float) $order->get_total_refunded();
+	if ( $back > 0 ) {
+		$rows[] = array( 'Refunded', '-' . wc_price( $back, array( 'currency' => $order->get_currency() ) ), false );
+		$rows[] = array( 'Total after refund', wc_price( (float) $order->get_total() - $back, array( 'currency' => $order->get_currency() ) ), true );
+	}
 	foreach ( $rows as $r ) {
 		$st   = $r[2] ? 'padding:12px 0 4px;border-top:1px solid ' . $c['line'] . ';font-size:17px;font-weight:600;color:' . $c['ink'] . ';' : 'padding:4px 0;font-size:15px;color:' . $c['sub'] . ';';
 		$out .= '<tr><td style="font-family:' . $ff . ';' . $st . '">' . esc_html( $r[0] ) . '</td><td align="right" style="font-family:' . $ff . ';' . $st . ( $r[2] ? '' : 'color:' . $c['ink'] . ';' ) . '">' . wp_kses_post( $r[1] ) . '</td></tr>';
@@ -232,7 +285,6 @@ function f11_mail_address( $order ) {
 function f11_mail_order_body( $order, $kind, $sent_to_admin = false, $plain_text = false, $email = null ) {
 	$parts = f11_order_parts( $order );
 	$no    = $order->get_order_number();
-	$first = trim( (string) $order->get_billing_first_name() );
 	$dl    = f11_mail_downloads( $order );
 	$one   = 1 === count( $parts['prints'] ) && 1 === (int) $parts['prints'][0]->get_quantity();
 	$date  = $order->get_date_created() ? $order->get_date_created()->getTimestamp() : time();
@@ -240,7 +292,7 @@ function f11_mail_order_body( $order, $kind, $sent_to_admin = false, $plain_text
 	$repl  = array( '30-day promise on every print', 'Damaged, or not happy with it? Tell us within 30 days of delivery and we reprint it or refund it.' );
 	// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 
-	echo f11_mail_p( $first ? 'Hi ' . esc_html( $first ) . ',' : 'Hi,' );
+	echo f11_mail_hi( $order );
 
 	if ( 'files' === $kind ) {
 		echo f11_mail_p( 'Thank you for your order #' . esc_html( $no ) . '. Your files are ready. Pick the one that matches your frame.' );
@@ -308,12 +360,36 @@ function f11_mail_order_body( $order, $kind, $sent_to_admin = false, $plain_text
 	if ( $hak ) {
 		echo '<div style="margin-top:22px;">' . f11_mail_rows( array( array( $hak[0], esc_html( $hak[1] ) . ' ' . f11_mail_link( 'Withdraw from this order', f11_hak_url() ) ) ) ) . '</div>';
 	}
+	f11_mail_order_end( $order, $sent_to_admin, $plain_text, $email );
+	// phpcs:enable
+}
 
+/** Baris sapaan. */
+function f11_mail_hi( $order ) {
+	$first = trim( (string) $order->get_billing_first_name() );
+	return f11_mail_p( $first ? 'Hi ' . esc_html( $first ) . ',' : 'Hi,' );
+}
+
+/** Bayaran gagal: ayat, butang ke halaman bayar pesanan (inc/bayar.php) dan bantuan. */
+function f11_mail_pay_again( $order ) {
+	return f11_mail_p( 'The payment for your order #' . esc_html( $order->get_order_number() ) . ' didn’t go through and nothing was charged. We saved the order, so you can try again.' )
+		. '<div style="margin:4px 0 22px;">' . f11_mail_button( 'Try payment again', $order->get_checkout_payment_url() ) . '</div>'
+		. f11_mail_rows(
+			array(
+				array( 'Paying by card?', 'Check the card number and the billing address, or choose PayPal instead. To keep your order private, the page may ask for this email address first.' ),
+				array( 'Still not working?', 'Reply to this email and we will help.' ),
+			)
+		);
+}
+
+/** Penutup setiap emel pesanan: ringkasan, cara bayar dan cangkuk WooCommerce. */
+function f11_mail_order_end( $order, $sent_to_admin = false, $plain_text = false, $email = null ) {
+	// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 	echo f11_mail_h2( 'Order summary' );
 	do_action( 'woocommerce_email_before_order_table', $order, $sent_to_admin, $plain_text, $email );
 	echo f11_mail_summary( $order );
 	if ( $order->get_payment_method_title() ) {
-		echo '<p style="margin:10px 0 0;font-family:' . f11_mail_font() . ';font-size:14px;line-height:1.5;color:' . f11_mail_colors()['sub'] . ';">' . ( $order->is_paid() ? 'Paid with ' : 'Payment method: ' ) . esc_html( wp_strip_all_tags( $order->get_payment_method_title() ) ) . '</p>';
+		echo '<p style="margin:10px 0 0;font-family:' . f11_mail_font() . ';font-size:14px;line-height:1.5;color:' . f11_mail_colors()['sub'] . ';">' . ( $order->is_paid() || $order->has_status( 'refunded' ) ? 'Paid with ' : 'Payment method: ' ) . esc_html( wp_strip_all_tags( $order->get_payment_method_title() ) ) . '</p>';
 	}
 	do_action( 'woocommerce_email_after_order_table', $order, $sent_to_admin, $plain_text, $email );
 	do_action( 'woocommerce_email_order_meta', $order, $sent_to_admin, $plain_text, $email );
