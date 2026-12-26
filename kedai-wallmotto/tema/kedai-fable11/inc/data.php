@@ -23,6 +23,7 @@ function f11_icon( $n, $s = 22, $w = '1.6' ) {
 		'download' => '<path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/>',
 		'x'        => '<path d="M6 6l12 12M18 6L6 18"/>',
 		'pencil'   => '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/>',
+		'frame'    => '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h8v10H8z"/>',
 		'file'     => '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
 		'printer'  => '<path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="9" rx="1.5"/><path d="M7 14h10v7H7z"/>',
 		'ruler'    => '<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v0"/>',

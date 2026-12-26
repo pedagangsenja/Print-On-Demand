@@ -10,6 +10,7 @@
  * 12  /favicon.ico disalin ke akar laman; pautan RSS dibuang (tiada blog).
  * 15  PayPal FraudNet hanya di troli dan checkout.
  * 16  Pemuat borang Hostinger Reach tidak dimuat (tiada borang Reach di laman).
+ * Audit Web 6 no. 3 (v0.11.61): /page/2/, /page/3/ dan seterusnya (salinan laman utama) dialih ke laman utama.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -125,6 +126,18 @@ add_filter(
 		return $robots;
 	},
 	20
+);
+
+// Laman utama ialah satu halaman, tetapi WordPress memaparkannya semula (200) di /page/2/, /page/3/ dan seterusnya.
+add_action(
+	'template_redirect',
+	static function () {
+		if ( is_front_page() && is_page() && max( (int) get_query_var( 'page' ), (int) get_query_var( 'paged' ) ) > 1 ) {
+			wp_safe_redirect( home_url( '/' ), 301 );
+			exit;
+		}
+	},
+	1
 );
 
 /* ---------- 9. Sitemap ---------- */

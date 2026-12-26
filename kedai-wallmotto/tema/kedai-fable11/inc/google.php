@@ -315,8 +315,9 @@ add_filter(
 			if ( $imgs ) {
 				$one['image'] = $imgs[0];
 			}
-			if ( ! empty( $markup['description'] ) ) {
-				$one['description'] = $markup['description'];
+			$about = trim( ( empty( $markup['description'] ) ? '' : $markup['description'] ) . ' ' . f11_format_note( $f, $s ) );
+			if ( '' !== $about ) {
+				$one['description'] = $about;
 			}
 			$one['offers'] = $offer;
 			$vars[]        = $one;

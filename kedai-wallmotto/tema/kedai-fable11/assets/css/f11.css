@@ -473,7 +473,8 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-grid--home[hidden]{display:none}
 /* v0.11.59: 7 design + kotak "See all" pada semua skrin (2 atau 4 lajur), supaya sama dengan /shop/?show=picks */
 .f11-grid--home>.f11-tile--see{grid-column:auto;align-self:start;aspect-ratio:4/5}
-@media (min-width:600px) and (max-width:1023.98px){.f11-grid--home{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* v0.11.61 (Audit Web 6 no. 7): baris empat kad (laman utama, troli kosong, 404, carian kosong) sebaris di tablet; produk berkaitan kekal tiga */
+@media (min-width:600px) and (max-width:1023.98px){.f11-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}.f11-rel .f11-grid--4{grid-template-columns:repeat(3,1fr)}}
 .f11-tile--see,.f11-tile--see:hover{align-items:center;gap:14px;text-align:center;color:var(--f11-ink)}
 .f11-tile__go{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--f11-ink);color:#fff}
 .f11-band3{display:flex;flex-direction:column;gap:16px;margin-top:40px;padding:24px;background:var(--f11-band)}

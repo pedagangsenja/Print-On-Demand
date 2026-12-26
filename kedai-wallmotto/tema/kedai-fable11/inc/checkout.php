@@ -5,16 +5,17 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-/** Checkout sebenar (bukan halaman "Order received"): kepala dan kaki ringkas, tiada menu. */
+/** Checkout sebenar dan halaman bayar pesanan (bukan halaman "Order received"): kepala dan kaki ringkas, tiada menu. */
 function f11_is_slim() {
-	return function_exists( 'is_checkout' ) && is_checkout() && ! is_wc_endpoint_url();
+	return function_exists( 'is_checkout' ) && is_checkout() && ( ! is_wc_endpoint_url() || f11_is_pay_view() );
 }
 
 function f11_header_slim() {
+	$back = f11_is_pay_view() ? array( wc_get_page_permalink( 'shop' ), 'Shop' ) : array( wc_get_cart_url(), 'Cart' );
 	?>
 	<header class="f11-head f11-head--slim" id="masthead">
 		<div class="f11-con f11-slim">
-			<a class="f11-slim__back" href="<?php echo esc_url( wc_get_cart_url() ); ?>"><?php echo f11_icon( 'chev', 18, '1.8' ); // phpcs:ignore ?><span>Cart</span></a>
+			<a class="f11-slim__back" href="<?php echo esc_url( $back[0] ); ?>"><?php echo f11_icon( 'chev', 18, '1.8' ); // phpcs:ignore ?><span><?php echo esc_html( $back[1] ); ?></span></a>
 			<a class="f11-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
 			<span class="f11-slim__safe"><?php echo f11_icon( 'lock', 17, '1.7' ); // phpcs:ignore ?><span>Secure</span></span>
 		</div>

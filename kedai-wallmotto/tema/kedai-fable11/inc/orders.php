@@ -252,14 +252,17 @@ function f11_order_summary_html( $order ) {
 add_action(
 	'template_redirect',
 	static function () {
-		if ( ( function_exists( 'is_wc_endpoint_url' ) && is_wc_endpoint_url( 'order-received' ) ) || is_page( 'downloads' ) ) {
+		$pay = f11_is_pay_view();
+		if ( $pay || ( function_exists( 'is_wc_endpoint_url' ) && is_wc_endpoint_url( 'order-received' ) ) || is_page( 'downloads' ) ) {
 			nocache_headers();
 			// LiteSpeed mengabaikan pengepala di atas: tanpa ini halaman "almost ready" terus dipapar selepas bayaran masuk (diuji 25 Dis).
 			if ( ! defined( 'DONOTCACHEPAGE' ) ) {
 				define( 'DONOTCACHEPAGE', true );
 			}
 			do_action( 'litespeed_control_set_nocache', 'halaman pesanan' );
-			header( 'Referrer-Policy: no-referrer' );
+			if ( ! $pay ) { // Halaman bayar: PayPal perlu tahu asal laman; dasar biasa (inc/kukuh.php) sudah menyembunyikan kunci daripada laman lain.
+				header( 'Referrer-Policy: no-referrer' );
+			}
 			add_filter( 'wp_robots', 'wp_robots_no_robots' );
 		}
 	}

@@ -11,6 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 const F11_HAK_FIELD = 'wallmotto/digital-now';
+const F11_HAK_LABEL = 'Deliver my digital files now. I agree that I lose my 14-day right to withdraw once the download starts.'; // Checkout dan halaman bayar pesanan (inc/bayar.php).
 
 /** Negara dengan hak batal 14 hari: EU 27 + UK + Norway (senarai VAT) + Iceland + Liechtenstein (EEA). */
 function f11_hak_countries() {
@@ -87,6 +88,24 @@ add_filter(
 	30
 );
 
+// Ayat asal WooCommerce menyebut "personalized products", yang tidak dijual di sini (v0.11.61, Audit Web 6 no. 6).
+add_action(
+	'template_redirect',
+	static function () {
+		if ( ! f11_is_hak_view() ) {
+			return;
+		}
+		add_filter(
+			'gettext_woocommerce',
+			static function ( $text, $original ) {
+				return 'Some items, like personalized products, may not be eligible. We review every request and reply by email.' === $original ? 'We review every request and reply by email.' : $text;
+			},
+			10,
+			2
+		);
+	}
+);
+
 /* ---------- 2. Kotak fail digital di checkout ---------- */
 
 add_action(
@@ -132,7 +151,7 @@ add_action(
 		woocommerce_register_additional_checkout_field(
 			array(
 				'id'            => F11_HAK_FIELD,
-				'label'         => 'Deliver my digital files now. I agree that I lose my 14-day right to withdraw once the download starts.',
+				'label'         => F11_HAK_LABEL,
 				'location'      => 'order',
 				'type'          => 'checkbox',
 				'required'      => $show,

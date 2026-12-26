@@ -262,3 +262,35 @@ body.f11-own .wc-block-components-validated-checkbox-control label{flex-wrap:wra
 body.f11-own .wc-block-components-validated-checkbox-control .wc-block-components-checkbox__label{flex:1 1 0;min-width:calc(100% - 34px)}
 body.f11-own .wc-block-components-validated-checkbox-control .wc-block-components-validation-error{flex:0 0 100%;margin:0;padding:0 0 0 32px}
 body.f11-own .wc-block-components-validated-checkbox-control .wc-block-components-validation-error>p{font-size:14px;line-height:1.4}
+
+/* ===== Halaman bayar pesanan (v0.11.61, inc/bayar.php): pautan bayar dalam emel, pembantu AI, bayaran gagal ===== */
+.f11 .f11-po>.f11-ty__sub{max-width:none}
+.f11-po .f11-ty__side,.f11-po__main{margin-top:26px}
+.f11 .f11-po h2.f11-ty__h2{margin:0 0 10px}
+.f11-po ul.payment_methods{margin:0 0 18px;padding:0;border:1px solid var(--f11-line);border-radius:var(--f11-r);list-style:none}
+.f11-po .wc_payment_method{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;margin:0;padding:0 16px}
+.f11-po .wc_payment_method+.wc_payment_method{border-top:1px solid var(--f11-line)}
+.f11-po .wc_payment_method>input{width:20px;height:20px;margin:0;accent-color:var(--f11-ink)}
+.f11-po .wc_payment_method>label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;min-height:54px;margin:0;padding:8px 0;font-size:16px;font-weight:600;cursor:pointer}
+.f11-po .wc_payment_method>label img{width:auto;height:24px;margin:0}
+.f11-po .payment_box{grid-column:1/-1;padding:0 0 14px;font-size:15px;line-height:1.45;color:var(--f11-sub)}
+.f11 .f11-po .payment_box p{margin:0}
+.f11-po__none{margin:0;padding:14px 16px;font-size:15px;line-height:1.45}
+.f11-po__ok{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px;font-size:15px;line-height:1.45;cursor:pointer}
+.f11-po__ok input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--f11-ink)}
+.f11 .f11-po__wait{margin:0 0 10px;font-size:15px;font-weight:600}
+.f11 .f11-po__wait.is-err{color:var(--f11-err)}
+.f11-po__btns.is-wait{opacity:.4;pointer-events:none}
+.f11-po #place_order{height:54px;font-size:18px}
+.f11 .f11-po__terms{margin:14px 0 0;font-size:14px;line-height:1.45;color:var(--f11-sub)}
+.f11 .f11-po__terms a{color:var(--f11-ink);text-decoration:underline;text-underline-offset:3px}
+.f11-po .f11-po__rows{margin-top:24px}
+.f11-checkoutpage--done .woocommerce-notices-wrapper:empty{display:none}
+.f11.f11-checkoutpage--done .woocommerce-error,.f11.f11-checkoutpage--done .woocommerce-info,.f11.f11-checkoutpage--done .woocommerce-message{max-width:640px;margin:0 0 18px;padding:12px 14px;border:1px solid var(--f11-line);border-radius:var(--f11-r);background:var(--f11-band);list-style:none;font-size:15px;font-weight:600;line-height:1.45}
+.f11.f11-checkoutpage--done .woocommerce-error{border-color:var(--f11-err);background:#fff;color:var(--f11-err)}
+.f11.f11-checkoutpage--done .woocommerce-error li{margin:0;padding:0}
+@media (min-width:1024px){
+.f11-po .f11-ty__cols{gap:56px}
+.f11-po .f11-ty__side{order:2}
+.f11-po__main{order:1;max-width:640px}
+}

@@ -1,6 +1,16 @@
 /* Fable 11: troli dan checkout. Kiraan item ikut stor troli WooCommerce (wp.data); butang "Add" cadangan cetakan kedua. */
 (function () {
 	'use strict';
+	/* v0.11.61: halaman bayar pesanan (inc/bayar.php). Fail digital ke EU, UK, Norway: butang bayar, termasuk butang PayPal, terkunci
+	   sehingga kotak setuju ditanda, supaya pembeli tidak meluluskan bayaran di PayPal dan kemudian ditolak oleh pelayan. */
+	var ok = document.getElementById('f11-digital-now'), btns = document.querySelector('[data-f11-pobtns]'), wait = document.querySelector('[data-f11-powait]');
+	if (ok && btns && wait) {
+		var lock = function () { btns.inert = !ok.checked; btns.classList.toggle('is-wait', !ok.checked); wait.hidden = ok.checked; wait.classList.remove('is-err'); };
+		ok.addEventListener('change', lock);
+		window.addEventListener('pageshow', lock); // Butang Back memulihkan keadaan kotak selepas skrip jalan.
+		document.querySelector('[data-f11-pogo]').addEventListener('click', function () { if (!ok.checked) { wait.classList.add('is-err'); ok.focus(); } });
+		lock();
+	}
 	var d = document, tries = 0;
 	function paint(n) {
 		if (window.f11 && window.f11.setCount) { window.f11.setCount(n); }
