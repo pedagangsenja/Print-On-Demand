@@ -48,8 +48,12 @@ def vektor(gambar, awalan, had):
     f = cv2.GaussianBlur(f, (0, 0), 1.0)
 
     luar = (f > .5).astype(np.uint8)
-    dalam = cv2.erode(cv2.morphologyEx(luar, cv2.MORPH_CLOSE, bulat(25)), bulat(17)) > 0  # jauh dari tepi: tebal huruf tidak berubah
-    huruf = luar & ~(dalam & (f < had))
+    penuh = cv2.morphologyEx(luar, cv2.MORPH_CLOSE, bulat(25))
+    _, label, stat, _ = cv2.connectedComponentsWithStats(penuh)
+    coretan = (stat[:, cv2.CC_STAT_AREA] > 150 ** 2)[label]  # titik percikan (bawah ~0.5 inci) dibiar padat
+    dalam = coretan & (cv2.erode(penuh, bulat(17)) > 0)  # jauh dari tepi: tebal huruf tidak berubah
+    puncak = cv2.dilate(f, np.ones((61, 61), np.uint8))  # terang setempat: coretan kelabu sekata tidak jadi berlubang
+    huruf = luar & ~(dalam & (f < had * puncak))
 
     pbm = b"P4\n%d %d\n" % (LEBAR, tinggi) + np.packbits(huruf, axis=1).tobytes()
     potrace = ["potrace", "-t", "20", "-a", "1.1", "-O", "0.4", "-o"]
