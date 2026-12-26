@@ -422,3 +422,18 @@
 	inp.addEventListener('blur', function () { setTimeout(function () { if (!box.contains(d.activeElement)) { close(); } }, 150); });
 	window.addEventListener('resize', function () { if (!box.hidden) { place(); } });
 })();
+
+/* v0.11.59: laman utama, jalur "Three prints ship for ..." ikut negara pelawat (kadar zon dari f11cfg.shipZ). AS atau tidak dapat dibaca = ayat asal. */
+(function () {
+	'use strict';
+	var b = document.querySelector('[data-f11-band3]'), cfg = window.f11cfg || {}, F = window.f11 || {};
+	if (!b || !F.country || !cfg.shipZ || !cfg.vat || !cfg.noship) { return; }
+	F.country(function (cc) {
+		if (!cc || cc === 'US' || cfg.noship.indexOf(cc) >= 0) { return; }
+		var eu = cfg.vat.indexOf(cc) >= 0, z = cfg.shipZ[eu ? 'eu' : 'intl'], h = b.querySelector('h2'), p = b.querySelector('p');
+		if (!z || !h || !p) { return; }
+		var sum = z[0] + 2 * z[2], usd = function (n) { return '$' + n.toFixed(2); };
+		h.textContent = 'Three prints ship for ' + usd(sum) + ' to ' + (F.cname(cc) || 'your country');
+		p.textContent = 'That is ' + usd(sum / 3) + ' each, instead of ' + usd(z[0]) + ' for one' + (eu ? ', VAT included' : '') + '. Mix any designs and sizes up to 18\u00d724.';
+	});
+})();

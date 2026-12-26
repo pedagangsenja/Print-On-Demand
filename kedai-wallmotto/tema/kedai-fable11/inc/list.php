@@ -182,6 +182,22 @@ function f11_theme_pills( $all = true ) {
 	return $out . '</nav>';
 }
 
+/**
+ * v0.11.59: tema sebagai kotak bergambar di laman utama. Gambar = gambar kategori WooCommerce (Products > Categories > Thumbnail).
+ * Jika satu tema belum ada gambar, semua dipapar sebagai pil teks supaya barisan tidak pincang.
+ */
+function f11_theme_tiles() {
+	$out = '';
+	foreach ( f11_theme_terms() as $t ) {
+		$id = (int) get_term_meta( $t->term_id, 'thumbnail_id', true );
+		if ( ! $id || ! wp_attachment_is_image( $id ) ) {
+			return f11_theme_pills( false );
+		}
+		$out .= '<a class="f11-tt__a" href="' . esc_url( get_term_link( $t ) ) . '">' . wp_get_attachment_image( $id, 'full', false, array( 'loading' => 'lazy', 'sizes' => '(min-width: 1280px) 384px, 31vw', 'alt' => '' ) ) . '<span>' . esc_html( $t->name ) . '</span></a>';
+	}
+	return $out ? '<nav class="f11-tt" aria-label="Themes">' . $out . '</nav>' : '';
+}
+
 /** Kos pos tiga cetakan (hingga 18×24) daripada jadual yang sama dengan checkout. */
 function f11_three_ship() {
 	$t     = f11_ship_table();
