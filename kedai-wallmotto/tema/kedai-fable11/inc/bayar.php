@@ -14,6 +14,26 @@ function f11_is_pay_view() {
 	return function_exists( 'is_wc_endpoint_url' ) && is_checkout() && is_wc_endpoint_url( 'order-pay' );
 }
 
+/* ---------- 0. Checkout: apa berlaku selepas "Pay" (v0.11.64, Audit Web 7) ----------
+ * "Debit & Credit Cards" terpilih dahulu tetapi tiada medan kad di bawahnya: kad dimasukkan di halaman PayPal selepas butang Pay.
+ * Satu baris di bawah setiap pilihan memberitahu langkah itu. Halaman bayar pesanan tidak diubah, kerana di situ butang PayPal membuka borang terus.
+ */
+add_filter(
+	'woocommerce_gateway_description',
+	static function ( $text, $id ) {
+		if ( is_admin() || ! function_exists( 'is_checkout' ) || ! is_checkout() || f11_is_pay_view() ) {
+			return $text;
+		}
+		$say = array(
+			'ppcp-card-button-gateway' => 'After you press Pay, you enter your card details on PayPal’s secure page.',
+			'ppcp-gateway'             => 'After you press Pay, you confirm the payment in PayPal.',
+		);
+		return $say[ $id ] ?? $text;
+	},
+	10,
+	2
+);
+
 /* ---------- 1. Pesanan yang tidak lagi perlu dibayar ---------- */
 
 add_action(
