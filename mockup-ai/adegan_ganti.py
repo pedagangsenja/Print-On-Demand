@@ -91,8 +91,8 @@ ATAS24 = [
 ]
 BILIK = [
     ("M0944", "Sudut baca", "16x20", C, "lavender", -17, 86, "jeriji", -1,
-     meja(-70, 60, PUTIH, 74, 34) + bunga(-34, 16, 74, r=4.5, h=11, rx=8, ry=7) + cawan(20, 18, 74, KRIM),
-     "{F} hangs flat on a {D} wall just above a slim white console table in a dreamy sunny room. A small white vase with a full bunch of white tulips stands on the left and one cream cup stands on the right.", {"luas": .29, "py": .45}),
+     meja(-70, 60, PUTIH, 74, 34) + bunga(-34, 16, 74, r=4.5, h=11, rx=8, ry=7) + buku(16, 18, 74, (KRIM, (240, 206, 198)), 20),
+     "{F} hangs flat on a {D} wall just above a slim white console table in a dreamy sunny room. A small white vase with a full bunch of white tulips stands on the left and two small plain notebooks without any text lie flat on the table.", {"luas": .29, "py": .45}),
     ("M0959", "Sudut baca", "18x24", C, "biru", 17, 86, "jeriji", 1,
      meja(-60, 70, OAK, 74, 34) + bunga(38, 16, 74, (244, 176, 170), 4.5, 11, PUTIH, 8, 7) + buku(-8, 18, 74, (KRIM, (240, 206, 198)), 20),
      "{F} hangs flat on a {D} wall just above a slim light oak console table in a dreamy sunny room. Two small plain notebooks without any text lie on the table and a small white vase with a full bunch of pink tulips stands on the right.", {"luas": .29, "py": .45}),
