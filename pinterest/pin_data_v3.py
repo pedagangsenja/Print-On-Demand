@@ -17,7 +17,7 @@ PIN = {
     175: ("show-up-early-manifesto", [
         ("M1320", "bawah", .7, .14, .4, 0, "Home gym wall art", "Gym", "Home Gym Wall Art: Show Up Early Manifesto Poster",
          "Twelve short rules in tall black capitals, set as one tight block. Gym motivation quotes for a home gym or garage gym, readable from across the room.", A,
-         "White poster with twelve lines of bold black capitals starting Show up early, work in silence, in an oak frame on a pale blue wall above folded pink and white towels, a pink water bottle and a dumbbell."),
+         "White poster with twelve lines of bold black capitals starting Show up early, work in silence, in an oak frame on a sunlit cream wall above folded pink and white towels, a pink water bottle and a dumbbell."),
         ("M0003", "penuh", .8, .45, .5, None, "", "Motivation", "Motivational Manifesto Poster in Bold Black and White",
          "Show up early, work in silence, learn something daily. A bold typography poster with a full list of rules to live by, for a bedroom, office or studio wall.", B,
          "Close view of a white manifesto poster with twelve lines of bold black capitals, in a brown wood frame leaning on a peach wall beside a white jug of daisies, with leaf shadows in warm sunlight."),

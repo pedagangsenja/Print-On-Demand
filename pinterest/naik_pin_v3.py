@@ -4,6 +4,7 @@ Selamat diulang: media dengan nama sama tidak dimuat naik semula. Skrip ini TIDA
 Guna (perlu WP_USER, WP_APP_PASSWORD; WP_URL lalai https://wallmotto.com):
   python3 naik_pin_v3.py <folder pin> media     muat naik 24 gambar + tulis giliran.json (tiada perubahan pada laman)
   python3 naik_pin_v3.py <folder pin> pasang    gambar butang Save (meta f11_pin_image) + giliran: 24 item baharu masuk, item set lama keluar
+  python3 naik_pin_v3.py <folder pin> isi       isi semula giliran daripada giliran.json (selepas tajuk, huraian atau alt dibetulkan)
   python3 naik_pin_v3.py <folder pin> undur     pulangkan gambar butang Save dan giliran daripada sandaran/"""
 import hashlib, json, os, sys
 import requests
@@ -91,6 +92,22 @@ def pasang():
     pastikan_off()
 
 
+def isi():
+    pastikan_off()
+    g, kini = json.load(open(f"{D}/giliran.json")), giliran()
+    if [x for x in kini if "-v3-" not in x["link"]]:
+        sys.exit("berhenti: ada item lain dalam giliran")
+    for x in g:
+        panggil("POST", f"/wp/v2/media/{x['media_id']}", json={"alt_text": x["alt_text"], "title": x["title"]})
+    for x in kini:
+        panggil("DELETE", "/wmpp/v1/queue", params={"qid": x["qid"]})
+    print("tambah", panggil("POST", "/wmpp/v1/queue", json={"items": g}))
+    q = giliran()
+    beza = [k for a, b in zip(g, q) for k in ("title", "description", "alt_text", "link", "image_url", "board_id") if a[k] != b[k]]
+    print("giliran", len(q), "; tidak sama dengan giliran.json:", beza if beza or len(q) != len(g) else "tiada")
+    pastikan_off()
+
+
 def undur():
     pastikan_off()
     for pid, p in json.load(open(f"{D}/sandaran/produk-pin.json")).items():
@@ -105,4 +122,4 @@ def undur():
     pastikan_off()
 
 
-{"media": media, "pasang": pasang, "undur": undur}[KERJA]()
+{"media": media, "pasang": pasang, "isi": isi, "undur": undur}[KERJA]()
