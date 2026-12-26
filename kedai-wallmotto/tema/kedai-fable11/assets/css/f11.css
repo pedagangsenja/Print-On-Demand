@@ -783,10 +783,16 @@ body.f11-own .f11-pk__s li svg{display:block;flex:none;width:56px;height:56px;ma
 .f11-pk>p{margin:0 0 10px!important;font-size:15px;line-height:1.5;color:var(--f11-sub)}
 .f11-pk>p strong{color:var(--f11-ink)}
 
-/* v0.11.56: baris cm pada butang saiz, hanya untuk pelawat luar AS (product.js membuang atribut hidden dan menetapkan data-f11-geo="x").
-   Telefon: 11px supaya "28×36 cm" muat dalam butang 61px (skrin 360); di bawah 360 unit disorok kerana label sudah menyebut "inches and cm". */
-.f11-chip__c{display:block;font-size:11px;line-height:1.3;white-space:nowrap}
-.f11-chip__c[hidden]{display:none}
-.f11-pdp[data-f11-geo="x"] .f11-chips--size .f11-chip{height:70px}
-@media (max-width:359.98px){.f11-chip__u{display:none}}
-@media (min-width:600px){.f11-chip__c{font-size:12px}.f11-pdp[data-f11-geo="x"] .f11-chips--size .f11-chip{height:74px}}
+/* v0.11.58 (pemilik 26 Dis 2026): butang unit in / cm di sebelah label Size; saiz lalai inci untuk semua pelawat. Menggantikan baris cm
+   automatik v0.11.56. Butang 24 px tinggi dengan kawasan ketik 42 px (::after). Semua keadaan ditulis kerana Kadence mewarnakan button:hover. */
+.f11-lab--size{align-items:center;margin-bottom:6px}
+.f11-lab__g{display:inline-flex;align-items:center;gap:10px}
+.f11-unit{display:inline-flex;padding:2px;border:1px solid var(--f11-field);border-radius:var(--f11-r);background:#fff}
+.f11-unit__b,.f11-unit__b:hover,.f11-unit__b:focus,.f11-unit__b:active{position:relative;min-width:36px;height:24px;margin:0;padding:0 8px;border:0;border-radius:4px;background:none;box-shadow:none;color:var(--f11-sub);font:600 13px/24px var(--f11-fb,inherit);letter-spacing:0;text-transform:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.f11-unit__b::after{content:"";position:absolute;inset:-9px -1px}
+.f11-unit__b[aria-pressed="true"],.f11-unit__b[aria-pressed="true"]:hover,.f11-unit__b[aria-pressed="true"]:focus,.f11-unit__b[aria-pressed="true"]:active{background:var(--f11-ink);color:#fff}
+.f11-unit__b:focus-visible{outline:2px solid var(--f11-ink);outline-offset:2px}
+.f11-chip [data-f11-u][hidden]{display:none}
+/* v0.11.58: bar beli pada skrin 360 hingga 374 px. Gambar kecil mengambil 48 px, jadi "Printed poster, 18×24" (147 px) terpotong dalam ruang 138 px
+   (diukur di live v0.11.56). Gambar kecil kini disorok sehingga 375 px, sama seperti di bawah 360 px. */
+@media (min-width:360px) and (max-width:374.98px){.f11-sticky__img{display:none!important}}

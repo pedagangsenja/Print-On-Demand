@@ -199,7 +199,10 @@
 			if (it.images && it.images[0]) { var im = el('img'); im.src = it.images[0].thumbnail || it.images[0].src; im.alt = ''; im.width = 56; im.height = 70; row.appendChild(im); }
 			var tx = el('div', 'f11-cs__tx');
 			tx.appendChild(el('div', 'f11-cs__n', decode(it.name)));
-			tx.appendChild(el('div', 'f11-cs__v', (it.variation || []).map(function (v) { return decode(v.value); }).join(', ') + (it.quantity > 1 ? ' × ' + it.quantity : '')));
+			var vt = (it.variation || []).map(function (v) { return decode(v.value); }).join(', ');
+			/* v0.11.58: pembeli yang memilih unit cm di halaman produk (sessionStorage f11unit) nampak cm di laci juga: "18×24 in (46×61 cm)". */
+			try { if (window.sessionStorage.getItem('f11unit') === 'cm') { vt = vt.replace(/(\d+)×(\d+) in\b/, function (m, a, b) { return m + ' (' + Math.round(a * 2.54) + '×' + Math.round(b * 2.54) + ' cm)'; }); } } catch (e) {}
+			tx.appendChild(el('div', 'f11-cs__v', vt + (it.quantity > 1 ? ' × ' + it.quantity : '')));
 			(it.item_data || []).forEach(function (x) { if (x.value) { tx.appendChild(el('div', 'f11-cs__v f11-cs__nf', decode(x.value))); } });
 			row.appendChild(tx);
 			row.appendChild(el('div', 'f11-cs__p', money(it.totals.line_subtotal, it.totals)));
