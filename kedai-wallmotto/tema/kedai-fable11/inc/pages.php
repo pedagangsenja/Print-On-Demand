@@ -283,7 +283,8 @@ function f11_contact_topics() {
 }
 
 function f11_contact_to() {
-	return apply_filters( 'f11_contact_to', get_option( 'admin_email' ) );
+	// Peti hello@: app Hostinger Mail di telefon pemilik memberi notifikasi untuk peti ini sahaja; salinan dimajukan ke Gmail (26 Dis 2026).
+	return apply_filters( 'f11_contact_to', f11_brand_email() );
 }
 
 /**
@@ -333,6 +334,18 @@ function f11_contact_form() {
 	return $out;
 }
 
+/** Hantar emel borang Contact. Dipakai oleh borang dan semakan berkala (inc/semak.php), supaya semakan menguji laluan yang sama. */
+function f11_contact_mail( $name, $email, $topic, $ord, $msg ) {
+	$brand = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+	$host  = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+	$body  = "New message from the Contact form on $host.\nReply to this email to answer the customer.\n\n"
+		. "Topic: $topic\nName: $name\nEmail: $email\nOrder: " . ( $ord ? $ord : '-' ) . "\n\n"
+		. "Message:\n$msg\n\n-- \nSent by the $brand website contact form.\n";
+	$rname = trim( preg_replace( '/[",;:<>\\\\]+/', ' ', $name ) );
+	$subj  = '[' . $brand . '] Contact form: ' . $topic . ( $ord ? ' (order ' . $ord . ')' : '' );
+	return (bool) wp_mail( f11_contact_to(), $subj, $body, array( 'Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . $rname . ' <' . $email . '>' ) );
+}
+
 /** Semak dan hantar mesej. Pulangkan true atau senarai medan yang salah. */
 function f11_contact_handle( $in ) {
 	$name  = isset( $in['f11_name'] ) ? sanitize_text_field( wp_unslash( $in['f11_name'] ) ) : '';
@@ -380,14 +393,7 @@ function f11_contact_handle( $in ) {
 	}
 	set_transient( $key, $n + 1, HOUR_IN_SECONDS );
 
-	$brand = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
-	$host  = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
-	$body  = "New message from the Contact form on $host.\nReply to this email to answer the customer.\n\n"
-		. "Topic: {$topics[ $topic ]}\nName: $name\nEmail: $email\nOrder: " . ( $ord ? $ord : '-' ) . "\n\n"
-		. "Message:\n$msg\n\n-- \nSent by the $brand website contact form.\n";
-	$rname = trim( preg_replace( '/[",;:<>\\\\]+/', ' ', $name ) );
-	$subj  = '[' . $brand . '] Contact form: ' . $topics[ $topic ] . ( $ord ? ' (order ' . $ord . ')' : '' );
-	$sent  = wp_mail( f11_contact_to(), $subj, $body, array( 'Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . $rname . ' <' . $email . '>' ) );
+	$sent = f11_contact_mail( $name, $email, $topics[ $topic ], $ord, $msg );
 	if ( ! $sent ) {
 		return array( 'send' ); // Mesej tidak keluar: beritahu pembeli, jangan pura-pura berjaya.
 	}
