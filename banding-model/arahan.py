@@ -8,6 +8,8 @@ Huruf memenuhi bingkai: tepi kosong ditambah kemudian semasa disusun atas poster
 """
 import os
 
+from tangga import TANGGA
+
 AWAL = "Create a hand-lettered quote artwork. {warna} "
 AKHIR = " The lettering block is large and fills most of the frame, with a small even margin on every side. Every letter is drawn by hand by a professional lettering artist, not a font. Exact spelling, no additional words, no symbols, no border, no signature."
 PUTIH = "Flat pure white lettering on a solid black background, no texture, crisp vector edges."
@@ -85,6 +87,7 @@ BANDING = {
     "bilik": "Professional interior photograph in portrait 2:3 format. A calm Scandinavian living room corner in soft morning light from a window on the left. One large empty picture frame with a thin black border and a blank white sheet inside hangs centered on a plain warm white wall, perfectly straight and seen exactly from the front. Below it stands a low light oak sideboard with a ceramic vase holding dried pampas grass, two stacked books and a small round table lamp. A woven rug and the edge of a beige linen sofa are at the bottom right. Realistic shadows, natural colors, sharp focus, 35mm lens, no people, no text.",
     "bilik2": "Professional interior photograph in portrait 2:3 format, taken from about three metres away. A calm Scandinavian living room in soft morning light from a window on the left. On a plain warm white wall hangs one single poster frame, 24 x 36 inches (61 cm wide, 91 cm tall), aspect ratio 2:3, with a thin black wooden border and a completely blank white sheet inside. The frame is perfectly level, seen exactly from the front, fully visible, with a lot of empty wall around it. Below it stands a low light oak sideboard, 180 cm long, so the frame is only one third as wide as the sideboard. On the sideboard, clearly below the frame, are a small ceramic vase with a few short stems of dried pampas grass, two stacked books and a small round table lamp. A woven rug and the edge of a beige linen sofa are at the bottom right. Realistic shadows, natural colors, sharp focus, 35mm lens, no people, no text.",  # bingkai saiz jualan sebenar (24x36 inci)
 }
+BANDING.update(TANGGA)
 SENARAI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "senarai.txt")
 if os.path.exists(SENARAI):
     with open(SENARAI, encoding="utf-8") as f:
