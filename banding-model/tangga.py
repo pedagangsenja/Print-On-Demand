@@ -5,15 +5,43 @@ Isi yang sama ditulis dalam empat panjang supaya kesan panjang arahan boleh diba
 Kod "cool-*" memakai perkataan gambar contoh, untuk banding sahaja (bukan untuk dijual).
 """
 import json
+import math
 
 BARIS = {"cool": ["cool", "people", "work", "here"], "rehat": ["brave", "people", "rest", "too"]}
+# ayat sendiri untuk arahan pilihan sahaja (kotak); kedudukan dikira oleh susun()
+AYAT_KOTAK = {"idea": ["brave", "ideas", "live", "here"], "mula": ["begin", "messy", "anyway"], "menang": ["quiet", "wins", "still", "count"],
+              "cahaya": ["keep", "your", "spark", "lit"]}
 # kotak setiap perkataan atas kertas 2:3, grid 0-1000 [atas, kiri, bawah, kanan]; "cool" diukur daripada gambar contoh
 KOTAK = {
     "cool": [[143, 193, 373, 615], [291, 137, 629, 819], [434, 310, 687, 819], [657, 410, 833, 879]],
     "rehat": [[130, 160, 340, 725], [285, 137, 625, 819], [460, 350, 690, 800], [675, 500, 845, 870]],
 }
-HURUF = {"l": "the l is a slim open loop", "p": "the p has a long straight stem that drops far below its baseline", "t": "the t is a tall straight stem with one short rising crossbar"}
+HURUF = {"l": "the l is a slim open loop", "p": "the p has a long straight stem that drops far below its baseline", "t": "the t is a tall straight stem with one short rising crossbar",
+         "q": "the q has a long straight stem that drops far below its baseline", "g": "the g has a long narrow open loop below its baseline", "y": "the y has a long straight tail that drops far below its baseline"}
 TINGGI = "bdhk"
+BILANGAN = ["Two", "Three", "Four", "Five", "Six"]
+KE = ["first", "second", "third", "fourth", "fifth", "sixth"]
+# ukuran gambar contoh, unit = lebar kertas: lebar satu huruf, tinggi huruf kecil, tinggi l / h / k, ekor p / y, jarak baris, anjakan tengah setiap baris
+LEBAR = {"i": .45, "j": .5, "l": .6, "t": .75, "f": .75, "r": .85, "w": 1.35, "m": 1.5}
+NAIK, SATU, KECIL, ATAS, BAWAH, JARAK, GESER = math.tan(math.radians(19.5)), .121, .114, .25, .13, .24, .08
+
+
+def susun(baris, tinggi=1.5, muat=(.76, 1.06)):
+    """Kotak setiap perkataan [atas, kiri, bawah, kanan], grid 0-1000 atas kertas 2:3, blok di tengah; dikecilkan jika terlalu besar."""
+    kotak = []
+    for i, b in enumerate(baris):
+        w = [SATU * LEBAR.get(c, 1) for c in b]
+        kiri = u = i * GESER - sum(w) / 2
+        atas, bawah = [], []
+        for c, l in zip(b, w):
+            dasar = i * JARAK - NAIK * (u + l / 2)
+            atas.append(dasar - (ATAS if c in "bdfhklt" else KECIL))
+            bawah.append(dasar + (BAWAH if c in "gjpqy" else 0))
+            u += l
+        kotak.append((min(atas), kiri, max(bawah), u))
+    y0, x0, y1, x1 = min(k[0] for k in kotak), min(k[1] for k in kotak), max(k[2] for k in kotak), max(k[3] for k in kotak)
+    s = min(1, muat[0] / (x1 - x0), muat[1] / (y1 - y0))
+    return [[round((.5 + (v - m) * s / t) * 1000) for v, m, t in zip(k, ((y0 + y1) / 2, (x0 + x1) / 2) * 2, (tinggi, 1) * 2)] for k in kotak]
 
 
 def _huruf(perkataan):
@@ -50,19 +78,30 @@ def panjang(a):
             "The lettering covers about three quarters of the page, with wide empty white margins on all sides.")
 
 
+def _tempat(i, letak):
+    kiri = [k[1] for k in letak]
+    if i in (0, len(letak) - 1):
+        return "lowest and furthest to the right" if i else "at the upper left of center"
+    if kiri[i] == min(kiri):
+        return "below it that starts furthest to the left"
+    return "that starts near the center" if 290 <= kiri[i] <= 450 else "below it a little further to the right"
+
+
 def kotak(a):
     """Panjang + kedudukan setiap perkataan (format kotak rasmi FLUX 3: <id> dalam ayat, senarai JSON di hujung)."""
-    b = BARIS[a]
+    b = BARIS.get(a) or AYAT_KOTAK[a]
+    letak = KOTAK.get(a) or susun(b)
+    perkataan = [f"a {'longer ' if i == 1 and len(x) > len(b[0]) else ''}{KE[i]} word <En_Text_{i + 1}> {_tempat(i, letak)}" for i, x in enumerate(b)]
+    bil = BILANGAN[len(b) - 2]
     kapsyen = ("Black-and-white hand-lettered typographic print, black brush-pen ink on smooth plain white paper <paper_1>, scanned flat and seen straight on. "
-               "Four words of casual lowercase brush handwriting step diagonally down the page: a first word <En_Text_1> at the upper left of center, a longer second word <En_Text_2> below it that starts "
-               "furthest to the left, a third word <En_Text_3> that starts near the center, and a fourth word <En_Text_4> lowest and furthest to the right. "
+               f"{bil} words of casual lowercase brush handwriting step diagonally down the page: {', '.join(perkataan[:-1])}, and {perkataan[-1]}. "
                "Every word climbs from lower left to upper right at about twenty degrees on parallel baselines, and tall letters reach up into the open space under the line above. "
-               "All four words share the same letter height, the same medium-thick stroke of nearly even thickness and the same solid black ink. Wide empty white margins surround the lettering.")
+               f"All {bil.lower()} words share the same letter height, the same medium-thick stroke of nearly even thickness and the same solid black ink. Wide empty white margins surround the lettering.")
     jadual = [{"id": "paper_1", "bbox": [0, 0, 1000, 1000], "desc": "A smooth sheet of plain white paper, one even white field from edge to edge."}]
-    for i, (x, k) in enumerate(zip(b, KOTAK[a]), 1):
+    for i, (x, k) in enumerate(zip(b, letak), 1):
         watak = _huruf(x)
         jadual.append({"id": f"En_Text_{i}", "bbox": k, "desc": f'The word "{x}" in black lowercase brush handwriting, climbing steeply to the right. Narrow leaning letters, slightly ragged stroke edges, blunt frayed stroke ends'
-                       + (f"; {watak}" if watak else "") + "; the last letter sweeps up to a thin point."})
+                       + (f"; {watak}" if watak else "") + ("." if x[-1] in "gjqy" else "; the last letter sweeps up to a thin point.")})
     return f"{kapsyen} {json.dumps(jadual)}"
 
 
@@ -79,6 +118,7 @@ def rasmi(a):
 
 
 TANGGA = {f"{a}-{f.__name__}": f(a) for a in BARIS for f in (pendek, sederhana, panjang, kotak, rasmi)}
+TANGGA.update({f"{a}-kotak": kotak(a) for a in AYAT_KOTAK})
 
 if __name__ == "__main__":
     for k, t in TANGGA.items():
