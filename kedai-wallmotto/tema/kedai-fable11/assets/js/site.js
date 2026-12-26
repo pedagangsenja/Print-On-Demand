@@ -402,13 +402,15 @@
 		}
 		place(); box.hidden = false; act = -1; inp.setAttribute('aria-expanded', 'true');
 	}
+	/* v0.11.61: kata yang baru separuh ditaip (bawah 4 huruf) dan tiada padanan = tutup, bukan "No posters match". */
+	function done(q) { if (cache[q].length || q.length > 3) { show(q, cache[q]); } else { close(); } }
 	function ask() {
 		var q = inp.value.trim(), my = ++seq;
 		if (q.length < 2) { close(); return; }
-		if (cache[q]) { show(q, cache[q]); return; }
+		if (cache[q]) { done(q); return; }
 		fetch(cfg.api + 'products?per_page=5&search=' + encodeURIComponent(q), { credentials: 'omit' })
 			.then(function (r) { return r.ok ? r.json() : []; })
-			.then(function (list) { cache[q] = Array.isArray(list) ? list : []; if (my === seq && d.activeElement === inp) { show(q, cache[q]); } })
+			.then(function (list) { cache[q] = Array.isArray(list) ? list : []; if (my === seq && d.activeElement === inp) { done(q); } })
 			.catch(function () { /* tiada rangkaian: borang carian biasa masih jalan */ });
 	}
 	inp.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(ask, 180); });
