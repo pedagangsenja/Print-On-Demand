@@ -58,6 +58,15 @@ add_action(
 	}
 );
 
+// Nama kaedah bayar sudah tertulis di sebelah logonya: pembaca skrin tidak perlu membacanya dua kali.
+add_filter(
+	'woocommerce_gateway_icon',
+	static function ( $icon ) {
+		return f11_is_pay_view() ? preg_replace( '/\balt=(["\']).*?\1/', 'alt=""', (string) $icon ) : $icon;
+	},
+	20
+);
+
 /* ---------- 2. Kotak setuju fail digital ---------- */
 
 /** Pesanan ini mesti mendapat persetujuan fail digital sebelum dibayar? (Pesanan dari checkout biasa sudah ada persetujuan.) */

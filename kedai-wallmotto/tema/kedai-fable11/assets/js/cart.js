@@ -11,6 +11,18 @@
 		document.querySelector('[data-f11-pogo]').addEventListener('click', function () { if (!ok.checked) { wait.classList.add('is-err'); ok.focus(); } });
 		lock();
 	}
+	/* v0.11.62: "Debit & Credit Cards" terpilih dahulu, tetapi skrip PayPal menyoroknya sehingga kad disahkan boleh dipakai pembeli ini.
+	   Jika ia kekal tersorok (kad tidak layak, atau skrip PayPal disekat), pilih kaedah pertama yang kelihatan. */
+	if (btns) {
+		window.addEventListener('load', function () {
+			setTimeout(function () {
+				var all = [].slice.call(document.querySelectorAll('.f11-po input[name="payment_method"]')), seen = function (r) { return r.closest('li').offsetHeight > 0; };
+				if (all.some(function (r) { return r.checked && seen(r); })) { return; }
+				var first = all.filter(seen)[0];
+				if (first) { first.click(); }
+			}, 4000);
+		});
+	}
 	var d = document, tries = 0;
 	function paint(n) {
 		if (window.f11 && window.f11.setCount) { window.f11.setCount(n); }
