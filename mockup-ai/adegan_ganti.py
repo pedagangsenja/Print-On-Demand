@@ -1,7 +1,7 @@
 """24 mockup lemah dalam My mockup (audit 26 Dis 2026) yang dijana semula di bawah nombor M yang sama.
 
 Punca lama: kain bersulam berbintik (7), jubin lukisan bertompok (10), renda berlubang (5), bilik sama dengan nombor lain (2).
-Pembaikan: permukaan polos (kapas, linen, batu kapur, oak) dengan tema benda yang sama. Saiz dan warna bingkai tidak berubah.
+Pembaikan: permukaan polos (kapas, linen krim / pink / sage / biru, plaster krim) dengan tema benda yang sama. Saiz dan warna bingkai tidak berubah.
 ATAS24: (nombor M, saiz, bingkai, permukaan, warna, nama kain dalam ayat cahaya, arah cahaya, pusingan darjah, benda, ayat)
 """
 from jauh import CM, KRIM, OAK, PUTIH, b, bulat, bunga, buku, cawan, k, meja
@@ -9,8 +9,9 @@ from jauh import CM, KRIM, OAK, PUTIH, b, bulat, bunga, buku, cawan, k, meja
 C, H_ = "kayu cerah", "hitam"
 KAPAS = ("a smooth plain white cotton bedspread with a few soft natural folds", (248, 244, 238), "white cotton")
 LINEN = ("a smooth plain cream linen tablecloth with a few soft natural creases", (241, 231, 212), "cream linen")
-BATU = ("a smooth honed cream limestone table top", (233, 223, 205), "cream limestone")
-KAYU = ("a smooth light oak table top with fine straight grain", (218, 190, 150), "light oak")
+KRIMP = ("a perfectly plain smooth warm cream plaster surface in one even colour, without veins, specks or spots", (237, 226, 207), "cream plaster")
+SAGEL = ("a smooth plain pale sage green linen tablecloth with a few soft natural creases", (208, 215, 192), "sage linen")
+BIRUL = ("a smooth plain pale powder blue linen tablecloth with a few soft natural creases", (208, 221, 230), "blue linen")
 PINK = ("a smooth plain blush pink linen cloth with a few soft natural creases", (241, 213, 205), "blush linen")
 SUDUT = {"ka": (-1, 1, "top left"), "kb": (-1, -1, "bottom left"), "na": (1, 1, "top right"), "nb": (1, -1, "bottom right")}
 
@@ -72,19 +73,19 @@ ATAS24 = [
     _baris("M1220", "8x10", C, KAPAS, -1, 8, (tulip, "kb", *P_),),
     _baris("M1255", "8x10", H_, KAPAS, 1, 0, (teh, "nb"),),
     _baris("M1285", "8x10", C, LINEN, -1, 0, (tulip, "na"), (teh, "kb")),
-    _baris("M0413", "11x14", C, BATU, 1, 0, (lemon, "ka"), (napkin, "nb")),
+    _baris("M0413", "11x14", C, BIRUL, 1, 0, (lemon, "ka"), (napkin, "nb")),
     _baris("M0433", "11x14", C, LINEN, -1, 0, (lemon, "nb"), (teh, "ka")),
-    _baris("M0613", "8x10", C, BATU, -1, 0, (lemon, "na"),),
-    _baris("M0719", "8x10", C, KAYU, 1, 0, (lemon, "nb"), (napkin, "ka")),
-    _baris("M0795", "8x10", C, BATU, 1, -8, (lemon, "ka"),),
-    _baris("M0811", "11x14", C, KAYU, -1, 0, (lemon, "kb"), (tulip, "na")),
+    _baris("M0613", "8x10", C, BIRUL, -1, 0, (lemon, "na"),),
+    _baris("M0719", "8x10", C, SAGEL, 1, 0, (lemon, "nb"), (napkin, "ka")),
+    _baris("M0795", "8x10", C, KRIMP, 1, -8, (lemon, "ka"),),
+    _baris("M0811", "11x14", C, KRIMP, -1, 0, (lemon, "kb"), (tulip, "na")),
     _baris("M0867", "8x10", C, LINEN, 1, 8, (lemon, "ka"),),
-    _baris("M0905", "8x10", H_, BATU, -1, 0, (lemon, "kb"), (napkin, "na")),
+    _baris("M0905", "8x10", H_, KRIMP, -1, 0, (lemon, "kb"), (napkin, "na")),
     _baris("M0926", "8x10", H_, LINEN, 1, 0, (lemon, "nb"),),
-    _baris("M0958", "11x14", C, BATU, -1, 8, (lemon, "ka"), (teh, "nb")),
+    _baris("M0958", "11x14", C, SAGEL, -1, 8, (lemon, "ka"), (teh, "nb")),
     _baris("M1024", "11x14", C, LINEN, 1, 0, (teh, "nb"), (tulip, "ka")),
     _baris("M1076", "11x14", C, PINK, -1, 0, (teh, "ka"), (napkin, "nb")),
-    _baris("M1167", "11x14", C, KAYU, 1, 0, (teh, "nb"), (tulip, "ka", *P_)),
+    _baris("M1167", "11x14", C, SAGEL, 1, 0, (teh, "nb"), (tulip, "ka", *P_)),
     _baris("M1213", "11x14", C, KAPAS, 1, -8, (teh, "na"), (tulip, "kb")),
     _baris("M1277", "11x14", H_, LINEN, -1, 0, (teh, "kb"), (tulip, "na", *P_)),
 ]
