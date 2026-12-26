@@ -66,7 +66,19 @@ def kotak(a):
     return f"{kapsyen} {json.dumps(jadual)}"
 
 
-TANGGA = {f"{a}-{f.__name__}": f(a) for a in BARIS for f in (pendek, sederhana, panjang, kotak)}
+# arahan pendek di atas selepas dipanjangkan oleh penulis arahan rasmi FLUX 3 (flux-3-image-klein-pup, Q8, tetapan rasmi, 26 Dis 2026).
+# Penulis itu menukar susunan "rehat" kepada tiga baris walaupun diminta satu perkataan satu baris.
+RASMI = {
+    "cool": "Minimalist calligraphic artwork on a tall sheet of white paper, viewed straight-on with even, shadowless lighting. Centered across the page is black brush-script lettering reading \"cool\\npeople\\nwork\\nhere\", with one word on each line. The four lines rise diagonally from lower left to upper right, forming an upward slant while remaining evenly spaced and centered within the composition. Each word uses large, fluid hand-painted cursive strokes with tapered ends, visible bristle texture, varied ink density, and sweeping flourishes contained close to the letterforms. Generous blank white space surrounds the text above and below.",
+    "rehat": "Minimalist calligraphic artwork on a tall sheet of white paper, viewed straight-on with even, shadowless lighting. Centered across the page is black brush-script lettering reading \"brave\\npeople\\nrest too\", with one word on each line. The three lines rise diagonally from lower left to upper right, forming an upward slant while remaining centered within the composition. Each phrase uses large, fluid hand-painted letters with broad black strokes, tapered ends, visible bristle texture, and long sweeping calligraphic flourishes. Generous blank white space surrounds the lettering, with no borders, illustrations, or additional text.",
+}
+
+
+def rasmi(a):
+    return RASMI[a]
+
+
+TANGGA = {f"{a}-{f.__name__}": f(a) for a in BARIS for f in (pendek, sederhana, panjang, kotak, rasmi)}
 
 if __name__ == "__main__":
     for k, t in TANGGA.items():
