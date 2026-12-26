@@ -80,7 +80,7 @@ ATAS24 = [
     _baris("M0795", "8x10", C, KRIMP, 1, -8, (lemon, "ka"),),
     _baris("M0811", "11x14", C, KRIMP, -1, 0, (lemon, "kb"), (tulip, "na")),
     _baris("M0867", "8x10", C, LINEN, 1, 8, (lemon, "ka"),),
-    _baris("M0905", "8x10", H_, SAGEL, -1, 0, (tulip, "na"), (teh, "kb")),
+    _baris("M0905", "8x10", H_, PINK, -1, 0, (tulip, "na"), (teh, "kb")),
     _baris("M0926", "8x10", H_, LINEN, 1, 0, (lemon, "nb"),),
     _baris("M0958", "11x14", C, SAGEL, -1, 8, (lemon, "ka"), (teh, "nb")),
     _baris("M1024", "11x14", C, LINEN, 1, 0, (teh, "nb"), (tulip, "ka")),
