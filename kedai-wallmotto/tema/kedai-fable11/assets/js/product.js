@@ -15,7 +15,7 @@
 	var GSM = {}; try { GSM = JSON.parse((q('[data-f11-paper]') || d.documentElement).getAttribute('data-f11-gsm') || '{}') || {}; } catch (e) { GSM = {}; }
 	var NOTES = {
 		/* v0.11.27: kotak "You get" (keputusan pemilik 22 Dis 2026). Setiap baris: [awalan, kata tebal, akhiran]; baris terakhir = apa yang TIDAK termasuk. {size} = saiz dipilih. */
-		digital: [['', 'Instant download', ' after payment'], ['Prints ', '26 sizes', ', from 4×5 to 24×36 in'], ['', '7 JPG files', ' in the color shown'], ['', 'PDF guide', ' shows which file fits each frame size'], ['', 'Nothing is shipped.', ' No refunds on files.']],
+		digital: [['', 'Instant download', ' after payment'], ['Prints ', '26 sizes', ', {dsz}'], ['', '7 JPG files', ' in the color shown'], ['', 'PDF guide', ' shows which file fits each frame size'], ['', 'Nothing is shipped.', ' No refunds on files.']],
 		unframed: [['', '1 matte poster', ', {size} in'], ['', 'Museum-grade paper', ', no shine{gsm}'], ['', 'Ships rolled', ' in a protective tube'], ['Fits ', 'standard US frames', ''], ['', 'Frame not included.', '']],
 		framed: [['', '1 framed poster', ', {size} in'], ['', 'Ready to hang', ''], ['', 'Black or white', ' frame'], ['', 'Nothing else to buy.', '']]
 	};
@@ -28,6 +28,9 @@
 	   baris harga, kapsyen dan bar beli. Diingat untuk lawatan ini sahaja (sessionStorage). HTML lama dalam cache tiada butang: kekal inci. */
 	var unitEl = q('[data-f11-unit]', form), U = 'in';
 	try { if (unitEl && window.sessionStorage.getItem('f11unit') === 'cm') { U = 'cm'; } } catch (e) {}
+	/* v0.11.60 (pemilik 26 Dis 2026, 9:11 AM): Digital file juga ikut butang unit. {dsz} dalam NOTES.digital = julat saiz fail dalam unit
+	   yang dipilih; mesti sama dengan f11_dsize_range() dalam inc/product.php (cm bulat, pembundaran sama dengan butang saiz). */
+	var DSZ = { 'in': 'from 4×5 to 24×36 in', cm: 'from 10×13 to 61×91 cm' };
 
 	function val(name) { var i = form.querySelector('input[name="' + name + '"]:checked'); return i ? i.value : ''; }
 	function state() {
@@ -81,6 +84,13 @@
 		if (f && NOTES[f]) {
 			noteEl.textContent = '';
 			var gh = d.createElement('div'); gh.className = 'f11-get__h'; gh.textContent = 'You get'; noteEl.appendChild(gh);
+			/* v0.11.60: Digital file tiada pemilih saiz, jadi butang unit duduk di kepala kotak ini, DI ATAS baris saiz yang ditukarnya
+			   (tidak beranjak bila diketik). Salinan butang PHP (f11_unit_pill); HTML lama dalam cache tiada butang itu: tiada salinan. */
+			if (f === 'digital' && unitEl) {
+				var gt = d.createElement('span'), gu = unitEl.cloneNode(true);
+				gt.textContent = 'You get'; gu.removeAttribute('data-f11-unit');
+				gh.textContent = ''; gh.className = 'f11-get__h f11-get__h--u'; gh.appendChild(gt); gh.appendChild(gu);
+			}
 			var gl = d.createElement('ul'); gl.className = 'f11-get__l';
 			var rows = NOTES[f];
 			/* v0.11.58: unit cm dipilih = poster dalam cm, dan "standard US frames" diganti saiz bingkai sebenar (24×36 in dijual sebagai
@@ -95,7 +105,16 @@
 				var li = d.createElement('li'), b = d.createElement('strong');
 				if (i === rows.length - 1 && f !== 'framed') { li.className = 'f11-get__no'; }
 				b.textContent = r[1];
-				li.appendChild(d.createTextNode(r[0])); li.appendChild(b); li.appendChild(d.createTextNode((sz.label ? r[2].replace('{size} cm', sz.cmr + ' cm').replace('{size}', sz.label) : r[2].replace(/\{size\} (in|cm)/, 'in the size you choose')).replace('{gsm}', gsm ? ', ' + gsm + ' gsm' : '')));
+				var tx = (sz.label ? r[2].replace('{size} cm', sz.cmr + ' cm').replace('{size}', sz.label) : r[2].replace(/\{size\} (in|cm)/, 'in the size you choose')).replace('{gsm}', gsm ? ', ' + gsm + ' gsm' : ''), di = tx.indexOf('{dsz}');
+				li.appendChild(d.createTextNode(r[0])); li.appendChild(b);
+				if (di < 0) { li.appendChild(d.createTextNode(tx)); }
+				else {
+					/* Julat saiz Digital: dua-dua unit dalam satu petak (.f11-uw), yang tidak dipilih disorok tetapi kekal mengambil ruang. Jadi baris ini
+					   sama tinggi dalam inci dan cm pada semua lebar skrin, dan butang unit di jadual fail (di bawah kotak ini) tidak beranjak bila diketik. */
+					var uw = d.createElement('span'); uw.className = 'f11-uw';
+					['in', 'cm'].forEach(function (k) { var x = d.createElement('span'); x.setAttribute('data-f11-u', k); x.textContent = DSZ[k]; x.hidden = k !== U; uw.appendChild(x); });
+					li.appendChild(d.createTextNode(tx.slice(0, di))); li.appendChild(uw);
+				}
 				gl.appendChild(li);
 			});
 			noteEl.appendChild(gl);
@@ -124,8 +143,9 @@
 		if (!busy) { btnT.textContent = ready ? 'Add to cart' : (f ? 'Choose a size' : 'Choose a format'); }
 		var key = f || 'landing';
 		var root = form.closest('.f11-pdp'); if (root) { root.setAttribute('data-f11-fmt', key); root.setAttribute('data-f11-zone', zt ? G.zone : 'us'); } // v0.11.12: CSS ubah nota, In your space dan cadangan ikut format; v0.11.58: data-f11-zone = zon pos pelawat (us / eu / intl)
-		qa('[data-f11-u]', form).forEach(function (e) { e.hidden = e.getAttribute('data-f11-u') !== U; });
-		qa('[data-f11-u-set]', form).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f11-u-set') === U ? 'true' : 'false'); });
+		/* v0.11.60: seluruh halaman, bukan borang sahaja: senarai "What you get" Digital dan dialog Size guide berada di luar borang. */
+		qa('[data-f11-u]', d).forEach(function (e) { e.hidden = e.getAttribute('data-f11-u') !== U; });
+		qa('[data-f11-u-set]', d).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f11-u-set') === U ? 'true' : 'false'); });
 		if (unitEl) {
 			sizeFs.setAttribute('aria-label', U === 'cm' ? 'Size, in centimeters' : 'Size, in inches');
 			/* Carta lima saiz (SVG) di bawah butang: label setiap poster dan sofa rujukan ikut unit yang sama. */
@@ -246,14 +266,18 @@
 		if (reduce || btn.classList.contains('is-wait')) { return; }
 		shineI = setInterval(function () { if (!busy && !d.hidden) { shine(true); } }, SHINE_MS);
 	}
-	/* v0.11.58: butang unit in / cm. Tidak mengubah pilihan saiz atau harga; hanya tulisan ukuran. */
+	/* v0.11.58: butang unit in / cm. Tidak mengubah pilihan saiz atau harga; hanya tulisan ukuran.
+	   v0.11.60: didengar pada dokumen, kerana butang yang sama ada di kepala kotak "You get" Digital, tajuk jadual fail dan dialog Size guide. */
 	if (unitEl) {
-		unitEl.addEventListener('click', function (e) {
+		d.addEventListener('click', function (e) {
 			var b = e.target && e.target.closest ? e.target.closest('[data-f11-u-set]') : null, u = b ? b.getAttribute('data-f11-u-set') : '';
 			if (!u || u === U) { return; }
+			var inGet = !!b.closest('.f11-get');
 			U = u;
 			try { window.sessionStorage.setItem('f11unit', U); } catch (er) {}
 			render(false);
+			/* Kotak "You get" dibina semula oleh render(), jadi butang yang diketik hilang: pulangkan fokus kepada gantinya (papan kekunci). */
+			if (inGet) { var nb = q('.f11-get [data-f11-u-set="' + U + '"]', form); if (nb) { try { nb.focus({ preventScroll: true }); } catch (er2) { nb.focus(); } } }
 		});
 	}
 	form.addEventListener('change', function (e) {

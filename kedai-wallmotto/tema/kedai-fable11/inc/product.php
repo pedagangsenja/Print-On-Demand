@@ -100,6 +100,58 @@ function f11_card_media( $p, $sizes ) {
 }
 
 /**
+ * v0.11.60 (pemilik 26 Dis 2026, 9:11 AM): butang unit in / cm juga untuk Digital file. Satu sumber untuk butang itu: pemilih saiz,
+ * tajuk jadual "Which file prints which size" dan bahagian digital dialog Size guide (kotak "You get" Digital menyalinnya dalam product.js).
+ * Semua butang [data-f11-u-set] pada halaman digerakkan oleh product.js; pilihan sama dengan poster cetak (sessionStorage f11unit).
+ */
+function f11_unit_pill() {
+	return '<span class="f11-unit" role="group" aria-label="Size units" data-f11-unit>'
+		. '<button type="button" class="f11-unit__b" data-f11-u-set="in" aria-label="in, inches" aria-pressed="true">in</button>'
+		. '<button type="button" class="f11-unit__b" data-f11-u-set="cm" aria-label="cm, centimeters" aria-pressed="false">cm</button></span>';
+}
+
+/**
+ * Dua tulisan untuk satu tempat: inci (ditunjuk) dan cm (disorok sehingga butang cm diketik; product.js menukar [data-f11-u]).
+ * $box = kedua-duanya dalam satu petak selebar tulisan terpanjang (.f11-uw), supaya ayat patah baris di tempat yang sama dalam
+ * dua-dua unit: dipakai bila ayat itu berada DI ATAS butang unit, supaya butang tidak beranjak bila diketik.
+ */
+function f11_u2( $in, $cm, $box = false ) {
+	$h = '<span data-f11-u="in">' . esc_html( $in ) . '</span><span data-f11-u="cm" hidden>' . esc_html( $cm ) . '</span>';
+	return $box ? '<span class="f11-uw">' . $h . '</span>' : $h;
+}
+
+/**
+ * Senarai saiz inci fail digital ("4×6, 8×12 and 24×36 in") dalam cm bulat. Pembundaran sama dengan butang saiz poster cetak
+ * (f11_size_cm_round: 18×24 in = 46×61). Saiz yang memang metrik (50×70 cm) dan saiz A kekal; nota dalam kurungan dibuang.
+ * $unit = tambah " cm" di hujung (jadual dialog Size guide tidak perlu: kepala lajurnya sudah menyebut unit).
+ */
+function f11_dsize_cm( $t, $unit = true ) {
+	$t = trim( preg_replace( '/\s*\([^)]*\)/u', '', $t ) );
+	if ( false === strpos( $t, '×' ) ) {
+		return $t;
+	}
+	$and = false !== strpos( $t, ' and ' );
+	$out = array();
+	foreach ( preg_split( '/\s*,\s*(?:and\s+)?|\s+and\s+/u', $t, -1, PREG_SPLIT_NO_EMPTY ) as $p ) {
+		if ( preg_match( '/^(\d+(?:\.\d+)?)×(\d+(?:\.\d+)?)(\s*cm)?/u', trim( $p ), $m ) ) {
+			$out[] = empty( $m[3] ) ? round( $m[1] * 2.54 ) . '×' . round( $m[2] * 2.54 ) : $m[1] . '×' . $m[2];
+		}
+	}
+	$last = array_pop( $out );
+	return ( $out ? implode( ', ', $out ) . ( $and ? ' and ' : ', ' ) : '' ) . $last . ( $unit ? ' cm' : '' );
+}
+
+/** Unit di hujung senarai saiz melekat pada saiz terakhir (ruang tak pecah), supaya "in" atau "cm" tidak tinggal seorang di baris baharu. */
+function f11_nbu( $t ) {
+	return preg_replace( '/ (in|cm)$/u', "\xC2\xA0$1", $t );
+}
+
+/** Julat saiz fail digital dalam dua unit, untuk ayat "26 sizes, from ...". Sama dengan DSZ dalam product.js. */
+function f11_dsize_range( $box = false ) {
+	return f11_u2( 'from 4×5 to 24×36 in', 'from ' . f11_dsize_cm( '4×5', false ) . ' to ' . f11_dsize_cm( '24×36' ), $box );
+}
+
+/**
  * Size guide dalam dialog (v0.11.29, keputusan pemilik 23 Dis 2026): belum pilih = poster + digital, sudah pilih = format itu sahaja
  * (CSS ikut data-f11-fmt pada .f11-pdp). Tanpa JS pautan membuka halaman /size-guide/.
  */
@@ -131,10 +183,11 @@ function f11_size_guide_dialog( $product, $d ) {
 			'US Letter'   => '8.5×11',
 			'A sizes'     => 'A5, A4, A3, A2, A1',
 		);
-		$out .= '<section class="f11-sg__d"><h3>Digital file, 26 sizes</h3><p>All sizes are included for ' . esc_html( f11_money( $d['digital']['price'] ) ) . '. Pick the file that matches your frame and print it yourself.</p>';
-		$out .= '<table><thead><tr><th scope="col">File</th><th scope="col">Prints these sizes (inches)</th></tr></thead><tbody>';
+		// v0.11.60: butang unit di sebelah tajuk; jadual ikut unit yang dipilih (saiz metrik 50×70 dan saiz A kekal).
+		$out .= '<section class="f11-sg__d"><div class="f11-hu"><h3>Digital file, 26 sizes</h3>' . f11_unit_pill() . '</div><p>All sizes are included for ' . esc_html( f11_money( $d['digital']['price'] ) ) . '. Pick the file that matches your frame and print it yourself.</p>';
+		$out .= '<table><thead><tr><th scope="col">File</th><th scope="col">' . f11_u2( 'Prints these sizes (inches)', 'Prints these sizes (centimeters)' ) . '</th></tr></thead><tbody>';
 		foreach ( $rows as $k => $t ) {
-			$out .= '<tr><th scope="row">' . esc_html( $k ) . '</th><td>' . esc_html( $t ) . '</td></tr>';
+			$out .= '<tr><th scope="row">' . esc_html( $k ) . '</th><td>' . f11_u2( $t, f11_dsize_cm( $t, false ) ) . '</td></tr>';
 		}
 		$out .= '</tbody></table></section>';
 	}
@@ -337,13 +390,13 @@ function f11_digital_get_html() {
 	$out = '<div class="f11-pk"><dl class="f11-pk__l f11-pk__l--w">'
 		. $row( 'Files', '<strong>' . count( $files ) . ' print-ready JPG files</strong> at 300 DPI' )
 		. $row( 'Color', 'The <strong>color shown</strong> on this page' )
-		. $row( 'Sizes', 'Prints <strong>' . $n . ' sizes</strong>, from 4×5 to 24×36 in' )
+		. $row( 'Sizes', 'Prints <strong>' . $n . ' sizes</strong>, ' . f11_dsize_range( true ) ) // v0.11.60: ikut butang unit di bawah
 		. $row( 'Guide', '<strong>Two-page PDF</strong> shows which file fits your frame' )
 		. $row( 'Not included', 'Nothing is shipped: <strong>no paper, print or frame</strong>' )
-		. '</dl><h3 class="f11-pk__h">Which file prints which size</h3>'
+		. '</dl><div class="f11-hu f11-hu--pk"><h3 class="f11-pk__h">Which file prints which size</h3>' . f11_unit_pill() . '</div>'
 		. '<table class="f11-pk__t f11-pk__t--f"><caption class="f11-sr">The ' . count( $files ) . ' file shapes in every digital download and the sizes each one prints</caption><thead><tr><th scope="col">File</th><th scope="col">Prints at</th></tr></thead><tbody>';
 	foreach ( $files as $f ) {
-		$out .= '<tr><th scope="row">' . esc_html( $f[0] ) . '</th><td>' . esc_html( $f[2] ) . '</td></tr>';
+		$out .= '<tr><th scope="row">' . esc_html( $f[0] ) . '</th><td>' . f11_u2( f11_nbu( $f[2] ), f11_nbu( f11_dsize_cm( $f[2] ) ) ) . '</td></tr>';
 	}
 	return $out . '</tbody></table></div>';
 }
@@ -392,7 +445,7 @@ function f11_landing_lists() {
 		), 'Choose above.', true ),
 		'print' => f11_pk_rows( array(
 			array( 'Files', '<strong>7 print-ready JPG files</strong>, in the color shown' ),
-			array( 'Sizes', '<strong>26 sizes</strong>, from 4×5 to 24×36 in' ),
+			array( 'Sizes', '<strong>26 sizes</strong>, ' . f11_dsize_range() ),
 			array( 'Guide', 'A <strong>printing guide</strong> shows which file fits your frame' ),
 			array( 'Where', 'Print <strong>at home</strong>, at a <strong>local print shop</strong> or with an <strong>online print service</strong>' ),
 			array( 'Use', 'For <strong>personal use</strong>' ),
@@ -515,7 +568,7 @@ function f11_buybox( $product, $d ) {
 		// kotak "You get", baris harga dan bar beli (product.js). Menggantikan baris cm automatik ikut negara (v0.11.56).
 		?>
 		<div class="f11-fs" role="radiogroup" aria-label="Size, in inches" data-f11-size hidden>
-			<div class="f11-lab f11-lab--row f11-lab--size"><span class="f11-lab__g"><span id="f11-l-size">Size</span><span class="f11-unit" role="group" aria-label="Size units" data-f11-unit><button type="button" class="f11-unit__b" data-f11-u-set="in" aria-label="in, inches" aria-pressed="true">in</button><button type="button" class="f11-unit__b" data-f11-u-set="cm" aria-label="cm, centimeters" aria-pressed="false">cm</button></span></span><a class="f11-link f11-link--sm" data-f11-sg href="<?php echo esc_url( home_url( '/size-guide/' ) ); ?>">Size guide</a></div>
+			<div class="f11-lab f11-lab--row f11-lab--size"><span class="f11-lab__g"><span id="f11-l-size">Size</span><?php echo f11_unit_pill(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><a class="f11-link f11-link--sm" data-f11-sg href="<?php echo esc_url( home_url( '/size-guide/' ) ); ?>">Size guide</a></div>
 			<div class="f11-chips f11-chips--size">
 			<?php
 			foreach ( $sizes as $k => $z ) {

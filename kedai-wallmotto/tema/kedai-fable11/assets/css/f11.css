@@ -806,3 +806,14 @@ body.f11-own .f11-pk__s li svg{display:block;flex:none;width:56px;height:56px;ma
 /* v0.11.58: bar beli pada skrin 360 hingga 374 px. Gambar kecil mengambil 48 px, jadi "Printed poster, 18×24" (147 px) terpotong dalam ruang 138 px
    (diukur di live v0.11.56). Gambar kecil kini disorok sehingga 375 px, sama seperti di bawah 360 px. */
 @media (min-width:360px) and (max-width:374.98px){.f11-sticky__img{display:none!important}}
+/* v0.11.60 (pemilik 26 Dis 2026, 9:11 AM): butang unit in / cm untuk Digital file. Butang sentiasa DI ATAS tulisan yang ditukarnya
+   (kepala kotak "You get", tajuk jadual fail, tajuk bahagian digital dialog Size guide), jadi ia tidak beranjak bila diketik. */
+.f11-get__h--u{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.f11-hu{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.f11-hu--pk{margin:0 0 10px}
+.f11-hu>.f11-pk__h{margin:0}
+/* Ayat di ATAS butang yang hujungnya ikut unit ("from 4×5 to 24×36 in" / "from 10×13 to 61×91 cm"): dua-dua tulisan dalam satu petak
+   grid, jadi lebar petak sama dan ayat patah baris di tempat yang sama dalam dua-dua unit. Yang disorok kekal mengambil ruang. */
+.f11-uw{display:inline-grid;white-space:nowrap}
+.f11-uw>[data-f11-u]{grid-area:1/1}
+.f11-pk .f11-uw>[data-f11-u][hidden],.f11-uw>[data-f11-u][hidden]{display:block;visibility:hidden}
