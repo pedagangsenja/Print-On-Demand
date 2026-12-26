@@ -5,7 +5,7 @@ TB03 | brave | Rest / Then / Rise
 TB04 | brave | Carry / Courage / Daily
 TB05 | brave | Write / Better / Days
 TB06 | brave | Dream / Past / Doubt
-TB07 | brave | Stay / Softly / Strong
+TB07 | brave | Stay / Kindly / Strong
 TB08 | brave | Small / Steps / Matter
 TB09 | brave | Learn / Then / Leap
 TB10 | brave | Guard / Your / Calm
