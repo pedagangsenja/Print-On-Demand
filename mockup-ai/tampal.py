@@ -3,7 +3,7 @@
 guna:  python tampal.py M0339 design.jpg keluar.jpg            satu gambar
        python tampal.py senarai.txt folder_keluar              banyak; setiap baris: M0339<TAB>design.jpg[<TAB>nama.jpg]
        python tampal.py --dekat ...                            hasil dipotong dekat (kotak "dekat" dalam senarai.json; poster >= 40% gambar)
-       python tampal.py --petak ...                            hasil segi empat sama 1920x1920 untuk galeri laman (poster penuh di dalam)
+       python tampal.py --petak ...                            hasil segi empat sama 1920x1920 untuk galeri laman; ditolak jika bingkai terpotong di telefon atau kad kedai
 Perlu: opencv-python, numpy. Folder mockup (senarai.json + bilik/) = MOCKUP_DIR atau folder induk fail ini.
 
 senarai.json: Q = 4 penjuru kertas (kiri atas, kanan atas, kanan bawah, kiri bawah), saiz = saiz bingkai yang dijual,
@@ -82,11 +82,22 @@ def kotak_petak(x, w=1920, h=2880):
     return 0, y0, w, y0 + w
 
 
+def jidar_galeri(x):
+    """Jidar terkecil dari tepi kertas ke tepi gambar (pecahan lebar petak) selepas laman memotong petak itu:
+    galeri telefon = nisbah 390:368 pada kedudukan 42% (2.4% atas, 3.3% bawah hilang); kad kedai = 4:5 (10% setiap sisi hilang).
+    Bingkai mengambil kira-kira 1.5% di luar kertas, jadi < .03 bermaksud bingkai menyentuh atau melepasi tepi."""
+    a, b, c, _ = kotak_petak(x)
+    w = c - a
+    X, Y = [(v[0] - a) / w for v in x["Q"]], [(v[1] - b) / w for v in x["Q"]]
+    hilang = 1 - 368 / 390
+    return min(min(Y) - .42 * hilang, 1 - .58 * hilang - max(Y), min(X) - .1, .9 - max(X))
+
+
 def satu(x, design, keluar, folder, dekat=False, petak=False):
     if dekat and not x.get("dekat"):
         return "GAGAL: mockup ini tiada potongan dekat"
-    if petak and min(min(v[1] for v in x["Q"]) - kotak_petak(x)[1], kotak_petak(x)[3] - max(v[1] for v in x["Q"])) < 30:
-        return "GAGAL: poster terlalu tinggi untuk petak; guna gambar penuh"
+    if petak and jidar_galeri(x) < .03:
+        return "GAGAL: bingkai terpotong dalam galeri telefon; pilih mockup lain"
     D = cv2.imread(design)
     if D is None:
         return "GAGAL: design tidak boleh dibuka"
