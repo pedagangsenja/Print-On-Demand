@@ -3,7 +3,7 @@ name: banding-model
 # Bermula bila banding-model/kerja.json berubah.
 on:
   push:
-    branches: [claude/project-thread-gwrrwt, claude/project-thread-biohwd]
+    branches: [claude/project-thread-gwrrwt, claude/project-thread-biohwd, claude/project-thread-0qyb83]
     paths: [banding-model/kerja.json]
 permissions:
   contents: write # simpan gambar sebagai blob git, tanpa commit

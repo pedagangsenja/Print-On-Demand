@@ -1,0 +1,21 @@
+# kod | poster asal | baris / baris / baris
+TB01 | brave | Begin / Before / Ready
+TB02 | brave | Trust / The / Climb
+TB03 | brave | Rest / Then / Rise
+TB04 | brave | Carry / Courage / Daily
+TB05 | brave | Write / Better / Days
+TB06 | brave | Dream / Past / Doubt
+TB07 | brave | Stay / Softly / Strong
+TB08 | brave | Small / Steps / Matter
+TB09 | brave | Learn / Then / Leap
+TB10 | brave | Guard / Your / Calm
+TB11 | brave | Grow / Without / Rushing
+TB12 | brave | Start / Again / Today
+TB13 | brave | Lead / With / Warmth
+TB14 | brave | Let / Hope / Speak
+TB15 | brave | Finish / Strong / Anyway
+TB16 | brave | Build / What / Lasts
+TB17 | brave | Chase / Your / Light
+TB18 | brave | Breathe / Then / Begin
+TB19 | brave | Hope / Takes / Practice
+TB20 | brave | Meet / Every / Morning

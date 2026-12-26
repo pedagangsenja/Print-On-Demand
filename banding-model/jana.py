@@ -24,6 +24,7 @@ from flux import POSTER, berwarna, cetakan, kapsyen, lukis_semula, panjang, pend
 from hantar import hantar
 from hidream import hidream
 from sensenova import sensenova
+from tukar import AYAT_TUKAR, tukar
 from unduh import unduh
 
 DT = torch.bfloat16
@@ -165,7 +166,13 @@ def flux3(kerja, langkah=16, rujuk=False, tulis=arahan, pilih=None):
     p = blok.init_pipeline(d)
     p.load_components(dtype={"vae": torch.float32, "default": DT})
     for k in kerja:
-        kw, (langkah, rujuk, tulis) = ukuran(k), pilih(k)
+        langkah, rujuk, tulis = pilih(k)
+        if rujuk == "tukar":  # poster asal penuh, saiz hasil = saiz poster asal
+            im = Image.open(f"rujukan/tukar/{AYAT_TUKAR[k.split('@')[0]][0]}.png").convert("RGB")
+            yield k, p(**emb[k], image=im, width=im.width, height=im.height, num_inference_steps=langkah, output="images",
+                       generator=torch.Generator().manual_seed(benih(k)))[0]
+            continue
+        kw = ukuran(k)
         if tulis in POSTER:
             kw["width"], kw["height"] = TEGAK
         if rujuk:
@@ -359,6 +366,7 @@ MODEL = {"z-image": zimage, "flux2-klein": flux2, "flux3": partial(flux3, pilih=
          **{f"flux3pratonton-{n}": partial(flux3, langkah=n, tulis=pratonton) for n in LANGKAH},
          **{f"flux3cetakan-{n}": partial(flux3, langkah=n, tulis=cetakan) for n in LANGKAH},
          **{f"flux3warna-{n}": partial(flux3, langkah=n, tulis=berwarna) for n in LANGKAH},
+         **{f"flux3tukar-{n}": partial(flux3, langkah=n, rujuk="tukar", tulis=tukar) for n in LANGKAH},
          **{f"flux3semula-{n}": partial(flux3, langkah=n, rujuk="font", tulis=lukis_semula) for n in LANGKAH},
          **{f"flux3pendek-{n}": partial(flux3, langkah=n, tulis=pendek) for n in LANGKAH},
          **{f"flux3panjang-{n}": partial(flux3, langkah=n, tulis=panjang) for n in LANGKAH},

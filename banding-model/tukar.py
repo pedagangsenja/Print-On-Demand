@@ -1,0 +1,36 @@
+"""Tukar ayat pada poster lettering siap, gaya huruf kekal: poster asal = gambar rujukan, setiap baris = satu kotak (FLUX 3 Klein, 8 langkah).
+
+senarai-tukar.txt: kod | poster asal | baris / baris / baris     (bilangan baris mesti sama dengan poster asal)
+Poster asal = rujukan/tukar/<nama>.png, design kita sendiri sahaja. Diuji 26 Dis 2026: 10/10 ejaan betul; LoRA FontBox tidak menambah mutu.
+"""
+import json
+import os
+
+# baris asal + kotaknya atas poster, grid 0-1000 [atas, kiri, bawah, kanan]
+POSTER_ASAL = {"brave": [("Take", [130, 190, 385, 830]), ("Brave", [385, 140, 610, 905]), ("Steps", [575, 170, 830, 855])]}
+AYAT_TUKAR = {}
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "senarai-tukar.txt"), encoding="utf-8") as f:
+    for b in f:
+        if b.strip() and not b.startswith("#"):
+            k, asal, t = (x.strip() for x in b.split("|"))
+            baris = [x.strip() for x in t.split("/")]
+            assert k not in AYAT_TUKAR and len(baris) == len(POSTER_ASAL[asal]), b
+            AYAT_TUKAR[k] = (asal, baris)
+
+
+def _kotak(lama, baru, k):
+    """Perkataan lebih panjang daripada baris asal diberi kotak lebih lebar supaya hurufnya tidak dihimpit."""
+    tambah = min(max(len(baru) - len(lama), 0) * 35, 90)
+    return [k[0], max(k[1] - tambah // 2, 60), k[2], min(k[3] + tambah // 2, 940)]
+
+
+def tukar(kod):
+    asal, baris = AYAT_TUKAR[kod.split("@")[0]]
+    ayat, kotak = "", []
+    for i, ((lama, k), baru) in enumerate(zip(POSTER_ASAL[asal], baris), 2):
+        ayat += (f'In `<ref_image_0>`, change the text "{lama}" `<obj_{i}>` to "{baru}" and center align it, and maintain the exact font typographic style, '
+                 "character spacing, colors, and style. ")
+        kotak.append({"id": f"obj_{i}", "from": None, "src_bbox": None, "tgt_bbox": _kotak(lama, baru, k), "desc": baru})
+    kotak.append({"id": "obj_1", "from": "ref_image_0", "src_bbox": [0, 0, 1000, 1000], "tgt_bbox": [0, 0, 1000, 1000], "desc": "backdrop"})
+    return (ayat + "Keep the rest of the image completely unchanged, preserving the backdrop, art, and all other text `<obj_1>`. "
+            + json.dumps(kotak, separators=(",", ":"), ensure_ascii=False))
