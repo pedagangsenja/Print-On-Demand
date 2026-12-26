@@ -75,7 +75,7 @@ def main():
             break
         t = time.time()
         if k in jauhan:
-            im = jauh.jana(p, emb[k], jauh.lakaran(jauhan[k], benih), benih)
+            im = jauh.jana(p, emb[k], jauh.lakaran(jauhan[k], benih), benih, *(int(u) for u in uji[:1]))  # uji = [langkah kunci], lalai 2
         else:
             lebih = uji[0] if uji else lakar.tetapan(semua[k])
             im = lakar.jana(p, emb[k], lakar.lukis(semua[k], benih, LEBAR, TINGGI, lebih)[0], benih)

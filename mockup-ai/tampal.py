@@ -2,6 +2,8 @@
 
 guna:  python tampal.py M0339 design.jpg keluar.jpg            satu gambar
        python tampal.py senarai.txt folder_keluar              banyak; setiap baris: M0339<TAB>design.jpg[<TAB>nama.jpg]
+       python tampal.py --dekat ...                            hasil dipotong dekat (kotak "dekat" dalam senarai.json; poster >= 40% gambar)
+       python tampal.py --petak ...                            hasil segi empat sama 1920x1920 untuk galeri laman (poster penuh di dalam)
 Perlu: opencv-python, numpy. Folder mockup (senarai.json + bilik/) = MOCKUP_DIR atau folder induk fail ini.
 
 senarai.json: Q = 4 penjuru kertas (kiri atas, kanan atas, kanan bawah, kiri bawah), saiz = saiz bingkai yang dijual,
@@ -72,7 +74,19 @@ def tampal(B,Q,D,kembang=1.6,had=9.,H=None):
     O=srg((LL[P]*C*.9+.010*C)*a+L*(1-a));o=B.copy();o[y0:y1,x0:x1]=(np.clip(O,0,1)*255+.5).astype(np.uint8);return o,q
 
 
-def satu(x, design, keluar, folder):
+def kotak_petak(x, w=1920, h=2880):
+    """potongan segi empat sama untuk galeri laman: seluruh lebar bilik, poster penuh di dalam. Bilik jauh: poster di bahagian atas supaya perabot nampak."""
+    y = [v[1] for v in x["Q"]]
+    y0 = min(y) - .09 * w if x.get("jarak") == "Jauh" else (min(y) + max(y)) / 2 - w / 2
+    y0 = int(round(min(max(y0, 0), h - w)))
+    return 0, y0, w, y0 + w
+
+
+def satu(x, design, keluar, folder, dekat=False, petak=False):
+    if dekat and not x.get("dekat"):
+        return "GAGAL: mockup ini tiada potongan dekat"
+    if petak and min(min(v[1] for v in x["Q"]) - kotak_petak(x)[1], kotak_petak(x)[3] - max(v[1] for v in x["Q"])) < 30:
+        return "GAGAL: poster terlalu tinggi untuk petak; guna gambar penuh"
     D = cv2.imread(design)
     if D is None:
         return "GAGAL: design tidak boleh dibuka"
@@ -82,6 +96,9 @@ def satu(x, design, keluar, folder):
     h = os.path.join(folder, "halangan", x["id"] + ".png")
     H = cv2.imread(h, 0) if os.path.exists(h) else None  # benda di hadapan poster
     o, _ = tampal(cv2.imread(os.path.join(folder, "bilik", x["id"] + ".jpg")), np.array(x["Q"], float), D, had=x.get("had", 9.0), H=H)
+    if dekat or petak:
+        x0, y0, x1, y1 = x["dekat"] if dekat else kotak_petak(x)
+        o = o[y0:y1, x0:x1]
     os.makedirs(os.path.dirname(os.path.abspath(keluar)), exist_ok=True)
     cv2.imwrite(keluar, o, [cv2.IMWRITE_JPEG_QUALITY, 92])
     return "SIAP"
@@ -90,19 +107,20 @@ def satu(x, design, keluar, folder):
 if __name__ == "__main__":
     F = os.environ.get("MOCKUP_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     S = {x["id"]: x for x in json.load(open(os.path.join(F, "senarai.json")))}
-    if len(sys.argv) == 4:
-        K = [(sys.argv[1], sys.argv[2], sys.argv[3])]
-    elif len(sys.argv) == 3:
+    A = [a for a in sys.argv[1:] if a not in ("--dekat", "--petak")]
+    if len(A) == 3:
+        K = [tuple(A)]
+    elif len(A) == 2:
         K = []
-        for b in open(sys.argv[1]).read().splitlines():
+        for b in open(A[0]).read().splitlines():
             if b.strip():
                 c = b.split("\t")
-                K.append((c[0], c[1], os.path.join(sys.argv[2], c[2] if len(c) > 2 else f"{c[0]}-{os.path.splitext(os.path.basename(c[1]))[0]}.jpg")))
+                K.append((c[0], c[1], os.path.join(A[1], c[2] if len(c) > 2 else f"{c[0]}-{os.path.splitext(os.path.basename(c[1]))[0]}.jpg")))
     else:
         raise SystemExit(__doc__)
     gagal = 0
     for m, d, k in K:
-        r = satu(S[m], d, k, F)
+        r = satu(S[m], d, k, F, "--dekat" in sys.argv, "--petak" in sys.argv)
         gagal += r != "SIAP"
         print(m, r, k, flush=True)
     raise SystemExit(1 if gagal else 0)

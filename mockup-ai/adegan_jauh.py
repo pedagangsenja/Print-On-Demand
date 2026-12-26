@@ -32,6 +32,11 @@ def mesin(x, z, y, w=KRIM):
     return k(x - 13, x + 13, y, y + 5, z - 14, z + 16, w, 2) + k(x - 13, x + 13, y + 5, y + 24, z - 14, z, w, 2) + k(x - 13, x + 13, y + 22, y + 33, z - 14, z + 14, w, 3) + k(x - 3, x + 3, y + 17, y + 22, z + 5, z + 12, KELABU)
 
 
+def bekas(x, z, y, w=PINK, r=4.6, h=8):
+    """bekas seramik kecil bertutup (ganti botol minyak wangi: botol selalu dapat tulisan palsu)"""
+    return b(x, y, z, [(-r * .92, 0), (r * .92, 0), (r, h * .7), (-r, h * .7)], w) + b(x, y + h * .7, z, [(-r * 1.04, 0), (r * 1.04, 0), (r * .8, h * .24), (-r * .8, h * .24)], tuple(int(v * .95) for v in w)) + bulat(x, y + h * 1.02, z, r * .2, h * .11, w)
+
+
 def rak_dumbel(x0, x1):
     o = []
     for x in (x0, x1 - 4):
@@ -59,10 +64,10 @@ ADEGAN = [
     ("Bilik tidur", "24x36", C, "krim", 0, 134, "jeriji", -1,
      katil(-84, 84, 112, BOUCLE, PUTIH, PUTIH, PINK, (246, 214, 194)),
      "{F} hangs flat on a {D} wall centred above a bed with a low curved cream boucle headboard, fluffy white linen bedding, two white pillows, one small blush cushion and a soft peach throw across the bed, seen straight on from the foot of the bed."),
-    ("Bilik tidur", "24x36", H_, "greige", -16, 128, "lembut", -1,
-     almari(-124, -86, 50, OAK, 38, 1, 2) + lampu(-104, 20, 50, 44) + katil(-78, 72, 100, OAK, PUTIH, (240, 236, 226), SAGE),
-     "{F} hangs flat on a {D} wall centred above a bed with a simple light oak headboard, white and oatmeal linen bedding, two white pillows and one sage green cushion. A small oak nightstand with a linen shade lamp stands beside the bed."),
-    ("Bilik tidur", "24x36", G, "ros", 0, 132, "jeriji", 1,
+    ("Bilik tidur", "24x36", H_, "putih", -16, 128, "jeriji", -1,
+     almari(-124, -86, 50, OAK, 38, 1, 2) + lampu(-104, 20, 50, 44) + katil(-78, 72, 100, OAK, PUTIH, (250, 244, 236), PINK),
+     "{F} hangs flat on a {D} wall centred above a bed with a simple light oak headboard, fluffy white and cream linen bedding, two white pillows and one small blush pink cushion. A small oak nightstand with a linen shade lamp stands beside the bed."),
+    ("Bilik tidur", "24x36", G, "pink", 0, 132, "jeriji", 1,
      katil(-84, 84, 108, RATTAN, PUTIH, PUTIH, KRIM, LINEN),
      "{F} hangs flat on a {D} wall centred above a bed with a woven rattan headboard, crisp white bedding, two white pillows, one cream cushion and a beige linen throw, seen straight on from the foot of the bed."),
     ("Ruang tamu", "24x36", H_, "putih", 0, 110, "jeriji", 1,
@@ -81,8 +86,8 @@ ADEGAN = [
      lampu_lantai(-58, 30, 160) + malas(-32, 46, 14, 92) + bantal(-12, 28, 48, 34, 34, PINK) + bangku(70, 50, OAK, 48, 17) + cawan(70, 50, 48),
      "{F} hangs flat on a {D} wall above a round cream boucle armchair in a cosy reading corner. A blush cushion lies on the armchair, a slim wooden floor lamp with a linen shade stands on the left, and a small round oak side table with one cream cup stands on the right. Pale oak floor."),
     ("Sudut baca", "24x36", T, "krim", 0, 106, "jeriji", 1,
-     katil_sisi(-104, 104, LINEN, ((44, 96), (236, 200, 186)), ((-92, -46, 42, PUTIH), (-56, -16, 36, TERA), (8, 50, 38, KRIM)), 42),
-     "{F} hangs flat on a {D} wall centred above a low linen daybed in a cosy sunny reading corner. White, cream and terracotta cushions lean against the wall and a soft peach throw is folded over one end of the daybed.", {"gantung": "polos"}),
+     katil_sisi(-104, 104, LINEN, ((44, 96), (246, 214, 210)), ((-92, -46, 42, PUTIH), (-56, -16, 36, PINK), (8, 50, 38, KRIM)), 42),
+     "{F} hangs flat on a {D} wall centred above a low linen daybed in a cosy sunny reading corner. White, cream and blush pink cushions lean against the wall and a soft pale pink knitted throw is folded over one end of the daybed.", {"gantung": "polos"}),
     ("Dorm", "24x36", T, "putih", 0, 112, "lembut", -1,
      katil_sisi(-108, 112, (246, 218, 214), ((40, 104), PUTIH), ((-98, -50, 44, PUTIH), (-60, -18, 36, ROSE), (-22, 14, 30, KUNING)), 56),
      "{F} hangs flat on a {D} wall above the long side of a cosy single bed in a pretty college dorm room. The bed has blush pink bedding, white, pink and butter yellow pillows and a white knitted throw. A short string of small warm fairy lights hangs along the very top of the wall, far above the poster.", {"gantung": "klip"}),
@@ -93,9 +98,9 @@ ADEGAN = [
     ("Pejabat", "18x24", H_, "biru", -17, 102, "jeriji", -1,
      meja(-62, 54, PUTIH, kaki=OAK) + lampu_belajar(-52, 22, 74, HITAM, 36) + jurnal(0, 30, 74, (244, 226, 222)) + bunga(36, 24, 74, ROSE, 5, 15) + kerusi(-4, 72, RATTAN, OAKG),
      f"{{F}} hangs flat on a {{D}} wall above a white desk with light oak legs in a fresh bright home office. A slim black desk lamp, one large closed plain blush notebook without any text and {TULIP_P} are on the desk, and a woven rattan chair stands at the desk. Pale oak floor."),
-    ("Pejabat", "18x24", T, "pink", 0, 102, "lembut", 1,
-     meja(-54, 54, OAK, laci=34) + buku(-32, 26, 74, (KRIM, SAGE, PUTIH), 24) + cawan(2, 24, 74, PUTIH, 4.5, 10) + pokok(36, 22, 74, 9, 11, hb=11) + kerusi(-6, 70, PUTIH),
-     f"{{F}} hangs flat on a {{D}} wall centred above a small light oak desk in a sweet bright study corner. Three {NOTA}, one white cup and a small green plant in a white pot are on the desk, and a white chair is tucked in front of it. Pale oak floor.", {"gantung": "pita"}),
+    ("Pejabat", "18x24", T, "pink", 0, 102, "jeriji", 1,
+     meja(-54, 54, OAK, laci=34) + buku(-32, 26, 74, (KRIM, SAGE, PUTIH), 24) + cawan(2, 24, 74, PUTIH, 4.5, 10) + bunga(36, 24, 74, r=5.5, h=17, rx=10, ry=9) + kerusi(-6, 70, BOUCLE),
+     f"{{F}} hangs flat on a {{D}} wall centred above a small light oak desk in a sweet bright study corner. Three {NOTA}, one white cup and {TULIP_W} are on the desk, and a cream boucle chair with light wood legs is tucked in front of it. Pale oak floor.", {"gantung": "pita"}),
     ("Bilik tidur", "18x24", C, "krim", 14, 104, "jeriji", 1,
      almari(-26, 26, 56, OAK, 40, 1, 2) + lampu(-12, 20, 56, 38, r=12) + bunga(13, 22, 56, r=4, h=12, rx=8, ry=7) + katil(44, 200, 100, LINEN, PUTIH, PUTIH, PINK),
      f"{{F}} hangs flat on a {{D}} wall above a light oak nightstand in a calm sunny bedroom. {LAMPU.capitalize()} and {TULIP_W} stand on the nightstand, and the near side of a bed with a linen headboard and white bedding is on the right."),
@@ -114,9 +119,9 @@ ADEGAN = [
     ("Sudut baca", "18x24", G, "kuning", 17, 106, "jeriji", 1,
      malas(-40, 34, 14, 86, RATTAN) + bantal(-22, 18, 48, 34, 34, PUTIH) + pokok(56, 34, 0, 20, 34, (96, 132, 84), PUTIH, 30),
      "{F} hangs flat on a {D} wall above a natural rattan armchair in a sunny reading corner. A white linen cushion lies on the armchair and a tall leafy plant in a white pot stands beside it. Pale oak floor."),
-    ("Gim", "18x24", H_, "putih", 0, 100, "lembut", 1,
-     rak_dumbel(-54, 46) + gulung(58, 24, 62, SAGE),
-     "{F} hangs flat on a {D} wall centred above a low simple black metal rack in a bright small home gym. Neat pairs of small round dumbbells lie in two level rows on the rack, and one rolled sage green yoga mat stands against the wall on the right. Pale oak floor."),
+    ("Gim", "18x24", H_, "putih", 0, 100, "jeriji", 1,
+     bangku_kayu(-62, 26) + tuala(-38, 30, 44, (PUTIH, PINK), 30) + dumbel(4, 32, (170, 172, 174), 44, .95) + gulung(42, 24, 66, SAGE),
+     "{F} hangs flat on a {D} wall centred above a low simple light oak bench in a bright small home gym. Two neatly folded towels lie on the left of the bench and one small light grey dumbbell lies on the right. One rolled sage green yoga mat stands upright against the wall on the right beside the bench."),
     ("Gim", "18x24", T, "pic", 0, 90, "jeriji", 1,
      bulat(-34, 27, 50, 27, 27, PINK) + gulung(40, 24, 62, SAGE) + gulung(53, 26, 56, PUTIH) + bakul(46, 32, 18, 32) + tikar(-10, 80, 62, 108, SAGE),
      "{F} hangs flat on a {D} wall in a sunny pilates corner at home. One smooth matte pink exercise ball stands on the floor on the left, a round rattan basket with two rolled mats stands on the right, and a sage green mat lies perfectly flat on the pale oak floor.", {"gantung": "polos", "luas": .085, "py": .31}),
@@ -145,7 +150,7 @@ ADEGAN = [
     ("Dorm", "16x20", T, "krim", 0, 100, "jeriji", -1,
      meja(-52, 52, PUTIH) + lampu(-36, 22, 74, 38) + buku(8, 26, 74, KAIN, 22) + pokok(38, 22, 74, 8, 10, hb=10) + kerusi(0, 70, PINK, PUTIH),
      f"{{F}} hangs flat on a {{D}} wall centred above a small white desk in a pretty college dorm room. {LAMPU.capitalize()}, three {NOTA} in pastel colours and a small green plant in a white pot are on the desk, and a soft pink chair is tucked in front of it.", {"gantung": "pita"}),
-    ("Sudut baca", "16x20", C, "ros", 0, 94, "jeriji", 1,
+    ("Sudut baca", "16x20", C, "pink", 0, 94, "jeriji", 1,
      bangku_kayu(-56, 56, 40, 6, 46) + k(-54, 54, 40, 46, 7, 46, KRIM, 4) + bantal(-50, -16, 45, 32, 9, PUTIH) + bantal(-24, 8, 45, 26, 16, (236, 200, 186)) + k(18, 48, 46, 56, 12, 40, LINEN, 4),
      "{F} hangs flat on a {D} wall centred above a low light oak bench in a cosy sunny reading corner. The bench has a cream seat pad, one white and one peach cushion lean against the wall, and a folded beige blanket lies on the right. Pale oak floor."),
     ("Sudut baca", "16x20", H_, "putih", 16, 104, "jeriji", 1,
@@ -158,8 +163,8 @@ ADEGAN = [
      kabinet(-90, 90, 88, OAK, PUTIH) + mesin(-36, 28, 92) + cawan(12, 30, 92, PUTIH, 4.5, 8) + cawan(24, 34, 92, PUTIH, 4.5, 8) + bunga(44, 26, 92, r=5, h=14),
      f"{{F}} hangs flat on a {{D}} wall above a kitchen coffee corner. A small cream espresso machine stands on the left of a white stone counter, two white ceramic cups and {TULIP_W} stand on the right, and light oak cabinets are below the counter."),
     ("Meja solek", "16x20", C, "pink", 0, 102, "jeriji", -1,
-     meja(-50, 50, PUTIH, 76, 44, laci=94) + bunga(-32, 20, 76, PUTIH, 5, 14) + botol(16, 20, 76, (246, 216, 200), 3.2, 11) + botol(26, 24, 76, (250, 236, 214), 2.8, 9) + cawan(37, 20, 76, PUTIH, 4, 9) + bangku(0, 66, PINK, 46, 20),
-     f"{{F}} hangs flat on a {{D}} wall centred above a slim white vanity table in a romantic feminine bedroom. {TULIP_W.capitalize()}, two small plain glass perfume bottles without labels and one white cup are on the table, and a soft pink velvet stool stands in front of it."),
+     meja(-50, 50, PUTIH, 76, 44, laci=94) + bunga(-32, 20, 76, PUTIH, 5, 14) + bekas(18, 22, 76, (240, 200, 194), 5.4, 10) + cawan(35, 20, 76, PUTIH, 4, 9) + bangku(0, 66, PINK, 46, 20),
+     f"{{F}} hangs flat on a {{D}} wall centred above a slim white vanity table in a romantic feminine bedroom. {TULIP_W.capitalize()}, one small round blush ceramic jar with a lid and one white cup are on the table, and a soft pink velvet stool stands in front of it."),
     # ---------------------------------------------------------------- 11x14
     ("Pejabat", "11x14", C, "putih", 0, 98, "jeriji", 1,
      meja(-70, 70) + lampu(-34, 22, 74, 36, r=11) + buku(20, 26, 74, (PINK, KRIM), 22) + cawan(20, 26, 79),
@@ -195,8 +200,8 @@ ADEGAN = [
      kabinet(-80, 80, 87, PUTIH, OAK) + mesin(-37, 26, 91) + cawan(8, 30, 91, PUTIH) + cawan(18, 34, 91, KRIM) + pokok(33, 22, 91, 7, 9, hb=9),
      "{F} hangs flat on a {D} wall above a sunny kitchen coffee corner. A small cream espresso machine stands on the left of a light oak counter, and two ceramic cups and a small green plant in a white pot stand on the right. White cabinets are below the counter."),
     ("Meja solek", "11x14", G, "pic", 0, 98, "jeriji", -1,
-     meja(-60, 60, WALNUT, 76, 44) + bunga(-31, 20, 76, (250, 240, 228), 4.5, 11, KRIM, 8, 7) + botol(12, 20, 76, (246, 216, 200), 3, 10) + botol(21, 23, 76, (250, 236, 214), 2.6, 8) + cawan(32, 20, 76, KRIM, 3.8, 8),
-     "{F} hangs flat on a {D} wall centred above a slim walnut vanity table in a romantic bedroom. A cream vase with a full bunch of white roses, two small plain glass perfume bottles without labels and one small cream cup are on the table."),
+     meja(-60, 60, WALNUT, 76, 44) + bunga(-31, 20, 76, (250, 240, 228), 4.5, 11, KRIM, 8, 7) + bekas(14, 22, 76, (240, 204, 196), 4.8, 9) + cawan(30, 20, 76, KRIM, 3.8, 8),
+     "{F} hangs flat on a {D} wall centred above a slim walnut vanity table in a romantic bedroom. A cream vase with a full bunch of white roses, one small round blush ceramic jar with a lid and one small cream cup are on the table."),
     # ---------------------------------------------------------------- 8x10
     ("Pejabat", "8x10", C, "krim", 0, 94, "jeriji", 1,
      meja(-70, 70) + buku(-20, 26, 74, (PINK, KRIM), 18) + cawan(-20, 26, 79) + bunga(23, 22, 74, r=3.6, h=9, rx=6, ry=5),
@@ -229,8 +234,8 @@ ADEGAN = [
      kabinet(-70, 70, 88, PUTIH, OAK) + cawan(-20, 28, 92, PUTIH, 4.2, 8) + cawan(-20, 28, 100, PUTIH, 4.2, 8) + bunga(24, 24, 92, r=3.6, h=9, rx=6, ry=5),
      "{F} hangs flat on a {D} wall centred above a light oak kitchen counter in a sunny coffee corner. Two stacked white ceramic cups stand on the left and a small white vase with white tulips stands on the right."),
     ("Meja solek", "8x10", C, "putih", 0, 96, "jeriji", -1,
-     meja(-60, 60, PUTIH, 76, 44) + bunga(-24, 20, 76, ROSE, 3.6, 9, PUTIH, 6, 5) + botol(13, 20, 76, (246, 216, 200), 2.6, 9) + botol(20.5, 23, 76, (250, 236, 214), 2.3, 7),
-     "{F} hangs flat on a {D} wall centred above a slim white vanity table in a romantic feminine bedroom. A small white vase with pink roses stands on the left and two small plain glass perfume bottles without labels stand on the right."),
+     meja(-60, 60, PUTIH, 76, 44) + bunga(-24, 20, 76, ROSE, 3.6, 9, PUTIH, 6, 5) + bekas(17, 21, 76, (240, 204, 196), 4.4, 8),
+     "{F} hangs flat on a {D} wall centred above a slim white vanity table in a romantic feminine bedroom. A small white vase with pink roses stands on the left and one small round blush ceramic jar with a lid stands on the right."),
     ("Ruang tamu", "8x10", H_, "krim", 0, 98, "jeriji", 1,
      meja(-60, 60, OAK, 78, 34) + buku(-18, 16, 78, (LINEN, KRIM, PINK), 20) + pokok(19, 15, 78, 7, 8, hb=8),
      f"{{F}} hangs flat on a {{D}} wall centred above a slim light oak console table. Three small {NOTA} lie on the left and a small green plant in a white pot stands on the right."),
