@@ -1,6 +1,6 @@
 <?php
 /**
- * Semakan berkala laman (v0.11.58): sehari sekali, semua halaman dalam kaki laman dan borang Contact.
+ * Semakan berkala laman (v0.11.57): sehari sekali, semua halaman dalam kaki laman dan borang Contact.
  * Emel dihantar kepada pemilik HANYA bila masalah yang sama masih ada pada semakan kedua, 10 minit kemudian.
  * REST f11/v1/semak (pentadbir): GET = hasil terakhir; POST = semak sekarang; POST emel=1 = hantar juga satu emel ujian melalui laluan borang Contact.
  */
