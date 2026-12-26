@@ -75,7 +75,9 @@ def main():
             break
         t = time.time()
         if k in jauhan:
-            im = jauh.jana(p, emb[k], jauh.lakaran(jauhan[k], benih), benih, *(int(u) for u in uji[:1]))  # uji = [langkah kunci], lalai 2
+            # uji = [langkah kunci]; lalai 3 bagi bilik, 0 bagi pandangan atas (kunci meninggalkan kawasan licin pada kain)
+            kunci = int(uji[0]) if uji else (0 if jauhan[k]["sudut"] == "rata" else 3)
+            im = jauh.jana(p, emb[k], jauh.lakaran(jauhan[k], benih), benih, kunci)
         else:
             lebih = uji[0] if uji else lakar.tetapan(semua[k])
             im = lakar.jana(p, emb[k], lakar.lukis(semua[k], benih, LEBAR, TINGGI, lebih)[0], benih)

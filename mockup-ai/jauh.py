@@ -1,8 +1,10 @@
 """Bilik pandangan jauh (26 Dis 2026): poster 7-12% gambar, perabot ikut saiz sebenar (cm), nisbah bingkai dikunci.
 
 Lakaran = kotak 3D berskala cm dilihat lensa 35 mm (garis menegak kekal tegak), supaya saiz poster berbanding perabot betul.
-Kunci  = selepas setiap langkah awal, laten di jalur bingkai diganti dengan laten lakaran pada hingar yang sama; langkah
+Kunci  = selepas setiap langkah awal, laten kertas + bingkai diganti dengan laten lakaran pada hingar yang sama; langkah
 akhir bebas supaya rupa foto kekal. Tanpa kunci, nisbah bingkai kecil lari 2 hingga 9% (ujian 26 Dis: -8.9% menjadi 0.0%).
+Bilik: 3 langkah dikunci (ralat <= 0.8%); 2 langkah lari sehingga 3.8% bagi bilik senget kecil.
+Pandangan atas (kain): 0 langkah. Kunci meninggalkan kawasan licin di sekeliling bingkai; nisbah dibetulkan selepas ukur (tarik <= 4%).
 
 bina() -> {"J01": {"p": arahan, "saiz", "bingkai", "sudut", "tempat", "kumpulan", "dinding", "cahaya", ...}}
 """
