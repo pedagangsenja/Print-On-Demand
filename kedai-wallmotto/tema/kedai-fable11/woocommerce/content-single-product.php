@@ -167,7 +167,7 @@ $json           = $d;
 $json['shipFrom'] = min( f11_ship_table()['unframed'] );
 $json['sizes']  = array_map(
 	function ( $z ) {
-		return array( 'label' => $z['label'], 'hint' => $z['hint'], 'cm' => f11_size_cm( $z ) );
+		return array( 'label' => $z['label'], 'hint' => $z['hint'], 'cm' => f11_size_cm( $z ), 'cmr' => f11_size_cm_round( $z ) ); // cmr (v0.11.58): cm bulat untuk butang unit
 	},
 	f11_sizes()
 );

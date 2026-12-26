@@ -24,6 +24,10 @@
 	/* v0.11.56: negara pelawat (window.f11.country dalam site.js). zone 'us' = AS atau tidak diketahui (paparan lama);
 	   'eu' = EU, UK, Norway (kos pos termasuk VAT); 'intl' = negara lain. Ukuran cm, jumlah, kos pos dan tarikh sampai ikut negara ini. */
 	var G = { cc: '', zone: 'us', name: '' };
+	/* v0.11.58 (pemilik 26 Dis 2026): unit saiz. Lalai inci untuk SEMUA pelawat; butang in / cm menukar butang saiz, kotak "You get",
+	   baris harga, kapsyen dan bar beli. Diingat untuk lawatan ini sahaja (sessionStorage). HTML lama dalam cache tiada butang: kekal inci. */
+	var unitEl = q('[data-f11-unit]', form), U = 'in';
+	try { if (unitEl && window.sessionStorage.getItem('f11unit') === 'cm') { U = 'cm'; } } catch (e) {}
 
 	function val(name) { var i = form.querySelector('input[name="' + name + '"]:checked'); return i ? i.value : ''; }
 	function state() {
@@ -63,7 +67,7 @@
 				e.textContent = o ? money(o.price) : '';
 				e.closest('.f11-chip').hidden = !o;
 			});
-			hintEl.textContent = sz.hint || ''; hintEl.hidden = !sz.hint;
+			hintEl.textContent = sz.hint ? (U === 'cm' ? sz.hint.replace(sz.label, sz.cmr + ' cm') : sz.hint) : ''; hintEl.hidden = !sz.hint;
 		}
 		/* v0.11.45: berat kertas hanya untuk saiz yang ada angka sah daripada pembekal (data-f11-gsm, lihat f11_paper_gsm). Tiada angka = baris berat + lukisan banding disorok. */
 		var gsm = f === 'unframed' && st.s && GSM[st.s] ? +GSM[st.s] : 0;
@@ -79,16 +83,19 @@
 			var gh = d.createElement('div'); gh.className = 'f11-get__h'; gh.textContent = 'You get'; noteEl.appendChild(gh);
 			var gl = d.createElement('ul'); gl.className = 'f11-get__l';
 			var rows = NOTES[f];
-			/* v0.11.56: luar AS, "standard US frames" diganti ukuran bingkai sebenar dalam inci dan cm (24×36 in dijual sebagai 61×91 cm). */
-			if (f === 'unframed' && G.zone !== 'us') {
+			/* v0.11.58: unit cm dipilih = poster dalam cm, dan "standard US frames" diganti saiz bingkai sebenar (24×36 in dijual sebagai
+			   61×91 cm). Baris sengaja pendek: tinggi kotak sama dalam dua-dua unit, jadi butang unit tidak beranjak bila diketik (skrin 320).
+			   v0.11.56 membuat ini ikut negara; kini ikut butang unit sahaja. Ukuran tepat (45.7 × 61.0 cm) ada pada kapsyen carta saiz. */
+			if (f === 'unframed' && U === 'cm') {
 				rows = rows.slice();
-				rows[3] = !sz.label ? ['', 'US frame sizes', ', shown in cm too'] : (sz.fcm ? ['Fits ', sz.fcm + ' cm frames', ' (' + sz.label + ' in)'] : ['Fits ', sz.label + ' in frames', ' (' + sz.cm + ' cm)']);
+				rows[0] = [rows[0][0], rows[0][1], ', {size} cm'];
+				rows[3] = !sz.label ? ['', 'US frame sizes', ', shown in cm'] : (sz.fcm ? ['Fits ', sz.fcm + ' cm frames', ' (' + sz.label + '\u00a0in)'] : ['Fits ', sz.label + ' in frames', '']);
 			}
 			rows.forEach(function (r, i) {
 				var li = d.createElement('li'), b = d.createElement('strong');
 				if (i === rows.length - 1 && f !== 'framed') { li.className = 'f11-get__no'; }
 				b.textContent = r[1];
-				li.appendChild(d.createTextNode(r[0])); li.appendChild(b); li.appendChild(d.createTextNode((sz.label ? r[2].replace('{size}', sz.label) : r[2].replace('{size} in', 'in the size you choose')).replace('{gsm}', gsm ? ', ' + gsm + ' gsm' : '')));
+				li.appendChild(d.createTextNode(r[0])); li.appendChild(b); li.appendChild(d.createTextNode((sz.label ? r[2].replace('{size} cm', sz.cmr + ' cm').replace('{size}', sz.label) : r[2].replace(/\{size\} (in|cm)/, 'in the size you choose')).replace('{gsm}', gsm ? ', ' + gsm + ' gsm' : '')));
 				gl.appendChild(li);
 			});
 			noteEl.appendChild(gl);
@@ -97,7 +104,7 @@
 		var p, s;
 		if (!f) { var two = D.from && D.from.digital != null && D.from.unframed != null; p = two ? 'Digital ' + money(D.from.digital) : 'From ' + money(minFrom()); s = two ? 'Printed poster from ' + money(D.from.unframed) : 'Choose below'; }
 		else if (f === 'digital' && v) { p = money(v.price); s = 'Digital file, 26 sizes'; }
-		else if (v) { p = money(v.price); s = (f === 'unframed' ? 'Printed poster, ' : 'Framed print, ') + sz.label + ' in' + (f === 'framed' ? ', ' + st.c + ' frame' : ''); }
+		else if (v) { p = money(v.price); s = (f === 'unframed' ? 'Printed poster, ' : 'Framed print, ') + (U === 'cm' ? sz.cmr + ' cm' : sz.label + ' in') + (f === 'framed' ? ', ' + st.c + ' frame' : ''); }
 		else { p = 'From ' + money(D.from[f]); s = (f === 'unframed' ? 'Printed poster, ' : 'Framed print, ') + Object.keys(f === 'unframed' ? D.unframed : ((D.framed || {})[st.c] || {})).length + ' sizes'; }
 		setPrice(p, s, animate);
 		var ready = !!v;
@@ -116,9 +123,15 @@
 		}
 		if (!busy) { btnT.textContent = ready ? 'Add to cart' : (f ? 'Choose a size' : 'Choose a format'); }
 		var key = f || 'landing';
-		var root = form.closest('.f11-pdp'); if (root) { root.setAttribute('data-f11-fmt', key); root.setAttribute('data-f11-geo', zt ? 'x' : 'us'); } // v0.11.12: CSS ubah nota, In your space dan cadangan ikut format; v0.11.56: data-f11-geo="x" = pelawat luar AS (baris cm pada butang saiz)
-		var lab = q('[data-f11-sizelab]', form); if (lab) { lab.textContent = zt ? 'Size, in inches and cm' : 'Size, in inches'; }
-		qa('.f11-chip__c', form).forEach(function (e) { e.hidden = !zt; });
+		var root = form.closest('.f11-pdp'); if (root) { root.setAttribute('data-f11-fmt', key); root.setAttribute('data-f11-zone', zt ? G.zone : 'us'); } // v0.11.12: CSS ubah nota, In your space dan cadangan ikut format; v0.11.58: data-f11-zone = zon pos pelawat (us / eu / intl)
+		qa('[data-f11-u]', form).forEach(function (e) { e.hidden = e.getAttribute('data-f11-u') !== U; });
+		qa('[data-f11-u-set]', form).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f11-u-set') === U ? 'true' : 'false'); });
+		if (unitEl) {
+			sizeFs.setAttribute('aria-label', U === 'cm' ? 'Size, in centimeters' : 'Size, in inches');
+			/* Carta lima saiz (SVG) di bawah butang: label setiap poster dan sofa rujukan ikut unit yang sama. */
+			qa('.f11-sc__t[data-size]', sizeFs).forEach(function (e) { var z = D.sizes[e.getAttribute('data-size')]; if (z) { e.textContent = U === 'cm' ? z.cmr : z.label; } });
+			var sofa = q('.f11-sc__st', sizeFs); if (sofa) { sofa.textContent = U === 'cm' ? '213 cm sofa' : '7 ft sofa'; }
+		}
 		qa('[data-f11-show]', form.closest('.f11-pdp__box') || form).forEach(function (r) { r.hidden = r.getAttribute('data-f11-show').split(' ').indexOf(key) < 0; });
 		/* v0.11.56: "usually 2 to 8 weeks" diganti tarikh sebenar (hari bekerja yang sama dengan troli dan emel); luar AS: baris ini tentang negara pelawat sahaja. */
 		var etaI = eta('intl'), vat = G.zone === 'eu' ? ' with VAT' : '';
@@ -138,10 +151,10 @@
 		}
 		qa('.f11-sc [data-size], .f11-sg [data-size]').forEach(function (e) { e.classList.toggle('is-on', print && e.getAttribute('data-size') === st.s); });
 		var cap = q('[data-f11-sizecap]', form);
-		if (cap && print) { cap.textContent = sz.label ? 'Shown: ' + sz.label + ' in (' + sz.cm + ' cm)' : 'All five sizes, shown to scale'; }
+		if (cap && print) { cap.textContent = sz.label ? (U === 'cm' ? 'Shown: ' + sz.cm + ' cm (' + sz.label + ' in)' : 'Shown: ' + sz.label + ' in (' + sz.cm + ' cm)') : 'All five sizes, shown to scale'; }
 		if (sticky) {
 			if (ready) {
-				stA.textContent = f === 'digital' ? 'Digital file' : (f === 'unframed' ? 'Printed poster, ' : 'Framed, ') + sz.label;
+				stA.textContent = f === 'digital' ? 'Digital file' : (U === 'cm' ? (f === 'unframed' ? 'Poster, ' : 'Framed, ') + sz.cmr + ' cm' : (f === 'unframed' ? 'Printed poster, ' : 'Framed, ') + sz.label); // cm: "Poster, 46×61 cm" (bar sempit: "Printed poster, 46×61" terpotong pada skrin 360, dan unit perlu jelas)
 				stB.textContent = money(v.price);
 				if (!busy) { stBtn.textContent = 'Add to cart'; }
 			} else {
@@ -232,6 +245,16 @@
 		clearInterval(shineI); shineI = 0;
 		if (reduce || btn.classList.contains('is-wait')) { return; }
 		shineI = setInterval(function () { if (!busy && !d.hidden) { shine(true); } }, SHINE_MS);
+	}
+	/* v0.11.58: butang unit in / cm. Tidak mengubah pilihan saiz atau harga; hanya tulisan ukuran. */
+	if (unitEl) {
+		unitEl.addEventListener('click', function (e) {
+			var b = e.target && e.target.closest ? e.target.closest('[data-f11-u-set]') : null, u = b ? b.getAttribute('data-f11-u-set') : '';
+			if (!u || u === U) { return; }
+			U = u;
+			try { window.sessionStorage.setItem('f11unit', U); } catch (er) {}
+			render(false);
+		});
 	}
 	form.addEventListener('change', function (e) {
 		var wasReady = !btn.classList.contains('is-wait');

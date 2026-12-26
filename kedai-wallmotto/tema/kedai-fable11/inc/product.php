@@ -510,14 +510,18 @@ function f11_buybox( $product, $d ) {
 		</div>
 		<?php endif; ?>
 
-		<div class="f11-fs" role="radiogroup" aria-labelledby="f11-l-size" data-f11-size hidden>
-			<div class="f11-lab f11-lab--row"><span id="f11-l-size" data-f11-sizelab>Size, in inches</span><a class="f11-link f11-link--sm" data-f11-sg href="<?php echo esc_url( home_url( '/size-guide/' ) ); ?>">Size guide</a></div>
+		<?php
+		// v0.11.58 (pemilik 26 Dis 2026): saiz lalai INCI untuk semua pelawat; butang in / cm menukar unit pada butang saiz,
+		// kotak "You get", baris harga dan bar beli (product.js). Menggantikan baris cm automatik ikut negara (v0.11.56).
+		?>
+		<div class="f11-fs" role="radiogroup" aria-label="Size, in inches" data-f11-size hidden>
+			<div class="f11-lab f11-lab--row f11-lab--size"><span class="f11-lab__g"><span id="f11-l-size">Size</span><span class="f11-unit" role="group" aria-label="Size units" data-f11-unit><button type="button" class="f11-unit__b" data-f11-u-set="in" aria-label="in, inches" aria-pressed="true">in</button><button type="button" class="f11-unit__b" data-f11-u-set="cm" aria-label="cm, centimeters" aria-pressed="false">cm</button></span></span><a class="f11-link f11-link--sm" data-f11-sg href="<?php echo esc_url( home_url( '/size-guide/' ) ); ?>">Size guide</a></div>
 			<div class="f11-chips f11-chips--size">
 			<?php
 			foreach ( $sizes as $k => $z ) {
 				$p = isset( $d['unframed'][ $k ] ) ? f11_money( $d['unframed'][ $k ]['price'] ) : '';
-				// v0.11.56: baris cm (f11-chip__c) ditulis tersorok; product.js membukanya hanya untuk pelawat luar AS.
-				echo f11_chip( 'f11_size', $k, esc_html( $z['label'] ), '<span class="f11-chip__c" hidden>' . esc_html( f11_size_cm_round( $z ) ) . '<span class="f11-chip__u"> cm</span></span><span data-f11-sp="' . esc_attr( $k ) . '">' . esc_html( $p ) . '</span>' ); // v0.11.33: tiada saiz dipilih awal; pembeli pilih sendiri (pemilik 23 Dis 2026). phpcs:ignore
+				// v0.11.58: setiap butang membawa dua tulisan (inci, dan cm tersorok); product.js menunjukkan satu sahaja ikut butang unit.
+				echo f11_chip( 'f11_size', $k, '<span data-f11-u="in">' . esc_html( $z['label'] ) . '</span><span data-f11-u="cm" hidden>' . esc_html( f11_size_cm_round( $z ) ) . '</span>', '<span data-f11-sp="' . esc_attr( $k ) . '">' . esc_html( $p ) . '</span>' ); // v0.11.33: tiada saiz dipilih awal; pembeli pilih sendiri (pemilik 23 Dis 2026). phpcs:ignore
 			}
 			?>
 			</div>
