@@ -22,11 +22,33 @@
 		});
 		return first;
 	}
-	function fail(text, names) {
+	var mail = err.getAttribute('data-f11-mail') || '';
+	// Pautan emel berisi mesej yang sudah ditaip, supaya pembeli masih boleh menghubungi kedai walaupun borang gagal.
+	function mailLink() {
+		var v = function (n) { return (form.elements[n].value || '').trim(); };
+		var a = document.createElement('a');
+		var ord = v('f11_order');
+		a.className = 'f11-link';
+		a.textContent = mail;
+		a.href = 'mailto:' + mail + '?subject=' + encodeURIComponent(topic.options[topic.selectedIndex].text + (ord ? ' (order ' + ord + ')' : '')) + '&body=' + encodeURIComponent(v('f11_message').slice(0, 1200).replace(/[\uD800-\uDBFF]$/, ''));
+		return a;
+	}
+	// text berakhir sebelum alamat emel jika withMail = true.
+	function fail(text, names, withMail) {
 		err.textContent = text;
-		err.hidden = false;
+		if (withMail && mail) { err.appendChild(mailLink()); err.appendChild(document.createTextNode('.')); }
+		// Ralat dipapar di tempat pembeli sedang melihat: di atas medan yang salah, atau di atas butang Send. Di atas borang ia di luar skrin.
 		var first = mark(names || []);
-		if (first) { first.focus(); }
+		var at = (first && first.closest('.f11-form__row')) || btn;
+		at.parentNode.insertBefore(err, at);
+		err.hidden = false;
+		if (first) { first.focus({ preventScroll: true }); }
+		err.scrollIntoView({ block: first ? 'start' : 'center' });
+	}
+	// Token Turnstile hanya sah sekali: minta token baharu selepas setiap cubaan yang gagal.
+	function resetCheck() {
+		var w = form.querySelector('.cf-turnstile');
+		if (window.turnstile && w) { try { window.turnstile.reset(w); } catch (x) { /* tiada widget */ } }
 	}
 	function check() {
 		var bad = [];
@@ -43,9 +65,11 @@
 		if (bad.length) { fail('Please check the highlighted fields and send again.', bad); return; }
 		err.hidden = true;
 		mark([]);
+		// Semakan keselamatan tidak dimuat (penyekat iklan, rangkaian pejabat): jangan biar pembeli menunggu tanpa jalan lain.
+		if (form.querySelector('.cf-turnstile') && !window.turnstile) { fail('The security check on this page did not load, so the form can’t send. Please email us at ', [], true); return; }
 		btn.disabled = true;
 		btn.textContent = 'Sending…';
-		fetch(form.getAttribute('data-f11-contact'), { method: 'POST', body: new FormData(form), credentials: 'omit' })
+		fetch(form.getAttribute('data-f11-contact'), { method: 'POST', body: new FormData(form), credentials: 'same-origin' })
 			.then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
 			.then(function (r) {
 				if (r.body && r.body.ok) {
@@ -55,16 +79,14 @@
 					ok.focus();
 					return;
 				}
-				var mail = err.getAttribute('data-f11-mail') || '';
-				// Token Turnstile hanya sah sekali: minta token baharu selepas setiap cubaan yang gagal.
-				if (window.turnstile && form.querySelector('.cf-turnstile')) { try { window.turnstile.reset(form.querySelector('.cf-turnstile')); } catch (x) { /* tiada widget */ } }
+				resetCheck();
 				var fields = (r.body && r.body.fields) || [];
 				if (fields.indexOf('captcha') !== -1) { fail('Please wait for the security check above the button to finish, then send again.'); return; }
-				if (r.status === 429) { fail('You have sent several messages in a short time. Try again in an hour, or email us at ' + mail + '.'); return; }
-				if (r.status >= 500) { fail('Your message could not be sent. Please email us at ' + mail + '.'); return; }
+				if (r.status === 429) { fail('You have sent several messages in a short time. Try again in an hour, or email us at ', [], true); return; }
+				if (r.status >= 500) { fail('Your message could not be sent. Please email us at ', [], true); return; }
 				fail('Please check the highlighted fields and send again.', fields);
 			})
-			.catch(function () { fail('Your message could not be sent. Check your connection and try again, or email us at ' + (err.getAttribute('data-f11-mail') || '') + '.'); })
+			.catch(function () { resetCheck(); fail('Your message could not be sent. Check your connection and try again, or email us at ', [], true); })
 			.then(function () { btn.disabled = false; btn.textContent = label; });
 	});
 })();
