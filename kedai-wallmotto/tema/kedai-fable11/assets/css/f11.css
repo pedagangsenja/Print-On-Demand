@@ -276,6 +276,7 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-sticky__img{width:36px;height:45px!important;object-fit:cover}
 .f11-sticky__t{flex:1;min-width:0;line-height:1.3}
 .f11-sticky__a{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f11-sticky.is-set .f11-sticky__a{white-space:normal}
 .f11-sticky__b{font-size:14px;color:var(--f11-sub)}
 .f11-sticky .f11-btn,.f11-sticky .f11-btn:hover,.f11-sticky .f11-btn:focus{flex-shrink:0;height:46px;padding:0 22px;white-space:nowrap}
 .f11-plain{padding-block:32px}

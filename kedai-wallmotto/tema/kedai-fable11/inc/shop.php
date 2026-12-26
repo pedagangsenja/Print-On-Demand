@@ -163,6 +163,44 @@ add_filter(
 );
 
 /*
+ * v0.11.63 (Audit Web 7): checkout ringan. Sejak WordPress 7.2, skrip notis (wp-notices) menarik wp-components, pustaka editor
+ * 1.8 MB yang menjadi lebih separuh JavaScript checkout. Blok Cart dan Checkout hanya memakai stor notis itu; dua komponen yang
+ * datang daripada pustaka (Slot, SnackbarList) tidak pernah dilukis di kedai. Di bahagian awam pergantungan itu dibuang, dan dua
+ * komponen kosong disediakan supaya halaman tidak ranap jika versi akan datang melukisnya. Skrip yang menyenaraikan
+ * wp-components sendiri tetap mendapatnya. Admin dan editor tidak disentuh.
+ */
+function f11_light_notices() {
+	$n = wp_scripts()->query( 'wp-notices', 'registered' );
+	if ( ! $n || ! in_array( 'wp-components', $n->deps, true ) ) {
+		return;
+	}
+	$n->deps = array_values( array_diff( $n->deps, array( 'wp-components' ) ) );
+	wp_add_inline_script( 'wp-notices', 'window.wp=window.wp||{};wp.components=wp.components||{Slot:function(){return null},SnackbarList:function(){return null}};', 'before' );
+}
+add_action( 'wp_enqueue_scripts', 'f11_light_notices', 1 );
+
+/* Senarai muat awal WooCommerce disimpan seminggu dan masih menyebut pustaka itu, jadi ia ditapis di sini juga. */
+add_filter(
+	'wp_resource_hints',
+	static function ( $urls, $type ) {
+		if ( 'prefetch' !== $type && 'prerender' !== $type ) {
+			return $urls;
+		}
+		return array_values(
+			array_filter(
+				(array) $urls,
+				static function ( $u ) {
+					$href = is_array( $u ) ? ( isset( $u['href'] ) ? $u['href'] : '' ) : $u;
+					return ! preg_match( '#/wp-includes/js/dist/(?:components|rich-text)\.#', (string) $href );
+				}
+			)
+		);
+	},
+	20,
+	2
+);
+
+/*
  * Panaskan troli dan checkout: selepas "Add to cart", halaman produk meminta senarai skrip blok Cart dan Checkout
  * (senarai yang sama WooCommerce cetak sebagai rel=prefetch bila troli berisi) dan memuatnya semasa pelayar melahu.
  * Tanpa ini, pembeli yang menambah item tanpa muat semula halaman sampai ke checkout dengan cache kosong.
@@ -177,6 +215,10 @@ add_action(
 				'methods'             => 'GET',
 				'permission_callback' => '__return_true',
 				'callback'            => static function () {
+					/* v0.11.63: senarai ini kosong bagi pelawat tanpa troli, jadi jawapannya tidak boleh dicache dan dikongsi. */
+					nocache_headers();
+					do_action( 'litespeed_control_set_nocache', 'f11 warm ikut troli' );
+					f11_light_notices();
 					if ( function_exists( 'wc_load_cart' ) && ! WC()->cart ) {
 						wc_load_cart();
 					}

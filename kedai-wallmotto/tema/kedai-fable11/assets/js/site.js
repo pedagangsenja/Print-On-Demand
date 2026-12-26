@@ -42,8 +42,19 @@
 
 	/* Laci umum: buka, tutup, Esc, pulangkan fokus. */
 	function Sheet(el, opener) {
-		var last = null;
+		var last = null, off = [];
+		/* v0.11.63 (Audit Web 7): selagi laci terbuka, halaman di belakangnya "inert", supaya Tab dan pembaca skrin kekal dalam laci. Kotak kuki dikecualikan. */
+		function free() { off.forEach(function (n) { n.inert = false; }); off = []; }
+		function hold() {
+			free();
+			for (var n = el; n && n.parentElement && n !== d.body; n = n.parentElement) {
+				Array.prototype.forEach.call(n.parentElement.children, function (s) {
+					if (s !== n && !s.inert && s.id !== 'f11-ck' && !/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(s.tagName)) { s.inert = true; off.push(s); }
+				});
+			}
+		}
 		function close() {
+			free();
 			el.classList.remove('is-on');
 			if (opener) { opener.setAttribute('aria-expanded', 'false'); }
 			d.documentElement.style.overflow = '';
@@ -58,6 +69,7 @@
 			d.documentElement.style.overflow = 'hidden';
 			var c = el.querySelector('[data-f11-close]');
 			if (c) { c.focus(); }
+			hold();
 		}
 		el.addEventListener('click', function (e) { if (e.target.closest('[data-f11-close]')) { close(); } });
 		d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el.hidden) { close(); } });

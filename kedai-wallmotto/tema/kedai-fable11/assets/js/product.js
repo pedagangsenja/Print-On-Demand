@@ -182,6 +182,7 @@
 				stBtn.textContent = f ? 'Choose a size' : 'Choose a format';
 			}
 			stBtn.classList.toggle('is-wait', !ready);
+			sticky.classList.toggle('is-set', ready);
 		}
 	}
 

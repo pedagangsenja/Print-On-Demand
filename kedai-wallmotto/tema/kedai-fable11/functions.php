@@ -7,7 +7,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'F11_VER', '0.11.62' );
+define( 'F11_VER', '0.11.63' );
 define( 'F11_PINTEREST', 'https://www.pinterest.com/wallmotto/' );
 // Audit Akaun 2 (N15): editor fail tema / plugin dalam wp-admin ditutup. Kemas kini tema (f11/v1/tema) dan plugin tidak terjejas.
 if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
@@ -144,6 +144,11 @@ add_action(
 			// dimuat: baris troli sebenar terus dipapar dan susun atur tidak melompat.
 			if ( wp_script_is( 'wc-blocks-data-store', 'registered' ) ) {
 				wp_add_inline_script( 'wc-blocks-data-store', 'try{wp.data.resolveSelect("wc/store/cart").getCartData()}catch(e){}', 'after' );
+				if ( is_checkout() ) {
+					// v0.11.63 (Audit Web 7): PayPal mendaftar selepas skripnya sampai. Sebelum itu WooCommerce menulis "There are no payment
+					// methods available", iaitu salah. Dalam 15 saat pertama ayat itu menjadi "Loading payment options"; selepas itu ralat asal dipapar.
+					wp_add_inline_script( 'wc-blocks-data-store', '(function(w,d){var T="There are no payment methods available",h=d.documentElement,late=false;if(!w.wp||!wp.hooks||!wp.i18n){return}h.classList.add("f11-pm-wait");wp.hooks.addFilter("i18n.gettext_woocommerce","f11/bayar",function(t,s){return !late&&typeof s==="string"&&s.indexOf(T)===0?"Loading payment options\u2026":t});setTimeout(function(){late=true;h.classList.remove("f11-pm-wait");var b=d.querySelector(".wc-block-checkout__no-payment-methods-notice .wc-block-components-notice-banner__content");if(b){b.textContent=wp.i18n.__("There are no payment methods available. Please contact us for help placing your order.","woocommerce");try{wp.a11y.speak(b.textContent,"assertive")}catch(e){}}},15000)})(window,document);', 'after' );
+				}
 			}
 		}
 		if ( function_exists( 'is_product' ) && is_product() ) {

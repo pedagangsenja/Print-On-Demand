@@ -69,6 +69,9 @@ body.f11-own .wc-block-components-totals-footer-item{margin-top:10px;padding:14p
 body.f11-own .wc-block-components-totals-footer-item .wc-block-components-totals-item__label{font-size:18px;font-weight:600}
 body.f11-own .wc-block-components-totals-footer-item .wc-block-components-totals-item__value{font-size:20px;font-weight:600}
 body.f11-own .wc-block-components-notice-banner{border-radius:var(--f11-r);font-size:15px}
+/* v0.11.63: semasa skrip PayPal dimuat, kotak bayaran neutral ("Loading payment options"), bukan ralat merah. */
+html.f11-pm-wait body .wc-block-components-notice-banner.wc-block-checkout__no-payment-methods-notice.is-error{border-color:var(--f11-line);background:#fff;color:var(--f11-sub)}
+html.f11-pm-wait body .wc-block-checkout__no-payment-methods-notice.is-error>svg{display:none}
 
 /* ===== Troli ===== */
 body.f11-own .wc-block-cart table.wc-block-cart-items{display:block;width:100%;margin:0 0 22px;border:0;border-top:1px solid var(--f11-line);background:none}
