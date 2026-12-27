@@ -18,11 +18,13 @@ import torch
 from diffusers import Flux2KleinPipeline
 from huggingface_hub import snapshot_download
 
+import adegan_jauh2
 import g300
 from rebut import SHA, api
 
 MODEL = "black-forest-labs/FLUX.2-klein-4B"
 LEBAR, TINGGI = 960, 1440
+SIRI = lambda no: adegan_jauh2 if no[0] == "V" else g300  # V = bilik jauh, N = mockup general
 
 
 def hantar(nama, im):
@@ -53,7 +55,7 @@ def main():
     m = snapshot_download(MODEL, local_dir="model", allow_patterns=["model_index.json", "scheduler/*", "transformer/*", "vae/*", "text_encoder/*", "tokenizer/*"])
     p = Flux2KleinPipeline.from_pretrained(m, transformer=None, vae=None, torch_dtype=torch.bfloat16)
     with torch.no_grad():
-        emb = {k: p.encode_prompt(g300.arahan(k))[0] for k in {x[0] for x in kerja}}
+        emb = {k: p.encode_prompt(SIRI(k).arahan(k))[0] for k in {x[0] for x in kerja}}
     del p
     gc.collect()
     print("arahan dibaca", len(emb), round(time.time() - mula), "s", flush=True)
@@ -64,7 +66,7 @@ def main():
         if time.time() - mula + lama > minit * 60:
             break
         t = time.time()
-        im = g300.jana(p, emb[k], k, benih)
+        im = SIRI(k).jana(p, emb[k], k, benih)
         lama = time.time() - t
         had.cancel()
         had = jaga(9)
