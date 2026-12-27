@@ -889,7 +889,7 @@
 },
 "N075": {
 "untuk": "gelap",
-"warna": "gading",
+"warna": "mentega",
 "kemas": "lengkung",
 "sinar": "daun",
 "letak": "rak",
@@ -1177,7 +1177,7 @@
 },
 "N099": {
 "untuk": "gelap",
-"warna": "pink1",
+"warna": "blush",
 "kemas": "lengkung",
 "sinar": "bidai",
 "letak": "gantung",
@@ -1625,7 +1625,7 @@
 "kemas": "licin",
 "sinar": "serong",
 "letak": "gantung",
-"bingkai": "hitam",
+"bingkai": "kayu cerah",
 "saiz": "18x24",
 "yaw": 13,
 "ke": 1,
@@ -2017,7 +2017,7 @@
 },
 "N169": {
 "untuk": "cerah",
-"warna": "pasir",
+"warna": "karamel",
 "kemas": "lengkung",
 "sinar": "tirai",
 "letak": "tebing",
@@ -2425,7 +2425,7 @@
 },
 "N203": {
 "untuk": "cerah",
-"warna": "cendawan",
+"warna": "mocha",
 "kemas": "lengkung",
 "sinar": "lampu",
 "letak": "rak",
