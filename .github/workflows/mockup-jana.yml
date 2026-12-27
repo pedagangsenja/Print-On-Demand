@@ -1,0 +1,74 @@
+name: mockup-jana
+# Jana gambar mockup kedai (dashboard > My mockup). Satu pusingan bermula bila mockup-ai/pusingan.json berubah.
+# tambah.json {"sha": "<commit pusingan>"} = tambah mesin kepada pusingan yang sedang berjalan ({} untuk pusingan baharu).
+on:
+  push:
+    branches: [claude/project-thread-phymd3]
+    paths: [mockup-ai/pusingan.json, mockup-ai/tambah.json]
+permissions:
+  contents: write # simpan gambar sebagai blob git, tanpa commit
+  statuses: write # senarai hasil
+concurrency:
+  group: mockup-jana-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  sedia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      senarai: ${{ steps.s.outputs.senarai }}
+      sha: ${{ steps.s.outputs.sha }}
+      os: ${{ steps.s.outputs.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: mockup-ai, fetch-depth: 1}
+      - id: s
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          print("senarai=", list(range(200)), sep="")
+          print("os=", json.dumps(["ubuntu-22.04", "ubuntu-24.04"] * 100), sep="")  # dua imej: ubuntu-latest sahaja lambat dapat mesin (24 Dis, 1 mesin / 5 min)
+          print("sha=", json.load(open("mockup-ai/tambah.json")).get("sha") or os.environ["GITHUB_SHA"], sep="")
+          PY
+  jana:
+    needs: sedia
+    runs-on: ${{ fromJson(needs.sedia.outputs.os)[matrix.b] }}
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        b: ${{ fromJson(needs.sedia.outputs.senarai) }}
+    defaults:
+      run: {working-directory: mockup-ai}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: mockup-ai, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Semak CPU
+        run: |
+          lscpu | sed -n 's/^Model name: */CPU /p'
+          # segambar: Intel AMX ~5 min; AMD Zen 5 ~9 min, Zen 4 ~15 min (langkau: slot serentak terhad)
+          if lscpu | grep -q amx_bf16; then echo "OK=1" >> "$GITHUB_ENV"; else echo "CPU perlahan, langkau"; fi
+      - if: env.OK == '1'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          KERJA_SHA: ${{ needs.sedia.outputs.sha }}
+        run: python rebut.py ${{ github.run_id }}-${{ matrix.b }}
+      - if: env.BAHAGIAN
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers==0.42.0 transformers accelerate
+      - if: env.BAHAGIAN
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          KERJA_SHA: ${{ needs.sedia.outputs.sha }}
+        run: |
+          # satu bahagian selepas satu hingga senarai habis atau hampir 5 jam; mesin perlahan keluar sendiri (kod 3)
+          b=$BAHAGIAN
+          while [ -n "$b" ]; do
+            python jana.py "$b" $((300 - SECONDS / 60)) || break
+            [ $SECONDS -gt 16200 ] && break
+            b=$(python rebut.py ${{ github.run_id }}-${{ matrix.b }} | sed -n 's/^bahagian \([0-9]*\)$/\1/p')
+          done
