@@ -140,7 +140,7 @@ def sinar(kam, x, r, s):
         a = lb * .42; x0 = c[0] - ke * .06 * lb; d.polygon(q([(x0 - a, c[1] + .50 * lb), (x0 + a, c[1] + .50 * lb), (x0 + a, c[1] - .42 * lb), (x0 - a, c[1] - .42 * lb)]), fill=255); kb = .03 * lb; hangat = (.78, .74, .70), (1.07, 1.01, .925)
     elif sn == "lampu":
         yy, xx = np.mgrid[0:H * s:4, 0:W * s:4].astype(np.float32); y1 = kam.poli([(c[0], c[1] + jauh.CM[x["saiz"]][1] * .55, 0), (0, 0, 0), (1, 1, 0)], s)[1][1] if 0 else H * s * .16
-        z = np.exp(-(((xx - W * s / 2) / (W * s * .42)) ** 2 + ((yy - y1) / (H * s * .52)) ** 2)); return np.asarray(Image.fromarray(z.astype(np.float32)).resize((W * s, H * s), Image.BILINEAR)), (.74, .715, .685), (1.09, 1.04, .955)
+        z = np.exp(-(((xx - W * s / 2) / (W * s * .42)) ** 2 + ((yy - y1) / (H * s * .52)) ** 2)); return np.asarray(Image.fromarray(z.astype(np.float32)).resize((W * s, H * s), Image.BILINEAR)), ((.74, .715, .685) if x["untuk"] == "cerah" else (.87, .85, .825)), (1.09, 1.04, .955)
     return np.asarray(m.filter(ImageFilter.GaussianBlur(kb * px)), np.float32) / 255, *hangat
 
 
@@ -190,18 +190,18 @@ def arahan(no):
               "lantai": f"stands on {LANTAI[x['lantai'] or 'oak'][1]} and leans gently back against a completely empty {dd}, with a simple low skirting board in the same colour as the wall."}[lt]
     cahaya = {"lembut": f"Soft even diffused daylight from the {sisi}, no sunbeams and no window pattern, only a soft shadow of the frame on the wall to its {balas}.",
               "serong": f"Low warm golden sunlight from the {sisi} falls in broad soft diagonal bands across the bare wall and lightly over the frame, with calm shade between the bands.",
-              "jeriji": f"Warm golden morning sunlight from a tall paned window on the {sisi} casts a large soft window-grid pattern of light diagonally across the wall and lightly over the poster; the window itself is not visible.",
+              "jeriji": f"Warm golden morning sunlight coming from outside the picture on the {sisi} casts a large soft window-grid pattern of light diagonally across the wall and lightly over the poster; the window itself is not visible.",
               "daun": f"Warm sunlight from the {sisi} casts soft blurred shadows of olive branches and leaves across the wall and lightly over the poster; the tree itself is not visible, only its shadow.",
               "arka": f"Warm sunlight from the {sisi} projects the soft bright shape of one tall arched paned window across the wall and lightly over the poster; the window itself is not visible.",
               "bidai": f"Warm sunlight from the {sisi} through a window blind casts a soft pattern of thin parallel light stripes across the wall and lightly over the poster; the blind itself is not visible.",
               "tirai": f"Gentle sunlight from the {sisi} filtered through a sheer curtain makes soft blurred vertical bands of light and shade on the wall; the curtain itself is not visible.",
-              "lampu": "One warm gallery spotlight from above makes a soft pool of light on the wall around the frame that fades gently into shade at the edges of the picture; the lamp itself is not visible.",
+              "lampu": ("Bright airy daylight room with one extra warm gallery spotlight from above that makes a soft gentle glow on the wall around the frame; the wall stays light everywhere; the lamp itself is not visible." if x["untuk"] == "gelap" else "One warm gallery spotlight from above makes a wide soft pool of light on the wall around the frame that fades gently into shade at the edges of the picture; the lamp itself is not visible."),
               "senja": f"Low golden hour sunlight from the {sisi} throws one large soft glowing patch of light on the wall and lightly over the poster, with calm shade around it."}[sn]
     sudut = "Photographed perfectly straight on, frame edges vertical." if not yaw else f"Photographed from a gentle three-quarter angle from the {'right' if yaw > 0 else 'left'}, vertical lines stay vertical."
     return " ".join(["Turn the simple layout sketch into a real photograph. Keep the poster frame exactly where it is in the sketch, with the same size, the same angle and the same width to height proportions.", f"{umum.NAMA[x['bingkai']]} {tempat}", sudut,
         cahaya + (" The wall colour stays deep and rich, the same colour everywhere, only lighter in the light." if L < 50 else ""), f"The frame casts a small soft shadow on the wall to its {balas}.",
         f"The frame holds one blank, flat, matte pure white sheet of paper that reaches the frame on all four sides: no mat, no border, no text, no picture. Tall portrait frame in {jauh.NISBAH[x['saiz']]} proportions, very thin slim frame profile.",
-        "The scene is completely minimal, with calm empty space on both sides. No furniture, no plants, no vase, no objects, no other pictures, no text, no logos. All four corners of the frame are fully visible and nothing stands in front of it.",
+        "The background is one single flat wall that fills the whole width of the picture: no room corner, no side wall, no window, no window frame, no curtain and no door in view. The scene is completely minimal, with calm empty space on both sides. No furniture, no plants, no vase, no objects, no other pictures, no text, no logos. All four corners of the frame are fully visible and nothing stands in front of it.",
         "Clean minimal editorial interior photograph, natural light, real wall texture, 50mm lens, crisp detail."])
 
 
