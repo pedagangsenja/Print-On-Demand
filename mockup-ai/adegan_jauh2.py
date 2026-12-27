@@ -35,6 +35,11 @@ def daun(x, z, y, r=6, h=20, bekas_=PUTIH, rx=14, ry=17):
     return bunga(x, z, y, (138, 162, 122), r, h, bekas_, rx, ry)
 
 
+def meja_depan(x0, x1, h=74, z0=62, z1=118, w=OAK):
+    """meja empat kaki di hadapan bangku"""
+    return sum((k(x, x + 5, 0, h - 3, z, z + 5, w) for z in (z0 + 3, z1 - 8) for x in (x0 + 3, x1 - 8)), []) + k(x0, x1, h - 4, h, z0, z1, w)
+
+
 def perapian(x0, x1, h=104, w=PUTIH):
     """perapian putih (rak di atas pada h)"""
     m = (x0 + x1) / 2
@@ -125,9 +130,9 @@ _A = [
     ("Dapur dan kopi", "24x36", H_, "krim", 0, 118, "jeriji", 1, meja(-70, 70, OAK, 75, 84) + bunga(-2, 44, 75, r=5, h=11, rx=11, ry=7) + kerusi_makan(-34, 98) + kerusi_makan(34, 98),
      f"{{F}} hangs flat on a {{D}} wall centred above a light oak dining table in a bright dining corner. A short cream vase with a low bunch of white flowers stands in the middle of the table and two simple oak chairs with woven seats stand in front of it. {OAKF}", {"mata": 138.}),
     ("Dapur dan kopi", "24x36", C, "sage", 15, 116, "jeriji", 1, meja(-58, 58, PUTIH, 75, 80) + mangkuk(0, 40, 75, OAKG, (226, 150, 92), 13) + kerusi_makan(-28, 96, OAKG) + kerusi_makan(34, 92, OAKG),
-     f"{{F}} hangs flat on a {{D}} wall above a small round white pedestal dining table in a sunny breakfast nook. A wooden bowl of oranges stands on the table and two light wood chairs stand at the table. {OAKF}", {"mata": 138.}),
-    ("Dapur dan kopi", "24x36", G, "terakota", 0, 118, "jeriji", -1, k(-104, 104, 0, 44, 4, 48, OAKG) + k(-102, 102, 44, 50, 5, 47, KRIM, 4) + bantal(-92, -56, 48, 32, 9, KRIM) + bantal(58, 94, 48, 32, 9, KARAT) + meja(-46, 46, OAK, 74, 128)[-1:] + k(-5, 5, 0, 70, 90, 100, OAK) + cawan(-16, 92, 74) + cawan(12, 96, 74),
-     f"{{F}} hangs flat on a {{D}} wall centred above a wooden dining bench with a cream seat pad in a warm breakfast nook. One cream and one rust cushion lean against the wall at the ends of the bench. A small light oak table with two cream cups stands in front of the bench. {OAKF}", {"mata": 138.}),
+     f"{{F}} hangs flat on a {{D}} wall above a simple rectangular white dining table with four straight legs in a sunny breakfast nook. A wooden bowl of oranges stands on the table and two light wood chairs stand at the table. {OAKF}", {"mata": 138.}),
+    ("Dapur dan kopi", "24x36", G, "terakota", 0, 118, "jeriji", -1, k(-104, 104, 0, 44, 4, 48, OAKG) + k(-102, 102, 44, 50, 5, 47, KRIM, 4) + bantal(-92, -56, 48, 32, 9, KRIM) + bantal(58, 94, 48, 32, 9, KARAT) + meja_depan(-50, 50) + cawan(-16, 84, 74) + cawan(12, 88, 74),
+     f"{{F}} hangs flat on a {{D}} wall centred above a wooden dining bench with a cream seat pad in a warm breakfast nook. One cream and one rust cushion lean against the wall at the ends of the bench. A simple rectangular light oak table with four straight legs, one at each corner, stands in front of the bench with two cream cups on it. {OAKF}", {"mata": 138.}),
     ("Dapur dan kopi", "18x24", C, "krim", 0, 132, "jeriji", 1, kabinet(-90, 90, 88, OAK, PUTIH) + mesin(-54, 28, 92) + cawan(44, 30, 92, PUTIH, 4.5, 8) + cawan(56, 32, 92, KRIM, 4.5, 8),
      f"{{F}} hangs flat on a {{D}} wall centred above a white stone kitchen counter in a sunny coffee corner. A small plain cream espresso machine stands at the far left, well below and to the left of the frame, and two ceramic cups stand on the right. Light oak cabinets are below the counter.", {"mata": 134.}),
     ("Dapur dan kopi", "18x24", H_, "webster", 0, 132, "jeriji", -1, kabinet(-90, 90, 88, PUTIH, OAK) + cerek(-48, 28, 92) + balang(40, 26, 92, KRIM, 6, 14, 2),
@@ -158,13 +163,13 @@ _A = [
     ("Meja solek", "24x36", G, "krim", 16, 114, "jeriji", 1, meja(-60, 60, WALNUT, 76, 46, laci=112) + bunga(-44, 20, 76, r=5, h=15, rx=11, ry=9) + cermin(42, 18, 76, 12) + bangku(0, 70, BOUCLE, 46, 21),
      f"{{F}} hangs flat on a {{D}} wall above a walnut vanity table in an elegant bedroom. {ROSE_W.capitalize()} stands on the left, a small round tabletop mirror with a thin brass rim stands on the right, and a round cream boucle stool stands in front. {OAKF}"),
     ("Meja solek", "24x36", C, "terakota", 0, 114, "jeriji", -1, meja(-60, 60, OAK, 76, 46) + daun(-44, 20, 76, 5, 14, KRIM, 11, 12) + bekas(30, 22, 76, KRIM, 5.4, 10) + lilin(46, 20, 76, PUTIH, 4, 8) + kerusi(0, 74, KRIM),
-     f"{{F}} hangs flat on a {{D}} wall centred above a light oak vanity table in a sunny warm bedroom. A cream vase with fresh green stems stands on the left, a round cream ceramic jar with a lid and one plain white candle stand on the right, and a cream upholstered chair is tucked in front. {OAKF}"),
+     f"{{F}} hangs flat on a {{D}} wall centred above a light oak vanity table in a sunny warm bedroom. A cream vase with fresh green stems stands on the left, a round cream ceramic jar with a lid and one plain white candle stand on the right, and a simple cream linen upholstered dining chair with four light wood legs, seen from behind, is tucked under the table. {OAKF}"),
     ("Meja solek", "18x24", C, "putih", 0, 112, "jeriji", 1, meja(-52, 52, PUTIH, 76, 44, laci=98) + bunga(-36, 20, 76, (244, 190, 184), r=5, h=14, rx=10, ry=8) + bekas(26, 22, 76, PINK, 5, 9) + lilin(40, 20, 76, KRIM) + bangku(0, 68, PINK, 46, 20),
      f"{{F}} hangs flat on a {{D}} wall centred above a slim white vanity table in a soft romantic bedroom. A white vase with pink roses stands on the left, a small round blush ceramic jar and one plain cream candle stand on the right, and a blush velvet stool stands in front. {OAKF}"),
     ("Meja solek", "18x24", H_, "sage", 0, 112, "jeriji", 1, meja(-52, 52, OAK, 76, 44, laci=98) + lampu(-36, 20, 76, 36, r=11) + bekas(28, 22, 76, KRIM, 5, 9) + cawan(41, 20, 76, PUTIH) + bangku(0, 68, BOUCLE, 46, 20),
      f"{{F}} hangs flat on a {{D}} wall centred above a light oak vanity table in a calm bedroom. {LAMPU.capitalize()} stands on the left, a small round cream ceramic jar and one white cup stand on the right, and a round cream boucle stool stands in front. {OAKF}"),
-    ("Meja solek", "18x24", G, "ros", -15, 112, "jeriji", -1, meja(-52, 50, PUTIH, 76, 44) + cermin(-36, 18, 76, 11) + bunga(36, 20, 76, r=5, h=13, rx=10, ry=8) + bangku(-2, 68, KRIM, 46, 20),
-     f"{{F}} hangs flat on a {{D}} wall above a slim white vanity table in a feminine bedroom. A small round tabletop mirror with a thin brass rim stands on the left, {TULIP_W} stands on the right, and a round cream velvet stool stands in front. {OAKF}"),
+    ("Meja solek", "18x24", G, "ros", -15, 112, "jeriji", -1, meja(-52, 50, PUTIH, 76, 44) + cermin(-36, 18, 76, 11) + bunga(36, 20, 76, r=5, h=13, rx=10, ry=8),
+     f"{{F}} hangs flat on a {{D}} wall above a slim white vanity table in a feminine bedroom. A small round tabletop mirror with a thin brass rim stands on the left, {TULIP_W} stands on the right. Nothing stands in front of the table. {OAKF}"),
     ("Meja solek", "16x20", C, "pic", 0, 110, "jeriji", 1, meja(-48, 48, PUTIH, 76, 44) + bunga(-32, 20, 76, r=4.6, h=13, rx=9, ry=8) + bekas(28, 22, 76, PINK, 5, 9) + bangku(0, 66, BOUCLE, 46, 19),
      f"{{F}} hangs flat on a {{D}} wall centred above a slim white vanity table in a sunny bedroom. {ROSE_W.capitalize()} stands on the left, a small round blush ceramic jar with a lid stands on the right, and a round cream boucle stool stands in front."),
     ("Meja solek", "16x20", G, "greige", 0, 110, "lembut", 1, meja(-48, 48, WALNUT, 76, 44) + lampu(-33, 20, 76, 34, r=10) + bekas(24, 22, 76, KRIM, 4.6, 8) + lilin(36, 20, 76) + bangku(0, 66, KRIM, 46, 19),
