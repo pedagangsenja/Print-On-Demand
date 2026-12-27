@@ -53,6 +53,7 @@ function f11_pf_sync() {
 	$out    = array( 'masa' => gmdate( 'c' ), 'woo' => 0, 'printify' => 0, 'padan' => 0, 'jejak' => 0, 'siap' => 0, 'ralat' => '' );
 	$orders = wc_get_orders(
 		array(
+			'type'         => 'shop_order',
 			'status'       => array( 'processing' ),
 			'limit'        => 100,
 			'date_created' => '>' . ( time() - 90 * DAY_IN_SECONDS ),
@@ -119,7 +120,7 @@ function f11_pf_apply( $order, $po ) {
 		}
 	}
 	$new = 0;
-	$order->update_meta_data( '_f11_printify_order', sanitize_text_field( (string) ( $po['id'] ?? '' ) ) );
+	f11_pf_catat( $order, $po ); // v0.11.66: nombor, status dan kos Printify.
 	$old = json_decode( (string) $order->get_meta( '_f11_tracking_all' ), true );
 	if ( $ship && wp_list_pluck( is_array( $old ) ? $old : array(), 'number' ) !== wp_list_pluck( $ship, 'number' ) ) { // v0.11.51: juga bila bungkusan kedua menyusul
 		$order->update_meta_data( '_f11_tracking_number', $ship[0]['number'] );
