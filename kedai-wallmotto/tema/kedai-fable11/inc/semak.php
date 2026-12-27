@@ -268,11 +268,23 @@ function f11_semak_cron( $ulang = false ) {
 add_action( 'f11_semak_harian', 'f11_semak_cron' );
 add_action( 'f11_semak_ulang', static function () { f11_semak_cron( true ); } );
 
+/** Masa berikutnya bagi jam tertentu waktu Malaysia (cth. "07:20"). */
+function f11_jam_my( $jam ) {
+	$tz = new DateTimeZone( 'Asia/Kuala_Lumpur' );
+	$t  = ( new DateTime( 'today ' . $jam, $tz ) )->getTimestamp();
+	return $t > time() ? $t : ( new DateTime( 'tomorrow ' . $jam, $tz ) )->getTimestamp();
+}
+
+// 7:20 pagi waktu Malaysia, supaya semakan ulangan (10 minit kemudian) selesai sebelum ringkasan 8 pagi.
 add_action(
 	'init',
 	static function () {
+		if ( '07:20' !== get_option( 'f11_semak_jadual' ) ) {
+			wp_clear_scheduled_hook( 'f11_semak_harian' );
+			update_option( 'f11_semak_jadual', '07:20' );
+		}
 		if ( ! wp_next_scheduled( 'f11_semak_harian' ) ) {
-			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'f11_semak_harian' );
+			wp_schedule_event( f11_jam_my( '07:20' ), 'daily', 'f11_semak_harian' );
 		}
 	}
 );

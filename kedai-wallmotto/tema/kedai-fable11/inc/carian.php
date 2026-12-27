@@ -92,12 +92,17 @@ function f11_search_synonyms() {
 			array( 'office', 'office workplace workspace cubicle corporate boss manager coworker colleague cowork meeting employee staff career conference' ),
 			array( 'work|ambition|earn|goal', 'work working hard hustl grind success discipline entrepreneur business achiev winne ambitio ceo money wealth' ),
 			array( 'courage', 'courage brave bravery strong strength fear fearless warrior resilien confiden' ),
-			array( 'hope|courage', 'hope hopeful comfort heal healing grief sympathy recovery anxiety depression care caring support =mental' ),
+			array( 'hope|courage|kinder|rest', 'hope hopeful comfort heal healing grief sympathy recovery anxiety depression care caring support =mental' ),
 			array( 'study|learn|dorm|first step', 'classroom teacher teaching school student studen study studying =college dorm university graduat education homeschool learn' ),
-			array( 'quit|patient|work', 'persever persist consisten patien focus habit routine commit determin' ),
+			array( 'quit|patient|work|step|progress', 'persever persist consisten patien focus habit routine commit determin' ),
 			array( 'future|goal|ambition', 'future goal dream plan planning vision' ),
 			array( 'start', 'start begin beginning starting' ),
 			array( 'peace|calm|gentle', 'peace peaceful calm calming zen relax mindful meditat serene soothing' ),
+			array( 'gratitude|thankful', 'gratitude grateful thankful thankfulness blessed blessing appreciat' ),
+			array( 'rest|bedroom', 'rest resting sleep nap tired burnout bedtime cozy cosy' ),
+			array( 'kinder|gentle', 'kind kinder kindness gentle compassion' ),
+			array( 'joy|good', 'joy joys joyful happy happiness =cheerful' ),
+			array( 'progress|step', 'progress step steps growth improv' ),
 			array( 'gym|calm', 'yoga pilates' ),
 			array( 'ambition|courage|manifesto', 'leader leadership' ),
 			array( 'definition', 'definition dictionary meaning noun' ),
@@ -105,6 +110,10 @@ function f11_search_synonyms() {
 			array( 'script', '=script cursive calligraph handwrit handletter brush' ),
 			array( 'cream', 'cream beige neutral ivory tan warm' ),
 			array( 'black', 'black dark monochrom' ),
+			array( 'navy|blue', 'navy blue indigo =colorful colourful' ),
+			array( 'green', 'green sage forest emerald olive' ),
+			array( 'pink', 'pink blush rose =girly pastel' ),
+			array( 'red', '=red burgundy maroon wine brick rust terracotta' ),
 		)
 	);
 }
@@ -113,7 +122,7 @@ function f11_search_synonyms() {
 function f11_search_phrases() {
 	return array(
 		'new year(?:\'?s)?(?: resolutions?)?|resolutions?'            => 'start|future|goal',
-		'mental health|self[ -]?(?:love|care|worth|esteem)'           => 'hope|courage|peace',
+		'mental health|self[ -]?(?:love|care|worth|esteem)'           => 'hope|courage|peace|kinder|rest|gentle',
 		'never (?:give up|quit)|(?:don\'?t|do not) (?:give up|quit)|keep going|hold on' => 'quit|hold on|next step',
 		'first (?:step|day|job)|fresh start|new (?:beginnings?|start|job|chapter)'      => 'start|first step',
 		'off[ -]?white'                                               => 'cream',

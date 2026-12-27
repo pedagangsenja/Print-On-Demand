@@ -115,7 +115,7 @@ function f11_theme_terms() {
 function f11_filter_panel() {
 	$args = f11_list_args();
 	$cur  = is_tax( 'product_cat' ) ? (int) get_queried_object_id() : 0;
-	$sw   = array( 'black' => '#17201C', 'cream' => '#E9E4D8', 'white' => '#FFFFFF' );
+	$sw   = array( 'black' => '#17201C', 'cream' => '#E9E4D8', 'white' => '#FFFFFF', 'green' => '#2D4A33', 'navy' => '#1A2060', 'pink' => '#F1D9D3' );
 	$out  = '<div class="f11-filter" id="f11-filter" hidden><div class="f11-filter__panel" role="group" aria-label="Filter designs">';
 	$out .= '<div class="f11-filter__head"><span>Filter</span><button type="button" class="f11-ib" aria-label="Close filters" data-f11-close>' . f11_icon( 'x', 23 ) . '</button></div><div class="f11-filter__body">';
 	$out .= '<div class="f11-fg"><div class="f11-fg__h">Theme</div>';

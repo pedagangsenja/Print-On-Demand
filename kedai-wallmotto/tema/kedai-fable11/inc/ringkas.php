@@ -27,7 +27,7 @@ function f11_rg_bayar( $o ) {
 
 /** Pesanan cetak "processing" yang menunggu Submit di Printify. */
 function f11_rg_menunggu_submit( $o ) {
-	return $o->get_meta( '_f11_printify_order' ) && in_array( (string) $o->get_meta( '_f11_pf_status' ), array( '', 'on-hold', 'pending' ), true );
+	return $o->get_meta( '_f11_printify_order' ) && in_array( (string) $o->get_meta( '_f11_pf_status' ), array( '', 'on-hold', 'pending', 'cost-calculation' ), true );
 }
 
 /** "Woo #123, 2 cetakan ke United States, kos Printify $14.64". */
@@ -208,8 +208,13 @@ add_action(
 add_action(
 	'init',
 	static function () {
-		if ( ! wp_next_scheduled( F11_RG_HOOK ) ) {
-			wp_schedule_event( ( new DateTime( 'tomorrow 08:00', new DateTimeZone( 'Asia/Kuala_Lumpur' ) ) )->getTimestamp(), 'daily', F11_RG_HOOK );
+		$n = wp_next_scheduled( F11_RG_HOOK );
+		if ( $n && $n > time() + DAY_IN_SECONDS ) {
+			wp_clear_scheduled_hook( F11_RG_HOOK );
+			$n = false;
+		}
+		if ( ! $n ) {
+			wp_schedule_event( f11_jam_my( '08:00' ), 'daily', F11_RG_HOOK );
 		}
 	}
 );

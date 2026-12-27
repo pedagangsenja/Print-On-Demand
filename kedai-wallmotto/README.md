@@ -134,3 +134,12 @@ Pemilik "ya" 22 Dis 7:59 AM.
 - G13: gambar kecil galeri `loading=eager`, `fetchpriority=low`, `sizes` ikut kotak sebenar (64 px; carta saiz 110 px, jadi DPR 2 ambil fail 300 px, bukan 150 px). Gambar hover kad disemak: sudah tajam (fail 1234 px pada DPR 2).
 - G12 (ruang ~90 px atas butang Send borang Contact): bukan pepijat. `.f11-form__ts{min-height:65px}` ialah tempat widget Cloudflare Turnstile; hos itu disekat dalam sesi ujian, jadi ruang nampak kosong.
 - Uji: `g10.js`, `g11b.js`, `g13b.js` dalam `/mnt/project-files/kedai-web/audit-gui-1/skrip/`.
+
+## v0.11.66 hingga v0.11.68: aliran automatik (28 Dis 2026)
+
+Pemilik "U1 sampai U8 boleh buat dahulu" 28 Dis 5:31 AM MYT (audit aliran 27 Dis).
+
+- `inc/pf-hantar.php`: pesanan dibayar -> satu pesanan Printify melalui API, dalam masa kira-kira seminit. TIDAK dihantar ke pengeluaran: pemilik tekan Submit di Printify. Peta SKU ikut kod `[SDxxx-Sxx]` dalam tajuk produk Printify; selepas tambah produk, `POST f11/v1/printify-hantar {"peta":true}`. Webhook WooCommerce milik Printify (id 1) = paused, jangan hidupkan semula (pesanan jadi berganda).
+- `inc/pp-jejak.php`: nombor penjejakan ke PayPal. `inc/ringkas.php`: ringkasan 8:00 pagi MYT ke emel kedai. `inc/semak.php`: semakan 7:20 pagi MYT merangkumi semua halaman, produk, SKU dan troli.
+- **Tambah produk:** `produk/tambah_produk.py <set.json> <folder kerja> muat|cipta|media|woo|terbit|semak` (cara guna di kepala fail; contoh set: `produk/set-28dis.json`). Tema: tambah warna baharu dalam `$sw` (`inc/list.php`) dan kata carian dalam `inc/carian.php`.
+- **Sumber tema = cawangan utama** (`claude/intelligent-shannon-xkg48z`) sejak 28 Dis. Ubah di sini, naikkan versi (`style.css` + `F11_VER`), komit, kemudian pasang melalui `f11/v1/tema`.
