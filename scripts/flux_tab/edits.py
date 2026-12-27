@@ -1,0 +1,4 @@
+"""Suntingan index.html bagi tab FLUX: [lama, baharu]."""
+E=[('data-group="kedai">Kedai <span class="pod-side-n">13</span>','data-group="kedai">Kedai <span class="pod-side-n">14</span>'),
+('aria-controls="tab-prs" aria-selected="false" tabindex="-1">Personality</button>','aria-controls="tab-prs" aria-selected="false" tabindex="-1">Personality</button><button type="button" class="pod-tab-btn" role="tab" id="btn-flux" data-tab="tab-flux" data-group="kedai" aria-controls="tab-flux" aria-selected="false" tabindex="-1">FLUX</button>'),
+('<section id="tab-blush" class="pod-tab"','<section id="tab-flux" class="pod-tab" role="tabpanel" aria-labelledby="btn-flux" hidden><link rel="stylesheet" href="flux.css"><div id="flx-root" data-draw="flx-root"></div><script src="flux.js"></script></section><section id="tab-blush" class="pod-tab"')]

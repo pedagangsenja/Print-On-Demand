@@ -1,0 +1,109 @@
+/* Tab FLUX (28 Dis 2026). Gambar ialah isi utama; warna lain ikut token dashboard. */
+#tab-flux .flx { display: grid; gap: var(--cds-gap-xl); min-width: 0; }
+#tab-flux .flx > * { min-width: 0; }
+#tab-flux p { margin: 0; line-height: 1.5; }
+#tab-flux h3 { margin: var(--cds-gap-sm) 0 0; }
+#tab-flux .flx-kepala { display: grid; gap: var(--cds-gap-md); }
+#tab-flux .flx-tajuk { font-size: var(--cds-font-size-title); line-height: 1.2; }
+#tab-flux .flx-lead { max-width: 60ch; font-size: 1.05rem; }
+#tab-flux .flx-nota { max-width: 62ch; }
+#tab-flux .pod-section > h2 { font-size: 1.3rem; line-height: 1.25; text-wrap: balance; }
+#tab-flux .flx-kuat { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
+#tab-flux .flx-pudar { color: var(--color-fg-muted); }
+#tab-flux .flx-guna { color: var(--color-fg); }
+#tab-flux .flx-awas { color: var(--color-bad); }
+#tab-flux .flx-ok { color: var(--color-ok); }
+#tab-flux .flx-ok, #tab-flux .flx-nil .flx-awas { font-weight: var(--cds-font-weight-medium); }
+
+#tab-flux .flx-petak { display: grid; gap: var(--cds-gap-md) var(--cds-gap-sm); grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; }
+#tab-flux .flx-foto { margin: 0; min-width: 0; }
+#tab-flux .flx-foto button { display: block; width: 100%; padding: 0; border: 1px solid var(--color-border-line); border-radius: 4px; background: none; cursor: zoom-in; overflow: hidden; }
+#tab-flux .flx-foto button:focus-visible, #tab-flux .flx-btn:focus-visible, #tab-flux summary:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+#tab-flux .flx-foto img { display: block; width: 100%; height: auto; }
+#tab-flux .flx-foto figcaption { margin-top: 6px; font-size: var(--cds-font-size-caption); line-height: 1.4; color: var(--color-fg-muted); }
+#tab-flux .flx-kosong { aspect-ratio: 2 / 3; display: grid; place-items: center; background: var(--color-panel); border-radius: 4px; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+#tab-flux .flx-mock, #tab-flux .flx-enam, #tab-flux .flx-tujuh { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#tab-flux .flx-kecil { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+#tab-flux .flx-kpi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cds-gap-md); border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-md); }
+#tab-flux .flx-kpi div { display: grid; gap: 2px; }
+#tab-flux .flx-kpi b { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.6rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+#tab-flux .flx-kpi div > span { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+
+/* graf titik */
+#tab-flux .flx-graf { display: grid; gap: var(--cds-gap-sm); max-width: 640px; width: 100%; }
+#tab-flux .flx-rel { position: relative; }
+#tab-flux .flx-brs { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 12px; align-items: center; height: 36px; font-size: var(--cds-font-size-caption); }
+#tab-flux .flx-trek { position: relative; height: 100%; margin: 0 14px 0 6px; border-bottom: 1px solid var(--cds-chart-grid); }
+#tab-flux .flx-titik { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--color-bg); cursor: pointer; }
+#tab-flux .flx-titik::after { content: ""; position: absolute; inset: -9px -5px; }
+#tab-flux .flx-had { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1.5px dashed var(--color-fg-muted); }
+#tab-flux .flx-paksi { height: 22px; color: var(--cds-text-secondary); }
+#tab-flux .flx-paksi .flx-trek { border: 0; }
+#tab-flux .flx-paksi .flx-trek span { position: absolute; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+
+/* prompt */
+#tab-flux .flx-prompt { display: grid; gap: var(--cds-gap-sm); }
+#tab-flux .flx-prompt details { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); padding: 12px 14px; }
+#tab-flux .flx-prompt summary { cursor: pointer; line-height: 1.45; list-style-position: outside; margin-left: 1.1em; }
+#tab-flux .flx-prompt .flx-pudar { font-size: var(--cds-font-size-caption); }
+#tab-flux .flx-prompt textarea { box-sizing: border-box; width: 100%; margin: 12px 0 8px; padding: 10px; font: inherit; font-size: 16px; line-height: 1.5; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 4px; resize: vertical; }
+#tab-flux .flx-btn { font: inherit; min-height: 44px; padding: 6px 18px; border-radius: 999px; border: 1px solid var(--color-fg); background: var(--color-fg); color: var(--color-bg); cursor: pointer; }
+
+/* tukar ayat, gaya */
+#tab-flux .flx-pasangan { grid-template-columns: minmax(0, 1fr); gap: var(--cds-gap-lg); }
+#tab-flux .flx-pasang { display: grid; grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); gap: 6px; }
+#tab-flux .flx-anak { align-self: center; justify-self: center; font-size: 1.2rem; color: var(--color-fg-muted); }
+#tab-flux .flx-gaya { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cds-gap-lg); align-items: end; }
+#tab-flux .flx-kad { display: grid; gap: 8px; min-width: 0; }
+#tab-flux .flx-kad p { font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+#tab-flux .flx-kad .flx-kuat { font-size: var(--cds-font-size-body); }
+#tab-flux .flx-dua { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-items: end; }
+#tab-flux .flx-lebar .flx-dua { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* jadual */
+#tab-flux .flx-jad td { line-height: 1.45; }
+#tab-flux .flx-jad td b { font-weight: var(--cds-font-weight-medium); }
+#tab-flux .flx-jad .pod-pill { white-space: nowrap; }
+#tab-flux .flx-jad td:first-child, #tab-flux .flx-jad th:first-child { padding-left: 0; }
+
+/* cetak */
+#tab-flux .flx-cetak { display: grid; gap: var(--cds-gap-md); max-width: 760px; }
+#tab-flux .flx-cbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: var(--cds-font-size-caption); line-height: 1.4; align-items: end; }
+#tab-flux .flx-cbar .flx-nil { grid-column: 2; grid-row: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#tab-flux .flx-trek2 { grid-column: 1 / -1; position: relative; height: 14px; }
+#tab-flux .flx-trek2 > i:first-child { position: absolute; inset: 2px auto 2px 0; border-radius: 0 3px 3px 0; }
+#tab-flux .flx-trek2 > .flx-gagal { background: var(--cds-chart-muted); }
+#tab-flux .flx-trek2 .flx-had { top: -2px; bottom: -2px; }
+
+/* besarkan */
+#dash-root .flx-over { position: fixed; inset: 0; box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; background: rgba(0, 0, 0, .9); color: #fff; }
+#dash-root .flx-over::backdrop { background: none; }
+#dash-root .flx-over img { display: block; width: min(100%, 520px); max-height: calc(100% - 110px); object-fit: contain; }
+#dash-root .flx-over p { margin: 0; text-align: center; }
+#dash-root .flx-tutup { font: inherit; min-height: 48px; padding: 6px 24px; border-radius: 999px; border: 1px solid #fff; background: transparent; color: #fff; cursor: pointer; }
+
+@media (max-width: 619px) {
+  #tab-flux .pod-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  #tab-flux .pod-nav > * { flex: 0 0 auto; }
+  #tab-flux .flx-jad table, #tab-flux .flx-jad tbody, #tab-flux .flx-jad tr, #tab-flux .flx-jad td { display: block; }
+  #tab-flux .flx-jad thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #tab-flux .flx-jad tr { padding: 10px 0; border-bottom: 1px solid var(--color-border-line); }
+  #tab-flux .flx-jad td { padding: 1px 0; border: 0; }
+  #tab-flux .flx-jad td:not(:first-child)::before { content: attr(data-label) ": "; color: var(--color-fg-muted); }
+}
+@media (min-width: 620px) {
+  #tab-flux .flx-empat { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #tab-flux .flx-mock, #tab-flux .flx-enam { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #tab-flux .flx-tujuh { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  #tab-flux .flx-kecil { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  #tab-flux .flx-kpi { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #tab-flux .flx-pasangan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #tab-flux .flx-gaya { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  #tab-flux .flx-lebar { grid-column: 1 / -1; }
+  #tab-flux .flx-lebar .flx-dua { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #tab-flux .flx-cbar { grid-template-columns: 250px minmax(0, 1fr) 100px; align-items: center; }
+  #tab-flux .flx-trek2 { grid-column: 2; grid-row: 1; }
+  #tab-flux .flx-cbar .flx-nil { grid-column: 3; }
+}
+@media (min-width: 1000px) { #tab-flux .flx-pasangan { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media print { #dash-root .flx-over { display: none; } }
