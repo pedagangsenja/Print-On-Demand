@@ -9,6 +9,8 @@ Folder cetak seed dipadam 14 Dis, jadi dijana semula dengan enjin asal setiap se
 - QC `semak_fail_cetak.py`: 80/80 LULUS (log `qc/log-cetak/log-cetak-printify8-*18dis.json`).
 - Banding: 2:3 baharu lawan poster lama beza maks 16/255 (hingar JPG); 40 saiz lawan thumbnail saiz laman: 0% piksel beza > 60 (`banding.py`, `banding_saiz.py`). sha256 berubah (versi Chromium/PIL), rupa sama.
 
+- **25 Dis: 80 JPG cetak dalam dua folder di atas DIPADAM** (Azim: jangan simpan). Salinan hidup = Media Library Printify; rekod sha256 + ID: `/mnt/project-files/printify/cetak-dipadam-25dis.json`. Jana semula bila perlu: `jana_semula.sh <18|19|22|24|26|27|S03|S04>` (salin dahulu `SD010/banding-rujukan/resipi/enj` ke `/tmp/ct/eng`) -> `bleed.py` -> `printify_bina.py potong`. Diuji 25 Dis: 80/80 sama piksel. Design baharu: muat naik ke Printify, semak, kemudian padam salinan tempatan.
+
 ## Produk Printify
 `printify_bina.py potong|muat|cipta|sku|semak`; keadaan (ID imej, produk, SKU) di `/mnt/project-files/printify/keadaan.json`.
 - Setiap design = 2 produk bp282 TIDAK diterbit: Today's Graphics (234) + Printify Choice (99), 5 saiz, harga K5.
