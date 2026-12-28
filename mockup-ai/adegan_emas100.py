@@ -120,7 +120,8 @@ def atas_(h, t, K, d1, d2, z=24):
     if h[0] == "lampu":  # lampu tinggi: sentiasa di luar tepi bingkai
         h = h[::-1]
     a, c = HIAS[h[0]], HIAS[h[1]]
-    d2 += 12 if h[1] == "lampu" else 0
+    u = min(1., -K / 55)  # saiz kecil = pandangan lebih sempit
+    d1, d2 = d1 * u, (d2 + (12 if h[1] == "lampu" else 0)) * u
     return a[0](K + d1, z, t) + c[0](K + d2, z, t), f"{a[1]} on the {{L}} and {c[1]} on the {{R}}"
 
 
