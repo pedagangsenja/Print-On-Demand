@@ -194,11 +194,12 @@ function f11_size_guide_dialog( $product, $d ) {
 	return $out . '</div></dialog>';
 }
 
-/** Nota ilustrasi bawah galeri (peraturan 11 Dis). v0.11.12: ayat ikut format; mod Digital tidak sebut bingkai/warna cetak. */
+/** Nota ilustrasi bawah galeri (peraturan 11 Dis). v0.11.12: ayat ikut format; mod Digital tidak sebut bingkai/warna cetak.
+ *  v0.11.74 (pemilik "3 ya" 28 Dis): bilik dalam gambar dijana komputer, jadi mockup tidak dipanggil "photos". */
 function f11_photo_note() {
 	$sg = ' See exact sizes in the <a class="f11-link" data-f11-sg href="' . esc_url( home_url( '/size-guide/' ) ) . '">size guide</a>.';
-	return '<span class="f11-note--pr">Photos are for illustration. The frame is not included and print colors can vary slightly.' . $sg . '</span>'
-		. '<span class="f11-note--dg">Photos are for illustration. You get the files only: no print, paper or frame.' . $sg . '</span>';
+	return '<span class="f11-note--pr">Room scenes are computer-generated to show the design on a wall. The frame is not included and print colors can vary slightly.' . $sg . '</span>'
+		. '<span class="f11-note--dg">Room scenes are computer-generated to show the design on a wall. You get the files only: no print, paper or frame.' . $sg . '</span>';
 }
 
 /** Kad produk untuk grid. $add = true: papar butang tambah cetakan 11x14 tanpa bingkai. */

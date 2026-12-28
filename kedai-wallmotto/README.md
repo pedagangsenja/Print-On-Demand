@@ -183,6 +183,10 @@ Pemilik minta "Bulk Order" dan "Need a custom order? Contact Us" 28 Dis 2:09 PM 
 - **Pulangan custom (A68, pemilik "ya" 28 Dis 2:38 PM; v0.11.72):** diganti atau dibayar balik hanya jika rosak, salah cetak atau silap kita. Ditulis di Returns (`#custom`), FAQ, Terms, petunjuk borang dan llms.txt.
 - **Harga dibalas melalui emel.** Tiada diskaun, kuantiti minimum atau janji jenis custom ditulis di laman kerana pemilik belum menetapkannya. Alat pelanggan taip ayat sendiri kekal TIDAK dibina (keputusan 28 Dis pagi).
 
+## v0.11.74: bilik dijana komputer dinyatakan di laman (28 Dis 2026)
+
+Pemilik "3 ya" 28 Dis 7:26 PM MYT (thread Elak ban Google dan Pinterest). Nota bawah galeri setiap produk, FAQ, huraian schema dan llms.txt kini menyatakan gambar bilik dijana komputer; perkataan "photos" tidak lagi dipakai untuk mockup. FAQ (187) dan Size guide (188) diubah melalui REST. Jika foto bilik sebenar dipakai kelak, ayat ini mesti ditukar.
+
 ## v0.11.73: pos $0 untuk fail digital dalam schema (28 Dis 2026)
 
 Pemilik "ya" 28 Dis 3:00 PM MYT (thread Naikkan Wallmotto di carian Google; dashboard A69).

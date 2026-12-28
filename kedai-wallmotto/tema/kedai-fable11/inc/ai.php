@@ -48,7 +48,7 @@ function f11_format_note( $format, $size = '' ) {
 		return '';
 	}
 	$z = f11_sizes();
-	return 'Printed poster' . ( isset( $z[ $size ] ) ? ', ' . $z[ $size ]['label'] . ' in (' . f11_size_cm_round( $z[ $size ] ) . ' cm)' : '' ) . '. One matte poster without a frame, printed to order and shipped rolled in a protective tube. The frame in the photos is not included.';
+	return 'Printed poster' . ( isset( $z[ $size ] ) ? ', ' . $z[ $size ]['label'] . ' in (' . f11_size_cm_round( $z[ $size ] ) . ' cm)' : '' ) . '. One matte poster without a frame, printed to order and shipped rolled in a protective tube. The room pictures are computer-generated and the frame is not included.';
 }
 
 add_filter(
@@ -57,7 +57,7 @@ add_filter(
 		if ( ! f11_ai_reader() || ! $product->is_type( 'variable' ) || f11_product_data( $product )['framed'] ) {
 			return $text;
 		}
-		return trim( $text . "\n\nSold as a printed poster without a frame, or as a digital file to print yourself (nothing is shipped). The frame in the photos is not included." );
+		return trim( $text . "\n\nSold as a printed poster without a frame, or as a digital file to print yourself (nothing is shipped). The room pictures are computer-generated and the frame is not included." );
 	},
 	10,
 	2
@@ -172,7 +172,7 @@ function f11_llms_txt() {
 	if ( $digital ) {
 		$o[] = '- Digital file to print yourself: ' . f11_ai_price( $digital ) . ', nothing is shipped. ' . f11_digital_note();
 	}
-	$o[] = '- Many photos show a poster in a frame so you can picture it on a wall. The frame is not included.';
+	$o[] = '- Room pictures are computer-generated to show the design in a frame on a wall. The frame is not included.';
 
 	array_push( $o, '', '## Shipping, returns and payment', '' );
 	$o[] = '- United States: ' . $ship( 'us' ) . ' Usually arrives in ' . f11_eta_days_text() . '.';

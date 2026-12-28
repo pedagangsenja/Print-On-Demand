@@ -67,7 +67,7 @@ $f11_eta   = f11_eta_text( time(), f11_order_eta_kind( $order ) );
 				<?php
 				if ( $f11_parts['prints'] ) {
 					echo '<div class="f11-tb__r">' . f11_icon( 'truck', 20 ) . '<div><div class="f11-tb__t">' . ( $f11_eta ? 'Estimated arrival ' . esc_html( $f11_eta ) : 'Printed to order' ) . '</div><div class="f11-tb__d">' . esc_html( f11_print_origin( f11_ship_zone( $order->get_shipping_country() ) ) ) . ' We email your tracking number when it ships.' . ( f11_order_two_parcels( $order ) ? ' ' . esc_html( F11_TWO_PARCELS ) : '' ) . '</div></div></div>';
-					echo '<div class="f11-tb__r">' . f11_icon( 'frame', 20 ) . '<div><div class="f11-tb__t">Poster only, no frame</div><div class="f11-tb__d">The frame in the photos shows how it can look. It is not included.</div></div></div>';
+					echo '<div class="f11-tb__r">' . f11_icon( 'frame', 20 ) . '<div><div class="f11-tb__t">Poster only, no frame</div><div class="f11-tb__d">The frame in the pictures shows how it can look. It is not included.</div></div></div>';
 				}
 				if ( $f11_parts['digital'] ) {
 					echo '<div class="f11-tb__r">' . f11_icon( 'download', 20 ) . '<div><div class="f11-tb__t">Download right after payment</div><div class="f11-tb__d">Digital files to print yourself, nothing is shipped. The link is on the confirmation page and in your email.</div></div></div>';
