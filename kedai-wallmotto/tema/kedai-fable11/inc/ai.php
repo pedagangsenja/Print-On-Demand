@@ -179,6 +179,7 @@ function f11_llms_txt() {
 	$o[] = '- EU, UK and Norway: ' . $ship( 'eu', ', VAT included' ) . ' Usually arrives in ' . f11_eta_weeks_text( 'intl' ) . '.';
 	$o[] = '- Most other countries: ' . $ship( 'intl' ) . ' Usually arrives in ' . f11_eta_weeks_text( 'intl' ) . '. Import duties or taxes may be charged on delivery.';
 	$o[] = '- 30-day promise on every print: damaged, or not happy with it, we reprint it or refund it. Nothing to send back.';
+	$o[] = '- Custom orders (by email quote): replaced or refunded only if damaged, misprinted or our mistake.';
 	$o[] = '- Digital files are not refundable. If a file does not open or print properly, we fix it or send a new one.';
 	$o[] = '- An order can be changed or cancelled within 12 hours.';
 	$o[] = '- ' . f11_pay_line() . ' No account needed.';

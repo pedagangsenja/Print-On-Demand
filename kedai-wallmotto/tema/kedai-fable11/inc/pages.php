@@ -291,7 +291,7 @@ function f11_contact_topics() {
 function f11_contact_quote_hints() {
 	return array(
 		'bulk'   => 'Tell us which posters, the sizes, how many of each and the country they ship to. We email you a price before you pay anything.',
-		'custom' => 'Tell us what you have in mind, the size, how many and the country it ships to. We email you to say if we can make it and what it costs, before you pay anything.',
+		'custom' => 'Tell us what you have in mind, the size, how many and the country it ships to. We email you to say if we can make it and what it costs, before you pay anything. A custom poster is replaced or refunded only if it arrives damaged or we made a mistake.',
 	);
 }
 

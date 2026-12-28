@@ -180,4 +180,5 @@ Pemilik minta "Bulk Order" dan "Need a custom order? Contact Us" 28 Dis 2:09 PM 
 
 - **Laluan:** borang Contact sedia ada, dua topik baharu `bulk` dan `custom` (`f11_contact_topics()`), pautan `/contact/?topic=bulk|custom` (`f11_contact_url()`). Setiap topik ada petunjuk sendiri (`f11_contact_quote_hints()`) dan medan nombor pesanan disorok. Emel masuk ke hello@ dengan tajuk "Contact form: A bulk order" atau "A custom order".
 - **Tempat:** baris terakhir kotak jaminan halaman produk (`f11_buybox`), lajur Help kaki laman, dua soalan FAQ (`#bulk`, `#custom`; halaman 187 melalui REST).
+- **Pulangan custom (A68, pemilik "ya" 28 Dis 2:38 PM; v0.11.72):** diganti atau dibayar balik hanya jika rosak, salah cetak atau silap kita. Ditulis di Returns (`#custom`), FAQ, Terms, petunjuk borang dan llms.txt.
 - **Harga dibalas melalui emel.** Tiada diskaun, kuantiti minimum atau janji jenis custom ditulis di laman kerana pemilik belum menetapkannya. Alat pelanggan taip ayat sendiri kekal TIDAK dibina (keputusan 28 Dis pagi).
