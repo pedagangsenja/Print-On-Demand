@@ -101,13 +101,17 @@ def main():
     bad = [x for s in pilih for x in semak_teks(s, semua) + semak_ayat(s, ayat[s], ayat)]
     if bad:
         sys.exit('\n'.join(bad))
+    ditulis = False
     for s in pilih:
         baharu = json.dumps(semua[s], ensure_ascii=False)
         sama = ada[s]['teks'] == baharu
         if sys.argv[1] == 'hantar' and not sama:
             wp(f"wc/v3/products/{ada[s]['id']}", {'meta_data': [{'key': '_f11_tentang', 'value': baharu}]}, 'PUT')
-            sama = 'ditulis'
+            sama, ditulis = 'ditulis', True
         print(f"{s}: {len(kata(isi(semua[s])))} perkataan, laman {'sama' if sama is True else sama or 'BELUM SAMA'}")
+    if ditulis:  # meta sahaja tidak membuang cache LiteSpeed (7 hari); koleksi kosong = tiada teks berubah, cache dibuang
+        wp('f11/v1/koleksi', {'koleksi': {}}, 'POST')
+        print('cache laman dibuang')
 
 
 if __name__ == '__main__':
