@@ -19,12 +19,13 @@ from diffusers import Flux2KleinPipeline
 from huggingface_hub import snapshot_download
 
 import adegan_dekat
+import adegan_emas
 import adegan_kabus
 from rebut import SHA, api
 
 MODEL = "black-forest-labs/FLUX.2-klein-4B"
 LEBAR, TINGGI = 960, 1440
-SIRI = lambda no: adegan_dekat if no[0] == "D" else adegan_kabus  # D = 300 mockup dekat, K = 6 bilik ujian
+SIRI = lambda no: {"D": adegan_dekat, "E": adegan_emas}.get(no[0], adegan_kabus)  # D = 300 dekat (ditolak Azim 28 Dis), E = 10 contoh jauh, K = 6 bilik ujian
 
 
 def hantar(nama, im):
