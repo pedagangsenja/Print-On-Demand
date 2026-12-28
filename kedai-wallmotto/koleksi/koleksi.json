@@ -1,0 +1,30 @@
+{
+  "_nota": "Sumber teks halaman koleksi wallmotto.com (G2, 28 Dis 2026). Hantar dengan: python3 koleksi.py hantar. Kunci = 'shop' atau slug kategori produk. Teks biasa sahaja; perenggan 'about' dipisah baris kosong. Had aksara: intro 140, tajuk 60, about 900, meta 158. Teks mesti kekal benar walaupun produk bertukar: jangan sebut nama produk.",
+  "min_produk": 8,
+  "koleksi": {
+    "shop": {
+      "intro": "Typography posters with words worth reading every day, as matte prints in five sizes or instant downloads.",
+      "tajuk": "About Wallmotto posters",
+      "about": "Every Wallmotto poster is made of words only: one line or a short text set in type, with no photos and no illustrations. The designs are meant to be read from across the room, in a home office, a bedroom, a living room or a home gym.\n\nEach design comes two ways. The printed poster is on matte paper in five sizes from 8×10 to 24×36 inches, made to order and shipped to the US and most other countries. The digital download is ready right after payment, with files for 26 print sizes, so you can print it at home or at a print shop. Frames are not included.",
+      "meta": "Typography posters and wall art prints with words worth reading every day. Matte prints in five sizes, made to order, or instant digital downloads."
+    },
+    "motivation": {
+      "intro": "Motivational posters with short lines that are easy to read from across the room.",
+      "tajuk": "About our motivational posters",
+      "about": "These motivational posters say one thing clearly. Some push you to start or to keep going. Others are gentler, about hope, patience or courage. All of them are typography only, so the words are the whole design.\n\nThey suit the wall you look at every day: above a desk, beside a bed, in a hallway or in a studio. Choose a matte print in five sizes from 8×10 to 24×36 inches, or the instant digital download and print it yourself.",
+      "meta": "Motivational posters and typography wall art with short lines you can read from across the room. Matte prints in five sizes or instant digital downloads."
+    },
+    "office": {
+      "intro": "Office posters for a home office, a cubicle or a shared workspace, from dry work humor to plain ambition.",
+      "tajuk": "About our office posters",
+      "about": "These typography posters are made for the place you work: a home office, a cubicle, a meeting room or the wall behind your video calls. Some are dry jokes about work. Others are plain words about ambition, courage and patience.\n\nA poster also makes an easy gift for a coworker, a new hire or a boss with a sense of humor. Every design comes as a matte print in five sizes from 8×10 to 24×36 inches, or as an instant digital download you can print today.",
+      "meta": "Office posters and typography wall art for a home office, cubicle or shared workspace. Funny and motivational designs as matte prints or instant downloads."
+    },
+    "gym": {
+      "intro": "Gym posters for a home gym, a garage gym or a workout corner: plain words about effort and showing up.",
+      "tajuk": "About our gym posters",
+      "about": "These gym posters are for the wall you face when the workout gets hard. The lines are short and direct: do the work, show up, keep going. They are typography only, in bold type that reads from across a home gym, a garage gym or a studio.\n\nFor a wall you see from a distance, the larger prints work best: 18×24 or 24×36 inches. Every design also comes in smaller sizes and as an instant digital download, so you can print it yourself at the size you need.",
+      "meta": "Gym posters and typography wall art for a home gym, garage gym or workout corner. Bold motivational designs as matte prints or instant digital downloads."
+    }
+  }
+}

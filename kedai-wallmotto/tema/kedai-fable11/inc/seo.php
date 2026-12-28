@@ -32,11 +32,13 @@ function f11_seo_data() {
 	} elseif ( function_exists( 'is_product_category' ) && is_product_category() ) {
 		$t          = get_queried_object();
 		$d['title'] = $t->name . ' posters';
-		$d['desc']  = $t->name . ' typography posters from ' . $brand . '. Each design comes as an instant digital download or a matte print in five sizes, made to order.';
+		$own        = function_exists( 'f11_koleksi_medan' ) ? f11_koleksi_medan( $t->slug, 'meta' ) : ''; // v0.11.70: huraian sendiri setiap koleksi
+		$d['desc']  = '' !== $own ? $own : $t->name . ' typography posters from ' . $brand . '. Each design comes as an instant digital download or a matte print in five sizes, made to order.';
 		$d['url']   = get_term_link( $t );
 	} elseif ( function_exists( 'is_shop' ) && is_shop() ) {
 		$d['title'] = 'All posters';
-		$d['desc']  = 'All typography posters from ' . $brand . '. Each design comes as an instant digital download or a matte print in five sizes, made to order and shipped to the US and most other countries.';
+		$own        = function_exists( 'f11_koleksi_medan' ) ? f11_koleksi_medan( 'shop', 'meta' ) : '';
+		$d['desc']  = '' !== $own ? $own : 'All typography posters from ' . $brand . '. Each design comes as an instant digital download or a matte print in five sizes, made to order and shipped to the US and most other countries.';
 		$d['url']   = wc_get_page_permalink( 'shop' );
 	} elseif ( is_page() ) {
 		$d['title'] = get_the_title();

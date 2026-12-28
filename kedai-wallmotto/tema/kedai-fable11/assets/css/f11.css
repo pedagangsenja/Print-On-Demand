@@ -411,6 +411,13 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 /* Skrin sangat sempit (320 px): label "Sort by" disorok daripada mata (kekal untuk pembaca skrin) supaya pilihan tidak terpotong (uji semula Test Drive 13 Dis) */
 @media (max-width:359.98px){.f11-sort__l{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.f11-sort select{padding-left:14px}.f11-list__fbtn,.f11-list__fbtn:hover,.f11-list__fbtn:focus{padding:0 14px}}
 .f11 .f11-list__note{max-width:62ch;margin:0 0 14px;font-size:15px;color:var(--f11-sub)}
+/* v0.11.70 (G2): teks koleksi. Satu ayat di bawah tajuk; bahagian About di bawah grid supaya poster kekal di skrin pertama. */
+.f11-kol{margin:40px 0 0;padding-top:26px;border-top:1px solid var(--f11-line)}
+.f11-kol .f11-h2{max-width:70ch;margin:0 0 12px;font-size:22px}
+.f11 .f11-kol p{max-width:70ch;margin:0 0 12px;font-size:16px;line-height:1.6;color:var(--f11-sub)}
+.f11 .f11-kol p:last-child{margin-bottom:0}
+/* Telefon: ayat pengenalan disorok supaya baris pertama poster tidak tertolak ke bawah skrin pertama; teks penuh ada dalam bahagian About. */
+@media (max-width:599.98px){.f11 .f11-list__intro{display:none}}
 .f11-pills{display:flex;gap:8px;margin:0 calc(var(--f11-pad) * -1) 20px;padding:0 var(--f11-pad);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .f11-pills::-webkit-scrollbar{display:none}
 .f11-pill,.f11-pill:hover{flex:0 0 auto;display:inline-flex;align-items:center;height:40px;padding:0 14px;border:1px solid var(--f11-field);border-radius:var(--f11-r);background:#fff;font-size:15px;font-weight:500;color:var(--f11-ink);white-space:nowrap}
@@ -505,6 +512,9 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-list__fbtn,.f11-list__fbtn:hover,.f11-list__fbtn:focus{display:none}
 .f11-sort{flex:0 0 auto;height:44px;border-color:var(--f11-field)}
 .f11-list .f11-pills{display:none}
+.f11 .f11-list__intro{margin:-10px 0 26px;font-size:16px}
+.f11-kol{margin-top:64px;padding-top:36px}
+.f11-kol .f11-h2{font-size:26px}
 .f11-list__body{display:grid;grid-template-columns:264px minmax(0,1fr);gap:40px;align-items:start}
 .f11-filter,.f11-filter[hidden]{display:block;position:static}
 .f11-filter__panel{position:static;display:block;max-height:none;border-radius:0;transform:none;transition:none}
