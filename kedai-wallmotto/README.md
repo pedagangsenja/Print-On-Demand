@@ -189,6 +189,7 @@ Pemilik "2. ya" 28 Dis 7:32 PM MYT (thread Elak ban Google dan Pinterest; dashbo
 
 - **Peraturan:** satu ayat poster = satu halaman produk; warna lain ialah pilihan dalam halaman itu. Setiap halaman ada teks khusus sekurang-kurangnya 120 perkataan (anggaran, bukan angka Google).
 - **Teks:** `produk/teks.json`, dua bahagian setiap produk. `python3 produk/teks.py semak | hantar` menolak teks pendek, teks yang mengulang produk lain, perkataan yang hanya betul bagi satu format, dan ayat poster yang sudah ada halamannya. `tambah_produk.py` langkah `woo` menjalankan semakan yang sama, jadi produk baharu mesti ada teks dahulu.
+- **Gaya (pemilik 8:27 PM dan 8:31 PM):** bercakap terus dengan pembeli ("you") macam kawan, saat kecil yang dikenali, tanpa "I". Teks pertama bergaya katalog sudah diganti.
 - **Tempat:** meta `_f11_tentang`, dipapar oleh `f11_product_more()` di bawah "In your space". Meta dipilih supaya carian kedai tidak memadankan perkataan dalam teks ini.
 
 ## v0.11.74: bilik dijana komputer dinyatakan di laman (28 Dis 2026)

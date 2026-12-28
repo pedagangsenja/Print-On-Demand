@@ -5,6 +5,8 @@ guna: python3 teks.py semak [slug ...]    semak teks.json dan ayat semua produk 
 
 teks.json: slug -> [[tajuk, perenggan], [tajuk, perenggan]]. Bahasa Inggeris, betul bagi cetakan dan juga fail digital
 (jangan sebut cetakan, muat turun atau pos), dan hanya perkara yang benar-benar nampak pada design.
+Gaya (pemilik 28 Dis 2026, "kena ada mcm personal touch", "tak perlu sampai I'm"): bercakap terus dengan pembeli ("you"),
+macam kawan, dengan saat kecil yang dikenali. Tiada "I", tiada gaya katalog, tiada cerita pemilik atau pelanggan yang direka.
 Peraturan: sekurang-kurangnya MIN_KATA perkataan; tidak mengulang teks produk lain; ayat poster yang sama tidak boleh
 ada dua halaman (warna lain = pilihan dalam halaman yang sama). Had 120 perkataan ialah anggaran, bukan angka Google.
 Persekitaran: WP_URL, WP_USER, WP_APP_PASSWORD. Perlu tema v0.11.75 atau lebih baharu."""
