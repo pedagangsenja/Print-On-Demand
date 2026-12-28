@@ -1,5 +1,5 @@
 name: mockup-jana
-# Jana 6 bilik ujian cahaya keemasan berkabus (adegan_kabus.py, 2 benih). Satu pusingan bermula bila mockup-ai/pusingan.json berubah.
+# Jana mockup cahaya keemasan berkabus (adegan_dekat.py D001-D300, adegan_kabus.py K01-K06). Satu pusingan bermula bila mockup-ai/pusingan.json berubah.
 # tambah.json {"sha": "<commit pusingan>"} = tambah mesin kepada pusingan yang sedang berjalan ({} untuk pusingan baharu).
 on:
   push:
@@ -26,8 +26,8 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'PY'
           import json, os
-          print("senarai=", list(range(60)), sep="")
-          print("os=", json.dumps(["ubuntu-22.04", "ubuntu-24.04"] * 30), sep="")  # dua imej: ubuntu-latest sahaja lambat dapat mesin (24 Dis, 1 mesin / 5 min)
+          print("senarai=", list(range(200)), sep="")
+          print("os=", json.dumps(["ubuntu-22.04", "ubuntu-24.04"] * 100), sep="")  # dua imej: ubuntu-latest sahaja lambat dapat mesin (24 Dis, 1 mesin / 5 min)
           print("sha=", json.load(open("mockup-ai/tambah.json")).get("sha") or os.environ["GITHUB_SHA"], sep="")
           PY
   jana:
