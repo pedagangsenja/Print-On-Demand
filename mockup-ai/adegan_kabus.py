@@ -4,7 +4,7 @@ Gaya cahaya sahaja; tiada gambar rujukan sesiapa diberi kepada model. Kabus bera
 bukan di hadapan poster. Baris sama seperti adegan_jauh.py; poster 13-17% gambar supaya tajuk masih terbaca.
 """
 import jauh
-from jauh import BOUCLE, HIJAU, KRIM, LINEN, OAK, OAKG, PUTIH, WALNUT, almari, bangku, bantal, bunga, cawan, k, katil, malas, meja, pokok
+from jauh import BOUCLE, HIJAU, KRIM, LINEN, OAK, OAKG, PUTIH, WALNUT, almari, bangku, bantal, bunga, cawan, k, katil_sisi, malas, meja, pokok
 from adegan_jauh import C, G, H_, NOTA, bangku_kayu
 
 jauh.WARNA.update({
@@ -38,9 +38,9 @@ _A = [
     ("Pejabat", "18x24", C, "madu", 18, 104, "jeriji", 1,
      meja(-50, 62, OAKG) + k(-24, 4, 74, 76.4, 16, 36, LINEN) + bunga(29, 20, 74, (246, 240, 224), 5, 14, PUTIH, 10, 9),
      f"{{F}} hangs flat on a {{D}} wall above a simple rustic oak desk with four straight legs in a quiet study. One large closed plain linen notebook without any text and a white ceramic vase with a short full bunch of white flowers are on the desk. {SISI} {KAYU}", {"tepi": .25, "px": .60}),
-    ("Bilik tidur", "24x36", C, "hutan", 0, 142, "jeriji", -1,
-     katil(-86, 86, 70, OAKG, LINEN, (238, 228, 208), (124, 132, 92), TAN),
-     "{F} hangs flat on a {D} wall centred high above a bed with a very low oak headboard, with a wide band of empty wall between the headboard and the frame. The bed has rumpled natural linen bedding, two cream pillows, one olive green cushion and a caramel wool throw, seen straight on from the foot of the bed.", {"mata": 138.}),
+    ("Bilik tidur", "24x36", C, "hutan", -18, 102, "jeriji", -1,
+     katil_sisi(-100, 34, LINEN, ((-10, 30), TAN), ((-70, -30, 36, KRIM), (-38, -4, 30, (124, 132, 92))), 40),
+     f"{{F}} hangs flat on a {{D}} wall above the long side of a low simple linen daybed in a calm bedroom corner. One cream and one olive green linen cushion lean against the wall and a folded caramel wool throw lies over one end of the daybed. The daybed has no headboard and stays well below the frame, with a band of empty wall between them. {SISI} {KAYU}", {"tepi": .75, "px": .40}),
     ("Dapur dan kopi", "16x20", H_, "gading", -18, 112, "jeriji", -1,
      meja(-56, 46, WALNUT, 76, 48) + cawan(8, 26, 76, KRIM, 4.6, 8) + bunga(-34, 20, 76, (138, 152, 104), 5, 14, (190, 160, 124), 10, 10),
      f"{{F}} hangs flat on a {{D}} wall above a simple walnut table with four straight legs in a quiet morning coffee corner. A stoneware vase with fresh green stems and one cream cup with coffee stand on the table. {SISI} {KAYU}", {"tepi": .75, "px": .40}),
