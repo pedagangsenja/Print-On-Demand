@@ -143,3 +143,13 @@ Pemilik "U1 sampai U8 boleh buat dahulu" 28 Dis 5:31 AM MYT (audit aliran 27 Dis
 - `inc/pp-jejak.php`: nombor penjejakan ke PayPal. `inc/ringkas.php`: ringkasan 8:00 pagi MYT ke emel kedai. `inc/semak.php`: semakan 7:20 pagi MYT merangkumi semua halaman, produk, SKU dan troli.
 - **Tambah produk:** `produk/tambah_produk.py <set.json> <folder kerja> muat|cipta|media|woo|terbit|semak` (cara guna di kepala fail; contoh set: `produk/set-28dis.json`). Tema: tambah warna baharu dalam `$sw` (`inc/list.php`) dan kata carian dalam `inc/carian.php`.
 - **Sumber tema = cawangan utama** (`claude/intelligent-shannon-xkg48z`) sejak 28 Dis. Ubah di sini, naikkan versi (`style.css` + `F11_VER`), komit, kemudian pasang melalui `f11/v1/tema`.
+
+## v0.11.69: kemasan untuk Google, G3 (28 Dis 2026)
+
+Pemilik "buat G3 dahulu" 28 Dis 1:10 PM MYT (thread Naikkan Wallmotto di carian Google).
+
+- **Schema (`inc/google.php`):** design rata (`-poster-design`) jadi gambar pertama ProductGroup dan gambar setiap variasi; mockup bilik selepasnya. `og:image` dan susunan galeri di halaman tidak berubah. Suis undur tanpa pasang tema: tetapan REST `f11_schema_rata` = false.
+- **Alt mockup kedua dan ketiga:** kini alt tulisan tangan lampiran itu (medan `alt` dalam set produk, tiga ayat setiap produk). Jangan biarkan kosong: tanpa alt itu, kedua-dua gambar jatuh semula ke satu ayat umum yang sama.
+- **Tanda AI (`inc/tanda-ai.php`):** fail `*-poster-framed-vN-N.webp` ditanda sendiri semasa muat naik dengan XMP `Iptc4xmpExt:DigitalSourceType` = `compositeSynthetic` (bilik janaan AI + design sendiri); piksel tidak disentuh. Gambar bilik bernama lain (laman utama, About): `POST f11/v1/tanda-ai {"ids":[...]}`. Keadaan: `GET f11/v1/tanda-ai`. Undur: `POST {"undur":true}` (fail kembali sama bait demi bait).
+- **Cache:** gambar disimpan Cloudflare dan pelayar sehingga setahun. Selepas menanda fail yang SUDAH ada di laman, buang cache Cloudflare (Caching > Configuration > Purge Everything), jika tidak salinan lama terus dihantar. Muat naik baharu tidak terjejas.
+

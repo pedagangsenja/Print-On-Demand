@@ -10,6 +10,12 @@
  *     Tiada polisi pulangan dalam schema (belum diputuskan pemilik).
  *     Suis: tetapan f11_schema_group (REST /wp/v2/settings) = false mengembalikan Product + AggregateOffer WooCommerce.
  *  4. Pautan variasi (?attribute_pa_format=...&attribute_pa_size=...) memilih format dan saiz itu (assets/js/variant.js).
+ *  5. v0.11.69 (G3; pemilik "buat G3 dahulu" 28 Dis 2026, thread Naikkan Wallmotto di carian Google):
+ *     a. Schema: design rata (-poster-design) jadi gambar PERTAMA dan gambar setiap variasi, kerana mockup ialah gambar bilik janaan AI
+ *        dan bingkainya tidak dijual. og:image (seo.php) dan susunan galeri di halaman kekal mockup dahulu.
+ *        Suis: tetapan f11_schema_rata (REST /wp/v2/settings) = false mengembalikan susunan galeri.
+ *     b. Alt mockup kedua dan ketiga = alt tulisan tangan lampiran itu (bilik + bingkai, satu ayat setiap gambar), bukan lagi satu
+ *        ayat umum yang sama. Tanda AI dalam fail gambar: inc/tanda-ai.php.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -17,6 +23,7 @@ add_action(
 	'init',
 	static function () {
 		register_setting( 'general', 'f11_schema_group', array( 'type' => 'boolean', 'show_in_rest' => true, 'default' => true ) );
+		register_setting( 'general', 'f11_schema_rata', array( 'type' => 'boolean', 'show_in_rest' => true, 'default' => true ) );
 	}
 );
 
@@ -138,7 +145,9 @@ function f11_google_alt( $att ) {
 		$alt  = $name . ' poster' . $col . ( '' === $col ? '' : ',' ) . ' shown in a frame.';
 		$read = true;
 	} else {
-		$alt = $name . ' poster' . $col . ', framed on a wall in a room';
+		// v0.11.69: setiap mockup ada alt tulisan tangan sendiri (cth. "... in a light oak frame beside wooden stairs").
+		$own = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) get_post_meta( $att->ID, '_wp_attachment_image_alt', true ) ) ) );
+		$alt = '' !== $own ? f11_google_cut( $own, 125 ) : $name . ' poster' . $col . ', framed on a wall in a room';
 	}
 	if ( $read ) {
 		$left = 125 - mb_strlen( $alt ) - 11; // " It reads: "
@@ -254,12 +263,21 @@ add_filter(
 		}
 		$markup['brand'] = array( '@type' => 'Brand', 'name' => get_bloginfo( 'name' ) );
 		$imgs            = array();
+		$rata            = array();
+		$dahulu          = (bool) get_option( 'f11_schema_rata', true );
 		foreach ( array_merge( array( $product->get_image_id() ), $product->get_gallery_image_ids() ) as $id ) {
 			$u = $id ? wp_get_attachment_image_url( $id, 'full' ) : false;
-			if ( $u && ! in_array( $u, $imgs, true ) ) {
+			if ( ! $u || in_array( $u, $imgs, true ) || in_array( $u, $rata, true ) ) {
+				continue;
+			}
+			// v0.11.69: design rata dahulu (gambar tepat barang yang dijual); mockup bilik dan gambar saiz selepasnya.
+			if ( $dahulu && false !== strpos( basename( (string) get_post_meta( $id, '_wp_attached_file', true ) ), '-poster-design' ) ) {
+				$rata[] = $u;
+			} else {
 				$imgs[] = $u;
 			}
 		}
+		$imgs = array_merge( $rata, $imgs );
 		if ( $imgs ) {
 			$markup['image'] = $imgs;
 		}
