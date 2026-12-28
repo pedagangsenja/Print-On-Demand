@@ -1,0 +1,4 @@
+"""Suntingan index.html bagi tab Pembeli: [lama, baharu]."""
+E=[('data-group="kedai">Kedai <span class="pod-side-n">14</span>','data-group="kedai">Kedai <span class="pod-side-n">15</span>'),
+('aria-controls="tab-seed" aria-selected="false" tabindex="-1">Seed</button>','aria-controls="tab-seed" aria-selected="false" tabindex="-1">Seed</button><button type="button" class="pod-tab-btn" role="tab" id="btn-pbl" data-tab="tab-pbl" data-group="kedai" aria-controls="tab-pbl" aria-selected="false" tabindex="-1">Pembeli</button>'),
+('<section id="tab-prs" class="pod-tab"','<section id="tab-pbl" class="pod-tab" role="tabpanel" aria-labelledby="btn-pbl" hidden><link rel="stylesheet" href="pembeli.css"><div id="pbl-root" data-draw="pbl-root"></div><script src="pembeli.js"></script></section><section id="tab-prs" class="pod-tab"')]

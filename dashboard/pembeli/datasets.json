@@ -1,0 +1,2 @@
+{"pbl_pek":{"title":"Kajian pembeli (pek)","description":"Tiga kajian pembeli digabung 28 Dis 2026: satu baris setiap jadual, isi dalam medan baris (JSON). Dibuka menjadi pbl_ringkas, pbl_untuk, pbl_tempat, pbl_premis, pbl_fakta, pbl_pencetus, pbl_ayat, pbl_sasaran, pbl_yakin dan lain-lain.","source":{"kind":"store","path":"data/pembeli/pek"}},
+"pbl_gambar":{"title":"Pembeli: 8 gambar contoh","description":"Poster dan bilik buatan sendiri: empat sasaran pembeli dan empat gaya.","source":{"kind":"store","path":"data/pembeli/gambar"}}}
