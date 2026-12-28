@@ -364,7 +364,7 @@ L karung birudebu R oat,kuning - - H24
 K sofa_kecil terakota L oat,krim,lumut - - G24
 L meja_budak aprikot R - pensel,sukulen muda C18
 K pouf_dua gading L lumut,oat - - C24
-L sudut_kelas zaitunpudar L kuning,krim sukulen,pensel oak G18
+L sudut_kelas terakota L lumut,krim sukulen,pensel oak G18
 K kabinet rostua R - daisi,tisu oak C24
 K meja_dua zaitun L oat tisu,cawan walnut C24
 L laci oker R - epal,euka hijau H18
