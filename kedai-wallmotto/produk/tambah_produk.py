@@ -5,7 +5,7 @@ guna: python3 tambah_produk.py <set.json> <folder kerja> <langkah> [slug ...]
   muat    fail cetak (cetak/<ID>/ + cetak-choice/<ID>/) ke Printify
   cipta   dua produk Printify setiap design (Today's Graphics + Printify Choice), TIDAK diterbit
   media   5 gambar galeri (naik/<slug>-poster-*.webp) ke WordPress, dengan alt text
-  woo     produk WooCommerce (draf), 5 variasi cetak + 1 variasi digital, SKU = SKU Printify
+  woo     produk WooCommerce (draf), 5 variasi cetak + 1 variasi digital, SKU = SKU Printify; teks khusus dari teks.json wajib
   terbit  draf -> publish
   semak   banding harga, SKU, muat turun dan gambar dengan set
 Fail induk digital dimuat naik dahulu dengan ../digital/naik_induk.py (langkah woo perlu alamatnya).
@@ -13,6 +13,7 @@ Token: PRINTIFY_API_TOKEN, WP_URL, WP_USER, WP_APP_PASSWORD (persekitaran). Sele
 import base64, concurrent.futures as cf, fcntl, glob, json, os, sys, threading, urllib.error, urllib.request
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'printify'))
+import teks  # noqa: E402
 from printify_bina import BP, CH, SHOP, SZ, TG, muat_k, pf, simpan_k, woo  # noqa: E402
 
 HARGA = {'8x10': '27.90', '11x14': '29.90', '16x20': '34.90', '18x24': '37.90', '24x36': '49.90'}
@@ -131,6 +132,11 @@ def sku_ikut_saiz(slug):
 
 def buat_woo():
     digital = wp('f11/v1/digital')['design']
+    khusus, ayat = teks.baca(), {s: v['ayat'] for s, v in teks.produk().items()}
+    ayat.update({s: SET[s]['ayat'] for s in PILIH})
+    salah = [x for s in PILIH for x in teks.semak_teks(s, khusus) + teks.semak_ayat(s, SET[s]['ayat'], ayat)]
+    if salah:  # peraturan 28 Dis 2026: satu ayat satu halaman, dengan teks khusus
+        sys.exit('\n'.join(salah))
     n0 = max(p['menu_order'] for p in woo('products?per_page=100&status=any&_fields=menu_order'))
 
     def satu(i, slug):
@@ -148,7 +154,8 @@ def buat_woo():
                            {'id': 2, 'position': 1, 'visible': False, 'variation': True, 'options': ['26 sizes'] + list(SAIZ.values())},
                            {'id': 3, 'position': 2, 'visible': False, 'variation': False, 'options': [d['warna']]},
                            {'id': 4, 'position': 3, 'visible': False, 'variation': False, 'options': [d['huruf']]}],
-            'meta_data': [{'key': '_f11_kind', 'value': d['jenis']}, {'key': '_f11_words', 'value': d['ayat']}]})
+            'meta_data': [{'key': '_f11_kind', 'value': d['jenis']}, {'key': '_f11_words', 'value': d['ayat']},
+                          {'key': '_f11_tentang', 'value': json.dumps(khusus[slug], ensure_ascii=False)}]})
         rekod('woo', slug, p['id'])
         var = [{'regular_price': HARGA_DIGITAL, 'virtual': True, 'downloadable': True, 'downloads': dl, 'download_limit': -1, 'download_expiry': -1, 'image': {'id': g[0]},
                 'attributes': [{'id': 1, 'option': 'Digital file'}, {'id': 2, 'option': '26 sizes'}]}]

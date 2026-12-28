@@ -286,6 +286,25 @@ function f11_product_about( $product ) {
 }
 
 /**
+ * v0.11.75 (pemilik "2. ya" 28 Dis 2026): teks khusus setiap produk, dua bahagian [tajuk, perenggan] dalam meta _f11_tentang (JSON).
+ * Sumber: produk/teks.json, dihantar dan disemak oleh produk/teks.py. Meta, bukan huraian Woo, supaya carian kedai tidak
+ * memadankan perkataan dalam teks ini. Teks tidak menyebut cetakan atau fail, jadi ia betul bagi kedua-dua format.
+ */
+function f11_product_more( $product ) {
+	$b = json_decode( (string) get_post_meta( $product->get_id(), '_f11_tentang', true ), true );
+	if ( ! is_array( $b ) ) {
+		return '';
+	}
+	$out = '';
+	foreach ( $b as $x ) {
+		if ( is_array( $x ) && 2 === count( $x ) && is_string( $x[0] ) && is_string( $x[1] ) ) {
+			$out .= '<div><h2 class="f11-more__h">' . esc_html( $x[0] ) . '</h2><p>' . esc_html( $x[1] ) . '</p></div>';
+		}
+	}
+	return '' === $out ? '' : '<section class="f11-con f11-more">' . $out . '</section>';
+}
+
+/**
  * v0.11.45: berat kertas (g/m²) ikut saiz, HANYA angka yang disahkan sumber rasmi pembekal (keputusan pemilik 24 Dis 2026: "make sure semua data accurate").
  * Sumber: katalog Printify, blueprint 282 "Matte Vertical Posters", dibaca 24 Dis 2026: Printify Choice = 189 g/m². 24×36 dicetak Printify Choice.
  * 8×10 hingga 18×24 dicetak Today's Graphics, yang beratnya TIDAK dinyatakan Printify: jangan isi sehingga disahkan. Saiz tanpa angka = baris berat tidak dipapar.

@@ -183,6 +183,14 @@ Pemilik minta "Bulk Order" dan "Need a custom order? Contact Us" 28 Dis 2:09 PM 
 - **Pulangan custom (A68, pemilik "ya" 28 Dis 2:38 PM; v0.11.72):** diganti atau dibayar balik hanya jika rosak, salah cetak atau silap kita. Ditulis di Returns (`#custom`), FAQ, Terms, petunjuk borang dan llms.txt.
 - **Harga dibalas melalui emel.** Tiada diskaun, kuantiti minimum atau janji jenis custom ditulis di laman kerana pemilik belum menetapkannya. Alat pelanggan taip ayat sendiri kekal TIDAK dibina (keputusan 28 Dis pagi).
 
+## v0.11.75: satu ayat satu halaman + teks khusus setiap produk (28 Dis 2026)
+
+Pemilik "2. ya" 28 Dis 7:32 PM MYT (thread Elak ban Google dan Pinterest; dashboard A71).
+
+- **Peraturan:** satu ayat poster = satu halaman produk; warna lain ialah pilihan dalam halaman itu. Setiap halaman ada teks khusus sekurang-kurangnya 120 perkataan (anggaran, bukan angka Google).
+- **Teks:** `produk/teks.json`, dua bahagian setiap produk. `python3 produk/teks.py semak | hantar` menolak teks pendek, teks yang mengulang produk lain, perkataan yang hanya betul bagi satu format, dan ayat poster yang sudah ada halamannya. `tambah_produk.py` langkah `woo` menjalankan semakan yang sama, jadi produk baharu mesti ada teks dahulu.
+- **Tempat:** meta `_f11_tentang`, dipapar oleh `f11_product_more()` di bawah "In your space". Meta dipilih supaya carian kedai tidak memadankan perkataan dalam teks ini.
+
 ## v0.11.74: bilik dijana komputer dinyatakan di laman (28 Dis 2026)
 
 Pemilik "3 ya" 28 Dis 7:26 PM MYT (thread Elak ban Google dan Pinterest). Nota bawah galeri setiap produk, FAQ, huraian schema dan llms.txt kini menyatakan gambar bilik dijana komputer; perkataan "photos" tidak lagi dipakai untuk mockup. FAQ (187) dan Size guide (188) diubah melalui REST. Jika foto bilik sebenar dipakai kelak, ayat ini mesti ditukar.

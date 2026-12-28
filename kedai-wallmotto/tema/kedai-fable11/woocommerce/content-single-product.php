@@ -139,6 +139,8 @@ if ( function_exists( 'WC' ) && WC()->structured_data ) {
 		</div>
 	</section>
 
+	<?php echo f11_product_more( $product ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- dilepaskan dalam fungsi ?>
+
 	<?php if ( $cross ) : ?>
 	<section class="f11-con f11-rel">
 		<div class="f11-rel__h"><h2 class="f11-h2"><span class="f11-rel__pr">Add a second print, it ships for <?php echo esc_html( f11_money( $d['extra'] ) ); ?> in the US</span><span class="f11-rel__dg">More designs to download</span></h2><a class="f11-link" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>">View all</a></div>
