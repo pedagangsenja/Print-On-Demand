@@ -146,7 +146,7 @@ def rak_mainan(K, w, h, y):
 def meja_budak(K, w, h, y):
     a, t = atas_(h, 50, K, 38, 74, 40)
     return meja(K + 16, K + 104, Y_(y), 50, 56) + a + bangku(K + 42, 92, Y_(y), 28, 14, Y_(y)) + bangku(K + 88, 92, Y_(y), 28, 14, Y_(y)), \
-        f"a small low {YT(y)} children's table with four straight legs and two tiny matching wooden stools in front of it. On the table: {t}. The table {JARAK}", 70
+        f"a small low {YT(y)} children's table with four straight legs and two tiny identical wooden stools with four legs in front of it. On the table: {t}. The table {JARAK}", 70
 
 
 def sudut_lantai(K, w, h, y):
@@ -161,7 +161,7 @@ def bangku_simpan(K, w, h, y):
 
 def laci(K, w, h, y):
     a, t = atas_(h, 66, K, 34, 84, 24)
-    return almari(K + 12, K + 116, 66, Y_(y), 44, 2, 2) + a, f"a low {YT(y)} chest of drawers with plain round knobs. On top: {t}. All drawers are plain without text. The chest {JARAK}", 88 if "beruang" in h else 84
+    return almari(K + 12, K + 116, 66, Y_(y), 44, 2, 2) + a, f"a low {YT(y)} chest of drawers with four equal drawers in two rows of two, and exactly one small round knob in the middle of each drawer. On top: {t}. All drawers are plain without text. The chest {JARAK}", 88 if "beruang" in h else 84
 
 
 def peti(K, w, h, y):
@@ -228,7 +228,7 @@ def bangku_masuk(K, w, h, y):
 def meja_dua(K, w, h, y):
     a, t = atas_(h, 70, K, 50, 78, 44)
     return meja(K + 16, K + 116, Y_(y), 70, 74) + a + kerusi(K + 38, 98, W_(w[0]), Y_(y), 74) + kerusi(K + 96, 98, W_(w[0]), Y_(y), 74), \
-        f"a small {YT(y)} meeting table with four straight legs. On the table: {t}. Two matching {T_(w[0])} upholstered chairs stand in front of the table, seen from behind. The table {JARAK}", 82
+        f"a small {YT(y)} meeting table with four straight legs. On the table: {t}. Two identical {T_(w[0])} upholstered chairs without armrests stand side by side in front of the table, seen from behind. The table {JARAK}", 82
 
 
 def rak_pejabat(K, w, h, y):
@@ -250,12 +250,12 @@ def sudut_kelas(K, w, h, y):
 def meja_kelas(K, w, h, y):
     a, t = atas_(h, 58, K, 48, 80, 44)
     return meja_bulat(K + 66, 46, 44, 58, Y_(y)) + a + bangku(K + 32, 88, Y_(y), 33, 15, Y_(y)) + bangku(K + 92, 96, Y_(y), 33, 15, Y_(y)), \
-        f"a small round {YT(y)} classroom table with four straight legs and two low wooden stools. On the table: {t}. The table {JARAK}", 76
+        f"a small round {YT(y)} classroom table with exactly four straight legs, one leg under each corner, and two low wooden stools. On the table: {t}. The table {JARAK}", 76
 
 
 def pouf_dua(K, w, h, y):
     return (permaidani(K + 4, K + 150, 6, 108, W_("oat")) + pouf(K + 40, 36, 23, 34, W_(w[0])) + pouf(K + 98, 32, 22, 32, W_(w[1])) + k(K + 58, K + 84, 1.5, 16, 70, 92, OAKG, 1) + lilin(K + 71, 81, 16),
-            f"a quiet talking corner: two round knitted poufs, one {T_(w[0])} on the {{L}} and one {T_(w[1])} on the {{R}}, on a natural wool rug, with a small low wooden tray and one lit candle in a cream holder on the floor between them. The poufs {JARAK.replace('stays', 'stay')}", 38)
+            f"a quiet talking corner: two round knitted poufs, one {T_(w[0])} on the {{L}} and one {T_(w[1])} on the {{R}}, on one large rectangular natural wool rug that lies under both poufs, with a small low wooden tray and one lit candle in a cream holder on the floor between them. The poufs {JARAK.replace('stays', 'stay')}", 38)
 
 
 def lantai_dewasa(K, w, h, y):
@@ -313,7 +313,7 @@ B laci malva L - tulip,bekas muda C18
 D meja_kerusi rostua L ros nota,lilin krim G24
 D sofa_kecil hutan L ros,krim,oat - - C24
 B lantai_dewasa aprikot R oat,ros,karamel - - G24
-B meja_solek webster L krim tulip,lampu oak C16
+B meja_solek webster L krim tulip,lilin oak C16
 D bangku_masuk terakota R oat,ros - walnut H24
 B daybed gading L ros,oat,karat - - C24
 D kabinet mocha R - tulip,lilin oak C24
@@ -332,10 +332,10 @@ O kabinet terakota R - sukulen,oren oak H24
 P meja_laci zaitun R - euka,nota oak C18
 O kerusi_rehat mocha L lumut,krim,karamel - boucle C24
 O meja_dua webster R karamel lemon,cawan walnut C18
-P rak_pejabat hutan L - kering,lampu walnut G24
+P rak_pejabat hutan L - kering,cawanbatu walnut G24
 P meja_kerusi terakota R oat nota,cawanbatu walnut C18
 O sofa_kanan gading L lumut,karat,krim - - C24
-P meja_tulis mocha L - lampu,cawan oak C24
+P meja_tulis mocha L - euka,cawan oak C24
 P meja_laci birudebu L - pakis,nota walnut H24
 O bangku_masuk hutan R karat,krim - oak C24
 O kabinet madu L - lampu,kering walnut G18
