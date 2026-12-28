@@ -8,7 +8,7 @@ def _tona(v,kuat):
     """warna cahaya (BGR linear) -> pekali terang 1; hanya paksi hangat / sejuk, tiada kehijauan"""
     k=np.clip(srg(v/(v@W3)*.8),0,1).astype(np.float32); lab=cv2.cvtColor(k[None,None],cv2.COLOR_BGR2LAB)[0,0]; b=float(np.clip(lab[2]*kuat,-3,4.5)); a=float(np.clip(lab[1]*kuat,.1*b,.45*b+.5)) if b>0 else 0.
     o=cv2.cvtColor(np.float32([[[lab[0],a,b]]]),cv2.COLOR_LAB2BGR)[0,0]; o=np.where(o<=.04045,o/12.92,((o+.055)/1.055)**2.4); return np.float32(o/(o@W3))
-def adun(B,Q,D,had=9.,H=None,sisi=None,kembang=1.6,kuat=1.12,warna=1.2,lantai=.013,bibir=.32,kabur=.55,butir=.004,benih=1,skala=1.,emas=None):
+def adun(B,Q,D,had=9.,H=None,sisi=None,kembang=1.6,kuat=1.12,warna=1.2,lantai=.013,bibir=.32,kabur=.55,butir=.004,benih=1,skala=1.,emas=None,cerah=None):
     """B = bilik kertas kosong (BGR uint8); Q = 4 penjuru; D = design rata; H = topeng benda di hadapan; sisi = 'kiri' / 'kanan' (arah tingkap) atau None; skala = .5 jika B separuh saiz"""
     Q=np.array(Q,float); q=[]
     for i in range(4):
@@ -34,6 +34,10 @@ def adun(B,Q,D,had=9.,H=None,sisi=None,kembang=1.6,kuat=1.12,warna=1.2,lantai=.0
     elif sisi=='rata': A=[.5]*4
     for i in range(4):
         u=p[(i+1)%4]-p[i]; u=u/np.hypot(*u); z=np.clip((xx-p[i][0])*-u[1]+(yy-p[i][1])*u[0],0,None); bb*=1-bibir*(.45+.55*A[i])*np.exp(-(z/(g0*(.35+.75*A[i])))**1.5)
-    e=float(np.clip(ref,.80,.95)); O=(P*e+lantai*(1-P))*C*bb[...,None]
+    e=float(np.clip(ref,.80,.95))
+    if cerah:                                # kertas kusam: naikkan terang tengah poster ke `cerah` (0-1); bayang kekal nampak, warna kelabu jambu dibuang
+        z=cv2.erode(dalam.astype(np.uint8),np.ones((13,13),np.uint8))>0; k=(C@W3); me=float(np.median(k[z])); e=max(e,.97); g=float(np.clip(np.log(cerah/e)/np.log(min(me,.985)),.35,1.)) if me*e<cerah else 1.
+        n1=C/np.maximum(k,1e-3)[...,None]; C=(np.clip(k,.02,1.08)**g)[...,None]*(1+(n1-1)*.55)
+    O=(P*e+lantai*(1-P))*C*bb[...,None]
     r=np.random.default_rng(benih); n=cv2.GaussianBlur(r.standard_normal((h,w)).astype(np.float32),(0,0),.9); n/=n.std()
     O=srg(np.clip(O,0,1))+(n*butir)[...,None]; m=(m/255.).astype(np.float32)[...,None]; o=B.copy(); o[y0:y1,x0:x1]=(np.clip(O*m+(R/255.)*(1-m),0,1)*255+.5).astype(np.uint8); return o

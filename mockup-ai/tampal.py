@@ -85,7 +85,7 @@ def sebati(x, B, D, H=None):
         return adun(B, q, D, kiri=bool((q[2] - q[1])[1] > (q[3] - q[0])[1]), had=had, H=H, benih=n)
     from adun_umum import adun
 
-    return adun(B, q, D, had=had, H=H, kuat=x.get("kuat", 1.12), sisi="rata" if x.get("sudut") == "Pandangan atas" else None, benih=n)
+    return adun(B, q, D, had=had, H=H, kuat=x.get("kuat", 1.12), sisi="rata" if x.get("sudut") == "Pandangan atas" else None, benih=n, cerah=x.get("cerah"))
 
 
 def kotak_petak(x, w=1920, h=2880):
