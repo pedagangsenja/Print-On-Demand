@@ -225,6 +225,7 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-tb__r[hidden]{display:none}
 .f11-tb__r:not([hidden])~.f11-tb__r:not([hidden]){border-top:1px solid var(--f11-line)}
 .f11-tb__t{font-weight:600}
+.f11-tb__t--2{margin-top:8px}
 .f11-tb__d{color:var(--f11-sub)}
 .f11-acc{margin-top:24px;border-bottom:1px solid var(--f11-line)}
 .f11-acc__i{border-top:1px solid var(--f11-line)}

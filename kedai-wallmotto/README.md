@@ -173,3 +173,11 @@ Pemilik "dan G4" dan "G2 ya" 28 Dis 1:11 PM MYT (thread Naikkan Wallmotto di car
 - **Koleksi baharu** = satu rekod dalam `koleksi/koleksi.json` (kunci slug, `nama`, `produk`, empat teks), kemudian `koleksi.py hantar`. Ditolak jika kurang daripada `min_produk` (8, anggaran Claude): halaman nipis tidak membantu carian. Teks koleksi jangan sebut nama produk, supaya kekal benar bila produk bertukar. Office (6 produk) dan Gym (5) sudah wujud sebelum peraturan ini dan dikekalkan.
 - **Pilih ayat ikut bukti pembeli:** sebelum satu ayat dijadikan design, jalankan `python3 scripts/semak_ayat.py "ayat"` (data 161 kedai Etsy pakar poster ayat, 127,113 listing, ulasan 36 bulan; tiada panggilan API) dan lihat carian PEMBELI dalam laporan Isnin. Ayat yang tiada padanan langsung = tiada bukti, bukan bukti tiada permintaan. Dapatan jenis ayat (pernyataan, menenangkan, lucu lawan arahan klise) ada dalam kajian "pencetus beli" 28 Dis.
 
+
+## v0.11.71: Bulk order dan Custom order (28 Dis 2026)
+
+Pemilik minta "Bulk Order" dan "Need a custom order? Contact Us" 28 Dis 2:09 PM MYT.
+
+- **Laluan:** borang Contact sedia ada, dua topik baharu `bulk` dan `custom` (`f11_contact_topics()`), pautan `/contact/?topic=bulk|custom` (`f11_contact_url()`). Setiap topik ada petunjuk sendiri (`f11_contact_quote_hints()`) dan medan nombor pesanan disorok. Emel masuk ke hello@ dengan tajuk "Contact form: A bulk order" atau "A custom order".
+- **Tempat:** baris terakhir kotak jaminan halaman produk (`f11_buybox`), lajur Help kaki laman, dua soalan FAQ (`#bulk`, `#custom`; halaman 187 melalui REST).
+- **Harga dibalas melalui emel.** Tiada diskaun, kuantiti minimum atau janji jenis custom ditulis di laman kerana pemilik belum menetapkannya. Alat pelanggan taip ayat sendiri kekal TIDAK dibina (keputusan 28 Dis pagi).

@@ -169,6 +169,8 @@ function f11_footer_cols() {
 				'FAQ'                     => f11_page_link( 'faq' ),
 				'How to print a download' => f11_page_link( 'how-to-print' ),
 				'Paper and print'         => f11_page_link( 'faq' ) . '#paper',
+				'Bulk orders'             => f11_contact_url( 'bulk' ), // v0.11.71
+				'Custom orders'           => f11_contact_url( 'custom' ),
 				'Contact us'              => f11_page_link( 'contact' ),
 			),
 			'About'  => array(

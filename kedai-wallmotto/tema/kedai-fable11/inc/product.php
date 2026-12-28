@@ -613,6 +613,8 @@ function f11_buybox( $product, $d ) {
 			echo f11_tb_row( 'shield', '30-day promise on every printed poster', 'Damaged, or not happy with it? We reprint it or refund it.', 'landing unframed framed' );
 			echo '<div class="f11-tb__r" data-f11-show="landing digital unframed framed">' . f11_icon( 'pencil', 20 ) . '<div><div class="f11-tb__t">Independent studio, run by Azim</div><div class="f11-tb__d"><a class="f11-link" href="' . esc_url( home_url( '/about/' ) ) . '">About the studio</a></div></div></div>';
 			echo f11_tb_row( 'lock', 'Secure checkout', f11_pay_line(), 'landing digital unframed framed' );
+			// v0.11.71 (pemilik 28 Dis 2026): pesanan custom dan bulk melalui borang Contact.
+			echo '<div class="f11-tb__r" data-f11-show="landing digital unframed framed">' . f11_icon( 'mail', 20 ) . '<div><div class="f11-tb__t">Need a custom order? <a class="f11-link" href="' . esc_url( f11_contact_url( 'custom' ) ) . '">Contact us</a></div><div class="f11-tb__t f11-tb__t--2">Ordering for a team? <a class="f11-link" href="' . esc_url( f11_contact_url( 'bulk' ) ) . '">Bulk order</a></div></div></div>';
 			// phpcs:enable
 			?>
 		</div>

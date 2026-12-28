@@ -10,7 +10,23 @@
 	var hint = form.querySelector('[data-f11-damaged]');
 	var label = btn.textContent;
 
-	function topicHint() { if (hint) { hint.hidden = topic.value !== 'damaged'; } }
+	var quotes = form.querySelectorAll('[data-f11-quote]');
+	var orderRow = form.querySelector('[data-f11-orderrow]');
+
+	// v0.11.71: "bulk" dan "custom" ada petunjuk sendiri dan tiada nombor pesanan.
+	function topicHint() {
+		var quote = false;
+		if (hint) { hint.hidden = topic.value !== 'damaged'; }
+		Array.prototype.forEach.call(quotes, function (el) {
+			var on = el.getAttribute('data-f11-quote') === topic.value;
+			el.hidden = !on;
+			quote = quote || on;
+		});
+		if (orderRow) {
+			orderRow.hidden = quote;
+			if (quote) { form.elements.f11_order.value = ''; }
+		}
+	}
 	topic.addEventListener('change', topicHint);
 	topicHint();
 

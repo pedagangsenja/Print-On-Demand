@@ -275,11 +275,30 @@ add_action(
 function f11_contact_topics() {
 	return array(
 		'before'  => 'A question before I buy',
+		'bulk'    => 'A bulk order', // v0.11.71 (pemilik 28 Dis 2026)
+		'custom'  => 'A custom order',
 		'order'   => 'My order',
 		'damaged' => 'My poster arrived damaged',
 		'digital' => 'My digital download',
 		'other'   => 'Something else',
 	);
+}
+
+/**
+ * v0.11.71: petunjuk di bawah topik "bulk" dan "custom", supaya mesej pertama cukup untuk memberi harga.
+ * Tiada diskaun, kuantiti minimum atau janji jenis custom: pemilik belum menetapkannya.
+ */
+function f11_contact_quote_hints() {
+	return array(
+		'bulk'   => 'Tell us which posters, the sizes, how many of each and the country they ship to. We email you a price before you pay anything.',
+		'custom' => 'Tell us what you have in mind, the size, how many and the country it ships to. We email you to say if we can make it and what it costs, before you pay anything.',
+	);
+}
+
+/** Pautan ke borang Contact dengan topik sudah dipilih. */
+function f11_contact_url( $topic ) {
+	$u = f11_page_link( 'contact' );
+	return '#' === $u ? $u : add_query_arg( 'topic', $topic, $u );
 }
 
 function f11_contact_to() {
@@ -319,8 +338,14 @@ function f11_contact_form() {
 	foreach ( f11_contact_topics() as $k => $t ) {
 		$out .= '<option value="' . esc_attr( $k ) . '"' . selected( $pick, $k, false ) . '>' . esc_html( $t ) . '</option>';
 	}
-	$out .= '</select></div>';
-	$out .= '<div class="f11-form__row"><label for="f11-c-order">Order number <span class="f11-form__opt">(optional)</span></label><input type="text" id="f11-c-order" name="f11_order" inputmode="numeric" maxlength="20" autocomplete="off"><span class="f11-form__hint">It is in your order email, for example #1042.</span></div>';
+	$out  .= '</select>';
+	$quote = f11_contact_quote_hints();
+	foreach ( $quote as $k => $t ) {
+		$out .= '<span class="f11-form__hint" data-f11-quote="' . esc_attr( $k ) . '"' . ( $k === $pick ? '' : ' hidden' ) . '>' . esc_html( $t ) . '</span>';
+	}
+	$out .= '</div>';
+	// Bulk dan custom belum ada nombor pesanan: medan itu disorok.
+	$out .= '<div class="f11-form__row" data-f11-orderrow' . ( isset( $quote[ $pick ] ) ? ' hidden' : '' ) . '><label for="f11-c-order">Order number <span class="f11-form__opt">(optional)</span></label><input type="text" id="f11-c-order" name="f11_order" inputmode="numeric" maxlength="20" autocomplete="off"><span class="f11-form__hint">It is in your order email, for example #1042.</span></div>';
 	$out .= '<div class="f11-form__row"><label for="f11-c-msg">Message</label><textarea id="f11-c-msg" name="f11_message" rows="6" maxlength="3000" required></textarea><span class="f11-form__hint" data-f11-damaged hidden>For a damaged poster, send this form first. We reply by email, and you can attach your photo to that reply.</span></div>';
 	$out .= '<div class="f11-form__hp" aria-hidden="true"><label for="f11-c-web">Leave this field empty</label><input type="text" id="f11-c-web" name="f11_website" tabindex="-1" autocomplete="off"></div>';
 	$ts = f11_contact_ts_key();
