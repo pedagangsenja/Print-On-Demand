@@ -19,12 +19,13 @@ from diffusers import Flux2KleinPipeline
 from huggingface_hub import snapshot_download
 
 import adegan_jauh2
+import adegan_jauh3
 import g300
 from rebut import SHA, api
 
 MODEL = "black-forest-labs/FLUX.2-klein-4B"
 LEBAR, TINGGI = 960, 1440
-SIRI = lambda no: adegan_jauh2 if no[0] == "V" else g300  # V = bilik jauh, N = mockup general
+SIRI = lambda no: {"V": adegan_jauh2, "J": adegan_jauh3}.get(no[0], g300)  # V, J = bilik jauh, N = mockup general
 
 
 def hantar(nama, im):
