@@ -14,13 +14,13 @@ jauh.WARNA.update({
 TERA, TAN, PAKIS = (176, 112, 78), (168, 112, 72), (70, 98, 58)
 KAYU = "Aged warm wooden plank floor."
 LANTAI = (150, 108, 72)
-KACA = [(66, 92, 62), (112, 132, 88), (196, 190, 134), (250, 232, 176)]  # bawah ke atas: pokok hijau tua -> kabus emas
+KACA = [(38, 60, 42), (66, 92, 60), (122, 134, 82), (218, 190, 118)]  # bawah ke atas: pokok hijau tua -> kabus emas
 LUAS = {"24x36": .165, "18x24": .150, "16x20": .130}
 TONA = ((.80, .79, .74), (1.10, 1.02, .86))  # bilik teduh, jalur matahari emas
-SISI = "Tall misty green trees in low golden morning haze are visible outside the window."
+SISI = "Outside the window stands a dense forest of dark deep green trees, layer behind layer, fading into glowing golden morning mist, with soft sun rays slanting between the trunks."
 CAHAYA = {
-    1: "Very low golden early morning sun comes from the left side. It makes soft visible light rays through a very thin haze in the background of the room and lays one long warm amber window patch across the wall, the poster and the furniture.",
-    -1: "Very low golden early morning sun comes from the right side. It makes soft visible light rays through a very thin haze in the background of the room and lays one long warm amber window patch across the wall, the poster and the furniture.",
+    1: "Very low golden early morning sun comes from the left side. Wide soft sunbeams are clearly visible in a thin golden haze in the corner and along the floor of the room, and the light lays one long warm amber window patch across the wall, the poster and the furniture.",
+    -1: "Very low golden early morning sun comes from the right side. Wide soft sunbeams are clearly visible in a thin golden haze in the corner and along the floor of the room, and the light lays one long warm amber window patch across the wall, the poster and the furniture.",
 }
 GAYA = ("Cinematic fine art interior photograph that feels like a living painting: rich deep greens, amber gold sunlight, long soft shadows, luminous misty depth, gentle contrast, real material texture. "
         "The air in front of the poster is perfectly clear, so the white paper stays bright, clean and sharp. 35mm lens, crisp detail.")
@@ -38,9 +38,9 @@ _A = [
     ("Pejabat", "18x24", C, "madu", 18, 104, "jeriji", 1,
      meja(-50, 62, OAKG) + k(-24, 4, 74, 76.4, 16, 36, LINEN) + bunga(29, 20, 74, (246, 240, 224), 5, 14, PUTIH, 10, 9),
      f"{{F}} hangs flat on a {{D}} wall above a simple rustic oak desk with four straight legs in a quiet study. One large closed plain linen notebook without any text and a white ceramic vase with a short full bunch of white flowers are on the desk. {SISI} {KAYU}", {"tepi": .25, "px": .60}),
-    ("Bilik tidur", "24x36", C, "hutan", 0, 126, "jeriji", -1,
-     katil(-86, 86, 88, OAKG, LINEN, (238, 228, 208), (124, 132, 92), TAN),
-     "{F} hangs flat on a {D} wall centred high above a bed with a very low oak headboard, with a wide band of empty wall between the headboard and the frame. The bed has rumpled natural linen bedding, two cream pillows, one olive green cushion and a caramel wool throw, seen straight on from the foot of the bed."),
+    ("Bilik tidur", "24x36", C, "hutan", 0, 142, "jeriji", -1,
+     katil(-86, 86, 70, OAKG, LINEN, (238, 228, 208), (124, 132, 92), TAN),
+     "{F} hangs flat on a {D} wall centred high above a bed with a very low oak headboard, with a wide band of empty wall between the headboard and the frame. The bed has rumpled natural linen bedding, two cream pillows, one olive green cushion and a caramel wool throw, seen straight on from the foot of the bed.", {"mata": 138.}),
     ("Dapur dan kopi", "16x20", H_, "gading", -18, 112, "jeriji", -1,
      meja(-56, 46, WALNUT, 76, 48) + cawan(8, 26, 76, KRIM, 4.6, 8) + bunga(-34, 20, 76, (138, 152, 104), 5, 14, (190, 160, 124), 10, 10),
      f"{{F}} hangs flat on a {{D}} wall above a simple walnut table with four straight legs in a quiet morning coffee corner. A stoneware vase with fresh green stems and one cream cup with coffee stand on the table. {SISI} {KAYU}", {"tepi": .75, "px": .40}),
