@@ -153,3 +153,23 @@ Pemilik "buat G3 dahulu" 28 Dis 1:10 PM MYT (thread Naikkan Wallmotto di carian 
 - **Tanda AI (`inc/tanda-ai.php`):** fail `*-poster-framed-vN-N.webp` ditanda sendiri semasa muat naik dengan XMP `Iptc4xmpExt:DigitalSourceType` = `compositeSynthetic` (bilik janaan AI + design sendiri); piksel tidak disentuh. Gambar bilik bernama lain (laman utama, About): `POST f11/v1/tanda-ai {"ids":[...]}`. Keadaan: `GET f11/v1/tanda-ai`. Undur: `POST {"undur":true}` (fail kembali sama bait demi bait).
 - **Cache:** gambar disimpan Cloudflare dan pelayar sehingga setahun. Selepas menanda fail yang SUDAH ada di laman, buang cache Cloudflare (Caching > Configuration > Purge Everything), jika tidak salinan lama terus dihantar. Muat naik baharu tidak terjejas.
 
+## v0.11.70: alih 301 (G4) dan teks koleksi (G2) (28 Dis 2026)
+
+Pemilik "dan G4" dan "G2 ya" 28 Dis 1:11 PM MYT (thread Naikkan Wallmotto di carian Google).
+
+- **Alih 301 (`inc/alih.php`):** peta `f11_alih` (laluan lama ke laluan baharu), diurus melalui REST `f11/v1/alih` (GET senarai; POST `{"dari","ke"}` atau `{"senarai":[...]}`; POST `{"buang":[...]}`). Peta hanya dibaca bila WordPress sudah memutuskan 404, jadi halaman hidup tidak pernah dialih. Sasaran mesti halaman hidup yang dikenali (jika tidak, ditolak kecuali `"paksa": true`); rantai dileraikan; parameter `utm_*`, `epik`, `gclid` dibawa. Produk terbit yang dibuang tanpa pengganti direkod sendiri (jenis `auto`) ke kategorinya yang paling kecil, atau `/shop/`. Tukar slug tidak perlu peta: WordPress mengalih sendiri (diuji).
+- **Teks koleksi (`inc/koleksi.php`):** setiap senarai (`/shop/` dan kategori) ada satu ayat pengenalan di bawah tajuk, bahagian "About" di bawah grid dan meta description sendiri. Sumber = `koleksi/koleksi.json`; hantar dengan `python3 koleksi/koleksi.py hantar` (REST `f11/v1/koleksi`), banding dengan `semak`. Teks hanya keluar pada halaman 1 senarai asas (bukan tapis, susun, carian). Ayat pengenalan disorok di telefon (< 600 px) supaya baris pertama poster kekal di tempat asal; bahagian About dipapar di semua skrin. Kelas CSS = `.f11-kol` (`.f11-about` sudah dipakai halaman produk).
+- **Diuji:** laman ujian tempatan (alih: 11 keadaan; teks: 10 halaman), kemudian laman sebenar: Chrome 20 lebar (320 hingga 1920) dan enjin Safari 9 lebar pada 4 halaman senarai, tiada masalah baharu; kad pertama di telefon kekal y = 364.
+
+## Peraturan katalog untuk Google (G4)
+
+1. **URL kekal.** Slug produk tidak ditukar selepas terbit. Design dibaiki = kemas kini produk yang SAMA (gambar baharu, nama fail baharu), bukan produk baharu.
+2. **Produk diganti = 301.** Tetapkan pengganti DAHULU, kemudian buang produk lama: `python3 koleksi/koleksi.py alih /product/lama/ /product/baharu/`. Tanpa pengganti, tema mengalih ke kategori (rekod `auto`); semak dengan `python3 koleksi/koleksi.py alih`. 10 produk contoh 28 Dis ikut aliran ini bila diganti.
+3. **Terbit berperingkat.** Design boleh dibuat banyak (keputusan pemilik 8 Dis kekal); yang dikawal ialah kadar TERBIT ke laman. Kelompok pertama katalog sebenar paling banyak 100 produk. Selepas 14 hari, kira peratus URL kelompok itu yang diindeks (Search Console, URL Inspection): 70% atau lebih = kelompok seterusnya boleh dua kali ganda; 40 hingga 69% = saiz sama; bawah 40% = berhenti terbit dan baiki dahulu (teks unik halaman produk kini kira-kira 7%). Angka 100 / 14 hari / 70% / 40% = anggaran Claude, bukan angka Google; satu-satunya data sendiri: 8 produk asal diindeks dalam kira-kira 10 hari. Ubah bila ada data.
+4. **Laporan Isnin** (tugas berjadual 8:41 AM MYT) mengira carian PEMBELI (ada kata poster, print, printable, wall art, decor, sign, canvas, framed, download, gift) berasingan daripada carian MAKSUD perkataan, peratus diindeks (sampel paling banyak 14 URL) dan rekod alih `auto`.
+
+## Koleksi dan pilihan ayat (G2)
+
+- **Koleksi baharu** = satu rekod dalam `koleksi/koleksi.json` (kunci slug, `nama`, `produk`, empat teks), kemudian `koleksi.py hantar`. Ditolak jika kurang daripada `min_produk` (8, anggaran Claude): halaman nipis tidak membantu carian. Teks koleksi jangan sebut nama produk, supaya kekal benar bila produk bertukar. Office (6 produk) dan Gym (5) sudah wujud sebelum peraturan ini dan dikekalkan.
+- **Pilih ayat ikut bukti pembeli:** sebelum satu ayat dijadikan design, jalankan `python3 scripts/semak_ayat.py "ayat"` (data 161 kedai Etsy pakar poster ayat, 127,113 listing, ulasan 36 bulan; tiada panggilan API) dan lihat carian PEMBELI dalam laporan Isnin. Ayat yang tiada padanan langsung = tiada bukti, bukan bukti tiada permintaan. Dapatan jenis ayat (pernyataan, menenangkan, lucu lawan arahan klise) ada dalam kajian "pencetus beli" 28 Dis.
+
