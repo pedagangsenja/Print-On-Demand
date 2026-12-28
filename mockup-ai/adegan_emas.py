@@ -2,6 +2,8 @@
 
 Yang dikekalkan daripada K05: sudut bilik dengan tingkap besar di sisi, hutan berkabus emas, dinding pekat, kain bertekstur, lantai kayu.
 Cahaya dan ayat gaya = adegan_kabus.py. Perabot rendah: jalur dinding kosong di bawah bingkai.
+Pusingan 1 (benih 91, 92): bangku di sebelah kerusi kulit menjadi kulit juga, jadi E03 kini tanpa bangku.
+Dijana dengan LENSA 2.1 (adegan_dekat diimport dahulu dalam jana_g.py); ukur dengan kamera yang sama.
 """
 import jauh
 from jauh import BOUCLE, KRIM, LINEN, OAKG, RATTAN, WALNUT, almari, b, bakul, bangku, bantal, bulat, bunga, cawan, k, katil_sisi, malas, meja, permaidani, sofa
@@ -30,8 +32,8 @@ _A = [
      katil_sisi(-30, 104, LINEN, ((-22, 18), LUMUT), ((38, 74, 31, KRIM), (8, 38, 26, KARAT)), 40),
      f"{{F}} hangs flat on a {{D}} wall above the long side of a low simple cream linen daybed in a calm bedroom corner. One cream and one rust linen cushion lean against the wall and a folded moss green wool throw hangs over the near end of the daybed. The daybed has no headboard and {JARAK}. {SISI} {KAYU}", L_),
     ("Sudut baca", "24x36", C, "hutan", 18, 108, "jeriji", 1,
-     malas(-22, 58, 14, 92, TAN, 72) + bantal(-2, 36, 46, 25, 32, KRIM) + k(34, 56, 40, 63, 20, 94, LUMUT, 8) + bangku(-44, 52, OAKG, 46, 16) + cawan(-44, 52, 46, KRIM),
-     f"{{F}} hangs flat on a {{D}} wall above a low worn tan leather armchair in a peaceful reading corner. One cream linen cushion lies on the armchair, a moss green wool throw hangs over one armrest and a small round wooden stool with one cream cup stands beside it. The armchair {JARAK}. {SISI} {KAYU}", {"mata": 130., **L_}),
+     malas(-22, 58, 14, 92, TAN, 72) + bantal(-2, 36, 46, 25, 32, KRIM) + k(34, 56, 40, 63, 20, 94, LUMUT, 8),
+     f"{{F}} hangs flat on a {{D}} wall above a low worn tan leather armchair in a peaceful reading corner. One cream linen cushion lies on the armchair and a moss green wool throw hangs over one armrest. Nothing else stands beside the armchair, only the empty wooden floor. The armchair {JARAK}. {SISI} {KAYU}", {"mata": 130., **L_}),
     ("Pejabat", "18x24", C, "zaitun", -18, 102, "jeriji", -1,
      meja(-66, 46, WALNUT, 74, 54) + k(-30, 0, 74, 76.6, 16, 38, LINEN) + cawan(20, 26, 74, KRIM, 4.6, 8) + bangku(-6, 84, OAKG, 46, 19),
      f"{{F}} hangs flat on a {{D}} wall above a simple walnut writing desk with four straight legs in a quiet study. One large closed plain linen notebook without any text and one cream ceramic cup are on the desk and a simple round wooden stool stands in front of it. {SISI} {KAYU}", R),
