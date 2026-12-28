@@ -60,6 +60,8 @@ def tapak(nama, y, L, r):
     raise KeyError(nama)
 
 
+RATA = {"kabinet walnut": "a plain walnut sideboard top", "kabinet oak": "a plain light oak sideboard top", "meja kayu": "a thick worn rustic oak table top", "meja walnut": "a smooth walnut table top", "bangku": "a thick worn oak bench seat",
+        "kaunter": "a plain light oak kitchen counter top", "rak": "a deep thick rustic oak shelf"}
 # barang: (lebar jejari cm, tinggi cm, benda(x, z, y), ayat)
 BARANG = {
     "pakis": (13, 25, lambda x, z, y: b(x, y, z, [(-4.6, 0), (4.6, 0), (6, 10), (-6, 10)], TERA) + [("d", (x, y + 17, z), (12, 8), DAUN)], "a small leafy fern in a terracotta pot"),
@@ -78,12 +80,21 @@ BARANG = {
     "mangkuk": (7, 6, lambda x, z, y: b(x, y, z, [(-3.4, 0), (3.4, 0), (6.6, 6), (-6.6, 6)], KRIM), "one small empty cream ceramic bowl"),
     "lampu": (10, 34, lambda x, z, y: jauh.lampu(x, z, y, 34, KRIM, (246, 228, 190), 9.5), "a small cream ceramic table lamp with a linen shade"),
     "tuala": (12, 7, lambda x, z, y: k(x - 11, x + 11, y, y + 6, z - 8, z + 8, LINEN, 3), "a neatly folded natural linen cloth"),
+    "cawan tera": (5, 8, lambda x, z, y: cawan(x, z, y, TERA, 4.4, 8), "one terracotta cup"),
+    "cawan hijau": (5, 8, lambda x, z, y: cawan(x, z, y, ZAITUN, 4.4, 8), "one moss green glazed ceramic cup"),
+    "mangkuk kayu": (7, 5, lambda x, z, y: b(x, y, z, [(-4, 0), (4, 0), (6.6, 5), (-6.6, 5)], OAKG), "one small empty wooden bowl"),
+    "pir": (7, 9, lambda x, z, y: sum((bulat(x + d, y + 3.6, z, 3.4, 3.6, (188, 176, 92)) + bulat(x + d, y + 7.4, z, 1.7, 2., (188, 176, 92)) for d in (-3.7, 3.7)), []), "two ripe green pears side by side"),
+    "kon": (7, 6, lambda x, z, y: sum((bulat(x + d, y + 3., z, 3.2, 3., (120, 84, 56)) for d in (-3.6, 3.6)), []), "two brown pine cones side by side"),
+    "botol": (3, 12, lambda x, z, y: b(x, y, z, [(-2.8, 0), (2.8, 0), (2.8, 8), (1.1, 9.6), (1.1, 12), (-1.1, 12), (-1.1, 9.6), (-2.8, 8)], (150, 92, 40)), "one small empty amber glass bottle"),
+    "tealight": (4, 7, lambda x, z, y: b(x, y, z, [(-3.4, 0), (3.4, 0), (3.6, 6.5), (-3.6, 6.5)], (206, 142, 66)), "one small amber glass candle holder with a lit tealight"),
 }
 TAPAK_BARANG = {  # barang yang masuk akal bagi setiap tapak
     "kabinet walnut": "pakis euka zaitun mawar tulip cawan buku lilin pasu mangkuk lampu", "kabinet oak": "pakis euka zaitun mawar tulip cawan buku lilin pasu mangkuk lampu",
     "meja kayu": "pakis euka zaitun mawar tulip cawan teko buku lilin oren pasu lampu", "meja walnut": "euka zaitun mawar tulip cawan teko buku lilin pasu mangkuk lampu",
     "bangku": "pakis euka zaitun buku cawan tuala", "kaunter": "herba euka cawan teko lemon oren mangkuk tuala", "rak": "herba pakis zaitun cawan pasu lilin mangkuk", "tebing": "pakis euka zaitun mawar pasu lilin mangkuk herba",
 }
+KECIL = "|cawan tera|cawan hijau|mangkuk kayu|pir|kon|botol|tealight"  # tambahan supaya bilik dekat tidak semua cawan krim
+TAPAK_BARANG = {k_: v.replace(" ", "|") + KECIL for k_, v in TAPAK_BARANG.items()}
 SOFA = {"linen": (LINEN, "natural linen"), "tan": (TAN, "tan leather"), "zaitun": (ZAITUN, "olive green velvet"), "boucle": (BOUCLE, "cream boucle"), "karat": (KARAT, "rust coloured velvet")}
 KUSYEN = {"krim": (KRIM, "cream linen"), "lumut": (ZAITUN, "moss green linen"), "karamel": ((190, 132, 84), "caramel linen"), "terakota": (TERA, "soft terracotta linen")}
 
@@ -131,11 +142,11 @@ def adegan(x):
         else:
             benda, ayat, dalam = tapak(x["tapak"], y, L, r)
         kata = []
-        for nama, sisi, f in x["barang"]:
+        for nama, sisi, f, *zz in x["barang"]:
             jj, tt, buat, en = BARANG[nama]
-            benda = benda + buat(sisi * f * L, dalam * (.5 if letak == "gantung" else .62), y)
+            benda = benda + buat(sisi * f * L, dalam * (zz[0] if zz else .5 if letak == "gantung" else .62), y)
             kata.append(f"{en[0].upper() + en[1:]} stands on the {'left' if sisi < 0 else 'right'}" if tt > 4 else f"{en[0].upper() + en[1:]} lies on the {'left' if sisi < 0 else 'right'}")
-        ayat = {"gantung": "above ", "tapak": "", "lantai": ""}[letak] + ayat + ". " + ". ".join(kata)
+        ayat = {"gantung": "above ", "tapak": "", "lantai": ""}[letak] + ayat + ". " + (". ".join(kata) or "Nothing else stands there")
     if letak == "tapak":  # permukaan bermula di muka bingkai supaya bingkai tidak tertutup
         benda = [(o[0], (*o[1][:4], max(o[1][4], 2.4), max(o[1][5], 3.)), *o[2:]) if o[0] == "k" else o for o in benda]
     q = dict(id=x["id"], saiz=x["saiz"], bingkai=x["bingkai"], luas=LUAS[x["saiz"]], bawah=bawah, yaw=x["yaw"], px=.5 + (.07 if x["yaw"] > 0 else -.07 if x["yaw"] < 0 else 0), py=.455 if letak == "gantung" else .47,
@@ -145,6 +156,10 @@ def adegan(x):
         a = ((.13 if x["yaw"] > 0 else .87) - .5) * jauh.W / kam.f
         v = kam.r * a + kam.d
         q["sisi"] = (float(kam.c[0] - kam.c[2] / v[2] * v[0]), 5, 150, bawah - .02 * V, bawah + h + .7 * V)
+    if letak != "lantai" and x["tapak"] in RATA:  # tepi depan permukaan di luar gambar: jangan sebut laci / pintu (D008, D010, D014 pusingan 81 = kabinet naik ke belakang bingkai)
+        kam = kamera(q)
+        if min(kam(np.array([(a, y, dalam)]))[0][1] for a in (-L * .8, L * .8)) > jauh.H - 40:
+            ayat = ayat.replace(tapak(x["tapak"], y, L, r)[1], RATA[x["tapak"]] + ". Its flat horizontal top is seen from slightly above and fills the whole bottom of the picture: no front, no drawers and no doors are visible")
     q["p"] = arahan_(x, ayat)
     return q
 
@@ -219,6 +234,53 @@ def tutup(x, jidar=14, s=.5):
     return int(a.sum()), q
 
 
+def nampak(q, benda):
+    """(bahagian lebar barang yang nampak, bahagian tinggi yang nampak)"""
+    kam, P = kamera(q), []
+    for o in benda:
+        if o[0] == "k":
+            x0, x1, y0, y1, z0, z1 = o[1]
+            P += [(a, c, d) for a in (x0, x1) for c in (y0, y1) for d in (z0, z1)]
+        elif o[0] == "b":
+            P += [np.array(o[1]) + kam.r * a + np.array([0, c, 0]) for a, c in o[2]]
+        else:
+            P += [np.array(o[1]) + kam.r * a * o[2][0] + np.array([0, c * o[2][1], 0]) for a in (-1, 1) for c in (-1, 1)]
+    v = kam(np.array(P, float))
+    (a, c), (d, e) = v.min(0), v.max(0)
+    return max(0, min(d, jauh.W) - max(a, 0)) / (d - a), max(0, min(e, jauh.H) - max(c, 0)) / (e - c)
+
+
+def kemas(x, r):
+    """susun semula barang supaya nampak hampir penuh dan tidak menyentuh bingkai; barang yang tidak muat diganti atau dibuang"""
+    if x["tapak"] in ("sofa", "kerusi"):
+        return x
+    kosong = adegan({**x, "barang": []})
+    n0, siap = len(kosong["benda"]), []
+    for nama, sisi, f, *_ in x["barang"]:
+        ada = [n for n in (TAPAK_BARANG.get(x["tapak"]) or "pakis|euka|zaitun").split("|") if n not in [b_[0] for b_ in x["barang"] + siap]]
+        r.shuffle(ada)
+        lain = [nama] + ada if nama not in ("cawan", "mangkuk") else ada + [nama]
+        dapat = None
+        for n in lain:
+            for zz in (.5, .62, .75, .9, .36):
+                for ff in sorted(np.arange(.34, 1.0, .06), key=lambda v: abs(v - f)):
+                    q = adegan({**x, "barang": [(n, sisi, float(ff), zz)]})
+                    bb = q["benda"][n0:]
+                    a, c = nampak(q, bb)
+                    if a < .97 or c < .9:
+                        continue
+                    if tutup({**q, "benda": bb, "py": .4}, 22)[0] == 0:
+                        dapat = [n, sisi, round(float(ff), 2), zz]
+                        break
+                if dapat:
+                    break
+            if dapat:
+                break
+        if dapat:
+            siap.append(dapat)
+    return {**x, "barang": siap}
+
+
 def bina():
     r = random.Random(46)
     bahagi = lambda T: [k_ for k_, n in T.items() for _ in range(n)]
@@ -244,18 +306,18 @@ def bina():
                 x["kain"], x["kusyen"] = r.choice(list(SOFA)), r.sample(list(KUSYEN), 2 if tp == "sofa" else 1)
                 x["ruang"] = round(r.uniform(.05, .08), 3)
             else:
-                ada = (TAPAK_BARANG.get(tp) or "pakis euka zaitun").split()
+                ada = (TAPAK_BARANG.get(tp) or "pakis|euka|zaitun").split("|")
                 s0 = r.choice((-1, 1))
                 pilih = r.sample(ada, 2 if letak == "gantung" and r.random() < .75 else 1)
                 x["barang"] = [(n, s0 * (1 if j == 0 else -1), round(r.uniform(.50, .98), 2)) for j, n in enumerate(pilih)]
-            kunci = (D, tp, letak, x.get("kain"), tuple(sorted(n for n, _, _ in x["barang"])), yaw > 0, yaw < 0)
+            kunci = (D, tp, letak, x.get("kain"), tuple(sorted(n for n, *_ in x["barang"])), yaw > 0, yaw < 0)
             if kunci in guna:
                 continue
             q = adegan(x)
             n, ql = tutup(q)
             if n or ql[:, 0].min() < 30 or ql[:, 0].max() > jauh.W - 30 or ql[:, 1].min() < 40 or ql[:, 1].max() > jauh.H - 60:
                 continue
-            nilai = 2 * kira[(D, tp)] + kira[(tp, letak)] * .08 + sum(kira[n_] for n_, _, _ in x["barang"]) * .06 + (kira["yaw", bool(yaw)] * .01) + r.random() * .5 + (0 if x["barang"] or tp in ("sofa", "kerusi") else 2)
+            nilai = 2 * kira[(D, tp)] + kira[(tp, letak)] * .08 + sum(kira[n_] for n_, *_ in x["barang"]) * .06 + (kira["yaw", bool(yaw)] * .01) + r.random() * .5 + (0 if x["barang"] or tp in ("sofa", "kerusi") else 2)
             if terbaik is None or nilai < terbaik[0]:
                 terbaik = (nilai, x, kunci, tp, letak)
         if terbaik is None:
@@ -263,7 +325,7 @@ def bina():
             continue
         _, x, kunci, tp, letak = terbaik
         guna.add(kunci)
-        kira.update([(x["dinding"], tp), (tp, letak), ("yaw", bool(x["yaw"]))] + [n_ for n_, _, _ in x["barang"]])
+        kira.update([(x["dinding"], tp), (tp, letak), ("yaw", bool(x["yaw"]))] + [n_ for n_, *_ in x["barang"]])
         S[no] = x
     return S
 
