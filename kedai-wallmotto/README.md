@@ -182,3 +182,12 @@ Pemilik minta "Bulk Order" dan "Need a custom order? Contact Us" 28 Dis 2:09 PM 
 - **Tempat:** baris terakhir kotak jaminan halaman produk (`f11_buybox`), lajur Help kaki laman, dua soalan FAQ (`#bulk`, `#custom`; halaman 187 melalui REST).
 - **Pulangan custom (A68, pemilik "ya" 28 Dis 2:38 PM; v0.11.72):** diganti atau dibayar balik hanya jika rosak, salah cetak atau silap kita. Ditulis di Returns (`#custom`), FAQ, Terms, petunjuk borang dan llms.txt.
 - **Harga dibalas melalui emel.** Tiada diskaun, kuantiti minimum atau janji jenis custom ditulis di laman kerana pemilik belum menetapkannya. Alat pelanggan taip ayat sendiri kekal TIDAK dibina (keputusan 28 Dis pagi).
+
+## v0.11.73: pos $0 untuk fail digital dalam schema (28 Dis 2026)
+
+Pemilik "ya" 28 Dis 3:00 PM MYT (thread Naikkan Wallmotto di carian Google; dashboard A69).
+
+- **Schema (`inc/google.php`):** variasi `digital-download` kini ada `shippingDetails`: kos 0.00 dan tempoh 0 hari (`handlingTime` dan `transitTime` 0) untuk negara yang sama dengan variasi cetakan (`f11_google_ship_countries()`, kini satu sumber untuk kedua-duanya). Sebab: Search Console memberi amaran pilihan "Missing field shippingDetails" pada Offer digital. Mesti kekal sama dengan halaman produk ("Instant download right after payment", "Nothing is shipped").
+- **Suis undur tanpa pasang tema:** tetapan REST `f11_schema_pos_digital` = false.
+- **Diuji:** laman ujian tempatan (2 produk: hanya variasi digital berubah, 5 variasi cetakan tidak berubah; suis mati dan hidup), kemudian 18 produk di laman sebenar.
+- **Belum disahkan:** amaran itu hilang hanya selepas Google membaca semula halaman; semak dalam laporan Isnin. Panduan schema Google tidak menyebut fail digital secara khusus (carian 28 Dis); nilai 0 ialah cara rasmi menyatakan pos percuma.

@@ -16,6 +16,9 @@
  *        Suis: tetapan f11_schema_rata (REST /wp/v2/settings) = false mengembalikan susunan galeri.
  *     b. Alt mockup kedua dan ketiga = alt tulisan tangan lampiran itu (bilik + bingkai, satu ayat setiap gambar), bukan lagi satu
  *        ayat umum yang sama. Tanda AI dalam fail gambar: inc/tanda-ai.php.
+ *  6. v0.11.73 (pemilik "ya" 28 Dis 2026 3:00 PM, thread yang sama): variasi fail digital menyatakan kos pos 0 dan tempoh 0 hari
+ *     (tiada pos, muat turun serta-merta selepas bayaran) untuk negara yang sama dengan variasi cetakan, supaya Offer digital
+ *     lengkap bagi Google. Suis: tetapan f11_schema_pos_digital (REST /wp/v2/settings) = false membuangnya semula.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -24,6 +27,7 @@ add_action(
 	static function () {
 		register_setting( 'general', 'f11_schema_group', array( 'type' => 'boolean', 'show_in_rest' => true, 'default' => true ) );
 		register_setting( 'general', 'f11_schema_rata', array( 'type' => 'boolean', 'show_in_rest' => true, 'default' => true ) );
+		register_setting( 'general', 'f11_schema_pos_digital', array( 'type' => 'boolean', 'show_in_rest' => true, 'default' => true ) );
 	}
 );
 
@@ -222,6 +226,35 @@ function f11_google_return_policy( $digital ) {
 	return $p;
 }
 
+/** Negara yang disebut dalam schema kos pos, ikut zon f11_ship_table(). Satu sumber untuk variasi cetakan dan fail digital. */
+function f11_google_ship_countries() {
+	return (array) apply_filters( 'f11_google_ship_countries', array( 'us' => array( 'US' ), 'intl' => array( 'CA', 'AU' ), 'eu' => array( 'GB' ) ) );
+}
+
+/**
+ * Fail digital (v0.11.73): tiada apa yang dipos dan fail boleh dimuat turun sejurus selepas bayaran, jadi kos pos 0 dan tempoh 0 hari.
+ * MESTI sama dengan halaman produk ("Instant download right after payment", "Nothing is shipped"). Negara = senarai variasi cetakan.
+ */
+function f11_google_shipping_digital() {
+	if ( ! get_option( 'f11_schema_pos_digital', true ) ) {
+		return array();
+	}
+	$cur  = get_woocommerce_currency();
+	$zero = array( '@type' => 'QuantitativeValue', 'minValue' => 0, 'maxValue' => 0, 'unitCode' => 'DAY' );
+	$out  = array();
+	foreach ( f11_google_ship_countries() as $ccs ) {
+		foreach ( (array) $ccs as $cc ) {
+			$out[] = array(
+				'@type'               => 'OfferShippingDetails',
+				'shippingRate'        => array( '@type' => 'MonetaryAmount', 'value' => wc_format_decimal( 0, 2 ), 'currency' => $cur ),
+				'shippingDestination' => array( '@type' => 'DefinedRegion', 'addressCountry' => $cc ),
+				'deliveryTime'        => array( '@type' => 'ShippingDeliveryTime', 'handlingTime' => $zero, 'transitTime' => $zero ),
+			);
+		}
+	}
+	return $out;
+}
+
 /** Kos pos satu variasi cetakan untuk schema: AS + beberapa negara utama zon luar AS. Kosong bagi fail digital. */
 function f11_google_shipping( $format, $size ) {
 	$kind = 'unframed-print' === $format ? 'unframed' : ( 0 === strpos( $format, 'framed-' ) ? 'framed' : '' );
@@ -231,7 +264,7 @@ function f11_google_shipping( $format, $size ) {
 	$ok  = array_keys( (array) WC()->countries->get_shipping_countries() );
 	$cur = get_woocommerce_currency();
 	$out = array();
-	foreach ( apply_filters( 'f11_google_ship_countries', array( 'us' => array( 'US' ), 'intl' => array( 'CA', 'AU' ), 'eu' => array( 'GB' ) ) ) as $zone => $ccs ) {
+	foreach ( f11_google_ship_countries() as $zone => $ccs ) {
 		$t = f11_ship_table( $zone );
 		if ( ! isset( $t[ $kind ][ $size ] ) ) {
 			continue;
@@ -315,7 +348,7 @@ add_filter(
 			if ( isset( $old['seller'] ) ) {
 				$offer['seller'] = $old['seller'];
 			}
-			$ship = $v->needs_shipping() ? f11_google_shipping( $f, $s ) : array();
+			$ship = $v->needs_shipping() ? f11_google_shipping( $f, $s ) : ( 'digital-download' === $f ? f11_google_shipping_digital() : array() );
 			if ( $ship ) {
 				$offer['shippingDetails'] = $ship;
 			}
