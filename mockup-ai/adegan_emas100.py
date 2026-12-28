@@ -269,16 +269,16 @@ BILIK = {"A": ("Bilik anak", "a cosy child's bedroom corner"), "M": ("Bilik anak
 # bilik | susun atur | dinding | tingkap (L / R) | kain | hiasan | kayu | bingkai + saiz
 JADUAL = """
 A katil_budak webster R oat,kuning,krim - oak C24
-M rak_mainan aprikot L - beruang,pelangi muda C24
+M rak_mainan gading L - beruang,pelangi muda C24
 A daybed birudebu R krim,karat,kuning - - H24
 M meja_budak gading L - pensel,balok oak C24
 A sudut_lantai terakota R krim,kuning,lumut - - C24
 M bangku_simpan zaitunpudar L oat,kuning,karat - muda G24
-A laci rostua R - beruang,tulip krim C24
-M peti webster L kuning - oak C24
+A laci terakota R - beruang,tulip krim C24
+M peti zaitunpudar L kuning - oak C24
 A kerusi_budak oker R krim,karat,lumut - - G24
 A katil_lantai gading L oat,lumut,karat - muda C24
-A katil_budak rostua L krim,ros,oat - krim C24
+A katil_budak mocha L krim,ros,oat - krim C24
 M rak_mainan hutan R - pelangi,sukulen oak G24
 M meja_budak birudebu R - balok,pensel muda C24
 A sudut_lantai zaitun L oat,karat,karamel - - H24
@@ -288,8 +288,8 @@ A kerusi_budak webster L oat,kuning,karat - - C24
 M peti gading R karat - hijau H24
 A katil_lantai birudebu R krim,kuning,tera - oak C24
 M rak_mainan oker R - balok,beruang krim C18
-A katil_budak lumut R krim,karat,kuning - walnut G24
-A laci webster R - beruang,lampu muda C18
+A katil_budak gading R krim,karat,kuning - walnut G24
+A laci gading R - beruang,lampu muda C18
 A sudut_lantai rostua R oat,ros,krim - - C24
 M rak_mainan terakota L - beruang,kering oak H18
 A daybed aprikot L oat,lumut,karat - - C24
@@ -362,9 +362,9 @@ K lantai_dewasa zaitunpudar R krim,lumut,karamel - - C24
 K kerusi_rehat hutan R oat,krim,karat - boucle C24
 L karung birudebu R oat,kuning - - H24
 K sofa_kecil terakota L oat,krim,lumut - - G24
-L meja_kelas aprikot R - sukulen,pensel muda C18
+L meja_budak aprikot R - pensel,sukulen muda C18
 K pouf_dua gading L lumut,oat - - C24
-L sudut_kelas birudebu L kuning,krim sukulen,pensel oak G18
+L sudut_kelas zaitunpudar L kuning,krim sukulen,pensel oak G18
 K kabinet rostua R - daisi,tisu oak C24
 K meja_dua zaitun L oat tisu,cawan walnut C24
 L laci oker R - epal,euka hijau H18
