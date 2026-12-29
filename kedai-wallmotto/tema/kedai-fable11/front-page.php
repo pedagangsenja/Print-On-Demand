@@ -50,7 +50,7 @@ $f11_see = '<a class="f11-tile f11-tile--band f11-tile--see" href="' . esc_url( 
 	<section class="f11-con f11-hero">
 		<div class="f11-hero__img"><?php echo $f11_hero ? wp_get_attachment_image( $f11_hero, 'full', false, array( 'loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async', 'sizes' => '(min-width: 1024px) 700px, (min-width: 768px) 60vw, 100vw' ) ) : ''; ?></div>
 		<div class="f11-hero__tx">
-			<h1>Motivational wall art for the room you work in</h1>
+			<h1>Motivational wall art for every room</h1>
 			<p>Pick a design, then choose how you want it: an instant download to print today, or a matte print in five sizes.</p>
 			<div class="f11-hero__cta">
 				<a class="f11-btn f11-btn--dark" href="<?php echo esc_url( add_query_arg( 'show', 'picks', $f11_shop ) ); ?>">Shop our picks</a>

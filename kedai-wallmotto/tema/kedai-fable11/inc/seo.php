@@ -25,7 +25,7 @@ function f11_seo_data() {
 		$d['price'] = $p->is_type( 'variable' ) ? (string) $p->get_variation_price( 'min' ) : (string) $p->get_price();
 	} elseif ( is_front_page() ) {
 		$d['title'] = $brand . ': motivational typography posters';
-		$d['desc']  = 'Motivational typography posters for the room you work in. Buy an instant digital download or a matte print in five sizes, made to order and shipped to the US and most other countries.';
+		$d['desc']  = 'Motivational typography posters for every room. Buy an instant digital download or a matte print in five sizes, made to order and shipped to the US and most other countries.';
 		$d['url']   = home_url( '/' );
 	} elseif ( is_search() ) {
 		return null;
