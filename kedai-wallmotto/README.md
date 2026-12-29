@@ -201,6 +201,10 @@ Pemilik "2. ya" 28 Dis 7:32 PM MYT (thread Elak ban Google dan Pinterest; dashbo
 - **Gaya (pemilik 8:27 PM dan 8:31 PM):** bercakap terus dengan pembeli ("you") macam kawan, saat kecil yang dikenali, tanpa "I". Teks pertama bergaya katalog sudah diganti.
 - **Tempat:** meta `_f11_tentang`, dipapar oleh `f11_product_more()` di bawah "In your space". Meta dipilih supaya carian kedai tidak memadankan perkataan dalam teks ini.
 
+## v0.11.79: tajuk hero general (LIVE 30 Dis 2026 MYT)
+
+Pemilik mahu "ayat general": tajuk = "Motivational wall art for every room" (dahulu "... for the room you work in"); huraian Google halaman depan (inc/seo.php) ikut sama.
+
 ## v0.11.78: hero telefon lebih lapang (LIVE 30 Dis 2026 1:16 AM MYT)
 
 Pemilik: "mcm pelik. dan juga check links tu" (hero telefon). Bawah 600 px: gambar 3:2, jarak tajuk ke butang 20 px (dahulu 10). Pautan hero di tengah bawah butang sehingga 1023 px. "How digital downloads work" kini ke `/faq/#digital` (dahulu `/shop/?show=digital`, senarai produk). Pada 390x664 butang mesti tamat sebelum y 609 (jalur cookie); kini 596.
