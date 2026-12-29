@@ -201,6 +201,10 @@ Pemilik "2. ya" 28 Dis 7:32 PM MYT (thread Elak ban Google dan Pinterest; dashbo
 - **Gaya (pemilik 8:27 PM dan 8:31 PM):** bercakap terus dengan pembeli ("you") macam kawan, saat kecil yang dikenali, tanpa "I". Teks pertama bergaya katalog sudah diganti.
 - **Tempat:** meta `_f11_tentang`, dipapar oleh `f11_product_more()` di bawah "In your space". Meta dipilih supaya carian kedai tidak memadankan perkataan dalam teks ini.
 
+## v0.11.80: pautan "How digital downloads work" dibuang dari hero (LIVE 30 Dis 2026 MYT)
+
+Pemilik: "buang je lah how digital download works tu". Hero kini satu butang sahaja. Penerangan digital kekal di `/faq/#digital`.
+
 ## v0.11.79: tajuk hero general (LIVE 30 Dis 2026 MYT)
 
 Pemilik mahu "ayat general": tajuk = "Motivational wall art for every room" (dahulu "... for the room you work in"); huraian Google halaman depan (inc/seo.php) ikut sama.

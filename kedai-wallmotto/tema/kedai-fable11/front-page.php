@@ -54,7 +54,6 @@ $f11_see = '<a class="f11-tile f11-tile--band f11-tile--see" href="' . esc_url( 
 			<p>Pick a design, then choose how you want it: an instant download to print today, or a matte print in five sizes.</p>
 			<div class="f11-hero__cta">
 				<a class="f11-btn f11-btn--dark" href="<?php echo esc_url( add_query_arg( 'show', 'picks', $f11_shop ) ); ?>">Shop our picks</a>
-				<a class="f11-link" href="<?php echo esc_url( f11_page_link( 'faq' ) . '#digital' ); ?>">How digital downloads work</a>
 			</div>
 		</div>
 	</section>
