@@ -201,13 +201,13 @@ Pemilik "2. ya" 28 Dis 7:32 PM MYT (thread Elak ban Google dan Pinterest; dashbo
 - **Gaya (pemilik 8:27 PM dan 8:31 PM):** bercakap terus dengan pembeli ("you") macam kawan, saat kecil yang dikenali, tanpa "I". Teks pertama bergaya katalog sudah diganti.
 - **Tempat:** meta `_f11_tentang`, dipapar oleh `f11_product_more()` di bawah "In your space". Meta dipilih supaya carian kedai tidak memadankan perkataan dalam teks ini.
 
-## v0.11.77: borang Contact lebih ketat (29 Dis 2026, menunggu "ya" pemilik untuk live)
+## v0.11.77: borang Contact lebih ketat (LIVE 30 Dis 2026 1:08 AM MYT)
 
 Pemilik 29 Dis 10:08 PM MYT minta Contact diketatkan selepas emel "Hi is anyone available to response now?". Emel itu tiada subjek, jadi BUKAN dari borang (borang sentiasa beri subjek "[Wallmotto] Contact form: ..."); ia dihantar terus ke hello@.
 
 - Alamat emel dibuang dari halaman Contact, kaki laman dan jalur percaya; kekal di Privacy, Terms, Returns, About, emel pesanan. Atribut borang guna base64 (`data-f11-m`), dan REST halaman tidak lagi memberi alamat kepada pelawat (`f11_sc_email()`).
 - Borang: mesej salam sahaja diminta tulis soalan (`f11_contact_vague()`); tawaran servis tetap sampai dengan tanda "[Possible sales pitch]" (`f11_contact_pitch()`); had 3 mesej sejam (dahulu 5).
-- Selepas pasang: buang blok Email dalam halaman 183 melalui REST (kandungan dalam DB).
+- Blok Email halaman 183 dibuang melalui REST (sandaran: kedai-web/contact-29dis/). Baki: alamat masih ada dalam REST halaman track-order (`f11_track_form()`), tutup dalam versi seterusnya.
 
 ## v0.11.74: bilik dijana komputer dinyatakan di laman (28 Dis 2026)
 
