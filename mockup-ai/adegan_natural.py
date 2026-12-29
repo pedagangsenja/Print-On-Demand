@@ -38,7 +38,23 @@ def _baru(i, x):
     return x
 
 
-S = {i.replace("H", "N"): _baru(i, x) for i, x in A.S.items()}
+def _jarak(i, x):
+    """perabot / daun dijauhkan dari bingkai (pusingan pertama: katil, kerusi dan ranting menutup penjuru bingkai)"""
+    x, p = dict(x), x["p"]
+    if i in ("H01", "H09"):
+        geser = 12 if i == "H01" else 14
+        x["benda"] = [(o[0], (o[1][0] + geser, o[1][1] + geser, *o[1][2:]), *o[2:]) if o[0] == "k" else o for o in x["benda"]]
+        p = p.replace("partly outside the picture.", "partly outside the picture, with a wide empty gap of floor and wall between the armchair and the frame.")
+        p = p.replace("falls in soft folds to the floor.", "falls in soft folds to the floor. There is a wide empty gap of wall and floor between the bed and the frame.")
+    if i == "H10":
+        x["benda"] = []
+        p = p.replace("Fresh leafy green branches with tiny yellow flowers rise from the lower left corner of the picture, well below the frame.", "Nothing else is on the wall.")
+        assert "Nothing else is on the wall" in p
+    x["p"] = p
+    return x
+
+
+S = {i.replace("H", "N"): _baru(i, _jarak(i, x)) for i, x in A.S.items()}
 A.S.update(S)
 
 
