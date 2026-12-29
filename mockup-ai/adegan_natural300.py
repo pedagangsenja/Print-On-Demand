@@ -239,6 +239,10 @@ def titik(kam, o):
     return kam(np.array(c, float))
 
 
+# bilik yang gagal QC pusingan 402 kerana barang menutup penjuru: jarak tambahan (px) dari bingkai untuk pusingan semula
+LEBIH = {9: 60, 27: 50, 33: 50, 34: 90, 35: 50, 36: 50, 37: 50, 60: 80, 77: 60, 98: 90, 117: 35, 184: 90, 295: 40}
+
+
 def _satu(i, g, fn, r):
     s = r.choice((-1, 1))
     d = fn(r, g, s)
@@ -278,13 +282,13 @@ def _satu(i, g, fn, r):
         q = kam(kam.kertas)
         p = [titik(kam, o) for o in depan if o[0] != "k" or o[1][3] > 3]
         if cara == "gantung":  # benda di bawah tepi bawah bingkai: jarak 60 px
-            if min(v[:, 1].min() for v in p) > q[:, 1].max() + d.get("jarak", 60):
+            if min(v[:, 1].min() for v in p) > q[:, 1].max() + d.get("jarak", 60) + LEBIH.get(i, 0):
                 break
             bawah += 2
         elif cara == "depansofa":
             break
         else:  # benda di sisi: jarak 28 px dari bingkai
-            kiri, kanan = q[:, 0].min() - 28, q[:, 0].max() + 28
+            kiri, kanan = q[:, 0].min() - 28 - LEBIH.get(i, 0), q[:, 0].max() + 28 + LEBIH.get(i, 0)
             if all(v[:, 0].max() < kiri or v[:, 0].min() > kanan for v in p):
                 break
             dx += 2
