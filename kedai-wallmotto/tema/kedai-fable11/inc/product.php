@@ -77,14 +77,28 @@ function f11_flat_id( $p ) {
 	return 0;
 }
 
+/** ID mockup bilik (fail "-poster-framed...") dalam galeri produk, ikut susunan; gambar utama tidak termasuk. */
+function f11_room_ids( $p ) {
+	$out = array();
+	foreach ( $p->get_gallery_image_ids() as $id ) {
+		if ( false !== strpos( (string) get_post_meta( $id, '_wp_attached_file', true ), '-poster-framed' ) ) {
+			$out[] = (int) $id;
+		}
+	}
+	return $out;
+}
+
 /**
- * Gambar kad grid: design rata di atas latar seragam (semua kad sama gaya, tiada bingkai yang tidak dijual),
- * dan gambar utama (mockup Imej utama) muncul bila tetikus di atas kad (desktop sahaja; telefon tidak memuatnya).
+ * Gambar kad grid (v0.11.76, pemilik 29 Dis 2026: "mockup betul yang cantik lawa dan gambar poster size besar"):
+ * gambar utama produk = mockup dekat, poster besar memenuhi kad. Bila tetikus di atas kad (desktop sahaja; telefon tidak
+ * memuatnya) muncul mockup terakhir = bilik pandangan jauh. Design rata kekal dalam galeri produk dan schema.
+ * Fail petak dipakai (bukan potongan f11_card 580 px) supaya tajam pada tablet dan desktop 2x; CSS memotongnya ke 4:5, jadi
+ * $sizes = lebar kad x 1.25. "auto," yang ditambah WordPress dibuang kerana ia mengira lebar kad, bukan lebar petak.
  */
 function f11_card_media( $p, $sizes ) {
-	$flat = f11_flat_id( $p );
-	if ( ! $flat ) {
-		return $p->get_image( 'f11_card', array( 'class' => 'f11-card__img', 'loading' => 'lazy', 'sizes' => $sizes ) );
+	$main = (int) $p->get_image_id();
+	if ( ! $main ) {
+		return $p->get_image( 'f11_card', array( 'class' => 'f11-card__img', 'loading' => 'lazy' ) );
 	}
 	// Audit Web 4 no. 13: kad baris pertama senarai dimuat terus (gambar terbesar skrin pertama); templat senarai menetapkan bilangannya.
 	$eager = ! empty( $GLOBALS['f11_eager_cards'] ) ? (int) $GLOBALS['f11_eager_cards']-- : 0;
@@ -92,11 +106,12 @@ function f11_card_media( $p, $sizes ) {
 	if ( $first ) {
 		$GLOBALS['f11_eager_done'] = true;
 	}
-	$out = wp_get_attachment_image( $flat, 'medium_large', false, array( 'class' => 'f11-card__img f11-card__img--flat', 'loading' => $eager > 0 ? 'eager' : 'lazy', 'fetchpriority' => $first ? 'high' : 'auto', 'sizes' => $sizes, 'alt' => $p->get_name() . ' poster design' ) );
-	if ( $p->get_image_id() ) {
-		$out .= wp_get_attachment_image( $p->get_image_id(), 'f11_card', false, array( 'class' => 'f11-card__img f11-card__img--room', 'loading' => 'lazy', 'sizes' => $sizes, 'alt' => '', 'aria-hidden' => 'true' ) );
+	$out   = wp_get_attachment_image( $main, 'medium_large', false, array( 'class' => 'f11-card__img', 'loading' => $eager > 0 ? 'eager' : 'lazy', 'fetchpriority' => $first ? 'high' : 'auto', 'sizes' => $sizes ) );
+	$rooms = f11_room_ids( $p );
+	if ( $rooms ) {
+		$out .= wp_get_attachment_image( end( $rooms ), 'medium_large', false, array( 'class' => 'f11-card__img f11-card__img--room', 'loading' => 'lazy', 'sizes' => $sizes, 'alt' => '', 'aria-hidden' => 'true' ) );
 	}
-	return $out;
+	return str_replace( 'sizes="auto, ', 'sizes="', $out );
 }
 
 /**
@@ -204,7 +219,7 @@ function f11_photo_note() {
 
 /** Kad produk untuk grid. $add = true: papar butang tambah cetakan 11x14 tanpa bingkai. */
 function f11_card( $p, $add = false ) {
-	$img  = f11_card_media( $p, '(min-width: 1024px) 290px, 46vw' );
+	$img  = f11_card_media( $p, '(min-width: 1024px) 363px, 58vw' );
 	$url  = get_permalink( $p->get_id() );
 	$name = esc_html( $p->get_name() );
 	$d    = $p->is_type( 'variable' ) ? f11_product_data( $p ) : null;
@@ -213,7 +228,7 @@ function f11_card( $p, $add = false ) {
 	if ( $dgl ) {
 		$url .= '#digital';
 	}
-	$out  = '<div class="f11-card"><a class="f11-card__a" href="' . esc_url( $url ) . '"><span class="f11-card__frame f11-card__frame--flat">' . $img . '</span><span class="f11-card__t">' . $name . '</span>';
+	$out  = '<div class="f11-card"><a class="f11-card__a" href="' . esc_url( $url ) . '"><span class="f11-card__frame">' . $img . '</span><span class="f11-card__t">' . $name . '</span>';
 	if ( $add && $d && isset( $d['unframed']['11x14'] ) ) {
 		$v    = $d['unframed']['11x14'];
 		$out .= '<span class="f11-card__s f11-card__s--pr">Printed poster 11×14, ' . esc_html( f11_money( $v['price'] ) ) . '</span>';

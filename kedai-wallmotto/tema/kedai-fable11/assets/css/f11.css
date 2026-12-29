@@ -152,10 +152,8 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 12px}
 .f11-card{display:flex;flex-direction:column;min-width:0}
 .f11-card__frame{position:relative;display:block;overflow:hidden}
-.f11-card__frame--flat{aspect-ratio:4/5;background:var(--f11-band)}
-/* aspect-ratio mesti nombor, bukan auto: Chrome beri gambar lazy sizes="auto" tinggi 1500 px jika tiada nisbah (v0.11.41) */
-/* box-shadow, bukan filter:drop-shadow: enjin WebKit melukis petak hitam di penjuru halaman (23 Dis 2026) */
-.f11 .f11-card__img--flat{position:absolute;inset:0;width:70%;height:auto;margin:auto;aspect-ratio:2/3;background:none;box-shadow:0 3px 8px rgba(23,32,28,.2)}
+.f11-card__frame{aspect-ratio:4/5;background:var(--f11-band)}
+/* aspect-ratio gambar kad mesti nombor, bukan auto: Chrome beri gambar lazy sizes="auto" tinggi 1500 px jika tiada nisbah (v0.11.41) */
 .f11-card__frame .f11-card__img--room{position:absolute;inset:0;height:100%;opacity:0}
 @media (hover:none){.f11-card__frame .f11-card__img--room{display:none}}
 @media (hover:hover){.f11-card__a:hover .f11-card__frame .f11-card__img--room,.f11-card__a:focus-visible .f11-card__frame .f11-card__img--room{opacity:1}}
@@ -574,7 +572,6 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-card__a{display:block}
 .f11-card__a .f11-card__img{transition:transform 250ms ease-out,opacity 250ms}
 .f11-card__frame{display:block;overflow:hidden}
-@media (hover:hover){.f11-card__a:hover .f11-card__img--flat{transform:scale(1.03)}}
 .f11-card .f11-btn:hover{transform:translateY(-1px)}
 .f11-btn--buy:hover,.f11-btn--dark:hover{transform:translateY(-1px)}
 .f11-btn:active,.f11-btn--buy:active{transform:scale(.97)}

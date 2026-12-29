@@ -183,6 +183,15 @@ Pemilik minta "Bulk Order" dan "Need a custom order? Contact Us" 28 Dis 2:09 PM 
 - **Pulangan custom (A68, pemilik "ya" 28 Dis 2:38 PM; v0.11.72):** diganti atau dibayar balik hanya jika rosak, salah cetak atau silap kita. Ditulis di Returns (`#custom`), FAQ, Terms, petunjuk borang dan llms.txt.
 - **Harga dibalas melalui emel.** Tiada diskaun, kuantiti minimum atau janji jenis custom ditulis di laman kerana pemilik belum menetapkannya. Alat pelanggan taip ayat sendiri kekal TIDAK dibina (keputusan 28 Dis pagi).
 
+## v0.11.76: kad = mockup cantik, poster besar (29 Dis 2026)
+
+Pemilik 29 Dis 7:08 PM MYT: "mockup depan ni utk semua dalam web saya patut mockup betul yang cantik lawa dan gambar poster size besar".
+
+- **Kad di semua halaman** (laman utama, shop, kategori, carian, 404, cadangan, troli) kini papar gambar utama produk (mockup dekat, poster memenuhi kad), bukan design rata di atas latar kelabu. Tetikus di atas kad (desktop) = mockup terakhir (bilik jauh). Kod: `f11_card_media()` dalam `inc/product.php`.
+- **Maksudnya untuk produk baharu:** gambar pertama galeri mesti mockup dekat yang paling cantik; CSS memotongnya ke 4:5 (10% setiap sisi hilang).
+- Design rata kekal dalam galeri (zum) dan schema Google.
+- Ujian: `uji/kad.js <base> <prefix>` (nisbah, dimuat, ketajaman, limpahan pada 7 lebar).
+
 ## v0.11.75: satu ayat satu halaman + teks khusus setiap produk (28 Dis 2026)
 
 Pemilik "2. ya" 28 Dis 7:32 PM MYT (thread Elak ban Google dan Pinterest; dashboard A71).
