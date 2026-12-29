@@ -240,7 +240,12 @@ def titik(kam, o):
 
 
 # bilik yang gagal QC pusingan 402 kerana barang menutup penjuru: jarak tambahan (px) dari bingkai untuk pusingan semula
-LEBIH = {9: 60, 27: 50, 33: 50, 34: 90, 35: 50, 36: 50, 37: 50, 60: 80, 77: 60, 98: 90, 117: 35, 184: 90, 295: 40}
+LEBIH = {9: 60, 26: 80, 30: 60, 187: 50, 27: 50, 33: 50, 34: 90, 35: 50, 36: 50, 37: 90, 60: 80, 77: 60, 98: 90, 117: 55, 184: 90, 295: 40}
+
+
+# pusingan semula 2: "saiz" = lakaran 18x24 kerana model memanjangkan bingkai ~9-12% (hasil hampir 24x36; label ikut ukuran sebenar dalam QC), "yaw" = sudut lebih lurus untuk bingkai yang keluar serong
+UBAH = {17: {"saiz": "18x24"}, 30: {"saiz": "18x24"}, 37: {"saiz": "18x24"}, 51: {"saiz": "18x24"}, 193: {"saiz": "18x24"}, 208: {"saiz": "18x24"}, 225: {"saiz": "18x24"}, 254: {"saiz": "18x24"},
+        47: {"yaw": -9}, 117: {"luas": -.04}, 60: {"yaw": 0}, 127: {"yaw": 0}, 211: {"yaw": 0}}
 
 
 def _satu(i, g, fn, r):
@@ -257,9 +262,10 @@ def _satu(i, g, fn, r):
         yaw = 0
     else:
         yaw = r.choice((0, 0, 0, -13, 13))
+    saiz, yaw = UBAH.get(i, {}).get("saiz", saiz), UBAH.get(i, {}).get("yaw", yaw)
     ke = (1 if yaw > 0 else -1) if yaw else r.choice((-1, 1))
     sinar, _, ayats = r.choices(SINAR, [v[1] for v in SINAR])[0]
-    luas = r.uniform(*LUAS[saiz]) + d.get("luas", 0)
+    luas = r.uniform(*LUAS[saiz]) + d.get("luas", 0) + UBAH.get(i, {}).get("luas", 0)
     w, h = jauh.CM[saiz]
     panel = A.papan(13) if g == "K" else A.papan(6) if g == "H" else tuple((x, x + 74, 16, 190) for x in (-200, -118, -36, 46, 128)) if "moulding" in ayatd else ()
     blk, dpn = d.get("belakang", []), d.get("depan", [])
