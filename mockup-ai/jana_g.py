@@ -22,12 +22,13 @@ import adegan_dekat
 import adegan_emas
 import adegan_emas100
 import adegan_kabus
+import adegan_natural
 import adegan_popular
 from rebut import SHA, api
 
 MODEL = "black-forest-labs/FLUX.2-klein-4B"
 LEBAR, TINGGI = 960, 1440
-SIRI = lambda no: {"D": adegan_dekat, "E": adegan_emas, "F": adegan_emas100, "H": adegan_popular}.get(no[0], adegan_kabus)  # D = 300 dekat (ditolak Azim 28 Dis), E = 10 contoh jauh, F = 100 bilik jauh, K = 6 bilik ujian, H = 12 gaya popular
+SIRI = lambda no: {"D": adegan_dekat, "E": adegan_emas, "F": adegan_emas100, "H": adegan_popular, "N": adegan_natural}.get(no[0], adegan_kabus)  # D = 300 dekat (ditolak Azim 28 Dis), E = 10 contoh jauh, F = 100 bilik jauh, K = 6 bilik ujian, H = 12 gaya popular
 
 
 def hantar(nama, im):
