@@ -464,7 +464,7 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11 .f11-hero__tx p{margin-top:12px;font-size:16px;line-height:1.5;color:var(--f11-sub)}
 .f11-hero__cta{display:flex;flex-direction:column;gap:16px;margin-top:18px}
 .f11-hero__cta .f11-btn{width:100%}
-.f11-hero__cta .f11-link{align-self:flex-start}
+.f11-hero__cta .f11-link{align-self:center}
 .f11-ways{display:grid;gap:10px;margin-top:28px}
 .f11-way,.f11-way:hover{display:flex;align-items:center;gap:14px;background:var(--f11-band);color:var(--f11-ink)}
 .f11-way img{flex:0 0 80px;width:80px;height:100px;object-fit:cover}
@@ -643,7 +643,7 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-pdp[data-f11-fmt=digital] .f11-card__s--dg{display:block}
 .f11-pdp[data-f11-fmt=digital] .f11-card__add--dg{display:inline-flex}
 /* v0.11.13: telefon, butang laman utama masuk skrin pertama (ayat pengenalan diulang oleh dua kotak format di bawahnya) */
-@media (max-width:599.98px){.f11-search{margin-bottom:4px}.f11 .f11-hero__tx p{display:none}.f11-hero__tx{padding-top:10px}.f11-hero__cta{margin-top:10px}}
+@media (max-width:599.98px){.f11-search{margin-bottom:4px}.f11 .f11-hero__tx p{display:none}.f11-hero__img img{aspect-ratio:3/2;object-position:50% 0}.f11-hero__tx{padding-top:18px}.f11-hero__cta{margin-top:20px;gap:12px}.f11-hero__cta .f11-link{padding:10px 12px}}
 /* v0.11.59: telefon kecil, tajuk hero kekal dua baris supaya butang tidak dilindungi jalur cookie pada lawatan pertama */
 @media (max-width:369.98px){.f11 .f11-hero__tx h1{font-size:28px}}
 @media (max-width:339.98px){.f11 .f11-hero__tx h1{font-size:26px}}
