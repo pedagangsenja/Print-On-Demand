@@ -121,7 +121,7 @@ add_action(
 	static function () {
 		$t = f11_ship_table();
 		add_shortcode( 'f11_brand', static function () { return esc_html( get_bloginfo( 'name' ) ); } );
-		add_shortcode( 'f11_email', static function () { return '<a class="f11-link" href="mailto:' . esc_attr( f11_brand_email() ) . '">' . esc_html( f11_brand_email() ) . '</a>'; } );
+		add_shortcode( 'f11_email', 'f11_sc_email' );
 		$ti = f11_ship_table( 'intl' );
 		add_shortcode( 'f11_ship_first_i', static function () use ( $ti ) { return esc_html( f11_money( min( $ti['unframed'] ) ) ); } );
 		add_shortcode( 'f11_ship_large_i', static function () use ( $ti ) { return esc_html( f11_money( max( $ti['unframed'] ) ) ); } );
@@ -272,6 +272,17 @@ add_action(
 
 /* ---------- Borang Contact ---------- */
 
+/**
+ * Pautan emel kedai (v0.11.77). Cloudflare menyorok alamat dalam HTML, tetapi tidak dalam jawapan REST (/wp-json/wp/v2/pages),
+ * jadi bot boleh membacanya di situ. Dalam REST, pelawat mendapat pautan borang Contact sahaja.
+ */
+function f11_sc_email() {
+	if ( defined( 'REST_REQUEST' ) && REST_REQUEST && ! current_user_can( 'edit_pages' ) ) {
+		return '<a class="f11-link" href="' . esc_url( f11_page_link( 'contact' ) ) . '">our contact form</a>';
+	}
+	return '<a class="f11-link" href="mailto:' . esc_attr( f11_brand_email() ) . '">' . esc_html( f11_brand_email() ) . '</a>';
+}
+
 function f11_contact_topics() {
 	return array(
 		'before'  => 'A question before I buy',
@@ -323,6 +334,27 @@ function f11_contact_links( $text ) {
 	return (int) preg_match_all( '~(?:https?://|www\.)\S+~i', (string) $text );
 }
 
+/**
+ * Mesej umpan tanpa soalan (v0.11.77), cth. "Hi is anyone available to response now?": pendek dan hanya salam atau "ada orang?".
+ * Penghantar diminta menulis soalannya; tiada mesej dibuang senyap. Mesej dengan nombor pesanan tidak disekat.
+ */
+function f11_contact_vague( $msg, $ord ) {
+	if ( '' !== $ord || mb_strlen( $msg ) > 90 ) {
+		return false;
+	}
+	$t = ' ' . trim( preg_replace( '/[^a-z0-9]+/', ' ', strtolower( str_replace( array( "'", '’' ), '', $msg ) ) ) ) . ' ';
+	if ( '  ' === $t ) {
+		return false; // Bahasa bukan Latin: jangan teka.
+	}
+	$t = preg_replace( '/ (?:is|are|am|any|anyone|anybody|someone|somebody|there|here|you|available|online|active|open|to|for|a|the|response|respond|reply|chat|talk|speak|assist|help|me|now|today|right|please|pls|can|could|may|i|we|with|hi|hii|hello|helo|hey|dear|sir|madam|maam|team|good|morning|afternoon|evening|day|how|doing|test|testing|this|store|shop|website|owner)(?= )/', '', $t );
+	return '' === trim( $t );
+}
+
+/** Ciri tawaran servis kepada kedai (SEO, trafik, iklan). Mesej TETAP dihantar, cuma ditanda dalam subjek. */
+function f11_contact_pitch( $msg ) {
+	return (bool) preg_match( '/\b(?:seo|backlinks?|guest posts?|(?:first|1st) page of google|google rankings?|rank(?:ing)? (?:higher|your)|(?:increase|boost|grow|drive) (?:your |more )?(?:website |store |shop |online )?(?:sales|traffic|revenue)|website (?:traffic|redesign|audit)|web design services|lead generation|(?:shopify|woocommerce|wordpress) (?:expert|developer)|digital marketing|marketing agency|your store (?:has|have) (?:potential|issues))\b/i', $msg );
+}
+
 function f11_contact_form() {
 	$sent = isset( $_GET['sent'] ); // phpcs:ignore WordPress.Security.NonceVerification
 	$err  = isset( $_GET['err'] ); // phpcs:ignore WordPress.Security.NonceVerification
@@ -331,7 +363,7 @@ function f11_contact_form() {
 	$out .= '<form class="f11-form" id="f11-contact" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" data-f11-contact="' . esc_url( rest_url( 'f11/v1/contact' ) ) . '"' . ( $sent ? ' hidden' : '' ) . ' novalidate>';
 	$out .= '<input type="hidden" name="action" value="f11_contact">';
 	$fail = $err && 'send' === sanitize_key( wp_unslash( $_GET['err'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
-	$out .= '<p class="f11-form__err" role="alert" data-f11-err data-f11-mail="' . esc_attr( f11_brand_email() ) . '"' . ( $err ? '' : ' hidden' ) . '>' . ( $fail ? 'Your message could not be sent. Please email us at ' . esc_html( f11_brand_email() ) . '.' : 'Please check the highlighted fields and send again.' ) . '</p>';
+	$out .= '<p class="f11-form__err" role="alert" data-f11-err data-f11-m="' . esc_attr( base64_encode( f11_brand_email() ) ) . '"' . ( $err ? '' : ' hidden' ) . '>' . ( $fail ? 'Your message could not be sent. Please email us at ' . esc_html( f11_brand_email() ) . '.' : 'Please check the highlighted fields and send again.' ) . '</p>';
 	$out .= '<div class="f11-form__row"><label for="f11-c-name">Your name</label><input type="text" id="f11-c-name" name="f11_name" autocomplete="name" maxlength="80" required></div>';
 	$out .= '<div class="f11-form__row"><label for="f11-c-email">Email address</label><input type="email" id="f11-c-email" name="f11_email" autocomplete="email" maxlength="120" inputmode="email" required><span class="f11-form__hint">We reply to this address.</span></div>';
 	$out .= '<div class="f11-form__row"><label for="f11-c-topic">What is it about?</label><select id="f11-c-topic" name="f11_topic" required>';
@@ -368,6 +400,9 @@ function f11_contact_mail( $name, $email, $topic, $ord, $msg ) {
 		. "Message:\n$msg\n\n-- \nSent by the $brand website contact form.\n";
 	$rname = trim( preg_replace( '/[",;:<>\\\\]+/', ' ', $name ) );
 	$subj  = '[' . $brand . '] Contact form: ' . $topic . ( $ord ? ' (order ' . $ord . ')' : '' );
+	if ( f11_contact_pitch( $msg ) ) {
+		$subj = '[Possible sales pitch] ' . $subj;
+	}
 	return (bool) wp_mail( f11_contact_to(), $subj, $body, array( 'Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . $rname . ' <' . $email . '>' ) );
 }
 
@@ -398,6 +433,9 @@ function f11_contact_handle( $in ) {
 	if ( $bad ) {
 		return $bad;
 	}
+	if ( f11_contact_vague( $msg, $ord ) ) {
+		return array( 'f11_message', 'vague' );
+	}
 	// Mesej berisi banyak pautan = ciri utama spam bot: pura-pura berjaya, tiada emel (elak MailChannels sekat hello@).
 	if ( f11_contact_links( $msg . ' ' . $name ) > 2 ) {
 		return true;
@@ -409,11 +447,11 @@ function f11_contact_handle( $in ) {
 			return array( 'captcha' );
 		}
 	}
-	// Had: 5 mesej sejam bagi setiap alamat IP (IP tidak disimpan, hanya cincangnya).
+	// Had: 3 mesej sejam bagi setiap alamat IP (IP tidak disimpan, hanya cincangnya).
 	$ip  = f11_client_ip();
 	$key = 'f11_ct_' . substr( md5( wp_salt() . $ip ), 0, 20 );
 	$n   = (int) get_transient( $key );
-	if ( $n >= 5 ) {
+	if ( $n >= 3 ) {
 		return array( 'rate' );
 	}
 	set_transient( $key, $n + 1, HOUR_IN_SECONDS );

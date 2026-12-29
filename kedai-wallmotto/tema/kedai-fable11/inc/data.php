@@ -213,7 +213,7 @@ function f11_trust_rows( $digital = false ) {
 		array( 'truck', 'Printed to order', 'US orders are printed in the USA. Shipped rolled in a protective tube.' ),
 		array( 'shield', '30-day promise on every print', 'Damaged, or not happy with it? We reprint it or refund it.' ),
 		array( 'lock', 'Secure checkout', f11_pay_line() ),
-		array( 'mail', 'Need help?', 'Email ' . f11_brand_email() . ' or use the contact form.' ),
+		array( 'mail', 'Need help?', 'Write to us with the contact form. We aim to reply within 24 hours.' ),
 	);
 }
 

@@ -38,7 +38,8 @@
 		});
 		return first;
 	}
-	var mail = err.getAttribute('data-f11-mail') || '';
+	var mail = '';
+	try { mail = window.atob(err.getAttribute('data-f11-m') || ''); } catch (x) { /* tiada alamat */ }
 	// Pautan emel berisi mesej yang sudah ditaip, supaya pembeli masih boleh menghubungi kedai walaupun borang gagal.
 	function mailLink() {
 		var v = function (n) { return (form.elements[n].value || '').trim(); };
@@ -98,6 +99,7 @@
 				resetCheck();
 				var fields = (r.body && r.body.fields) || [];
 				if (fields.indexOf('captcha') !== -1) { fail('Please wait for the security check above the button to finish, then send again.'); return; }
+				if (fields.indexOf('vague') !== -1) { fail('Please write your question in the message, for example the poster name or the size you want. We can then answer it in one reply.', ['f11_message']); return; }
 				if (r.status === 429) { fail('You have sent several messages in a short time. Try again in an hour, or email us at ', [], true); return; }
 				if (r.status >= 500) { fail('Your message could not be sent. Please email us at ', [], true); return; }
 				fail('Please check the highlighted fields and send again.', fields);
