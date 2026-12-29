@@ -244,7 +244,7 @@ LEBIH = {9: 60, 26: 80, 30: 60, 187: 50, 27: 50, 33: 50, 34: 90, 35: 50, 36: 50,
 
 
 # pusingan semula 2: "saiz" = lakaran 18x24 kerana model memanjangkan bingkai ~9-12% (hasil hampir 24x36; label ikut ukuran sebenar dalam QC), "yaw" = sudut lebih lurus untuk bingkai yang keluar serong
-UBAH = {17: {"saiz": "18x24"}, 30: {"saiz": "18x24"}, 37: {"saiz": "18x24"}, 51: {"saiz": "18x24"}, 193: {"saiz": "18x24"}, 208: {"saiz": "18x24"}, 225: {"saiz": "18x24"}, 254: {"saiz": "18x24"},
+UBAH = {17: {"saiz": "18x24"}, 30: {"saiz": "18x24"}, 37: {"yaw": 0}, 51: {"saiz": "18x24"}, 193: {"saiz": "18x24"}, 208: {"saiz": "18x24"}, 225: {"saiz": "18x24"}, 254: {"saiz": "18x24"},
         47: {"yaw": -9}, 117: {"luas": -.04}, 60: {"yaw": 0}, 127: {"yaw": 0}, 211: {"yaw": 0}}
 
 
