@@ -1,7 +1,7 @@
 """R001-R300 = 300 bilik natural dalam 4 gaya pilihan Azim (29 Dis 2026): papan kayu, retro 70-an, sofa pink, papan hijau pudar (75 setiap gaya).
 
 Cara natural = adegan_natural.py: bingkai rata dalam lakaran, arahan "unretouched real photograph", cahaya siang biasa.
-benih < 500 = tiada kunci; benih >= 500 = kunci satu langkah.
+benih < 500 = tiada kunci (pilihan: percubaan 29 Dis, bingkai kekal kayu sebenar dan jarak perabot betul); benih >= 500 = kunci satu langkah (bingkai kedua / bingkai di depan sofa, ~40% gagal).
 Setiap bilik = susun atur x dinding x fabrik x barang x bingkai x saiz x sudut x cahaya, tanpa gabungan berulang.
 Jarak dikira: barang dianjak / bingkai dinaikkan sehingga tiada benda bertindih dengan bingkai dalam lakaran.
 Elak (QC lama): buku (tulisan palsu), ranting, balang berlabel, laptop, piano, kerusi berkaki banyak, corak bayang tingkap yang sama.
@@ -103,13 +103,13 @@ def g_bangku(r, g, s):
     fw, fn = _kain(r, g)
     kecil, n = r.choice((_bunga, _cawan, _mangkuk, _bunga))(r, g, -s * 24, 24, 44)
     lip = k(*((8, 34) if s > 0 else (-34, -8)), 28, 47, 5, 48, fw, 6)
-    return dict(cara="gantung", atas=47, depan=bangku_kayu(-70, 70, 44, 6, 44, kw) + lip + kecil,
+    return dict(cara="gantung", luas=-.025, py=.36, jarak=85, atas=47, depan=bangku_kayu(-70, 70, 44, 6, 44, kw) + lip + kecil,
                 isi=f"{{F}} hangs flat on a {{D}} above a simple {kn} bench. A {fn} throw is draped loosely over the {{R}} side of the bench and {n} stands on the {{L}} side." + JAUHB.format(o="bench"))
 
 
 def g_katil(r, g, s):
     (sw, sn), (a, an), (c, cn) = _kain(r, g, ("karat", "coklat", "zaitun", "oker")), _kain(r, g), _kain(r, g)
-    return dict(cara="gantung", atas=50, depan=katil_sisi(-125, 125, sw, None, ((-44, -12, 14, a), (-14, 16, 12, c)) if s < 0 else ((-16, 14, 12, c), (12, 44, 14, a)), 34),
+    return dict(cara="gantung", luas=-.03, py=.355, jarak=105, atas=50, depan=katil_sisi(-125, 125, sw, None, ((-44, -12, 14, a), (-14, 16, 12, c)) if s < 0 else ((-16, 14, 12, c), (12, 44, 14, a)), 34),
                 isi=f"{{F}} hangs flat on a {{D}} above the long side of a low daybed with softly rumpled {sn} bedding. One small low {an} cushion and one small low {cn} cushion lie on the daybed." + JAUHB.format(o="daybed"))
 
 
@@ -117,19 +117,19 @@ def g_almari(r, g, s):
     kw, kn = KY[r.choice(KAYU[g])]
     h = r.choice((58, 64, 70))
     o, n = dua(r, g, h)
-    return dict(cara="gantung", luas=-.035, jarak=42, atas=h + 10, depan=almari(-130, 130, h, kw, 42, 4, 1) + o, isi=f"{{F}} hangs flat on a {{D}} above a low {kn} sideboard with plain smooth fronts. {n}" + JAUHB.format(o="sideboard"))
+    return dict(cara="gantung", luas=-.045, py=.35, jarak=80, atas=h + 10, depan=almari(-130, 130, h, kw, 42, 4, 1) + o, isi=f"{{F}} hangs flat on a {{D}} above a low {kn} sideboard with plain smooth fronts. {n}" + JAUHB.format(o="sideboard"))
 
 
 def g_rak(r, g, s):
     kw, kn = KY[r.choice(("oak", "walnut", "pine"))]
     o, n = dua(r, g, 78, 19, (-20, 17))
-    return dict(cara="gantung", luas=-.02, jarak=42, atas=88, depan=k(-130, 130, 74, 78, 2, 34, kw) + o, saiz=("16x20", "18x24", "18x24"), isi=f"{{F}} hangs flat on a {{D}} above one thick {kn} shelf that runs straight and level across the whole picture. {n}" + JAUHB.format(o="shelf"))
+    return dict(cara="gantung", luas=-.03, py=.36, jarak=75, atas=88, depan=k(-130, 130, 74, 78, 2, 34, kw) + o, saiz=("16x20", "18x24", "18x24"), isi=f"{{F}} hangs flat on a {{D}} above one thick {kn} shelf that runs straight and level across the whole picture. {n}" + JAUHB.format(o="shelf"))
 
 
 def g_sofa(r, g, s):
     sw, sn = r.choice(SOFA[g])
     (a, an), bentuk = _kain(r, g), r.choice(("low soft rounded", "low deep", "low vintage channel tufted" if g in "TP" else "low slipcovered"))
-    return dict(cara="gantung", atas=70, depan=sofa(-140, 140, sw, 66, ((10, 42, 24, a),) if s > 0 else ((-42, -10, 24, a),)), isi=f"{{F}} hangs flat on a {{D}} above a {bentuk} {sn} sofa with one small {an} cushion on it." + JAUHB.format(o="sofa"))
+    return dict(cara="gantung", luas=-.045, py=.345, jarak=115, atas=70, depan=sofa(-140, 140, sw, 66, ((10, 42, 24, a),) if s > 0 else ((-42, -10, 24, a),)), isi=f"{{F}} hangs flat on a {{D}} above a {bentuk} {sn} sofa with one small {an} cushion on it." + JAUHB.format(o="sofa"))
 
 
 def g_sofameja(r, g, s):
@@ -137,7 +137,7 @@ def g_sofameja(r, g, s):
     kw, kn = KY[r.choice(("walnut", "oak"))]
     kecil, n = r.choice((_cendawan, _lampu, _bunga) if g in "TK" else (_bunga, _lampu, _cawan))(r, g, -s * 36, 24, 46)
     m = k(*sorted((-s * 19, -s * 54)), 42, 46, 6, 40, kw) + k(*sorted((-s * 34, -s * 39)), 0, 42, 20, 26, kw)
-    return dict(cara="gantung", atas=74, depan=sofa(*sorted((-s * 15, s * 170)), sw, 66, ()) + m + kecil, geserx=.09 * -s, isi=f"{{F}} hangs flat on a {{D}} above a low {sn} sofa. On the {{L}} stands a small round {kn} side table with {n} on it." + JAUHB.format(o="sofa"))
+    return dict(cara="gantung", luas=-.05, py=.34, jarak=95, atas=74, depan=sofa(*sorted((-s * 15, s * 170)), sw, 66, ()) + m + kecil, geserx=.09 * -s, isi=f"{{F}} hangs flat on a {{D}} above a low {sn} sofa. On the {{L}} stands a small round {kn} side table with {n} on it." + JAUHB.format(o="sofa"))
 
 
 def g_kosong(r, g, s):
@@ -268,7 +268,7 @@ def _satu(i, g, fn, r):
     for _ in range(40):
         tengah = bawah + h / 2
         mata = {"gantung": tengah - r.choice((8,)), "atas": tengah + 4}.get(cara, 86.)
-        py = {"gantung": .385, "atas": .43}.get(cara, .51)
+        py = {"gantung": d.get("py", .385), "atas": .43}.get(cara, .51)
         depan = dpn + geser(d.get("tepi", []), s * dx)
         if "tepi2" in d:
             depan = depan + geser(d["tepi2"][0], -dx) + geser(d["tepi2"][1], dx)
