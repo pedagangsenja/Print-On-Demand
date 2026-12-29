@@ -1,5 +1,5 @@
 name: mockup-jana
-# Jana mockup (adegan_popular.py H01-H12 dan siri lama). Satu pusingan bermula bila mockup-ai/pusingan.json berubah.
+# Jana mockup (adegan_natural300.py R001-R300 dan siri lama). Satu pusingan bermula bila mockup-ai/pusingan.json berubah.
 # tambah.json {"sha": "<commit pusingan>"} = tambah mesin kepada pusingan yang sedang berjalan ({} untuk pusingan baharu).
 on:
   push:
