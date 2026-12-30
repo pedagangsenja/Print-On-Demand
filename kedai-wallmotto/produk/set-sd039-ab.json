@@ -1,0 +1,430 @@
+{
+ "stay-sunny": {
+  "did": "SD039-0030",
+  "nama": "Stay Sunny",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "Tall worn black capitals with one word of pink handwriting, on warm white. For a kitchen, a breakfast corner or a gray week.",
+  "ayat": "Stay sunny.",
+  "alt": [
+   "in a light oak frame beside a bowl of lemons",
+   "in a black frame against pink floral wallpaper",
+   "in a walnut frame above a kitchen counter with a bowl of lemons"
+  ]
+ },
+ "keep-blooming": {
+  "did": "SD039-0039",
+  "nama": "Keep Blooming",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Self-care typography poster",
+  "huraian": "Black capitals and pink handwriting on warm white about growing in your own time. For a bedroom, a sunroom or a shelf of stubborn plants.",
+  "ayat": "Keep blooming.",
+  "alt": [
+   "in a black frame in front of a wall of pink peonies",
+   "in a light oak frame beside a vase of tulips",
+   "in a light oak frame above a bedside table with a lamp and white tulips"
+  ]
+ },
+ "big-dreams-only": {
+  "did": "SD039-0053",
+  "nama": "Big Dreams Only",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "Two heavy black words and one pink one on warm white, for plans that are still a little scary. For a home office, a studio or a first apartment.",
+  "ayat": "Big dreams only.",
+  "alt": [
+   "in a black frame on a peach wall beside a small mirror ball",
+   "in a light oak frame in front of a wall of white roses",
+   "in a black frame above a white desk with a black lamp and pink tulips"
+  ]
+ },
+ "more-love-please": {
+  "did": "SD039-0056",
+  "nama": "More Love Please",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Self-care typography poster",
+  "huraian": "Tall black capitals with a big sweep of pink handwriting, on warm white. For a living room, a hallway or a house that’s always full.",
+  "ayat": "More love please.",
+  "alt": [
+   "in an oak frame in front of a wall of pink and cream roses",
+   "in a black frame beside a vase of pink peonies",
+   "in a black frame above a white sofa with a pink cushion"
+  ]
+ },
+ "choose-happy-today": {
+  "did": "SD039-0059",
+  "nama": "Choose Happy Today",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "Two stacked black words with a small pink one between them, on warm white. For a kitchen, a family room or a slow start.",
+  "ayat": "Choose happy today.",
+  "alt": [
+   "in a light oak frame beside a bowl of lemons in window light",
+   "in a light oak frame against peach floral wallpaper",
+   "in a light oak frame above a pink espresso machine in a pink kitchen"
+  ]
+ },
+ "hey-lovely": {
+  "did": "SD039-0060",
+  "nama": "Hey Lovely",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Self-care typography poster",
+  "huraian": "Three very tall black letters and a pink handwritten hello on warm white. For an entryway, a bedroom or a guest room.",
+  "ayat": "Hey lovely.",
+  "alt": [
+   "in a light oak frame against a pink wall beside pink peonies",
+   "in a black frame in front of a wall of white roses",
+   "in a walnut frame above a wooden table with white roses and perfume bottles"
+  ]
+ },
+ "one-lucky-girl": {
+  "did": "SD039-0103",
+  "nama": "One Lucky Girl",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Self-care typography poster",
+  "huraian": "Big worn black capitals with pink handwriting across the middle, on warm white. For a bedroom, a dorm or a first place of your own.",
+  "ayat": "One lucky girl.",
+  "alt": [
+   "in a black frame on a terracotta wall beside a small mirror ball",
+   "in a light oak frame leaning on a pink wall by a window",
+   "in a black frame above a bed with pink and yellow cushions"
+  ]
+ },
+ "more-sunshine": {
+  "did": "SD039-0109",
+  "nama": "More Sunshine",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "One wide black word and a thin line of pink handwriting on warm white. For a living room, a kitchen or a room that faces north.",
+  "ayat": "More sunshine.",
+  "alt": [
+   "in a light oak frame beside a bowl of lemons on a wooden floor",
+   "in a black frame against a sunlit plaster wall with bougainvillea",
+   "in a light oak frame above a low shelf with a lamp and pink tulips"
+  ]
+ },
+ "make-today-lovely": {
+  "did": "SD039-0110",
+  "nama": "Make Today Lovely",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "Tall black capitals over shorter ones, with a pink word written on top, on warm white. For a kitchen, a bedroom or the start of the day.",
+  "ayat": "Make today lovely.",
+  "alt": [
+   "in a light oak frame beside a vase of white tulips",
+   "in a black frame against a green door beside potted lavender",
+   "in a light oak frame above a wooden counter with mugs and white tulips"
+  ]
+ },
+ "more-laughter": {
+  "did": "SD039-0112",
+  "nama": "More Laughter",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "A low, wide black word with fast pink handwriting over it, on warm white. For a living room, a kitchen or a noisy dinner table.",
+  "ayat": "More laughter.",
+  "alt": [
+   "in a black frame beside a bicycle with a basket of pink flowers",
+   "in an oak frame beside a small vase of pink ranunculus",
+   "in a light oak frame above a cream sofa on a terracotta wall"
+  ]
+ },
+ "dream-big-darling": {
+  "did": "SD039-0125",
+  "nama": "Dream Big Darling",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "Black capitals that get bigger as you read, with a pink handwritten word on top, on warm white. For a child’s room, a bedroom or a first apartment.",
+  "ayat": "Dream big darling.",
+  "alt": [
+   "in a light oak frame on a stack of books beside a peach peony",
+   "in a black frame in front of a wall of blue hydrangeas",
+   "in a light oak frame above a green dresser with a teddy bear and white flowers"
+  ]
+ },
+ "stand-tall-darling": {
+  "did": "SD039-0128",
+  "nama": "Stand Tall Darling",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "Two stretched black words and a kind pink one on warm white. For a dressing room, a bedroom or a big morning.",
+  "ayat": "Stand tall darling.",
+  "alt": [
+   "in a light oak frame in front of a wall of pink peonies",
+   "in a black frame against a pink wall beside a pink rose",
+   "in a light oak frame above a white dressing table with a pink stool"
+  ]
+ },
+ "big-brave-heart": {
+  "did": "SD039-0135",
+  "nama": "Big Brave Heart",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "Thick black capitals with a pink handwritten word thrown over them, on warm white. For a child’s room, a bedroom or a brave new chapter.",
+  "ayat": "Big brave heart.",
+  "alt": [
+   "in a light oak frame in front of a wall of peach roses",
+   "in a black frame against green floral wallpaper",
+   "in a light oak frame above a small table with pencils and wooden blocks"
+  ]
+ },
+ "dance-more": {
+  "did": "SD039-0148",
+  "nama": "Dance More",
+  "kat": [
+   "motivation",
+   "gym"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "One wide black word and one thick pink one on warm white. For a living room, a home studio or the kitchen where the speaker lives.",
+  "ayat": "Dance more.",
+  "alt": [
+   "in a light oak frame against a peach wall in window light",
+   "in a black frame beside cream candles",
+   "in a light oak frame above a green armchair beside a floor lamp"
+  ]
+ },
+ "dance-anyway": {
+  "did": "SD039-0149",
+  "nama": "Dance Anyway",
+  "kat": [
+   "motivation",
+   "gym"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "Heavy black capitals with a stubborn little pink word across them, on warm white. For a living room, a studio or a hard week.",
+  "ayat": "Dance anyway.",
+  "alt": [
+   "in a light oak frame beside pink peonies on a stool",
+   "in a black frame against a pink wall in window light",
+   "in a black frame above a cream sofa with a pink cushion"
+  ]
+ },
+ "you-look-lovely": {
+  "did": "SD039-0150",
+  "nama": "You Look Lovely",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Self-care typography poster",
+  "huraian": "Rounded black capitals and a pink handwritten compliment on warm white. For a bathroom, a dressing table or a hallway mirror.",
+  "ayat": "You look lovely.",
+  "alt": [
+   "in a light oak frame in front of a wall of pink and white roses",
+   "in a black frame against a sage green wall",
+   "in a light oak frame above a white table with a jug of white flowers"
+  ]
+ },
+ "looking-good-darling": {
+  "did": "SD039-0154",
+  "nama": "Looking Good Darling",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Self-care typography poster",
+  "huraian": "Big dusty black capitals with a pink word written low across them, on warm white. For a bathroom, a dressing room or the mirror by the door.",
+  "ayat": "Looking good darling.",
+  "alt": [
+   "in a light oak frame in front of a wall of peach roses",
+   "in a black frame beside a cream candle on a stone ledge",
+   "in a black frame above a wooden dressing table with a cream lamp"
+  ]
+ },
+ "more-pink-please": {
+  "did": "SD039-0168",
+  "nama": "More Pink Please",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Self-care typography poster",
+  "huraian": "Plain black capitals holding up one handwritten pink word, on warm white. For a bedroom, a closet or anyone with a favorite color.",
+  "ayat": "More pink please.",
+  "alt": [
+   "in a light oak frame on a white ledge beside a pink flower",
+   "in a black frame against a sunlit plaster wall",
+   "in a light oak frame above a bed with pink and cream cushions"
+  ]
+ },
+ "hey-darling": {
+  "did": "SD039-0187",
+  "nama": "Hey Darling",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Self-care typography poster",
+  "huraian": "Three towering black letters with pink handwriting across them, on warm white. For an entryway, a bedroom or a friend who lives far away.",
+  "ayat": "Hey darling.",
+  "alt": [
+   "in a light oak frame on a lavender wall beside white tulips",
+   "in a black frame on a stack of cream books beside a peach peony",
+   "in a black frame above a wooden dresser with a vase of white tulips"
+  ]
+ },
+ "wear-more-pink": {
+  "did": "SD039-0192",
+  "nama": "Wear More Pink",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Self-care typography poster",
+  "huraian": "Thick chalky black capitals and one pink word on warm white. For a dressing room, a closet door or a wardrobe full of gray.",
+  "ayat": "Wear more pink.",
+  "alt": [
+   "in a light oak frame leaning on a pink wall in window light",
+   "in a black frame beside cream candles on a stone ledge",
+   "in a light oak frame above a wooden ledge with white roses on a pink wall"
+  ]
+ },
+ "more-flowers": {
+  "did": "SD039-0195",
+  "nama": "More Flowers",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "One wide black word with pink handwriting growing across it, on warm white. For a living room, a kitchen or a windowsill of jugs.",
+  "ayat": "More flowers.",
+  "alt": [
+   "in a light oak frame between two buckets of pink tulips",
+   "in a light oak frame against a purple door beside pink geraniums",
+   "in a light oak frame above a wooden sideboard with pink tulips"
+  ]
+ },
+ "love-fiercely": {
+  "did": "SD039-0199",
+  "nama": "Love Fiercely",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "Tall black capitals with a crease through them and quick pink handwriting on top, on warm white. For a bedroom, a hallway or a wedding wall.",
+  "ayat": "Love fiercely.",
+  "alt": [
+   "in a light oak frame in front of a wall of peach roses on dark leaves",
+   "in a black frame against a cream wall in soft light",
+   "in a light oak frame above a white bed on a terracotta wall"
+  ]
+ },
+ "good-morning-lovely": {
+  "did": "SD039-0202",
+  "nama": "Good Morning Lovely",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Self-care typography poster",
+  "huraian": "Big black capitals over smaller ones with a pink handwritten hello, on warm white. For a bedroom, a guest room or a slow riser.",
+  "ayat": "Good morning lovely.",
+  "alt": [
+   "in an oak frame beside a pink rose in a glass vase",
+   "in a black frame beside dried pampas grass",
+   "in a light oak frame above a bed with pink, yellow and lilac cushions"
+  ]
+ },
+ "more-dancing-please": {
+  "did": "SD039-0204",
+  "nama": "More Dancing Please",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "Two black lines with pink handwriting running between them, on warm white. For a living room, a kitchen or anywhere with a good floor.",
+  "ayat": "More dancing please.",
+  "alt": [
+   "in a light oak frame beside a pot of white roses",
+   "in a black frame leaning on a pink wall by a window",
+   "in a light oak frame above a deep red armchair beside a floor lamp"
+  ]
+ },
+ "more-lipstick": {
+  "did": "SD039-0227",
+  "nama": "More Lipstick",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "White",
+  "huruf": "Script and capitals",
+  "jenis": "Self-care typography poster",
+  "huraian": "A broad black word with a full sweep of pink handwriting, on warm white. For a dressing table, a bathroom or a getting-ready corner.",
+  "ayat": "More lipstick.",
+  "alt": [
+   "in a light oak frame against a pink wall beside a sheer curtain",
+   "in a black frame on a soft cream stool",
+   "in a light oak frame above a white dressing table with white tulips on a pink wall"
+  ]
+ }
+}
