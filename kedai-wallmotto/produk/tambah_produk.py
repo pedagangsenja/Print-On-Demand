@@ -4,13 +4,14 @@ Setiap langkah boleh diulang: apa yang sudah siap direkod dalam fail keadaan dan
 guna: python3 tambah_produk.py <set.json> <folder kerja> <langkah> [slug ...]
   muat    fail cetak (cetak/<ID>/ + cetak-choice/<ID>/) ke Printify
   cipta   dua produk Printify setiap design (Today's Graphics + Printify Choice), TIDAK diterbit
-  media   5 gambar galeri (naik/<slug>-poster-*.webp) ke WordPress, dengan alt text
+  media   5 gambar galeri (naik/<slug>-poster-*.webp) ke WordPress, dengan alt text; semua gambar satu seed dalam
+          satu folder di Hostinger, uploads/seed/SDnnn/ (pemilik 30 Dis 2026; perlu tema v0.11.81)
   woo     produk WooCommerce (draf), 5 variasi cetak + 1 variasi digital, SKU = SKU Printify; teks khusus dari teks.json wajib
   terbit  draf -> publish
   semak   banding harga, SKU, muat turun dan gambar dengan set
 Fail induk digital dimuat naik dahulu dengan ../digital/naik_induk.py (langkah woo perlu alamatnya).
 Token: PRINTIFY_API_TOKEN, WP_URL, WP_USER, WP_APP_PASSWORD (persekitaran). Selepas woo: POST f11/v1/printify-hantar {"peta":true}."""
-import base64, concurrent.futures as cf, fcntl, glob, json, os, sys, threading, urllib.error, urllib.request
+import base64, concurrent.futures as cf, fcntl, glob, json, os, re, sys, threading, urllib.error, urllib.request
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'printify'))
 import teks  # noqa: E402
@@ -110,8 +111,9 @@ def media():
         n = f'{slug}-poster-{g}.webp'
         if n in K.get('media', {}):
             return n + ' (sudah)'
-        r = wp('wp/v2/media', open(f'{KERJA}/naik/{n}', 'rb').read(), 'POST', {'Content-Type': 'image/webp', 'Content-Disposition': f'attachment; filename="{n}"'})
-        assert r['source_url'].endswith('/' + n), r['source_url']  # nama bertindih = WordPress tambah -1
+        seed = re.match(r'SD\d{3}(?=-)', SET[slug]['did']).group(0)
+        r = wp(f'wp/v2/media?f11_seed={seed}', open(f'{KERJA}/naik/{n}', 'rb').read(), 'POST', {'Content-Type': 'image/webp', 'Content-Disposition': f'attachment; filename="{n}"'})
+        assert r['source_url'].endswith(f'/uploads/seed/{seed}/{n}'), r['source_url']  # nama bertindih = WordPress tambah -1
         wp(f"wp/v2/media/{r['id']}", json.dumps({'alt_text': teks, 'title': teks}).encode(), 'POST', {'Content-Type': 'application/json'})
         rekod('media', n, r['id'])
         return f"{n} {r['id']}"

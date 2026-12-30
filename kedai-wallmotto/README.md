@@ -234,6 +234,14 @@ Pemilik "ya" 28 Dis 3:00 PM MYT (thread Naikkan Wallmotto di carian Google; dash
 - **Diuji:** laman ujian tempatan (2 produk: hanya variasi digital berubah, 5 variasi cetakan tidak berubah; suis mati dan hidup), kemudian 18 produk di laman sebenar.
 - **Belum disahkan:** amaran itu hilang hanya selepas Google membaca semula halaman; semak dalam laporan Isnin. Panduan schema Google tidak menyebut fail digital secara khusus (carian 28 Dis); nilai 0 ialah cara rasmi menyatakan pos percuma.
 
+## v0.11.81: satu folder gambar bagi setiap seed (30 Dis 2026)
+
+Pemilik 30 Dis 4:08 PM MYT: "gambar mockup semua utk setiap satu seed, satu folder ya. jangan campur campur".
+
+- `inc/folder-seed.php`: `POST wp/v2/media?f11_seed=SD045` menyimpan gambar (asal + semua saiz kecil) dalam `wp-content/uploads/seed/SD045/`. Kod yang tidak sah ditolak (400); tanpa parameter, muat naik kekal ikut tahun / bulan.
+- `produk/tambah_produk.py media` memakainya sendiri dan berhenti jika gambar mendarat di folder lain. Gambar 18 produk lama tidak dipindahkan (URL gambar kekal untuk Google).
+- Diuji di laman ujian tempatan: folder, 8 saiz kecil, tanda AI, kod tidak sah, tanpa log masuk, muat naik biasa.
+
 ## Peraturan Google untuk produk baharu (WAJIB, 30 Dis 2026)
 
 Pemilik 30 Dis 8:07 AM MYT: "jadi peraturan google ini wajib difollow utk next product yang akan dipost nanti". Laman dan 18 produk sedia ada tidak diubah; tiada versi tema baharu.
