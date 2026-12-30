@@ -135,7 +135,7 @@ def buat_woo():
     khusus, ayat = teks.baca(), {s: v['ayat'] for s, v in teks.produk().items()}
     ayat.update({s: SET[s]['ayat'] for s in PILIH})
     salah = [x for s in PILIH for x in teks.semak_teks(s, khusus) + teks.semak_ayat(s, SET[s]['ayat'], ayat)]
-    if salah:  # peraturan 28 Dis 2026: satu ayat satu halaman, dengan teks khusus
+    if salah:  # peraturan 28 + 30 Dis 2026: satu ayat satu halaman, teks khusus ikut peraturan wajib dalam teks.py
         sys.exit('\n'.join(salah))
     n0 = max(p['menu_order'] for p in woo('products?per_page=100&status=any&_fields=menu_order'))
 
@@ -155,7 +155,7 @@ def buat_woo():
                            {'id': 3, 'position': 2, 'visible': False, 'variation': False, 'options': [d['warna']]},
                            {'id': 4, 'position': 3, 'visible': False, 'variation': False, 'options': [d['huruf']]}],
             'meta_data': [{'key': '_f11_kind', 'value': d['jenis']}, {'key': '_f11_words', 'value': d['ayat']},
-                          {'key': '_f11_tentang', 'value': json.dumps(khusus[slug], ensure_ascii=False)}]})
+                          {'key': '_f11_tentang', 'value': json.dumps(teks.blok(khusus[slug]), ensure_ascii=False)}]})
         rekod('woo', slug, p['id'])
         var = [{'regular_price': HARGA_DIGITAL, 'virtual': True, 'downloadable': True, 'downloads': dl, 'download_limit': -1, 'download_expiry': -1, 'image': {'id': g[0]},
                 'attributes': [{'id': 1, 'option': 'Digital file'}, {'id': 2, 'option': '26 sizes'}]}]
@@ -167,6 +167,10 @@ def buat_woo():
 
 
 def terbit():
+    khusus = teks.baca()
+    salah = [x for s in PILIH for x in teks.semak_teks(s, khusus)]
+    if salah:  # teks mungkin berubah selepas langkah woo
+        sys.exit('\n'.join(salah))
     for s in PILIH:
         r = woo(f"products/{K['woo'][s]}", {'status': 'publish'}, 'PUT')
         print(s, r['status'], r['permalink'])

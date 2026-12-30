@@ -233,3 +233,30 @@ Pemilik "ya" 28 Dis 3:00 PM MYT (thread Naikkan Wallmotto di carian Google; dash
 - **Suis undur tanpa pasang tema:** tetapan REST `f11_schema_pos_digital` = false.
 - **Diuji:** laman ujian tempatan (2 produk: hanya variasi digital berubah, 5 variasi cetakan tidak berubah; suis mati dan hidup), kemudian 18 produk di laman sebenar.
 - **Belum disahkan:** amaran itu hilang hanya selepas Google membaca semula halaman; semak dalam laporan Isnin. Panduan schema Google tidak menyebut fail digital secara khusus (carian 28 Dis); nilai 0 ialah cara rasmi menyatakan pos percuma.
+
+## Peraturan Google untuk produk baharu (WAJIB, 30 Dis 2026)
+
+Pemilik 30 Dis 8:07 AM MYT: "jadi peraturan google ini wajib difollow utk next product yang akan dipost nanti". Laman dan 18 produk sedia ada tidak diubah; tiada versi tema baharu.
+
+1. **Bentuk bergilir.** Setiap produk baharu dalam `produk/teks.json` menyatakan `bentuk`; bentuk yang sama tidak boleh dipakai oleh dua produk baharu berikutnya.
+
+| Bentuk | Isi | Bahagian | Perkataan | Tempat gantung | Hadiah |
+|---|---|---|---|---|---|
+| A | satu saat yang dikenali, kemudian tempat gantung | 2 | 110-160 | boleh | tidak |
+| B | satu perenggan pendek | 1 | 60-90 | tidak | tidak |
+| C | mula dengan apa yang nampak pada design dan sebabnya | 2 | 90-140 | tidak | tidak |
+| D | tiga bahagian pendek | 3 | 130-200 | boleh | boleh |
+| E | untuk siapa poster ini dihadiahkan | 1-2 | 80-150 | tidak | boleh |
+| F | baca ayat poster itu baris demi baris | 1-2 | 120-200 | tidak | tidak |
+
+2. **Fakta poster itu sahaja.** `fakta` = frasa (6 perkataan atau lebih) yang disalin daripada teks itu, tentang warna, huruf atau susunan. Buka gambar design dahulu. Skrip menyemak frasa itu wujud, menyebut perkara yang nampak dan tidak ada dalam teks lain; skrip TIDAK boleh mengesahkan ia benar, jadi Claude mesti banding dengan gambar.
+3. **Semakan automatik.** `teks.py semak` menolak teks, pembuka, tajuk atau fakta yang mengulang produk lain, dan ayat iklan lapuk. `tambah_produk.py` menjalankannya pada langkah `woo` dan `terbit`.
+4. **Ulasan dan gambar pembeli** hanya yang sebenar.
+
+Contoh format:
+
+```json
+"slug-baharu": {"bentuk": "B", "fakta": "one word on black, set off to one side", "blok": [["Tajuk", "Perenggan yang mengandungi fakta itu."]]}
+```
+
+Semua angka di atas anggaran Claude, bukan angka Google. 18 produk pertama (`LAMA` dalam `teks.py`) kekal ikut peraturan lama; bila satu ditulis semula dalam format baharu, peraturan baharu terpakai. Ujian: `python3 produk/uji_teks.py`. Susun atur 1, 2 dan 3 bahagian diuji pada halaman live (390 dan 1280 px, dalam pelayar sahaja): tiada limpahan; pada desktop, bahagian ganjil meninggalkan ruang kosong di kanan.
