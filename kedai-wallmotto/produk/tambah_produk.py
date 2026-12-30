@@ -132,6 +132,17 @@ def sku_ikut_saiz(slug):
     return {z: (ch if z == '24x36' else tg)[str(SZ[z][1])] for z in SZ}
 
 
+def semua_produk(medan='id,slug,status,menu_order'):
+    """Semua produk WooCommerce (draf juga), semua halaman: satu halaman paling banyak 100."""
+    out, hal = [], 1
+    while True:
+        d = woo(f'products?per_page=100&page={hal}&status=any&_fields={medan}')
+        out += d
+        if len(d) < 100:
+            return out
+        hal += 1
+
+
 def buat_woo():
     digital = wp('f11/v1/digital')['design']
     khusus, ayat = teks.baca(), {s: v['ayat'] for s, v in teks.produk().items()}
@@ -139,7 +150,7 @@ def buat_woo():
     salah = [x for s in PILIH for x in teks.semak_teks(s, khusus) + teks.semak_ayat(s, SET[s]['ayat'], ayat)]
     if salah:  # peraturan 28 + 30 Dis 2026: satu ayat satu halaman, teks khusus ikut peraturan wajib dalam teks.py
         sys.exit('\n'.join(salah))
-    n0 = max(p['menu_order'] for p in woo('products?per_page=100&status=any&_fields=menu_order'))
+    n0 = max(p['menu_order'] for p in semua_produk('menu_order'))
 
     def satu(i, slug):
         d = SET[slug]
