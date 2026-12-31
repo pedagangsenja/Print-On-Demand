@@ -290,3 +290,13 @@ Pemilik: "Patut ada QC yang check benda ni, sama tak design dengan mockup". Susu
 - Skala setiap baris diukur terus dari huruf (31 Dis 2026): teks kecil yang tidak mengecil bersama tajuk kini ditangkap (cara lama terlepas 21 draf SD045, sehingga 22% lebih besar). Had kekal 5%. Tanda `saiz` dibatalkan hanya jika skala semua baris sama dalam 1% DAN gambar jalur demi jalur sama; diuji pada 142 pasangan yang memang salah (padanan <= 0.60) dan 18 pasangan yang sama (>= 0.98).
 - Cara betul untuk nisbah lain: potong blok teks daripada fail 2:3 penuh, kecilkan sekata dan letak pada kanvas baharu. Jangan susun teks semula.
 - Dua sebab gagal: `baris` (kata berpindah baris) dan `saiz` (kata sama, tetapi saiz relatif antara baris berubah lebih 5%: "A besar, B kecil" mesti kekal). Mockup dibanding dengan fail nisbah biliknya: pada SD059, 96 mockup betul = 1.00, 43 mockup silap paling tinggi 0.81, had 0.90.
+
+## QC WARNA: warna + perkataan mockup = design (pemilik 31 Dis 2026)
+
+Pemilik: "mockup kena follow design seed. warna, perkataan, susunan perkataan dan lain lain ... tak boleh tipu customer macam ni". Bayang dan cahaya bilik boleh mengubah kecerahan, tetapi warna kertas dan dakwat mesti kekal seperti design. Kertas putih tidak boleh jadi krem atau kebiruan, hitam tidak boleh jadi kelabu.
+
+- Jalankan selepas QC SAMA, sebelum langkah `woo`: `python3 /mnt/project-files/qc/skrip/sama_warna.py SDnnn` (atau `--id SDnnn-0001 ...`). Salinan: `qc/sama_warna.py`. Keputusan: `gudang/produk/SDnnn/_semakan/warna.json`. `tambah_produk.py` langkah `woo` dan `terbit` menolak produk yang gagal atau belum disemak.
+- Ia mengukur setiap mockup dan setiap fail (design rata, semua nisbah digital) terhadap fail induk 2:3. Tanda gagal: `kertas` (rona kertas di tempat terang), `teduh` (rona kertas di tempat teduh), `kebiruan` (kertas cerah lebih biru daripada design), `gelap` (kertas terlalu gelap), `tinta` (warna huruf), `kata` (huruf berubah, hilang atau berpindah).
+- Had ditetapkan daripada ukuran, bukan anggaran: 70 mockup daripada 10 seed. Mockup yang betul: 0 daripada 70 gagal. Perkataan yang sengaja dirosakkan: 176 daripada 182 ditangkap; yang terlepas ialah huruf kaki yang sangat kecil dalam bilik jauh. Warna dakwat salah: 37 daripada 37. Beza warna kertas yang kecil (bawah 4 ΔE) dalam mockup tidak selalu ditangkap, sebab itu fail rata juga diukur.
+- Punca asal: alat tampal, bukan design atau fail cetak. Cara lama (sehingga 27 Dis) menjadikan kertas kebiruan; cara 28 Dis menjadikan kertas krem dan hitam kelabu. `mockup-ai/my-mockup/alat-tampal/` kini mengekalkan warna secara lalai (salinan: `qc/alat-tampal/`). Jangan guna `--adun-28dis` untuk produk.
+- 54 fail sebenar di Printify (18 produk live) diukur 31 Dis: warna sama dengan gambar design.
