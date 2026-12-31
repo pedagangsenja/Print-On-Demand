@@ -286,4 +286,4 @@ Pemilik: "Patut ada QC yang check benda ni, sama tak design dengan mockup". Susu
 
 - Jalankan selepas mockup dan fail induk disimpan di gudang, sebelum langkah `woo`: `python3 /mnt/project-files/qc/skrip/sama_susunan.py SDnnn` (atau `--id SDnnn-0001 ...`). Salinan: `qc/sama_susunan.py`.
 - Keputusan ditulis ke `gudang/produk/SDnnn/_semakan/sama.json`. `tambah_produk.py terbit` menolak produk yang gagal atau belum disemak.
-- Had diukur pada SD059: 96 mockup betul = 1.00, 43 mockup yang benar-benar berbeza = paling tinggi 0.81, had 0.90.
+- Dua sebab gagal: `baris` (kata berpindah baris) dan `saiz` (kata sama, tetapi saiz relatif antara baris berubah lebih 5%: "A besar, B kecil" mesti kekal). Mockup dibanding dengan fail nisbah biliknya: pada SD059, 96 mockup betul = 1.00, 43 mockup silap paling tinggi 0.81, had 0.90.
