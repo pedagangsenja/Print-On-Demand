@@ -138,6 +138,9 @@
 				/* v0.11.84: jumlah besar di atas, pecahan di bawahnya. HTML lama dalam cache tiada label: kekal satu ayat "a + b = c". */
 				var sl = q('[data-f11-sum-l]', sumEl);
 				q('[data-f11-sum-a]', sumEl).textContent = money(v.price) + (sl ? ' poster + ' : ' + ') + money(zs) + (zt ? ' shipping to ' + G.name : ' US shipping') + (sl ? '' : ' = '); q('strong', sumEl).textContent = money(+v.price + +zs);
+				/* v0.11.85: tarikh sampai dalam kotak yang sama (baris pos di bawah butang tidak mengulangnya). */
+				var sd = q('[data-f11-sum-d]', sumEl), de = eta(zt ? 'intl' : f);
+				if (sd) { sd.hidden = !de; sd.innerHTML = ''; if (de) { sd.appendChild(d.createTextNode('Estimated delivery ')); var db = d.createElement('b'); db.textContent = de.replace('Estimated delivery ', ''); sd.appendChild(db); } }
 				var sx = q('[data-f11-sum-x]', sumEl);
 				if (sx) { sx.textContent = zt ? (G.zone === 'eu' ? 'VAT included. ' : '') + 'Shipping somewhere else? Change the country in your cart.' : 'Outside the US? Your cart shows the shipping for your country.'; }
 			}
@@ -166,6 +169,12 @@
 			q('.f11-tb__d', shipRow).textContent = v && v.ship != null ? (f === 'unframed' ? 'US shipping ' + money(v.ship) + ', each extra print ' + money(D.extra) + '.' + wi : 'US shipping ' + money(v.ship) + ' for a framed print.') : (f === 'unframed' && D.shipFrom != null ? 'US shipping from ' + money(D.shipFrom) + '. Choose a size to see the total.' : '');
 		}
 		/* Baris "ships to most countries" (sebelum format dipilih): luar AS ditulis untuk negara pelawat. Teks asal pelayan kekal untuk AS. */
+		/* v0.11.85: tarikh sudah dalam kotak jumlah, jadi baris pos menonjolkan kos poster tambahan. */
+		var sdOn = sumEl && !sumEl.hidden ? q('[data-f11-sum-d]', sumEl) : null;
+		if (shipRow && sdOn && !sdOn.hidden) {
+			q('.f11-tb__t', shipRow).textContent = 'Each extra poster: ' + (zt ? 'from ' + money(zt.extra) : money(D.extra)) + ' shipping';
+			q('.f11-tb__d', shipRow).textContent = 'When you order them together.' + (zt ? (G.zone === 'intl' ? ' Your country may charge import duties or taxes on delivery.' : '') : (wi || '').replace('Outside the US: ', 'Outside the US, the first poster ships for '));
+		}
 		var land = q('[data-f11-landship]', form);
 		if (land && zt) {
 			q('.f11-tb__t', land).textContent = 'Printed poster: ships to ' + G.name;

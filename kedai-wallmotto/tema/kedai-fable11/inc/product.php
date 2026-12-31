@@ -639,9 +639,10 @@ function f11_buybox( $product, $d ) {
 
 		<input type="hidden" name="f11_add" value="<?php echo (int) $product->get_id(); ?>">
 		<div class="f11-buy__cta">
-			<p class="f11-buy__sum f11-buy__sum--t" data-f11-sum hidden><span class="f11-buy__sum-l" data-f11-sum-l>Total with shipping</span> <strong></strong> <span class="f11-buy__sum-a" data-f11-sum-a></span> <span class="f11-buy__sum-x" data-f11-sum-x>Outside the US? Your cart shows the shipping for your country.</span></p>
+			<p class="f11-buy__sum f11-buy__sum--t" data-f11-sum hidden><span class="f11-buy__sum-l" data-f11-sum-l>Total with shipping</span> <strong></strong> <span class="f11-buy__sum-a" data-f11-sum-a></span> <span class="f11-buy__sum-d" data-f11-sum-d hidden></span> <span class="f11-buy__sum-x" data-f11-sum-x>Outside the US? Your cart shows the shipping for your country.</span></p>
 			<button type="submit" class="f11-btn f11-btn--buy f11-btn--full is-wait" data-f11-submit aria-describedby="f11-buy-msg"><span data-f11-submit-t>Choose a format</span></button>
 			<p class="f11-buy__msg" id="f11-buy-msg" role="status" aria-live="polite" data-f11-msg></p>
+			<p class="f11-buy__pr" data-f11-show="unframed" hidden><?php echo f11_icon( 'shield', 18 ); // phpcs:ignore ?><span><strong>30-day promise.</strong> Damaged, or not happy with it? We reprint it or refund it.</span></p>
 		</div>
 		<a class="f11-btn f11-btn--ghost f11-btn--full f11-buy__pin" href="<?php echo esc_url( f11_pin_url( $product ) ); ?>" target="_blank" rel="noopener"><?php echo f11_icon( 'save', 18, '1.8' ); // phpcs:ignore ?>Save to Pinterest</a>
 
@@ -654,7 +655,7 @@ function f11_buybox( $product, $d ) {
 			echo f11_tb_row( 'download', 'Download right after payment', 'The link is on the confirmation page and in your email.', 'digital' );
 			echo f11_tb_row( 'mail', 'Trouble with a file?', 'Email us and we send the link again.', 'digital' );
 			echo f11_tb_row( 'truck', 'Printed to order', '', 'unframed framed', ' data-f11-shiprow hidden' );
-			echo f11_tb_row( 'shield', '30-day promise on every printed poster', 'Damaged, or not happy with it? We reprint it or refund it.', 'landing unframed framed' );
+			echo f11_tb_row( 'shield', '30-day promise on every printed poster', 'Damaged, or not happy with it? We reprint it or refund it.', 'landing framed' );
 			echo '<div class="f11-tb__r" data-f11-show="landing digital unframed framed">' . f11_icon( 'pencil', 20 ) . '<div><div class="f11-tb__t">Independent studio, run by Azim</div><div class="f11-tb__d"><a class="f11-link" href="' . esc_url( home_url( '/about/' ) ) . '">About the studio</a></div></div></div>';
 			echo f11_tb_row( 'lock', 'Secure checkout', f11_pay_line(), 'landing digital unframed framed' );
 			// v0.11.71 (pemilik 28 Dis 2026): pesanan custom dan bulk melalui borang Contact.
