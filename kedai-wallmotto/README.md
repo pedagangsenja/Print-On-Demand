@@ -242,6 +242,15 @@ Pemilik 30 Dis 4:08 PM MYT: "gambar mockup semua utk setiap satu seed, satu fold
 - `produk/tambah_produk.py media` memakainya sendiri dan berhenti jika gambar mendarat di folder lain. Gambar 18 produk lama tidak dipindahkan (URL gambar kekal untuk Google).
 - Diuji di laman ujian tempatan: folder, 8 saiz kecil, tanda AI, kod tidak sah, tanpa log masuk, muat naik biasa.
 
+## v0.11.83: poster saiz yang dipilih sahaja (31 Dis 2026, BELUM dipasang, menunggu pemilik)
+
+Pemilik 31 Dis: selepas pembeli pilih saiz, tunjuk poster saiz itu sahaja dengan bentuk sebenar, supaya tiada aduan "saiz tak sama".
+- `inc/saiz.php`: kedai membuat 4 gambar WebP (tinggi 1200 px, ~100 hingga 200 KB sekali) daripada fail induk digital, disimpan dalam `uploads/f11-saiz/<slug>/`, meta `_f11_saiz`. Tiada muat naik dan tiada media baharu. 8x10 dan 16x20 berkongsi 4:5.
+- Dijana sendiri: sejurus produk diterbitkan, dan semakan harian (paling banyak 20 produk sehari, selang 1 minit) untuk yang belum ada atau yang induknya ditukar. Terus: `POST f11/v1/saiz/<slug>`; status: `GET f11/v1/saiz`. Satu produk pada satu masa (~6 s, ~140 MB dalam ujian tempatan).
+- `product.js` `sizeView()`: carta lima saiz diganti poster besar + garis ukuran + poster ikut skala di atas sofa; design rata dalam galeri dan zumnya ikut saiz. Produk tanpa gambar ini kekal seperti dahulu.
+- Mengisi juga carta lima saiz bagi produk yang tiada 5 gambar kecil `-poster-size-` (10 daripada 18 produk live pada 31 Dis tiada langsung pratonton).
+- Selepas pasang: jana 18 produk live satu demi satu, kemudian banding dengan gambar cetak Printify (courage-definition dan gratitude-definition baru ditukar 31 Dis).
+
 ## Peraturan Google untuk produk baharu (WAJIB, 30 Dis 2026)
 
 Pemilik 30 Dis 8:07 AM MYT: "jadi peraturan google ini wajib difollow utk next product yang akan dipost nanti". Laman dan 18 produk sedia ada tidak diubah; tiada versi tema baharu.

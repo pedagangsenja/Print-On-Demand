@@ -617,13 +617,22 @@ function f11_buybox( $product, $d ) {
 			<?php
 			// Pratonton saiz hidup (keputusan pemilik 14 Dis 2026): carta skala sofa diisi design sebenar setiap saiz,
 			// saiz dipilih diserlahkan, kapsyen inci + cm, pautan zum ke imej semua saiz (dari 5 fail cetak Printify).
-			$f11_si = f11_size_images( $product );
+			// v0.11.83 (pemilik 31 Dis 2026): apabila satu saiz dipilih, carta diganti poster saiz itu sahaja (inc/saiz.php). Produk tanpa
+			// 5 gambar kecil lama (semua produk sejak 28 Dis) mengisi carta dengan gambar yang sama; dimuat hanya selepas "Printed poster" dipilih.
+			$f11_sv = f11_size_views( $product );
+			$f11_si = $f11_sv ? wp_list_pluck( $f11_sv, 'url' ) : f11_size_images( $product );
 			$f11_sz = f11_attachment_by_file( $product->get_slug() . '-poster-sizes' );
 			if ( $f11_si ) :
 				?>
 			<div class="f11-sizeprev" data-f11-sizeprev>
-				<?php echo f11_sizechart( 400, '', true, true, $f11_si ); // phpcs:ignore ?>
+				<?php
+				$f11_sc = f11_sizechart( 400, '', true, true, $f11_si );
+				echo $f11_sv ? str_replace( ' href="', ' data-href="', $f11_sc ) . f11_size_view_html() : $f11_sc; // phpcs:ignore
+				?>
 				<p class="f11-sizeprev__cap"><strong data-f11-sizecap>All five sizes, shown to scale</strong><?php if ( $f11_sz ) : ?> · <a class="f11-link f11-link--sm" href="<?php echo esc_url( wp_get_original_image_url( $f11_sz ) ); ?>" data-f11-zoom>See all five sizes with this design</a><?php endif; ?></p>
+				<?php if ( $f11_sv ) : ?>
+				<p class="f11-sizeprev__why" data-f11-sv-why hidden>Drawn from our print file for this size. The design is the same in every size. Only the blank space around it changes.</p>
+				<?php endif; ?>
 			</div>
 			<?php endif; ?>
 		</div>

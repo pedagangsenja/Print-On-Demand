@@ -172,6 +172,7 @@
 		qa('.f11-sc [data-size], .f11-sg [data-size]').forEach(function (e) { e.classList.toggle('is-on', print && e.getAttribute('data-size') === st.s); });
 		var cap = q('[data-f11-sizecap]', form);
 		if (cap && print) { cap.textContent = sz.label ? (U === 'cm' ? 'Shown: ' + sz.cm + ' cm (' + sz.label + ' in)' : 'Shown: ' + sz.label + ' in (' + sz.cm + ' cm)') : 'All five sizes, shown to scale'; }
+		sizeView(print, st.s, sz);
 		if (sticky) {
 			if (ready) {
 				stA.textContent = f === 'digital' ? 'Digital file' : (U === 'cm' ? (f === 'unframed' ? 'Poster, ' : 'Framed, ') + sz.cmr + ' cm' : (f === 'unframed' ? 'Printed poster, ' : 'Framed, ') + sz.label); // cm: "Poster, 46×61 cm" (bar sempit: "Printed poster, 46×61" terpotong pada skrin 360, dan unit perlu jelas)
@@ -184,6 +185,40 @@
 			stBtn.classList.toggle('is-wait', !ready);
 			sticky.classList.toggle('is-set', ready);
 		}
+	}
+
+	/* v0.11.83 (Azim 31 Dis 2026): satu saiz dipilih = poster saiz ITU sahaja, bentuk dan ruang tepi sebenar (D.sv = gambar dari fail induk,
+	   inc/saiz.php), dengan ukuran di tepi dan poster yang sama ikut skala di atas sofa. Carta lima saiz kekal selagi saiz belum dipilih.
+	   Design rata dalam galeri (dan zumnya) ikut saiz yang sama. HTML lama dalam cache tiada bekas ini: tiada apa berubah. */
+	var svEl = q('[data-f11-sv]', form), flat = q('.f11-gal__slide--fit a'), flatI = flat ? q('img', flat) : null, flat0 = null, svOn = '';
+	function sizeView(print, s, sz) {
+		var V = D.sv || {}, v = print && s ? V[s] : null;
+		if (!svEl) { return; }
+		if (print) { qa('.f11-sc__i[data-href]', sizeFs).forEach(function (e) { e.setAttribute('href', e.getAttribute('data-href')); e.removeAttribute('data-href'); }); }
+		var why = q('[data-f11-sv-why]', form), chart = q('.f11-sizeprev > .f11-sc', form), cap = q('[data-f11-sizecap]', form);
+		svEl.hidden = !v; if (why) { why.hidden = !v; } if (chart) { chart.style.display = v ? 'none' : ''; }
+		if (flatI) {
+			if (!flat0) { flat0 = { href: flat.href, src: flatI.getAttribute('src'), set: flatI.getAttribute('srcset') }; }
+			var on = v ? s : '';
+			if (on !== svOn) {
+				svOn = on;
+				if (v) { flatI.removeAttribute('srcset'); flatI.src = flat.href = v[0]; flatI.style.aspectRatio = v[1] + '/' + v[2]; }
+				else { flatI.src = flat0.src; if (flat0.set) { flatI.setAttribute('srcset', flat0.set); } flat.href = flat0.href; flatI.style.aspectRatio = ''; }
+			}
+		}
+		if (!v) { return; }
+		var cm = U === 'cm', wh = (cm ? sz.cm : sz.label).split('×').map(function (x) { return x.trim(); }), u = cm ? ' cm' : ' in', wi = sz.label.split('×').map(Number);
+		var im = q('[data-f11-sv-i]', svEl), a = q('[data-f11-sv-a]', svEl), t = wh[0] + ' × ' + wh[1] + u;
+		if (im.getAttribute('src') !== v[0]) { im.width = v[1]; im.height = v[2]; im.src = v[0]; a.href = v[0]; }
+		im.alt = D.name + ', printed poster, ' + t; a.setAttribute('aria-label', 'Zoom in on the ' + t + ' poster');
+		svEl.style.setProperty('--ar', wi[0] / wi[1]);
+		q('[data-f11-sv-w]', svEl).textContent = wh[0] + u; q('[data-f11-sv-h]', svEl).textContent = wh[1] + u;
+		q('[data-f11-sv-sofa]', svEl).textContent = cm ? '213 cm' : '7 ft';
+		var k = +svEl.getAttribute('data-s'), pw = wi[0] * k, ph = wi[1] * k, box = { x: 65 - pw / 2, y: 79 - ph, width: pw, height: ph }, mi = q('[data-f11-sv-m]', svEl), o = q('[data-f11-sv-o]', svEl);
+		if (wi[1] < 24) { box.y = 79 - ph - (24 - wi[1]) * k / 3; } /* poster kecil digantung sedikit lebih tinggi, pada paras mata */
+		Object.keys(box).forEach(function (n) { mi.setAttribute(n, box[n].toFixed(2)); o.setAttribute(n, box[n].toFixed(2)); });
+		mi.setAttribute('href', v[0]);
+		if (cap) { cap.textContent = 'Your ' + (cm ? t + ' poster (' + sz.label + ' in)' : sz.label + ' in poster (' + sz.cm + ' cm)'); }
 	}
 
 	/* Store API: nonce diambil daripada respons troli, jadi selamat untuk halaman yang dicache. */
