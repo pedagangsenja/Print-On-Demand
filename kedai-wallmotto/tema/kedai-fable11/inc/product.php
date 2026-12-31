@@ -629,7 +629,7 @@ function f11_buybox( $product, $d ) {
 				$f11_sc = f11_sizechart( 400, '', true, true, $f11_si );
 				echo $f11_sv ? str_replace( ' href="', ' data-href="', $f11_sc ) . f11_size_view_html() : $f11_sc; // phpcs:ignore
 				?>
-				<p class="f11-sizeprev__cap"><strong data-f11-sizecap>All five sizes, shown to scale</strong><?php if ( $f11_sz ) : ?> · <a class="f11-link f11-link--sm" href="<?php echo esc_url( wp_get_original_image_url( $f11_sz ) ); ?>" data-f11-zoom>See all five sizes with this design</a><?php endif; ?></p>
+				<p class="f11-sizeprev__cap"><strong data-f11-sizecap>All five sizes, shown to scale</strong><?php if ( $f11_sv ) : ?><button type="button" class="f11-link f11-link--sm f11-sv__all" data-f11-sv-all hidden>Compare all five sizes</button><?php endif; ?><?php if ( $f11_sz ) : ?><span data-f11-sv-z> · <a class="f11-link f11-link--sm" href="<?php echo esc_url( wp_get_original_image_url( $f11_sz ) ); ?>" data-f11-zoom>See all five sizes with this design</a></span><?php endif; ?></p>
 				<?php if ( $f11_sv ) : ?>
 				<p class="f11-sizeprev__why" data-f11-sv-why hidden>Drawn from our print file for this size. The design is the same in every size. Only the blank space around it changes.</p>
 				<?php endif; ?>

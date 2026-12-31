@@ -190,12 +190,15 @@
 	/* v0.11.83 (Azim 31 Dis 2026): satu saiz dipilih = poster saiz ITU sahaja, bentuk dan ruang tepi sebenar (D.sv = gambar dari fail induk,
 	   inc/saiz.php), dengan ukuran di tepi dan poster yang sama ikut skala di atas sofa. Carta lima saiz kekal selagi saiz belum dipilih.
 	   Design rata dalam galeri (dan zumnya) ikut saiz yang sama. HTML lama dalam cache tiada bekas ini: tiada apa berubah. */
-	var svEl = q('[data-f11-sv]', form), flat = q('.f11-gal__slide--fit a'), flatI = flat ? q('img', flat) : null, flat0 = null, svOn = '';
+	var svEl = q('[data-f11-sv]', form), flat = q('.f11-gal__slide--fit a'), flatI = flat ? q('img', flat) : null, flat0 = null, svOn = '', svS = '';
 	function sizeView(print, s, sz) {
 		var V = D.sv || {}, v = print && s ? V[s] : null;
 		if (!svEl) { return; }
 		if (print) { qa('.f11-sc__i[data-href]', sizeFs).forEach(function (e) { e.setAttribute('href', e.getAttribute('data-href')); e.removeAttribute('data-href'); }); }
 		var why = q('[data-f11-sv-why]', form), chart = q('.f11-sizeprev > .f11-sc', form), cap = q('[data-f11-sizecap]', form);
+		svS = print ? s : '';
+		var all = q('[data-f11-sv-all]', form), zl = q('[data-f11-sv-z]', form);
+		if (all) { all.hidden = !v; } if (zl) { zl.hidden = !!v && !!all; }
 		svEl.hidden = !v; if (why) { why.hidden = !v; } if (chart) { chart.style.display = v ? 'none' : ''; }
 		if (flatI) {
 			if (!flat0) { flat0 = { href: flat.href, src: flatI.getAttribute('src'), set: flatI.getAttribute('srcset') }; }
@@ -327,6 +330,20 @@
 			if (fmtFs.getBoundingClientRect().bottom > window.innerHeight - sticky.offsetHeight) { window.scrollBy({ top: fmtFs.getBoundingClientRect().top - 72, behavior: reduce ? 'auto' : 'smooth' }); }
 		}
 	});
+	/* v0.11.83 (Azim 31 Dis 2026, 1:59 PM): saiz boleh dilepaskan. Ketik saiz yang sama sekali lagi, atau "Compare all five sizes" = tiada saiz
+	   dipilih, dan carta lima saiz keluar semula. svS = saiz sebelum ketikan ini (click tiba sebelum change). */
+	function dropSize() {
+		var i = form.querySelector('input[name="f11_size"]:checked');
+		if (!i || busy) { return; }
+		i.checked = false; say('', false); shineStop(); render(true); stShow();
+	}
+	if (svEl) {
+		sizeFs.addEventListener('click', function (e) {
+			var t = e.target;
+			if (t.name === 'f11_size' && t.checked && svS && t.value === svS) { dropSize(); }
+			if (t.closest && t.closest('[data-f11-sv-all]')) { dropSize(); var fi = q('input[name="f11_size"]', sizeFs); if (fi) { fi.focus({ preventScroll: true }); } }
+		});
+	}
 	form.addEventListener('submit', function (e) {
 		e.preventDefault();
 		var st = state();
