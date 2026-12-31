@@ -1,0 +1,55 @@
+{
+ "you-are-not-behind-you-are-on-your-own-road": {
+  "did": "SD059-0005",
+  "nama": "You Are Not Behind. You Are on Your Own Road",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "Thick white capitals on black for anyone measuring themselves against other people. For a home office, an entryway or a bedroom.",
+  "ayat": "You are not behind. You are on your own road.",
+  "alt": [
+   "in a light oak frame beside a bed in window light",
+   "in a wooden frame on a pine wall beside a bedroom window",
+   "in a light oak frame on a dark green wall above a leather armchair"
+  ]
+ },
+ "your-voice-belongs-in-every-room-you-walk-into": {
+  "did": "SD059-0052",
+  "nama": "Your Voice Belongs in Every Room",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "Five lines of heavy white capitals on black about being heard. For a home office, a studio or a first corner desk.",
+  "ayat": "Your voice belongs in every room you walk into.",
+  "alt": [
+   "in a light oak frame in front of white wall paneling",
+   "in a light oak frame beside a beige armchair in window light",
+   "in a light oak frame above a wooden desk with white tulips on a pink wall"
+  ]
+ },
+ "rest-is-not-quitting-rest-is-how-you-keep-going": {
+  "did": "SD059-0072",
+  "nama": "Rest Is Not Quitting",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Bold capitals",
+  "jenis": "Self-care typography poster",
+  "huraian": "Heavy white capitals on black that take your side about lying down. For a bedroom, a reading corner or the wall by the couch.",
+  "ayat": "Rest is not quitting. Rest is how you keep going.",
+  "alt": [
+   "in a light oak frame beside a bed in late sun",
+   "in a light oak frame on a pink wall beside white tulips",
+   "in a light oak frame on a dark red wall above a sofa with a pink throw"
+  ]
+ }
+}
