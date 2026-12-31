@@ -639,7 +639,7 @@ function f11_buybox( $product, $d ) {
 
 		<input type="hidden" name="f11_add" value="<?php echo (int) $product->get_id(); ?>">
 		<div class="f11-buy__cta">
-			<p class="f11-buy__sum" data-f11-sum hidden><span data-f11-sum-a></span><strong></strong><span class="f11-buy__sum-x" data-f11-sum-x>Outside the US? Your cart shows the shipping for your country.</span></p>
+			<p class="f11-buy__sum f11-buy__sum--t" data-f11-sum hidden><span class="f11-buy__sum-l" data-f11-sum-l>Total with shipping</span> <strong></strong> <span class="f11-buy__sum-a" data-f11-sum-a></span> <span class="f11-buy__sum-x" data-f11-sum-x>Outside the US? Your cart shows the shipping for your country.</span></p>
 			<button type="submit" class="f11-btn f11-btn--buy f11-btn--full is-wait" data-f11-submit aria-describedby="f11-buy-msg"><span data-f11-submit-t>Choose a format</span></button>
 			<p class="f11-buy__msg" id="f11-buy-msg" role="status" aria-live="polite" data-f11-msg></p>
 		</div>

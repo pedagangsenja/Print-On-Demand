@@ -135,7 +135,9 @@
 			var tot = f === 'unframed' && v && zs != null;
 			sumEl.hidden = !tot;
 			if (tot) {
-				q('[data-f11-sum-a]', sumEl).textContent = money(v.price) + ' + ' + money(zs) + (zt ? ' shipping to ' + G.name : ' US shipping') + ' = '; q('strong', sumEl).textContent = money(+v.price + +zs);
+				/* v0.11.84: jumlah besar di atas, pecahan di bawahnya. HTML lama dalam cache tiada label: kekal satu ayat "a + b = c". */
+				var sl = q('[data-f11-sum-l]', sumEl);
+				q('[data-f11-sum-a]', sumEl).textContent = money(v.price) + (sl ? ' poster + ' : ' + ') + money(zs) + (zt ? ' shipping to ' + G.name : ' US shipping') + (sl ? '' : ' = '); q('strong', sumEl).textContent = money(+v.price + +zs);
 				var sx = q('[data-f11-sum-x]', sumEl);
 				if (sx) { sx.textContent = zt ? (G.zone === 'eu' ? 'VAT included. ' : '') + 'Shipping somewhere else? Change the country in your cart.' : 'Outside the US? Your cart shows the shipping for your country.'; }
 			}
@@ -176,7 +178,7 @@
 		if (sticky) {
 			if (ready) {
 				stA.textContent = f === 'digital' ? 'Digital file' : (U === 'cm' ? (f === 'unframed' ? 'Poster, ' : 'Framed, ') + sz.cmr + ' cm' : (f === 'unframed' ? 'Printed poster, ' : 'Framed, ') + sz.label); // cm: "Poster, 46×61 cm" (bar sempit: "Printed poster, 46×61" terpotong pada skrin 360, dan unit perlu jelas)
-				stB.textContent = money(v.price);
+				stB.textContent = f === 'unframed' && zs != null ? money(+v.price + +zs) + ' with shipping' : money(v.price); // v0.11.84: bar bawah sama dengan jumlah di atas butang utama
 				if (!busy) { stBtn.textContent = 'Add to cart'; }
 			} else {
 				stA.textContent = f === 'unframed' ? 'Printed poster' : (f === 'framed' ? 'Framed print' : D.name); stB.textContent = p;
