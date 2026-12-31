@@ -7,7 +7,8 @@ guna: python3 tambah_produk.py <set.json> <folder kerja> <langkah> [slug ...]
   media   5 gambar galeri (naik/<slug>-poster-*.webp) ke WordPress, dengan alt text; semua gambar satu seed dalam
           satu folder di Hostinger, uploads/seed/SDnnn/ (pemilik 30 Dis 2026; perlu tema v0.11.81)
   woo     produk WooCommerce (draf), 5 variasi cetak + 1 variasi digital, SKU = SKU Printify; teks khusus dari teks.json wajib
-  terbit  draf -> publish; menolak jika QC SAMA belum lulus (qc/skrip/sama_susunan.py, 31 Dis 2026)
+  terbit  draf -> publish
+  woo dan terbit menolak jika QC SAMA (qc/skrip/sama_susunan.py) atau QC WARNA (qc/skrip/sama_warna.py) belum lulus (31 Dis 2026)
   semak   banding harga, SKU, muat turun dan gambar dengan set
 Fail induk digital dimuat naik dahulu dengan ../digital/naik_induk.py (langkah woo perlu alamatnya).
 Token: PRINTIFY_API_TOKEN, WP_URL, WP_USER, WP_APP_PASSWORD (persekitaran). Selepas woo: POST f11/v1/printify-hantar {"peta":true}."""
@@ -149,7 +150,7 @@ def buat_woo():
     digital = wp('f11/v1/digital')['design']
     khusus, ayat = teks.baca(), {s: v['ayat'] for s, v in teks.produk().items()}
     ayat.update({s: SET[s]['ayat'] for s in PILIH})
-    salah = [x for s in PILIH for x in teks.semak_teks(s, khusus) + teks.semak_ayat(s, SET[s]['ayat'], ayat)]
+    salah = [x for s in PILIH for x in teks.semak_teks(s, khusus) + teks.semak_ayat(s, SET[s]['ayat'], ayat)] + semak_sama()
     if salah:  # peraturan 28 + 30 Dis 2026: satu ayat satu halaman, teks khusus ikut peraturan wajib dalam teks.py
         sys.exit('\n'.join(salah))
     n0 = max(p['menu_order'] for p in semua_produk('menu_order'))
@@ -182,14 +183,16 @@ def buat_woo():
 
 
 def semak_sama():
-    """QC SAMA (pemilik 31 Dis 2026: "sama tak design dengan mockup"): design, setiap mockup dan setiap nisbah mesti sama susunan barisnya."""
+    """QC SAMA + QC WARNA (pemilik 31 Dis 2026: "mockup kena follow design seed. warna, perkataan, susunan perkataan"): design, setiap mockup
+    dan setiap fail mesti sama susunan baris, warna kertas, warna tinta dan perkataannya."""
     salah = []
     for s in PILIH:
         k = SET[s]['did']
-        f = f'/mnt/project-files/gudang/produk/{k[:5]}/_semakan/sama.json'
-        r = (json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}).get(k)
-        if not r or not r['lulus']:
-            salah.append(f"{s}: QC SAMA {'GAGAL' if r else 'belum dibuat'}; python3 /mnt/project-files/qc/skrip/sama_susunan.py {k[:5]} --id {k}")
+        for nama, fail, skrip in (('SAMA', 'sama.json', 'sama_susunan.py'), ('WARNA', 'warna.json', 'sama_warna.py')):
+            f = f'/mnt/project-files/gudang/produk/{k[:5]}/_semakan/{fail}'
+            r = (json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}).get(k)
+            if not r or not r['lulus']:
+                salah.append(f"{s}: QC {nama} {'GAGAL' if r else 'belum dibuat'}; python3 /mnt/project-files/qc/skrip/{skrip} {k[:5]} --id {k}")
     return salah
 
 
