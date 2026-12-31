@@ -4,10 +4,12 @@ Membanding GAMBAR, bukan rekod. Tidak mengubah design; keputusan ditulis ke guda
 guna: python3 sama_susunan.py SD059 [--keluar hasil.json] [--id SD059-0004 ...]     semua di gudang: 7 fail induk (tar) + mockup
       python3 sama_susunan.py --banding design.png lain1.png [lain2.jpg ...]         gambar rata: raw nisbah atau fail cetak lawan design 2:3
       python3 sama_susunan.py --mockup M1234 raw_4x5.png mockup.png                  mockup petak lawan raw nisbah bilik itu
-Dua langkah: (1) setiap nisbah lawan design 2:3: SAMA jika setiap baris teks mengandungi kata yang sama (saiz blok, jarak dan ruang kosong boleh berbeza);
+Dua langkah: (1) setiap nisbah lawan design 2:3: SAMA jika setiap baris mengandungi kata yang sama DAN saiz relatif antara baris kekal
+(beza <= 5%); saiz seluruh blok, jarak antara baris dan ruang kosong boleh berbeza;
 (2) mockup lawan fail nisbah bilik itu, tahan bayang dan barang di hadapan poster. GAGAL = buka gambar itu. Kod keluar 1 jika ada GAGAL."""
 import sys,os,json,glob,shutil,tarfile,time,cv2,numpy as np
 from concurrent.futures import ProcessPoolExecutor
+cv2.setNumThreads(1)
 G='/mnt/project-files/gudang/produk';MM='/mnt/project-files/mockup-ai/my-mockup'
 LB,TB,HAD=192,220,0.97  # diukur SD059 31 Dis: 53 mockup sama 0.998-1.000, 43 berbeza 0.778-0.952
 def gelap(g):b=np.r_[g[:8].ravel(),g[-8:].ravel(),g[:,:8].ravel(),g[:,-8:].ravel()];return np.median(b)<128
@@ -21,8 +23,7 @@ def dakwat(im,lb=600):
     return d/max(np.percentile(d,97),.08)
 def kotak(b):
     b=cv2.morphologyEx(b.astype(np.uint8),cv2.MORPH_OPEN,np.ones((2,2),np.uint8));n,l,s,_=cv2.connectedComponentsWithStats(b,connectivity=8)
-    for i in range(1,n):
-        if s[i,4]<14:b[l==i]=0
+    k=s[:,4]>=14;k[0]=False;b=k[l].astype(np.uint8)
     y=np.where(b.any(1))[0];x=np.where(b.any(0))[0]
     return None if len(y)<20 or len(x)<20 else b[y[0]:y[-1]+1,x[0]:x[-1]+1]
 def ciri(d,t):
@@ -64,17 +65,19 @@ def jalur(d):
     for r in R:                                     # titik huruf i / j, koma: gabung dengan baris terdekat
         if M and (r[1]-r[0]<h*.35 or M[-1][1]-M[-1][0]<h*.35) and r[0]-M[-1][1]<h*.4:M[-1][1]=r[1]
         else:M.append(r[:])
-    o=[]
+    o=[];L=b.shape[1]
     for i,j in M:
-        q=b[i:j];x=np.where(q.any(0))[0];o.append(cv2.GaussianBlur(cv2.resize(q[:,x[0]:x[-1]+1].astype(np.float32),(384,32),interpolation=cv2.INTER_AREA),(0,0),1.6))
+        q=b[i:j];x=np.where(q.any(0))[0];q=q[:,x[0]:x[-1]+1];o.append((cv2.GaussianBlur(cv2.resize(q.astype(np.float32),(384,32),interpolation=cv2.INTER_AREA),(0,0),1.6),q.shape[1]/L,q.shape[0]/L))
     return o
+BEZA=.05
 def rapi(a,b):
-    """(sama?, skor DTW, skor baris) dua gambar RATA bersih"""
-    v=banding(a,b)
-    if v>=HAD:return True,v,1.
-    A,B=jalur(dakwat(a,1000)),jalur(dakwat(b,1000));w=0.
-    if A and len(A)==len(B):w=min(float(cv2.matchTemplate(p,q,cv2.TM_CCOEFF_NORMED)[0,0]) for p,q in zip(A,B))
-    return w>=.60,v,round(w,2)
+    """(sama?, sebab, skor DTW, skor baris, beza saiz) dua gambar RATA bersih.
+    'baris' = kata berpindah baris; 'saiz' = kata sama tetapi saiz relatif antara baris berubah (A besar B kecil mesti kekal, Azim 31 Dis 2026)"""
+    v=None;A,B=jalur(dakwat(a,1000)),jalur(dakwat(b,1000));w=0.
+    if A and len(A)==len(B):w=min(float(cv2.matchTemplate(p[0],q[0],cv2.TM_CCOEFF_NORMED)[0,0]) for p,q in zip(A,B))
+    if w>=.60:
+        d=max(max(abs(p[1]/q[1]-1) if min(p[1],q[1])>.04 else 0,abs(p[2]/q[2]-1)*.6 if min(p[2],q[2])>.02 else 0) for p,q in zip(A,B));return d<=BEZA,'' if d<=BEZA else 'saiz',v,round(w,2),round(d,3)
+    v=banding(a,b);return v>=HAD,'' if v>=HAD else 'baris',v,round(w,2),None
 def tapis(g):g=np.log(g.astype(np.float32)+12);g=g-cv2.GaussianBlur(g,(0,0),9);return g/np.sqrt(cv2.GaussianBlur(g*g,(0,0),22)+2e-4)
 def lekat(ind,mk):
     """bahagian petak berdakwat dalam mockup (rata) yang sepadan dengan fail induk nisbah yang sama"""
@@ -117,7 +120,7 @@ def satu(k):
     R={'nisbah':{},'mockup':{}};D=cv2.imread(f'{CK}/{k}_2x3.png')
     if D is None:return k,{'ralat':'tiada fail induk 2x3'}
     for z in ('3x4','4x5','5x7','11x14','letter','a'):
-        x=cv2.imread(f'{CK}/{k}_{z}.png');R['nisbah'][z]=[False,'TIADA'] if x is None else [bool(q) if i==0 else q for i,q in enumerate(rapi(D,x))]
+        x=cv2.imread(f'{CK}/{k}_{z}.png');R['nisbah'][z]=[False,'tiada fail'] if x is None else [bool(q) if i==0 else q for i,q in enumerate(rapi(D,x))]
     for p in sorted(glob.glob(f'{G}/{k[:5]}/{k}/{k}-M*.webp')):
         m=p[-10:-5];r=rata(cv2.imread(p),m);z=NZ[_S[m]['saiz']];v=lekat(cv2.imread(f'{CK}/{k}_{z}.png'),r);n=z=='2x3' or R['nisbah'][z][0];R['mockup'][m]=[v>=LEKAT and n,z,v]
     q=cv2.imread(f'{G}/{k[:5]}/{k}/{k}-design.webp');R['design']=q is not None and rapi(D,q)[0]
@@ -143,7 +146,7 @@ def main():
     g=0;gn=0;gm=0
     for k,r in H.items():
         if 'ralat' in r:print('RALAT',k,r['ralat']);g+=1;continue
-        n=[z for z,v in r['nisbah'].items() if not v[0]];m=[f'{m}({v[1]} {v[2]})' for m,v in r['mockup'].items() if not v[0]];gn+=bool(n);gm+=len(m)
+        n=[f'{z}={v[1]}' for z,v in r['nisbah'].items() if not v[0]];m=[f'{m}({v[1]} {v[2]})' for m,v in r['mockup'].items() if not v[0]];gn+=bool(n);gm+=len(m)
         if n or m or not r['design']:g+=1;print('GAGAL',k,'nisbah:',','.join(n) or '-','mockup:',' '.join(m) or '-','' if r['design'] else 'design.webp BERBEZA')
-    print(f"{s}: {len(H)} design; {g} GAGAL ({gn} berbeza antara nisbah, {gm} daripada {sum(len(r.get('mockup',{})) for r in H.values())} mockup)");sys.exit(bool(g))
+    gb=sum(any(v[1]=='baris' for v in r.get('nisbah',{}).values()) for r in H.values());print(f"{s}: {len(H)} design; {g} GAGAL ({gb} susunan baris berubah, {gn-gb} saiz relatif sahaja) ({gn} berbeza antara nisbah, {gm} daripada {sum(len(r.get('mockup',{})) for r in H.values())} mockup)");sys.exit(bool(g))
 if __name__=='__main__':main()
