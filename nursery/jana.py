@@ -5,20 +5,25 @@ import torch
 from diffusers import Flux2KleinPipeline
 from huggingface_hub import snapshot_download
 
-GAYA = ("Soft watercolor nursery illustration on a pure plain white paper background. {a} The painting sits only in the lower half of the "
-        "tall page; the whole upper half of the page is completely empty clean white paper. Gentle muted palette of {w}, delicate visible "
-        "watercolor washes and soft paper grain, thin fine details, small dark friendly eyes, rosy cheeks, calm sweet expression, tender "
-        "children's picture book feeling. White background everywhere, wide white margins on the left and right.")
+GAYA = ("Whimsical watercolor safari nursery art print, one full tall portrait illustration on clean off-white paper. {a} Lush jungle plants "
+        "frame the scene: slender leafy sprigs, rounded monstera leaves, ferns and tufts of grass cover the whole ground along the bottom edge "
+        "and climb up both sides, a few loose small leaves float in the open sky. Muted earthy palette of sage green, dusty teal green, olive, "
+        "warm ochre, caramel brown and soft peach, with {w}. Visible granulating watercolor washes, fine hand painted leaf veins, soft brush "
+        "texture, simple rounded shapes, small dark friendly eyes, peach blush cheeks, gentle smile, calm storybook mood. The animal is large "
+        "and fills the middle of the page. The sky is plain off-white paper.")
 KERJA = {
-    "ZB": GAYA.format(a="A chubby baby zebra with soft warm grey stripes and a fluffy little mane sits in short meadow grass, facing slightly "
-                        "to the right, looking up at two small pale butterflies. Low wildflowers and slender grasses grow around its feet.",
-                      w="blush pink, peach, lavender and sage green"),
-    "HP": GAYA.format(a="A round baby hippo with smooth blue grey skin stands in a shallow pale blue puddle, smiling, with one tiny yellow bird "
-                        "resting on its back. Two water lilies and a few soft reeds grow at the edges of the puddle.",
-                      w="sky blue, lavender, butter yellow and soft green"),
-    "TG": GAYA.format(a="A small tiger cub with peach orange fur and soft brown stripes lies on its tummy with its paws crossed in front and its "
-                        "tail curled up, between a few rounded fern leaves and tiny pink flowers.",
-                      w="peach, apricot, blush pink and sage green"),
+    "SZ": GAYA.format(a="A baby zebra with soft charcoal stripes stands in side view and turns its head to the viewer, under a flat topped acacia "
+                        "tree whose canopy spreads across the top of the page. Two small ochre butterflies fly near its ears.", w="soft charcoal grey"),
+    "SR": GAYA.format(a="A chubby baby rhino with warm grey skin and one tiny horn sits facing the viewer. A small peach coloured bird stands on its "
+                        "head. Large banana leaves arch in from the top left corner.", w="warm dove grey"),
+    "SH": GAYA.format(a="A round baby hippo stands in a pale blue pond among lily pads, smiling to the left. A slender papyrus clump rises behind it "
+                        "and a pale crescent moon hangs in the sky.", w="dusty blue"),
+    "SL": GAYA.format(a="A sleepy leopard cub with golden fur and soft brown rosettes lies along a thick curved tree branch that crosses the page, "
+                        "one paw hanging down. Leafy vines hang from the top.", w="golden honey yellow"),
+    "SF": GAYA.format(a="A tall soft pink flamingo stands on one leg in shallow water with a tiny fluffy grey chick beside it. A few rounded clouds "
+                        "in pale dusty blue float at the top.", w="dusty rose pink"),
+    "SK": GAYA.format(a="A mother koala with fluffy grey fur hugs a pale eucalyptus trunk that runs up the page, with a baby koala riding on her "
+                        "back. Long eucalyptus leaves hang from the top.", w="soft silver grey"),
 }
 
 

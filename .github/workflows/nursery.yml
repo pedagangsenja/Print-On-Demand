@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [ZB, HP, TG]
+        k: [SZ, SR, SH, SL, SF, SK]
         benih: [11, 27]
     steps:
       - uses: actions/checkout@v4
