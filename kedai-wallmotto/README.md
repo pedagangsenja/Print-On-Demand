@@ -279,3 +279,11 @@ Skrip: `gudang/produk/SD018/_skrip/courage/ganti_live.py` (ID, SKU, harga, slug 
 - Fail induk digital: selepas `naik_induk.py naik`, DELETE lalu POST `f11/v1/digital/<slug>` supaya JPG lama tidak dihantar.
 
 Nama gambar bilik mesti `-poster-framed-vN-N.webp`; nama lain (cth. `v3b`) tidak ditanda AI.
+
+## QC SAMA: design = mockup = fail cetak (pemilik 31 Dis 2026)
+
+Pemilik: "Patut ada QC yang check benda ni, sama tak design dengan mockup". Susunan baris yang pembeli nampak dalam gambar design mesti sama dalam setiap mockup, setiap saiz cetakan dan setiap fail digital. Jangan pecahkan baris semula ikut nisbah; besarkan atau kecilkan blok yang sama dan biar ruang kosong berbeza.
+
+- Jalankan selepas mockup dan fail induk disimpan di gudang, sebelum langkah `woo`: `python3 /mnt/project-files/qc/skrip/sama_susunan.py SDnnn` (atau `--id SDnnn-0001 ...`). Salinan: `qc/sama_susunan.py`.
+- Keputusan ditulis ke `gudang/produk/SDnnn/_semakan/sama.json`. `tambah_produk.py terbit` menolak produk yang gagal atau belum disemak.
+- Had diukur pada SD059: 96 mockup betul = 1.00, 43 mockup yang benar-benar berbeza = paling tinggi 0.81, had 0.90.

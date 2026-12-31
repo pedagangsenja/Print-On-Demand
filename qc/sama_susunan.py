@@ -1,0 +1,149 @@
+"""QC SAMA: susunan baris poster dalam mockup dan fail cetak / digital mesti SAMA dengan design (Azim 31 Dis 2026: "sama tak design dengan mockup").
+Membanding GAMBAR, bukan rekod. Tidak mengubah design; keputusan ditulis ke gudang/produk/<SEED>/_semakan/sama.json.
+
+guna: python3 sama_susunan.py SD059 [--keluar hasil.json] [--id SD059-0004 ...]     semua di gudang: 7 fail induk (tar) + mockup
+      python3 sama_susunan.py --banding design.png lain1.png [lain2.jpg ...]         gambar rata: raw nisbah atau fail cetak lawan design 2:3
+      python3 sama_susunan.py --mockup M1234 raw_4x5.png mockup.png                  mockup petak lawan raw nisbah bilik itu
+Dua langkah: (1) setiap nisbah lawan design 2:3: SAMA jika setiap baris teks mengandungi kata yang sama (saiz blok, jarak dan ruang kosong boleh berbeza);
+(2) mockup lawan fail nisbah bilik itu, tahan bayang dan barang di hadapan poster. GAGAL = buka gambar itu. Kod keluar 1 jika ada GAGAL."""
+import sys,os,json,glob,shutil,tarfile,time,cv2,numpy as np
+from concurrent.futures import ProcessPoolExecutor
+G='/mnt/project-files/gudang/produk';MM='/mnt/project-files/mockup-ai/my-mockup'
+LB,TB,HAD=192,220,0.97  # diukur SD059 31 Dis: 53 mockup sama 0.998-1.000, 43 berbeza 0.778-0.952
+def gelap(g):b=np.r_[g[:8].ravel(),g[-8:].ravel(),g[:,:8].ravel(),g[:,-8:].ravel()];return np.median(b)<128
+def dakwat(im,lb=600):
+    """peta dakwat 0..1 daripada poster penuh (BGR), tahan bayang dan cahaya bilik"""
+    im=cv2.resize(im,(lb,round(im.shape[0]*lb/im.shape[1])),interpolation=cv2.INTER_AREA).astype(np.float32)
+    g=im.min(2) if not gelap(im.mean(2)) else im.max(2)
+    k=np.ones((int(lb*.27)|1,)*2,np.uint8);p=cv2.copyMakeBorder(g,90,90,90,90,cv2.BORDER_REPLICATE)
+    b=cv2.morphologyEx(p,cv2.MORPH_OPEN if gelap(im.mean(2)) else cv2.MORPH_CLOSE,k);b=cv2.GaussianBlur(b,(0,0),25)[90:-90,90:-90]
+    d=np.abs(g-b)/np.maximum(b if not gelap(im.mean(2)) else 255-b,40);m=round(lb*.035);d[:m]=0;d[-m:]=0;d[:,:m]=0;d[:,-m:]=0
+    return d/max(np.percentile(d,97),.08)
+def kotak(b):
+    b=cv2.morphologyEx(b.astype(np.uint8),cv2.MORPH_OPEN,np.ones((2,2),np.uint8));n,l,s,_=cv2.connectedComponentsWithStats(b,connectivity=8)
+    for i in range(1,n):
+        if s[i,4]<14:b[l==i]=0
+    y=np.where(b.any(1))[0];x=np.where(b.any(0))[0]
+    return None if len(y)<20 or len(x)<20 else b[y[0]:y[-1]+1,x[0]:x[-1]+1]
+def ciri(d,t):
+    b=kotak(d>t)
+    if b is None:return None
+    r=cv2.resize(b.astype(np.float32),(LB,TB),interpolation=cv2.INTER_AREA);r=cv2.GaussianBlur(r,(0,0),1.5,sigmaY=.01);return r
+def skor(A,B):
+    na=np.linalg.norm(A,axis=1);nb=np.linalg.norm(B,axis=1);ka=na<.6;kb=nb<.6
+    C=1-(A/np.maximum(na,1e-6)[:,None])@(B/np.maximum(nb,1e-6)[:,None]).T;C[ka[:,None]&kb[None]]=0;C[ka[:,None]^kb[None]]=1
+    n,m=C.shape;D=np.full((n+1,m+1),1e9);D[0,0]=0
+    for s in range(2,n+m+1):
+        i=np.arange(max(1,s-m),min(n,s-1)+1);j=s-i;D[i,j]=C[i-1,j-1]*1.0+np.minimum(np.minimum(D[i-1,j],D[i,j-1]),D[i-1,j-1])
+    i,j,w=n,m,[]
+    while i and j:
+        if not(ka[i-1] and kb[j-1]):w.append(C[i-1,j-1])
+        q=min(((D[i-1,j-1],0),(D[i-1,j],1),(D[i,j-1],2)));i,j=(i-1,j-1) if q[1]==0 else (i-1,j) if q[1]==1 else (i,j-1)
+    return 1-float(np.mean(w)) if w else 0.
+T0=(.3,.45,.6)
+def banding(a,b):
+    da,db=dakwat(a),dakwat(b);s=0
+    for t in T0:
+        A=ciri(da,t)
+        if A is None:continue
+        for u in (t-.1,t,t+.1):
+            B=ciri(db,u)
+            if B is not None:s=max(s,skor(A,B))
+    return round(s,3)
+def jalur(d):
+    b=(d>.5).astype(np.uint8);b=kotak(b)
+    if b is None:return []
+    y=b.sum(1)>0;R=[];i=0
+    while i<len(y):
+        if y[i]:
+            j=i
+            while j<len(y) and y[j]:j+=1
+            R.append([i,j]);i=j
+        else:i+=1
+    h=np.median([j-i for i,j in R]);M=[]
+    for r in R:                                     # titik huruf i / j, koma: gabung dengan baris terdekat
+        if M and (r[1]-r[0]<h*.35 or M[-1][1]-M[-1][0]<h*.35) and r[0]-M[-1][1]<h*.4:M[-1][1]=r[1]
+        else:M.append(r[:])
+    o=[]
+    for i,j in M:
+        q=b[i:j];x=np.where(q.any(0))[0];o.append(cv2.GaussianBlur(cv2.resize(q[:,x[0]:x[-1]+1].astype(np.float32),(384,32),interpolation=cv2.INTER_AREA),(0,0),1.6))
+    return o
+def rapi(a,b):
+    """(sama?, skor DTW, skor baris) dua gambar RATA bersih"""
+    v=banding(a,b)
+    if v>=HAD:return True,v,1.
+    A,B=jalur(dakwat(a,1000)),jalur(dakwat(b,1000));w=0.
+    if A and len(A)==len(B):w=min(float(cv2.matchTemplate(p,q,cv2.TM_CCOEFF_NORMED)[0,0]) for p,q in zip(A,B))
+    return w>=.60,v,round(w,2)
+def tapis(g):g=np.log(g.astype(np.float32)+12);g=g-cv2.GaussianBlur(g,(0,0),9);return g/np.sqrt(cv2.GaussianBlur(g*g,(0,0),22)+2e-4)
+def lekat(ind,mk):
+    """bahagian petak berdakwat dalam mockup (rata) yang sepadan dengan fail induk nisbah yang sama"""
+    W=640;H=round(W*ind.shape[0]/ind.shape[1]);A=cv2.resize(ind,(W,H),interpolation=cv2.INTER_AREA).mean(2);B=cv2.resize(mk,(W,H),interpolation=cv2.INTER_AREA).mean(2);A=cv2.GaussianBlur(A,(0,0),.8)
+    d=np.abs(A-np.median(A));a,b=tapis(A),tapis(B);n=0;ok=0;S=40
+    for y in range(24,H-24-S,S):
+        for x in range(24,W-24-S,S):
+            if d[y:y+S,x:x+S].max()<60:continue
+            t=a[y:y+S,x:x+S]
+            if t.std()<.25:continue
+            n+=1;ok+=cv2.matchTemplate(b[y-12:y+S+12,x-12:x+S+12],t,cv2.TM_CCOEFF_NORMED).max()>.55
+    return round(ok/max(n,1),3)
+LEKAT=.90  # diukur SD059: 96 mockup betul = 1.00, 43 mockup silap <= 0.805
+_S={}
+def rata(im,m):
+    """poster diluruskan daripada mockup petak"""
+    if not _S:_S.update({x['id']:x for x in json.load(open(MM+'/senarai.json'))});sys.path.insert(0,MM+'/alat-tampal')
+    from tampal import kotak_petak
+    x=_S[m];a,b,c,d=kotak_petak(x);Q=(np.array(x['Q'],np.float32)-[a,b])*[im.shape[1]/(c-a),im.shape[0]/(d-b)]
+    w,h=map(int,x['saiz'].split('x'));W,H=900,round(900*h/w)
+    return cv2.warpPerspective(im,cv2.getPerspectiveTransform(np.float32(Q),np.float32([[0,0],[W,0],[W,H],[0,H]])),(W,H),flags=cv2.INTER_AREA)
+def tempatan(f):
+    """salin tar ke cakera tempatan dahulu: cakera kongsi perlahan"""
+    d='/tmp/sama_tar/';os.makedirs(d,exist_ok=True);o=d+os.path.basename(os.path.dirname(f))+'-'+os.path.basename(f)
+    if not os.path.exists(o) or os.path.getsize(o)!=os.path.getsize(f) or os.path.getmtime(o)<os.path.getmtime(f):shutil.copyfile(f,o)
+    return o
+def slugmap(s):
+    d=json.load(open('/mnt/project-files/gudang/daftar/design.json'));L=d if isinstance(d,list) else next(v for v in d.values() if isinstance(v,list));o={}
+    for x in L:
+        if x['id'].startswith(s):
+            for q in {(x.get('kedai') or {}).get('slug'),str(x.get('fail_induk','')).split('ind/')[-1].split('/')[0]}:
+                if q:o[q]=x['id']
+    return o
+NZ={'8x10':'4x5','16x20':'4x5','11x14':'11x14','18x24':'3x4','24x36':'2x3'};CK='/tmp/sama_kecil'
+def kecil(a):
+    f,off,n,k,z=a;o=f'{CK}/{k}_{z}.png'
+    if os.path.exists(o) and os.path.getmtime(o)>os.path.getmtime(f):return
+    os.makedirs(CK,exist_ok=True);h=open(f,'rb');h.seek(off);im=cv2.imdecode(np.frombuffer(h.read(n),np.uint8),cv2.IMREAD_COLOR);t=o[:-4]+f'.{os.getpid()}.png';cv2.imwrite(t,cv2.resize(im,(1200,round(1200*im.shape[0]/im.shape[1])),interpolation=cv2.INTER_AREA));os.replace(t,o)
+def satu(k):
+    R={'nisbah':{},'mockup':{}};D=cv2.imread(f'{CK}/{k}_2x3.png')
+    if D is None:return k,{'ralat':'tiada fail induk 2x3'}
+    for z in ('3x4','4x5','5x7','11x14','letter','a'):
+        x=cv2.imread(f'{CK}/{k}_{z}.png');R['nisbah'][z]=[False,'TIADA'] if x is None else [bool(q) if i==0 else q for i,q in enumerate(rapi(D,x))]
+    for p in sorted(glob.glob(f'{G}/{k[:5]}/{k}/{k}-M*.webp')):
+        m=p[-10:-5];r=rata(cv2.imread(p),m);z=NZ[_S[m]['saiz']];v=lekat(cv2.imread(f'{CK}/{k}_{z}.png'),r);n=z=='2x3' or R['nisbah'][z][0];R['mockup'][m]=[v>=LEKAT and n,z,v]
+    q=cv2.imread(f'{G}/{k[:5]}/{k}/{k}-design.webp');R['design']=q is not None and rapi(D,q)[0]
+    return k,R
+def main():
+    a=sys.argv[1:]
+    if not a:sys.exit(__doc__)
+    if a[0]=='--banding':
+        D=cv2.imread(a[1]);g=0
+        for p in a[2:]:r=rapi(D,cv2.imread(p));g+=not r[0];print('LULUS' if r[0] else 'GAGAL',*r[1:],p)
+        sys.exit(bool(g))
+    if a[0]=='--mockup':v=lekat(cv2.imread(a[2]),rata(cv2.imread(a[3]),a[1]));print('LULUS' if v>=LEKAT else 'GAGAL',v);sys.exit(v<LEKAT)
+    s=a[0];ids=[x for x in a[a.index('--id')+1:] if x.startswith(s+'-')] if '--id' in a else sorted(os.path.basename(p) for p in glob.glob(f'{G}/{s}/{s}-[0-9]*') if os.path.isdir(p));S=slugmap(s);J=[]
+    for t in map(tempatan,sorted(glob.glob(f'{G}/{s}/induk-digital-*.tar'))):
+        for x in tarfile.open(t):
+            q=x.name.split('/')
+            if x.name.endswith('.png') and len(q)>1 and (S.get(q[-2]) or q[-2]) in ids:J.append((t,x.offset_data,x.size,S.get(q[-2]) or q[-2],q[-1][:-4]))
+    with ProcessPoolExecutor(int(os.environ.get('N',4))) as e:list(e.map(kecil,J,chunksize=4));H=dict(e.map(satu,ids,chunksize=2))
+    f=f'{G}/{s}/_semakan/sama.json';os.makedirs(os.path.dirname(f),exist_ok=True);o=json.load(open(f)) if os.path.exists(f) else {}   # rekod: tambah_produk.py terbit menolak jika tiada / gagal
+    for k,r in H.items():o[k]={'lulus':'ralat' not in r and len(r['mockup'])>0 and r['design'] and all(v[0] for v in r['nisbah'].values()) and all(v[0] for v in r['mockup'].values()),'tarikh':time.strftime('%Y-%m-%d'),**r}
+    json.dump(o,open(f+'.tmp','w'),ensure_ascii=False,indent=0);os.replace(f+'.tmp',f)
+    if '--keluar' in a:json.dump(H,open(a[a.index('--keluar')+1],'w'),indent=0)
+    g=0;gn=0;gm=0
+    for k,r in H.items():
+        if 'ralat' in r:print('RALAT',k,r['ralat']);g+=1;continue
+        n=[z for z,v in r['nisbah'].items() if not v[0]];m=[f'{m}({v[1]} {v[2]})' for m,v in r['mockup'].items() if not v[0]];gn+=bool(n);gm+=len(m)
+        if n or m or not r['design']:g+=1;print('GAGAL',k,'nisbah:',','.join(n) or '-','mockup:',' '.join(m) or '-','' if r['design'] else 'design.webp BERBEZA')
+    print(f"{s}: {len(H)} design; {g} GAGAL ({gn} berbeza antara nisbah, {gm} daripada {sum(len(r.get('mockup',{})) for r in H.values())} mockup)");sys.exit(bool(g))
+if __name__=='__main__':main()
