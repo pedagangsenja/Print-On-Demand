@@ -15,7 +15,7 @@ import base64, concurrent.futures as cf, fcntl, glob, json, os, re, sys, threadi
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'printify'))
 import teks  # noqa: E402
-from printify_bina import BP, CH, SHOP, SZ, TG, muat_k, pf, simpan_k, woo  # noqa: E402
+from printify_bina import BP, CH, Giliran, SHOP, SZ, TG, disekat, muat_k, pf, simpan_k, woo  # noqa: E402
 
 HARGA = {'8x10': '27.90', '11x14': '29.90', '16x20': '34.90', '18x24': '37.90', '24x36': '49.90'}
 HARGA_DIGITAL = '9.90'
@@ -60,10 +60,12 @@ def wp(laluan, badan=None, kaedah=None, kepala=None):
     r = urllib.request.Request(os.environ['WP_URL'].rstrip('/') + '/wp-json/' + laluan, data=badan, method=kaedah,
                                headers=dict({'User-Agent': 'curl/8', 'Authorization': a}, **(kepala or {})))
     try:
-        with urllib.request.urlopen(r, timeout=180) as f:
+        with Giliran(), urllib.request.urlopen(r, timeout=180) as f:
             return json.loads(f.read())
     except urllib.error.HTTPError as e:
-        raise RuntimeError(f'HTTP {e.code} {laluan}: {e.read().decode()[:400]}')
+        b = e.read().decode()[:600]
+        disekat(e.code, b)
+        raise RuntimeError(f'HTTP {e.code} {laluan}: {b[:400]}')
 
 
 def muat():

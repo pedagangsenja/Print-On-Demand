@@ -4,7 +4,7 @@ Setiap design = 2 produk Printify TIDAK diterbit (TG + Choice, 5 saiz). Woo SKU:
 Fail cetak: /mnt/project-files/printify/cetak/<ID>/ (+9 px bleed = placeholder TG); Choice = potong bleed (inci x 300 tepat).
 guna: python3 printify_bina.py potong|muat|cipta|sku|semak   (keadaan: /mnt/project-files/printify/keadaan.json)
 Token: PRINTIFY_API_TOKEN, WP_URL/WP_USER/WP_APP_PASSWORD (persekitaran)."""
-import os,sys,json,glob,base64,urllib.request,urllib.error,time
+import os,sys,json,glob,base64,threading,urllib.request,urllib.error,time
 from PIL import Image,ImageCms
 Image.MAX_IMAGE_PIXELS=None
 SHOP=30179103; BP=282; TG=234; CH=99
@@ -15,6 +15,17 @@ D={'its-not-luck':('SD026-S01',28),'do-it-for-future-you':('SD013F02-S03',49),'c
 SZ={'8x10':('4x5_8x10',114557,2790),'11x14':('11x14',43135,2990),'16x20':('4x5_16x20',43141,3490),'18x24':('3x4',43144,3790),'24x36':('2x3',43150,4990)}
 WOO_SZ={'8×10 in':'8x10','11×14 in':'11x14','16×20 in':'16x20','18×24 in':'18x24','24×36 in':'24x36'}
 UA={'User-Agent':'curl/8'}
+class Giliran:
+    """Satu permintaan ke wallmotto.com pada satu masa + jeda (Hostinger menyekat laman 31 Dis 2026 kerana muat naik selari). Printify tidak terjejas."""
+    kunci,akhir,JEDA=threading.Lock(),0.0,float(os.environ.get('JEDA_KEDAI','1.5'))
+    def __enter__(s):
+        s.kunci.acquire(); time.sleep(max(0,Giliran.akhir+s.JEDA-time.time()))
+    def __exit__(s,*_):
+        Giliran.akhir=time.time(); s.kunci.release()
+def disekat(kod,badan):
+    """Halaman captcha Hostinger = pelayan terbeban. Hentikan SEMUA kerja; jangan ulang dan jangan pintas."""
+    if kod==403 and 'Bot Verification' in badan:
+        print('BERHENTI: Hostinger menyekat (Bot Verification). Tunggu sekurang-kurangnya 30 minit.',file=sys.stderr,flush=True); os._exit(3)
 def req(url,data=None,method=None,auth=None):
     h=dict(UA,**({'Content-Type':'application/json'} if data is not None else {}))
     if auth: h['Authorization']=auth
@@ -23,13 +34,13 @@ def req(url,data=None,method=None,auth=None):
         try:
             with urllib.request.urlopen(r,timeout=300) as f: return json.loads(f.read() or b'null')
         except urllib.error.HTTPError as e:
-            b=e.read().decode()[:600]
+            b=e.read().decode()[:600]; disekat(e.code,b)
             if e.code in (429,500,502,503) and i<3: time.sleep(5*(i+1)); continue
             sys.exit(f'HTTP {e.code} {url}: {b}')
 def pf(path,data=None,method=None): return req('https://api.printify.com/v1/'+path,data,method,'Bearer '+os.environ['PRINTIFY_API_TOKEN'])
 def woo(path,data=None,method=None):
     a='Basic '+base64.b64encode(f"{os.environ['WP_USER']}:{os.environ['WP_APP_PASSWORD']}".encode()).decode()
-    return req(os.environ['WP_URL'].rstrip('/')+'/wp-json/wc/v3/'+path,data,method,a)
+    with Giliran(): return req(os.environ['WP_URL'].rstrip('/')+'/wp-json/wc/v3/'+path,data,method,a)
 def muat_k(): return json.load(open(KEAD)) if os.path.exists(KEAD) else {}
 def simpan_k(k): json.dump(k,open(KEAD,'w'),indent=1,ensure_ascii=False)
 def fail(did,sz,pp):

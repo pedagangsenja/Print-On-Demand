@@ -1,21 +1,29 @@
 """Muat naik fail induk ke kedai dan tukar variasi digital supaya JPG + ZIP dijana selepas bayaran.
 guna: naik_induk.py <folder induk> naik|pasang <slug>=<produk>/<variasi> ...
 'naik' = fail induk sahaja. 'pasang' = tukar alamat muat turun variasi (id muat turun kekal; sandaran ditulis dahulu ke <folder induk>/../sandaran-var/)."""
-import sys,os,json,hashlib,subprocess,glob
+import sys,os,json,hashlib,subprocess,glob,time
 A=os.environ['WP_USER']+':'+os.environ['WP_APP_PASSWORD'];B=os.environ['WP_URL'].rstrip('/')+'/wp-json/'
 def api(m,p,badan=None,fail=None):
-    a=['curl','-s','-m','120','-u',A,'-X',m,B+p]
+    a=['curl','-s','-m','180','-u',A,'-X',m,B+p]
     if fail: a+=['-H','Content-Type: application/octet-stream','-H','X-Sha256: '+hashlib.sha256(open(fail,'rb').read()).hexdigest(),'--data-binary','@'+fail]
     elif badan is not None: a+=['-H','Content-Type: application/json','--data-binary','@-']
-    return json.loads(subprocess.run(a,input=json.dumps(badan) if badan is not None else None,capture_output=True,text=True).stdout)
+    time.sleep(float(os.environ.get('JEDA_KEDAI','1.5')))
+    o=subprocess.run(a,input=json.dumps(badan) if badan is not None else None,capture_output=True,text=True).stdout
+    if 'Bot Verification' in o: sys.exit('BERHENTI: Hostinger menyekat (Bot Verification). Tunggu sekurang-kurangnya 30 minit.')
+    return json.loads(o)
+SENARAI={}
+def senarai():
+    # GET ini mengira semula sha256 SEMUA fail induk di pelayan (48-89 s bila 550 design): paling banyak SEKALI setiap larian
+    if not SENARAI: SENARAI.update(api('GET','f11/v1/digital')['design'])
+    return SENARAI
 def naik(F,s):
     fs=sorted(glob.glob(f'{F}/{s}/*'),key=lambda f:f.endswith('.json'))  # rekod.json terakhir
     for f in fs:
         r=api('PUT',f'f11/v1/digital/{s}/{os.path.basename(f)}',fail=f)
         assert r.get('bait')==os.path.getsize(f),(f,r)
-    print(s,'naik',len(fs),'fail; rosak:',api('GET','f11/v1/digital')['design'][s]['rosak'],flush=True)
+    print(s,'naik',len(fs),'fail',flush=True)  # pelayan sudah menyemak sha256 setiap PUT
 def pasang(F,s,p,v):
-    url={os.path.basename(u):u for u in api('GET','f11/v1/digital')['design'][s]['url']}
+    url={os.path.basename(u):u for u in senarai()[s]['url']}
     lama=api('GET',f'wc/v3/products/{p}/variations/{v}'); os.makedirs(f'{F}/../sandaran-var',exist_ok=True)
     json.dump(lama,open(f'{F}/../sandaran-var/var-{v}.json','w'),ensure_ascii=False)
     dl=[]
