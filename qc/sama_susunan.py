@@ -186,7 +186,13 @@ def semua(D,SD,x):
     SETIAP baris design dicari terus dalam gambar lain dan sebaliknya. Diuji 31 Dis pada 503 pasangan yang ditanda cara lama: 479 salah ditangkap, 24 lagi dilihat dengan mata = sama.
     rapi() (cara lama) terlepas perenggan kecil yang dipecah lain (46 draf SD044, 5x7 dan A) dan teks kecil yang tidak mengecil bersama tajuk (21 draf SD045)"""
     S=[q for q in skala_baris(SD,ciri_sift(x)) if q];v=beza_skala(S);s=float(np.median(S)) if S else 1.
-    T=tiap(D,x,s);U=tiap(x,D,1/s)
+    def dua(s):return tiap(D,x,s),tiap(x,D,1/s)
+    T,U=dua(s)
+    if min([q[2] for q in T+U],default=0.)<BARIS:   # tekstur rawak (SD039-0202) menipu titik huruf: cuba skala daripada lebar dakwat, ambil yang lebih padan
+        L=[np.where((pj(i)>60).any(0))[0] for i in (D,x)]
+        if all(len(i) for i in L):
+            w=(L[1][-1]-L[1][0])/max(L[0][-1]-L[0][0],1);V=dua(w)
+            if min([q[2] for q in V[0]+V[1]],default=0.)>min([q[2] for q in T+U],default=0.):T,U=V;v=v if abs(w/s-1)<BEZA else None
     if not T or not U:return [False,'kosong',v,0.,1.,None]
     m=min(q[2] for q in T+U);e=round(max(max(q[3] for q in V)-min(q[3] for q in V) for V in (T,U)),4)
     b='baris' if m<BARIS or any(map(luar,T+U)) else 'saiz' if e>BEZA+.003 or (v is not None and v>BEZA) else ''
