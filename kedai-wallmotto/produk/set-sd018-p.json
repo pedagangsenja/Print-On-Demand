@@ -1,40 +1,4 @@
 {
- "teacher-definition": {
-  "did": "SD018-0164",
-  "nama": "Teacher Definition",
-  "kat": [
-   "motivation",
-   "office"
-  ],
-  "warna": "Cream",
-  "huruf": "Definition",
-  "jenis": "Definition typography poster",
-  "huraian": "TEACHER in black serif capitals on warm cream, with gray handwriting and a definition about being explained to one more time. For the last week of school, a retirement or a first classroom.",
-  "ayat": "Teacher. [teach-er] noun. A person who helps others learn. A teacher sees who you could be before you do, explains it one more time without sighing and is still remembered by name forty years later.",
-  "alt": [
-   "in a light oak frame on a herringbone floor beside a wooden stool",
-   "in a light oak frame on a purple book beside a peach flower",
-   "in a black frame on a dark green wall above a wooden table with pencils and a red apple"
-  ]
- },
- "nurse-definition": {
-  "did": "SD018-0165",
-  "nama": "Nurse Definition",
-  "kat": [
-   "motivation",
-   "office"
-  ],
-  "warna": "Cream",
-  "huruf": "Definition",
-  "jenis": "Definition typography poster",
-  "huraian": "NURSE in black serif capitals over gray handwriting on warm cream, with a definition set at three in the morning. For a break room, a home office or the end of nursing school.",
-  "ayat": "Nurse. [nurse] noun. A person trained to care for the sick and the frightened. A nurse notices what the chart does not say, explains things twice and stays calm at three in the morning so that someone else can rest.",
-  "alt": [
-   "in a light oak frame on a white counter beside white tulips",
-   "in a light oak frame on a wooden shelf beside pink ranunculus",
-   "in an oak frame on a cream wall above a desk with white flowers and a mug"
-  ]
- },
  "barber-definition": {
   "did": "SD018-0175",
   "nama": "Barber Definition",
@@ -71,9 +35,9 @@
    "in a light oak frame on a peach wall above a small table with a pot of pencils"
   ]
  },
- "midwife-definition": {
-  "did": "SD018-0167",
-  "nama": "Midwife Definition",
+ "teacher-definition": {
+  "did": "SD018-0164",
+  "nama": "Teacher Definition",
   "kat": [
    "motivation",
    "office"
@@ -81,12 +45,12 @@
   "warna": "Cream",
   "huruf": "Definition",
   "jenis": "Definition typography poster",
-  "huraian": "MIDWIFE in black serif capitals on warm cream, with looping gray handwriting and a definition about long hours and calm hands. A thank-you once everyone’s home and asleep.",
-  "ayat": "Midwife. [mid-wife] noun. A person trained to care for mothers through birth. A midwife brings calm hands and a steady voice to the longest hours, and is among the first to welcome a new life into the room.",
+  "huraian": "TEACHER in black serif capitals on warm cream, with gray handwriting and a definition about being explained to one more time. For the last week of school, a retirement or a first classroom.",
+  "ayat": "Teacher. [teach-er] noun. A person who helps others learn. A teacher sees who you could be before you do, explains it one more time without sighing and is still remembered by name forty years later.",
   "alt": [
-   "in a pale oak frame on a wooden floor against a white wall",
-   "in a light oak frame on a wooden shelf beside daisies on a sage green wall",
-   "in a light oak frame on a terracotta wall above a cream armchair"
+   "in a light oak frame on a herringbone floor beside a wooden stool",
+   "in a light oak frame on a purple book beside a peach flower",
+   "in a black frame on a dark green wall above a wooden table with pencils and a red apple"
   ]
  },
  "chef-definition": {
@@ -104,6 +68,42 @@
    "in a light oak frame on a white counter beside glass jars",
    "in a light oak frame on a white counter beside a bowl of lemons",
    "in a black frame on a dark green wall above a kitchen counter with a white teapot"
+  ]
+ },
+ "nurse-definition": {
+  "did": "SD018-0165",
+  "nama": "Nurse Definition",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "NURSE in black serif capitals over gray handwriting on warm cream, with a definition set at three in the morning. For a break room, a home office or the end of nursing school.",
+  "ayat": "Nurse. [nurse] noun. A person trained to care for the sick and the frightened. A nurse notices what the chart does not say, explains things twice and stays calm at three in the morning so that someone else can rest.",
+  "alt": [
+   "in a light oak frame on a white counter beside white tulips",
+   "in a light oak frame on a wooden shelf beside pink ranunculus",
+   "in an oak frame on a cream wall above a desk with white flowers and a mug"
+  ]
+ },
+ "midwife-definition": {
+  "did": "SD018-0167",
+  "nama": "Midwife Definition",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "MIDWIFE in black serif capitals on warm cream, with looping gray handwriting and a definition about long hours and calm hands. A thank-you once everyone’s home and asleep.",
+  "ayat": "Midwife. [mid-wife] noun. A person trained to care for mothers through birth. A midwife brings calm hands and a steady voice to the longest hours, and is among the first to welcome a new life into the room.",
+  "alt": [
+   "in a pale oak frame on a wooden floor against a white wall",
+   "in a light oak frame on a wooden shelf beside daisies on a sage green wall",
+   "in a light oak frame on a terracotta wall above a cream armchair"
   ]
  },
  "therapist-definition": {
