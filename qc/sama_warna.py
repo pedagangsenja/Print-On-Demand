@@ -44,16 +44,16 @@ def rata(im,D,x):
     F=cv2.getPerspectiveTransform(np.float32([[0,0],[k.shape[1],0],[k.shape[1],k.shape[0]],[0,k.shape[0]]]),Q);m=cv2.warpPerspective(k,F,(im.shape[1],im.shape[0]),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
     P=cv2.warpPerspective(cv2.GaussianBlur(m,(0,0),.65),T,(W,H),flags=cv2.INTER_LINEAR)
     ok=np.zeros((H,W),bool);t=round(W*.03);ok[t:-t,t:-t]=True;h=f"{MM}/halangan/{x['id']}.png"
-    if os.path.exists(h):z=cv2.resize(cv2.imread(h,0)[b:d,a:c],im.shape[1::-1]);ok&=cv2.dilate(cv2.warpPerspective(z,T,(W,H)),np.ones((21,21)))<10
+    if os.path.exists(h):z=cv2.resize(cv2.imread(h,0)[b:d,a:c],im.shape[1::-1]);ok&=cv2.dilate(cv2.warpPerspective(z,T,(W,H)),np.ones((41,41)))<10
     return R,P,ok
 def cahaya(R,P,ok,pc):
     """terang bilik di setiap titik (satu nombor, tiada rona), dibaca dari bahagian cerah design"""
     lr,lp=LUT[R]@Y3,LUT[P]@Y3;cerah=float(LUT[pc]@Y3)>.25;w=((lp>.9*float(LUT[pc]@Y3)) if cerah else (lp>.6*np.percentile(lp[ok],99.7)))&ok
     w=w.astype(np.float32);n=lr/np.maximum(lp,1e-3)*w;z8=(w.shape[1]//6,w.shape[0]//6);k=lambda v,g:cv2.resize(cv2.GaussianBlur(cv2.resize(v,z8,interpolation=cv2.INTER_AREA),(0,0),g/6),w.shape[::-1],interpolation=cv2.INTER_LINEAR)
     q,z=(cv2.GaussianBlur(n,(0,0),5),cv2.GaussianBlur(w,(0,0),5)) if cerah else (k(n,22),k(w,22));a,b=k(n,60),k(w,60);t=float(np.median(n[w>0])) if w.any() else 1.;a=(a+.02*t)/(b+.02);return np.where(z>.02,q/np.maximum(z,1e-4),a)     # jauh daripada tinta: anggaran luas, kemudian median
-def lebih(A,B,ok):
-    """[kuasa, x, y] coretan yang ada dalam satu gambar sahaja (huruf bertukar, hilang atau tambahan), tahan anjakan 1 px"""
-    k=np.ones((3,3),np.uint8);best=[0.,0,0]
+def lebih(A,B,ok,tahan=1):
+    """[kuasa, x, y] coretan yang ada dalam satu gambar sahaja (huruf bertukar, hilang atau tambahan), tahan anjakan `tahan` px"""
+    k=np.ones((2*tahan+1,)*2,np.uint8);best=[0.,0,0]
     for p,q in((A,B),(B,A)):
         d=np.where(ok,p-cv2.dilate(q,k),0);d=cv2.GaussianBlur(np.clip(d,0,1.2),(0,0),1.2);y,x=np.unravel_index(d.argmax(),d.shape)
         if d[y,x]>best[0]:best=[round(float(d[y,x]),3),int(x),int(y)]
@@ -100,7 +100,10 @@ def ukur(im,D,x):
             q&=z<=np.percentile(z[q],8)
             if z[q].max()>45:continue
         T.append([round(float(u),1) for u in np.r_[np.median(d[q],0),v,n]])
-    o['tinta']=T;k,o['coret']=kata(R,P,C,ok,pc);o['kata']=sorted(k)[:3];return o
+    o['tinta']=T
+    if x.get('halangan'):                           # hujung bunga di tepi poster bukan huruf: nilai coretan di kawasan perkataan sahaja
+        j=round(K.shape[1]*.02);y,z=(np.where((K>25).any(i))[0] for i in(1,0));q=np.zeros_like(ok);q[max(0,y[0]-j):y[-1]+j,max(0,z[0]-j):z[-1]+j]=True;ok=ok&q
+    k,o['coret']=kata(R,P,C,ok,pc);o['kata']=sorted(k)[:3];return o
 def nilai(o):
     if 'ralat' in o:return ['ralat']
     g=[]
@@ -111,30 +114,53 @@ def nilai(o):
     if any(ab(t)>HAD['rona_tinta'] or abs(t[0])>HAD['nipis' if t[6] else 'tinta'] for t in o['tinta']):g.append('tinta')
     if not o['kata'] or o['kata'][0][0]<HAD['kata'] or o['coret'][0]>HAD['coret']:g.append('kata')
     return g
-def kelompok(im,pl,ruang):
+def kelompok(im,pl,ruang,had=.45):
     """potongan dakwat (0..1) setiap kumpulan baris yang dipisah ruang kosong > `ruang` x lebar blok"""
-    K=np.linalg.norm(lab(im)-pl,axis=2);K=K/max(np.percentile(K,99.5),20);q=K>.45;H,W_=q.shape;t=round(W_*.012);q[:t]=q[-t:]=False;q[:,:t]=q[:,-t:]=False
+    K=np.linalg.norm(lab(im)-pl,axis=2);K=K/max(np.percentile(K,99.5),20);q=K>had;H,W_=q.shape;t=round(W_*.012);q[:t]=q[-t:]=False;q[:,:t]=q[:,-t:]=False
     y=np.where(q.sum(1)>1)[0]
     if len(y)<8:return []
     x=np.where(q.any(0))[0];lebar=x[-1]-x[0];c=np.where(np.diff(y)>max(ruang*lebar,1))[0];o=[]
     for i,j in zip(np.r_[y[0],y[c+1]],np.r_[y[c],y[-1]]):
         x=np.where(q[i:j+1].any(0))[0];o.append(K[i:j+1,x[0]:x[-1]+1])
     return o
+def kelompok2(A,B):
+    """[kuasa, x, y] dakwat setiap kumpulan huruf A yang tiada dalam B dalam jarak 5% lebar blok; dua blok selebar 1000 px.
+    Untuk baris yang tidak dapat dipisah dengan ruang kosong mendatar (ekor "y" di sebelah baris bawah, SD019)."""
+    A,B=(cv2.resize(np.clip(v,0,1).astype(np.float32),(1000,max(8,round(1000*v.shape[0]/v.shape[1]))),interpolation=cv2.INTER_AREA) for v in(A,B));j=50;k=np.ones((3,3),np.uint8)
+    n,L,S,_=cv2.connectedComponentsWithStats(cv2.dilate((A>.2).astype(np.uint8),np.ones((3,25),np.uint8)));B=cv2.copyMakeBorder(B,j,j+max(0,A.shape[0]-B.shape[0]),j,j,cv2.BORDER_CONSTANT);best=[0.,0,0]
+    for i in range(1,n):
+        x,y,w,h,m=S[i]
+        if m<60:continue
+        p0=np.where(L[y:y+h,x:x+w]==i,A[y:y+h,x:x+w],0).astype(np.float32);d1=[9.,0,0]
+        for s in(1.,.99,1.01,.98,1.02,.97,1.03,.96,1.04,.95,1.05):     # saiz relatif boleh lari 5% (had QC SAMA)
+            p=p0 if s==1 else cv2.resize(p0,None,fx=s,fy=s,interpolation=cv2.INTER_AREA);h,w=p.shape;W=B[y:y+h+2*j,x:x+w+2*j]
+            if W.shape[0]<h or W.shape[1]<w:continue
+            _,_,_,(u,v)=cv2.minMaxLoc(cv2.matchTemplate(W,p,cv2.TM_CCORR_NORMED));d=cv2.GaussianBlur(np.clip(p-cv2.dilate(W[v:v+h,u:u+w],k),0,1.2),(0,0),1.2);b,c=np.unravel_index(d.argmax(),d.shape)
+            if d[b,c]<d1[0]:d1=[round(float(d[b,c]),3),int(x+c),int(y+b)]
+            if d1[0]<.2:break
+        if d1[0]>best[0]:best=d1
+        if best[0]>HAD['coret_rata']:break
+    return best
 def rata_sama(a,b):
     """dua gambar rata (design, digital, cetak): [beza kertas, beza tinta terbesar, coret terbesar, x, y] - tiada cahaya bilik, jadi mesti tepat"""
     pa,pb=(lab(kertas_design(v)[None,None])[0,0] for v in(a,b));k=float(np.linalg.norm(pa-pb));A,B=tinta_design(a,pa),tinta_design(b,pb)
     t=max([min([float(np.linalg.norm(v-w)) for w,_ in B] or [99.]) for v,q in A if q>.1] or [99.]);best=[None,0,0]
-    for ruang in(.0,.004,.008,.015,.03,.06,9.):     # jarak antara baris boleh berbeza ikut nisbah: cari pembahagian yang sepadan
-        x,y=kelompok(a,pa,ruang),kelompok(b,pb,ruang)
+    for had,ruang in((h,r) for h in(.45,.2) for r in(.0,.004,.008,.015,.03,.06,9.)):     # jarak antara baris boleh berbeza ikut nisbah: cari pembahagian yang sepadan; .2 = skrip pudar (SD018)
+        if had<.45 and best[0] is not None and best[0]<=HAD['coret_rata']:break
+        x,y=kelompok(a,pa,ruang,had),kelompok(b,pb,ruang,had)
         if not x or len(x)!=len(y):continue
         c=[0.,0,0]
         for p,q in zip(x,y):
             if min(p.shape[1]/a.shape[1],q.shape[1]/b.shape[1])>.96:continue      # garisan dari tepi ke tepi (SD023): panjangnya memang ikut nisbah
             h,w=min(p.shape[0],q.shape[0]),min(p.shape[1],q.shape[1]);f=lambda v:cv2.copyMakeBorder(np.clip(cv2.resize(v,(w,h),interpolation=cv2.INTER_AREA),0,1),6,6,6,6,cv2.BORDER_CONSTANT).astype(np.float32)
+            # blok bersambung yang tinggi (SD039: skrip di atas huruf gergasi): anjakan 5 px daripada 1200 bukan beza yang dilihat pembeli
             P,Q=f(p),f(q);_,_,_,(u,v)=cv2.minMaxLoc(cv2.matchTemplate(Q,P[4:-4,4:-4],cv2.TM_CCOEFF_NORMED));Q=cv2.warpAffine(Q,np.float32([[1,0,4-u],[0,1,4-v]]),Q.shape[::-1])
-            d=lebih(P,Q,np.ones(P.shape,bool));c=max(c,d,key=lambda v:v[0])
+            d=lebih(P,Q,np.ones(P.shape,bool),5 if ruang<.01 and h>300 else 1);c=max(c,d,key=lambda v:v[0])
         if best[0] is None or c[0]<best[0]:best=c
         if best[0]<.2:break
+    if best[0] is not None and best[0]>HAD['coret_rata']:
+        x,y=kelompok(a,pa,9.),kelompok(b,pb,9.)
+        if x and y:best=min(best,max(kelompok2(x[0],y[0]),kelompok2(y[0],x[0]),key=lambda v:v[0]),key=lambda v:v[0])
     return [round(k,2),round(t,2)]+best
 def nilai_rata(v):return (['kertas'] if v[0]>HAD['rata'] else [])+(['tinta'] if v[1]>HAD['tinta_rata'] else [])+(['kata'] if v[2] is not None and v[2]>HAD['coret_rata'] else [])
 def satu(k):
