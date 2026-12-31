@@ -11,19 +11,15 @@ def api(m,p,badan=None,fail=None):
     o=subprocess.run(a,input=json.dumps(badan) if badan is not None else None,capture_output=True,text=True).stdout
     if 'Bot Verification' in o: sys.exit('BERHENTI: Hostinger menyekat (Bot Verification). Tunggu sekurang-kurangnya 30 minit.')
     return json.loads(o)
-SENARAI={}
-def senarai():
-    # GET ini mengira semula sha256 SEMUA fail induk di pelayan (48-89 s bila 550 design): paling banyak SEKALI setiap larian
-    if not SENARAI: SENARAI.update(api('GET','f11/v1/digital')['design'])
-    return SENARAI
+def satu(s): return api('GET','f11/v1/digital?slug='+s)['design'][s]  # satu design sahaja, sha256 penuh (tema v0.11.82)
 def naik(F,s):
     fs=sorted(glob.glob(f'{F}/{s}/*'),key=lambda f:f.endswith('.json'))  # rekod.json terakhir
     for f in fs:
         r=api('PUT',f'f11/v1/digital/{s}/{os.path.basename(f)}',fail=f)
         assert r.get('bait')==os.path.getsize(f),(f,r)
-    print(s,'naik',len(fs),'fail',flush=True)  # pelayan sudah menyemak sha256 setiap PUT
+    rosak=satu(s)['rosak']; print(s,'naik',len(fs),'fail; rosak:',rosak,flush=True); assert not rosak,(s,rosak)
 def pasang(F,s,p,v):
-    url={os.path.basename(u):u for u in senarai()[s]['url']}
+    url={os.path.basename(u):u for u in satu(s)['url']}
     lama=api('GET',f'wc/v3/products/{p}/variations/{v}'); os.makedirs(f'{F}/../sandaran-var',exist_ok=True)
     json.dump(lama,open(f'{F}/../sandaran-var/var-{v}.json','w'),ensure_ascii=False)
     dl=[]

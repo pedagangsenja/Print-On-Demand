@@ -290,7 +290,8 @@ function f11_dg_harian() {
 	}
 	foreach ( (array) glob( $asas . '/induk/*', GLOB_ONLYDIR ) as $d ) {
 		$slug  = basename( $d );
-		$rosak = f11_dg_semak( $slug );
+		// sha256 penuh = baca semua fail (48-89 s bila 550 design); jadi sepertujuh design sehari, setiap design seminggu sekali. Penjana tetap menyemak sha256 sebelum menghantar.
+		$rosak = f11_dg_semak( $slug, abs( crc32( $slug ) ) % 7 === (int) gmdate( 'w' ) );
 		if ( $rosak ) {
 			f11_dg_amaran( $slug, 'fail induk hilang atau berubah: ' . implode( ', ', $rosak ) );
 		}
@@ -307,8 +308,8 @@ add_action(
 	}
 );
 
-/** Senarai fail induk yang tidak sepadan dengan rekod. */
-function f11_dg_semak( $slug ) {
+/** Senarai fail induk yang tidak sepadan dengan rekod. $penuh = false: fail wujud dan tidak kosong sahaja (tidak membaca isi fail). */
+function f11_dg_semak( $slug, $penuh = true ) {
 	$r = f11_dg_rekod( $slug );
 	if ( ! $r ) {
 		return array( 'rekod.json' );
@@ -316,7 +317,7 @@ function f11_dg_semak( $slug ) {
 	$out = array();
 	foreach ( $r['fail'] as $f ) {
 		$p = f11_dg_asas()['dir'] . '/induk/' . $slug . '/' . $f['induk'];
-		if ( ! is_file( $p ) || ! hash_equals( $f['sha256'], (string) hash_file( 'sha256', $p ) ) ) {
+		if ( ! is_file( $p ) || ! filesize( $p ) || ( $penuh && ! hash_equals( $f['sha256'], (string) hash_file( 'sha256', $p ) ) ) ) {
 			$out[] = $f['induk'];
 		}
 	}
@@ -326,7 +327,9 @@ function f11_dg_semak( $slug ) {
 /**
  * REST pentadbir:
  * PUT  f11/v1/digital/<slug>/<fail>  badan = fail induk (png / jpg) atau rekod.json; pengepala X-Sha256 wajib.
- * GET  f11/v1/digital                senarai design, status induk, fail jana, alamat muat turun.
+ * GET  f11/v1/digital                senarai design, status induk (semakan ringan), fail jana, alamat muat turun.
+ * GET  f11/v1/digital?slug=a,b       design itu sahaja (paling banyak 20), dengan semakan sha256 penuh.
+ *      Jangan pulangkan sha256 penuh untuk SEMUA design: itu punca Hostinger menyekat laman 31 Dis 2026.
  * POST f11/v1/digital/<slug>         jana sekarang (ujian); pulangkan masa dan memori.
  * DELETE f11/v1/digital/<slug>       padam fail jana sahaja (induk kekal).
  */
@@ -340,18 +343,22 @@ add_action(
 			array(
 				'methods'             => 'GET',
 				'permission_callback' => $boleh,
-				'callback'            => static function () {
-					$a   = f11_dg_asas();
-					$out = array();
+				'callback'            => static function ( $req ) {
+					$a     = f11_dg_asas();
+					$out   = array();
+					$pilih = array_slice( array_filter( explode( ',', (string) $req->get_param( 'slug' ) ) ), 0, 20 );
 					foreach ( (array) glob( $a['dir'] . '/induk/*', GLOB_ONLYDIR ) as $d ) {
 						$slug = basename( $d );
+						if ( $pilih && ! in_array( $slug, $pilih, true ) ) {
+							continue;
+						}
 						$r    = f11_dg_rekod( $slug );
 						$jana = array();
 						foreach ( (array) glob( $a['dir'] . '/jana/' . $slug . '/*.{jpg,zip}', GLOB_BRACE ) as $f ) {
 							$jana[ basename( $f ) ] = filesize( $f );
 						}
 						$out[ $slug ] = array(
-							'rosak' => f11_dg_semak( $slug ),
+							'rosak' => f11_dg_semak( $slug, (bool) $pilih ),
 							'induk' => array_sum( array_map( 'filesize', (array) glob( $d . '/*' ) ) ),
 							'jana'  => (object) $jana,
 							'url'   => $r ? array_map( static fn( $n ) => $a['url'] . '/jana/' . $slug . '/' . $n, array_merge( array_keys( $r['fail'] ), array( $r['zip'] ) ) ) : array(),
