@@ -287,4 +287,6 @@ Pemilik: "Patut ada QC yang check benda ni, sama tak design dengan mockup". Susu
 
 - Jalankan selepas mockup dan fail induk disimpan di gudang, sebelum langkah `woo`: `python3 /mnt/project-files/qc/skrip/sama_susunan.py SDnnn` (atau `--id SDnnn-0001 ...`). Salinan: `qc/sama_susunan.py`.
 - Keputusan ditulis ke `gudang/produk/SDnnn/_semakan/sama.json`. `tambah_produk.py terbit` menolak produk yang gagal atau belum disemak.
+- Skala setiap baris diukur terus dari huruf (31 Dis 2026): teks kecil yang tidak mengecil bersama tajuk kini ditangkap (cara lama terlepas 21 draf SD045, sehingga 22% lebih besar). Had kekal 5%. Tanda `saiz` dibatalkan hanya jika skala semua baris sama dalam 1% DAN gambar jalur demi jalur sama; diuji pada 142 pasangan yang memang salah (padanan <= 0.60) dan 18 pasangan yang sama (>= 0.98).
+- Cara betul untuk nisbah lain: potong blok teks daripada fail 2:3 penuh, kecilkan sekata dan letak pada kanvas baharu. Jangan susun teks semula.
 - Dua sebab gagal: `baris` (kata berpindah baris) dan `saiz` (kata sama, tetapi saiz relatif antara baris berubah lebih 5%: "A besar, B kecil" mesti kekal). Mockup dibanding dengan fail nisbah biliknya: pada SD059, 96 mockup betul = 1.00, 43 mockup silap paling tinggi 0.81, had 0.90.
