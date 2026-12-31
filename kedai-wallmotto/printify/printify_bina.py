@@ -15,17 +15,21 @@ D={'its-not-luck':('SD026-S01',28),'do-it-for-future-you':('SD013F02-S03',49),'c
 SZ={'8x10':('4x5_8x10',114557,2790),'11x14':('11x14',43135,2990),'16x20':('4x5_16x20',43141,3490),'18x24':('3x4',43144,3790),'24x36':('2x3',43150,4990)}
 WOO_SZ={'8×10 in':'8x10','11×14 in':'11x14','16×20 in':'16x20','18×24 in':'18x24','24×36 in':'24x36'}
 UA={'User-Agent':'curl/8'}
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
+import giliran  # noqa: E402  giliran antara thread
 class Giliran:
     """Satu permintaan ke wallmotto.com pada satu masa + jeda (Hostinger menyekat laman 31 Dis 2026 kerana muat naik selari). Printify tidak terjejas."""
     kunci,akhir,JEDA=threading.Lock(),0.0,float(os.environ.get('JEDA_KEDAI','1.5'))
     def __enter__(s):
-        s.kunci.acquire(); time.sleep(max(0,Giliran.akhir+s.JEDA-time.time()))
+        s.kunci.acquire()
+        try: giliran.ambil(); time.sleep(max(0,Giliran.akhir+s.JEDA-time.time()))
+        except BaseException: s.kunci.release(); raise
     def __exit__(s,*_):
-        Giliran.akhir=time.time(); s.kunci.release()
+        Giliran.akhir=time.time(); giliran.siap(); s.kunci.release()
 def disekat(kod,badan):
     """Halaman captcha Hostinger = pelayan terbeban. Hentikan SEMUA kerja; jangan ulang dan jangan pintas."""
     if kod==403 and 'Bot Verification' in badan:
-        print('BERHENTI: Hostinger menyekat (Bot Verification). Tunggu sekurang-kurangnya 30 minit.',file=sys.stderr,flush=True); os._exit(3)
+        print('BERHENTI: Hostinger menyekat (Bot Verification). Tunggu sekurang-kurangnya 30 minit.',file=sys.stderr,flush=True); giliran.tanda_sekat(); os._exit(3)
 def req(url,data=None,method=None,auth=None):
     h=dict(UA,**({'Content-Type':'application/json'} if data is not None else {}))
     if auth: h['Authorization']=auth

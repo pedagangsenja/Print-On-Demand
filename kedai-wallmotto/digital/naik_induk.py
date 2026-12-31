@@ -2,14 +2,16 @@
 guna: naik_induk.py <folder induk> naik|pasang <slug>=<produk>/<variasi> ...
 'naik' = fail induk sahaja. 'pasang' = tukar alamat muat turun variasi (id muat turun kekal; sandaran ditulis dahulu ke <folder induk>/../sandaran-var/)."""
 import sys,os,json,hashlib,subprocess,glob,time
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
+import giliran  # noqa: E402  giliran antara thread
 A=os.environ['WP_USER']+':'+os.environ['WP_APP_PASSWORD'];B=os.environ['WP_URL'].rstrip('/')+'/wp-json/'
 def api(m,p,badan=None,fail=None):
     a=['curl','-s','-m','180','-u',A,'-X',m,B+p]
     if fail: a+=['-H','Content-Type: application/octet-stream','-H','X-Sha256: '+hashlib.sha256(open(fail,'rb').read()).hexdigest(),'--data-binary','@'+fail]
     elif badan is not None: a+=['-H','Content-Type: application/json','--data-binary','@-']
-    time.sleep(float(os.environ.get('JEDA_KEDAI','1.5')))
-    o=subprocess.run(a,input=json.dumps(badan) if badan is not None else None,capture_output=True,text=True).stdout
-    if 'Bot Verification' in o: sys.exit('BERHENTI: Hostinger menyekat (Bot Verification). Tunggu sekurang-kurangnya 30 minit.')
+    giliran.ambil(); time.sleep(float(os.environ.get('JEDA_KEDAI','1.5')))
+    o=subprocess.run(a,input=json.dumps(badan) if badan is not None else None,capture_output=True,text=True).stdout; giliran.siap()
+    if 'Bot Verification' in o: giliran.tanda_sekat(); sys.exit('BERHENTI: Hostinger menyekat (Bot Verification). Tunggu sekurang-kurangnya 30 minit.')
     return json.loads(o)
 def satu(s): return api('GET','f11/v1/digital?slug='+s)['design'][s]  # satu design sahaja, sha256 penuh (tema v0.11.82)
 def naik(F,s):

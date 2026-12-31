@@ -8,7 +8,7 @@ Design baharu:
 3. `POST /wp-json/f11/v1/digital/<slug>` untuk uji jana, kemudian `GET /wp-json/f11/v1/digital` untuk alamat muat turun variasi.
 4. Variasi sedia ada: `naik_induk.py <folder> pasang <slug>=<produk>/<variasi>`.
 
-**Beban pelayan (31 Dis 2026, Hostinger menyekat laman):** satu thread sahaja memuat naik ke kedai pada satu masa, satu permintaan pada satu masa (jeda `JEDA_KEDAI`, lalai 1.5 s). Semak satu design dengan `GET f11/v1/digital?slug=<slug>` (sha256 penuh); tanpa `slug` = senarai ringan semua design. Jika keluar "Bot Verification", berhenti sekurang-kurangnya 30 minit; jangan pintas.
+**Beban pelayan (31 Dis 2026, Hostinger menyekat laman):** satu thread sahaja memuat naik ke kedai pada satu masa (dijaga sendiri oleh `kedai-wallmotto/giliran.py` dalam `naik_induk.py`, `tambah_produk.py`, `printify_bina.py`; skrip kedua menunggu, tuntutan thread terhenti luput selepas 5 minit; papar giliran: `python3 kedai-wallmotto/giliran.py`; skrip kedai baharu mesti panggil `giliran.ambil()` sebelum setiap permintaan), satu permintaan pada satu masa (jeda `JEDA_KEDAI`, lalai 1.5 s). Semak satu design dengan `GET f11/v1/digital?slug=<slug>` (sha256 penuh); tanpa `slug` = senarai ringan semua design. Jika keluar "Bot Verification", berhenti sekurang-kurangnya 30 minit; jangan pintas.
 
 Design bertekstur (ambition-definition): PNG lebih besar daripada JPG, jadi induknya ialah JPG jualan (53 MB).
 Salinan induk: `/mnt/project-files/digital-nilai/jana-lepas-bayar/induk-8-design.tar` (sandaran variasi dalam folder sama). Simpan induk sebagai tar SAHAJA: storan projek menambah metadata ~5.8 KB pada setiap PNG/JPG, jadi sha256 tidak lagi sepadan dengan rekod.json. Bekerja dalam `/tmp`, bukan terus dari storan projek.
