@@ -1,0 +1,30 @@
+name: nursery
+on:
+  push:
+    branches: [claude/project-thread-lbopbw]
+    paths: [nursery/jana.py]
+permissions:
+  contents: write # simpan gambar sebagai blob git, tanpa commit
+  statuses: write # senarai hasil
+jobs:
+  jana:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [ZB, HP, TG]
+        benih: [11, 27]
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: nursery, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          lscpu | sed -n 's/^Model name: */CPU /p'
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers==0.42.0 transformers accelerate
+      - working-directory: nursery
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python jana.py ${{ matrix.k }} ${{ matrix.benih }}
