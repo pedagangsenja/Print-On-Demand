@@ -115,7 +115,7 @@ $list   = array(
 		'Do it for future you. Every choice today is a gift or a bill for the person you will be next year. The early night, the saved dollar, the workout you did not feel like doing: they all add up quietly in the background. Your future self is counting on you. Make them proud, one choice at a time.',
 		'A bold white headline on black, with a short paragraph underneath in a serif font. For the wall you look at before a workout, a study session or a savings goal.' ),
 	array( 'courage-definition', 'Courage Definition', array( 'Motivation', 'Office' ), 'Definition typography poster', true,
-		'Courage. [cour-age] noun. The quiet choice to move forward while your hands are still shaking. Courage is not the absence of fear; it is deciding that something else matters more, and taking the next step anyway.',
+		'Courage. [cour-age] noun. The quiet choice to move forward while your hands are still shaking. Courage rarely feels brave from the inside. It feels like a deep breath, a pounding heart and one more step taken anyway.',
 		'A dictionary-style poster on a warm cream background, with the word in serif capitals and a light script behind it. A calm piece for an office, a hallway or a bedroom.' ),
 	array( 'hope-is-a-small-light', 'Hope Is a Small Light', array( 'Motivation' ), 'Script and capitals typography poster', true,
 		'Hope is a small light you carry. On the darkest days it is enough to show you the next step. Hold on.',

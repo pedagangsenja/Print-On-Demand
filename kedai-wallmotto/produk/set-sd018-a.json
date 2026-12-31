@@ -1,0 +1,413 @@
+{
+ "friend-definition": {
+  "did": "SD018-0002",
+  "nama": "Friend Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "A dictionary-style poster on warm cream, with FRIEND in serif capitals and soft gray handwriting across it. A present for the person who has heard the whole story twice.",
+  "ayat": "Friend. [friend] noun. A person who knows the long version of your story and stays for the next chapter. A friend remembers how you take your coffee, tells you the truth kindly and makes an ordinary Tuesday feel lighter.",
+  "alt": [
+   "in a light oak frame on a wooden ledge beside pampas grass by a window",
+   "in a light oak frame on a pale stone floor against an orange wall",
+   "in a black frame above two cream armchairs on a dusty pink wall"
+  ]
+ },
+ "home-definition": {
+  "did": "SD018-0042",
+  "nama": "Home Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "A warm cream poster that defines HOME as a dictionary would, if the dictionary had grown up there. For an entryway, a living room or a first apartment.",
+  "ayat": "Home. [home] noun. The place where you can set everything down. Home is the lamp left on, the familiar creak of the stairs and the smell of dinner. It is where you are always expected.",
+  "alt": [
+   "in a light oak frame on a wooden ledge beside a rattan lamp",
+   "in a light oak frame on a wooden floor beside an olive tree in a basket",
+   "in a light oak frame above a cream boucle sofa on a dark green wall"
+  ]
+ },
+ "mother-definition": {
+  "did": "SD018-0004",
+  "nama": "Mother Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "MOTHER in black serif capitals on warm cream, with the same word handwritten in gray and a gentle definition below. For Mother’s Day, a new baby or no reason at all.",
+  "ayat": "Mother. [moth-er] noun. The person who learned your face before you had words. A mother keeps a light on for you at every age, and her steady love becomes the voice inside that says you can.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside white tulips",
+   "in a light oak frame on a stone ledge beside a vase of dried flowers",
+   "in a light oak frame above a white sofa on a sage green wall"
+  ]
+ },
+ "hope-definition": {
+  "did": "SD018-0066",
+  "nama": "Hope Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "HOPE set in black capitals over gray handwriting on warm cream, with a definition about bulbs and porch lights. For a bedroom, a hospital bag or a long winter.",
+  "ayat": "Hope. [hope] noun. The belief that good things are still on their way. Hope does not wait for proof. It plants bulbs in the fall, leaves the porch light on and gets up again tomorrow.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside a pink curtain",
+   "in a pale oak frame on a wooden floor against a terracotta pink wall",
+   "in a light oak frame on a pink wall above a shelf with a plant"
+  ]
+ },
+ "brother-definition": {
+  "did": "SD018-0014",
+  "nama": "Brother Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "A cream dictionary-style poster for a brother, with black serif capitals and light gray handwriting. A birthday present he can’t put in a drawer.",
+  "ayat": "Brother. [broth-er] noun. A built-in companion for the long road of growing up. A brother teases you at the dinner table and defends you everywhere else, and he stays on your side for good.",
+  "alt": [
+   "in a black frame on a wooden floor beside a cream armchair",
+   "in a light oak frame on a herringbone floor by a paneled wall",
+   "in a dark wood frame above a blue sofa on a cream wall"
+  ]
+ },
+ "joy-definition": {
+  "did": "SD018-0067",
+  "nama": "Joy Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "JOY in three black serif letters on warm cream, with loose gray handwriting underneath. For a kitchen, a breakfast corner or a house with a dog.",
+  "ayat": "Joy. [joy] noun. A deep gladness that needs no reason. Joy lives in small places: warm bread, a dog at the door, a song you forgot you loved. It visits most often when you slow down.",
+  "alt": [
+   "in a light oak frame on a white counter beside glass jars",
+   "in an oak frame on a wooden floor beside a stained glass window",
+   "in a dark wood frame above a kitchen counter with a bowl of lemons"
+  ]
+ },
+ "dad-definition": {
+  "did": "SD018-0012",
+  "nama": "Dad Definition",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "DAD in black serif capitals on warm cream, with gray handwriting and a definition about tires and ladders. For Father’s Day, a workshop or his side of the study.",
+  "ayat": "Dad. [dad] noun. The man who believed you could do it before you did. Dad checks the tires, holds the ladder and waits up without saying so, and his steady hands taught you what dependable means.",
+  "alt": [
+   "in a black frame on a cream wall in soft evening light",
+   "in a light oak frame on a wooden floor beside a cream armchair",
+   "in a black frame above a wooden desk with a black lamp"
+  ]
+ },
+ "grace-definition": {
+  "did": "SD018-0063",
+  "nama": "Grace Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "GRACE in black serif capitals over gray handwriting on warm cream, for days that didn’t go to plan. For a bedroom, a bathroom shelf or a new parent.",
+  "ayat": "Grace. [grace] noun. Kindness given where it has not been earned. Grace allows a hard day to end without a verdict, forgives the unfinished list and offers other people the same gentle room to be human.",
+  "alt": [
+   "in a light oak frame on a cream cushion beside pink ranunculus",
+   "in a light oak frame on a wooden floor beside a small round table",
+   "in a light oak frame above a bed with pink and yellow pillows"
+  ]
+ },
+ "daughter-definition": {
+  "did": "SD018-0006",
+  "nama": "Daughter Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "DAUGHTER in black serif capitals on warm cream, with gray handwriting and a definition that parents tend to read twice. For a graduation, an eighteenth birthday or a first apartment.",
+  "ayat": "Daughter. [daugh-ter] noun. A girl who arrives small and rearranges your whole heart. A daughter grows into her own bright and determined self, and watching her become that person is one of life’s great privileges.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside pink peonies on a stool",
+   "in a light oak frame on a wooden ledge beside a stack of pastel books",
+   "in a dark wood frame above a daybed with pink and cream pillows"
+  ]
+ },
+ "welcome-definition": {
+  "did": "SD018-0050",
+  "nama": "Welcome Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "A cream dictionary-style poster that says WELCOME and means it. For an entryway, a guest room or the bottom of the stairs.",
+  "ayat": "Welcome. [wel-come] noun. The warm greeting that says you were hoped for. A welcome is an open door, a light left on and a place already set. It turns a house into somewhere people want to stay.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside a round wooden side table",
+   "in a black frame on a cream wall in soft light",
+   "in a light oak frame above a wooden bench with cushions on a dark green wall"
+  ]
+ },
+ "son-definition": {
+  "did": "SD018-0017",
+  "nama": "Son Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "SON in black serif capitals on warm cream, with gray handwriting and a definition that has muddy shoes in it. For a bedroom, a graduation or the mother of a tall teenager.",
+  "ayat": "Son. [son] noun. A boy who grows faster than you are ready for. A son leaves muddy shoes by the door and a mark on your heart, and one day becomes a man you are proud to know.",
+  "alt": [
+   "in a light oak frame on a wooden floor by a sunny window",
+   "in a light oak frame on a pale textured wall beside olive branches",
+   "in a black frame above a wooden desk with a notebook and a white cup"
+  ]
+ },
+ "strength-definition": {
+  "did": "SD018-0070",
+  "nama": "Strength Definition",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "STRENGTH in black serif capitals over gray handwriting on warm cream. The quiet kind, for a bedroom, a home office or a recovery that’s taking its time.",
+  "ayat": "Strength. [strength] noun. The power to endure and to carry. Strength is often quiet. It looks like getting up, asking for help, staying soft in a hard season and doing the next small thing.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside a basket with a cream blanket",
+   "in a light oak frame on a herringbone floor beside a bright window",
+   "in a light oak frame above a wooden desk with white tulips"
+  ]
+ },
+ "sister-definition": {
+  "did": "SD018-0003",
+  "nama": "Sister Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "SISTER in black serif capitals on warm cream, with looping gray handwriting and a definition about shared bedrooms. A birthday or wedding morning present.",
+  "ayat": "Sister. [sis-ter] noun. A lifelong witness to where you came from. A sister remembers the childhood bedroom, the old jokes and the hard years, and she loves the person you became because she watched it happen.",
+  "alt": [
+   "in a light oak frame on a wooden floor against a coral pink wall",
+   "in a light oak frame on a white ledge beside green branches in a vase",
+   "in a light oak frame above a bed with pink pillows"
+  ]
+ },
+ "marriage-definition": {
+  "did": "SD018-0030",
+  "nama": "Marriage Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "MARRIAGE defined on warm cream, in black serif capitals and gray handwriting. For a bedroom, a wedding present or a quiet anniversary.",
+  "ayat": "Marriage. [mar-riage] noun. A promise made once and kept daily. Marriage is two people learning each other for a lifetime, through the easy years and the hard ones, and reaching for the same hand through both.",
+  "alt": [
+   "in a light oak frame on a white ledge in front of white roses",
+   "in a black frame on a wooden floor beside pampas grass",
+   "in a dark wood frame above a bed on an olive green wall"
+  ]
+ },
+ "father-definition": {
+  "did": "SD018-0011",
+  "nama": "Father Definition",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "FATHER in black serif capitals on warm cream, with gray handwriting and a calm definition underneath. For Father’s Day, a retirement or a study with too many books.",
+  "ayat": "Father. [fa-ther] noun. A steady presence that makes the world feel safer. A father teaches by showing up: at the game, at the door, at the hard conversation. His quiet pride stays with you for life.",
+  "alt": [
+   "in a black frame on a wooden floor beside a rattan cabinet",
+   "in a wooden frame on a pine paneled wall beside a window",
+   "in a black frame above a tan leather sofa"
+  ]
+ },
+ "soulmate-definition": {
+  "did": "SD018-0008",
+  "nama": "Soulmate Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "SOULMATE in black serif capitals over gray handwriting on warm cream, for two people who are past the fireworks. For a bedroom, an anniversary or a wedding table.",
+  "ayat": "Soulmate. [soul-mate] noun. A person who feels like coming home. A soulmate understands your silences, laughs in the right places and chooses you again on the ordinary days, which are most of the days there are.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside a white bed",
+   "in a light oak frame on a cream ledge in window light",
+   "in a dark wood frame above a rattan bed on a pink wall"
+  ]
+ },
+ "mom-definition": {
+  "did": "SD018-0005",
+  "nama": "Mom Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "MOM in three black serif capitals on warm cream, with loose gray handwriting and a definition about recipes and school photos. For Mother’s Day, her birthday or her kitchen.",
+  "ayat": "Mom. [mom] noun. The one you still call first, with good news and bad. Mom is the keeper of recipes, remedies and every school photo, and the reason the word home sounds the way it does.",
+  "alt": [
+   "in a light oak frame on a marble counter beside a bowl of lemons",
+   "in a light oak frame on a stone ledge beside pink books",
+   "in a black frame above a white kitchen counter with tulips and plates"
+  ]
+ },
+ "grandpa-definition": {
+  "did": "SD018-0019",
+  "nama": "Grandpa Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "GRANDPA in black serif capitals on warm cream, with gray handwriting and a definition about bicycles and fishing. For a den, a cabin or the house where the tools are.",
+  "ayat": "Grandpa. [grand-pa] noun. A patient teacher with stories worth hearing twice. Grandpa knows how to fix a bicycle, bait a hook and wait for the right moment, and he makes time feel slower in the best way.",
+  "alt": [
+   "in a black frame on a wooden floor beside a leafy plant",
+   "in a light oak frame on a white ledge beside a stained glass window",
+   "in a dark wood frame above a tan leather armchair on a sage green wall"
+  ]
+ },
+ "family-definition": {
+  "did": "SD018-0007",
+  "nama": "Family Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "FAMILY in black serif capitals over gray handwriting on warm cream, with a definition that keeps a seat for the late one. For a living room, a dining room or a photo wall.",
+  "ayat": "Family. [fam-i-ly] noun. The people who save you a seat at the table. Family is built from shared meals, old stories and forgiveness offered more than once. It is where you can arrive tired, late and imperfect and still belong.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside a beige armchair",
+   "in a light oak frame on a wooden floor beside an olive tree in a wicker basket",
+   "in a dark wood frame above a beige sofa with white and pink cushions"
+  ]
+ },
+ "wife-definition": {
+  "did": "SD018-0016",
+  "nama": "Wife Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "WIFE in black serif capitals over gray handwriting on warm cream, with a definition about hurrying home. For a bedroom, an anniversary or a first house.",
+  "ayat": "Wife. [wife] noun. The person who turns a house into the place you hurry back to. A wife is a partner in every plan, a steady voice in the hard seasons and the best part of coming home.",
+  "alt": [
+   "in a light oak frame on a wooden sideboard beside green branches in a glass vase",
+   "in a light oak frame on a wooden floor beside a leafy green plant",
+   "in a dark wood frame above a bedside table with a cream lamp"
+  ]
+ },
+ "aunt-definition": {
+  "did": "SD018-0018",
+  "nama": "Aunt Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "AUNT in black serif capitals on warm cream, with gray handwriting and a warm definition. For a birthday, a new baby announcement or the one who comes to every recital.",
+  "ayat": "Aunt. [aunt] noun. A trusted grown-up just outside the walls of home. An aunt listens without judging, remembers every birthday and shows up to the recitals, becoming the person you can tell anything.",
+  "alt": [
+   "in a light oak frame on a wooden floor with leaf shadows",
+   "in a light oak frame on a wooden floor beside a beige chair",
+   "in a dark wood frame above a cream armchair on a light green wall"
+  ]
+ },
+ "siblings-definition": {
+  "did": "SD018-0024",
+  "nama": "Siblings Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "SIBLINGS in black serif capitals over gray handwriting on warm cream, for people who shared a back seat. For a family room, a playroom or a photo wall.",
+  "ayat": "Siblings. [sib-lings] noun. The people who shared your childhood. Siblings know the old house, the family rules and exactly how to make you laugh at the wrong moment. Nobody else remembers it the way they do.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside a round wooden table",
+   "in a light oak frame on a pink wall beside white tulips",
+   "in a black frame above a window seat with green cushions"
+  ]
+ },
+ "grandma-definition": {
+  "did": "SD018-0009",
+  "nama": "Grandma Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "GRANDMA in black serif capitals on warm cream, with soft gray handwriting and a definition with cookies in it. For her living room, her kitchen or yours.",
+  "ayat": "Grandma. [grand-ma] noun. A mother with more time and a softer chair. Grandma keeps the good cookies, the old photographs and the family stories, and she believes in you with a certainty that never needs explaining.",
+  "alt": [
+   "in a light oak frame on a rattan chair beside pampas grass",
+   "in a light oak frame on a white ledge beside baby’s breath",
+   "in a light oak frame above a green velvet armchair with a floor lamp"
+  ]
+ },
+ "husband-definition": {
+  "did": "SD018-0015",
+  "nama": "Husband Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "HUSBAND in black serif capitals over gray handwriting on warm cream, with a definition about grocery lists and quiet evenings. For a bedroom or an anniversary.",
+  "ayat": "Husband. [hus-band] noun. The partner you chose and keep choosing. A husband shares the grocery list, the inside jokes and the quiet end of the day, and builds a life with you one ordinary evening at a time.",
+  "alt": [
+   "in a black frame on a wooden floor beside a rattan cabinet",
+   "in a light oak frame on a wooden shelf beside a small plant",
+   "in a dark wood frame above a bedside table with a globe lamp"
+  ]
+ }
+}

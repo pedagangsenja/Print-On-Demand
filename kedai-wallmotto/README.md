@@ -268,3 +268,14 @@ Contoh format:
 ```
 
 Semua angka di atas anggaran Claude, bukan angka Google. 18 produk pertama (`LAMA` dalam `teks.py`) kekal ikut peraturan lama; bila satu ditulis semula dalam format baharu, peraturan baharu terpakai. Ujian: `python3 produk/uji_teks.py`. Susun atur 1, 2 dan 3 bahagian diuji pada halaman live (390 dan 1280 px, dalam pelayar sahaja): tiada limpahan; pada desktop, bahagian ganjil meninggalkan ruang kosong di kanan.
+
+## Tukar design produk LIVE (31 Dis 2026, Courage)
+
+Skrip: `gudang/produk/SD018/_skrip/courage/ganti_live.py` (ID, SKU, harga, slug dan alamat muat turun kekal; media lama tidak dipadam). Selain galeri, design yang sama juga muncul di:
+
+- 5 gambar kecil saiz `<slug>-poster-size-<saiz>-N.webp`. `f11_size_images()` membiarkan fail bertarikh PALING LAMA menang, jadi gambar baharu diberi tarikh media awal (1 Dis 2026).
+- Butang Save (meta `f11_pin_image`) dan giliran plugin pin.
+- Laman utama: tema mencari `home-sizes-courage-definition.`; fail terbaru menang. Nama `...definition.m1293-poster-framed-v4-3.webp` juga membuat tema menanda gambar AI sendiri.
+- Fail induk digital: selepas `naik_induk.py naik`, DELETE lalu POST `f11/v1/digital/<slug>` supaya JPG lama tidak dihantar.
+
+Nama gambar bilik mesti `-poster-framed-vN-N.webp`; nama lain (cth. `v3b`) tidak ditanda AI.
