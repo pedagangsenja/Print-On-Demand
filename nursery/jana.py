@@ -22,8 +22,8 @@ KERJA = {
                         "one paw hanging down. Leafy vines hang from the top.", w="golden honey yellow"),
     "SF": GAYA.format(a="A tall soft pink flamingo stands on one leg in shallow water with a tiny fluffy grey chick beside it. A few rounded clouds "
                         "in pale dusty blue float at the top.", w="dusty rose pink"),
-    "SK": GAYA.format(a="A mother koala with fluffy grey fur hugs a pale eucalyptus trunk that runs up the page, with a baby koala riding on her "
-                        "back. Long eucalyptus leaves hang from the top.", w="soft silver grey"),
+    "SK": GAYA.format(a="One fluffy grey baby koala hugs a pale eucalyptus trunk that runs up the page with both arms, cheek resting on the "
+                        "bark. Long eucalyptus leaves hang from the top.", w="soft silver grey"),
 }
 
 

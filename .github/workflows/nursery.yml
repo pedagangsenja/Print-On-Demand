@@ -13,8 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [SZ, SR, SH, SL, SF, SK]
-        benih: [11, 27]
+        k: [SR, SF, SK]
+        benih: [42, 58, 73, 91]
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: nursery, fetch-depth: 1}
@@ -22,9 +22,12 @@ jobs:
         with: {python-version: "3.12"}
       - run: |
           lscpu | sed -n 's/^Model name: */CPU /p'
+          # mesin tanpa bf16 (AMD Zen 3) ambil lebih 40 minit segambar: langkau
+          if grep -qE 'amx_bf16|avx512_bf16' /proc/cpuinfo; then echo "OK=1" >> "$GITHUB_ENV"; else echo "CPU perlahan, langkau"; exit 0; fi
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q diffusers==0.42.0 transformers accelerate
-      - working-directory: nursery
+      - if: env.OK == '1'
+        working-directory: nursery
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python jana.py ${{ matrix.k }} ${{ matrix.benih }}
