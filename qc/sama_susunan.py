@@ -128,22 +128,69 @@ def skala_baris(A,B):
     Ditambah 31 Dis 2026: banding() mengecilkan setiap baris kepada saiz sama, jadi teks kecil yang 20% lebih besar (SD045-0071 11x14) terlepas"""
     d,PA,da=A;dB,PB,db=B;R,RB=baris_y(d),baris_y(dB);o=[]
     def padan(q,p):
-        if len(q)<6 or len(p)<6:return None
+        if len(q)<6 or len(p)<6:return 0,None
         m=[x[0] for x in cv2.BFMatcher().knnMatch(da[q],db[p],k=2) if len(x)==2 and x[0].distance<.85*x[1].distance]
-        if len(m)<6:return None
+        if len(m)<6:return 0,None
         T,n=cv2.estimateAffinePartial2D(PA[q][[x.queryIdx for x in m]],PB[p][[x.trainIdx for x in m]],ransacReprojThreshold=3,maxIters=4000,confidence=.999)
-        return round(float(np.hypot(T[0,0],T[1,0])),4) if n is not None and n.sum()>=max(8,.35*len(m)) else None
+        return (int(n.sum()),round(float(np.hypot(T[0,0],T[1,0])),4)) if n is not None and n.sum()>=max(8,.35*len(m)) else (0,None)
     dalam=lambda P,r:np.where((P[:,1]>=r[0]-3)&(P[:,1]<=r[1]+3))[0]
-    for i,r in enumerate(R):   # baris yang sama dahulu: kata berulang (SD059-0072 REST besar + REST kecil) boleh tersilap padan
-        q=dalam(PA,r);s=padan(q,dalam(PB,RB[i])) if len(R)==len(RB) else None
-        o.append(s if s else padan(q,np.arange(len(PB))))
+    for i,r in enumerate(R):   # baris yang sama DAN seluruh gambar, ambil titik terbanyak: kata berulang (SD059-0072 REST) atau garisan yang hilang (SD044-0043) boleh tersilap padan
+        q=dalam(PA,r);s=padan(q,dalam(PB,RB[i])) if len(R)==len(RB) else (0,None);w=padan(q,np.arange(len(PB)));o.append((s if s[0]>=w[0] else w)[1])
     return o
 def beza_skala(o):s=[x for x in o if x];return round(max(s)/min(s)-1,3) if len(s)>1 else None
-TEPAT=.01
-def sahkan(a,b):
-    """'saiz' oleh rapi() pada perenggan kecil boleh jadi ralat kotak 1-2 piksel. Terima HANYA jika skala setiap baris sama dalam 1% DAN gambar jalur demi jalur sama.
-    Diukur 31 Dis: 142 pasangan yang memang salah padanan <= 0.602; 18 pasangan SD044 yang sama >= 0.984. Skala sahaja TIDAK cukup (109 daripada 502 pasangan salah lulus)"""
-    v,d=blok(a,b);return v>=BLOK[0] and d<=BEZA
+def pj(im,W=1200):
+    im=cv2.resize(im,(W,round(W*im.shape[0]/im.shape[1])),interpolation=cv2.INTER_AREA).astype(np.float32);bg=np.median(im[:60].reshape(-1,3),0);d=np.abs(im-bg).max(2);return np.clip(d*255/max(np.percentile(d,99.5),60),0,255).astype(np.float32)
+def baris_t(d):
+    y=(d>60).sum(1)>0;R=[];i=0
+    while i<len(y):
+        if y[i]:
+            j=i
+            while j<len(y) and y[j]:j+=1
+            R.append([i,j]);i=j
+        else:i+=1
+    return [r for r in R if r[1]-r[0]>5]
+def cari(C,I,T):
+    if T.shape[1]>C.shape[1] or T.shape[0]>C.shape[0]:return -1.,(0,0)
+    r=cv2.matchTemplate(C,T,cv2.TM_CCOEFF_NORMED);H,W=T.shape   # kawasan kosong memberi 1 palsu: tapis ikut dakwat
+    e=I[H:,W:]-I[:-H,W:]-I[H:,:-W]+I[:-H,:-W];r[e<.5*T.sum()]=-1;_,v,_,q=cv2.minMaxLoc(r);return float(v),q
+def lebih(C,T,q,w):
+    """beza dakwat tertinggi dalam petak kecil w x w (0..1): satu kata pendek ("a", "is") yang berpindah baris nampak di sini walaupun padanan keseluruhan tinggi"""
+    P=C[q[1]:q[1]+T.shape[0],q[0]:q[0]+T.shape[1]];b=lambda x:cv2.blur(x,(w,w))
+    return float(np.abs(b(P)-b(T)).max()/255)
+def tiap(a,b,s,BAIK=.975):
+    """[(y, tinggi, padanan, skala baris, beza petak)] setiap baris design dicari terus dalam b, dengan ruang kosong kiri-kanan (kata tambah / hilang dikesan)"""
+    A,B=pj(a),pj(b);o=[];P=130;K={}
+    def kanvas(g):                            # huruf besar dibanding pada saiz kecil (laju); perenggan kecil pada saiz penuh
+        if g not in K:c=cv2.GaussianBlur(cv2.copyMakeBorder(cv2.resize(B,None,fx=g,fy=g,interpolation=cv2.INTER_AREA) if g<1 else B,P,P,P,P,cv2.BORDER_CONSTANT),(0,0),1);K[g]=(c,cv2.integral(c.astype(np.float64)))
+        return K[g]
+    for y0,y1 in baris_t(A):
+        h=y1-y0
+        if h<=10:continue                     # garisan hiasan
+        g=1 if h<=130 else .25;C,I=kanvas(g)
+        x=np.where((A[y0:y1]>60).any(0))[0];R=cv2.copyMakeBorder(A[y0:y1,x[0]:x[-1]+1],2,2,0,0,cv2.BORDER_CONSTANT);m=min(round(1.5*h),60) if h<=130 else 3;v=(-1.,0);M={}
+        def uji(e):
+            f=s*(1+e)*g;T=cv2.resize(R,(max(4,round(R.shape[1]*f)),max(4,round(R.shape[0]*f))),interpolation=cv2.INTER_AREA);T=cv2.GaussianBlur(cv2.copyMakeBorder(T,0,0,m,m,cv2.BORDER_CONSTANT),(0,0),1);n,q=cari(C,I,T);M[e]=(T,q);return n,e
+        for e in (0,.004,-.004,.01,-.01,.02,-.02,.03,-.03,.04,-.04,.05,-.05):
+            v=max(v,uji(e))
+            if v[0]>=BAIK:break
+        if .8<v[0]<.985:                      # haluskan sekitar padanan terbaik
+            c=v[1]
+            for e in (c+.0025,c-.0025,c+.005,c-.005):v=max(v,uji(round(e,4)))
+        w=max(5,round((min(h,34)*.4 if h<=130 else h*.12)*g))
+        o.append((y0,h,round(v[0],3),v[1],round(lebih(C,*M[v[1]],w),3)))
+    return o
+BARIS=.95;PETAK=(.25,.5)  # beza petak maksimum: teks kecil (tinggi <= 130 px pada lebar 1200), huruf besar. Diukur 31 Dis: sama <= 0.09 / 0.363; kata 'a' atau 'is' berpindah baris >= 0.54
+luar=lambda q:q[4]>PETAK[q[1]>130]
+def semua(D,SD,x):
+    """keputusan satu nisbah lawan design: [lulus, sebab, beza skala (huruf), padanan baris terendah, beza petak tertinggi, julat skala baris].
+    SETIAP baris design dicari terus dalam gambar lain dan sebaliknya. Diuji 31 Dis pada 503 pasangan yang ditanda cara lama: 479 salah ditangkap, 24 lagi dilihat dengan mata = sama.
+    rapi() (cara lama) terlepas perenggan kecil yang dipecah lain (46 draf SD044, 5x7 dan A) dan teks kecil yang tidak mengecil bersama tajuk (21 draf SD045)"""
+    S=[q for q in skala_baris(SD,ciri_sift(x)) if q];v=beza_skala(S);s=float(np.median(S)) if S else 1.
+    T=tiap(D,x,s);U=tiap(x,D,1/s)
+    if not T or not U:return [False,'kosong',v,0.,1.,None]
+    m=min(q[2] for q in T+U);e=round(max(max(q[3] for q in V)-min(q[3] for q in V) for V in (T,U)),4)
+    b='baris' if m<BARIS or any(map(luar,T+U)) else 'saiz' if e>BEZA+.003 or (v is not None and v>BEZA) else ''
+    return [not b,b,v,m,max(q[4] for q in T+U),e]
 def tapis(g):g=np.log(g.astype(np.float32)+12);g=g-cv2.GaussianBlur(g,(0,0),9);return g/np.sqrt(cv2.GaussianBlur(g*g,(0,0),22)+2e-4)
 def lekat(ind,mk):
     """bahagian petak berdakwat dalam mockup (rata) yang sepadan dengan fail induk nisbah yang sama"""
@@ -187,21 +234,17 @@ def satu(k):
     if D is None:return k,{'ralat':'tiada fail induk 2x3'}
     SD=ciri_sift(D)
     for z in ('3x4','4x5','5x7','11x14','letter','a'):
-        x=cv2.imread(f'{CK}/{k}_{z}.png');r=R['nisbah'][z]=[False,'tiada fail'] if x is None else [bool(q) if i==0 else q for i,q in enumerate(rapi(D,x))]
-        if x is not None:
-            v=beza_skala(skala_baris(SD,ciri_sift(x)));r.append(v)
-            if r[0] and v is not None and v>BEZA:r[:2]=[False,'saiz']
-            elif r[1]=='saiz' and v is not None and v<=TEPAT and sahkan(D,x):r[:2]=[True,'']
+        x=cv2.imread(f'{CK}/{k}_{z}.png');R['nisbah'][z]=[False,'tiada fail'] if x is None else semua(D,SD,x)
     for p in sorted(glob.glob(f'{G}/{k[:5]}/{k}/{k}-M*.webp')):
         m=p[-10:-5];r=rata(cv2.imread(p),m);z=NZ[_S[m]['saiz']];v=lekat(cv2.imread(f'{CK}/{k}_{z}.png'),r);n=z=='2x3' or R['nisbah'][z][0];R['mockup'][m]=[v>=LEKAT and n,z,v]
-    q=cv2.imread(f'{G}/{k[:5]}/{k}/{k}-design.webp');R['design']=q is not None and rapi(D,q)[0]
+    q=cv2.imread(f'{G}/{k[:5]}/{k}/{k}-design.webp');R['design']=q is not None and semua(D,SD,q)[0]
     return k,R
 def main():
     a=sys.argv[1:]
     if not a:sys.exit(__doc__)
     if a[0]=='--banding':
         D=cv2.imread(a[1]);g=0
-        for p in a[2:]:x=cv2.imread(p);r=rapi(D,x);v=beza_skala(skala_baris(ciri_sift(D),ciri_sift(x)));r=(False,'saiz')+tuple(r[2:])+(v,) if r[0] and v is not None and v>BEZA else tuple(r)+(v,);g+=not r[0];print('LULUS' if r[0] else 'GAGAL',*r[1:],p)
+        for p in a[2:]:r=semua(D,ciri_sift(D),cv2.imread(p));g+=not r[0];print('LULUS' if r[0] else 'GAGAL',*r[1:],p)
         sys.exit(bool(g))
     if a[0]=='--mockup':v=lekat(cv2.imread(a[2]),rata(cv2.imread(a[3]),a[1]));print('LULUS' if v>=LEKAT else 'GAGAL',v);sys.exit(v<LEKAT)
     s=a[0];ids=[x for x in a[a.index('--id')+1:] if x.startswith(s+'-')] if '--id' in a else sorted(os.path.basename(p) for p in glob.glob(f'{G}/{s}/{s}-[0-9]*') if os.path.isdir(p));S=slugmap(s);J=[]
