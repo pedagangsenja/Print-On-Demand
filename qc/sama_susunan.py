@@ -69,8 +69,36 @@ def jalur(d):
     for i,j in M:
         q=b[i:j];x=np.where(q.any(0))[0];q=q[:,x[0]:x[-1]+1];o.append((cv2.GaussianBlur(cv2.resize(q.astype(np.float32),(384,32),interpolation=cv2.INTER_AREA),(0,0),1.6),q.shape[1]/L,q.shape[0]/L))
     return o
+def kumpulan(im,W=1200):
+    """kumpulan baris yang dipisah ruang besar: kotak dakwat setiap kumpulan (skrip nipis di atas huruf besar kekal satu kumpulan)"""
+    im=cv2.resize(im,(W,round(W*im.shape[0]/im.shape[1])),interpolation=cv2.INTER_AREA).astype(np.float32).mean(2);b=np.median(im);d=np.abs(im-b)
+    m=round(W*.035);d[:m]=0;d[-m:]=0;d[:,:m]=0;d[:,-m:]=0;q=(d>40)
+    y=np.where(q.sum(1)>1)[0]
+    if len(y)<20:return []
+    G=[];i=y[0];p=i
+    for v in y[1:]:
+        if v-p>W*.07:G.append((i,p));i=v
+        p=v
+    G.append((i,p));o=[]
+    for i,j in G:
+        x=np.where(q[i:j+1].any(0))[0];o.append((d[i:j+1,x[0]:x[-1]+1],x[-1]-x[0]+1,j-i+1))
+    return o
+def blok(a,b):
+    """(padanan jalur terendah, beza saiz tertinggi) dua gambar RATA: gambar sama yang dikecilkan sekata.
+    Untuk gaya skrip nipis bertindih huruf besar (SD018), di mana potongan baris oleh jalur() tidak stabil"""
+    A,B=kumpulan(a),kumpulan(b)
+    if not A or len(A)!=len(B):return 0.,9.
+    k=[q[1]/p[1] for p,q in zip(A,B)]+[q[2]/p[2] for p,q in zip(A,B)];d=max(k)/min(k)-1;v=1.
+    for p,q in zip(A,B):
+        w=700;h=round(700*p[2]/p[1]);f=lambda z:cv2.GaussianBlur(cv2.resize(z,(w,h),interpolation=cv2.INTER_AREA),(0,0),1.5)
+        P,Q=f(p[0]),cv2.copyMakeBorder(f(q[0]),4,4,4,4,cv2.BORDER_CONSTANT)
+        for y in range(0,max(h-40,1),40):   # jalur demi jalur: satu baris yang lain tidak boleh tersembunyi dalam blok besar
+            T=P[y:y+80]
+            if T.max()>40:v=min(v,float(cv2.matchTemplate(Q[y:y+len(T)+8],T,cv2.TM_CCOEFF_NORMED).max()))
+    return round(v,3),round(float(d),3)
+BLOK=(.93,.03)  # diukur SD018 31 Dis: 456 pasangan sama 0.945-1.0 (beza <= 0.019); pasangan berbeza <= 0.912
 BEZA=.05
-def rapi(a,b):
+def rapi_baris(a,b):
     """(sama?, sebab, skor DTW, skor baris, beza saiz) dua gambar RATA bersih.
     'baris' = kata berpindah baris; 'saiz' = kata sama tetapi saiz relatif antara baris berubah (A besar B kecil mesti kekal, Azim 31 Dis 2026)"""
     v=None;A,B=jalur(dakwat(a,1000)),jalur(dakwat(b,1000));w=0.
@@ -78,6 +106,10 @@ def rapi(a,b):
     if w>=.60:
         d=max(max(abs(p[1]/q[1]-1) if min(p[1],q[1])>.04 else 0,abs(p[2]/q[2]-1)*.6 if min(p[2],q[2])>.02 else 0) for p,q in zip(A,B));return d<=BEZA,'' if d<=BEZA else 'saiz',v,round(w,2),round(d,3)
     v=banding(a,b);return v>=HAD,'' if v>=HAD else 'baris',v,round(w,2),None
+def rapi(a,b):
+    r=rapi_baris(a,b)
+    if r[0]:return r
+    v,d=blok(a,b);return (True,'',r[2],v,d) if v>=BLOK[0] and d<=BLOK[1] else r
 def tapis(g):g=np.log(g.astype(np.float32)+12);g=g-cv2.GaussianBlur(g,(0,0),9);return g/np.sqrt(cv2.GaussianBlur(g*g,(0,0),22)+2e-4)
 def lekat(ind,mk):
     """bahagian petak berdakwat dalam mockup (rata) yang sepadan dengan fail induk nisbah yang sama"""
