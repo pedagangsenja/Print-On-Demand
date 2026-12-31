@@ -277,6 +277,7 @@ Skrip: `gudang/produk/SD018/_skrip/courage/ganti_live.py` (ID, SKU, harga, slug 
 - Butang Save (meta `f11_pin_image`) dan giliran plugin pin.
 - Laman utama: tema mencari `home-sizes-courage-definition.`; fail terbaru menang. Nama `...definition.m1293-poster-framed-v4-3.webp` juga membuat tema menanda gambar AI sendiri.
 - Fail induk digital: selepas `naik_induk.py naik`, DELETE lalu POST `f11/v1/digital/<slug>` supaya JPG lama tidak dihantar.
+- `f11_size_images()` membaca 10 fail sahaja: selepas set gambar kecil saiz baharu dimuat naik, padam set lama yang diganti supaya jumlah kekal 10. Skrip gabungan untuk dua produk: `gudang/produk/SD018/_skrip/v5/live/live.py`.
 
 Nama gambar bilik mesti `-poster-framed-vN-N.webp`; nama lain (cth. `v3b`) tidak ditanda AI.
 
