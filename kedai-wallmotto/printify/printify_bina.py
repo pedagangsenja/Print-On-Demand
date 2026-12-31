@@ -19,13 +19,13 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 import giliran  # noqa: E402  giliran antara thread
 class Giliran:
     """Satu permintaan ke wallmotto.com pada satu masa + jeda (Hostinger menyekat laman 31 Dis 2026 kerana muat naik selari). Printify tidak terjejas."""
-    kunci,akhir,JEDA=threading.Lock(),0.0,float(os.environ.get('JEDA_KEDAI','1.5'))
+    kunci,akhir,mula,rehat,JEDA=threading.Lock(),0.0,0.0,0.0,float(os.environ.get('JEDA_KEDAI','1.5'))  # rehat = 2 x masa permintaan tadi: pelayan sibuk paling banyak 1/3 masa
     def __enter__(s):
         s.kunci.acquire()
-        try: giliran.ambil(); time.sleep(max(0,Giliran.akhir+s.JEDA-time.time()))
+        try: giliran.ambil(); time.sleep(max(0,Giliran.akhir+max(s.JEDA,Giliran.rehat)-time.time())); Giliran.mula=time.time()
         except BaseException: s.kunci.release(); raise
     def __exit__(s,*_):
-        Giliran.akhir=time.time(); giliran.siap(); s.kunci.release()
+        Giliran.akhir=time.time(); Giliran.rehat=min(60,2*(Giliran.akhir-Giliran.mula)); giliran.siap(); s.kunci.release()
 def disekat(kod,badan):
     """Halaman captcha Hostinger = pelayan terbeban. Hentikan SEMUA kerja; jangan ulang dan jangan pintas."""
     if kod==403 and 'Bot Verification' in badan:

@@ -9,10 +9,11 @@ def api(m,p,badan=None,fail=None):
     a=['curl','-s','-m','180','-u',A,'-X',m,B+p]
     if fail: a+=['-H','Content-Type: application/octet-stream','-H','X-Sha256: '+hashlib.sha256(open(fail,'rb').read()).hexdigest(),'--data-binary','@'+fail]
     elif badan is not None: a+=['-H','Content-Type: application/json','--data-binary','@-']
-    giliran.ambil(); time.sleep(float(os.environ.get('JEDA_KEDAI','1.5')))
-    o=subprocess.run(a,input=json.dumps(badan) if badan is not None else None,capture_output=True,text=True).stdout; giliran.siap()
+    giliran.ambil(); time.sleep(max(float(os.environ.get('JEDA_KEDAI','1.5')),api.rehat)); t=time.time()
+    o=subprocess.run(a,input=json.dumps(badan) if badan is not None else None,capture_output=True,text=True).stdout; giliran.siap(); api.rehat=min(60,2*(time.time()-t))
     if 'Bot Verification' in o: giliran.tanda_sekat(); sys.exit('BERHENTI: Hostinger menyekat (Bot Verification). Tunggu sekurang-kurangnya 30 minit.')
     return json.loads(o)
+api.rehat=0  # rehat 2 x masa permintaan tadi: pelayan sibuk paling banyak 1/3 masa
 def satu(s): return api('GET','f11/v1/digital?slug='+s)['design'][s]  # satu design sahaja, sha256 penuh (tema v0.11.82)
 def naik(F,s):
     fs=sorted(glob.glob(f'{F}/{s}/*'),key=lambda f:f.endswith('.json'))  # rekod.json terakhir
