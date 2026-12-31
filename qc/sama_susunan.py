@@ -113,10 +113,8 @@ def rapi(a,b):
 def ciri_sift(im,W=1200):
     im=cv2.resize(im,(W,round(W*im.shape[0]/im.shape[1])),interpolation=cv2.INTER_AREA if im.shape[1]>W else cv2.INTER_CUBIC).astype(np.float32);bg=np.median(im[:60].reshape(-1,3),0);d=np.abs(im-bg).max(2)
     d=np.clip(d*255/max(np.percentile(d,99.5),60),0,255).astype(np.uint8);k,f=cv2.SIFT_create(6000,contrastThreshold=.02).detectAndCompute(d,None);return d,np.float32([q.pt for q in k]).reshape(-1,2),f
-def skala_baris(A,B):
-    """[skala setiap baris design] daripada titik padanan huruf (None = tidak dapat diukur, cth garisan). Skala semua baris mesti sama.
-    Ditambah 31 Dis 2026: banding() mengecilkan setiap baris kepada saiz sama, jadi teks kecil yang 20% lebih besar (SD045-0071 11x14) terlepas"""
-    d,PA,da=A;_,PB,db=B;y=(d>60).sum(1)>1;R=[];i=0;o=[]
+def baris_y(d):
+    y=(d>60).sum(1)>1;R=[];i=0
     while i<len(y):
         if y[i]:
             j=i
@@ -124,14 +122,21 @@ def skala_baris(A,B):
             if j-i>.006*d.shape[1]:R.append((i,j))
             i=j
         else:i+=1
-    for y0,y1 in R:
-        q=np.where((PA[:,1]>=y0-3)&(PA[:,1]<=y1+3))[0];s=None
-        if len(q)>=6:
-            m=[x[0] for x in cv2.BFMatcher().knnMatch(da[q],db,k=2) if len(x)==2 and x[0].distance<.85*x[1].distance]
-            if len(m)>=6:
-                T,n=cv2.estimateAffinePartial2D(PA[q][[x.queryIdx for x in m]],PB[[x.trainIdx for x in m]],ransacReprojThreshold=3,maxIters=4000,confidence=.999)
-                if n is not None and n.sum()>=max(8,.35*len(m)):s=round(float(np.hypot(T[0,0],T[1,0])),4)
-        o.append(s)
+    return R
+def skala_baris(A,B):
+    """[skala setiap baris design] daripada titik padanan huruf (None = tidak dapat diukur, cth garisan). Skala semua baris mesti sama.
+    Ditambah 31 Dis 2026: banding() mengecilkan setiap baris kepada saiz sama, jadi teks kecil yang 20% lebih besar (SD045-0071 11x14) terlepas"""
+    d,PA,da=A;dB,PB,db=B;R,RB=baris_y(d),baris_y(dB);o=[]
+    def padan(q,p):
+        if len(q)<6 or len(p)<6:return None
+        m=[x[0] for x in cv2.BFMatcher().knnMatch(da[q],db[p],k=2) if len(x)==2 and x[0].distance<.85*x[1].distance]
+        if len(m)<6:return None
+        T,n=cv2.estimateAffinePartial2D(PA[q][[x.queryIdx for x in m]],PB[p][[x.trainIdx for x in m]],ransacReprojThreshold=3,maxIters=4000,confidence=.999)
+        return round(float(np.hypot(T[0,0],T[1,0])),4) if n is not None and n.sum()>=max(8,.35*len(m)) else None
+    dalam=lambda P,r:np.where((P[:,1]>=r[0]-3)&(P[:,1]<=r[1]+3))[0]
+    for i,r in enumerate(R):   # baris yang sama dahulu: kata berulang (SD059-0072 REST besar + REST kecil) boleh tersilap padan
+        q=dalam(PA,r);s=padan(q,dalam(PB,RB[i])) if len(R)==len(RB) else None
+        o.append(s if s else padan(q,np.arange(len(PB))))
     return o
 def beza_skala(o):s=[x for x in o if x];return round(max(s)/min(s)-1,3) if len(s)>1 else None
 TEPAT=.01
