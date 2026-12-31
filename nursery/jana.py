@@ -5,25 +5,26 @@ import torch
 from diffusers import Flux2KleinPipeline
 from huggingface_hub import snapshot_download
 
-GAYA = ("Whimsical watercolor safari nursery art print, one full tall portrait illustration on clean off-white paper. {a} Lush jungle plants "
-        "frame the scene: slender leafy sprigs, rounded monstera leaves, ferns and tufts of grass cover the whole ground along the bottom edge "
-        "and climb up both sides, a few loose small leaves float in the open sky. Muted earthy palette of sage green, dusty teal green, olive, "
-        "warm ochre, caramel brown and soft peach, with {w}. Visible granulating watercolor washes, fine hand painted leaf veins, soft brush "
-        "texture, simple rounded shapes, small dark friendly eyes, peach blush cheeks, gentle smile, calm storybook mood. The animal is large "
-        "and fills the middle of the page. The sky is plain off-white paper.")
+GAYA = ("Sweet simple watercolor nursery print for a baby room, tall portrait page painted edge to edge on warm ivory paper. {a} The animal is a "
+        "cute rounded baby character with a very big round head, a small chubby body, short legs and simple smooth shapes, painted as soft "
+        "colour washes with blurry gentle edges instead of drawn lines, flat simple fur, tiny black dot eyes or happy closed curved eyes, a "
+        "small smile and round peach blush cheeks. The animal is very large and takes up the middle and lower half of the page. Big broad "
+        "leaves in two tones, deep dusty teal green and pale straw yellow olive, with thin white veins, rise from the bottom corners and run "
+        "off the page edges on the left, right and bottom, above a strip of short soft grass. A couple of single leaf sprigs float in the sky. "
+        "Limited muted palette: dusty teal green, pale olive yellow, caramel, honey, warm grey, peach{w}. Mottled watercolor pigment texture.")
 KERJA = {
-    "SZ": GAYA.format(a="A baby zebra with soft charcoal stripes stands in side view and turns its head to the viewer, under a flat topped acacia "
-                        "tree whose canopy spreads across the top of the page. Two small ochre butterflies fly near its ears.", w="soft charcoal grey"),
-    "SR": GAYA.format(a="A chubby baby rhino with warm grey skin and one tiny horn sits facing the viewer. A small peach coloured bird stands on its "
-                        "head. Large banana leaves arch in from the top left corner.", w="warm dove grey"),
-    "SH": GAYA.format(a="A round baby hippo stands in a pale blue pond among lily pads, smiling to the left. A slender papyrus clump rises behind it "
-                        "and a pale crescent moon hangs in the sky.", w="dusty blue"),
-    "SL": GAYA.format(a="A sleepy leopard cub with golden fur and soft brown rosettes lies along a thick curved tree branch that crosses the page, "
-                        "one paw hanging down. Leafy vines hang from the top.", w="golden honey yellow"),
-    "SF": GAYA.format(a="A tall soft pink flamingo stands on one leg in shallow water with a tiny fluffy grey chick beside it. A few rounded clouds "
-                        "in pale dusty blue float at the top.", w="dusty rose pink"),
-    "SK": GAYA.format(a="One fluffy grey baby koala hugs a pale eucalyptus trunk that runs up the page with both arms, cheek resting on the "
-                        "bark. Long eucalyptus leaves hang from the top.", w="soft silver grey"),
+    "SZ": GAYA.format(a="A baby zebra with a few wide soft charcoal stripes sits and smiles with closed happy eyes, under a rounded acacia tree at the "
+                        "upper left. One caramel butterfly flies beside its ear.", w=", soft charcoal"),
+    "SR": GAYA.format(a="A baby rhino in smooth warm grey with one small rounded horn sits facing forward. A small honey coloured bird stands on its "
+                        "head. A large broad banana leaf arches in from the upper left corner.", w=""),
+    "SH": GAYA.format(a="A baby hippo in smooth blue grey stands in a small pale blue puddle and smiles. A pale honey crescent moon with a sleepy smiling "
+                        "face hangs in the upper right, with two small dusty blue clouds.", w=", dusty blue"),
+    "SL": GAYA.format(a="A baby leopard in honey yellow with a few simple caramel spots lies on a thick rounded tree branch, sleeping with closed eyes, "
+                        "its short tail hanging down. A leafy vine hangs from the upper right corner.", w=""),
+    "SF": GAYA.format(a="A baby flamingo in soft peach pink with a round fluffy body stands on one leg in a small pale blue puddle. Two dusty blue clouds and "
+                        "a small honey sun float at the top.", w=", soft pink"),
+    "SK": GAYA.format(a="A baby koala in smooth warm grey with big round fluffy ears hugs a pale tree trunk with caramel bands, eyes closed and smiling. "
+                        "Broad leaves spread from the top of the trunk.", w=""),
 }
 
 
