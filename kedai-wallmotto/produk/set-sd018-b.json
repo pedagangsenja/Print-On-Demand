@@ -1,0 +1,604 @@
+{
+ "cousin-definition": {
+  "did": "SD018-0020",
+  "nama": "Cousin Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "COUSIN in black serif capitals over loose gray handwriting on warm cream, with a definition about shared grandparents and crowded tables. For a family wall, a guest room or a cousin with a new address.",
+  "ayat": "Cousin. [cous-in] noun. A first friend who happens to share your grandparents. A cousin knows the family stories from the inside, remembers the summers and the crowded tables, and feels like home in any city.",
+  "alt": [
+   "in an oak frame leaning on a cream wall beside a sunny window",
+   "in a black frame on a stone shelf beside a lit candle",
+   "in a light oak frame on a terracotta wall above a cream sofa"
+  ]
+ },
+ "patience-definition": {
+  "did": "SD018-0059",
+  "nama": "Patience Definition",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "PATIENCE in black serif capitals with gray handwriting on warm cream. The definition waters the garden in March and leaves the seeds alone in April.",
+  "ayat": "Patience. [pa-tience] noun. The ability to keep going calmly while good things are still growing out of sight. Patience waters the garden in March and does not dig up the seeds in April to check on them.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside a small olive tree",
+   "in a light oak frame on a white counter beside potted herbs",
+   "in a light oak frame on a green wall above a white dresser"
+  ]
+ },
+ "table-definition": {
+  "did": "SD018-0053",
+  "nama": "Table Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "TABLE in five black serif capitals on warm cream, with gray handwriting and a definition that counts the scratches as a record of good days. For a dining room, a breakfast corner or a busy kitchen.",
+  "ayat": "Table. [ta-ble] noun. The place where a family gathers. A table holds homework, birthday candles and conversations that run late. Its scratches and rings are a record of the best ordinary days.",
+  "alt": [
+   "in a light oak frame on a marble counter beside a bowl of lemons",
+   "in an oak frame on a wooden counter in soft window light",
+   "in a black frame on a cream wall above a small wooden table with a bowl of lemons"
+  ]
+ },
+ "niece-definition": {
+  "did": "SD018-0021",
+  "nama": "Niece Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "NIECE in black serif capitals over gray handwriting on warm cream, with a definition about fresh laughter in old traditions. For a new baby, a first bedroom or a graduation.",
+  "ayat": "Niece. [niece] noun. A bright addition to the family who quickly becomes a favorite person. A niece brings fresh laughter to old traditions, and watching her grow is a joy you get to share up close.",
+  "alt": [
+   "in a black frame on a white shelf beside a pink rose",
+   "in a light oak frame on a white shelf beside pale peonies",
+   "in a light oak frame on a terracotta wall above a white dresser with a teddy bear"
+  ]
+ },
+ "stillness-definition": {
+  "did": "SD018-0075",
+  "nama": "Stillness Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "STILLNESS in black serif capitals on warm cream, with fine gray handwriting. The definition is an early kitchen, fresh snow and a minute with nothing in it.",
+  "ayat": "Stillness. [still-ness] noun. The absence of hurry. Stillness is the early kitchen before anyone wakes, the hush of fresh snow, the moment you stop reaching. In it, you can finally hear yourself think.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside a small side table",
+   "in a light oak frame on a cream shelf beside a lit candle",
+   "in a light oak frame on a cream wall above a wooden dresser with a lamp and a mug"
+  ]
+ },
+ "roots-definition": {
+  "did": "SD018-0048",
+  "nama": "Roots Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "ROOTS in five black serif capitals on warm cream, with gray handwriting and a definition about the people and places that made you. For an entry, a study or a first home far from the old one.",
+  "ayat": "Roots. [roots] noun. The people and places that made you. Roots hold steady through every storm and every move. They are the reason you can grow tall, travel far and still know who you are.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside an olive tree",
+   "in an oak frame on a pine wall beside dried flowers",
+   "in a black frame on a blue wall above a wooden desk with small plants"
+  ]
+ },
+ "friendship-definition": {
+  "did": "SD018-0025",
+  "nama": "Friendship Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "FRIENDSHIP in black serif capitals with quick gray handwriting on warm cream. The definition is a call returned, a seat saved and the truth told gently.",
+  "ayat": "Friendship. [friend-ship] noun. A bond chosen freely and kept on purpose. Friendship is built in small moments: the call returned, the seat saved, the truth told gently. It grows deeper with every year it is tended.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside pink peonies on a stool",
+   "in a black frame on a white shelf beside pink peonies",
+   "in a light oak frame on a terracotta wall above a pink armchair"
+  ]
+ },
+ "balance-definition": {
+  "did": "SD018-0061",
+  "nama": "Balance Definition",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "BALANCE in black serif capitals over gray handwriting on warm cream, with a definition about when to push, when to rest and when to let go. For a home office or a bedroom.",
+  "ayat": "Balance. [bal-ance] noun. The art of giving each part of your life the attention it needs. Balance is not doing everything at once; it is knowing when to push, when to rest and when to simply let go.",
+  "alt": [
+   "in a light oak frame on a wooden floor in window light",
+   "in an oak frame on a cream wall in soft sunlight",
+   "in a light oak frame on a green wall above a desk with a small plant"
+  ]
+ },
+ "happiness-definition": {
+  "did": "SD018-0132",
+  "nama": "Happiness Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "HAPPINESS in black serif capitals on warm cream, with light gray handwriting and a definition that prefers small doors to grand entrances. For a kitchen, a landing or a sunny corner.",
+  "ayat": "Happiness. [hap-pi-ness] noun. A feeling of contentment and quiet pleasure. Happiness tends to arrive sideways, during a walk, a shared meal or a job well done. It prefers small doors to grand entrances.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside pink peonies on a stool",
+   "in a light oak frame against an orange wall in striped sunlight",
+   "in a light oak frame on a pink wall above a coffee machine and two cups"
+  ]
+ },
+ "fatherhood-definition": {
+  "did": "SD018-0028",
+  "nama": "Fatherhood Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "FATHERHOOD in black serif capitals with fine gray handwriting on warm cream. A definition of stories read twice, bicycles held upright and long drives.",
+  "ayat": "Fatherhood. [fa-ther-hood] noun. The steady work of raising a child. Fatherhood is bedtime stories read twice, bicycles held upright and advice given on long drives. Its reward is a hand that still reaches for yours.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside a linen armchair",
+   "in a light oak frame on a wooden floor beside a mustard armchair",
+   "in a light oak frame on a warm wall above a shelf with a teddy bear and wooden blocks"
+  ]
+ },
+ "wonder-definition": {
+  "did": "SD018-0103",
+  "nama": "Wonder Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "WONDER in black serif capitals on warm cream, with sweeping gray handwriting. The definition looks up at an ordinary sky and stays there a minute.",
+  "ayat": "Wonder. [won-der] noun. The feeling of being amazed by the world. Wonder looks up at an ordinary sky and finds it remarkable. Children have it naturally, and the lucky ones never quite grow out of it.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside a rattan chair",
+   "in a light oak frame on a pale green wall with leaf shadows",
+   "in a light oak frame on a dark green wall above a child’s bed with a teddy bear"
+  ]
+ },
+ "tranquility-definition": {
+  "did": "SD018-0157",
+  "nama": "Tranquility Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "TRANQUILITY in black serif capitals on warm cream, with thin gray handwriting. Still water, slow light through curtains and nothing left to prove today.",
+  "ayat": "Tranquility. [tran-quil-i-ty] noun. A state of deep calm. Tranquility is still water, slow light through curtains and a mind with nothing left to prove today. It is worth protecting once you have found it.",
+  "alt": [
+   "in a light oak frame on a wooden shelf beside pampas grass",
+   "in a light oak frame on a wooden floor beside a cream chair with a knit throw",
+   "in a light oak frame on a cream wall above a white cabinet with a leafy plant"
+  ]
+ },
+ "mentor-definition": {
+  "did": "SD018-0034",
+  "nama": "Mentor Definition",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "MENTOR in black serif capitals over gray handwriting on warm cream, with a definition about better questions and hard-won lessons. For a retirement, a last day or an office shelf.",
+  "ayat": "Mentor. [men-tor] noun. A guide who sees your potential before you do. A mentor shares hard-won lessons freely, asks better questions than you ask yourself and takes quiet pride in watching you go further.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside a gray armchair",
+   "in a black frame on a wooden floor beside a side table with a lamp",
+   "in an oak frame on a warm wall above a wooden table with a plant and a mug"
+  ]
+ },
+ "morning-definition": {
+  "did": "SD018-0141",
+  "nama": "Morning Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "MORNING in black serif capitals on warm cream, with gray handwriting and a definition of soft light, a warm cup and a few unclaimed minutes. For a kitchen or a breakfast nook.",
+  "ayat": "Morning. [morn-ing] noun. The first part of the day. Morning is a clean page: soft light, a warm cup and a few unclaimed minutes. However yesterday went, it arrives without holding a grudge.",
+  "alt": [
+   "in a black frame on a marble counter beside glass jars",
+   "in a light oak frame on a white counter beside a bowl of lemons",
+   "in an oak frame on a cream wall above a counter with a white teapot and two cups"
+  ]
+ },
+ "nostalgia-definition": {
+  "did": "SD018-0131",
+  "nama": "Nostalgia Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "NOSTALGIA in black serif capitals over gray handwriting on warm cream, with a definition of old songs, a grandparent’s kitchen and curled photographs. For a reading corner or a wall of family pictures.",
+  "ayat": "Nostalgia. [nos-tal-gia] noun. A tender longing for a time gone by. Nostalgia lives in old songs, the smell of a grandparent’s kitchen and photographs with curled edges. It is proof that you have loved your life.",
+  "alt": [
+   "in a black frame on a wooden floor beside dried grasses",
+   "in a black frame on a wooden shelf beside pale roses",
+   "in an oak frame on a warm wall above a wooden cabinet with a lamp and small vases"
+  ]
+ },
+ "partner-definition": {
+  "did": "SD018-0035",
+  "nama": "Partner Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "PARTNER in black serif capitals over gray handwriting on warm cream, with a definition about the other end of the couch, the plan and the worry. For an anniversary or a first place together.",
+  "ayat": "Partner. [part-ner] noun. A person who shares the weight and the joy. A partner carries the other end of the couch, the plan and the worry, and makes every good thing better by being there to see it.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside a white bed",
+   "in a light oak frame on a wooden floor beside a pink throw",
+   "in a light oak frame on a terracotta wall above a white bed"
+  ]
+ },
+ "growth-definition": {
+  "did": "SD018-0072",
+  "nama": "Growth Definition",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "GROWTH in black serif capitals on warm cream, with tall gray handwriting. The definition starts underground and ends with a pair of shoes that no longer fit.",
+  "ayat": "Growth. [growth] noun. The slow process of becoming more. Growth rarely announces itself. It happens underground first, in small choices and uncomfortable seasons, and one day you notice the old shoes no longer fit.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside a leafy tree in a white pot",
+   "in a light oak frame on a cream shelf beside a small olive tree",
+   "in a light oak frame on a green wall above a wooden desk with small plants"
+  ]
+ },
+ "solitude-definition": {
+  "did": "SD018-0091",
+  "nama": "Solitude Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "SOLITUDE in black serif capitals on warm cream, with slender gray handwriting. A long walk, a quiet cup and a door closed gently.",
+  "ayat": "Solitude. [sol-i-tude] noun. Time spent gladly in your own company. Solitude is different from loneliness. It is a long walk, a quiet cup, a door gently closed, and it returns you to others more yourself.",
+  "alt": [
+   "in a black frame on a cream boucle chair in soft sunlight",
+   "in an oak frame on a cream boucle seat against a warm wall",
+   "in a light oak frame on a cream wall above a white armchair with a pink cushion"
+  ]
+ },
+ "gathering-definition": {
+  "did": "SD018-0049",
+  "nama": "Gathering Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "GATHERING in black serif capitals over gray handwriting on warm cream, with a definition of something warm to eat and nobody wanting to leave. For a dining room or a hallway full of coats.",
+  "ayat": "Gathering. [gath-er-ing] noun. A coming together of people who matter to each other. A gathering needs little more than a table, something warm to eat and time. The best ones run long and end reluctantly.",
+  "alt": [
+   "in a light oak frame on a white shelf beside small white flowers",
+   "in an oak frame on a wooden shelf beside a mug and a candle",
+   "in a light oak frame on a green wall above a dining table with a bowl of lemons"
+  ]
+ },
+ "grandchild-definition": {
+  "did": "SD018-0023",
+  "nama": "Grandchild Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "GRANDCHILD in black serif capitals with fine gray handwriting on warm cream. A definition of picture books, slow walks and the cookie jar coming back out.",
+  "ayat": "Grandchild. [grand-child] noun. A child of your child, and a second helping of wonder. A grandchild brings back the picture books, the slow walks and the cookie jar, and makes the whole house feel younger.",
+  "alt": [
+   "in a light oak frame on a wooden shelf beside white tulips",
+   "in a light oak frame on a wooden floor beside a cream chair",
+   "in a light oak frame on a cream wall above a shelf with a teddy bear and a wooden rainbow"
+  ]
+ },
+ "creativity-definition": {
+  "did": "SD018-0085",
+  "nama": "Creativity Definition",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "CREATIVITY in black serif capitals over gray handwriting on warm cream, with a definition that calls it a habit of noticing. For a studio, a classroom or a kitchen where things get tried.",
+  "ayat": "Creativity. [cre-a-tiv-i-ty] noun. The use of imagination to make something new. Creativity is less a talent than a habit of noticing. It shows up in gardens, kitchens and notebooks, wherever someone wonders what might be possible.",
+  "alt": [
+   "in a light oak frame on a wooden floor by a paneled wall",
+   "in a light oak frame against a pine wall",
+   "in a light oak frame on a warm wall above a wooden table with pencils and blocks"
+  ]
+ },
+ "rest-definition": {
+  "did": "SD018-0098",
+  "nama": "Rest Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "REST in four black serif capitals on warm cream, with loose gray handwriting and a definition that gives you permission to do one thing less.",
+  "ayat": "Rest. [rest] noun. A pause that restores. Rest belongs to a full life the way silence belongs to music. It is an unhurried afternoon, an early night and the permission to do one thing less.",
+  "alt": [
+   "in a black frame on a wooden floor beside a white bed",
+   "in a light oak frame on a cream shelf beside a small lamp",
+   "in a light oak frame on a green wall above a cream sofa"
+  ]
+ },
+ "sisterhood-definition": {
+  "did": "SD018-0026",
+  "nama": "Sisterhood Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "SISTERHOOD in black serif capitals on warm cream, with fine gray handwriting. A definition of women who celebrate your wins as their own and remind you who you are.",
+  "ayat": "Sisterhood. [sis-ter-hood] noun. The bond between women who choose to stand beside one another. Sisterhood celebrates your wins as its own, sits with you in the hard seasons and reminds you who you are.",
+  "alt": [
+   "in a light oak frame on a pale wood shelf beside pink roses",
+   "in a light oak frame on a white shelf beside a pink peony",
+   "in a light oak frame on a plum wall above a daybed with rust pillows"
+  ]
+ },
+ "garden-definition": {
+  "did": "SD018-0055",
+  "nama": "Garden Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "GARDEN in black serif capitals on warm cream, with sweeping gray handwriting. The definition forgives a late start and gives back more than was planted.",
+  "ayat": "Garden. [gar-den] noun. A piece of ground where things are grown. A garden teaches patience without lecturing. It rewards attention, forgives a late start and gives back more than was ever planted.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside potted herbs",
+   "in a light oak frame against leafy wallpaper beside yellow tulips",
+   "in a light oak frame on a brown wall above a wooden shelf with a fern"
+  ]
+ },
+ "confidence-definition": {
+  "did": "SD018-0087",
+  "nama": "Confidence Definition",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "CONFIDENCE in black serif capitals over gray handwriting on warm cream, with a definition that walks in and takes its seat. For an office, a dressing area or a first apartment.",
+  "ayat": "Confidence. [con-fi-dence] noun. A quiet trust in your own ability. Confidence does not need to be the loudest voice in the room. It walks in, takes its seat and knows it has every right to be there.",
+  "alt": [
+   "in a black frame on a wooden floor in window light",
+   "in a black frame against a pink plaster wall",
+   "in an oak frame on a cream wall above a vanity with a round mirror"
+  ]
+ },
+ "kindness-definition": {
+  "did": "SD018-0064",
+  "nama": "Kindness Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "KINDNESS in black serif capitals on warm cream, with looping gray handwriting. The definition is a held door, a remembered name and the benefit of the doubt.",
+  "ayat": "Kindness. [kind-ness] noun. The quality of being gentle and generous. Kindness is small and practical: the door held, the name remembered, the benefit of the doubt. It costs little and is rarely forgotten by the person who received it.",
+  "alt": [
+   "in a light oak frame against floral wallpaper beside pale tulips",
+   "in a light oak frame on a wooden floor beside white tulips",
+   "in an oak frame on a pale green wall above a wooden cabinet with white tulips"
+  ]
+ },
+ "memory-definition": {
+  "did": "SD018-0045",
+  "nama": "Memory Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "MEMORY in black serif capitals over gray handwriting on warm cream. The definition keeps the sound of a laugh and the light of one afternoon.",
+  "ayat": "Memory. [mem-o-ry] noun. A moment the heart decided to keep. Memory holds the sound of a laugh, the light of one particular afternoon and the faces around an old table, long after the day itself has passed.",
+  "alt": [
+   "in a light oak frame on a stone shelf beside dried flowers",
+   "in a light oak frame against floral wallpaper beside pale roses",
+   "in a light oak frame on a cream wall above a wooden cabinet with a lamp"
+  ]
+ },
+ "bliss-definition": {
+  "did": "SD018-0155",
+  "nama": "Bliss Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "BLISS in five black serif capitals on warm cream, with relaxed gray handwriting. Bare feet on warm sand, a good book and a child asleep on your shoulder.",
+  "ayat": "Bliss. [bliss] noun. Complete and peaceful happiness. Bliss is bare feet on warm sand, an afternoon with a good book, a sleeping child on your shoulder. It is brief, and worth arranging a life around.",
+  "alt": [
+   "in a light oak frame on a white ledge beside purple flowers",
+   "in a light oak frame on a wooden floor beside a round stool",
+   "in a light oak frame on an orange wall above a bench with a red pillow"
+  ]
+ },
+ "belonging-definition": {
+  "did": "SD018-0043",
+  "nama": "Belonging Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "BELONGING in black serif capitals over gray handwriting on warm cream, with a definition of a chair pulled out and a room that is glad you came. For an entry, a guest room or a new home.",
+  "ayat": "Belonging. [be-long-ing] noun. The feeling of having a place that is yours. Belonging is a chair pulled out, your name remembered and a room that is glad you came. In it, your shoulders finally drop.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside a cream chair with a throw",
+   "in a light oak frame on a wooden floor beside a basket with a blanket",
+   "in a light oak frame on a cream wall above two knitted stools"
+  ]
+ },
+ "dream-definition": {
+  "did": "SD018-0136",
+  "nama": "Dream Definition",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "DREAM in black serif capitals on warm cream, with sweeping gray handwriting. The definition asks for time, small steps and a little nerve.",
+  "ayat": "Dream. [dream] noun. A hope held close and returned to often. A dream begins as a quiet picture of a different life. Given time, small steps and a little nerve, it has a way of becoming real.",
+  "alt": [
+   "in a light oak frame on a wooden floor beside a small side table",
+   "in a light oak frame against a lilac wall",
+   "in a light oak frame on a pale green wall above a white dresser with a lamp"
+  ]
+ },
+ "abundance-definition": {
+  "did": "SD018-0116",
+  "nama": "Abundance Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "ABUNDANCE in black serif capitals over gray handwriting on warm cream. A full table, a long friendship and a morning with nowhere to be.",
+  "ayat": "Abundance. [a-bun-dance] noun. A feeling of having more than enough. Abundance is a full table, a long friendship and a morning with nowhere to be. It is noticed far more often than it is acquired.",
+  "alt": [
+   "in a light oak frame on a pale shelf beside white hydrangeas",
+   "in a light oak frame against kitchen tiles beside a bowl of peaches",
+   "in an oak frame on a cream wall above a wooden table with oranges and a mug"
+  ]
+ },
+ "healing-definition": {
+  "did": "SD018-0109",
+  "nama": "Healing Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "HEALING in black serif capitals over gray handwriting on warm cream, with a definition that keeps its own calendar. For a slow recovery, a hard year or a quiet corner at home.",
+  "ayat": "Healing. [heal-ing] noun. The slow process of becoming whole again. Healing keeps its own calendar. It happens in rest, in honest company and in the small mornings when things hurt a little less than before.",
+  "alt": [
+   "in a light oak frame on a wooden shelf beside purple flowers in a white jug",
+   "in a light oak frame on a wooden floor beside a cream boucle chair",
+   "in a light oak frame on a warm wall above a pink daybed with pillows"
+  ]
+ },
+ "worth-definition": {
+  "did": "SD018-0128",
+  "nama": "Worth Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "WORTH in five black serif capitals on warm cream, with wide gray handwriting. The definition says it was settled the day you arrived.",
+  "ayat": "Worth. [worth] noun. The value you hold simply by being here. Worth is not earned by output or lost by rest. It was settled the day you arrived, and nothing on a list of chores can change it.",
+  "alt": [
+   "in a light oak frame on a marble shelf beside a pink rose",
+   "in a light oak frame on a wooden floor against a pink wall",
+   "in a light oak frame on a pink wall above a white cabinet with roses"
+  ]
+ },
+ "laughter-definition": {
+  "did": "SD018-0041",
+  "nama": "Laughter Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "LAUGHTER in black serif capitals over gray handwriting on warm cream, with a definition that travels around a kitchen table. For a dining nook, a family room or a noisy house.",
+  "ayat": "Laughter. [laugh-ter] noun. The sound of joy getting out. Laughter loosens the shoulders, shortens the long days and travels quickly around a kitchen table. A home with plenty of it is a rich one.",
+  "alt": [
+   "in a light oak frame on a marble counter beside a bowl of lemons",
+   "in an oak frame on a wooden shelf beside an orange mushroom lamp",
+   "in a black frame on a terracotta wall above a wooden table with two cups"
+  ]
+ },
+ "sanctuary-definition": {
+  "did": "SD018-0126",
+  "nama": "Sanctuary Definition",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Cream",
+  "huruf": "Definition",
+  "jenis": "Definition typography poster",
+  "huraian": "SANCTUARY in black serif capitals on warm cream, with fine gray handwriting. A reading chair, a garden bench or a kitchen at dawn, and nothing asked of you.",
+  "ayat": "Sanctuary. [sanc-tu-ar-y] noun. A place of safety and quiet. A sanctuary can be a reading chair, a garden bench or a kitchen at dawn. It is anywhere the world asks nothing of you for a while.",
+  "alt": [
+   "in a black frame on a wooden floor beside a cane cabinet",
+   "in an oak frame on a wooden floor beside a pink armchair",
+   "in a light oak frame on a green wall above a small table with two mugs"
+  ]
+ }
+}
