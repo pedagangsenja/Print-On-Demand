@@ -325,7 +325,7 @@ def _satu(i, g, baris):
         raise ValueError((i, tempat, "tidak renggang", bawah, dx))
     sudut = ("Photographed straight on, camera level, frame edges vertical and parallel to the picture edges." if not yaw else
              f"Photographed from a gentle three-quarter angle: the camera stands to the {'right' if yaw > 0 else 'left'} and looks slightly {'left' if yaw > 0 else 'right'}, so the wall recedes slightly while all vertical lines stay vertical.")
-    ayat = isi.replace("{F}", N.BENDA[bk].capitalize()).replace("{D}", ayatd).replace("{E}", ln).replace("{R}", "right" if s > 0 else "left").replace("{L}", "left" if s > 0 else "right")
+    ayat = isi.replace("{F}", N.BENDA[bk].replace("solid walnut", "dark brown walnut wood").capitalize()).replace("{D}", ayatd).replace("{E}", ln).replace("{R}", "right" if s > 0 else "left").replace("{L}", "left" if s > 0 else "right")
     renggang = (" A clear strip of bare wall separates the frame from everything below it." if cara == "gantung" else " There is a clear empty gap between the frame and everything beside it.")
     cahaya = CAHAYA[i % 3].format("left" if ke == 1 else "right")
     x["p"] = ("Turn this rough layout sketch into a real photograph of a lovely adult home. Keep the single picture frame at the same place, size, angle and proportions as in the sketch, and keep the furniture where it stands. It is the only frame in the room. " + ayat + renggang + " " + sudut + " " + cahaya +
@@ -342,12 +342,14 @@ S = {f"C{i:03d}": _satu(i, g, b_) for i, (g, b_) in enumerate(((g, b_) for g in 
 
 def lakaran(no, benih=1, s=2):
     A.S[no] = S[no]
-    A.kamera = kamera
+    A.kamera, cm = kamera, dict(jauh.CM)
+    jauh.CM.update({z: (cm[z][0] * 1.04, cm[z][1]) for z in cm})  # model memanjangkan bingkai ~4%
     try:
         with N._rata():
             return A.lakaran(no, benih, s)
     finally:
         A.kamera = ASAL_KAM
+        jauh.CM.update(cm)
 
 
 def arahan(no):
