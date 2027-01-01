@@ -14,28 +14,14 @@ GAYA = ("Sweet simple watercolor nursery print for a baby room, tall portrait pa
         "different small and medium sizes overlap. The sky is clean empty paper with no loose leaves. Limited muted palette: dusty teal "
         "green, olive, straw yellow, caramel, honey, warm grey, peach{w}.")
 KERJA = {
-    "SZ": GAYA.format(a="Bright daytime. A baby zebra with a few wide soft charcoal stripes stands on the grass on four short sturdy legs with four dark hooves, body turned a little to the side with a small tail, face to the viewer, closed happy eyes, beside a rounded acacia tree at the "
-                        "upper left. One caramel butterfly flies beside its ear.", w=", soft charcoal"),
-    "SR": GAYA.format(a="A baby rhinoceros in smooth warm grey sits facing forward, with one clear ivory white pointed rhino horn standing up on the middle of its nose and a tiny second horn above it. A small honey coloured bird stands on its "
-                        "head. Two large broad banana leaves, one teal and one straw yellow, arch in from the upper left corner.", w=""),
-    "SH": GAYA.format(a="Bright sunny daytime. A baby hippo calf in soft warm grey with a pink tinted muzzle stands on four short chubby legs in a shallow pale "
-                        "blue pond, body seen from the side like a real hippo, head turned to the viewer with a gentle happy smile, tiny round ears and a little tail. "
-                        "A round honey yellow sun with a smiling face and short rays shines in the upper right, with one pale cloud beside it.", w=", pale dusty blue"),
-    "SJ": GAYA.format(a="Bright sunny daytime. A baby hippo calf in soft warm grey with a pink tinted muzzle relaxes in a pale blue pond, its big round head, "
-                        "shoulders and rounded back above the water and the rest hidden under the water, soft ripples around it, closed happy eyes and a gentle smile. "
-                        "Two round lily pads and one peach water lily float beside it. A round honey yellow sun with a smiling face and short rays shines in "
-                        "the upper right, with one pale cloud beside it.", w=", pale dusty blue"),
-    "SL": GAYA.format(a="A baby leopard in warm honey caramel with simple brown spots lies on a thick rounded tree branch, sleeping with closed eyes, "
-                        "its short tail hanging down. A leafy vine hangs from the upper right corner.", w=""),
-    "SF": GAYA.format(a="A baby flamingo in soft peach pink stands on two long thin straight bird legs, with a long curved S shaped neck, a small round head, "
-                        "a short curved beak with a black tip and a round feathered body with one folded wing. A honey sun and two pale clouds are at the top.", w=", soft pink"),
-    "SK": GAYA.format(a="A real eucalyptus tree with a smooth pale grey brown trunk grows from the grass at the right side and runs up off the top of the page, with "
-                        "two natural side branches carrying hanging clusters of long narrow teal and olive leaves. A baby koala in smooth warm grey with big round "
-                        "fluffy ears clings to the side of the trunk, seen from the side, both arms wrapped around the trunk with both paws visible on the bark, "
-                        "feet gripping the trunk, eyes closed and smiling.", w=""),
-    "SP": GAYA.format(a="A baby koala in smooth warm grey with big round fluffy ears and a white tummy sits on the grass facing forward, holding one small leafy "
-                        "eucalyptus sprig in its two paws, two feet in front, eyes closed and smiling. Behind it at the upper left stands a natural eucalyptus tree "
-                        "with a pale brown trunk, spreading branches and a full soft leafy crown in teal and olive.", w=""),
+    "PD": GAYA.format(a='A baby giant panda with black ears, black eye patches, black arms and legs and a white round tummy sits on the grass facing forward, holding one short green bamboo stalk with leaves in its two paws, two feet in front, happy closed eyes. A small grove of tall natural green bamboo with jointed stems and leafy tips grows from the ground at the left side up past the top of the page.', w=', soft black'),
+    "TG": GAYA.format(a='Bright daytime. A baby tiger cub in soft honey orange with simple brown stripes and a cream muzzle and tummy stands on the grass on four short chubby legs, body seen from the side, head turned to the viewer with a gentle smile, one striped tail curved up behind it. A natural leafy tree with a brown trunk and a soft rounded crown stands behind at the upper right.', w=', soft orange'),
+    "SX": GAYA.format(a='A baby sloth in warm beige brown with a cream face and dark eye stripes hangs upside down below one thick horizontal tree branch near the upper middle, holding the branch with two arms and two legs, each with curved claws, its round smiling face turned to the viewer. The branch grows from a big natural tree trunk at the right side of the page, with leafy twigs.', w=''),
+    "TC": GAYA.format(a='A baby toucan with a soft charcoal body, cream chest and one big rounded beak in honey yellow and peach sits on a thick tree branch, seen from the side, two small feet holding the branch, one wing folded, one short tail. The branch grows from a natural tree trunk at the left side of the page, with a few green leaves and two peach blossoms.', w=', soft charcoal'),
+    "CR": GAYA.format(a='Bright sunny daytime. A chubby baby crocodile in soft sage green with a cream tummy lies on a sandy river bank beside a pale blue river, seen from the side, four short legs, one long tail with small soft bumps along the back, mouth closed in a gentle smile, head turned a little to the viewer. A round honey sun with a smiling face and short rays and one pale cloud are at the upper right.', w=', pale dusty blue'),
+    "MK": GAYA.format(a='Bright daytime. Two baby meerkats in warm sandy beige with dark eye patches stand upright side by side on a low smooth sandy mound, each on two feet with two small paws held in front of its tummy, looking at the viewer and smiling. A rounded acacia tree with a brown trunk stands behind them at the upper left. A round honey sun is at the upper right.', w=', sand'),
+    "EL": GAYA.format(a='Bright daytime. A baby elephant in soft warm grey with large peach pink inner ears walks through the grass on four short chubby legs, body seen from the side, trunk hanging down and curling at the tip around one small peach flower, small tail, happy closed eye. Two small honey and white butterflies fly above its back. A round honey sun and one pale cloud are at the upper right.', w=', pale dusty blue'),
+    "GF": GAYA.format(a='A baby giraffe in cream with simple caramel patches lies resting on the grass with its four legs folded under its body, its long neck upright, two small horns and two ears, head turned to the viewer with happy closed eyes and a gentle smile. A natural acacia tree with a brown trunk and soft rounded crown stands behind at the upper left.', w=''),
 }
 
 
