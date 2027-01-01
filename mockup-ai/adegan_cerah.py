@@ -343,7 +343,8 @@ S = {f"C{i:03d}": _satu(i, g, b_) for i, (g, b_) in enumerate(((g, b_) for g in 
 def lakaran(no, benih=1, s=2):
     A.S[no] = S[no]
     A.kamera, cm = kamera, dict(jauh.CM)
-    jauh.CM.update({z: (cm[z][0] * 1.04, cm[z][1]) for z in cm})  # model memanjangkan bingkai ~4%
+    lb = 1.1 if S[no]["susun"].startswith("lantai") else 1.06 if S[no]["susun"] in ("atas", "dapur") else 1.04  # model memanjangkan bingkai ~4%; sandar lantai ~10% (diukur 10 bilik)
+    jauh.CM.update({z: (cm[z][0] * lb, cm[z][1]) for z in cm})
     try:
         with N._rata():
             return A.lakaran(no, benih, s)
