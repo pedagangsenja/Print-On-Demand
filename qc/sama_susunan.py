@@ -110,8 +110,26 @@ def rapi(a,b):
     r=rapi_baris(a,b)
     if r[0]:return r
     v,d=blok(a,b);return (True,'',r[2],v,d) if v>=BLOK[0] and d<=BLOK[1] else r
+def latar_baris(im):
+    """(latar setiap baris piksel, jalur penuh). Jalur warna yang sampai ke KEDUA-DUA tepi poster (SD043, 1 Jan 2027) ialah latar, bukan dakwat:
+    lebarnya ikut kertas, jadi tidak boleh dibanding sebagai baris teks. Teks di dalam jalur tetap dibanding. Poster tanpa jalur penuh: tiada perubahan"""
+    bg=np.median(im[:60].reshape(-1,3),0);l=np.median(im[:,:6],1);r=np.median(im[:,-6:],1);sama=np.abs(l-r).max(1)<=12;b=np.broadcast_to(bg,l.shape).copy();p=sama&(np.abs(l-bg).max(1)>60);J=[]
+    if p.any():
+        q=sama&(np.abs(l-bg).max(1)>12);b[q]=(l[q]+r[q])/2;i=0;n=len(l)
+        while i<n:
+            if p[i]:
+                j=i
+                while j+1<n and p[j+1] and np.abs(l[j+1]-l[j]).max()<=8:j+=1
+                if j-i>3:J.append((i,j-i+1,np.median(l[i:j+1],0)))
+                i=j+1
+            else:i+=1
+    return b[:,None],J
+def jalur_sama(a,b,s,W=1200):
+    """jalur penuh: bilangan, warna dan tinggi (ikut skala huruf s) mesti sama"""
+    f=lambda i:latar_baris(cv2.resize(i,(W,round(W*i.shape[0]/i.shape[1])),interpolation=cv2.INTER_AREA).astype(np.float32))[1]
+    A,B=f(a),f(b);return len(A)==len(B) and all(np.abs(p[2]-q[2]).max()<=12 and abs(q[1]-p[1]*s)<=max(3,BEZA*p[1]*s) for p,q in zip(A,B))
 def ciri_sift(im,W=1200):
-    im=cv2.resize(im,(W,round(W*im.shape[0]/im.shape[1])),interpolation=cv2.INTER_AREA if im.shape[1]>W else cv2.INTER_CUBIC).astype(np.float32);bg=np.median(im[:60].reshape(-1,3),0);d=np.abs(im-bg).max(2)
+    im=cv2.resize(im,(W,round(W*im.shape[0]/im.shape[1])),interpolation=cv2.INTER_AREA if im.shape[1]>W else cv2.INTER_CUBIC).astype(np.float32);d=np.abs(im-latar_baris(im)[0]).max(2)
     d=np.clip(d*255/max(np.percentile(d,99.5),60),0,255).astype(np.uint8);k,f=cv2.SIFT_create(6000,contrastThreshold=.02).detectAndCompute(d,None);return d,np.float32([q.pt for q in k]).reshape(-1,2),f
 def baris_y(d):
     y=(d>60).sum(1)>1;R=[];i=0
@@ -139,7 +157,7 @@ def skala_baris(A,B):
     return o
 def beza_skala(o):s=[x for x in o if x];return round(max(s)/min(s)-1,3) if len(s)>1 else None
 def pj(im,W=1200):
-    im=cv2.resize(im,(W,round(W*im.shape[0]/im.shape[1])),interpolation=cv2.INTER_AREA).astype(np.float32);bg=np.median(im[:60].reshape(-1,3),0);d=np.abs(im-bg).max(2);return np.clip(d*255/max(np.percentile(d,99.5),60),0,255).astype(np.float32)
+    im=cv2.resize(im,(W,round(W*im.shape[0]/im.shape[1])),interpolation=cv2.INTER_AREA).astype(np.float32);d=np.abs(im-latar_baris(im)[0]).max(2);return np.clip(d*255/max(np.percentile(d,99.5),60),0,255).astype(np.float32)
 def baris_t(d):
     y=(d>60).sum(1)>0;R=[];i=0
     while i<len(y):
@@ -187,15 +205,16 @@ def semua(D,SD,x):
     rapi() (cara lama) terlepas perenggan kecil yang dipecah lain (46 draf SD044, 5x7 dan A) dan teks kecil yang tidak mengecil bersama tajuk (21 draf SD045)"""
     S=[q for q in skala_baris(SD,ciri_sift(x)) if q];v=beza_skala(S);s=float(np.median(S)) if S else 1.
     def dua(s):return tiap(D,x,s),tiap(x,D,1/s)
-    T,U=dua(s)
+    T,U=dua(s);s0=s
     if min([q[2] for q in T+U],default=0.)<BARIS:   # tekstur rawak (SD039-0202) menipu titik huruf: cuba skala daripada lebar dakwat, ambil yang lebih padan
         L=[np.where((pj(i)>60).any(0))[0] for i in (D,x)]
         if all(len(i) for i in L):
             w=(L[1][-1]-L[1][0])/max(L[0][-1]-L[0][0],1);V=dua(w)
-            if min([q[2] for q in V[0]+V[1]],default=0.)>min([q[2] for q in T+U],default=0.):T,U=V;v=v if abs(w/s-1)<BEZA else None
+            if min([q[2] for q in V[0]+V[1]],default=0.)>min([q[2] for q in T+U],default=0.):T,U=V;s0=w;v=v if abs(w/s-1)<BEZA else None
     if not T or not U:return [False,'kosong',v,0.,1.,None]
     m=min(q[2] for q in T+U);e=round(max(max(q[3] for q in V)-min(q[3] for q in V) for V in (T,U)),4)
     b='baris' if m<BARIS or any(map(luar,T+U)) else 'saiz' if e>BEZA+.003 or (v is not None and v>BEZA) else ''
+    if not b and not jalur_sama(D,x,float(np.median([1+q[3] for q in T]))*s0):b='jalur'
     return [not b,b,v,m,max(q[4] for q in T+U),e]
 def tapis(g):g=np.log(g.astype(np.float32)+12);g=g-cv2.GaussianBlur(g,(0,0),9);return g/np.sqrt(cv2.GaussianBlur(g*g,(0,0),22)+2e-4)
 def lekat(ind,mk):
