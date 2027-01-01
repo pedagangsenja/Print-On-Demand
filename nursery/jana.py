@@ -59,3 +59,5 @@ im.save(b, "PNG")
 sha = api("git/blobs", {"content": base64.b64encode(b.getvalue()).decode(), "encoding": "base64"})["sha"]
 api("statuses/" + os.environ["GITHUB_SHA"], {"state": "success", "context": f"{k}_{benih}", "description": sha})
 print("SIAP", k, benih, round(time.time() - t), "s", flush=True)
+
+# pusingan 4b: badak air sahaja
