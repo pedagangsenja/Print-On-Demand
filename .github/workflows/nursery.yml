@@ -2,7 +2,7 @@ name: nursery
 on:
   push:
     branches: [claude/project-thread-lbopbw]
-    paths: [nursery/jana.py]
+    paths: [nursery/jana.py, nursery/bilik.py]
 permissions:
   contents: write # simpan gambar sebagai blob git, tanpa commit
   statuses: write # senarai hasil
@@ -13,8 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [LM, CH]
-        benih: [907, 911, 919, 929, 937, 941, 947, 953]
+        k: [B1, B2, B3, B4]
+        benih: [11, 23, 37, 41, 59, 67]
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: nursery, fetch-depth: 1}
@@ -30,4 +30,4 @@ jobs:
         working-directory: nursery
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python jana.py ${{ matrix.k }} ${{ matrix.benih }}
+        run: python bilik.py ${{ matrix.k }} ${{ matrix.benih }}
