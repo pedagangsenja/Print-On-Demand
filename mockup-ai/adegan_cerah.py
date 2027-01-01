@@ -255,7 +255,9 @@ def kamera(x):
 
 
 ASAL_KAM = A.kamera
-UBAH = {5: {"jarak": 45}, 6: {"sisi": 45}}  # no -> {"luas", "saiz", "yaw", "jarak"} untuk pusingan semula
+UBAH = {5: {"jarak": 45}, 6: {"sisi": 45}, 75: {"jarak": 75}, 85: {"jarak": 75}, 115: {"jarak": 75}, 139: {"sisi": 50}, 140: {"sisi": 60}, 141: {"luas": -.015}, 148: {"luas": -.01}, 178: {"luas": -.01},
+        229: {"sisi": 75}, 263: {"jarak": 65}, 267: {"luas": -.015}, 269: {"jarak": 65}, 122: {"luas": -.015, "jidar": .04}, 172: {"luas": -.015, "jidar": .04}, 131: {"sisi": 50}, 256: {"sisi": 80}, 200: {"jarak": 75}, 283: {"jarak": 65}, 127: {"yaw": 8},
+        **{n: {"luas": -.02, "jidar": .05} for n in (276, 277, 282, 288)}}  # no -> {"luas", "saiz", "yaw", "jarak"} untuk pusingan semula
 
 
 def titik(kam, o):
@@ -302,7 +304,7 @@ def _satu(i, g, baris):
         mata = {"gantung": tengah - 10, "atas": tengah + 6}.get(cara, 84.)
         if cara == "gantung":  # jidar atas ~7% gambar
             tinggi = (luas * jauh.W * jauh.H * h / w) ** .5
-            py = .062 + tinggi / 2 / jauh.H
+            py = .062 + ub.get("jidar", 0) + tinggi / 2 / jauh.H
         else:
             py = {"atas": .44}.get(cara, .47)
         t1 = geser(tepi, arah * dx)
