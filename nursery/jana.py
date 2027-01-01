@@ -14,7 +14,7 @@ GAYA = ("Sweet simple watercolor nursery print for a baby room, tall portrait pa
         "different small and medium sizes overlap. Two single leaf sprigs float in the clean empty sky. Limited muted palette: dusty teal "
         "green, olive, straw yellow, caramel, honey, warm grey, peach{w}.")
 KERJA = {
-    "SZ": GAYA.format(a="A baby zebra with a few wide soft charcoal stripes sits and smiles with closed happy eyes, under a rounded acacia tree at the "
+    "SZ": GAYA.format(a="Bright daytime. A baby zebra with a few wide soft charcoal stripes stands on the grass on four short sturdy legs with four dark hooves, body turned a little to the side with a small tail, face to the viewer, closed happy eyes, beside a rounded acacia tree at the "
                         "upper left. One caramel butterfly flies beside its ear.", w=", soft charcoal"),
     "SR": GAYA.format(a="A baby rhinoceros in smooth warm grey sits facing forward, with one clear ivory white pointed rhino horn standing up on the middle of its nose and a tiny second horn above it. A small honey coloured bird stands on its "
                         "head. Two large broad banana leaves, one teal and one straw yellow, arch in from the upper left corner.", w=""),
