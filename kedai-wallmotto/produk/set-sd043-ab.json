@@ -1,0 +1,702 @@
+{
+ "pause-between-two-tasks": {
+  "did": "SD043-0012",
+  "nama": "Pause Between Two Tasks",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Self-care typography poster",
+  "huraian": "PAUSE in tall black letters over an orange stripe, on warm cream paper. A quiet reminder for a home office to stand up between jobs.",
+  "ayat": "PAUSE BETWEEN TWO TASKS Stand up and stretch. Pour a glass of water. Begin the next one fresh.",
+  "alt": [
+   "in a light wood frame leaning on a cream wall in soft sun",
+   "in a dark wood frame on the floor against a sage green wall",
+   "in a light wood frame above a desk with tulips and a cup"
+  ]
+ },
+ "maker-of-useful-things": {
+  "did": "SD043-0032",
+  "nama": "Maker of Useful Things",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "MAKER in giant black capitals with an orange stripe and a black band below, on cream. Made for a studio or a workbench corner.",
+  "ayat": "MAKER OF USEFUL THINGS Wood, thread, clay or code. A bench that shows use. One more piece by Friday.",
+  "alt": [
+   "in a black frame on a ledge with a brown arch behind it",
+   "in a wood frame on a knotty pine wall over two cushions",
+   "in a light wood frame above a low shelf with pencils and a fern"
+  ]
+ },
+ "write-before-the-day-begins": {
+  "did": "SD043-0047",
+  "nama": "Write Before the Day Begins",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "WRITE in huge black letters above an orange stripe, on cream paper. For the early hour, the lamp and one notebook.",
+  "ayat": "WRITE BEFORE THE DAY BEGINS The house is still dark. Coffee, lamp, one notebook. Fill a single page.",
+  "alt": [
+   "in a light wood frame on a wooden ledge beside dried pampas grass",
+   "in a black frame standing on a cream armchair in window light",
+   "in a black frame on a rust colored wall above a wooden cabinet"
+  ]
+ },
+ "unwind-when-the-work-is-done": {
+  "did": "SD043-0058",
+  "nama": "Unwind When the Work Is Done",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Self-care typography poster",
+  "huraian": "UNWIND in tall condensed black letters, orange stripe, black band, warm cream paper. For the evening side of the house.",
+  "ayat": "UNWIND WHEN THE WORK IS DONE Close the laptop fully. Evenings belong to you. Tomorrow has its own hours.",
+  "alt": [
+   "in a black frame leaning on a pale pink wall on wood floorboards",
+   "in a light wood frame on a fluffy rug against an olive green wall",
+   "in a black frame above a cream sofa with a pink pillow"
+  ]
+ },
+ "growth-happens-out-of-sight": {
+  "did": "SD043-0060",
+  "nama": "Growth Happens Out of Sight",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "GROWTH in tall black capitals over orange and black stripes on cream. A calm one for a slow season at home or at work.",
+  "ayat": "GROWTH HAPPENS OUT OF SIGHT Roots come before leaves. Weeks pass with no sign. Then one day, a new shoot.",
+  "alt": [
+   "in a light wood frame on a wood floor beside a white curtain",
+   "in a black frame on floorboards against a pale wall",
+   "in a light wood frame in a sunny corner above two knitted stools"
+  ]
+ },
+ "courage-is-a-small-daily-act": {
+  "did": "SD043-0063",
+  "nama": "Courage Is a Small Daily Act",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "COURAGE in big black letters with an orange stripe and the words IS A SMALL DAILY ACT, on cream. For a desk that needs a nudge.",
+  "ayat": "COURAGE IS A SMALL DAILY ACT Raise your hand once. Send the email you wrote. Tomorrow, do one more.",
+  "alt": [
+   "in a light wood frame on a white rug against a warm tan wall",
+   "in a wood frame on the floor beside a sheer white curtain",
+   "in a black frame on a pale blue wall above a white desk and a black lamp"
+  ]
+ },
+ "writer-at-the-desk-by-seven": {
+  "did": "SD043-0066",
+  "nama": "Writer at the Desk by Seven",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "WRITER in giant black capitals, orange stripe, black band, cream paper. For the person who keeps the same seat every morning.",
+  "ayat": "WRITER AT THE DESK BY SEVEN Tea poured, door closed. Five hundred words, any kind. Tomorrow, the same seat.",
+  "alt": [
+   "in a light wood frame on a ledge against a soft brown wall",
+   "in a black frame beside a glowing wicker lamp and a green wall",
+   "in a brown frame above a wooden desk with a lamp and a plant"
+  ]
+ },
+ "unplug-for-one-full-hour": {
+  "did": "SD043-0067",
+  "nama": "Unplug for One Full Hour",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Self-care typography poster",
+  "huraian": "UNPLUG in tall black letters above an orange stripe on cream paper. A living room reminder to leave the phone in the other room.",
+  "ayat": "UNPLUG FOR ONE FULL HOUR Phone in the other room. A book, a walk, a window. Come back rested and ready.",
+  "alt": [
+   "in a dark frame on a deep grey green wall in window light",
+   "in a wood frame on the floor beside a pink armchair",
+   "in a light wood frame above a sofa with a green blanket"
+  ]
+ },
+ "exhale-and-loosen-your-grip": {
+  "did": "SD043-0087",
+  "nama": "Exhale and Loosen Your Grip",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Self-care typography poster",
+  "huraian": "EXHALE in tall black capitals over an orange stripe and a black band, on warm cream. Made for a bedroom or a tense afternoon.",
+  "ayat": "EXHALE AND LOOSEN YOUR GRIP Drop your shoulders. Relax your jaw. Easy hands do finer work.",
+  "alt": [
+   "in a wood frame on a pale yellow wall near a window",
+   "in a light wood frame on a shelf against a pink wall",
+   "in a black frame above a bed with white and green pillows"
+  ]
+ },
+ "curious-about-how-things-work": {
+  "did": "SD043-0096",
+  "nama": "Curious About How Things Work",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "CURIOUS in tall condensed black letters, orange stripe and black band on cream. For a kid’s room, a study or a shelf of half opened gadgets.",
+  "ayat": "CURIOUS ABOUT HOW THINGS WORK Take the lid off. Ask who built it and why. Keep a list of questions.",
+  "alt": [
+   "in a black frame on a dark green wall in soft light",
+   "in a light wood frame at the foot of a wooden staircase",
+   "in a light wood frame on a green wall above a toy shelf with blocks"
+  ]
+ },
+ "create-something-each-week": {
+  "did": "SD043-0108",
+  "nama": "Create Something Each Week",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "CREATE in giant black letters over orange and black stripes, on cream paper. A weekly nudge for anybody with a craft table.",
+  "ayat": "CREATE SOMETHING EACH WEEK A sketch, a song, a shelf. Finish it by Sunday night. Put it where you see it.",
+  "alt": [
+   "in a light wood frame on a wood floor beside white tulips",
+   "in a black frame leaning on a peach plaster wall",
+   "in a black frame on a dark green wall above a school desk with an apple"
+  ]
+ },
+ "rebuild-on-what-you-learned": {
+  "did": "SD043-0003",
+  "nama": "Rebuild on What You Learned",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "REBUILD in tall black capitals with orange and black stripes on cream. For starting over with everything you know now.",
+  "ayat": "REBUILD ON WHAT YOU LEARNED Setbacks leave good material. Keep the strong beams. Start the frame again.",
+  "alt": [
+   "in a dark frame on a dark plank wall beside dried flowers",
+   "in a light wood frame on a wood floor against a clay pink wall",
+   "in a brown frame on a dusty rose wall above a desk with a candle"
+  ]
+ },
+ "design-your-day-on-purpose": {
+  "did": "SD043-0006",
+  "nama": "Design Your Day on Purpose",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "DESIGN in big black letters above orange and black stripes on warm cream. For planning the day before the day plans you.",
+  "ayat": "DESIGN YOUR DAY ON PURPOSE Sketch it over coffee. Leave a gap after lunch. Keep one evening free.",
+  "alt": [
+   "in a light wood frame leaning on a pale yellow wall",
+   "in a black frame leaning on a cream wall in window light",
+   "in a black frame on a sage wall above a small desk with a lamp"
+  ]
+ },
+ "details-are-where-care-shows": {
+  "did": "SD043-0023",
+  "nama": "Details Are Where Care Shows",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "DETAILS in tall black letters over an orange stripe and a black band, on cream. For people who zoom in to check.",
+  "ayat": "DETAILS ARE WHERE CARE SHOWS Straight margins, clean edges. Check the spelling twice. People feel the difference.",
+  "alt": [
+   "in a black frame on a ledge against a brown wall",
+   "in a light wood frame on a pale green wall in soft sun",
+   "in a black frame on a cream wall above a shelf with a lamp and a candle"
+  ]
+ },
+ "patience-is-a-form-of-skill": {
+  "did": "SD043-0029",
+  "nama": "Patience Is a Form of Skill",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "PATIENCE in tall black capitals, orange stripe, black band, warm cream paper. For a studio, a workshop or a long week.",
+  "ayat": "PATIENCE IS A FORM OF SKILL Glue needs a full night. So does a hard decision. Wait, then check the joint.",
+  "alt": [
+   "in a light wood frame on a wood floor beside an olive tree",
+   "in a black frame on a ledge beside pink flowers in a glass jar",
+   "in a brown frame on a peach wall above a table with white flowers"
+  ]
+ },
+ "original-work-takes-many-tries": {
+  "did": "SD043-0031",
+  "nama": "Original Work Takes Many Tries",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "ORIGINAL in tall condensed black letters over an orange stripe, on cream. For a studio where the first idea goes in the bin.",
+  "ayat": "ORIGINAL WORK TAKES MANY TRIES The first idea is common. The tenth is closer to yours. Keep going past the obvious.",
+  "alt": [
+   "in a dark frame on a brown wall beside orange flowers and a window",
+   "in a light wood frame on a ledge with a brown arch behind it",
+   "in a black frame on a mustard wall above a green cabinet"
+  ]
+ },
+ "craft-takes-a-patient-hand": {
+  "did": "SD043-0035",
+  "nama": "Craft Takes a Patient Hand",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "CRAFT in giant black letters, orange stripe and black band, cream paper. For woodworkers, sewers, potters and slow cooks.",
+  "ayat": "CRAFT TAKES A PATIENT HAND Slow cuts stay true. Check the edge by touch. Good work shows the hours.",
+  "alt": [
+   "in a light wood frame on a wood floor against a terracotta wall",
+   "in a black frame on a wooden ledge in soft sunlight",
+   "in a light wood frame on a terracotta wall above a desk and a white chair"
+  ]
+ },
+ "builder-of-small-good-things": {
+  "did": "SD043-0037",
+  "nama": "Builder of Small Good Things",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "BUILDER in tall black capitals over orange and black stripes on cream paper. For a life made of shelves, habits and pages.",
+  "ayat": "BUILDER OF SMALL GOOD THINGS A shelf, a habit, a page. Each one made with care. They add up to a life.",
+  "alt": [
+   "in a black frame on a parquet floor against a pale blue wall",
+   "in a light wood frame on a parquet floor beside white curtains",
+   "in a light wood frame on a green wall above a small table and two chairs"
+  ]
+ },
+ "build-a-little-each-morning": {
+  "did": "SD043-0042",
+  "nama": "Build a Little Each Morning",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "BUILD in huge black letters with an orange stripe and a black band, on cream. For twenty honest minutes before work.",
+  "ayat": "BUILD A LITTLE EACH MORNING Twenty minutes is enough. Add to what stands. Leave a note for tomorrow.",
+  "alt": [
+   "in a light wood frame on a white ledge beside glass jars",
+   "in a black frame standing on a rattan chair",
+   "in a light wood frame above a wooden table with a lamp and tulips"
+  ]
+ },
+ "steady-hands-do-fine-work": {
+  "did": "SD043-0043",
+  "nama": "Steady Hands Do Fine Work",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "STEADY in tall black letters above an orange stripe on cream. For lettering, soldering, icing cakes and threading needles.",
+  "ayat": "STEADY HANDS DO FINE WORK Slow the first pass. Rest your wrist on the desk. Draw the line in one breath.",
+  "alt": [
+   "in a black frame on a fluffy cream bench in low sun",
+   "in a light wood frame on a pale green wall with leaf shadows",
+   "in a light wood frame on an olive wall near a window"
+  ]
+ },
+ "restart-as-often-as-needed": {
+  "did": "SD043-0046",
+  "nama": "Restart as Often as Needed",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "RESTART in tall black capitals with orange and black stripes on cream. For the Monday after the week that got away.",
+  "ayat": "RESTART AS OFTEN AS NEEDED A missed week happens. Open the notebook again. Today’s page is clean.",
+  "alt": [
+   "in a light wood frame on a wood floor beside a plant on a stool",
+   "in a black frame on a wood floor beside pink flowers",
+   "in a black frame above a narrow table with a lamp and two baskets"
+  ]
+ },
+ "simple-is-hard-to-make": {
+  "did": "SD043-0054",
+  "nama": "Simple Is Hard to Make",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "SIMPLE in giant black letters over an orange stripe, IS HARD TO MAKE in the black band, on cream. For designers and editors.",
+  "ayat": "SIMPLE IS HARD TO MAKE Remove one more part. Test that it still holds. The clean version came last.",
+  "alt": [
+   "in a black frame on a ledge against a grey brown wall",
+   "in a wood frame on a wood floor beside a potted olive tree",
+   "in a black frame on a green wall above a kitchen counter with a teapot"
+  ]
+ },
+ "begin-with-the-first-line": {
+  "did": "SD043-0055",
+  "nama": "Begin With the First Line",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "BEGIN in huge black letters, orange stripe, black band, cream paper. For blank pages, first drafts and first days.",
+  "ayat": "BEGIN WITH THE FIRST LINE A blank page is normal. Write one rough sentence. The second comes easier.",
+  "alt": [
+   "in a light wood frame on a ledge against a mint green wall",
+   "in a black frame on a white shelf beside a round lamp",
+   "in a black frame on a green wall above a white desk with a plant"
+  ]
+ },
+ "tinker-until-the-parts-fit": {
+  "did": "SD043-0062",
+  "nama": "Tinker Until the Parts Fit",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "TINKER in tall black capitals over an orange stripe and a black band, on cream. For garages, desks and pockets full of screws.",
+  "ayat": "TINKER UNTIL THE PARTS FIT Loosen one screw, then test. Keep the spare parts close. Play is serious work.",
+  "alt": [
+   "in a dark frame on a soft green wall with leaf shadows",
+   "in a light wood frame against a pink wall",
+   "in a black frame on a yellow wall above a shelf with a plant and books"
+  ]
+ },
+ "practice-the-hard-part-twice": {
+  "did": "SD043-0065",
+  "nama": "Practice the Hard Part Twice",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "PRACTICE in tall condensed black letters, orange stripe and black band on cream. For a music room, a studio or a stubborn skill.",
+  "ayat": "PRACTICE THE HARD PART TWICE Find the passage you rush. Play it slowly, then again. Ease comes from repetition.",
+  "alt": [
+   "in a light wood frame on a white rug against a dark green wall",
+   "in a black frame on the floor beside a potted plant",
+   "in a black frame on a blue wall above a cream chair"
+  ]
+ },
+ "finish-the-last-ten-percent": {
+  "did": "SD043-0070",
+  "nama": "Finish the Last Ten Percent",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "FINISH in giant black letters over orange and black stripes, on warm cream. For the project parked at ninety percent.",
+  "ayat": "FINISH THE LAST TEN PERCENT Most work stalls near done. Sand the final edge. Sign your name to it.",
+  "alt": [
+   "in a light wood frame on a wooden ledge beside pampas grass",
+   "in a light wood frame on a wood floor against a grey wall",
+   "in a light wood frame on a rust wall above a cream chair"
+  ]
+ },
+ "capable-and-still-learning": {
+  "did": "SD043-0071",
+  "nama": "Capable and Still Learning",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "CAPABLE in tall black capitals, orange stripe, black band, cream paper. For people who are good at it and still ask.",
+  "ayat": "CAPABLE AND STILL LEARNING You know the work well. You ask questions anyway. Both make you better.",
+  "alt": [
+   "in a light wood frame on a white ledge beside white flowers in a jug",
+   "in a black frame leaning on a cream wall on a wood floor",
+   "in a light wood frame on a plum wall above a cream chair"
+  ]
+ },
+ "student-of-the-craft-for-life": {
+  "did": "SD043-0074",
+  "nama": "Student of the Craft for Life",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "STUDENT in tall black letters with orange and black stripes on cream. For anybody still taking things apart to see how they go.",
+  "ayat": "STUDENT OF THE CRAFT FOR LIFE Keep good examples nearby. Take them apart to learn. Stay a little unfinished.",
+  "alt": [
+   "in a wood frame on a dark floor beside a leather stool",
+   "in a light wood frame on a wood floor beside a soft armchair",
+   "in a black frame above a cream armchair with a green pillow"
+  ]
+ },
+ "climb-a-little-higher-today": {
+  "did": "SD043-0076",
+  "nama": "Climb a Little Higher Today",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "CLIMB in giant black letters above orange and black stripes, on cream. For a home gym, a desk or a long recovery.",
+  "ayat": "CLIMB A LITTLE HIGHER TODAY Some days gain an inch. Some days gain a mile. Both count as climbing.",
+  "alt": [
+   "in a light wood frame beside a glowing wicker lamp",
+   "in a black frame against a wall of dark wooden slats",
+   "in a black frame on a white wall above a shelf with towels and weights"
+  ]
+ },
+ "kindness-is-a-working-skill": {
+  "did": "SD043-0077",
+  "nama": "Kindness Is a Working Skill",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "KINDNESS in tall black capitals over an orange stripe, IS A WORKING SKILL in the black band, on cream. For offices and shared tables.",
+  "ayat": "KINDNESS IS A WORKING SKILL Thank people by name. Give notes gently. Good work follows warmth.",
+  "alt": [
+   "in a black frame on a wooden ledge against a green wall",
+   "in a wood frame on a pine wall beside a bowl of peaches",
+   "in a brown frame above a rattan chair with a white pillow"
+  ]
+ },
+ "sketch-before-you-commit": {
+  "did": "SD043-0081",
+  "nama": "Sketch Before You Commit",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "SKETCH in tall black letters, orange stripe and black band, warm cream paper. For drawing tables and early ideas.",
+  "ayat": "SKETCH BEFORE YOU COMMIT Pencil costs almost nothing. Try three rough versions. Ink the one that works.",
+  "alt": [
+   "in a light wood frame on a white rug against brown wooden slats",
+   "in a black frame on a white rug against a dusty pink wall",
+   "in a black frame on a green wall above a bench with a pillow"
+  ]
+ },
+ "today-has-room-for-one-goal": {
+  "did": "SD043-0083",
+  "nama": "Today Has Room for One Goal",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "TODAY in giant black letters above orange and black stripes, on cream. For a long list that needs to be a short one.",
+  "ayat": "TODAY HAS ROOM FOR ONE GOAL Write it on a card. Stand the card by the lamp. Look up at it often.",
+  "alt": [
+   "in a black frame on a wood floor beside a small side table",
+   "in a light wood frame on a wooden ledge against a pale blue wall",
+   "in a light wood frame on a green wall beside a floor lamp and an armchair"
+  ]
+ },
+ "simplify-the-next-decision": {
+  "did": "SD043-0088",
+  "nama": "Simplify the Next Decision",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "SIMPLIFY in tall condensed black letters, orange stripe, black band, warm cream paper. For anybody with nineteen tabs open.",
+  "ayat": "SIMPLIFY THE NEXT DECISION Cut the options to two. Ask which one you need. Choose and move along.",
+  "alt": [
+   "in a light wood frame against a tan wall with an arch",
+   "in a black frame on a red brown ledge beside a candle",
+   "in a brown frame on a peach wall near a window"
+  ]
+ },
+ "ideas-need-a-place-to-land": {
+  "did": "SD043-0097",
+  "nama": "Ideas Need a Place to Land",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "IDEAS in giant black letters over an orange stripe and a black band, on cream. For a bedside table, a studio or a busy head.",
+  "ayat": "IDEAS NEED A PLACE TO LAND Keep a pencil by the bed. Catch them half formed. Sort them on Friday.",
+  "alt": [
+   "in a black frame on a wood floor against a coral wall",
+   "in a light wood frame on a wooden ledge beside daisies in a jug",
+   "in a light wood frame above a cream bed with a pink pillow"
+  ]
+ },
+ "thinker-with-busy-hands": {
+  "did": "SD043-0098",
+  "nama": "Thinker With Busy Hands",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "THINKER in tall black capitals with an orange stripe and a black band on cream. For people who think best with glue on their fingers.",
+  "ayat": "THINKER WITH BUSY HANDS Ideas get tested by making. Build the rough model. Learn from what you made.",
+  "alt": [
+   "in a light wood frame beside a flowing white curtain",
+   "in a black frame against a peach wall beside daisies in a jug",
+   "in a light wood frame on a plum wall near a window"
+  ]
+ },
+ "trust-the-hours-you-put-in": {
+  "did": "SD043-0100",
+  "nama": "Trust the Hours You Put in",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "TRUST in huge black letters, orange stripe and black band on cream paper. For the night before something important.",
+  "ayat": "TRUST THE HOURS YOU PUT IN Skill builds while you sleep. Your hands remember more. Walk in prepared.",
+  "alt": [
+   "in a brown frame on a ledge against a tan wall",
+   "in a light wood frame on a pale floor against a cream wall",
+   "in a black frame on a white wall above a basket and a leafy plant"
+  ]
+ },
+ "balance-keeps-the-work-good": {
+  "did": "SD043-0101",
+  "nama": "Balance Keeps the Work Good",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Self-care typography poster",
+  "huraian": "BALANCE in tall black letters over orange and black stripes, on cream paper. For hard mornings and properly easy evenings.",
+  "ayat": "BALANCE KEEPS THE WORK GOOD Hard mornings, easy evenings. One full day off a week. Rested hands last longer.",
+  "alt": [
+   "in a light wood frame on a wooden ledge beside dried flowers",
+   "in a black frame against a light brick wall",
+   "in a light wood frame on a green wall above a sofa with a rust pillow"
+  ]
+ },
+ "action-makes-the-plan-real": {
+  "did": "SD043-0104",
+  "nama": "Action Makes the Plan Real",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "ACTION in giant black letters above an orange stripe and a black band on cream. For plans that have been plans since spring.",
+  "ayat": "ACTION MAKES THE PLAN REAL Thinking circles for hours. Ten minutes of doing helps. Start with the easy part.",
+  "alt": [
+   "in a dark wood frame on a pink wall in daylight",
+   "in a wood frame standing on a pink armchair",
+   "in a light wood frame on a brown wall above a sofa with pink pillows"
+  ]
+ },
+ "wonder-where-an-idea-leads": {
+  "did": "SD043-0112",
+  "nama": "Wonder Where an Idea Leads",
+  "kat": [
+   "motivation"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "WONDER in big black capitals, orange stripe, black band, warm cream paper. For notebooks, margins and long walks.",
+  "ayat": "WONDER WHERE AN IDEA LEADS Ask a question a day. Write it in the margin. Follow the best one further.",
+  "alt": [
+   "in a light wood frame on a wooden ledge beside dried flowers",
+   "in a black frame on a wooden ledge beside a cream lamp",
+   "in a black frame on a mauve wall above a sofa with pink pillows"
+  ]
+ },
+ "optimist-with-a-working-plan": {
+  "did": "SD043-0115",
+  "nama": "Optimist With a Working Plan",
+  "kat": [
+   "motivation",
+   "office"
+  ],
+  "warna": "Black",
+  "huruf": "Tall bold capitals",
+  "jenis": "Motivational typography poster",
+  "huraian": "OPTIMIST in tall condensed black letters over orange and black stripes, on cream. For hopeful people who also own a calendar.",
+  "ayat": "OPTIMIST WITH A WORKING PLAN Hope for a good outcome. Then list the next steps. Do the first by noon.",
+  "alt": [
+   "in a black frame on a wood floor beside a green plant",
+   "in a light wood frame on a wooden ledge beside pampas grass",
+   "in a light wood frame on a plum wall above a cream sofa"
+  ]
+ }
+}
