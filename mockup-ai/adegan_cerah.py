@@ -255,7 +255,7 @@ def kamera(x):
 
 
 ASAL_KAM = A.kamera
-UBAH = {}  # no -> {"luas", "saiz", "yaw", "jarak"} untuk pusingan semula
+UBAH = {5: {"jarak": 45}, 6: {"sisi": 45}}  # no -> {"luas", "saiz", "yaw", "jarak"} untuk pusingan semula
 
 
 def titik(kam, o):

@@ -19,6 +19,7 @@ from diffusers import Flux2KleinPipeline
 from huggingface_hub import snapshot_download
 
 import adegan_cerah
+import adegan_cerah2  # tambah C101-C300 ke adegan_cerah.S
 import adegan_dekat
 import adegan_emas
 import adegan_emas100
