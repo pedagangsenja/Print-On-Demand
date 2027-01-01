@@ -1,0 +1,6086 @@
+{
+"D001": {
+"id": "D001",
+"dinding": "hutan",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "kabinet walnut",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.105,
+"cermin": -1,
+"barang": [
+[
+"buku",
+1,
+0.56
+]
+]
+},
+"D002": {
+"id": "D002",
+"dinding": "hutan",
+"saiz": "16x20",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "bangku",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.098,
+"cermin": -1,
+"barang": [
+[
+"buku",
+-1,
+0.34,
+0.5
+]
+]
+},
+"D003": {
+"id": "D003",
+"dinding": "madu",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.109,
+"cermin": 1,
+"barang": [
+[
+"teko",
+1,
+0.81
+]
+]
+},
+"D004": {
+"id": "D004",
+"dinding": "linen",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.07,
+"cermin": -1,
+"barang": [],
+"kain": "zaitun",
+"kusyen": [
+"krim",
+"karamel"
+]
+},
+"D005": {
+"id": "D005",
+"dinding": "lumut",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.102,
+"cermin": 1,
+"barang": [
+[
+"mangkuk",
+1,
+0.88
+],
+[
+"teko",
+-1,
+0.75
+]
+]
+},
+"D006": {
+"id": "D006",
+"dinding": "gading",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "rak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.118,
+"cermin": -1,
+"barang": [
+[
+"cawan",
+1,
+0.62
+]
+]
+},
+"D007": {
+"id": "D007",
+"dinding": "gading",
+"saiz": "16x20",
+"sinar": "arka",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.072,
+"cermin": 1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"terakota",
+"krim"
+]
+},
+"D008": {
+"id": "D008",
+"dinding": "lumut",
+"saiz": "8x10",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.09,
+"cermin": 1,
+"barang": [
+[
+"mangkuk kayu",
+-1,
+0.34,
+0.36
+],
+[
+"mangkuk",
+1,
+0.34,
+0.36
+]
+]
+},
+"D009": {
+"id": "D009",
+"dinding": "lumut",
+"saiz": "16x20",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.072,
+"cermin": 1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"terakota"
+]
+},
+"D010": {
+"id": "D010",
+"dinding": "zaitun",
+"saiz": "8x10",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.12,
+"cermin": 1,
+"barang": []
+},
+"D011": {
+"id": "D011",
+"dinding": "aprikot",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.056,
+"cermin": -1,
+"barang": [],
+"kain": "karat",
+"kusyen": [
+"lumut"
+]
+},
+"D012": {
+"id": "D012",
+"dinding": "sage",
+"saiz": "11x14",
+"sinar": "jalur",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.097,
+"cermin": 1,
+"barang": [
+[
+"cawan",
+1,
+0.52,
+0.36
+]
+]
+},
+"D013": {
+"id": "D013",
+"dinding": "tan",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "bangku",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.093,
+"cermin": 1,
+"barang": [
+[
+"tuala",
+-1,
+0.93
+],
+[
+"pakis",
+1,
+0.97
+]
+]
+},
+"D014": {
+"id": "D014",
+"dinding": "sage",
+"saiz": "16x20",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.116,
+"cermin": -1,
+"barang": [
+[
+"botol",
+-1,
+0.7,
+0.5
+],
+[
+"tealight",
+1,
+0.58,
+0.5
+]
+]
+},
+"D015": {
+"id": "D015",
+"dinding": "lumut",
+"saiz": "11x14",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.11,
+"cermin": 1,
+"barang": []
+},
+"D016": {
+"id": "D016",
+"dinding": "krim",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.066,
+"cermin": -1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"lumut"
+]
+},
+"D017": {
+"id": "D017",
+"dinding": "krim",
+"saiz": "11x14",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.124,
+"cermin": -1,
+"barang": [
+[
+"buku",
+1,
+0.83
+]
+]
+},
+"D018": {
+"id": "D018",
+"dinding": "terakota",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.076,
+"cermin": 1,
+"barang": [],
+"kain": "boucle",
+"kusyen": [
+"karamel",
+"lumut"
+]
+},
+"D019": {
+"id": "D019",
+"dinding": "linen",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.123,
+"cermin": -1,
+"barang": [
+[
+"oren",
+-1,
+0.77
+],
+[
+"cawan",
+1,
+0.8
+]
+]
+},
+"D020": {
+"id": "D020",
+"dinding": "zaitun",
+"saiz": "16x20",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.063,
+"cermin": 1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"karamel",
+"krim"
+]
+},
+"D021": {
+"id": "D021",
+"dinding": "gading",
+"saiz": "18x24",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.061,
+"cermin": -1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"terakota"
+]
+},
+"D022": {
+"id": "D022",
+"dinding": "madu",
+"saiz": "16x20",
+"sinar": "jalur",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.098,
+"cermin": 1,
+"barang": [
+[
+"mangkuk",
+1,
+0.46,
+0.9
+]
+]
+},
+"D023": {
+"id": "D023",
+"dinding": "zaitun",
+"saiz": "11x14",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "bangku",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.107,
+"cermin": 1,
+"barang": [
+[
+"mangkuk kayu",
+-1,
+0.34,
+0.75
+]
+]
+},
+"D024": {
+"id": "D024",
+"dinding": "webster",
+"saiz": "11x14",
+"sinar": "arka",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.086,
+"cermin": 1,
+"barang": [
+[
+"mangkuk kayu",
+1,
+0.46,
+0.36
+]
+]
+},
+"D025": {
+"id": "D025",
+"dinding": "krim",
+"saiz": "16x20",
+"sinar": "senja",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.123,
+"cermin": -1,
+"barang": []
+},
+"D026": {
+"id": "D026",
+"dinding": "hutan",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "rak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.121,
+"cermin": -1,
+"barang": [
+[
+"herba",
+1,
+0.7,
+0.5
+],
+[
+"pasu",
+-1,
+0.82,
+0.5
+]
+]
+},
+"D027": {
+"id": "D027",
+"dinding": "terakota",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.06,
+"cermin": -1,
+"barang": [],
+"kain": "linen",
+"kusyen": [
+"karamel"
+]
+},
+"D028": {
+"id": "D028",
+"dinding": "ros",
+"saiz": "11x14",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kabinet walnut",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.105,
+"cermin": -1,
+"barang": [
+[
+"kon",
+-1,
+0.52,
+0.36
+]
+]
+},
+"D029": {
+"id": "D029",
+"dinding": "hutan",
+"saiz": "24x36",
+"sinar": "senja",
+"bingkai": "kayu gelap",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.123,
+"cermin": -1,
+"barang": []
+},
+"D030": {
+"id": "D030",
+"dinding": "hutan",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.059,
+"cermin": 1,
+"barang": [],
+"kain": "karat",
+"kusyen": [
+"krim"
+]
+},
+"D031": {
+"id": "D031",
+"dinding": "gading",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.123,
+"cermin": -1,
+"barang": [
+[
+"cawan tera",
+-1,
+0.52,
+0.5
+],
+[
+"lemon",
+1,
+0.46,
+0.5
+]
+]
+},
+"D032": {
+"id": "D032",
+"dinding": "krim",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.121,
+"cermin": 1,
+"barang": [
+[
+"cawan",
+-1,
+0.76,
+0.75
+]
+]
+},
+"D033": {
+"id": "D033",
+"dinding": "linen",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "kabinet walnut",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.12,
+"cermin": -1,
+"barang": [
+[
+"cawan tera",
+-1,
+0.76,
+0.5
+]
+]
+},
+"D034": {
+"id": "D034",
+"dinding": "webster",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kabinet walnut",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.112,
+"cermin": 1,
+"barang": [
+[
+"mangkuk",
+1,
+0.82,
+0.5
+]
+]
+},
+"D035": {
+"id": "D035",
+"dinding": "sage",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.064,
+"cermin": -1,
+"barang": [],
+"kain": "linen",
+"kusyen": [
+"karamel",
+"terakota"
+]
+},
+"D036": {
+"id": "D036",
+"dinding": "hutan",
+"saiz": "11x14",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.095,
+"cermin": -1,
+"barang": [
+[
+"mangkuk kayu",
+1,
+0.34,
+0.75
+]
+]
+},
+"D037": {
+"id": "D037",
+"dinding": "lumut",
+"saiz": "16x20",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "bangku",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.107,
+"cermin": 1,
+"barang": [
+[
+"buku",
+-1,
+0.4,
+0.36
+],
+[
+"tuala",
+1,
+0.4,
+0.5
+]
+]
+},
+"D038": {
+"id": "D038",
+"dinding": "webster",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja kayu",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.122,
+"cermin": 1,
+"barang": [
+[
+"oren",
+1,
+0.58,
+0.5
+]
+]
+},
+"D039": {
+"id": "D039",
+"dinding": "hutan",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.064,
+"cermin": 1,
+"barang": [],
+"kain": "boucle",
+"kusyen": [
+"lumut",
+"krim"
+]
+},
+"D040": {
+"id": "D040",
+"dinding": "sage",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kabinet walnut",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.116,
+"cermin": -1,
+"barang": [
+[
+"kon",
+-1,
+0.64,
+0.5
+]
+]
+},
+"D041": {
+"id": "D041",
+"dinding": "hutan",
+"saiz": "16x20",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.12,
+"cermin": 1,
+"barang": [
+[
+"lilin",
+1,
+0.52,
+0.5
+],
+[
+"pir",
+-1,
+0.58,
+0.5
+]
+]
+},
+"D042": {
+"id": "D042",
+"dinding": "linen",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.062,
+"cermin": 1,
+"barang": [],
+"kain": "linen",
+"kusyen": [
+"lumut"
+]
+},
+"D043": {
+"id": "D043",
+"dinding": "krim",
+"saiz": "16x20",
+"sinar": "arka",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.077,
+"cermin": 1,
+"barang": [],
+"kain": "boucle",
+"kusyen": [
+"karamel",
+"terakota"
+]
+},
+"D044": {
+"id": "D044",
+"dinding": "hutan",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja kayu",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.106,
+"cermin": 1,
+"barang": [
+[
+"oren",
+-1,
+0.52,
+0.5
+]
+]
+},
+"D045": {
+"id": "D045",
+"dinding": "sage",
+"saiz": "11x14",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.108,
+"cermin": -1,
+"barang": [
+[
+"mangkuk kayu",
+1,
+0.34,
+0.62
+]
+]
+},
+"D046": {
+"id": "D046",
+"dinding": "hutan",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.075,
+"cermin": 1,
+"barang": [],
+"kain": "karat",
+"kusyen": [
+"terakota"
+]
+},
+"D047": {
+"id": "D047",
+"dinding": "gading",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.051,
+"cermin": 1,
+"barang": [],
+"kain": "zaitun",
+"kusyen": [
+"karamel",
+"lumut"
+]
+},
+"D048": {
+"id": "D048",
+"dinding": "krim",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 14,
+"ke": 1,
+"ruang": 0.093,
+"cermin": 1,
+"barang": []
+},
+"D049": {
+"id": "D049",
+"dinding": "aprikot",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "bangku",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.113,
+"cermin": -1,
+"barang": [
+[
+"cawan tera",
+1,
+0.88,
+0.5
+]
+]
+},
+"D050": {
+"id": "D050",
+"dinding": "lumut",
+"saiz": "11x14",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "kabinet walnut",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.097,
+"cermin": -1,
+"barang": [
+[
+"mangkuk kayu",
+1,
+0.34,
+0.75
+]
+]
+},
+"D051": {
+"id": "D051",
+"dinding": "gading",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "meja kayu",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.118,
+"cermin": 1,
+"barang": [
+[
+"mangkuk kayu",
+1,
+0.4,
+0.5
+],
+[
+"teko",
+-1,
+0.64,
+0.5
+]
+]
+},
+"D052": {
+"id": "D052",
+"dinding": "zaitun",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.09,
+"cermin": -1,
+"barang": [
+[
+"cawan tera",
+1,
+0.7,
+0.9
+]
+]
+},
+"D053": {
+"id": "D053",
+"dinding": "hutan",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kabinet walnut",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.089,
+"cermin": -1,
+"barang": [
+[
+"buku",
+1,
+0.34,
+0.5
+],
+[
+"lilin",
+-1,
+0.7,
+0.5
+]
+]
+},
+"D054": {
+"id": "D054",
+"dinding": "hutan",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.086,
+"cermin": 1,
+"barang": [
+[
+"kon",
+1,
+0.52,
+0.5
+],
+[
+"teko",
+-1,
+0.64,
+0.5
+]
+]
+},
+"D055": {
+"id": "D055",
+"dinding": "ros",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.061,
+"cermin": -1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"lumut",
+"krim"
+]
+},
+"D056": {
+"id": "D056",
+"dinding": "hutan",
+"saiz": "16x20",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.072,
+"cermin": 1,
+"barang": [],
+"kain": "zaitun",
+"kusyen": [
+"lumut",
+"terakota"
+]
+},
+"D057": {
+"id": "D057",
+"dinding": "madu",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.056,
+"cermin": 1,
+"barang": [],
+"kain": "zaitun",
+"kusyen": [
+"lumut"
+]
+},
+"D058": {
+"id": "D058",
+"dinding": "hutan",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.085,
+"cermin": 1,
+"barang": [
+[
+"teko",
+-1,
+0.82,
+0.5
+]
+]
+},
+"D059": {
+"id": "D059",
+"dinding": "gading",
+"saiz": "16x20",
+"sinar": "senja",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "bangku",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.1,
+"cermin": -1,
+"barang": [
+[
+"tuala",
+-1,
+0.4,
+0.5
+],
+[
+"buku",
+1,
+0.34,
+0.5
+]
+]
+},
+"D060": {
+"id": "D060",
+"dinding": "krim",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kabinet walnut",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.122,
+"cermin": -1,
+"barang": [
+[
+"lilin",
+-1,
+0.52,
+0.5
+]
+]
+},
+"D061": {
+"id": "D061",
+"dinding": "hutan",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "bangku",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.124,
+"cermin": 1,
+"barang": [
+[
+"cawan tera",
+1,
+0.46,
+0.5
+],
+[
+"kon",
+-1,
+0.7,
+0.5
+]
+]
+},
+"D062": {
+"id": "D062",
+"dinding": "celery",
+"saiz": "16x20",
+"sinar": "senja",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.118,
+"cermin": -1,
+"barang": [
+[
+"lilin",
+-1,
+0.7,
+0.5
+]
+]
+},
+"D063": {
+"id": "D063",
+"dinding": "hutan",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "kabinet oak",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.106,
+"cermin": -1,
+"barang": [
+[
+"cawan",
+-1,
+0.76,
+0.5
+]
+]
+},
+"D064": {
+"id": "D064",
+"dinding": "linen",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "rak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.092,
+"cermin": 1,
+"barang": []
+},
+"D065": {
+"id": "D065",
+"dinding": "terakota",
+"saiz": "16x20",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.124,
+"cermin": 1,
+"barang": [
+[
+"oren",
+1,
+0.46,
+0.5
+],
+[
+"pir",
+-1,
+0.52,
+0.5
+]
+]
+},
+"D066": {
+"id": "D066",
+"dinding": "krim",
+"saiz": "11x14",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "bangku",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.09,
+"cermin": 1,
+"barang": [
+[
+"mangkuk kayu",
+-1,
+0.34,
+0.75
+]
+]
+},
+"D067": {
+"id": "D067",
+"dinding": "gading",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.122,
+"cermin": -1,
+"barang": [
+[
+"mangkuk kayu",
+1,
+0.88,
+0.5
+]
+]
+},
+"D068": {
+"id": "D068",
+"dinding": "webster",
+"saiz": "8x10",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "bangku",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.109,
+"cermin": 1,
+"barang": []
+},
+"D069": {
+"id": "D069",
+"dinding": "madu",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 14,
+"ke": 1,
+"ruang": 0.093,
+"cermin": -1,
+"barang": []
+},
+"D070": {
+"id": "D070",
+"dinding": "sage",
+"saiz": "8x10",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "bangku",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.122,
+"cermin": 1,
+"barang": []
+},
+"D071": {
+"id": "D071",
+"dinding": "webster",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kabinet oak",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.1,
+"cermin": -1,
+"barang": [
+[
+"mawar",
+1,
+0.88,
+0.36
+]
+]
+},
+"D072": {
+"id": "D072",
+"dinding": "sage",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.109,
+"cermin": 1,
+"barang": [
+[
+"zaitun",
+-1,
+0.94,
+0.36
+]
+]
+},
+"D073": {
+"id": "D073",
+"dinding": "tan",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.092,
+"cermin": 1,
+"barang": [
+[
+"pasu",
+1,
+0.58,
+0.5
+]
+]
+},
+"D074": {
+"id": "D074",
+"dinding": "hutan",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.087,
+"cermin": -1,
+"barang": [
+[
+"pasu",
+1,
+0.88,
+0.5
+]
+]
+},
+"D075": {
+"id": "D075",
+"dinding": "lumut",
+"saiz": "16x20",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.051,
+"cermin": -1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"lumut",
+"terakota"
+]
+},
+"D076": {
+"id": "D076",
+"dinding": "linen",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.117,
+"cermin": -1,
+"barang": [
+[
+"pir",
+1,
+0.7,
+0.5
+],
+[
+"buku",
+-1,
+0.58,
+0.5
+]
+]
+},
+"D077": {
+"id": "D077",
+"dinding": "aprikot",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.11,
+"cermin": -1,
+"barang": [
+[
+"lemon",
+1,
+0.52,
+0.5
+],
+[
+"herba",
+-1,
+0.64,
+0.62
+]
+]
+},
+"D078": {
+"id": "D078",
+"dinding": "terakota",
+"saiz": "16x20",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.101,
+"cermin": -1,
+"barang": [
+[
+"oren",
+1,
+0.4,
+0.62
+],
+[
+"buku",
+-1,
+0.34,
+0.36
+]
+]
+},
+"D079": {
+"id": "D079",
+"dinding": "hutan",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.096,
+"cermin": 1,
+"barang": [
+[
+"herba",
+-1,
+0.88,
+0.5
+]
+]
+},
+"D080": {
+"id": "D080",
+"dinding": "madu",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "rak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.104,
+"cermin": -1,
+"barang": [
+[
+"pir",
+-1,
+0.7,
+0.5
+]
+]
+},
+"D081": {
+"id": "D081",
+"dinding": "krim",
+"saiz": "16x20",
+"sinar": "senja",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.065,
+"cermin": -1,
+"barang": [],
+"kain": "boucle",
+"kusyen": [
+"lumut"
+]
+},
+"D082": {
+"id": "D082",
+"dinding": "ros",
+"saiz": "16x20",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.068,
+"cermin": -1,
+"barang": [],
+"kain": "karat",
+"kusyen": [
+"lumut"
+]
+},
+"D083": {
+"id": "D083",
+"dinding": "lumut",
+"saiz": "8x10",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.107,
+"cermin": -1,
+"barang": []
+},
+"D084": {
+"id": "D084",
+"dinding": "madu",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.066,
+"cermin": -1,
+"barang": [],
+"kain": "zaitun",
+"kusyen": [
+"karamel",
+"terakota"
+]
+},
+"D085": {
+"id": "D085",
+"dinding": "zaitun",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": -14,
+"ke": -1,
+"ruang": 0.124,
+"cermin": 1,
+"barang": []
+},
+"D086": {
+"id": "D086",
+"dinding": "hutan",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "rak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.113,
+"cermin": -1,
+"barang": [
+[
+"kon",
+1,
+0.64,
+0.5
+]
+]
+},
+"D087": {
+"id": "D087",
+"dinding": "zaitun",
+"saiz": "11x14",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.112,
+"cermin": -1,
+"barang": [
+[
+"tealight",
+1,
+0.64,
+0.36
+],
+[
+"lilin",
+-1,
+0.64,
+0.36
+]
+]
+},
+"D088": {
+"id": "D088",
+"dinding": "webster",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.056,
+"cermin": -1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"krim"
+]
+},
+"D089": {
+"id": "D089",
+"dinding": "aprikot",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "rak",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.113,
+"cermin": 1,
+"barang": [
+[
+"lilin",
+1,
+0.52,
+0.5
+],
+[
+"kon",
+-1,
+0.88,
+0.5
+]
+]
+},
+"D090": {
+"id": "D090",
+"dinding": "webster",
+"saiz": "11x14",
+"sinar": "jalur",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.111,
+"cermin": -1,
+"barang": []
+},
+"D091": {
+"id": "D091",
+"dinding": "mocha",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "rak",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.086,
+"cermin": -1,
+"barang": [
+[
+"lilin",
+-1,
+0.94,
+0.5
+]
+]
+},
+"D092": {
+"id": "D092",
+"dinding": "krim",
+"saiz": "16x20",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.115,
+"cermin": -1,
+"barang": [
+[
+"cawan tera",
+-1,
+0.64,
+0.5
+]
+]
+},
+"D093": {
+"id": "D093",
+"dinding": "zaitun",
+"saiz": "8x10",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kabinet walnut",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.123,
+"cermin": 1,
+"barang": []
+},
+"D094": {
+"id": "D094",
+"dinding": "sage",
+"saiz": "24x36",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.12,
+"cermin": -1,
+"barang": [
+[
+"pasu",
+-1,
+0.64,
+0.5
+],
+[
+"teko",
+1,
+0.64,
+0.5
+]
+]
+},
+"D095": {
+"id": "D095",
+"dinding": "linen",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "bangku",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.11,
+"cermin": -1,
+"barang": [
+[
+"cawan hijau",
+1,
+0.88,
+0.5
+]
+]
+},
+"D096": {
+"id": "D096",
+"dinding": "krim",
+"saiz": "8x10",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.094,
+"cermin": 1,
+"barang": []
+},
+"D097": {
+"id": "D097",
+"dinding": "celery",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.115,
+"cermin": 1,
+"barang": [
+[
+"cawan hijau",
+-1,
+0.82,
+0.62
+]
+]
+},
+"D098": {
+"id": "D098",
+"dinding": "sage",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "rak",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.09,
+"cermin": 1,
+"barang": [
+[
+"pasu",
+-1,
+0.94,
+0.36
+]
+]
+},
+"D099": {
+"id": "D099",
+"dinding": "celery",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.074,
+"cermin": -1,
+"barang": [],
+"kain": "karat",
+"kusyen": [
+"terakota"
+]
+},
+"D100": {
+"id": "D100",
+"dinding": "hutan",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 14,
+"ke": 1,
+"ruang": 0.112,
+"cermin": -1,
+"barang": []
+},
+"D101": {
+"id": "D101",
+"dinding": "sage",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.078,
+"cermin": -1,
+"barang": [],
+"kain": "linen",
+"kusyen": [
+"krim"
+]
+},
+"D102": {
+"id": "D102",
+"dinding": "aprikot",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "kabinet walnut",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.112,
+"cermin": 1,
+"barang": [
+[
+"tealight",
+-1,
+0.76,
+0.9
+]
+]
+},
+"D103": {
+"id": "D103",
+"dinding": "tan",
+"saiz": "11x14",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.102,
+"cermin": -1,
+"barang": [
+[
+"mangkuk kayu",
+-1,
+0.34,
+0.75
+]
+]
+},
+"D104": {
+"id": "D104",
+"dinding": "terakota",
+"saiz": "8x10",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.102,
+"cermin": 1,
+"barang": [
+[
+"tealight",
+-1,
+0.52,
+0.36
+]
+]
+},
+"D105": {
+"id": "D105",
+"dinding": "madu",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.086,
+"cermin": -1,
+"barang": [
+[
+"tuala",
+-1,
+0.34,
+0.5
+]
+]
+},
+"D106": {
+"id": "D106",
+"dinding": "gading",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kabinet walnut",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.124,
+"cermin": -1,
+"barang": [
+[
+"buku",
+-1,
+0.64,
+0.5
+],
+[
+"lilin",
+1,
+0.52,
+0.5
+]
+]
+},
+"D107": {
+"id": "D107",
+"dinding": "celery",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "rak",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.12,
+"cermin": 1,
+"barang": [
+[
+"tealight",
+-1,
+0.7,
+0.5
+]
+]
+},
+"D108": {
+"id": "D108",
+"dinding": "madu",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.1,
+"cermin": 1,
+"barang": [
+[
+"lilin",
+-1,
+0.82,
+0.5
+]
+]
+},
+"D109": {
+"id": "D109",
+"dinding": "ros",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kabinet oak",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.098,
+"cermin": 1,
+"barang": [
+[
+"pasu",
+1,
+0.58,
+0.5
+]
+]
+},
+"D110": {
+"id": "D110",
+"dinding": "zaitun",
+"saiz": "18x24",
+"sinar": "jalur",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.056,
+"cermin": -1,
+"barang": [],
+"kain": "karat",
+"kusyen": [
+"terakota"
+]
+},
+"D111": {
+"id": "D111",
+"dinding": "madu",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "bangku",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.087,
+"cermin": 1,
+"barang": [
+[
+"cawan",
+-1,
+0.76,
+0.5
+]
+]
+},
+"D112": {
+"id": "D112",
+"dinding": "madu",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "kayu gelap",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 14,
+"ke": 1,
+"ruang": 0.099,
+"cermin": -1,
+"barang": []
+},
+"D113": {
+"id": "D113",
+"dinding": "lumut",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "rak",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.119,
+"cermin": -1,
+"barang": [
+[
+"herba",
+1,
+0.64,
+0.5
+],
+[
+"tealight",
+-1,
+0.7,
+0.5
+]
+]
+},
+"D114": {
+"id": "D114",
+"dinding": "linen",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.089,
+"cermin": -1,
+"barang": [
+[
+"tealight",
+-1,
+0.76,
+0.62
+]
+]
+},
+"D115": {
+"id": "D115",
+"dinding": "lumut",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.087,
+"cermin": 1,
+"barang": [
+[
+"cawan",
+-1,
+0.52,
+0.9
+]
+]
+},
+"D116": {
+"id": "D116",
+"dinding": "terakota",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kabinet walnut",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.088,
+"cermin": -1,
+"barang": [
+[
+"buku",
+-1,
+0.34,
+0.5
+]
+]
+},
+"D117": {
+"id": "D117",
+"dinding": "hutan",
+"saiz": "11x14",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.087,
+"cermin": -1,
+"barang": [
+[
+"mangkuk kayu",
+1,
+0.34,
+0.62
+]
+]
+},
+"D118": {
+"id": "D118",
+"dinding": "gading",
+"saiz": "8x10",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.106,
+"cermin": -1,
+"barang": [
+[
+"kon",
+-1,
+0.34,
+0.36
+]
+]
+},
+"D119": {
+"id": "D119",
+"dinding": "zaitun",
+"saiz": "18x24",
+"sinar": "jalur",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.096,
+"cermin": 1,
+"barang": [
+[
+"teko",
+1,
+0.58,
+0.62
+],
+[
+"pasu",
+-1,
+0.7,
+0.5
+]
+]
+},
+"D120": {
+"id": "D120",
+"dinding": "gading",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "bangku",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.097,
+"cermin": -1,
+"barang": [
+[
+"kon",
+-1,
+0.46,
+0.9
+]
+]
+},
+"D121": {
+"id": "D121",
+"dinding": "hutan",
+"saiz": "24x36",
+"sinar": "senja",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kabinet oak",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.12,
+"cermin": 1,
+"barang": [
+[
+"mawar",
+-1,
+0.82,
+0.5
+]
+]
+},
+"D122": {
+"id": "D122",
+"dinding": "lumut",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.061,
+"cermin": 1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"lumut",
+"karamel"
+]
+},
+"D123": {
+"id": "D123",
+"dinding": "gading",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.121,
+"cermin": 1,
+"barang": [
+[
+"teko",
+-1,
+0.58,
+0.5
+],
+[
+"lilin",
+1,
+0.58,
+0.5
+]
+]
+},
+"D124": {
+"id": "D124",
+"dinding": "linen",
+"saiz": "18x24",
+"sinar": "jalur",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "rak",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.125,
+"cermin": 1,
+"barang": [
+[
+"cawan hijau",
+1,
+0.94,
+0.5
+]
+]
+},
+"D125": {
+"id": "D125",
+"dinding": "terakota",
+"saiz": "8x10",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "rak",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.115,
+"cermin": -1,
+"barang": []
+},
+"D126": {
+"id": "D126",
+"dinding": "sage",
+"saiz": "8x10",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.105,
+"cermin": -1,
+"barang": []
+},
+"D127": {
+"id": "D127",
+"dinding": "sage",
+"saiz": "16x20",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.059,
+"cermin": -1,
+"barang": [],
+"kain": "karat",
+"kusyen": [
+"terakota"
+]
+},
+"D128": {
+"id": "D128",
+"dinding": "aprikot",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.058,
+"cermin": 1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"krim",
+"lumut"
+]
+},
+"D129": {
+"id": "D129",
+"dinding": "krim",
+"saiz": "24x36",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 14,
+"ke": 1,
+"ruang": 0.087,
+"cermin": -1,
+"barang": []
+},
+"D130": {
+"id": "D130",
+"dinding": "gading",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "kabinet walnut",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.09,
+"cermin": -1,
+"barang": [
+[
+"tealight",
+1,
+0.58,
+0.9
+]
+]
+},
+"D131": {
+"id": "D131",
+"dinding": "hutan",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.121,
+"cermin": -1,
+"barang": [
+[
+"oren",
+1,
+0.46,
+0.5
+],
+[
+"lemon",
+-1,
+0.46,
+0.5
+]
+]
+},
+"D132": {
+"id": "D132",
+"dinding": "lumut",
+"saiz": "8x10",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.097,
+"cermin": -1,
+"barang": []
+},
+"D133": {
+"id": "D133",
+"dinding": "lumut",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "hitam",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.093,
+"cermin": -1,
+"barang": []
+},
+"D134": {
+"id": "D134",
+"dinding": "celery",
+"saiz": "18x24",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.058,
+"cermin": 1,
+"barang": [],
+"kain": "karat",
+"kusyen": [
+"lumut",
+"krim"
+]
+},
+"D135": {
+"id": "D135",
+"dinding": "aprikot",
+"saiz": "16x20",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.062,
+"cermin": -1,
+"barang": [],
+"kain": "boucle",
+"kusyen": [
+"lumut",
+"karamel"
+]
+},
+"D136": {
+"id": "D136",
+"dinding": "linen",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": -14,
+"ke": -1,
+"ruang": 0.113,
+"cermin": 1,
+"barang": []
+},
+"D137": {
+"id": "D137",
+"dinding": "gading",
+"saiz": "11x14",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "rak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.108,
+"cermin": 1,
+"barang": [
+[
+"kon",
+-1,
+0.52,
+0.5
+]
+]
+},
+"D138": {
+"id": "D138",
+"dinding": "terakota",
+"saiz": "18x24",
+"sinar": "jalur",
+"bingkai": "hitam",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 14,
+"ke": 1,
+"ruang": 0.116,
+"cermin": 1,
+"barang": []
+},
+"D139": {
+"id": "D139",
+"dinding": "madu",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "kabinet walnut",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.103,
+"cermin": 1,
+"barang": [
+[
+"tealight",
+1,
+0.76,
+0.5
+]
+]
+},
+"D140": {
+"id": "D140",
+"dinding": "aprikot",
+"saiz": "11x14",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.107,
+"cermin": -1,
+"barang": [
+[
+"mangkuk kayu",
+-1,
+0.34,
+0.62
+]
+]
+},
+"D141": {
+"id": "D141",
+"dinding": "gading",
+"saiz": "18x24",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kabinet oak",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.106,
+"cermin": 1,
+"barang": [
+[
+"lilin",
+-1,
+0.7,
+0.5
+]
+]
+},
+"D142": {
+"id": "D142",
+"dinding": "aprikot",
+"saiz": "8x10",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.115,
+"cermin": 1,
+"barang": []
+},
+"D143": {
+"id": "D143",
+"dinding": "hutan",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.096,
+"cermin": -1,
+"barang": []
+},
+"D144": {
+"id": "D144",
+"dinding": "terakota",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "bangku",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.096,
+"cermin": 1,
+"barang": [
+[
+"botol",
+-1,
+0.82,
+0.5
+],
+[
+"buku",
+1,
+0.58,
+0.5
+]
+]
+},
+"D145": {
+"id": "D145",
+"dinding": "mocha",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.075,
+"cermin": 1,
+"barang": [],
+"kain": "zaitun",
+"kusyen": [
+"terakota"
+]
+},
+"D146": {
+"id": "D146",
+"dinding": "mocha",
+"saiz": "8x10",
+"sinar": "arka",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "kabinet walnut",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.121,
+"cermin": -1,
+"barang": []
+},
+"D147": {
+"id": "D147",
+"dinding": "hutan",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kabinet walnut",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.121,
+"cermin": -1,
+"barang": [
+[
+"lilin",
+-1,
+0.7,
+0.5
+],
+[
+"pir",
+1,
+0.58,
+0.5
+]
+]
+},
+"D148": {
+"id": "D148",
+"dinding": "lumut",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "bangku",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.121,
+"cermin": 1,
+"barang": [
+[
+"cawan",
+1,
+0.88,
+0.5
+]
+]
+},
+"D149": {
+"id": "D149",
+"dinding": "celery",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kabinet walnut",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.092,
+"cermin": -1,
+"barang": [
+[
+"mawar",
+-1,
+0.82,
+0.5
+]
+]
+},
+"D150": {
+"id": "D150",
+"dinding": "lumut",
+"saiz": "16x20",
+"sinar": "arka",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.056,
+"cermin": 1,
+"barang": [],
+"kain": "zaitun",
+"kusyen": [
+"karamel"
+]
+},
+"D151": {
+"id": "D151",
+"dinding": "webster",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.077,
+"cermin": 1,
+"barang": [],
+"kain": "karat",
+"kusyen": [
+"terakota",
+"lumut"
+]
+},
+"D152": {
+"id": "D152",
+"dinding": "linen",
+"saiz": "16x20",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "bangku",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.109,
+"cermin": -1,
+"barang": [
+[
+"tuala",
+-1,
+0.4,
+0.36
+]
+]
+},
+"D153": {
+"id": "D153",
+"dinding": "sage",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.057,
+"cermin": -1,
+"barang": [],
+"kain": "boucle",
+"kusyen": [
+"krim",
+"lumut"
+]
+},
+"D154": {
+"id": "D154",
+"dinding": "krim",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "kabinet walnut",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.123,
+"cermin": 1,
+"barang": [
+[
+"pasu",
+-1,
+0.88,
+0.5
+]
+]
+},
+"D155": {
+"id": "D155",
+"dinding": "gading",
+"saiz": "16x20",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.111,
+"cermin": 1,
+"barang": [
+[
+"lilin",
+-1,
+0.7,
+0.5
+],
+[
+"buku",
+1,
+0.4,
+0.36
+]
+]
+},
+"D156": {
+"id": "D156",
+"dinding": "lumut",
+"saiz": "11x14",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "kabinet walnut",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.104,
+"cermin": 1,
+"barang": [
+[
+"mangkuk kayu",
+1,
+0.34,
+0.75
+]
+]
+},
+"D157": {
+"id": "D157",
+"dinding": "krim",
+"saiz": "16x20",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.057,
+"cermin": -1,
+"barang": [],
+"kain": "zaitun",
+"kusyen": [
+"krim",
+"karamel"
+]
+},
+"D158": {
+"id": "D158",
+"dinding": "aprikot",
+"saiz": "18x24",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja kayu",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.119,
+"cermin": 1,
+"barang": [
+[
+"oren",
+1,
+0.4,
+0.5
+],
+[
+"pir",
+-1,
+0.64,
+0.5
+]
+]
+},
+"D159": {
+"id": "D159",
+"dinding": "hutan",
+"saiz": "16x20",
+"sinar": "jalur",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "rak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.093,
+"cermin": 1,
+"barang": []
+},
+"D160": {
+"id": "D160",
+"dinding": "linen",
+"saiz": "24x36",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.087,
+"cermin": 1,
+"barang": [
+[
+"mawar",
+1,
+0.94,
+0.5
+]
+]
+},
+"D161": {
+"id": "D161",
+"dinding": "mocha",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.052,
+"cermin": -1,
+"barang": [],
+"kain": "linen",
+"kusyen": [
+"karamel",
+"krim"
+]
+},
+"D162": {
+"id": "D162",
+"dinding": "terakota",
+"saiz": "8x10",
+"sinar": "jalur",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.089,
+"cermin": 1,
+"barang": []
+},
+"D163": {
+"id": "D163",
+"dinding": "sage",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "kabinet oak",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.114,
+"cermin": 1,
+"barang": [
+[
+"tulip",
+-1,
+0.82,
+0.5
+]
+]
+},
+"D164": {
+"id": "D164",
+"dinding": "gading",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": -14,
+"ke": -1,
+"ruang": 0.113,
+"cermin": -1,
+"barang": []
+},
+"D165": {
+"id": "D165",
+"dinding": "terakota",
+"saiz": "16x20",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.053,
+"cermin": 1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"terakota",
+"lumut"
+]
+},
+"D166": {
+"id": "D166",
+"dinding": "hutan",
+"saiz": "11x14",
+"sinar": "arka",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.124,
+"cermin": 1,
+"barang": [
+[
+"pir",
+1,
+0.46,
+0.36
+],
+[
+"cawan hijau",
+-1,
+0.58,
+0.36
+]
+]
+},
+"D167": {
+"id": "D167",
+"dinding": "lumut",
+"saiz": "16x20",
+"sinar": "arka",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.111,
+"cermin": 1,
+"barang": [
+[
+"buku",
+1,
+0.4,
+0.36
+],
+[
+"cawan tera",
+-1,
+0.7,
+0.5
+]
+]
+},
+"D168": {
+"id": "D168",
+"dinding": "zaitun",
+"saiz": "18x24",
+"sinar": "jalur",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.113,
+"cermin": 1,
+"barang": [
+[
+"lemon",
+-1,
+0.4,
+0.5
+],
+[
+"kon",
+1,
+0.64,
+0.5
+]
+]
+},
+"D169": {
+"id": "D169",
+"dinding": "krim",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.111,
+"cermin": -1,
+"barang": [
+[
+"pir",
+-1,
+0.58,
+0.5
+],
+[
+"buku",
+1,
+0.52,
+0.36
+]
+]
+},
+"D170": {
+"id": "D170",
+"dinding": "linen",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "kabinet oak",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.108,
+"cermin": -1,
+"barang": [
+[
+"pasu",
+-1,
+0.88,
+0.5
+]
+]
+},
+"D171": {
+"id": "D171",
+"dinding": "celery",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "bangku",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.097,
+"cermin": -1,
+"barang": [
+[
+"kon",
+1,
+0.52,
+0.9
+]
+]
+},
+"D172": {
+"id": "D172",
+"dinding": "madu",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "bangku",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.086,
+"cermin": -1,
+"barang": [
+[
+"cawan tera",
+-1,
+0.76,
+0.5
+]
+]
+},
+"D173": {
+"id": "D173",
+"dinding": "webster",
+"saiz": "24x36",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "kabinet walnut",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.089,
+"cermin": 1,
+"barang": [
+[
+"cawan tera",
+1,
+0.88,
+0.5
+]
+]
+},
+"D174": {
+"id": "D174",
+"dinding": "gading",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.105,
+"cermin": 1,
+"barang": [
+[
+"teko",
+-1,
+0.64,
+0.5
+]
+]
+},
+"D175": {
+"id": "D175",
+"dinding": "mocha",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "kabinet oak",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.1,
+"cermin": 1,
+"barang": [
+[
+"mangkuk kayu",
+-1,
+0.52,
+0.75
+]
+]
+},
+"D176": {
+"id": "D176",
+"dinding": "gading",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.108,
+"cermin": 1,
+"barang": [
+[
+"lilin",
+-1,
+0.82,
+0.5
+]
+]
+},
+"D177": {
+"id": "D177",
+"dinding": "zaitun",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "rak",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.11,
+"cermin": -1,
+"barang": [
+[
+"pir",
+-1,
+0.94,
+0.5
+],
+[
+"lilin",
+1,
+0.58,
+0.5
+]
+]
+},
+"D178": {
+"id": "D178",
+"dinding": "madu",
+"saiz": "24x36",
+"sinar": "senja",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.102,
+"cermin": -1,
+"barang": [
+[
+"oren",
+-1,
+0.64,
+0.5
+]
+]
+},
+"D179": {
+"id": "D179",
+"dinding": "webster",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.089,
+"cermin": 1,
+"barang": [
+[
+"buku",
+-1,
+0.46,
+0.36
+],
+[
+"pasu",
+1,
+0.7,
+0.5
+]
+]
+},
+"D180": {
+"id": "D180",
+"dinding": "tan",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.06,
+"cermin": 1,
+"barang": [],
+"kain": "boucle",
+"kusyen": [
+"lumut"
+]
+},
+"D181": {
+"id": "D181",
+"dinding": "mocha",
+"saiz": "16x20",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.092,
+"cermin": 1,
+"barang": [
+[
+"lilin",
+1,
+0.64,
+0.5
+]
+]
+},
+"D182": {
+"id": "D182",
+"dinding": "linen",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.098,
+"cermin": -1,
+"barang": [
+[
+"teko",
+1,
+0.58,
+0.62
+]
+]
+},
+"D183": {
+"id": "D183",
+"dinding": "tan",
+"saiz": "18x24",
+"sinar": "jalur",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.101,
+"cermin": -1,
+"barang": [
+[
+"herba",
+1,
+0.58,
+0.62
+]
+]
+},
+"D184": {
+"id": "D184",
+"dinding": "terakota",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.109,
+"cermin": 1,
+"barang": []
+},
+"D185": {
+"id": "D185",
+"dinding": "linen",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.067,
+"cermin": 1,
+"barang": [],
+"kain": "boucle",
+"kusyen": [
+"lumut"
+]
+},
+"D186": {
+"id": "D186",
+"dinding": "hutan",
+"saiz": "16x20",
+"sinar": "jalur",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.055,
+"cermin": 1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"krim"
+]
+},
+"D187": {
+"id": "D187",
+"dinding": "ros",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "meja kayu",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.095,
+"cermin": -1,
+"barang": [
+[
+"teko",
+-1,
+0.7,
+0.5
+],
+[
+"botol",
+1,
+0.88,
+0.5
+]
+]
+},
+"D188": {
+"id": "D188",
+"dinding": "mocha",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.11,
+"cermin": 1,
+"barang": []
+},
+"D189": {
+"id": "D189",
+"dinding": "krim",
+"saiz": "16x20",
+"sinar": "jalur",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.12,
+"cermin": 1,
+"barang": [
+[
+"teko",
+-1,
+0.52,
+0.5
+],
+[
+"lemon",
+1,
+0.46,
+0.5
+]
+]
+},
+"D190": {
+"id": "D190",
+"dinding": "sage",
+"saiz": "11x14",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.092,
+"cermin": 1,
+"barang": [
+[
+"cawan hijau",
+1,
+0.52,
+0.5
+]
+]
+},
+"D191": {
+"id": "D191",
+"dinding": "linen",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "kabinet walnut",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.11,
+"cermin": -1,
+"barang": [
+[
+"mangkuk",
+-1,
+0.52,
+0.9
+]
+]
+},
+"D192": {
+"id": "D192",
+"dinding": "madu",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.058,
+"cermin": 1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"terakota"
+]
+},
+"D193": {
+"id": "D193",
+"dinding": "madu",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.107,
+"cermin": -1,
+"barang": [
+[
+"botol",
+1,
+0.7,
+0.5
+],
+[
+"teko",
+-1,
+0.64,
+0.5
+]
+]
+},
+"D194": {
+"id": "D194",
+"dinding": "ros",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.11,
+"cermin": 1,
+"barang": [
+[
+"kon",
+-1,
+0.64,
+0.5
+],
+[
+"botol",
+1,
+0.52,
+0.5
+]
+]
+},
+"D195": {
+"id": "D195",
+"dinding": "hutan",
+"saiz": "11x14",
+"sinar": "arka",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "bangku",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.109,
+"cermin": -1,
+"barang": [
+[
+"mangkuk kayu",
+-1,
+0.34,
+0.75
+]
+]
+},
+"D196": {
+"id": "D196",
+"dinding": "sage",
+"saiz": "18x24",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": -14,
+"ke": -1,
+"ruang": 0.112,
+"cermin": 1,
+"barang": []
+},
+"D197": {
+"id": "D197",
+"dinding": "gading",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.118,
+"cermin": -1,
+"barang": [
+[
+"oren",
+1,
+0.52,
+0.5
+],
+[
+"herba",
+-1,
+0.34,
+0.5
+]
+]
+},
+"D198": {
+"id": "D198",
+"dinding": "gading",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.065,
+"cermin": 1,
+"barang": [],
+"kain": "karat",
+"kusyen": [
+"karamel"
+]
+},
+"D199": {
+"id": "D199",
+"dinding": "celery",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.119,
+"cermin": -1,
+"barang": []
+},
+"D200": {
+"id": "D200",
+"dinding": "krim",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "rak",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.124,
+"cermin": 1,
+"barang": [
+[
+"herba",
+-1,
+0.7,
+0.5
+]
+]
+},
+"D201": {
+"id": "D201",
+"dinding": "terakota",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.112,
+"cermin": 1,
+"barang": [
+[
+"tealight",
+1,
+0.82,
+0.5
+]
+]
+},
+"D202": {
+"id": "D202",
+"dinding": "madu",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.068,
+"cermin": 1,
+"barang": [],
+"kain": "karat",
+"kusyen": [
+"lumut",
+"terakota"
+]
+},
+"D203": {
+"id": "D203",
+"dinding": "gading",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.119,
+"cermin": 1,
+"barang": [
+[
+"teko",
+-1,
+0.76,
+0.5
+],
+[
+"botol",
+1,
+0.58,
+0.5
+]
+]
+},
+"D204": {
+"id": "D204",
+"dinding": "webster",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 14,
+"ke": 1,
+"ruang": 0.089,
+"cermin": 1,
+"barang": []
+},
+"D205": {
+"id": "D205",
+"dinding": "zaitun",
+"saiz": "18x24",
+"sinar": "jalur",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.117,
+"cermin": 1,
+"barang": [
+[
+"oren",
+1,
+0.52,
+0.5
+]
+]
+},
+"D206": {
+"id": "D206",
+"dinding": "hutan",
+"saiz": "8x10",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.114,
+"cermin": 1,
+"barang": []
+},
+"D207": {
+"id": "D207",
+"dinding": "gading",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.078,
+"cermin": -1,
+"barang": [],
+"kain": "karat",
+"kusyen": [
+"karamel",
+"krim"
+]
+},
+"D208": {
+"id": "D208",
+"dinding": "celery",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.075,
+"cermin": -1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"krim"
+]
+},
+"D209": {
+"id": "D209",
+"dinding": "lumut",
+"saiz": "16x20",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kabinet walnut",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.086,
+"cermin": 1,
+"barang": [
+[
+"buku",
+1,
+0.34,
+0.5
+]
+]
+},
+"D210": {
+"id": "D210",
+"dinding": "hutan",
+"saiz": "16x20",
+"sinar": "jalur",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.118,
+"cermin": -1,
+"barang": [
+[
+"lemon",
+-1,
+0.46,
+0.5
+]
+]
+},
+"D211": {
+"id": "D211",
+"dinding": "ros",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.101,
+"cermin": 1,
+"barang": [
+[
+"pasu",
+-1,
+0.94,
+0.5
+]
+]
+},
+"D212": {
+"id": "D212",
+"dinding": "tan",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.117,
+"cermin": 1,
+"barang": [
+[
+"lilin",
+-1,
+0.7,
+0.5
+],
+[
+"cawan hijau",
+1,
+0.64,
+0.5
+]
+]
+},
+"D213": {
+"id": "D213",
+"dinding": "terakota",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.079,
+"cermin": 1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"krim"
+]
+},
+"D214": {
+"id": "D214",
+"dinding": "tan",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "rak",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.113,
+"cermin": 1,
+"barang": [
+[
+"lilin",
+1,
+0.82,
+0.5
+]
+]
+},
+"D215": {
+"id": "D215",
+"dinding": "gading",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.115,
+"cermin": -1,
+"barang": [
+[
+"lilin",
+1,
+0.58,
+0.5
+]
+]
+},
+"D216": {
+"id": "D216",
+"dinding": "lumut",
+"saiz": "24x36",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.093,
+"cermin": -1,
+"barang": [
+[
+"pasu",
+-1,
+0.82,
+0.5
+]
+]
+},
+"D217": {
+"id": "D217",
+"dinding": "madu",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "meja kayu",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.095,
+"cermin": -1,
+"barang": [
+[
+"cawan tera",
+-1,
+0.76,
+0.5
+]
+]
+},
+"D218": {
+"id": "D218",
+"dinding": "linen",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.074,
+"cermin": 1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"terakota",
+"lumut"
+]
+},
+"D219": {
+"id": "D219",
+"dinding": "webster",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "rak",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.123,
+"cermin": -1,
+"barang": [
+[
+"pasu",
+1,
+0.88,
+0.5
+]
+]
+},
+"D220": {
+"id": "D220",
+"dinding": "gading",
+"saiz": "16x20",
+"sinar": "arka",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "bangku",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.115,
+"cermin": 1,
+"barang": [
+[
+"tuala",
+-1,
+0.4,
+0.36
+],
+[
+"buku",
+1,
+0.4,
+0.36
+]
+]
+},
+"D221": {
+"id": "D221",
+"dinding": "hutan",
+"saiz": "24x36",
+"sinar": "senja",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.085,
+"cermin": -1,
+"barang": [
+[
+"mawar",
+-1,
+0.88,
+0.5
+]
+]
+},
+"D222": {
+"id": "D222",
+"dinding": "tan",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 14,
+"ke": 1,
+"ruang": 0.115,
+"cermin": -1,
+"barang": []
+},
+"D223": {
+"id": "D223",
+"dinding": "madu",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.052,
+"cermin": -1,
+"barang": [],
+"kain": "boucle",
+"kusyen": [
+"karamel"
+]
+},
+"D224": {
+"id": "D224",
+"dinding": "lumut",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "rak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.101,
+"cermin": 1,
+"barang": [
+[
+"cawan hijau",
+-1,
+0.82,
+0.75
+]
+]
+},
+"D225": {
+"id": "D225",
+"dinding": "tan",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.071,
+"cermin": 1,
+"barang": [],
+"kain": "karat",
+"kusyen": [
+"lumut",
+"karamel"
+]
+},
+"D226": {
+"id": "D226",
+"dinding": "madu",
+"saiz": "11x14",
+"sinar": "arka",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.093,
+"cermin": -1,
+"barang": [
+[
+"mangkuk kayu",
+1,
+0.34,
+0.75
+]
+]
+},
+"D227": {
+"id": "D227",
+"dinding": "sage",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "bangku",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.109,
+"cermin": -1,
+"barang": [
+[
+"cawan tera",
+1,
+0.88,
+0.5
+]
+]
+},
+"D228": {
+"id": "D228",
+"dinding": "terakota",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.098,
+"cermin": 1,
+"barang": [
+[
+"oren",
+1,
+0.58,
+0.5
+],
+[
+"lemon",
+-1,
+0.52,
+0.5
+]
+]
+},
+"D229": {
+"id": "D229",
+"dinding": "mocha",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.115,
+"cermin": 1,
+"barang": [
+[
+"pir",
+1,
+0.64,
+0.5
+]
+]
+},
+"D230": {
+"id": "D230",
+"dinding": "lumut",
+"saiz": "11x14",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "rak",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.125,
+"cermin": -1,
+"barang": []
+},
+"D231": {
+"id": "D231",
+"dinding": "zaitun",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.123,
+"cermin": -1,
+"barang": [
+[
+"teko",
+-1,
+0.4,
+0.5
+]
+]
+},
+"D232": {
+"id": "D232",
+"dinding": "webster",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.062,
+"cermin": -1,
+"barang": [],
+"kain": "zaitun",
+"kusyen": [
+"krim",
+"lumut"
+]
+},
+"D233": {
+"id": "D233",
+"dinding": "lumut",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.12,
+"cermin": 1,
+"barang": [
+[
+"teko",
+1,
+0.64,
+0.5
+],
+[
+"buku",
+-1,
+0.46,
+0.36
+]
+]
+},
+"D234": {
+"id": "D234",
+"dinding": "linen",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.111,
+"cermin": 1,
+"barang": [
+[
+"buku",
+1,
+0.4,
+0.36
+]
+]
+},
+"D235": {
+"id": "D235",
+"dinding": "madu",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "bangku",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.124,
+"cermin": 1,
+"barang": [
+[
+"cawan hijau",
+1,
+0.46,
+0.5
+],
+[
+"cawan tera",
+-1,
+0.76,
+0.5
+]
+]
+},
+"D236": {
+"id": "D236",
+"dinding": "lumut",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.075,
+"cermin": -1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"karamel"
+]
+},
+"D237": {
+"id": "D237",
+"dinding": "aprikot",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.125,
+"cermin": -1,
+"barang": [
+[
+"mangkuk kayu",
+-1,
+0.52,
+0.75
+]
+]
+},
+"D238": {
+"id": "D238",
+"dinding": "terakota",
+"saiz": "24x36",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "rak",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.09,
+"cermin": 1,
+"barang": [
+[
+"kon",
+-1,
+0.7,
+0.5
+]
+]
+},
+"D239": {
+"id": "D239",
+"dinding": "tan",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.079,
+"cermin": 1,
+"barang": [],
+"kain": "zaitun",
+"kusyen": [
+"terakota",
+"krim"
+]
+},
+"D240": {
+"id": "D240",
+"dinding": "krim",
+"saiz": "24x36",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "rak",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.09,
+"cermin": -1,
+"barang": [
+[
+"cawan hijau",
+1,
+0.82,
+0.75
+]
+]
+},
+"D241": {
+"id": "D241",
+"dinding": "webster",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "meja kayu",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.091,
+"cermin": 1,
+"barang": [
+[
+"tulip",
+1,
+0.88,
+0.36
+]
+]
+},
+"D242": {
+"id": "D242",
+"dinding": "ros",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.055,
+"cermin": -1,
+"barang": [],
+"kain": "linen",
+"kusyen": [
+"karamel",
+"terakota"
+]
+},
+"D243": {
+"id": "D243",
+"dinding": "linen",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 14,
+"ke": 1,
+"ruang": 0.123,
+"cermin": 1,
+"barang": []
+},
+"D244": {
+"id": "D244",
+"dinding": "zaitun",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.113,
+"cermin": 1,
+"barang": [
+[
+"cawan tera",
+1,
+0.82,
+0.62
+]
+]
+},
+"D245": {
+"id": "D245",
+"dinding": "zaitun",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.11,
+"cermin": -1,
+"barang": [
+[
+"oren",
+1,
+0.52,
+0.5
+]
+]
+},
+"D246": {
+"id": "D246",
+"dinding": "aprikot",
+"saiz": "11x14",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.103,
+"cermin": -1,
+"barang": [
+[
+"mangkuk kayu",
+-1,
+0.34,
+0.75
+]
+]
+},
+"D247": {
+"id": "D247",
+"dinding": "zaitun",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.06,
+"cermin": 1,
+"barang": [],
+"kain": "tan",
+"kusyen": [
+"lumut"
+]
+},
+"D248": {
+"id": "D248",
+"dinding": "lumut",
+"saiz": "8x10",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "bangku",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.103,
+"cermin": 1,
+"barang": []
+},
+"D249": {
+"id": "D249",
+"dinding": "krim",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.107,
+"cermin": 1,
+"barang": [
+[
+"oren",
+1,
+0.64,
+0.5
+]
+]
+},
+"D250": {
+"id": "D250",
+"dinding": "lumut",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.085,
+"cermin": -1,
+"barang": []
+},
+"D251": {
+"id": "D251",
+"dinding": "gading",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.068,
+"cermin": -1,
+"barang": [],
+"kain": "linen",
+"kusyen": [
+"terakota"
+]
+},
+"D252": {
+"id": "D252",
+"dinding": "sage",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.116,
+"cermin": 1,
+"barang": []
+},
+"D253": {
+"id": "D253",
+"dinding": "madu",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.091,
+"cermin": -1,
+"barang": [
+[
+"kon",
+-1,
+0.64,
+0.75
+]
+]
+},
+"D254": {
+"id": "D254",
+"dinding": "webster",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "bangku",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.108,
+"cermin": 1,
+"barang": [
+[
+"tuala",
+-1,
+0.58,
+0.5
+]
+]
+},
+"D255": {
+"id": "D255",
+"dinding": "webster",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.065,
+"cermin": 1,
+"barang": [],
+"kain": "linen",
+"kusyen": [
+"krim"
+]
+},
+"D256": {
+"id": "D256",
+"dinding": "zaitun",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.051,
+"cermin": -1,
+"barang": [],
+"kain": "karat",
+"kusyen": [
+"karamel",
+"krim"
+]
+},
+"D257": {
+"id": "D257",
+"dinding": "lumut",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.119,
+"cermin": -1,
+"barang": [
+[
+"pasu",
+1,
+0.7,
+0.5
+],
+[
+"teko",
+-1,
+0.46,
+0.5
+]
+]
+},
+"D258": {
+"id": "D258",
+"dinding": "webster",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.063,
+"cermin": 1,
+"barang": [],
+"kain": "linen",
+"kusyen": [
+"terakota"
+]
+},
+"D259": {
+"id": "D259",
+"dinding": "linen",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.097,
+"cermin": -1,
+"barang": [
+[
+"mangkuk kayu",
+-1,
+0.7,
+0.75
+]
+]
+},
+"D260": {
+"id": "D260",
+"dinding": "sage",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "kabinet walnut",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.086,
+"cermin": 1,
+"barang": [
+[
+"tealight",
+-1,
+0.94,
+0.5
+]
+]
+},
+"D261": {
+"id": "D261",
+"dinding": "tan",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kabinet oak",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.113,
+"cermin": -1,
+"barang": [
+[
+"kon",
+1,
+0.52,
+0.5
+]
+]
+},
+"D262": {
+"id": "D262",
+"dinding": "zaitun",
+"saiz": "8x10",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "kabinet walnut",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.103,
+"cermin": 1,
+"barang": []
+},
+"D263": {
+"id": "D263",
+"dinding": "mocha",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.091,
+"cermin": -1,
+"barang": [
+[
+"pasu",
+1,
+0.94,
+0.5
+]
+]
+},
+"D264": {
+"id": "D264",
+"dinding": "zaitun",
+"saiz": "18x24",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "rak",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.11,
+"cermin": 1,
+"barang": []
+},
+"D265": {
+"id": "D265",
+"dinding": "madu",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "kabinet walnut",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.097,
+"cermin": -1,
+"barang": [
+[
+"mangkuk kayu",
+1,
+0.58,
+0.75
+]
+]
+},
+"D266": {
+"id": "D266",
+"dinding": "krim",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.111,
+"cermin": -1,
+"barang": [
+[
+"buku",
+-1,
+0.4,
+0.36
+]
+]
+},
+"D267": {
+"id": "D267",
+"dinding": "lumut",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.061,
+"cermin": -1,
+"barang": [],
+"kain": "boucle",
+"kusyen": [
+"lumut",
+"krim"
+]
+},
+"D268": {
+"id": "D268",
+"dinding": "celery",
+"saiz": "16x20",
+"sinar": "jalur",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "rak",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.094,
+"cermin": 1,
+"barang": [
+[
+"tealight",
+1,
+0.7,
+0.5
+]
+]
+},
+"D269": {
+"id": "D269",
+"dinding": "aprikot",
+"saiz": "11x14",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "tapak",
+"tapak": "bangku",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.11,
+"cermin": 1,
+"barang": [
+[
+"mangkuk kayu",
+1,
+0.34,
+0.75
+]
+]
+},
+"D270": {
+"id": "D270",
+"dinding": "zaitun",
+"saiz": "11x14",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kabinet walnut",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.103,
+"cermin": -1,
+"barang": [
+[
+"tealight",
+-1,
+0.58,
+0.5
+]
+]
+},
+"D271": {
+"id": "D271",
+"dinding": "hutan",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.09,
+"cermin": -1,
+"barang": [
+[
+"botol",
+1,
+0.64,
+0.75
+],
+[
+"buku",
+-1,
+0.34,
+0.5
+]
+]
+},
+"D272": {
+"id": "D272",
+"dinding": "sage",
+"saiz": "16x20",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.074,
+"cermin": 1,
+"barang": [],
+"kain": "boucle",
+"kusyen": [
+"krim"
+]
+},
+"D273": {
+"id": "D273",
+"dinding": "krim",
+"saiz": "11x14",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.11,
+"cermin": 1,
+"barang": [
+[
+"mangkuk kayu",
+-1,
+0.46,
+0.36
+]
+]
+},
+"D274": {
+"id": "D274",
+"dinding": "terakota",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "kabinet walnut",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.117,
+"cermin": -1,
+"barang": [
+[
+"tealight",
+1,
+0.64,
+0.9
+]
+]
+},
+"D275": {
+"id": "D275",
+"dinding": "madu",
+"saiz": "18x24",
+"sinar": "jalur",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.115,
+"cermin": -1,
+"barang": [
+[
+"lilin",
+1,
+0.7,
+0.5
+]
+]
+},
+"D276": {
+"id": "D276",
+"dinding": "terakota",
+"saiz": "11x14",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.095,
+"cermin": 1,
+"barang": []
+},
+"D277": {
+"id": "D277",
+"dinding": "terakota",
+"saiz": "11x14",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.124,
+"cermin": 1,
+"barang": [
+[
+"mangkuk kayu",
+1,
+0.34,
+0.62
+]
+]
+},
+"D278": {
+"id": "D278",
+"dinding": "krim",
+"saiz": "24x36",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.119,
+"cermin": -1,
+"barang": [
+[
+"pasu",
+1,
+0.94,
+0.5
+]
+]
+},
+"D279": {
+"id": "D279",
+"dinding": "webster",
+"saiz": "24x36",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "kabinet oak",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.106,
+"cermin": 1,
+"barang": [
+[
+"botol",
+1,
+0.82,
+0.5
+]
+]
+},
+"D280": {
+"id": "D280",
+"dinding": "terakota",
+"saiz": "16x20",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kerusi",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.077,
+"cermin": -1,
+"barang": [],
+"kain": "linen",
+"kusyen": [
+"lumut"
+]
+},
+"D281": {
+"id": "D281",
+"dinding": "sage",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.104,
+"cermin": -1,
+"barang": [
+[
+"teko",
+-1,
+0.58,
+0.5
+]
+]
+},
+"D282": {
+"id": "D282",
+"dinding": "madu",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "kabinet oak",
+"yaw": -15,
+"ke": -1,
+"ruang": 0.097,
+"cermin": 1,
+"barang": [
+[
+"kon",
+1,
+0.7,
+0.5
+]
+]
+},
+"D283": {
+"id": "D283",
+"dinding": "zaitun",
+"saiz": "24x36",
+"sinar": "arka",
+"bingkai": "hitam",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": -14,
+"ke": -1,
+"ruang": 0.095,
+"cermin": 1,
+"barang": []
+},
+"D284": {
+"id": "D284",
+"dinding": "tan",
+"saiz": "24x36",
+"sinar": "senja",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "tebing",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.104,
+"cermin": 1,
+"barang": [
+[
+"pasu",
+-1,
+0.82,
+0.5
+]
+]
+},
+"D285": {
+"id": "D285",
+"dinding": "lumut",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "hitam",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.088,
+"cermin": -1,
+"barang": []
+},
+"D286": {
+"id": "D286",
+"dinding": "tan",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "kabinet walnut",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.088,
+"cermin": 1,
+"barang": [
+[
+"mangkuk",
+-1,
+0.46,
+0.9
+]
+]
+},
+"D287": {
+"id": "D287",
+"dinding": "krim",
+"saiz": "16x20",
+"sinar": "jalur",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kabinet walnut",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.115,
+"cermin": 1,
+"barang": [
+[
+"cawan",
+1,
+0.58,
+0.5
+]
+]
+},
+"D288": {
+"id": "D288",
+"dinding": "mocha",
+"saiz": "16x20",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.063,
+"cermin": -1,
+"barang": [],
+"kain": "boucle",
+"kusyen": [
+"terakota",
+"krim"
+]
+},
+"D289": {
+"id": "D289",
+"dinding": "gading",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.105,
+"cermin": -1,
+"barang": [
+[
+"tealight",
+1,
+0.52,
+0.5
+]
+]
+},
+"D290": {
+"id": "D290",
+"dinding": "zaitun",
+"saiz": "18x24",
+"sinar": "senja",
+"bingkai": "kayu cerah",
+"letak": "tapak",
+"tapak": "bangku",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.1,
+"cermin": -1,
+"barang": [
+[
+"tealight",
+-1,
+0.76,
+0.5
+]
+]
+},
+"D291": {
+"id": "D291",
+"dinding": "madu",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "gantung",
+"tapak": "sofa",
+"yaw": 15,
+"ke": 1,
+"ruang": 0.052,
+"cermin": 1,
+"barang": [],
+"kain": "zaitun",
+"kusyen": [
+"terakota",
+"krim"
+]
+},
+"D292": {
+"id": "D292",
+"dinding": "gading",
+"saiz": "18x24",
+"sinar": "arka",
+"bingkai": "kayu gelap",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 14,
+"ke": 1,
+"ruang": 0.122,
+"cermin": -1,
+"barang": []
+},
+"D293": {
+"id": "D293",
+"dinding": "gading",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "gantung",
+"tapak": "bangku",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.12,
+"cermin": -1,
+"barang": [
+[
+"tuala",
+1,
+0.58,
+0.5
+]
+]
+},
+"D294": {
+"id": "D294",
+"dinding": "tan",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "bangku",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.112,
+"cermin": 1,
+"barang": [
+[
+"tuala",
+1,
+0.58,
+0.5
+]
+]
+},
+"D295": {
+"id": "D295",
+"dinding": "krim",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "kabinet walnut",
+"yaw": 16,
+"ke": 1,
+"ruang": 0.099,
+"cermin": -1,
+"barang": [
+[
+"mawar",
+-1,
+0.82,
+0.5
+]
+]
+},
+"D296": {
+"id": "D296",
+"dinding": "aprikot",
+"saiz": "24x36",
+"sinar": "jalur",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "meja walnut",
+"yaw": -16,
+"ke": -1,
+"ruang": 0.102,
+"cermin": 1,
+"barang": [
+[
+"pasu",
+-1,
+0.58,
+0.5
+],
+[
+"teko",
+1,
+0.64,
+0.5
+]
+]
+},
+"D297": {
+"id": "D297",
+"dinding": "hutan",
+"saiz": "16x20",
+"sinar": "jeriji",
+"bingkai": "kayu cerah",
+"letak": "gantung",
+"tapak": "kaunter",
+"yaw": 0,
+"ke": 1,
+"ruang": 0.124,
+"cermin": -1,
+"barang": [
+[
+"lemon",
+1,
+0.46,
+0.5
+]
+]
+},
+"D298": {
+"id": "D298",
+"dinding": "gading",
+"saiz": "18x24",
+"sinar": "jeriji",
+"bingkai": "kayu gelap",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": -14,
+"ke": -1,
+"ruang": 0.118,
+"cermin": 1,
+"barang": []
+},
+"D299": {
+"id": "D299",
+"dinding": "sage",
+"saiz": "24x36",
+"sinar": "jeriji",
+"bingkai": "hitam",
+"letak": "lantai",
+"tapak": "lantai",
+"yaw": 14,
+"ke": 1,
+"ruang": 0.11,
+"cermin": 1,
+"barang": []
+},
+"D300": {
+"id": "D300",
+"dinding": "madu",
+"saiz": "16x20",
+"sinar": "arka",
+"bingkai": "hitam",
+"letak": "tapak",
+"tapak": "meja kayu",
+"yaw": 0,
+"ke": -1,
+"ruang": 0.111,
+"cermin": -1,
+"barang": [
+[
+"tealight",
+1,
+0.58,
+0.75
+]
+]
+}
+}
