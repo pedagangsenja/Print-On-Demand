@@ -11,15 +11,20 @@ GAYA = ("Sweet simple watercolor nursery print for a baby room, tall portrait pa
         "blush cheeks. The animal is large in the lower middle of the page. Lush layered jungle undergrowth fills both bottom corners and the "
         "whole bottom edge and runs off the page: tall upright stems with many small paired oval leaves in olive and straw yellow, a few dark "
         "dusty teal monstera leaves with cut slits, small sage fern fronds, and short soft grass in front of the animal's feet. Many leaves of "
-        "different small and medium sizes overlap. Two single leaf sprigs float in the clean empty sky. Limited muted palette: dusty teal "
+        "different small and medium sizes overlap. The sky is clean empty paper with no loose leaves. Limited muted palette: dusty teal "
         "green, olive, straw yellow, caramel, honey, warm grey, peach{w}.")
 KERJA = {
     "SZ": GAYA.format(a="Bright daytime. A baby zebra with a few wide soft charcoal stripes stands on the grass on four short sturdy legs with four dark hooves, body turned a little to the side with a small tail, face to the viewer, closed happy eyes, beside a rounded acacia tree at the "
                         "upper left. One caramel butterfly flies beside its ear.", w=", soft charcoal"),
     "SR": GAYA.format(a="A baby rhinoceros in smooth warm grey sits facing forward, with one clear ivory white pointed rhino horn standing up on the middle of its nose and a tiny second horn above it. A small honey coloured bird stands on its "
                         "head. Two large broad banana leaves, one teal and one straw yellow, arch in from the upper left corner.", w=""),
-    "SH": GAYA.format(a="Bright sunny daytime. A baby hippo in smooth blue grey sits beside a small pale blue pond and smiles, all four feet visible. A large round "
-                        "honey yellow sun with a smiling face and short rays shines in the upper right, with two pale dusty blue clouds.", w=", pale dusty blue"),
+    "SH": GAYA.format(a="Bright sunny daytime. A baby hippo calf in soft warm grey with a pink tinted muzzle stands on four short chubby legs in a shallow pale "
+                        "blue pond, body seen from the side like a real hippo, head turned to the viewer with a gentle happy smile, tiny round ears and a little tail. "
+                        "A round honey yellow sun with a smiling face and short rays shines in the upper right, with one pale cloud beside it.", w=", pale dusty blue"),
+    "SJ": GAYA.format(a="Bright sunny daytime. A baby hippo calf in soft warm grey with a pink tinted muzzle relaxes in a pale blue pond, its big round head, "
+                        "shoulders and rounded back above the water and the rest hidden under the water, soft ripples around it, closed happy eyes and a gentle smile. "
+                        "Two round lily pads and one peach water lily float beside it. A round honey yellow sun with a smiling face and short rays shines in "
+                        "the upper right, with one pale cloud beside it.", w=", pale dusty blue"),
     "SL": GAYA.format(a="A baby leopard in warm honey caramel with simple brown spots lies on a thick rounded tree branch, sleeping with closed eyes, "
                         "its short tail hanging down. A leafy vine hangs from the upper right corner.", w=""),
     "SF": GAYA.format(a="A baby flamingo in soft peach pink stands on two long thin straight bird legs, with a long curved S shaped neck, a small round head, "
