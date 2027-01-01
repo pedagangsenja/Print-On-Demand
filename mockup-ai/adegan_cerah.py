@@ -260,7 +260,7 @@ UBAH = {5: {"jarak": 45}, 6: {"sisi": 45}, 75: {"jarak": 75}, 85: {"jarak": 75},
         **{n: {"luas": -.02, "jidar": .05} for n in (276, 277, 282, 288)}}  # no -> {"luas", "saiz", "yaw", "jarak"} untuk pusingan semula
 PALMA = (("a tall lush green palm", "a small leafy green plant"),)
 UBAH.update({75: {"jarak": 95, "ganti": (("a chalky white jug with short olive branches", "a small chalky white bud vase with one tiny olive sprig"),)}, 131: {"sisi": 90, "ganti": PALMA}, 140: {"sisi": 100, "ganti": PALMA},
-             187: {"buang": 9}, 200: {"jarak": 110, "ganti": (("a white vase with short yellow tulips", "a small low white cup holding three tiny yellow flowers"),)}, 229: {"sisi": 130}, 244: {"lebar": .09, "sisi": 60},
+             187: {"buang": 9}, 200: {"jarak": 110, "ganti": (("a white vase with short yellow tulips", "a small low white cup holding three tiny yellow flowers"),)}, 229: {"sisi": 130, "ganti": (("a mid-century lounge chair with honey walnut arms, tapered legs and soft mustard wool cushions", "a compact round fully upholstered mustard wool tub chair, a clear step away from the frame,"),)}, 244: {"lebar": .09, "sisi": 60},
              263: {"jarak": 95, "ganti": (("a matte stone vase with a few short green sprigs", "a small round stone pot with a low green succulent"),)},
              269: {"jarak": 95, "ganti": (("a terracotta vase with a short bunch of cream dried flowers", "a small round terracotta pot with a low green succulent"),)},
              276: {"luas": -.03, "jidar": .07}, 288: {"luas": -.03, "jidar": .07}})
