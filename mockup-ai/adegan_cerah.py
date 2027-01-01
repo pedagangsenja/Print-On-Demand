@@ -258,6 +258,12 @@ ASAL_KAM = A.kamera
 UBAH = {5: {"jarak": 45}, 6: {"sisi": 45}, 75: {"jarak": 75}, 85: {"jarak": 75}, 115: {"jarak": 75}, 139: {"sisi": 50}, 140: {"sisi": 60}, 141: {"luas": -.015}, 148: {"luas": -.01}, 178: {"luas": -.01},
         229: {"sisi": 75}, 263: {"jarak": 65}, 267: {"luas": -.015}, 269: {"jarak": 65}, 122: {"luas": -.015, "jidar": .04}, 172: {"luas": -.015, "jidar": .04}, 131: {"sisi": 50}, 256: {"sisi": 80}, 200: {"jarak": 75}, 283: {"jarak": 65}, 127: {"yaw": 8},
         **{n: {"luas": -.02, "jidar": .05} for n in (276, 277, 282, 288)}}  # no -> {"luas", "saiz", "yaw", "jarak"} untuk pusingan semula
+PALMA = (("a tall lush green palm", "a small leafy green plant"),)
+UBAH.update({75: {"jarak": 95, "ganti": (("a chalky white jug with short olive branches", "a small chalky white bud vase with one tiny olive sprig"),)}, 131: {"sisi": 90, "ganti": PALMA}, 140: {"sisi": 100, "ganti": PALMA},
+             187: {"buang": 9}, 200: {"jarak": 110, "ganti": (("a white vase with short yellow tulips", "a small low white cup holding three tiny yellow flowers"),)}, 229: {"sisi": 130}, 244: {"lebar": .09, "sisi": 60},
+             263: {"jarak": 95, "ganti": (("a matte stone vase with a few short green sprigs", "a small round stone pot with a low green succulent"),)},
+             269: {"jarak": 95, "ganti": (("a terracotta vase with a short bunch of cream dried flowers", "a small round terracotta pot with a low green succulent"),)},
+             276: {"luas": -.03, "jidar": .07}, 288: {"luas": -.03, "jidar": .07}})
 
 
 def titik(kam, o):
@@ -284,6 +290,11 @@ def _satu(i, g, baris):
     saiz, yaw = ub.get("saiz", saiz), ub.get("yaw", yaw)
     c = {**dict(w=BOUCLE, a=SAGE, m=OAK, t=(132, 152, 112), b=KRIM, f=(250, 246, 238)), **c}
     d = FN[tempat](c, s)
+    for a_, b_ in ub.get("ganti", ()):  # barang tinggi diganti barang rendah
+        assert a_ in isi, (i, a_)
+        isi = isi.replace(a_, b_)
+    if ub.get("buang"):  # buang kotak lakaran setinggi ini (cm)
+        d["depan"] = [o for o in d["depan"] if not (o[0] == "k" and o[1][3] == ub["buang"])]
     nama, dd_, (lw, ln), palet = GAYA[g]
     dd, ayatd = dd_[(i + g) % 2]
     cara, luas = d["cara"], d["luas"] * (.97 if saiz == M and d["cara"] == "gantung" else 1) + r.uniform(-.008, .008) + ub.get("luas", 0)
@@ -346,6 +357,7 @@ def lakaran(no, benih=1, s=2):
     A.S[no] = S[no]
     A.kamera, cm = kamera, dict(jauh.CM)
     lb = 1.1 if S[no]["susun"].startswith("lantai") else 1.06 if S[no]["susun"] in ("atas", "dapur") else 1.04  # model memanjangkan bingkai ~4%; sandar lantai ~10% (diukur 10 bilik)
+    lb += UBAH.get(int(no[1:]), {}).get("lebar", 0)
     jauh.CM.update({z: (cm[z][0] * lb, cm[z][1]) for z in cm})
     try:
         with N._rata():
