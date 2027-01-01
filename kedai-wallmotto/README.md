@@ -310,3 +310,9 @@ Pemilik: "mockup kena follow design seed. warna, perkataan, susunan perkataan da
 - Teks yang dipecah lain antara nisbah juga ditangkap (31 Dis: 46 draf SD044 pada 5x7 dan A). Skrip bertindih, ekor huruf dan bunga di hadapan bingkai tidak dikira salah.
 - Punca asal: alat tampal, bukan design atau fail cetak. Cara lama (sehingga 27 Dis) menjadikan kertas kebiruan; cara 28 Dis menjadikan kertas krem dan hitam kelabu. `mockup-ai/my-mockup/alat-tampal/` kini mengekalkan warna secara lalai (salinan: `qc/alat-tampal/`). Jangan guna `--adun-28dis` untuk produk.
 - 54 fail sebenar di Printify (18 produk live) diukur 31 Dis: warna sama dengan gambar design.
+
+## Kod produk dalam wp-admin (v0.11.87, 1 Jan 2027)
+Pemilik "ya" 1 Jan 2027: kod kita (SEED-BARIS, cth `SD013-0007`) pada setiap produk, untuk dilihat dan dicari dalam wp-admin sahaja. `inc/kod.php`: meta tersorok `_f11_kod`; dipapar di bawah nama dalam senarai produk dan di bawah tajuk halaman edit; kotak carian produk menerima `SD013`, `SD013-0007` dan `SD013-0007-M1707`. Tidak dicetak di kedai, schema atau Store API. **SKU variasi tidak disentuh** (SKU Printify, memadankan pesanan).
+- Produk baharu: `tambah_produk.py` langkah `woo` menulis kod daripada `did`, langkah `semak` menyemaknya.
+- Produk lama / pembetulan: `python3 produk/kod.py semak` (1 permintaan) atau `isi` (3 permintaan untuk semua produk); ia membanding cap jari SKU dan status sebelum dan selepas.
+- 9 produk contoh 28 Dis (`set-28dis.json`) tiada kod kerana ayatnya tiada dalam Excel seed; kod tidak direka.

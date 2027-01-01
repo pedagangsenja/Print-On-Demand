@@ -160,6 +160,7 @@ def buat_woo():
         if slug in K.get('woo', {}):
             return slug + ' (sudah)'
         assert not woo(f'products?slug={slug}&status=any&_fields=id'), slug + ' sudah wujud'
+        assert re.fullmatch(r'SD\d{3}-\d{4}', d['did']), f"{slug}: kod {d['did']} mesti SEED-BARIS, cth SD045-0023"
         g = [K['media'][f'{slug}-poster-{x}.webp'] for x in GAMBAR]
         sku, dl = sku_ikut_saiz(slug), muat_turun(slug, digital)
         p = woo('products', {
@@ -171,6 +172,7 @@ def buat_woo():
                            {'id': 3, 'position': 2, 'visible': False, 'variation': False, 'options': [d['warna']]},
                            {'id': 4, 'position': 3, 'visible': False, 'variation': False, 'options': [d['huruf']]}],
             'meta_data': [{'key': '_f11_kind', 'value': d['jenis']}, {'key': '_f11_words', 'value': d['ayat']},
+                          {'key': '_f11_kod', 'value': d['did']},  # kod kita, dalam wp-admin sahaja (tema inc/kod.php); SKU kekal SKU Printify
                           {'key': '_f11_tentang', 'value': json.dumps(teks.blok(khusus[slug]), ensure_ascii=False)}]})
         rekod('woo', slug, p['id'])
         var = [{'regular_price': HARGA_DIGITAL, 'virtual': True, 'downloadable': True, 'downloads': dl, 'download_limit': -1, 'download_expiry': -1, 'image': {'id': g[0]},
@@ -213,6 +215,8 @@ def semak():
         v = {(a['Format'], a['Size']): x for x in var for a in [{b['name']: b['option'] for b in x['attributes']}]}
         if len(var) != 6 or len(p['images']) != 5 or p['slug'] != slug or [i['alt'] for i in p['images']] != alt(slug):
             salah.append('produk / gambar')
+        if d['did'] not in [m['value'] for m in p['meta_data'] if m['key'] == '_f11_kod'] and re.fullmatch(r'SD\d{3}-\d{4}', d['did']):
+            salah.append('kod produk')
         for z, n in SAIZ.items():
             x = v[('Printed poster', n)]
             if (x['regular_price'], x['sku'], x['virtual']) != (HARGA[z], sku[z], False):
