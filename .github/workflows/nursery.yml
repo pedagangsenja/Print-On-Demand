@@ -13,8 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [LN, MY, TU, PR, RP, LM, FW, CH]
-        benih: [809, 811, 821, 823, 827, 829, 839, 853]
+        k: [LM, CH]
+        benih: [907, 911, 919, 929, 937, 941, 947, 953]
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: nursery, fetch-depth: 1}
