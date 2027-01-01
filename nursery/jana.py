@@ -18,14 +18,19 @@ KERJA = {
                         "upper left. One caramel butterfly flies beside its ear.", w=", soft charcoal"),
     "SR": GAYA.format(a="A baby rhinoceros in smooth warm grey sits facing forward, with one clear ivory white pointed rhino horn standing up on the middle of its nose and a tiny second horn above it. A small honey coloured bird stands on its "
                         "head. Two large broad banana leaves, one teal and one straw yellow, arch in from the upper left corner.", w=""),
-    "SH": GAYA.format(a="A baby hippo in smooth blue grey sits and smiles beside a small pale blue pond. A large honey crescent moon with a sleepy smiling "
-                        "face hangs in the upper right, with two pale dusty blue clouds.", w=", pale dusty blue"),
+    "SH": GAYA.format(a="Bright sunny daytime. A baby hippo in smooth blue grey sits beside a small pale blue pond and smiles, all four feet visible. A large round "
+                        "honey yellow sun with a smiling face and short rays shines in the upper right, with two pale dusty blue clouds.", w=", pale dusty blue"),
     "SL": GAYA.format(a="A baby leopard in warm honey caramel with simple brown spots lies on a thick rounded tree branch, sleeping with closed eyes, "
                         "its short tail hanging down. A leafy vine hangs from the upper right corner.", w=""),
     "SF": GAYA.format(a="A baby flamingo in soft peach pink stands on two long thin straight bird legs, with a long curved S shaped neck, a small round head, "
                         "a short curved beak with a black tip and a round feathered body with one folded wing. A honey sun and two pale clouds are at the top.", w=", soft pink"),
-    "SK": GAYA.format(a="A baby koala in smooth warm grey with big round fluffy ears hugs a pale tree trunk with caramel bands, eyes closed and smiling. "
-                        "Long teal and straw yellow leaves spread from the top of the trunk.", w=""),
+    "SK": GAYA.format(a="A real eucalyptus tree with a smooth pale grey brown trunk grows from the grass at the right side and runs up off the top of the page, with "
+                        "two natural side branches carrying hanging clusters of long narrow teal and olive leaves. A baby koala in smooth warm grey with big round "
+                        "fluffy ears clings to the side of the trunk, seen from the side, both arms wrapped around the trunk with both paws visible on the bark, "
+                        "feet gripping the trunk, eyes closed and smiling.", w=""),
+    "SP": GAYA.format(a="A baby koala in smooth warm grey with big round fluffy ears and a white tummy sits on the grass facing forward, holding one small leafy "
+                        "eucalyptus sprig in its two paws, two feet in front, eyes closed and smiling. Behind it at the upper left stands a natural eucalyptus tree "
+                        "with a pale brown trunk, spreading branches and a full soft leafy crown in teal and olive.", w=""),
 }
 
 
