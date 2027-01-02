@@ -32,7 +32,7 @@ Ia menyemak pintu P0-P9, merekod hasil dalam `gudang/daftar/qc-ayat-seed.json`, 
 ## QC4: apa yang ia boleh dan tidak boleh jawab
 
 Soalan pengguna: "adakah orang akan beli ayat ini dan gantung di bilik atau rumah mereka?"
-**Ujian 30 Dis 2026 (bukti sendiri, sampel kecil):** dua pembaca baharu (Opus 5.6, Fable 5.2) menilai 113 ayat = 75 ayat SD045 + 18 ayat Etsy yang terbukti laris + 20 yang terbukti lemah (riset pencetus-beli: ulasan pembeli 161 kedai, banding dalam kedai sama; tema bukan lucu / bukan agama). Mereka tidak tahu yang mana satu. Ketepatan membezakan laris daripada lemah: **AUC 0.51 dan 0.48 (0.5 = teka)**. Contoh: "YOU CAN DO HARD THINGS" (lemah, x0.66) diberi 5 / 5; "FOR WHAT IT'S WORTH" (laris, x2.77) diberi 1 / 1.
+**Ujian 30 Dis 2026 (bukti sendiri, sampel kecil):** dua pembaca baharu (Opus 5.6, Fable 5.2) menilai 113 ayat = 75 ayat SD045A + 18 ayat Etsy yang terbukti laris + 20 yang terbukti lemah (riset pencetus-beli: ulasan pembeli 161 kedai, banding dalam kedai sama; tema bukan lucu / bukan agama). Mereka tidak tahu yang mana satu. Ketepatan membezakan laris daripada lemah: **AUC 0.51 dan 0.48 (0.5 = teka)**. Contoh: "YOU CAN DO HARD THINGS" (lemah, x0.66) diberi 5 / 5; "FOR WHAT IT'S WORTH" (laris, x2.77) diberi 1 / 1.
 **Kesimpulan:** membaca ayat TIDAK dapat meramal jualan, jadi QC4 tidak dipakai untuk meluluskan atau membuang ayat. Ia dipakai untuk: (1) bilik gantung setiap ayat (untuk mockup); (2) keutamaan: A = dua-dua penyemak beri purata >= 3.5; C = dua-dua <= 2 atau tiada bilik (DITAHAN daripada kelompok pertama, tidak dibuang); B = selebihnya; (3) sebab bertulis (cth "THIS" tidak jelas di dinding, terlalu peribadi untuk tetamu).
 Skrip mengukur AUC setiap kali; jika suatu hari >= 0.70, QC4 boleh dinaikkan menjadi pintu lulus / gagal (versi baharu + keputusan pengguna).
 **Perlindungan sebenar terhadap "design yang orang tak beli":** (a) peraturan berasas data dalam QC1 (pernyataan bukan arahan x0.50; menenangkan x1.39; optimis x1.31; bukan klise / lirik); (b) P10 ujian pasaran.
@@ -45,7 +45,7 @@ Skrip mengukur AUC setiap kali; jika suatu hari >= 0.70, QC4 boleh dinaikkan men
 4. Teks ayat berubah = semua rekod semakannya tidak sah (mata, QC2, QC3).
 5. Penulis tidak boleh memintas, mengubah rekod dengan tangan, atau melonggarkan skrip untuk meluluskan ayat. Perubahan pada proses = versi baharu (PQA v1.1 ...) dengan keputusan pengguna.
 6. Baris tidak dipadam; ayat bagus yang tidak padan disimpan (Status buang) untuk seed yang feelnya padan (ID baharu + lajur Asal, dan mesti lalu proses seed itu).
-7. Varian warna (cth SD052-SD058) = seed sendiri: feel sendiri, proses sendiri.
+7. Varian warna (cth SD045B-SD045H) = seed sendiri: feel sendiri, proses sendiri.
 
 ## Cara (ringkas)
 
@@ -59,4 +59,4 @@ Semua penyemak ialah AI · tiada QC yang boleh menjamin ayat laku (QC4 diukur: t
 
 | Seed | Tarikh | Ditulis | Lulus QC1 | Lulus QC2 + QC3 | Selepas pengesahan | QC4 keutamaan | P9 |
 |---|---|---|---|---|---|---|---|
-| SD045 | 30 Dis 2026 | 180 | 109 | 83 | 75 | A 16, B 38, C 21 (AUC 0.51 / 0.48) | menunggu pengguna |
+| SD045A | 30 Dis 2026 | 180 | 109 | 83 | 75 | A 16, B 38, C 21 (AUC 0.51 / 0.48) | menunggu pengguna |

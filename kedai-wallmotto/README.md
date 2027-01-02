@@ -60,7 +60,7 @@ Keputusan pemilik 14 Dis 2026 (thread Saiz 1, "ya"): di bawah pemilih saiz, cart
 - `persediaan/img/<slug>-saiz-<saiz>.webp` (5 setiap produk) = 5 fail cetak Printify yang sama dengan imej semua saiz, bleed dibuang, 14 px setiap inci (24×36 = 336×504). Jana + daftar: `python3 semak_gambar.py daftar-saiz-5 <slug>` (perlu `daftar-saiz` dahulu). `semak_gambar.py` gagal jika produk tiada 5 thumbnail, nisbah lari, atau fail cetaknya bukan fail dalam log imej saiz. setup.php mendaftar media `<slug>-poster-size-<saiz>.webp` (bukan slaid galeri).
 - Tema: `f11_sizechart( ..., $imgs )` melukis `<image>` setiap saiz (nisbah fail = nisbah kotak, jadi tiada regangan; `preserveAspectRatio` slice); `f11_size_images()` cari 5 media itu (WordPress boleh tambah `-1` pada nama fail). Blok `.f11-sizeprev` di bawah pemilih saiz: kotak dipilih bergaris tebal, yang lain dipudarkan 40%, kapsyen `Shown: 11×14 in (27.9 × 35.6 cm)` (product.js, `sizes[].cm`), pautan zum ke imej semua saiz. Carta "In your space" dan slaid carta galeri guna gambar yang sama.
 - `uji/semak_halaman.js` semakan 6: 5 design dimuat, klik 24×36 dan 8×10 menukar kotak diserlah + kapsyen, pautan zum ada; gambar skrin `*-saiz-hidup.png`.
-- `semak_gambar.py`: rekod QC dipadankan dengan laluan fail mockup (`cari_qc(id, sumber)`), kerana ID QC berulang antara versi design (SD019 v1/v2 "SD019-S01-T240-94"); sebelum ini gate gagal walaupun fail laman tidak berubah.
+- `semak_gambar.py`: rekod QC dipadankan dengan laluan fail mockup (`cari_qc(id, sumber)`), kerana ID QC berulang antara versi design (SD019A v1/v2 "SD019-S01-T240-94"); sebelum ini gate gagal walaupun fail laman tidak berubah.
 - Uji tempatan 14 Dis: dua semakan wajib LULUS 8 produk telefon + desktop (WordPress 7.2 tempatan melalui `@wp-playground/cli` dengan zip tempatan: `--wp=http://127.0.0.1:8899/wordpress-7.2.zip`, blueprint tanpa `$schema`/`preferredVersions`, Kadence `targetFolderName: kadence`; downloads.w.org dan playground.wordpress.net disekat dalam sesi).
 
 ## Pembaikan Test Drive Web 1 (v0.8.1, 13 Dis 2026)
@@ -238,7 +238,7 @@ Pemilik "ya" 28 Dis 3:00 PM MYT (thread Naikkan Wallmotto di carian Google; dash
 
 Pemilik 30 Dis 4:08 PM MYT: "gambar mockup semua utk setiap satu seed, satu folder ya. jangan campur campur".
 
-- `inc/folder-seed.php`: `POST wp/v2/media?f11_seed=SD045` menyimpan gambar (asal + semua saiz kecil) dalam `wp-content/uploads/seed/SD045/`. Kod yang tidak sah ditolak (400); tanpa parameter, muat naik kekal ikut tahun / bulan.
+- `inc/folder-seed.php`: `POST wp/v2/media?f11_seed=SD045A` menyimpan gambar (asal + semua saiz kecil) dalam `wp-content/uploads/seed/SD045A/`. Kod yang tidak sah ditolak (400); tanpa parameter, muat naik kekal ikut tahun / bulan.
 - `produk/tambah_produk.py media` memakainya sendiri dan berhenti jika gambar mendarat di folder lain. Gambar 18 produk lama tidak dipindahkan (URL gambar kekal untuk Google).
 - Diuji di laman ujian tempatan: folder, 8 saiz kecil, tanda AI, kod tidak sah, tanpa log masuk, muat naik biasa.
 
@@ -280,13 +280,13 @@ Semua angka di atas anggaran Claude, bukan angka Google. 18 produk pertama (`LAM
 
 ## Tukar design produk LIVE (31 Dis 2026, Courage)
 
-Skrip: `gudang/produk/SD018/_skrip/courage/ganti_live.py` (ID, SKU, harga, slug dan alamat muat turun kekal; media lama tidak dipadam). Selain galeri, design yang sama juga muncul di:
+Skrip: `gudang/produk/SD018A/_skrip/courage/ganti_live.py` (ID, SKU, harga, slug dan alamat muat turun kekal; media lama tidak dipadam). Selain galeri, design yang sama juga muncul di:
 
 - 5 gambar kecil saiz `<slug>-poster-size-<saiz>-N.webp`. `f11_size_images()` membiarkan fail bertarikh PALING LAMA menang, jadi gambar baharu diberi tarikh media awal (1 Dis 2026).
 - Butang Save (meta `f11_pin_image`) dan giliran plugin pin.
 - Laman utama: tema mencari `home-sizes-courage-definition.`; fail terbaru menang. Nama `...definition.m1293-poster-framed-v4-3.webp` juga membuat tema menanda gambar AI sendiri.
 - Fail induk digital: selepas `naik_induk.py naik`, DELETE lalu POST `f11/v1/digital/<slug>` supaya JPG lama tidak dihantar.
-- `f11_size_images()` membaca 10 fail sahaja: selepas set gambar kecil saiz baharu dimuat naik, padam set lama yang diganti supaya jumlah kekal 10. Skrip gabungan untuk dua produk: `gudang/produk/SD018/_skrip/v5/live/live.py`.
+- `f11_size_images()` membaca 10 fail sahaja: selepas set gambar kecil saiz baharu dimuat naik, padam set lama yang diganti supaya jumlah kekal 10. Skrip gabungan untuk dua produk: `gudang/produk/SD018A/_skrip/v5/live/live.py`.
 
 Nama gambar bilik mesti `-poster-framed-vN-N.webp`; nama lain (cth. `v3b`) tidak ditanda AI.
 
@@ -296,9 +296,9 @@ Pemilik: "Patut ada QC yang check benda ni, sama tak design dengan mockup". Susu
 
 - Jalankan selepas mockup dan fail induk disimpan di gudang, sebelum langkah `woo`: `python3 /mnt/project-files/qc/skrip/sama_susunan.py SDnnn` (atau `--id SDnnn-0001 ...`). Salinan: `qc/sama_susunan.py`.
 - Keputusan ditulis ke `gudang/produk/SDnnn/_semakan/sama.json`. `tambah_produk.py terbit` menolak produk yang gagal atau belum disemak.
-- Cara ukur (31 Dis 2026): setiap baris design dicari terus dalam gambar saiz lain, dan sebaliknya; skala setiap baris (had beza 5%) dan beza dakwat dalam petak kecil diukur, jadi satu kata pendek ("a", "is") yang berpindah baris pun ditangkap. Kata berpindah = beza petak >= 0.54, sama <= 0.21 (had 0.25 teks kecil, 0.5 huruf besar). Diuji pada 503 pasangan yang ditanda cara lama: 479 salah ditangkap, 24 lagi dilihat dengan mata dan memang sama. Cara lama terlepas 21 draf SD045 (teks kecil sehingga 22% lebih besar) dan 46 draf SD044 (perenggan dipecah lain pada 5x7 dan A).
+- Cara ukur (31 Dis 2026): setiap baris design dicari terus dalam gambar saiz lain, dan sebaliknya; skala setiap baris (had beza 5%) dan beza dakwat dalam petak kecil diukur, jadi satu kata pendek ("a", "is") yang berpindah baris pun ditangkap. Kata berpindah = beza petak >= 0.54, sama <= 0.21 (had 0.25 teks kecil, 0.5 huruf besar). Diuji pada 503 pasangan yang ditanda cara lama: 479 salah ditangkap, 24 lagi dilihat dengan mata dan memang sama. Cara lama terlepas 21 draf SD045A (teks kecil sehingga 22% lebih besar) dan 46 draf SD044A (perenggan dipecah lain pada 5x7 dan A).
 - Cara betul untuk nisbah lain: potong blok teks daripada fail 2:3 penuh, kecilkan sekata dan letak pada kanvas baharu. Jangan susun teks semula.
-- Dua sebab gagal: `baris` (kata berpindah baris) dan `saiz` (kata sama, tetapi saiz relatif antara baris berubah lebih 5%: "A besar, B kecil" mesti kekal). Mockup dibanding dengan fail nisbah biliknya: pada SD059, 96 mockup betul = 1.00, 43 mockup silap paling tinggi 0.81, had 0.90.
+- Dua sebab gagal: `baris` (kata berpindah baris) dan `saiz` (kata sama, tetapi saiz relatif antara baris berubah lebih 5%: "A besar, B kecil" mesti kekal). Mockup dibanding dengan fail nisbah biliknya: pada SD059B, 96 mockup betul = 1.00, 43 mockup silap paling tinggi 0.81, had 0.90.
 
 ## QC WARNA: warna + perkataan mockup = design (pemilik 31 Dis 2026)
 
@@ -307,12 +307,12 @@ Pemilik: "mockup kena follow design seed. warna, perkataan, susunan perkataan da
 - Jalankan selepas QC SAMA, sebelum langkah `woo`: `python3 /mnt/project-files/qc/skrip/sama_warna.py SDnnn` (atau `--id SDnnn-0001 ...`). Salinan: `qc/sama_warna.py`. Keputusan: `gudang/produk/SDnnn/_semakan/warna.json`. `tambah_produk.py` langkah `woo` dan `terbit` menolak produk yang gagal atau belum disemak.
 - Ia mengukur setiap mockup dan setiap fail (design rata, semua nisbah digital) terhadap fail induk 2:3. Tanda gagal: `kertas` (rona kertas di tempat terang), `teduh` (rona kertas di tempat teduh), `kebiruan` (kertas cerah lebih biru daripada design), `gelap` (kertas terlalu gelap), `tinta` (warna huruf), `kata` (huruf berubah, hilang atau berpindah).
 - Had ditetapkan daripada ukuran, bukan anggaran: 70 mockup daripada 10 seed. Mockup yang betul: 0 daripada 70 gagal. Perkataan yang sengaja dirosakkan: 176 daripada 182 ditangkap; yang terlepas ialah huruf kaki yang sangat kecil dalam bilik jauh. Warna dakwat salah: 37 daripada 37. Beza warna kertas yang kecil (bawah 4 ΔE) dalam mockup tidak selalu ditangkap, sebab itu fail rata juga diukur.
-- Teks yang dipecah lain antara nisbah juga ditangkap (31 Dis: 46 draf SD044 pada 5x7 dan A). Skrip bertindih, ekor huruf dan bunga di hadapan bingkai tidak dikira salah.
+- Teks yang dipecah lain antara nisbah juga ditangkap (31 Dis: 46 draf SD044A pada 5x7 dan A). Skrip bertindih, ekor huruf dan bunga di hadapan bingkai tidak dikira salah.
 - Punca asal: alat tampal, bukan design atau fail cetak. Cara lama (sehingga 27 Dis) menjadikan kertas kebiruan; cara 28 Dis menjadikan kertas krem dan hitam kelabu. `mockup-ai/my-mockup/alat-tampal/` kini mengekalkan warna secara lalai (salinan: `qc/alat-tampal/`). Jangan guna `--adun-28dis` untuk produk.
 - 54 fail sebenar di Printify (18 produk live) diukur 31 Dis: warna sama dengan gambar design.
 
 ## Kod produk dalam wp-admin (v0.11.87, 1 Jan 2027)
-Pemilik "ya" 1 Jan 2027: kod kita (SEED-BARIS, cth `SD013-0007`) pada setiap produk, untuk dilihat dan dicari dalam wp-admin sahaja. `inc/kod.php`: meta tersorok `_f11_kod`; dipapar di bawah nama dalam senarai produk dan di bawah tajuk halaman edit; kotak carian produk menerima `SD013`, `SD013-0007` dan `SD013-0007-M1707`. Tidak dicetak di kedai, schema atau Store API. **SKU variasi tidak disentuh** (SKU Printify, memadankan pesanan).
+Pemilik "ya" 1 Jan 2027: kod kita (SEED-BARIS, cth `SD013A-0007`) pada setiap produk, untuk dilihat dan dicari dalam wp-admin sahaja. `inc/kod.php`: meta tersorok `_f11_kod`; dipapar di bawah nama dalam senarai produk dan di bawah tajuk halaman edit; kotak carian produk menerima `SD013A`, `SD013A-0007` dan `SD013A-0007-M1707`. Tidak dicetak di kedai, schema atau Store API. **SKU variasi tidak disentuh** (SKU Printify, memadankan pesanan).
 - Produk baharu: `tambah_produk.py` langkah `woo` menulis kod daripada `did`, langkah `semak` menyemaknya.
 - Produk lama / pembetulan: `python3 produk/kod.py semak` (1 permintaan) atau `isi` (3 permintaan untuk semua produk); ia membanding cap jari SKU dan status sebelum dan selepas.
 - 9 produk contoh 28 Dis (`set-28dis.json`) tiada kod kerana ayatnya tiada dalam Excel seed; kod tidak direka.

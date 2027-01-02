@@ -2,7 +2,7 @@
 (Azim 31 Dis 2026: "mockup kena follow design seed. warna, perkataan, susunan perkataan ... agar customer tak complain, tunjuk kaler lain, yang datang kaler lain").
 Pasangan sama_susunan.py (susunan + saiz baris). Membanding GAMBAR SIAP, bukan rekod. Keputusan: gudang/produk/<SEED>/_semakan/warna.json; tambah_produk.py woo / terbit menolak jika gagal / tiada.
 
-guna: python3 sama_warna.py SD059 [--id SD059-0004 ...] [--keluar hasil.json]     semua di gudang: 7 fail induk (tar) + design.webp + mockup
+guna: python3 sama_warna.py SD059B [--id SD059B-0004 ...] [--keluar hasil.json]     semua di gudang: 7 fail induk (tar) + design.webp + mockup
       python3 sama_warna.py --mockup M1234 raw_4x5.png mockup.webp                 satu mockup petak lawan fail nisbah bilik itu
       python3 sama_warna.py --rata design.png lain1.png [lain2.jpg ...]            gambar rata: fail cetak / digital / gambar design (mesti tepat)
 Apa diukur (CIELAB; L = terang, a/b = rona). Cahaya bilik boleh mengubah TERANG (bayang tingkap), tetapi tidak boleh mengubah RONA kertas atau tinta:
@@ -125,7 +125,7 @@ def kelompok(im,pl,ruang,had=.45):
     return o
 def kelompok2(A,B):
     """[kuasa, x, y] dakwat setiap kumpulan huruf A yang tiada dalam B dalam jarak 5% lebar blok; dua blok selebar 1000 px.
-    Untuk baris yang tidak dapat dipisah dengan ruang kosong mendatar (ekor "y" di sebelah baris bawah, SD019)."""
+    Untuk baris yang tidak dapat dipisah dengan ruang kosong mendatar (ekor "y" di sebelah baris bawah, SD019A)."""
     A,B=(cv2.resize(np.clip(v,0,1).astype(np.float32),(1000,max(8,round(1000*v.shape[0]/v.shape[1]))),interpolation=cv2.INTER_AREA) for v in(A,B));j=50;k=np.ones((3,3),np.uint8)
     n,L,S,_=cv2.connectedComponentsWithStats(cv2.dilate((A>.2).astype(np.uint8),np.ones((3,25),np.uint8)));B=cv2.copyMakeBorder(B,j,j+max(0,A.shape[0]-B.shape[0]),j,j,cv2.BORDER_CONSTANT);best=[0.,0,0]
     for i in range(1,n):
@@ -145,15 +145,15 @@ def rata_sama(a,b):
     """dua gambar rata (design, digital, cetak): [beza kertas, beza tinta terbesar, coret terbesar, x, y] - tiada cahaya bilik, jadi mesti tepat"""
     pa,pb=(lab(kertas_design(v)[None,None])[0,0] for v in(a,b));k=float(np.linalg.norm(pa-pb));A,B=tinta_design(a,pa),tinta_design(b,pb)
     t=max([min([float(np.linalg.norm(v-w)) for w,_ in B] or [99.]) for v,q in A if q>.1] or [99.]);best=[None,0,0]
-    for had,ruang in((h,r) for h in(.45,.2) for r in(.0,.004,.008,.015,.03,.06,9.)):     # jarak antara baris boleh berbeza ikut nisbah: cari pembahagian yang sepadan; .2 = skrip pudar (SD018)
+    for had,ruang in((h,r) for h in(.45,.2) for r in(.0,.004,.008,.015,.03,.06,9.)):     # jarak antara baris boleh berbeza ikut nisbah: cari pembahagian yang sepadan; .2 = skrip pudar (SD018A)
         if had<.45 and best[0] is not None and best[0]<=HAD['coret_rata']:break
         x,y=kelompok(a,pa,ruang,had),kelompok(b,pb,ruang,had)
         if not x or len(x)!=len(y):continue
         c=[0.,0,0]
         for p,q in zip(x,y):
-            if min(p.shape[1]/a.shape[1],q.shape[1]/b.shape[1])>.96:continue      # garisan dari tepi ke tepi (SD023): panjangnya memang ikut nisbah
+            if min(p.shape[1]/a.shape[1],q.shape[1]/b.shape[1])>.96:continue      # garisan dari tepi ke tepi (SD023A): panjangnya memang ikut nisbah
             h,w=min(p.shape[0],q.shape[0]),min(p.shape[1],q.shape[1]);f=lambda v:cv2.copyMakeBorder(np.clip(cv2.resize(v,(w,h),interpolation=cv2.INTER_AREA),0,1),6,6,6,6,cv2.BORDER_CONSTANT).astype(np.float32)
-            # blok bersambung yang tinggi (SD039: skrip di atas huruf gergasi): anjakan 5 px daripada 1200 bukan beza yang dilihat pembeli
+            # blok bersambung yang tinggi (SD039A: skrip di atas huruf gergasi): anjakan 5 px daripada 1200 bukan beza yang dilihat pembeli
             P,Q=f(p),f(q);_,_,_,(u,v)=cv2.minMaxLoc(cv2.matchTemplate(Q,P[4:-4,4:-4],cv2.TM_CCOEFF_NORMED));Q=cv2.warpAffine(Q,np.float32([[1,0,4-u],[0,1,4-v]]),Q.shape[::-1])
             d=lebih(P,Q,np.ones(P.shape,bool),5 if ruang<.01 and h>300 else 1);c=max(c,d,key=lambda v:v[0])
         if best[0] is None or c[0]<best[0]:best=c
@@ -168,8 +168,8 @@ def satu(k):
     r=lambda z:cv2.imread(f'{CK}/{k}_{z}.png');D=r('2x3');R={'rata':{},'mockup':{}}
     if D is None:return k,{'ralat':'tiada fail induk 2x3'}
     for z in('3x4','4x5','5x7','11x14','letter','a'):x=r(z);R['rata'][z]=[['tiada fail'],None] if x is None else (lambda v:[nilai_rata(v),v])(rata_sama(D,x))
-    q=cv2.imread(f'{G}/{k[:5]}/{k}/{k}-design.webp');R['rata']['design']=[['tiada fail'],None] if q is None else (lambda v:[nilai_rata(v),v])(rata_sama(D,q))
-    for p in sorted(glob.glob(f'{G}/{k[:5]}/{k}/{k}-M*.webp')):m=p[-10:-5];o=ukur(cv2.imread(p),r(NZ[bilik(m)['saiz']]),bilik(m));R['mockup'][m]=[nilai(o),o]
+    q=cv2.imread(f'{G}/{k.split('-')[0]}/{k}/{k}-design.webp');R['rata']['design']=[['tiada fail'],None] if q is None else (lambda v:[nilai_rata(v),v])(rata_sama(D,q))
+    for p in sorted(glob.glob(f'{G}/{k.split('-')[0]}/{k}/{k}-M*.webp')):m=p[-10:-5];o=ukur(cv2.imread(p),r(NZ[bilik(m)['saiz']]),bilik(m));R['mockup'][m]=[nilai(o),o]
     return k,R
 def main():
     a=sys.argv[1:]

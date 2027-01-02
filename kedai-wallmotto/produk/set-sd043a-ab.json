@@ -1,6 +1,6 @@
 {
  "pause-between-two-tasks": {
-  "did": "SD043-0012",
+  "did": "SD043A-0012",
   "nama": "Pause Between Two Tasks",
   "kat": [
    "motivation",
@@ -18,7 +18,7 @@
   ]
  },
  "maker-of-useful-things": {
-  "did": "SD043-0032",
+  "did": "SD043A-0032",
   "nama": "Maker of Useful Things",
   "kat": [
    "motivation"
@@ -35,7 +35,7 @@
   ]
  },
  "write-before-the-day-begins": {
-  "did": "SD043-0047",
+  "did": "SD043A-0047",
   "nama": "Write Before the Day Begins",
   "kat": [
    "motivation"
@@ -52,7 +52,7 @@
   ]
  },
  "unwind-when-the-work-is-done": {
-  "did": "SD043-0058",
+  "did": "SD043A-0058",
   "nama": "Unwind When the Work Is Done",
   "kat": [
    "motivation",
@@ -70,7 +70,7 @@
   ]
  },
  "growth-happens-out-of-sight": {
-  "did": "SD043-0060",
+  "did": "SD043A-0060",
   "nama": "Growth Happens Out of Sight",
   "kat": [
    "motivation"
@@ -87,7 +87,7 @@
   ]
  },
  "courage-is-a-small-daily-act": {
-  "did": "SD043-0063",
+  "did": "SD043A-0063",
   "nama": "Courage Is a Small Daily Act",
   "kat": [
    "motivation",
@@ -105,7 +105,7 @@
   ]
  },
  "writer-at-the-desk-by-seven": {
-  "did": "SD043-0066",
+  "did": "SD043A-0066",
   "nama": "Writer at the Desk by Seven",
   "kat": [
    "motivation"
@@ -122,7 +122,7 @@
   ]
  },
  "unplug-for-one-full-hour": {
-  "did": "SD043-0067",
+  "did": "SD043A-0067",
   "nama": "Unplug for One Full Hour",
   "kat": [
    "motivation"
@@ -139,7 +139,7 @@
   ]
  },
  "exhale-and-loosen-your-grip": {
-  "did": "SD043-0087",
+  "did": "SD043A-0087",
   "nama": "Exhale and Loosen Your Grip",
   "kat": [
    "motivation"
@@ -156,7 +156,7 @@
   ]
  },
  "curious-about-how-things-work": {
-  "did": "SD043-0096",
+  "did": "SD043A-0096",
   "nama": "Curious About How Things Work",
   "kat": [
    "motivation"
@@ -173,7 +173,7 @@
   ]
  },
  "create-something-each-week": {
-  "did": "SD043-0108",
+  "did": "SD043A-0108",
   "nama": "Create Something Each Week",
   "kat": [
    "motivation"
@@ -190,7 +190,7 @@
   ]
  },
  "rebuild-on-what-you-learned": {
-  "did": "SD043-0003",
+  "did": "SD043A-0003",
   "nama": "Rebuild on What You Learned",
   "kat": [
    "motivation",
@@ -208,7 +208,7 @@
   ]
  },
  "design-your-day-on-purpose": {
-  "did": "SD043-0006",
+  "did": "SD043A-0006",
   "nama": "Design Your Day on Purpose",
   "kat": [
    "motivation",
@@ -226,7 +226,7 @@
   ]
  },
  "details-are-where-care-shows": {
-  "did": "SD043-0023",
+  "did": "SD043A-0023",
   "nama": "Details Are Where Care Shows",
   "kat": [
    "motivation",
@@ -244,7 +244,7 @@
   ]
  },
  "patience-is-a-form-of-skill": {
-  "did": "SD043-0029",
+  "did": "SD043A-0029",
   "nama": "Patience Is a Form of Skill",
   "kat": [
    "motivation"
@@ -261,7 +261,7 @@
   ]
  },
  "original-work-takes-many-tries": {
-  "did": "SD043-0031",
+  "did": "SD043A-0031",
   "nama": "Original Work Takes Many Tries",
   "kat": [
    "motivation",
@@ -279,7 +279,7 @@
   ]
  },
  "craft-takes-a-patient-hand": {
-  "did": "SD043-0035",
+  "did": "SD043A-0035",
   "nama": "Craft Takes a Patient Hand",
   "kat": [
    "motivation"
@@ -296,7 +296,7 @@
   ]
  },
  "builder-of-small-good-things": {
-  "did": "SD043-0037",
+  "did": "SD043A-0037",
   "nama": "Builder of Small Good Things",
   "kat": [
    "motivation"
@@ -313,7 +313,7 @@
   ]
  },
  "build-a-little-each-morning": {
-  "did": "SD043-0042",
+  "did": "SD043A-0042",
   "nama": "Build a Little Each Morning",
   "kat": [
    "motivation",
@@ -331,7 +331,7 @@
   ]
  },
  "steady-hands-do-fine-work": {
-  "did": "SD043-0043",
+  "did": "SD043A-0043",
   "nama": "Steady Hands Do Fine Work",
   "kat": [
    "motivation"
@@ -348,7 +348,7 @@
   ]
  },
  "restart-as-often-as-needed": {
-  "did": "SD043-0046",
+  "did": "SD043A-0046",
   "nama": "Restart as Often as Needed",
   "kat": [
    "motivation",
@@ -366,7 +366,7 @@
   ]
  },
  "simple-is-hard-to-make": {
-  "did": "SD043-0054",
+  "did": "SD043A-0054",
   "nama": "Simple Is Hard to Make",
   "kat": [
    "motivation",
@@ -384,7 +384,7 @@
   ]
  },
  "begin-with-the-first-line": {
-  "did": "SD043-0055",
+  "did": "SD043A-0055",
   "nama": "Begin With the First Line",
   "kat": [
    "motivation",
@@ -402,7 +402,7 @@
   ]
  },
  "tinker-until-the-parts-fit": {
-  "did": "SD043-0062",
+  "did": "SD043A-0062",
   "nama": "Tinker Until the Parts Fit",
   "kat": [
    "motivation"
@@ -419,7 +419,7 @@
   ]
  },
  "practice-the-hard-part-twice": {
-  "did": "SD043-0065",
+  "did": "SD043A-0065",
   "nama": "Practice the Hard Part Twice",
   "kat": [
    "motivation"
@@ -436,7 +436,7 @@
   ]
  },
  "finish-the-last-ten-percent": {
-  "did": "SD043-0070",
+  "did": "SD043A-0070",
   "nama": "Finish the Last Ten Percent",
   "kat": [
    "motivation",
@@ -454,7 +454,7 @@
   ]
  },
  "capable-and-still-learning": {
-  "did": "SD043-0071",
+  "did": "SD043A-0071",
   "nama": "Capable and Still Learning",
   "kat": [
    "motivation",
@@ -472,7 +472,7 @@
   ]
  },
  "student-of-the-craft-for-life": {
-  "did": "SD043-0074",
+  "did": "SD043A-0074",
   "nama": "Student of the Craft for Life",
   "kat": [
    "motivation"
@@ -489,7 +489,7 @@
   ]
  },
  "climb-a-little-higher-today": {
-  "did": "SD043-0076",
+  "did": "SD043A-0076",
   "nama": "Climb a Little Higher Today",
   "kat": [
    "motivation"
@@ -506,7 +506,7 @@
   ]
  },
  "kindness-is-a-working-skill": {
-  "did": "SD043-0077",
+  "did": "SD043A-0077",
   "nama": "Kindness Is a Working Skill",
   "kat": [
    "motivation",
@@ -524,7 +524,7 @@
   ]
  },
  "sketch-before-you-commit": {
-  "did": "SD043-0081",
+  "did": "SD043A-0081",
   "nama": "Sketch Before You Commit",
   "kat": [
    "motivation"
@@ -541,7 +541,7 @@
   ]
  },
  "today-has-room-for-one-goal": {
-  "did": "SD043-0083",
+  "did": "SD043A-0083",
   "nama": "Today Has Room for One Goal",
   "kat": [
    "motivation",
@@ -559,7 +559,7 @@
   ]
  },
  "simplify-the-next-decision": {
-  "did": "SD043-0088",
+  "did": "SD043A-0088",
   "nama": "Simplify the Next Decision",
   "kat": [
    "motivation",
@@ -577,7 +577,7 @@
   ]
  },
  "ideas-need-a-place-to-land": {
-  "did": "SD043-0097",
+  "did": "SD043A-0097",
   "nama": "Ideas Need a Place to Land",
   "kat": [
    "motivation"
@@ -594,7 +594,7 @@
   ]
  },
  "thinker-with-busy-hands": {
-  "did": "SD043-0098",
+  "did": "SD043A-0098",
   "nama": "Thinker With Busy Hands",
   "kat": [
    "motivation"
@@ -611,7 +611,7 @@
   ]
  },
  "trust-the-hours-you-put-in": {
-  "did": "SD043-0100",
+  "did": "SD043A-0100",
   "nama": "Trust the Hours You Put in",
   "kat": [
    "motivation",
@@ -629,7 +629,7 @@
   ]
  },
  "balance-keeps-the-work-good": {
-  "did": "SD043-0101",
+  "did": "SD043A-0101",
   "nama": "Balance Keeps the Work Good",
   "kat": [
    "motivation",
@@ -647,7 +647,7 @@
   ]
  },
  "action-makes-the-plan-real": {
-  "did": "SD043-0104",
+  "did": "SD043A-0104",
   "nama": "Action Makes the Plan Real",
   "kat": [
    "motivation",
@@ -665,7 +665,7 @@
   ]
  },
  "wonder-where-an-idea-leads": {
-  "did": "SD043-0112",
+  "did": "SD043A-0112",
   "nama": "Wonder Where an Idea Leads",
   "kat": [
    "motivation"
@@ -682,7 +682,7 @@
   ]
  },
  "optimist-with-a-working-plan": {
-  "did": "SD043-0115",
+  "did": "SD043A-0115",
   "nama": "Optimist With a Working Plan",
   "kat": [
    "motivation",

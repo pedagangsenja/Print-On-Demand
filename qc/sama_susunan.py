@@ -1,7 +1,7 @@
 """QC SAMA: susunan baris poster dalam mockup dan fail cetak / digital mesti SAMA dengan design (Azim 31 Dis 2026: "sama tak design dengan mockup").
 Membanding GAMBAR, bukan rekod. Tidak mengubah design; keputusan ditulis ke gudang/produk/<SEED>/_semakan/sama.json.
 
-guna: python3 sama_susunan.py SD059 [--keluar hasil.json] [--id SD059-0004 ...]     semua di gudang: 7 fail induk (tar) + mockup
+guna: python3 sama_susunan.py SD059B [--keluar hasil.json] [--id SD059B-0004 ...]     semua di gudang: 7 fail induk (tar) + mockup
       python3 sama_susunan.py --banding design.png lain1.png [lain2.jpg ...]         gambar rata: raw nisbah atau fail cetak lawan design 2:3
       python3 sama_susunan.py --mockup M1234 raw_4x5.png mockup.png                  mockup petak lawan raw nisbah bilik itu
 Dua langkah: (1) setiap nisbah lawan design 2:3: SAMA jika setiap baris mengandungi kata yang sama DAN saiz relatif antara baris kekal
@@ -11,7 +11,7 @@ import sys,os,json,glob,shutil,tarfile,time,cv2,numpy as np
 from concurrent.futures import ProcessPoolExecutor
 cv2.setNumThreads(1)
 G='/mnt/project-files/gudang/produk';MM='/mnt/project-files/mockup-ai/my-mockup'
-LB,TB,HAD=192,220,0.97  # diukur SD059 31 Dis: 53 mockup sama 0.998-1.000, 43 berbeza 0.778-0.952
+LB,TB,HAD=192,220,0.97  # diukur SD059B 31 Dis: 53 mockup sama 0.998-1.000, 43 berbeza 0.778-0.952
 def gelap(g):b=np.r_[g[:8].ravel(),g[-8:].ravel(),g[:,:8].ravel(),g[:,-8:].ravel()];return np.median(b)<128
 def dakwat(im,lb=600):
     """peta dakwat 0..1 daripada poster penuh (BGR), tahan bayang dan cahaya bilik"""
@@ -85,7 +85,7 @@ def kumpulan(im,W=1200):
     return o
 def blok(a,b):
     """(padanan jalur terendah, beza saiz tertinggi) dua gambar RATA: gambar sama yang dikecilkan sekata.
-    Untuk gaya skrip nipis bertindih huruf besar (SD018), di mana potongan baris oleh jalur() tidak stabil"""
+    Untuk gaya skrip nipis bertindih huruf besar (SD018A), di mana potongan baris oleh jalur() tidak stabil"""
     A,B=kumpulan(a),kumpulan(b)
     if not A or len(A)!=len(B):return 0.,9.
     k=[q[1]/p[1] for p,q in zip(A,B)]+[q[2]/p[2] for p,q in zip(A,B)];d=max(k)/min(k)-1;v=1.
@@ -96,7 +96,7 @@ def blok(a,b):
             T=P[y:y+80]
             if T.max()>40:v=min(v,float(cv2.matchTemplate(Q[y:y+len(T)+8],T,cv2.TM_CCOEFF_NORMED).max()))
     return round(v,3),round(float(d),3)
-BLOK=(.93,.03)  # diukur SD018 31 Dis: 456 pasangan sama 0.945-1.0 (beza <= 0.019); pasangan berbeza <= 0.912
+BLOK=(.93,.03)  # diukur SD018A 31 Dis: 456 pasangan sama 0.945-1.0 (beza <= 0.019); pasangan berbeza <= 0.912
 BEZA=.05
 def rapi_baris(a,b):
     """(sama?, sebab, skor DTW, skor baris, beza saiz) dua gambar RATA bersih.
@@ -111,7 +111,7 @@ def rapi(a,b):
     if r[0]:return r
     v,d=blok(a,b);return (True,'',r[2],v,d) if v>=BLOK[0] and d<=BLOK[1] else r
 def latar_baris(im):
-    """(latar setiap baris piksel, jalur penuh). Jalur warna yang sampai ke KEDUA-DUA tepi poster (SD043, 1 Jan 2027) ialah latar, bukan dakwat:
+    """(latar setiap baris piksel, jalur penuh). Jalur warna yang sampai ke KEDUA-DUA tepi poster (SD043A, 1 Jan 2027) ialah latar, bukan dakwat:
     lebarnya ikut kertas, jadi tidak boleh dibanding sebagai baris teks. Teks di dalam jalur tetap dibanding. Poster tanpa jalur penuh: tiada perubahan"""
     bg=np.median(im[:60].reshape(-1,3),0);l=np.median(im[:,:6],1);r=np.median(im[:,-6:],1);sama=np.abs(l-r).max(1)<=12;b=np.broadcast_to(bg,l.shape).copy();p=sama&(np.abs(l-bg).max(1)>60);J=[]
     if p.any():
@@ -143,7 +143,7 @@ def baris_y(d):
     return R
 def skala_baris(A,B):
     """[skala setiap baris design] daripada titik padanan huruf (None = tidak dapat diukur, cth garisan). Skala semua baris mesti sama.
-    Ditambah 31 Dis 2026: banding() mengecilkan setiap baris kepada saiz sama, jadi teks kecil yang 20% lebih besar (SD045-0071 11x14) terlepas"""
+    Ditambah 31 Dis 2026: banding() mengecilkan setiap baris kepada saiz sama, jadi teks kecil yang 20% lebih besar (SD045A-0071 11x14) terlepas"""
     d,PA,da=A;dB,PB,db=B;R,RB=baris_y(d),baris_y(dB);o=[]
     def padan(q,p):
         if len(q)<6 or len(p)<6:return 0,None
@@ -152,7 +152,7 @@ def skala_baris(A,B):
         T,n=cv2.estimateAffinePartial2D(PA[q][[x.queryIdx for x in m]],PB[p][[x.trainIdx for x in m]],ransacReprojThreshold=3,maxIters=4000,confidence=.999)
         return (int(n.sum()),round(float(np.hypot(T[0,0],T[1,0])),4)) if n is not None and n.sum()>=max(8,.35*len(m)) else (0,None)
     dalam=lambda P,r:np.where((P[:,1]>=r[0]-3)&(P[:,1]<=r[1]+3))[0]
-    for i,r in enumerate(R):   # baris yang sama DAN seluruh gambar, ambil titik terbanyak: kata berulang (SD059-0072 REST) atau garisan yang hilang (SD044-0043) boleh tersilap padan
+    for i,r in enumerate(R):   # baris yang sama DAN seluruh gambar, ambil titik terbanyak: kata berulang (SD059B-0072 REST) atau garisan yang hilang (SD044A-0043) boleh tersilap padan
         q=dalam(PA,r);s=padan(q,dalam(PB,RB[i])) if len(R)==len(RB) else (0,None);w=padan(q,np.arange(len(PB)));o.append((s if s[0]>=w[0] else w)[1])
     return o
 def beza_skala(o):s=[x for x in o if x];return round(max(s)/min(s)-1,3) if len(s)>1 else None
@@ -202,11 +202,11 @@ luar=lambda q:q[4]>PETAK[q[1]>130]
 def semua(D,SD,x):
     """keputusan satu nisbah lawan design: [lulus, sebab, beza skala (huruf), padanan baris terendah, beza petak tertinggi, julat skala baris].
     SETIAP baris design dicari terus dalam gambar lain dan sebaliknya. Diuji 31 Dis pada 503 pasangan yang ditanda cara lama: 479 salah ditangkap, 24 lagi dilihat dengan mata = sama.
-    rapi() (cara lama) terlepas perenggan kecil yang dipecah lain (46 draf SD044, 5x7 dan A) dan teks kecil yang tidak mengecil bersama tajuk (21 draf SD045)"""
+    rapi() (cara lama) terlepas perenggan kecil yang dipecah lain (46 draf SD044A, 5x7 dan A) dan teks kecil yang tidak mengecil bersama tajuk (21 draf SD045A)"""
     S=[q for q in skala_baris(SD,ciri_sift(x)) if q];v=beza_skala(S);s=float(np.median(S)) if S else 1.
     def dua(s):return tiap(D,x,s),tiap(x,D,1/s)
     T,U=dua(s);s0=s
-    if min([q[2] for q in T+U],default=0.)<BARIS:   # tekstur rawak (SD039-0202) menipu titik huruf: cuba skala daripada lebar dakwat, ambil yang lebih padan
+    if min([q[2] for q in T+U],default=0.)<BARIS:   # tekstur rawak (SD039A-0202) menipu titik huruf: cuba skala daripada lebar dakwat, ambil yang lebih padan
         L=[np.where((pj(i)>60).any(0))[0] for i in (D,x)]
         if all(len(i) for i in L):
             w=(L[1][-1]-L[1][0])/max(L[0][-1]-L[0][0],1);V=dua(w)
@@ -228,7 +228,7 @@ def lekat(ind,mk):
             if t.std()<.25:continue
             n+=1;ok+=cv2.matchTemplate(b[y-12:y+S+12,x-12:x+S+12],t,cv2.TM_CCOEFF_NORMED).max()>.55
     return round(ok/max(n,1),3)
-LEKAT=.90  # diukur SD059: 96 mockup betul = 1.00, 43 mockup silap <= 0.805
+LEKAT=.90  # diukur SD059B: 96 mockup betul = 1.00, 43 mockup silap <= 0.805
 _S={}
 def rata(im,m):
     """poster diluruskan daripada mockup petak"""
@@ -260,9 +260,9 @@ def satu(k):
     SD=ciri_sift(D)
     for z in ('3x4','4x5','5x7','11x14','letter','a'):
         x=cv2.imread(f'{CK}/{k}_{z}.png');R['nisbah'][z]=[False,'tiada fail'] if x is None else semua(D,SD,x)
-    for p in sorted(glob.glob(f'{G}/{k[:5]}/{k}/{k}-M*.webp')):
+    for p in sorted(glob.glob(f'{G}/{k.split('-')[0]}/{k}/{k}-M*.webp')):
         m=p[-10:-5];r=rata(cv2.imread(p),m);z=NZ[_S[m]['saiz']];v=lekat(cv2.imread(f'{CK}/{k}_{z}.png'),r);n=z=='2x3' or R['nisbah'][z][0];R['mockup'][m]=[v>=LEKAT and n,z,v]
-    q=cv2.imread(f'{G}/{k[:5]}/{k}/{k}-design.webp');R['design']=q is not None and semua(D,SD,q)[0]
+    q=cv2.imread(f'{G}/{k.split('-')[0]}/{k}/{k}-design.webp');R['design']=q is not None and semua(D,SD,q)[0]
     return k,R
 def main():
     a=sys.argv[1:]
