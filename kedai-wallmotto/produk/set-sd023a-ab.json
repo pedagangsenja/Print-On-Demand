@@ -60,7 +60,7 @@
   "huruf": "One line script and spaced capitals",
   "jenis": "Family quote typography poster",
   "huraian": "Mama in rounded black script on warm white, with a thank you about cooking and humming the same songs. For a kitchen wall.",
-  "ayat": "Mama. Mama, your kitchen is the warmest room I know. I cook the way you do, hum the same songs and hope it shows. Just like you.",
+  "ayat": "Mama. Your kitchen is the warmest room I know. I cook the way you do, hum the same songs and hope it shows. Just like you.",
   "alt": [
    "in an oak frame on a kitchen counter between a bowl of peaches and wooden spoons",
    "in a black frame leaning on a wall beside a rustic wooden stool and a plant",
@@ -152,9 +152,9 @@
    "in a dark wood frame on an olive wall above a tan leather armchair"
   ]
  },
- "thanks-dad-for-the-good-chair": {
+ "dad-with-all-our-love": {
   "did": "SD023A-0104",
-  "nama": "Thanks Dad for the Good Chair",
+  "nama": "Dad With All Our Love",
   "kat": [
    "motivation"
   ],
@@ -162,7 +162,7 @@
   "huruf": "One line script and spaced capitals",
   "jenis": "Family quote typography poster",
   "huraian": "Dad in bold black script on warm white, above seven rows about checked tires and a few proud words. A thank you for a living room or study.",
-  "ayat": "Dad. He checks the tires, saves the good chair for you and says he is proud in his own few words. We hear him. Thanks dad.",
+  "ayat": "Dad. You check our tires, give up the best seat and say you are proud in your own few words. We always hear it. With all our love.",
   "alt": [
    "in a walnut frame on a cabinet between a lamp and a speckled vase of white flowers",
    "in a walnut frame on the floor beside a tan leather armchair",
@@ -356,17 +356,17 @@
    "in a dark wood frame on a rust wall above a sofa with a green throw"
   ]
  },
- "notice-small-wonders": {
+ "luck-small-wonders": {
   "did": "SD023A-0017",
-  "nama": "Notice Small Wonders",
+  "nama": "Luck Small Wonders",
   "kat": [
    "motivation"
   ],
   "warna": "Black",
   "huruf": "One line script and spaced capitals",
   "jenis": "Home quote typography poster",
-  "huraian": "Notice in rounded black script on warm white, with steam, morning light and a voice in the next room. For a kitchen.",
-  "ayat": "Notice. Steam off the first cup, light on the wall, a voice you love in the next room. Good things are here most days. Small wonders.",
+  "huraian": "Luck in rounded black script on warm white, with steam, morning light and a voice in the next room. For a kitchen.",
+  "ayat": "Luck. Steam off the first cup, light on the wall, a voice you love in the next room. Good things are here most days. Small wonders.",
   "alt": [
    "in an oak frame on a white wall above yellow flowers",
    "in a walnut frame on a white wall above a small yellow vase of daisies",
@@ -400,7 +400,7 @@
   "huruf": "One line script and spaced capitals",
   "jenis": "Home quote typography poster",
   "huraian": "Today in black script on warm white, with made beds, watered plants and sun on the kitchen floor. For a kitchen.",
-  "ayat": "Today. The beds are made, the plants are fed and the sun is on the kitchen floor. This is a good day to be here. Right here.",
+  "ayat": "Today. The beds are made, the plants are watered and the sun is on the kitchen floor. This is a good day to be here. Right here.",
   "alt": [
    "in an oak frame on a counter between wooden spoons and a bowl of green apples",
    "in a black frame on a green wall above a green velvet armchair",
@@ -757,7 +757,7 @@
   "huruf": "One line script and spaced capitals",
   "jenis": "Home quote typography poster",
   "huraian": "Balance in fine black script on warm white, with work and dishes on one day and waffles at noon the next. For a kitchen.",
-  "ayat": "Balance. Some days it is work and dishes. Some days it is waffles at noon. We are at peace with having both. Both are good.",
+  "ayat": "Balance. Some days it is work and dishes. Some days it is waffles at noon. By the end of the week it evens out. Both are good.",
   "alt": [
    "in an oak frame on a rustic table between a bowl of lemons and a clay jug",
    "in a black frame on a cream wall above orange flowers",
@@ -866,17 +866,17 @@
    "in a black frame on a rust wall above a wooden cabinet with a bowl of oranges"
   ]
  },
- "open-any-time": {
+ "visit-any-time": {
   "did": "SD023A-0101",
-  "nama": "Open Any Time",
+  "nama": "Visit Any Time",
   "kat": [
    "motivation"
   ],
   "warna": "Black",
   "huruf": "One line script and spaced capitals",
   "jenis": "Home quote typography poster",
-  "huraian": "Open in large bold black script on warm white, for a house where friends walk in and find the cups. For an entryway.",
-  "ayat": "Open. Friends walk in, find the cups and stay. People come through here all day, and we like it that way. Any time.",
+  "huraian": "Visit in bold black script on warm white, for a house where friends walk in, find the cups and stay a while. For an entryway.",
+  "ayat": "Visit. Friends walk in, find the cups and stay a while. Nobody has to call first, and we like it that way. Any time.",
   "alt": [
    "in an oak frame on a white wall beside olive branches",
    "in a black frame on a wood floor beside a wicker basket with a white blanket",
@@ -1087,9 +1087,9 @@
    "in a black frame on a cream wall above a wooden bowl of lemons"
   ]
  },
- "kettle-first-things-first": {
+ "kettle-the-first-sound": {
   "did": "SD023A-0126",
-  "nama": "Kettle First Things First",
+  "nama": "Kettle the First Sound",
   "kat": [
    "motivation"
   ],
@@ -1097,7 +1097,7 @@
   "huruf": "One line script and spaced capitals",
   "jenis": "Home quote typography poster",
   "huraian": "Kettle in bold black script on warm white, with mugs coming down and toast going in. For a kitchen.",
-  "ayat": "Kettle. It clicks on before anyone speaks. Mugs come down, the toast goes in and the morning finds its feet. First things first.",
+  "ayat": "Kettle. It whistles before anyone speaks. Mugs come down, the toast goes in and the morning gets going. The first sound.",
   "alt": [
    "in a walnut frame on a white wall above a small green plant",
    "in a light wood frame on the floor beside a table with a peach lamp",
@@ -1172,17 +1172,17 @@
    "in a light wood frame on a pink wall above a daybed with a knitted throw"
   ]
  },
- "song-our-own-tune": {
+ "melody-our-own-tune": {
   "did": "SD023A-0132",
-  "nama": "Song Our Own Tune",
+  "nama": "Melody Our Own Tune",
   "kat": [
    "motivation"
   ],
   "warna": "Black",
   "huruf": "One line script and spaced capitals",
   "jenis": "Home quote typography poster",
-  "huraian": "Song in very large bold black script on warm white, hummed off-key at the sink and softly at bedtime. For a living room.",
-  "ayat": "Song. Someone is always humming in this house. Off-key at the sink, loud in the car, soft over a sleepy head at night. Our own tune.",
+  "huraian": "Melody in fine black script on warm white, hummed off-key at the sink and softly at bedtime. For a living room.",
+  "ayat": "Melody. Someone is always humming in this house. Off-key at the sink, loud in the car, soft over a sleepy head at night. Our own tune.",
   "alt": [
    "in an oak frame on a gray cabinet between a stone vase and a white lamp",
    "in a light wood frame against a wall of peach roses",
@@ -1199,7 +1199,7 @@
   "huruf": "One line script and spaced capitals",
   "jenis": "Home quote typography poster",
   "huraian": "Patience in black script on warm white, with slow soup and friends who took years. For a kitchen.",
-  "ayat": "Patience. Good soup wants a slow day and good friends take years. Most of what we love in this house arrived on its own time. Worth the wait.",
+  "ayat": "Patience. Good soup wants a slow day and good friends take years. Most of what we love in this house arrived in its own time. Worth the wait.",
   "alt": [
    "in an oak frame on a white wall above a teapot and yellow tulips",
    "in a walnut frame on a white wall above a fern",
