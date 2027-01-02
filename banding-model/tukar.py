@@ -15,6 +15,7 @@ POSTER_ASAL = {"brave": [("Take", [130, 190, 385, 830]), ("Brave", [385, 140, 61
                "beginx": [("Begin", [137, 166, 397, 830]), ("Before", [378, 137, 618, 904]), ("Ready", [553, 178, 833, 865])]}
 # huruf besar yang pernah terikut coretan huruf asal (26 Dis: "Every" jadi "Bvery", L dan H dapat palang atas): bentuknya dinyatakan
 HURUF = {"E": "has three separate horizontal arms and stays open on its right side", "L": "is one tall plain stem and one foot stroke, with nothing at its top",
+         "K": "is one tall plain stem with two diagonal strokes meeting at its middle, wide open at the top right, and it is not an R",
          "H": "is two tall plain stems joined by one crossbar, with nothing at its top"}
 AYAT_TUKAR = {}
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "senarai-tukar.txt"), encoding="utf-8") as f:
