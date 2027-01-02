@@ -320,5 +320,5 @@ Pemilik "ya" 1 Jan 2027: kod kita (SEED-BARIS, cth `SD013A-0007`) pada setiap pr
 ## Fail digital tambahan 20% lebih murah (v0.11.89, LIVE 2 Jan 2027, pemilik "ya")
 Barang pertama dalam troli harga penuh; setiap fail digital selepas itu $7.92 (20% daripada $9.90). Poster cetak tidak didiskaun. `inc/tambah.php` menukar harga pada baris troli (`woocommerce_before_calculate_totals`), bukan kupon, jadi kupon kekal tutup dan tiada kotak kod. Bila poster dibuang, fail digital pertama kembali ke $9.90. Peratus: `F11_TAMBAH_PCT`; ayat dalam laci "Added to your cart": `f11_tambah_note()` (harga $9.90 ditulis di situ, ubah jika harga digital berubah). Troli digital sahaja: cadangan digital dahulu; troli dengan poster: cadangan poster kedua dahulu. Undur: pasang semula zip v0.11.88. Ujian Safari: `/mnt/project-files/kedai-web/diskaun-digital-2jan/`.
 
-## Baris harga di bawah tajuk dibuang (v0.11.90, pemilik "ya" 2 Jan 2027)
+## Baris harga di bawah tajuk dibuang (v0.11.90, LIVE 2 Jan 2027, pemilik "ya")
 Baris "Digital $9.90 / Printed poster from $27.90" mengulang harga dalam dua kotak format. Jangan pulangkan. Harga selepas pilihan: Digital = kotak format + bar beli; poster = butang saiz + "Total with shipping" + bar beli. Undur: pasang semula zip v0.11.89.
