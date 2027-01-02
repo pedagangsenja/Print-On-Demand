@@ -158,6 +158,9 @@ def semua_produk(medan='id,slug,status,menu_order'):
         hal += 1
 
 
+DAFTAR_SEED = json.load(open('/mnt/project-files/gudang/daftar/peta-kod-seed.json', encoding='utf-8'))['seed']
+
+
 def buat_woo():
     digital = wp('f11/v1/digital')['design']
     khusus, ayat = teks.baca(), {s: v['ayat'] for s, v in teks.produk().items()}
@@ -173,6 +176,7 @@ def buat_woo():
             return slug + ' (sudah)'
         assert not woo(f'products?slug={slug}&status=any&_fields=id'), slug + ' sudah wujud'
         assert re.fullmatch(r'SD\d{3}[A-Z]-\d{4}', d['did']), f"{slug}: kod {d['did']} mesti SEED-BARIS, cth SD045A-0023"
+        assert d['did'][5] in DAFTAR_SEED.get(d['did'][:5], {}).get('warna', {}), f"{slug}: {d['did'][:6]} tiada dalam gudang/daftar/peta-kod-seed.json"
         g = [K['media'][f'{slug}-poster-{x}.webp'] for x in GAMBAR]
         sku, dl = sku_ikut_saiz(slug), muat_turun(slug, digital)
         p = woo('products', {
