@@ -29,6 +29,7 @@ from unduh import unduh
 
 DT = torch.bfloat16
 REV = {
+    "kandinskylab/Kandinsky-ImageSR-2.0-Flash": "18fa6a87",  # MIT
     "Tongyi-MAI/Z-Image-Turbo": "f332072aa78be7aecdf3ee76d5c247082da564a6",
     "Qwen/Qwen-Image-2512": "25468b98e3276ca6700de15c6628e51b7de54a26",
     "lightx2v/Qwen-Image-2512-Lightning": "4609161e308ce82018a42c2a0c9b107e865bb751",
@@ -358,7 +359,21 @@ def qwen(kerja, langkah=4):
         yield k, p.image_processor.postprocess(p.vae.decode(z * sisihan + purata, return_dict=False)[0][:, :, 0])[0]
 
 
-MODEL = {"z-image": zimage, "flux2-klein": flux2, "flux3": partial(flux3, pilih=resipi),
+def kandinsky(kerja):
+    """Besarkan 4x gambar siap dalam rujukan/besar/<kod>.png (langkah 1 besar_cetak.py; vektor dibuat dalam sesi)."""
+    from diffusers import AutoencoderKL
+    from PIL import Image
+    sys.path.insert(0, snapshot_download("kandinskylab/Kandinsky-ImageSR-2.0-Demo", repo_type="space", revision="b67e076e", local_dir="model/kod-kandinsky",
+                                         allow_patterns=["kandinsky_image_sr/*"]))
+    d = ambil("kandinskylab/Kandinsky-ImageSR-2.0-Flash", "*.json", "transformer/*", "vae/*")
+    from kandinsky_image_sr import KandinskyImageSRBakedTransformer3DModel, KandinskyImageSRPipeline
+    p = KandinskyImageSRPipeline(transformer=KandinskyImageSRBakedTransformer3DModel.from_pretrained(d + "/transformer", torch_dtype=DT),
+                                 vae=AutoencoderKL.from_pretrained(d + "/vae", torch_dtype=DT))
+    for k in kerja:
+        yield k, p(Image.open(f"rujukan/besar/{k}.png").convert("RGB"), upscale_factor=4).images[0].convert("L")
+
+
+MODEL = {"kandinsky": kandinsky, "z-image": zimage, "flux2-klein": flux2, "flux3": partial(flux3, pilih=resipi),
          **{f"flux3-{n}": partial(flux3, langkah=n) for n in LANGKAH}, **{f"flux3r-{n}": partial(flux3, langkah=n, rujuk=True) for n in LANGKAH},
          **{f"flux3p-{n}": partial(flux3, langkah=n, rujuk="pecah") for n in LANGKAH},
          **{f"flux3k-{n}": partial(flux3, langkah=n, tulis=kapsyen) for n in LANGKAH},
