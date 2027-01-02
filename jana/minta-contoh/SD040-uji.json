@@ -1,0 +1,10 @@
+{
+ "nota": "Ujian pertama: 6 ayat seed SD040 (sama dengan 6 mockup seed yang Azim lulus), 6 job serentak x 1 design.",
+ "seed": "SD040",
+ "ayat": "jana/seed/SD040/ayat-uji.json",
+ "aset": "drive:Wallmotto-jana/_aset/SD040",
+ "aset_sha256": "bd8e29cd98d0e49729b3c079ea8a4e711e1d734402be47c05990daee11b20a8e",
+ "tujuan": "drive:Wallmotto-jana/uji",
+ "sejob": 1,
+ "simpan": {"cetak": true, "digital": true}
+}

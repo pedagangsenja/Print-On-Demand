@@ -1,0 +1,208 @@
+{
+ "seed": "SD040",
+ "nama": "Zero Talent senarai bernombor, versi b (tanpa garisan)",
+ "status": "Lulus Azim 16 Dis 2026 10:24 AM (k112), gaya dikunci",
+ "enjin": "zt",
+ "rule": false,
+ "latar": 255,
+ "dakwat": 0,
+ "font": "fonts/BebasNeue-Regular-latin.ttf",
+ "font_label": "fonts/Inter[opsz,wght].ttf",
+ "had": {
+  "judul": [
+   18,
+   30
+  ],
+  "utama": [
+   8,
+   13
+  ],
+  "senarai": {
+   "5": 20,
+   "7": 22,
+   "10": 26
+  }
+ },
+ "cetak": {
+  "bp": "282/450",
+  "bleed_px": 9,
+  "kualiti": 95
+ },
+ "mockup": {
+  "poster_px": [
+   2000,
+   3000
+  ],
+  "W": 2000,
+  "ss": 3,
+  "kualiti": 90,
+  "templat": [
+   {
+    "id": "T300-127",
+    "fail": "templat/T300-127.jpg",
+    "Q": [
+     [
+      0.2867,
+      0.20337
+     ],
+     [
+      0.69999,
+      0.2
+     ],
+     [
+      0.69039,
+      0.82254
+     ],
+     [
+      0.26802,
+      0.81273
+     ]
+    ],
+    "jenis": "dekat"
+   },
+   {
+    "id": "T240-94",
+    "fail": "templat/T240-94.jpg",
+    "Q": [
+     [
+      0.28005,
+      0.10823
+     ],
+     [
+      0.74164,
+      0.10823
+     ],
+     [
+      0.74142,
+      0.79094
+     ],
+     [
+      0.28003,
+      0.79094
+     ]
+    ],
+    "jenis": "dekat"
+   },
+   {
+    "id": "T125-79",
+    "fail": "templat/T125-79.jpg",
+    "Q": [
+     [
+      0.30139,
+      0.20969
+     ],
+     [
+      0.68698,
+      0.20969
+     ],
+     [
+      0.68698,
+      0.77927
+     ],
+     [
+      0.30293,
+      0.77927
+     ]
+    ],
+    "jenis": "dekat"
+   },
+   {
+    "id": "T240-112",
+    "fail": "templat/T240-112.jpg",
+    "Q": [
+     [
+      0.49406,
+      0.09468
+     ],
+     [
+      0.79594,
+      0.09385
+     ],
+     [
+      0.79594,
+      0.54677
+     ],
+     [
+      0.49406,
+      0.54677
+     ]
+    ],
+    "jenis": "jauh"
+   },
+   {
+    "id": "T125-90",
+    "fail": "templat/T125-90.jpg",
+    "Q": [
+     [
+      0.26526,
+      0.25166
+     ],
+     [
+      0.69383,
+      0.2515
+     ],
+     [
+      0.70184,
+      0.90592
+     ],
+     [
+      0.25693,
+      0.90599
+     ]
+    ],
+    "jenis": "jauh"
+   },
+   {
+    "id": "T125-76",
+    "fail": "templat/T125-76.jpg",
+    "Q": [
+     [
+      0.27393,
+      0.3424
+     ],
+     [
+      0.59896,
+      0.3424
+     ],
+     [
+      0.60051,
+      0.8451
+     ],
+     [
+      0.26069,
+      0.8451
+     ]
+    ],
+    "jenis": "jauh"
+   }
+  ]
+ },
+ "listing": {
+  "harga": {
+   "8x10": 27.9,
+   "11x14": 29.9,
+   "16x20": 34.9,
+   "18x24": 37.9,
+   "24x36": 49.9,
+   "digital": 9.9
+  },
+  "harga_sumber": "K5 Lulus Azim 15 Dis 2026 8:43 AM (kewangan-harga-cadangan)",
+  "tajuk": "{tajuk} Print | Motivational Typography Poster | Black and White Wall Art",
+  "tag_asas": [
+   "motivational poster",
+   "typography print",
+   "black and white art",
+   "inspirational quote",
+   "office wall art",
+   "self improvement",
+   "minimalist poster",
+   "numbered list print",
+   "gift for him",
+   "gift for her",
+   "dorm decor",
+   "home office decor",
+   "printable wall art"
+  ],
+  "nota": "Teks listing dijana templat (tiada token Claude). Claude semak sampel sahaja."
+ }
+}
