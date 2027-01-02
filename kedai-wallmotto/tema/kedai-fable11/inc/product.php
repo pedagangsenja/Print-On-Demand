@@ -563,7 +563,7 @@ function f11_buybox( $product, $d ) {
 	<form class="f11-buy" method="post" action="<?php echo esc_url( get_permalink( $product->get_id() ) ); ?>" data-f11-buy novalidate>
 		<h1 class="f11-buy__h"><?php echo esc_html( $product->get_name() ); ?></h1>
 		<p class="f11-buy__kind"><?php echo esc_html( $kind ); ?></p>
-		<div class="f11-price"><?php $f11_two = isset( $d['from']['digital'], $d['from']['unframed'] ); // v0.11.27: dua harga dinamakan, supaya "From $9.90" tidak dibaca sebagai harga poster berbingkai dalam gambar ?><span class="f11-price__v" data-f11-price><?php echo esc_html( $f11_two ? 'Digital ' . f11_money( $d['from']['digital'] ) : 'From ' . f11_money( $from ) ); ?></span> <span class="f11-price__s" data-f11-sub><?php echo esc_html( $f11_two ? 'Printed poster from ' . f11_money( $d['from']['unframed'] ) : 'Choose below' ); ?></span></div>
+		<?php // v0.11.90 (pemilik 2 Jan 2027): baris "Digital $9.90 / Printed poster from $27.90" dibuang; harga sudah ada dalam dua kotak format, butang saiz, kotak jumlah dan bar beli. ?>
 
 		<div class="f11-fs" role="radiogroup" aria-labelledby="f11-l-format" data-f11-format>
 			<div class="f11-lab" id="f11-l-format">Choose what you want</div>
