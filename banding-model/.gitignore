@@ -1,0 +1,6 @@
+model/
+ming_kod/
+sementara/
+out/
+*.pt
+__pycache__/
