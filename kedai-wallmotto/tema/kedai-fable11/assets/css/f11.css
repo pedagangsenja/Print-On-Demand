@@ -186,10 +186,6 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-pdp__box{padding:16px var(--f11-pad) 0}
 .f11-buy__h{font:600 28px/1.12 var(--f11-fh);letter-spacing:-.012em;color:var(--f11-ink)}
 .f11-buy__kind{margin-top:4px!important;font-size:15px;line-height:1.4;color:var(--f11-sub)}
-.f11-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;margin-top:12px}
-.f11-price__v{font-size:24px;font-weight:600;line-height:1.25;transition:opacity 150ms}
-.f11-price__s{font-size:15px;color:var(--f11-sub);transition:opacity 150ms}
-.f11-price.is-swap .f11-price__v,.f11-price.is-swap .f11-price__s{opacity:0}
 .f11-fs[hidden]{display:none}
 .f11-lab{margin:20px 0 8px;font-size:14px;font-weight:600;line-height:1.3}
 [data-f11-format] .f11-lab{margin-top:18px}
@@ -290,7 +286,6 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-gal__pin-x{display:none}
 .f11-buy__pin,.f11-buy__pin:hover,.f11-buy__pin:focus{display:none}
 .f11-buy__kind{display:none}
-.f11-pdp__box .f11-price{margin-top:6px}
 /* Butang beli mesti nampak dalam skrin pertama (Test Drive 13 Dis, dapatan 6): gambar dihadkan 40% tinggi skrin, jarak dirapatkan */
 .f11-pdp__box{padding-top:12px}
 .f11-pdp__box [data-f11-format] .f11-lab{margin-top:12px}
@@ -369,8 +364,6 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-pdp__box{padding:0}
 .f11-buy__h{font-size:38px}
 .f11-buy__kind{font-size:15px}
-.f11-price__v{font-size:28px}
-.f11-price__s{font-size:15px}
 .f11-chips{gap:8px}
 .f11-chips--fmt .f11-chip{height:62px}
 .f11-chips--fmt .f11-chip__b{font-size:14px}
@@ -769,8 +762,7 @@ html{scroll-padding-top:72px}
 .f11-gal__th,.f11-gal__th:hover,.f11-gal__th:focus{width:40px;height:40px}
 .f11-gal__thumbs{padding-top:6px}
 .f11-pdp__box{padding-top:8px}
-.f11-pdp__box .f11-price{margin-top:2px}
-.f11-pdp__box [data-f11-format] .f11-lab{margin:8px 0 6px}
+.f11-pdp__box [data-f11-format] .f11-lab{margin:12px 0 6px}
 .f11-pdp__box .f11-chips--fmt .f11-chip{height:50px}
 }
 /* v0.11.36 (semakan penuh 23 Dis 2026) */

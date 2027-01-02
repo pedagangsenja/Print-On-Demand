@@ -8,7 +8,7 @@
 	var qa = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
 	var money = function (n) { return '$' + Number(n).toFixed(2); };
 	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	var priceEl = q('[data-f11-price]', form), subEl = q('[data-f11-sub]', form), noteEl = q('[data-f11-note]', form);
+	var noteEl = q('[data-f11-note]', form);
 	var sizeFs = q('[data-f11-size]', form), frameFs = q('[data-f11-frame]', form), fmtFs = q('[data-f11-format]', form), hintEl = q('[data-f11-hint]', form);
 	var btn = q('[data-f11-submit]', form), btnT = q('[data-f11-submit-t]', form), msg = q('[data-f11-msg]', form), shipRow = q('[data-f11-shiprow]', form), sumEl = q('[data-f11-sum]', form);
 	var sticky = q('[data-f11-sticky]'), stA = q('[data-f11-st-a]'), stB = q('[data-f11-st-b]'), stBtn = q('[data-f11-st-btn]');
@@ -20,7 +20,7 @@
 		framed: [['', '1 framed poster', ', {size} in'], ['', 'Ready to hang', ''], ['', 'Black or white', ' frame'], ['', 'Nothing else to buy.', '']]
 	};
 	var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-	var busy = false, nonce = null, swapT = 0;
+	var busy = false, nonce = null;
 	/* v0.11.56: negara pelawat (window.f11.country dalam site.js). zone 'us' = AS atau tidak diketahui (paparan lama);
 	   'eu' = EU, UK, Norway (kos pos termasuk VAT); 'intl' = negara lain. Ukuran cm, jumlah, kos pos dan tarikh sampai ikut negara ini. */
 	var G = { cc: '', zone: 'us', name: '' };
@@ -49,17 +49,9 @@
 	function ztab() { return G.zone === 'us' ? null : (D[G.zone] || null); }
 	function zmin(t) { return Math.min.apply(null, Object.keys(t.ship).map(function (k) { return t.ship[k]; })); }
 	function minFrom() { return Math.min.apply(null, Object.keys(D.from).map(function (k) { return D.from[k]; })); }
-	function setPrice(p, s, animate) {
-		var box = priceEl.parentNode;
-		if (priceEl.textContent === p && subEl.textContent === s) { return; }
-		clearTimeout(swapT);
-		if (!animate || reduce) { priceEl.textContent = p; subEl.textContent = s; box.classList.remove('is-swap'); return; }
-		box.classList.add('is-swap');
-		swapT = setTimeout(function () { priceEl.textContent = p; subEl.textContent = s; box.classList.remove('is-swap'); }, 150);
-	}
 	function say(t, err) { msg.textContent = t; msg.classList.toggle('is-err', !!err); }
 
-	function render(animate) {
+	function render() {
 		var st = state(), f = st.f, v = st.v, sz = D.sizes[st.s] || {}, print = f === 'unframed' || f === 'framed';
 		sizeFs.hidden = !print;
 		if (frameFs) { frameFs.hidden = f !== 'framed'; }
@@ -120,12 +112,8 @@
 			noteEl.appendChild(gl);
 			noteEl.hidden = false;
 		} else { noteEl.hidden = true; }
-		var p, s;
-		if (!f) { var two = D.from && D.from.digital != null && D.from.unframed != null; p = two ? 'Digital ' + money(D.from.digital) : 'From ' + money(minFrom()); s = two ? 'Printed poster from ' + money(D.from.unframed) : 'Choose below'; }
-		else if (f === 'digital' && v) { p = money(v.price); s = 'Digital file, 26 sizes'; }
-		else if (v) { p = money(v.price); s = (f === 'unframed' ? 'Printed poster, ' : 'Framed print, ') + (U === 'cm' ? sz.cmr + ' cm' : sz.label + ' in') + (f === 'framed' ? ', ' + st.c + ' frame' : ''); }
-		else { p = 'From ' + money(D.from[f]); s = (f === 'unframed' ? 'Printed poster, ' : 'Framed print, ') + Object.keys(f === 'unframed' ? D.unframed : ((D.framed || {})[st.c] || {})).length + ' sizes'; }
-		setPrice(p, s, animate);
+		/* v0.11.90: baris harga di bawah tajuk dibuang; p kini hanya untuk bar beli bawah sebelum pilihan lengkap. */
+		var p = f ? 'From ' + money(D.from[f]) : (D.from && D.from.digital != null && D.from.unframed != null ? 'Digital ' + money(D.from.digital) : 'From ' + money(minFrom()));
 		var ready = !!v;
 		btn.classList.toggle('is-wait', !ready);
 		/* v0.11.33: jumlah satu poster ke AS (harga + pos) di atas butang beli. Luar AS: kadar berbeza ikut negara, jadi dirujuk ke troli. */
@@ -325,14 +313,14 @@
 			var inGet = !!b.closest('.f11-get');
 			U = u;
 			try { window.sessionStorage.setItem('f11unit', U); } catch (er) {}
-			render(false);
+			render();
 			/* Kotak "You get" dibina semula oleh render(), jadi butang yang diketik hilang: pulangkan fokus kepada gantinya (papan kekunci). */
 			if (inGet) { var nb = q('.f11-get [data-f11-u-set="' + U + '"]', form); if (nb) { try { nb.focus({ preventScroll: true }); } catch (er2) { nb.focus(); } } }
 		});
 	}
 	form.addEventListener('change', function (e) {
 		var wasReady = !btn.classList.contains('is-wait');
-		say('', false); render(true); stShow();
+		say('', false); render(); stShow();
 		var ready = !btn.classList.contains('is-wait');
 		if (!ready || busy) { shineStop(); } else if (!wasReady && !reduce) { shine(true); }
 		if (!busy) { shineLoop(); }
@@ -346,7 +334,7 @@
 	function dropSize() {
 		var i = form.querySelector('input[name="f11_size"]:checked');
 		if (!i || busy) { return; }
-		i.checked = false; say('', false); shineStop(); render(true); stShow();
+		i.checked = false; say('', false); shineStop(); render(); stShow();
 	}
 	if (svEl) {
 		sizeFs.addEventListener('click', function (e) {
@@ -359,13 +347,13 @@
 		e.preventDefault();
 		var st = state();
 		if (!st.v) { nudge(); return; }
-		doAdd(st.v.id, btn, btnT, function () { render(false); });
+		doAdd(st.v.id, btn, btnT, function () { render(); });
 	});
 	if (stBtn) {
 		stBtn.addEventListener('click', function () {
 			var st = state();
 			if (!st.v) { nudge(); return; }
-			doAdd(st.v.id, stBtn, stBtn, function () { render(false); });
+			doAdd(st.v.id, stBtn, stBtn, function () { render(); });
 		});
 	}
 	d.addEventListener('click', function (e) {
@@ -469,7 +457,7 @@
 	})();
 	/* v0.11.30: datang dari senarai Digital downloads (#digital) = Digital file sudah dipilih. */
 	if (location.hash === '#digital' && !val('f11_format') && D.digital) { q('input[name="f11_format"][value="digital"]', form).checked = true; }
-	render(false);
+	render();
 	/* v0.11.56: negara pelawat tiba selepas render pertama (halaman dicache). Negara yang tidak dilayan atau tidak diketahui = paparan lama. */
 	if (window.f11 && window.f11.country && D.unframed && Object.keys(D.unframed).length) {
 		window.f11.country(function (cc) {
@@ -478,11 +466,11 @@
 			var z = D.vat.indexOf(cc) >= 0 ? 'eu' : 'intl';
 			if (!D[z] || !D[z].ship || !Object.keys(D[z].ship).length) { return; }
 			G = { cc: cc, zone: z, name: (window.f11.cname && window.f11.cname(cc)) || 'your country' };
-			render(false);
+			render();
 		});
 	}
 	/* Butang Back: pelayar memulihkan pilihan SELEPAS skrip ini jalan, jadi harga, kotak "You get" dan bar beli dikira semula. */
-	window.addEventListener('pageshow', function () { render(false); if (!shineI) { shineLoop(); } });
+	window.addEventListener('pageshow', function () { render(); if (!shineI) { shineLoop(); } });
 
 	/* "In your space": semua mockup produk; leret (scroll-snap) atau butang kiri/kanan. Titik dan butang ikut slaid semasa. */
 	var spTrack = q('[data-f11-space-track]');
