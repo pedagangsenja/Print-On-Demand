@@ -139,7 +139,7 @@ Pemilik "ya" 22 Dis 7:59 AM.
 
 Pemilik "U1 sampai U8 boleh buat dahulu" 28 Dis 5:31 AM MYT (audit aliran 27 Dis).
 
-- `inc/pf-hantar.php`: pesanan dibayar -> satu pesanan Printify melalui API, dalam masa kira-kira seminit. TIDAK dihantar ke pengeluaran: pemilik tekan Submit di Printify. Peta SKU ikut kod `[SDxxx-Sxx]` dalam tajuk produk Printify; selepas tambah produk, `POST f11/v1/printify-hantar {"peta":true}`. Webhook WooCommerce milik Printify (id 1) = paused, jangan hidupkan semula (pesanan jadi berganda).
+- `inc/pf-hantar.php`: pesanan dibayar -> satu pesanan Printify melalui API, dalam masa kira-kira seminit. TIDAK dihantar ke pengeluaran: pemilik tekan Submit di Printify. Peta SKU ikut kod dalam tajuk produk Printify (`[SD045A-0023]`); sejak 2 Jan 2027 SKU kedai = SKU Printify = SKU kita sendiri (`SD045A-0023-PST-1824`); selepas tambah produk, `POST f11/v1/printify-hantar {"peta":true}`. Webhook WooCommerce milik Printify (id 1) = paused, jangan hidupkan semula (pesanan jadi berganda).
 - `inc/pp-jejak.php`: nombor penjejakan ke PayPal. `inc/ringkas.php`: ringkasan 8:00 pagi MYT ke emel kedai. `inc/semak.php`: semakan 7:20 pagi MYT merangkumi semua halaman, produk, SKU dan troli.
 - **Tambah produk:** `produk/tambah_produk.py <set.json> <folder kerja> muat|cipta|media|woo|terbit|semak` (cara guna di kepala fail; contoh set: `produk/set-28dis.json`). Tema: tambah warna baharu dalam `$sw` (`inc/list.php`) dan kata carian dalam `inc/carian.php`.
 - **Sumber tema = cawangan utama** (`claude/intelligent-shannon-xkg48z`) sejak 28 Dis. Ubah di sini, naikkan versi (`style.css` + `F11_VER`), komit, kemudian pasang melalui `f11/v1/tema`.
@@ -312,7 +312,7 @@ Pemilik: "mockup kena follow design seed. warna, perkataan, susunan perkataan da
 - 54 fail sebenar di Printify (18 produk live) diukur 31 Dis: warna sama dengan gambar design.
 
 ## Kod produk dalam wp-admin (v0.11.87, 1 Jan 2027)
-Pemilik "ya" 1 Jan 2027: kod kita (SEED-BARIS, cth `SD013A-0007`) pada setiap produk, untuk dilihat dan dicari dalam wp-admin sahaja. `inc/kod.php`: meta tersorok `_f11_kod`; dipapar di bawah nama dalam senarai produk dan di bawah tajuk halaman edit; kotak carian produk menerima `SD013A`, `SD013A-0007` dan `SD013A-0007-M1707`. Tidak dicetak di kedai, schema atau Store API. **SKU variasi tidak disentuh** (SKU Printify, memadankan pesanan).
+Pemilik "ya" 1 Jan 2027: kod kita (SEED-BARIS, cth `SD013A-0007`) pada setiap produk, untuk dilihat dan dicari dalam wp-admin sahaja. `inc/kod.php`: meta tersorok `_f11_kod`; dipapar di bawah nama dalam senarai produk dan di bawah tajuk halaman edit; kotak carian produk menerima `SD013A`, `SD013A-0007` dan `SD013A-0007-M1707`. Tidak dicetak di kedai, schema atau Store API. **Sejak 2 Jan 2027 (v0.11.88) SKU ialah kod kita sendiri:** induk `SD013A-0007`, cetak `SD013A-0007-PST-1824`, digital `SD013A-0007-DIG`, sama di kedua-dua pembekal Printify. Jangan tukar SKU di satu tempat sahaja: pesanan dipadankan melalui SKU ini.
 - Produk baharu: `tambah_produk.py` langkah `woo` menulis kod daripada `did`, langkah `semak` menyemaknya.
 - Produk lama / pembetulan: `python3 produk/kod.py semak` (1 permintaan) atau `isi` (3 permintaan untuk semua produk); ia membanding cap jari SKU dan status sebelum dan selepas.
 - 9 produk contoh 28 Dis (`set-28dis.json`) tiada kod kerana ayatnya tiada dalam Excel seed; kod tidak direka.
