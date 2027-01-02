@@ -63,3 +63,11 @@ G0060 | steps | Detours / Are / Fine
 G0075 | steps | Readers / Travel / Far
 G0076 | steps | Today / Needs / You
 G0078 | steps | Good / Energy / Spreads
+# SD051B pusingan 3: tebal dan rapat macam asal
+T0002 | steps | Hope / Takes / Practice
+T0012 | steps | Bold / Suits / You
+T0040 | steps | New / Chapters / Begin
+T0043 | steps | Today / Looks / Bright
+T0056 | steps | You / Kept / Going
+T0060 | steps | Detours / Are / Fine
+T0075 | steps | Readers / Travel / Far

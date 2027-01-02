@@ -43,6 +43,9 @@ def tukar(kod):
         kotak.append({"id": f"obj_{i}", "from": None, "src_bbox": None, "tgt_bbox": _kotak(lama, baru, k), "desc": baru})
         if baru[0] in HURUF and (i > 2 or baru[0] == "Y"):  # baris pertama hanya gagal pada Y (You Kept Going, 2 Jan 2027)
             ayat += f'The capital {baru[0]} of "{baru}" {HURUF[baru[0]]}. '
+    if kod.startswith("T0"):  # SD051B pusingan 3: huruf nipis / renggang ditolak Azim
+        ayat += ("Every word keeps the same heavy, wide brush strokes as the original lettering, with letters packed close together and all three words almost equally wide. "
+                 "There is no underline under the first word or the second word, only under the last word. ")
     kotak.append({"id": "obj_1", "from": "ref_image_0", "src_bbox": [0, 0, 1000, 1000], "tgt_bbox": [0, 0, 1000, 1000], "desc": "backdrop"})
     return (ayat + "Keep the rest of the image completely unchanged, preserving the backdrop, art, and all other text `<obj_1>`. "
             + json.dumps(kotak, separators=(",", ":"), ensure_ascii=False))
