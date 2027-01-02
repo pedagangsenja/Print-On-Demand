@@ -16,6 +16,7 @@ POSTER_ASAL = {"brave": [("Take", [130, 190, 385, 830]), ("Brave", [385, 140, 61
 # huruf besar yang pernah terikut coretan huruf asal (26 Dis: "Every" jadi "Bvery", L dan H dapat palang atas): bentuknya dinyatakan
 HURUF = {"E": "has three separate horizontal arms and stays open on its right side", "L": "is one tall plain stem and one foot stroke, with nothing at its top",
          "K": "is one tall plain stem with two diagonal strokes meeting at its middle, wide open at the top right, and it is not an R",
+         "Y": "is a classic capital Y: two straight arms of equal height that meet in a V at mid height, standing on one straight stem, with no hook, no curl and no flat bar",
          "H": "is two tall plain stems joined by one crossbar, with nothing at its top"}
 AYAT_TUKAR = {}
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "senarai-tukar.txt"), encoding="utf-8") as f:
@@ -40,7 +41,7 @@ def tukar(kod):
         ayat += (f'In `<ref_image_0>`, change the text "{lama}" `<obj_{i}>` to "{baru}" and center align it, and maintain the exact font typographic style, '
                  "character spacing, colors, and style. ")
         kotak.append({"id": f"obj_{i}", "from": None, "src_bbox": None, "tgt_bbox": _kotak(lama, baru, k), "desc": baru})
-        if i > 2 and baru[0] in HURUF:  # baris pertama tidak pernah gagal
+        if baru[0] in HURUF and (i > 2 or baru[0] == "Y"):  # baris pertama hanya gagal pada Y (You Kept Going, 2 Jan 2027)
             ayat += f'The capital {baru[0]} of "{baru}" {HURUF[baru[0]]}. '
     kotak.append({"id": "obj_1", "from": "ref_image_0", "src_bbox": [0, 0, 1000, 1000], "tgt_bbox": [0, 0, 1000, 1000], "desc": "backdrop"})
     return (ayat + "Keep the rest of the image completely unchanged, preserving the backdrop, art, and all other text `<obj_1>`. "

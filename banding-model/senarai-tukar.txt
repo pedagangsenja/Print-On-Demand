@@ -48,3 +48,18 @@ S0076 | begin | Today / Needs / You
 Z0076 | brave | Today / Needs / You
 S0078 | begin | Good / Energy / Spreads
 Z0078 | brave | Good / Energy / Spreads
+# SD051B pusingan 2 (2 Jan 2027): satu garis sahaja, bawah kata akhir; Y dibentuk semula
+G0002 | steps | Hope / Takes / Practice
+G0012 | steps | Bold / Suits / You
+G0014 | steps | Courage / Gets / Easier
+G0037 | steps | Today / Feels / Possible
+G0038 | steps | Good / Days / Return
+G0040 | steps | New / Chapters / Begin
+G0043 | steps | Today / Looks / Bright
+G0045 | steps | Hope / Wakes / Early
+G0056 | steps | You / Kept / Going
+G0057 | steps | Plans / Can / Bend
+G0060 | steps | Detours / Are / Fine
+G0075 | steps | Readers / Travel / Far
+G0076 | steps | Today / Needs / You
+G0078 | steps | Good / Energy / Spreads
