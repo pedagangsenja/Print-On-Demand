@@ -1,6 +1,6 @@
 {
  "barber-definition": {
-  "did": "SD018-0175",
+  "did": "SD018A-0175",
   "nama": "Barber Definition",
   "kat": [
    "motivation",
@@ -18,7 +18,7 @@
   ]
  },
  "artist-definition": {
-  "did": "SD018-0170",
+  "did": "SD018A-0170",
   "nama": "Artist Definition",
   "kat": [
    "motivation",
@@ -36,7 +36,7 @@
   ]
  },
  "teacher-definition": {
-  "did": "SD018-0164",
+  "did": "SD018A-0164",
   "nama": "Teacher Definition",
   "kat": [
    "motivation",
@@ -54,7 +54,7 @@
   ]
  },
  "chef-definition": {
-  "did": "SD018-0181",
+  "did": "SD018A-0181",
   "nama": "Chef Definition",
   "kat": [
    "motivation"
@@ -71,7 +71,7 @@
   ]
  },
  "nurse-definition": {
-  "did": "SD018-0165",
+  "did": "SD018A-0165",
   "nama": "Nurse Definition",
   "kat": [
    "motivation",
@@ -89,7 +89,7 @@
   ]
  },
  "midwife-definition": {
-  "did": "SD018-0167",
+  "did": "SD018A-0167",
   "nama": "Midwife Definition",
   "kat": [
    "motivation",
@@ -107,7 +107,7 @@
   ]
  },
  "therapist-definition": {
-  "did": "SD018-0166",
+  "did": "SD018A-0166",
   "nama": "Therapist Definition",
   "kat": [
    "motivation",
@@ -125,7 +125,7 @@
   ]
  },
  "florist-definition": {
-  "did": "SD018-0183",
+  "did": "SD018A-0183",
   "nama": "Florist Definition",
   "kat": [
    "motivation",
@@ -143,7 +143,7 @@
   ]
  },
  "doctor-definition": {
-  "did": "SD018-0169",
+  "did": "SD018A-0169",
   "nama": "Doctor Definition",
   "kat": [
    "motivation",
@@ -161,7 +161,7 @@
   ]
  },
  "dancer-definition": {
-  "did": "SD018-0173",
+  "did": "SD018A-0173",
   "nama": "Dancer Definition",
   "kat": [
    "motivation"
@@ -178,7 +178,7 @@
   ]
  },
  "engineer-definition": {
-  "did": "SD018-0171",
+  "did": "SD018A-0171",
   "nama": "Engineer Definition",
   "kat": [
    "motivation",
@@ -196,7 +196,7 @@
   ]
  },
  "counselor-definition": {
-  "did": "SD018-0177",
+  "did": "SD018A-0177",
   "nama": "Counselor Definition",
   "kat": [
    "motivation",
@@ -214,7 +214,7 @@
   ]
  },
  "writer-definition": {
-  "did": "SD018-0179",
+  "did": "SD018A-0179",
   "nama": "Writer Definition",
   "kat": [
    "motivation",
@@ -232,7 +232,7 @@
   ]
  },
  "firefighter-definition": {
-  "did": "SD018-0185",
+  "did": "SD018A-0185",
   "nama": "Firefighter Definition",
   "kat": [
    "motivation",
@@ -250,7 +250,7 @@
   ]
  },
  "musician-definition": {
-  "did": "SD018-0182",
+  "did": "SD018A-0182",
   "nama": "Musician Definition",
   "kat": [
    "motivation",

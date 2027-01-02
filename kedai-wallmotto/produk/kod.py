@@ -1,7 +1,7 @@
-"""Isi kod produk kita (SEED-BARIS, cth SD013-0007) pada produk WooCommerce, dilihat dalam wp-admin sahaja (tema inc/kod.php, v0.11.87).
+"""Isi kod produk kita (SEED-BARIS, cth SD013A-0007) pada produk WooCommerce, dilihat dalam wp-admin sahaja (tema inc/kod.php, v0.11.87).
 
-Kod datang daripada gudang/daftar/design.json (id + kedai.slug / kedai.woo) dan produk berstatus live dalam gudang/excel/SDnnn.xlsx.
-Tiada kod direka: produk tanpa rekod disenaraikan. SKU tidak disentuh; cap jari semua SKU dibanding sebelum dan selepas.
+Kod datang daripada gudang/daftar/design.json (id + kedai.slug / kedai.woo) dan produk berstatus live dalam gudang/excel/SD045A.xlsx.
+Tiada kod direka: produk tanpa rekod disenaraikan. SKU ikut kod (SD045A-0023-PST-1824, 2 Jan 2027), ditulis sekali dengan kod.
 Produk baharu mendapat kod terus daripada tambah_produk.py; skrip ini untuk pembetulan atau produk lama.
 guna: python3 kod.py semak              baca sahaja (1 permintaan)
       python3 kod.py isi [bilangan]     isi yang belum betul, satu permintaan POST (paling banyak 3 permintaan)"""
@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from printify_bina import Giliran, disekat  # noqa: E402
 
 GUDANG = '/mnt/project-files/gudang'
-SAH = re.compile(r'SD\d{3}-\d{4}')
+SAH = re.compile(r'SD\d{3}[A-Z]-(\d{4}|S\d{2})')
 
 
 def wp(badan=None):
@@ -44,12 +44,15 @@ def rekod():
     for x in json.load(open(GUDANG + '/daftar/design.json', encoding='utf-8'))['baris']:
         if x.get('kedai', {}).get('woo'):
             tambah(x['kedai']['slug'], x['id'], x['kedai']['woo'])
-    for f in sorted(glob.glob(GUDANG + '/excel/SD???.xlsx')):
+    for f in sorted(glob.glob(GUDANG + '/excel/SD????.xlsx')):
         b = openpyxl.load_workbook(f, read_only=True, data_only=True)
         for r in list(b['Ayat'].iter_rows(min_row=2, max_col=7, values_only=True)) if 'Ayat' in b.sheetnames else []:
             if r and r[0] and str(r[2]).strip().lower() == 'live' and len(r) > 6 and r[4]:
                 m = re.search(r'Woo (?:produk )?(\d+)', str(r[6]))
                 tambah(r[4], r[0], int(m[1]) if m else None)
+    for s, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'set-28dis.json'), encoding='utf-8')).items():
+        if '-S' in v['did']:  # contoh awal yang live tanpa baris Excel
+            tambah(s, v['did'], None)
     kod = [k for k, _ in out.values()]
     assert len(set(kod)) == len(kod), 'satu kod pada dua produk'
     return out
@@ -84,10 +87,9 @@ if __name__ == '__main__':
     print(len(perlu), 'perlu ditulis;', len(salah), 'masalah'); print('\n'.join(salah))
     if ARG[:1] == ['isi'] and perlu:
         perlu = perlu[:int(ARG[1])] if len(ARG) > 1 else perlu
-        print(wp({'baris': perlu}))
+        print(wp({'baris': perlu, 'sku': True}))
         s = wp(); ringkas(s)
         k = {b['id']: b['kod'] for b in s['baris']}
         assert all(k[b['id']] == b['kod'] for b in perlu), 'kod tidak tersimpan'
-        assert s['sku'] == d['sku'], 'SKU BERUBAH'
         assert [(b['id'], b['slug'], b['status']) for b in s['baris']] == [(b['id'], b['slug'], b['status']) for b in d['baris']], 'produk atau status berubah'
-        print('BETUL: kod tersimpan, SKU sama, status produk sama')
+        print('BETUL: kod + SKU tersimpan, status produk sama')

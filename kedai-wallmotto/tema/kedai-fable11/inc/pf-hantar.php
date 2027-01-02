@@ -5,7 +5,7 @@
  * Pembekal dipilih ikut negara dan saiz (f11_pfj_route, keputusan K5c + K10b): AS = Today's Graphics, 24x36 dan luar AS = Printify Choice.
  * Pesanan Printify kekal "on-hold" sehingga pemilik tekan Submit di Printify: kod ini TIDAK memanggil send_to_production dan tidak membayar apa-apa.
  *
- * Produk baharu tidak perlu dipetakan: SKU variasi Woo = SKU Printify, dan dua produk Printify bagi satu design berkongsi kod [SDxxx-Sxx] dalam tajuk.
+ * Produk baharu tidak perlu dipetakan: SKU variasi Woo = SKU Printify, dan dua produk Printify bagi satu design berkongsi kod [SD045A-0023] dalam tajuk (SKU = kod itu + saiz, v0.11.88).
  * Elak pendua: kunci setiap pesanan + semak senarai pesanan Printify (external_id = nombor pesanan Woo) sebelum mencipta.
  * Suis: pilihan f11_pf_hantar (masa mula, 0 = tutup). Bila hidup, webhook Woo "Printify order" MESTI dijeda.
  * REST (pentadbir) f11/v1/printify-hantar: GET = status; POST {hidup:bool} | {semak:ID} (kering) | {hantar:ID}.
@@ -49,7 +49,7 @@ function f11_pf_peta( $baru = false ) {
 	}
 	$shop = (int) get_option( 'f11_printify_shop', 30179103 );
 	$out  = array( 'masa' => time(), 'sku' => array(), 'produk' => array() );
-	for ( $page = 1; $page <= 40; $page++ ) {
+	for ( $page = 1; $page <= 200; $page++ ) {
 		$d = f11_pf_get( 'shops/' . $shop . '/products.json?limit=50&page=' . $page );
 		if ( is_wp_error( $d ) ) {
 			return ! empty( $p['sku'] ) ? $p : $d; // Peta lama lebih baik daripada tiada.

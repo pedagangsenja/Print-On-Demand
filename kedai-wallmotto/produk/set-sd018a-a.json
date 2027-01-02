@@ -1,6 +1,6 @@
 {
  "friend-definition": {
-  "did": "SD018-0002",
+  "did": "SD018A-0002",
   "nama": "Friend Definition",
   "kat": [
    "motivation"
@@ -17,7 +17,7 @@
   ]
  },
  "home-definition": {
-  "did": "SD018-0042",
+  "did": "SD018A-0042",
   "nama": "Home Definition",
   "kat": [
    "motivation"
@@ -34,7 +34,7 @@
   ]
  },
  "mother-definition": {
-  "did": "SD018-0004",
+  "did": "SD018A-0004",
   "nama": "Mother Definition",
   "kat": [
    "motivation"
@@ -51,7 +51,7 @@
   ]
  },
  "hope-definition": {
-  "did": "SD018-0066",
+  "did": "SD018A-0066",
   "nama": "Hope Definition",
   "kat": [
    "motivation"
@@ -68,7 +68,7 @@
   ]
  },
  "brother-definition": {
-  "did": "SD018-0014",
+  "did": "SD018A-0014",
   "nama": "Brother Definition",
   "kat": [
    "motivation"
@@ -85,7 +85,7 @@
   ]
  },
  "joy-definition": {
-  "did": "SD018-0067",
+  "did": "SD018A-0067",
   "nama": "Joy Definition",
   "kat": [
    "motivation"
@@ -102,7 +102,7 @@
   ]
  },
  "dad-definition": {
-  "did": "SD018-0012",
+  "did": "SD018A-0012",
   "nama": "Dad Definition",
   "kat": [
    "motivation",
@@ -120,7 +120,7 @@
   ]
  },
  "grace-definition": {
-  "did": "SD018-0063",
+  "did": "SD018A-0063",
   "nama": "Grace Definition",
   "kat": [
    "motivation"
@@ -137,7 +137,7 @@
   ]
  },
  "daughter-definition": {
-  "did": "SD018-0006",
+  "did": "SD018A-0006",
   "nama": "Daughter Definition",
   "kat": [
    "motivation"
@@ -154,7 +154,7 @@
   ]
  },
  "welcome-definition": {
-  "did": "SD018-0050",
+  "did": "SD018A-0050",
   "nama": "Welcome Definition",
   "kat": [
    "motivation"
@@ -171,7 +171,7 @@
   ]
  },
  "son-definition": {
-  "did": "SD018-0017",
+  "did": "SD018A-0017",
   "nama": "Son Definition",
   "kat": [
    "motivation"
@@ -188,7 +188,7 @@
   ]
  },
  "strength-definition": {
-  "did": "SD018-0070",
+  "did": "SD018A-0070",
   "nama": "Strength Definition",
   "kat": [
    "motivation",
@@ -206,7 +206,7 @@
   ]
  },
  "sister-definition": {
-  "did": "SD018-0003",
+  "did": "SD018A-0003",
   "nama": "Sister Definition",
   "kat": [
    "motivation"
@@ -223,7 +223,7 @@
   ]
  },
  "marriage-definition": {
-  "did": "SD018-0030",
+  "did": "SD018A-0030",
   "nama": "Marriage Definition",
   "kat": [
    "motivation"
@@ -240,7 +240,7 @@
   ]
  },
  "father-definition": {
-  "did": "SD018-0011",
+  "did": "SD018A-0011",
   "nama": "Father Definition",
   "kat": [
    "motivation",
@@ -258,7 +258,7 @@
   ]
  },
  "soulmate-definition": {
-  "did": "SD018-0008",
+  "did": "SD018A-0008",
   "nama": "Soulmate Definition",
   "kat": [
    "motivation"
@@ -275,7 +275,7 @@
   ]
  },
  "mom-definition": {
-  "did": "SD018-0005",
+  "did": "SD018A-0005",
   "nama": "Mom Definition",
   "kat": [
    "motivation"
@@ -292,7 +292,7 @@
   ]
  },
  "grandpa-definition": {
-  "did": "SD018-0019",
+  "did": "SD018A-0019",
   "nama": "Grandpa Definition",
   "kat": [
    "motivation"
@@ -309,7 +309,7 @@
   ]
  },
  "family-definition": {
-  "did": "SD018-0007",
+  "did": "SD018A-0007",
   "nama": "Family Definition",
   "kat": [
    "motivation"
@@ -326,7 +326,7 @@
   ]
  },
  "wife-definition": {
-  "did": "SD018-0016",
+  "did": "SD018A-0016",
   "nama": "Wife Definition",
   "kat": [
    "motivation"
@@ -343,7 +343,7 @@
   ]
  },
  "aunt-definition": {
-  "did": "SD018-0018",
+  "did": "SD018A-0018",
   "nama": "Aunt Definition",
   "kat": [
    "motivation"
@@ -360,7 +360,7 @@
   ]
  },
  "siblings-definition": {
-  "did": "SD018-0024",
+  "did": "SD018A-0024",
   "nama": "Siblings Definition",
   "kat": [
    "motivation"
@@ -377,7 +377,7 @@
   ]
  },
  "grandma-definition": {
-  "did": "SD018-0009",
+  "did": "SD018A-0009",
   "nama": "Grandma Definition",
   "kat": [
    "motivation"
@@ -394,7 +394,7 @@
   ]
  },
  "husband-definition": {
-  "did": "SD018-0015",
+  "did": "SD018A-0015",
   "nama": "Husband Definition",
   "kat": [
    "motivation"

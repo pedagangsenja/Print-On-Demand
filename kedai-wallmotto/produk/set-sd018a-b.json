@@ -1,6 +1,6 @@
 {
  "cousin-definition": {
-  "did": "SD018-0020",
+  "did": "SD018A-0020",
   "nama": "Cousin Definition",
   "kat": [
    "motivation"
@@ -17,7 +17,7 @@
   ]
  },
  "patience-definition": {
-  "did": "SD018-0059",
+  "did": "SD018A-0059",
   "nama": "Patience Definition",
   "kat": [
    "motivation",
@@ -35,7 +35,7 @@
   ]
  },
  "table-definition": {
-  "did": "SD018-0053",
+  "did": "SD018A-0053",
   "nama": "Table Definition",
   "kat": [
    "motivation"
@@ -52,7 +52,7 @@
   ]
  },
  "niece-definition": {
-  "did": "SD018-0021",
+  "did": "SD018A-0021",
   "nama": "Niece Definition",
   "kat": [
    "motivation"
@@ -69,7 +69,7 @@
   ]
  },
  "stillness-definition": {
-  "did": "SD018-0075",
+  "did": "SD018A-0075",
   "nama": "Stillness Definition",
   "kat": [
    "motivation"
@@ -86,7 +86,7 @@
   ]
  },
  "roots-definition": {
-  "did": "SD018-0048",
+  "did": "SD018A-0048",
   "nama": "Roots Definition",
   "kat": [
    "motivation"
@@ -103,7 +103,7 @@
   ]
  },
  "friendship-definition": {
-  "did": "SD018-0025",
+  "did": "SD018A-0025",
   "nama": "Friendship Definition",
   "kat": [
    "motivation"
@@ -120,7 +120,7 @@
   ]
  },
  "balance-definition": {
-  "did": "SD018-0061",
+  "did": "SD018A-0061",
   "nama": "Balance Definition",
   "kat": [
    "motivation",
@@ -138,7 +138,7 @@
   ]
  },
  "happiness-definition": {
-  "did": "SD018-0132",
+  "did": "SD018A-0132",
   "nama": "Happiness Definition",
   "kat": [
    "motivation"
@@ -155,7 +155,7 @@
   ]
  },
  "fatherhood-definition": {
-  "did": "SD018-0028",
+  "did": "SD018A-0028",
   "nama": "Fatherhood Definition",
   "kat": [
    "motivation"
@@ -172,7 +172,7 @@
   ]
  },
  "wonder-definition": {
-  "did": "SD018-0103",
+  "did": "SD018A-0103",
   "nama": "Wonder Definition",
   "kat": [
    "motivation"
@@ -189,7 +189,7 @@
   ]
  },
  "tranquility-definition": {
-  "did": "SD018-0157",
+  "did": "SD018A-0157",
   "nama": "Tranquility Definition",
   "kat": [
    "motivation"
@@ -206,7 +206,7 @@
   ]
  },
  "mentor-definition": {
-  "did": "SD018-0034",
+  "did": "SD018A-0034",
   "nama": "Mentor Definition",
   "kat": [
    "motivation",
@@ -224,7 +224,7 @@
   ]
  },
  "morning-definition": {
-  "did": "SD018-0141",
+  "did": "SD018A-0141",
   "nama": "Morning Definition",
   "kat": [
    "motivation"
@@ -241,7 +241,7 @@
   ]
  },
  "nostalgia-definition": {
-  "did": "SD018-0131",
+  "did": "SD018A-0131",
   "nama": "Nostalgia Definition",
   "kat": [
    "motivation"
@@ -258,7 +258,7 @@
   ]
  },
  "partner-definition": {
-  "did": "SD018-0035",
+  "did": "SD018A-0035",
   "nama": "Partner Definition",
   "kat": [
    "motivation"
@@ -275,7 +275,7 @@
   ]
  },
  "growth-definition": {
-  "did": "SD018-0072",
+  "did": "SD018A-0072",
   "nama": "Growth Definition",
   "kat": [
    "motivation",
@@ -293,7 +293,7 @@
   ]
  },
  "solitude-definition": {
-  "did": "SD018-0091",
+  "did": "SD018A-0091",
   "nama": "Solitude Definition",
   "kat": [
    "motivation"
@@ -310,7 +310,7 @@
   ]
  },
  "gathering-definition": {
-  "did": "SD018-0049",
+  "did": "SD018A-0049",
   "nama": "Gathering Definition",
   "kat": [
    "motivation"
@@ -327,7 +327,7 @@
   ]
  },
  "grandchild-definition": {
-  "did": "SD018-0023",
+  "did": "SD018A-0023",
   "nama": "Grandchild Definition",
   "kat": [
    "motivation"
@@ -344,7 +344,7 @@
   ]
  },
  "creativity-definition": {
-  "did": "SD018-0085",
+  "did": "SD018A-0085",
   "nama": "Creativity Definition",
   "kat": [
    "motivation",
@@ -362,7 +362,7 @@
   ]
  },
  "rest-definition": {
-  "did": "SD018-0098",
+  "did": "SD018A-0098",
   "nama": "Rest Definition",
   "kat": [
    "motivation"
@@ -379,7 +379,7 @@
   ]
  },
  "sisterhood-definition": {
-  "did": "SD018-0026",
+  "did": "SD018A-0026",
   "nama": "Sisterhood Definition",
   "kat": [
    "motivation"
@@ -396,7 +396,7 @@
   ]
  },
  "garden-definition": {
-  "did": "SD018-0055",
+  "did": "SD018A-0055",
   "nama": "Garden Definition",
   "kat": [
    "motivation"
@@ -413,7 +413,7 @@
   ]
  },
  "confidence-definition": {
-  "did": "SD018-0087",
+  "did": "SD018A-0087",
   "nama": "Confidence Definition",
   "kat": [
    "motivation",
@@ -431,7 +431,7 @@
   ]
  },
  "kindness-definition": {
-  "did": "SD018-0064",
+  "did": "SD018A-0064",
   "nama": "Kindness Definition",
   "kat": [
    "motivation"
@@ -448,7 +448,7 @@
   ]
  },
  "memory-definition": {
-  "did": "SD018-0045",
+  "did": "SD018A-0045",
   "nama": "Memory Definition",
   "kat": [
    "motivation"
@@ -465,7 +465,7 @@
   ]
  },
  "bliss-definition": {
-  "did": "SD018-0155",
+  "did": "SD018A-0155",
   "nama": "Bliss Definition",
   "kat": [
    "motivation"
@@ -482,7 +482,7 @@
   ]
  },
  "belonging-definition": {
-  "did": "SD018-0043",
+  "did": "SD018A-0043",
   "nama": "Belonging Definition",
   "kat": [
    "motivation"
@@ -499,7 +499,7 @@
   ]
  },
  "dream-definition": {
-  "did": "SD018-0136",
+  "did": "SD018A-0136",
   "nama": "Dream Definition",
   "kat": [
    "motivation",
@@ -517,7 +517,7 @@
   ]
  },
  "abundance-definition": {
-  "did": "SD018-0116",
+  "did": "SD018A-0116",
   "nama": "Abundance Definition",
   "kat": [
    "motivation"
@@ -534,7 +534,7 @@
   ]
  },
  "healing-definition": {
-  "did": "SD018-0109",
+  "did": "SD018A-0109",
   "nama": "Healing Definition",
   "kat": [
    "motivation"
@@ -551,7 +551,7 @@
   ]
  },
  "worth-definition": {
-  "did": "SD018-0128",
+  "did": "SD018A-0128",
   "nama": "Worth Definition",
   "kat": [
    "motivation"
@@ -568,7 +568,7 @@
   ]
  },
  "laughter-definition": {
-  "did": "SD018-0041",
+  "did": "SD018A-0041",
   "nama": "Laughter Definition",
   "kat": [
    "motivation"
@@ -585,7 +585,7 @@
   ]
  },
  "sanctuary-definition": {
-  "did": "SD018-0126",
+  "did": "SD018A-0126",
   "nama": "Sanctuary Definition",
   "kat": [
    "motivation"
