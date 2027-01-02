@@ -1,6 +1,6 @@
 <?php
 /**
- * Fail digital tambahan 20% lebih murah (kajian 2 Jan 2027; belum live sehingga pemilik kata ya).
+ * Fail digital tambahan 20% lebih murah (pemilik "ya" 2 Jan 2027, v0.11.89).
  * Barang pertama dalam troli harga penuh. Setiap fail digital selepas itu dapat diskaun; poster cetak tidak didiskaun.
  * Harga diubah pada baris troli, bukan melalui kupon: kupon kekal tutup, jadi tiada kotak kod di troli dan checkout.
  * Troli dikira semula setiap kali berubah: bila poster dibuang, fail digital pertama kembali ke harga penuh.
