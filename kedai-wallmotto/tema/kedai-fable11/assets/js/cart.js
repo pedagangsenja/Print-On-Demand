@@ -28,8 +28,7 @@
 		if (window.f11 && window.f11.setCount) { window.f11.setCount(n); }
 		var t = d.querySelector('[data-f11-cartn]');
 		if (t) { t.textContent = n ? n + (n === 1 ? ' item' : ' items') : ''; }
-		var more = d.querySelector('[data-f11-more]');
-		if (more) { more.hidden = n === 0; }
+		[].forEach.call(d.querySelectorAll('[data-f11-more]'), function (m) { m.hidden = n === 0; });
 		/* v0.11.21 (G9): troli kosong = poster pilihan, tanpa pautan "Continue shopping" kedua. */
 		var picks = d.querySelector('[data-f11-picks]'), end = d.querySelector('[data-f11-cartend]');
 		if (picks) { picks.hidden = n > 0; }

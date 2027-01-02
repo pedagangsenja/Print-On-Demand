@@ -222,7 +222,10 @@
 		});
 		var sub = el('div', 'f11-cs__sub'); sub.appendChild(el('span', '', 'Subtotal')); sub.appendChild(el('span', '', money(cart.totals.total_items, cart.totals)));
 		foot.appendChild(sub);
-		if (cart.needs_shipping === false) { foot.appendChild(el('p', 'f11-cs__note', 'Digital file: nothing is shipped. Your files are ready right after payment.')); }
+		if (cart.needs_shipping === false) {
+			if (cfg.extraNote) { foot.appendChild(el('p', 'f11-cs__note f11-cs__note--extra', cfg.extraNote)); }
+			foot.appendChild(el('p', 'f11-cs__note', 'Digital file: nothing is shipped. Your files are ready right after payment.'));
+		}
 		else if (cfg.shipNote) {
 			/* v0.11.56: pelawat luar AS yang negaranya sudah diketahui membaca kos pos ke negaranya sendiri, bukan ayat umum yang bermula dengan AS. */
 			var note = cfg.shipNote, zk = ccV && ccV !== 'US' && (cfg.noship || []).indexOf(ccV) < 0 ? ((cfg.vat || []).indexOf(ccV) >= 0 ? 'eu' : 'intl') : '', zr = zk && cfg.shipZ ? cfg.shipZ[zk] : null, usd = function (n) { return '$' + Number(n).toFixed(2); };

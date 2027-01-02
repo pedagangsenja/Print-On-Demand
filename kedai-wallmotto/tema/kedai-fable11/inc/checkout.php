@@ -94,7 +94,9 @@ function f11_cart_more() {
 		$out .= '</span><span class="f11-card__t">' . esc_html( $p->get_name() ) . '</span><span class="f11-card__s">11×14, ' . esc_html( f11_money( $v['price'] ) ) . '</span></a>';
 		$out .= '<button type="button" class="f11-btn f11-btn--ghost f11-btn--sm" data-f11-add="' . (int) $v['id'] . '" aria-label="Add: ' . esc_attr( $p->get_name() ) . ', printed poster 11×14">Add</button></div>';
 	}
-	return $out . '</div></div></section>';
+	$out .= '</div></div></section>';
+	$dig  = f11_tambah_cart( $list );
+	return f11_digital_only() ? $dig . $out : $out . $dig; // digital sahaja: fail digital dahulu; ada cetakan: cetakan kedua dahulu
 }
 
 /**

@@ -14,6 +14,8 @@
 /* Cadangan cetakan kedua (jalur). Telefon: selepas ringkasan dan butang Checkout; desktop: di bawah senarai item. */
 .f11-more{margin:26px calc(var(--f11-pad) * -1) 0;padding:24px var(--f11-pad) 26px;background:var(--f11-band)}
 .f11-more[hidden]{display:none}
+.f11 .f11-more[data-f11-more]:not([hidden]){display:block}/* f11.css .f11-more (halaman kategori) membahagi bahagian ini kepada dua lajur pada desktop */
+.f11 .f11-more[data-f11-more] .f11-more__h p{font-weight:400}
 .f11-more__h{display:flex;gap:10px;align-items:flex-start;margin-bottom:16px}
 .f11-more__h .f11-ic{margin-top:1px}
 .f11 .f11-more__h h2{margin:0;font:600 16px/1.3 var(--f11-fb);letter-spacing:0}

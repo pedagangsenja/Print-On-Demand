@@ -92,6 +92,7 @@ body:not(.f11-own){font-family:var(--f11-fb);color:var(--f11-ink)}
 .f11-cs__foot{display:flex;flex-direction:column;gap:10px;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--f11-line)}
 .f11-cs__sub{display:flex;justify-content:space-between;font-size:18px;font-weight:600}
 .f11-cs__note{margin:-4px 0 4px;font-size:14px;line-height:1.45;color:var(--f11-sub)}
+.f11-cs .f11-cs__note--extra{color:var(--f11-ink);font-weight:600}
 
 /* Laci menu (telefon) */
 .f11-drawer{position:fixed;inset:0;z-index:1000;font-family:var(--f11-fb)}

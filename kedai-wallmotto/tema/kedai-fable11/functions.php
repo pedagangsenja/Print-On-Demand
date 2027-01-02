@@ -16,7 +16,7 @@ if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
 // Lebar sebenar slaid galeri produk: telefon 80% skrin (bukan 100vw), supaya gambar utama memilih fail 1024, bukan 1536 (ukuran 19 Dis).
 define( 'F11_GAL_SIZES', '(min-width: 1024px) 617px, 100vw' );
 
-foreach ( array( 'data', 'chrome', 'product', 'shop', 'checkout', 'list', 'carian', 'orders', 'pages', 'emails', 'seo', 'live', 'printify', 'pf-jejak', 'pf-hantar', 'pp-jejak', 'ringkas', 'privasi', 'google', 'kukuh', 'hak', 'bayar', 'digital', 'semak', 'ai', 'tanda-ai', 'alih', 'koleksi', 'folder-seed', 'saiz', 'kod' ) as $f11_file ) {
+foreach ( array( 'data', 'chrome', 'product', 'shop', 'checkout', 'list', 'carian', 'orders', 'pages', 'emails', 'seo', 'live', 'printify', 'pf-jejak', 'pf-hantar', 'pp-jejak', 'ringkas', 'privasi', 'google', 'kukuh', 'hak', 'bayar', 'digital', 'semak', 'ai', 'tanda-ai', 'alih', 'koleksi', 'folder-seed', 'saiz', 'kod', 'tambah' ) as $f11_file ) {
 	require get_stylesheet_directory() . '/inc/' . $f11_file . '.php';
 }
 
@@ -114,6 +114,7 @@ add_action(
 				'api'      => esc_url_raw( rest_url( 'wc/store/v1/' ) ),
 				'cart'     => wc_get_cart_url(),
 				'checkout' => wc_get_checkout_url(),
+				'extraNote' => f11_tambah_note(),
 				'shipNote' => sprintf( 'US shipping is %1$s for the first print (%4$s for a 24×36) and %2$s for each extra print. EU, UK and Norway from %5$s with VAT, other countries from %3$s. Your cart shows the exact amount.', f11_money( min( $t['unframed'] ) ), f11_money( $t['extra'] ), f11_money( min( f11_ship_table( 'intl' )['unframed'] ) ), f11_money( max( $t['unframed'] ) ), f11_money( min( f11_ship_table( 'eu' )['unframed'] ) ) ),
 			);
 			// v0.11.56: kadar zon luar AS [cetakan pertama, 24×36, setiap cetakan tambahan dari] + senarai negara, supaya nota laci troli ditulis untuk negara pelawat.
